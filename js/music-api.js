@@ -535,7 +535,9 @@ export class MusicAPI {
         }
 
         if (track && contentBlockingSettings.shouldHideTrack(track)) {
-            throw new Error('This content is unavailable.');
+            const error = new Error('This content is unavailable.');
+            error.code = 'CONTENT_BLOCKED';
+            throw error;
         }
 
         const stream = await this.tracksStreamerAPI.resolveTrackStream(id, quality, {

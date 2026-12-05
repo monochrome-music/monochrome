@@ -1667,6 +1667,12 @@ export class Player {
                 return;
             }
 
+            if (error?.code === 'CONTENT_BLOCKED') {
+                console.warn(`Attempted to play blocked track: ${trackTitle}. Skipping...`);
+                await this.playNext();
+                return;
+            }
+
             if (this.quality === 'HI_RES_LOSSLESS' && !this.isFallbackRetry) {
                 this.isFallbackRetry = true;
                 const originalQuality = this.quality;

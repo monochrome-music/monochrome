@@ -149,4 +149,44 @@ describe('MusicAPI primary search and streaming integration', () => {
         expect(getArtistSpy).toHaveBeenCalledWith('153542153123926016');
         expect(result.name).toBe('Daft Punk');
     });
+
+    it('refuses to stream tracks from a blocked label', async () => {
+        const blockedTrack = {
+            id: '161881457080889344',
+            trackId: '161881457080889344',
+            tracksTrackId: '161881457080889344',
+            provider: 'tracks',
+            title: 'Niciun Glonț Nu Doare Cât Dragostea',
+            label: 'KHK',
+            copyright: '2021 KHK distributed by Global Records',
+            album: { label: 'KHK', copyright: '2021 KHK distributed by Global Records' },
+        };
+        const resolveSpy = vi.spyOn(api.tracksStreamerAPI, 'resolveTrackStream');
+        resolveSpy.mockClear();
+
+        await expect(api.getStreamUrl('161881457080889344', 'LOSSLESS', { track: blockedTrack })).rejects.toMatchObject(
+            { code: 'CONTENT_BLOCKED' }
+        );
+        expect(resolveSpy).not.toHaveBeenCalled();
+    });
+
+    it('streams tracks from allowed labels', async () => {
+        const allowedTrack = {
+            id: '158277974031556608',
+            trackId: '158277974031556608',
+            tracksTrackId: '158277974031556608',
+            provider: 'tracks',
+            title: 'Go Gettas',
+            copyright: '2020 bedroom collective',
+            album: { label: 'bedroom collective', copyright: '2020 bedroom collective' },
+        };
+        const resolveSpy = vi
+            .spyOn(api.tracksStreamerAPI, 'resolveTrackStream')
+            .mockResolvedValueOnce({ url: 'https://tracks.monochrome.st/track/158277974031556608' });
+
+        const stream = await api.getStreamUrl('158277974031556608', 'LOSSLESS', { track: allowedTrack });
+
+        expect(stream.url).toBe('https://tracks.monochrome.st/track/158277974031556608');
+        expect(resolveSpy).toHaveBeenCalled();
+    });
 });
