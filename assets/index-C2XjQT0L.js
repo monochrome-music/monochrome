@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-ClDezQo4.js","./index-DHLsFQsR.js","./index-DAcoE1kF.css"])))=>i.map(i=>d[i]);
-import{ad as e,a4 as o}from"./index-DHLsFQsR.js";const i=e("Browser",{web:()=>o(()=>import("./web-ClDezQo4.js"),__vite__mapDeps([0,1,2]),import.meta.url).then(r=>new r.BrowserWeb)});export{i as Browser};
