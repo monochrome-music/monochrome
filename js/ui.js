@@ -4804,8 +4804,10 @@ export class UIRenderer {
 
         // First filter out blocked content
         if (type === 'track') {
+            await this.api.enrichTracksWithReleaseInfo(items).catch(() => {});
             items = contentBlockingSettings.filterTracks(items);
         } else if (type === 'album') {
+            await this.api.enrichAlbumsWithReleaseInfo(items).catch(() => {});
             items = contentBlockingSettings.filterAlbums(items);
         } else if (type === 'artist') {
             items = contentBlockingSettings.filterArtists(items);
