@@ -56,7 +56,6 @@ import {
     SVG_CLOSE,
     SVG_RESET,
 } from './icons.js';
-import { HiFiClient } from './HiFi.js';
 
 // Capture real iOS state before spoofing (needed for background audio)
 if (typeof window !== 'undefined') {
@@ -369,7 +368,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (import.meta.env.DEV) {
         window.monochrome = {
-            HiFiClient,
             LyricsManager,
             MusicAPI,
             Player,
@@ -401,26 +399,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     new ThemeStore();
-
-    try {
-        await HiFiClient.initialize({
-            storage: [
-                localStorage,
-                ...(import.meta.env.DEV
-                    ? [
-                          {
-                              setItem: (key, value) => console.debug(`HiFiClient storage set: ${key} = ${value}`),
-                              removeItem: (key) => console.debug(`HiFiClient storage remove: ${key}`),
-                          },
-                      ]
-                    : []),
-            ],
-            token: localStorage.getItem('hifi_token') || undefined,
-            tokenExpiry: parseInt(localStorage.getItem('hifi_token_expiry') || '0'),
-        });
-    } catch (err) {
-        console.error('Failed to initialize HiFiClient:', err);
-    }
 
     await MusicAPI.initialize(apiSettings);
 

@@ -80,6 +80,8 @@ export function normalizeTracksTrack(item) {
     const releaseId = item.releaseId ? String(item.releaseId) : '';
     const artwork = item.artwork || item.cover || '';
     const albumTitle = item.albumTitle || item.releaseTitle || (item.release && item.release.title) || '';
+    const label = item.label || '';
+    const copyright = item.copyright || item.copyrights?.[0]?.text || '';
 
     const album = {
         id: releaseId,
@@ -88,6 +90,9 @@ export function normalizeTracksTrack(item) {
         title: albumTitle,
         cover: artwork,
         releaseDate: item.releaseDate || '',
+        label,
+        copyright,
+        copyrights: item.copyrights || [],
         _href: releaseId ? `/album/${releaseId}` : '',
     };
 
@@ -116,6 +121,9 @@ export function normalizeTracksTrack(item) {
         image: artwork,
         imageId: artwork,
         releaseDate: item.releaseDate || '',
+        label,
+        copyright,
+        copyrights: item.copyrights || [],
         trackNumber: item.trackNumber || 1,
         volumeNumber: item.discNumber || 1,
         discNumber: item.discNumber || 1,
@@ -188,6 +196,7 @@ export function normalizeTracksRelease(item) {
         type: item.releaseType || 'ALBUM',
         label: item.label || '',
         copyright: item.copyrights?.[0]?.text || '',
+        copyrights: Array.isArray(item.copyrights) ? item.copyrights : [],
         _href: `/album/${releaseId}`,
     };
 }
@@ -403,6 +412,7 @@ export class TracksStreamerAPI {
         this.searchCache = new Map();
         this.trackCache = new Map();
         this.releaseCache = new Map();
+        this.releaseInfoCache = new Map();
         this.artistCache = new Map();
         this.resolutionCache = new Map();
         this.pendingRequests = new Map();
@@ -643,6 +653,60 @@ export class TracksStreamerAPI {
     }
 
     /**
+     * Fetches just the label/copyright metadata for a release.
+     * Upstream: GET /releases/:id
+     */
+    async getReleaseInfo(releaseId, options = {}) {
+        const id = String(releaseId).replace(/^tracks:(?:album:)?/, '');
+        if (!id) return null;
+
+        if (this.releaseInfoCache.has(id)) return this.releaseInfoCache.get(id);
+
+        const cachedAlbum = this.releaseCache.get(id)?.album;
+        if (cachedAlbum) {
+            const info = {
+                id,
+                label: cachedAlbum.label || '',
+                copyright: cachedAlbum.copyright || '',
+                copyrights: cachedAlbum.copyrights || [],
+            };
+            this.releaseInfoCache.set(id, info);
+            return info;
+        }
+
+        const requestKey = `release-info:${id}`;
+        if (this.pendingRequests.has(requestKey)) {
+            return this.pendingRequests.get(requestKey);
+        }
+
+        const request = (async () => {
+            const url = `${this.baseUrl}/releases/${id}`;
+            const response = await this.fetchWithRetry(url, { signal: options.signal });
+            if (!response.ok) {
+                throw new Error(`Release info fetch failed with status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            const copyrights = Array.isArray(data.copyrights) ? data.copyrights : [];
+            const info = {
+                id,
+                label: data.label || '',
+                copyright: copyrights[0]?.text || '',
+                copyrights,
+            };
+            this.releaseInfoCache.set(id, info);
+            return info;
+        })();
+
+        this.pendingRequests.set(requestKey, request);
+        try {
+            return await request;
+        } finally {
+            this.pendingRequests.delete(requestKey);
+        }
+    }
+
+    /**
      * Fetches album/release information by ID.
      * Upstream: GET /releases/:id
      */
@@ -667,6 +731,14 @@ export class TracksStreamerAPI {
 
             const data = await response.json();
             const album = normalizeTracksRelease(data);
+            const copyrights = Array.isArray(data.copyrights) ? data.copyrights : [];
+            const releaseInfo = {
+                id,
+                label: data.label || '',
+                copyright: copyrights[0]?.text || '',
+                copyrights,
+            };
+            this.releaseInfoCache.set(id, releaseInfo);
 
             const tracks = (data.tracks || []).map((t) => {
                 return normalizeTracksTrack({
@@ -675,6 +747,9 @@ export class TracksStreamerAPI {
                     albumTitle: data.title,
                     releaseDate: data.releaseDate,
                     artwork: t.artwork || data.artwork,
+                    label: releaseInfo.label,
+                    copyright: releaseInfo.copyright,
+                    copyrights: releaseInfo.copyrights,
                 });
             });
 
@@ -726,8 +801,39 @@ export class TracksStreamerAPI {
             const eps = (data.singles || []).map(normalizeTracksRelease).filter(Boolean);
             const compilations = (data.compilations || []).map(normalizeTracksRelease).filter(Boolean);
 
+            // Release metadata (label/copyright) lets the client hide blocked
+            // labels even when a track response does not carry it itself.
+            const releaseInfoById = new Map();
+            for (const release of [...(data.albums || []), ...(data.singles || []), ...(data.compilations || [])]) {
+                const releaseId = String(release.releaseId || release.id || '');
+                if (!releaseId) continue;
+                const copyrights = Array.isArray(release.copyrights) ? release.copyrights : [];
+                releaseInfoById.set(releaseId, {
+                    label: release.label || '',
+                    copyright: copyrights[0]?.text || '',
+                    copyrights,
+                });
+            }
+
+            const withReleaseInfo = (track) => {
+                const releaseId = String(
+                    track.releaseId || track.album?.tracksReleaseId || track.album?.releaseId || ''
+                );
+                const info = releaseInfoById.get(releaseId);
+                if (!info) return track;
+                track.label = track.label || info.label;
+                track.copyright = track.copyright || info.copyright;
+                if (!track.copyrights?.length) track.copyrights = info.copyrights;
+                if (track.album) {
+                    track.album.label = track.album.label || info.label;
+                    track.album.copyright = track.album.copyright || info.copyright;
+                    if (!track.album.copyrights?.length) track.album.copyrights = info.copyrights;
+                }
+                return track;
+            };
+
             const rawTopTracks = data.topTracks || [];
-            let topTracks = rawTopTracks.map(normalizeTracksTrack).filter(Boolean);
+            let topTracks = rawTopTracks.map(normalizeTracksTrack).filter(Boolean).map(withReleaseInfo);
 
             // If topTracks was empty, extract up to 10 sample tracks from albums/singles
             if (topTracks.length === 0) {
@@ -748,7 +854,7 @@ export class TracksStreamerAPI {
                     }
                     if (sampleTracks.length >= 10) break;
                 }
-                topTracks = sampleTracks;
+                topTracks = sampleTracks.map(withReleaseInfo);
             }
 
             for (const track of topTracks) {

@@ -9,7 +9,12 @@ import {
     normalizeAppleArtist,
     normalizeAppleSearchResults,
 } from './apple-music-api.js';
-import { TracksStreamerAPI, tracksStreamerAPI, normalizeTracksSearchResults } from './tracks-api.js';
+import {
+    TRACKS_API_BASE_URL,
+    TracksStreamerAPI,
+    tracksStreamerAPI,
+    normalizeTracksSearchResults,
+} from './tracks-api.js';
 import { getCommunityPlaylist } from './community-playlists.js';
 
 /**
@@ -117,6 +122,13 @@ export class MusicAPI {
                     tracksResults.albums?.items?.length ||
                     tracksResults.artists?.items?.length)
             ) {
+                await Promise.all([
+                    this.enrichTracksWithReleaseInfo(
+                        this.applyReleaseInfoFromAlbums(tracksResults.tracks?.items, tracksResults.albums?.items),
+                        options
+                    ),
+                    this.enrichAlbumsWithReleaseInfo(tracksResults.albums?.items, options),
+                ]);
                 return this.cacheTracksResults(tracksResults);
             }
         } catch (error) {
@@ -160,6 +172,7 @@ export class MusicAPI {
         try {
             const result = await this.tracksStreamerAPI.searchTracks(query, options);
             if (result?.items && result.items.length > 0) {
+                await this.enrichTracksWithReleaseInfo(result.items, options);
                 this.cacheTracks(result.items);
                 return result;
             }
@@ -194,6 +207,7 @@ export class MusicAPI {
         try {
             const result = await this.tracksStreamerAPI.searchAlbums(query, options);
             if (result?.items && result.items.length > 0) {
+                await this.enrichAlbumsWithReleaseInfo(result.items, options);
                 for (const album of result.items) {
                     if (album.tracksReleaseId) this.tracksAlbumIds.add(String(album.tracksReleaseId));
                 }
@@ -370,8 +384,9 @@ export class MusicAPI {
             if (this.tracksEntityRequests.has(requestKey)) return this.tracksEntityRequests.get(requestKey);
             const request = this.tracksStreamerAPI
                 .getArtist(tracksId)
-                .then((artist) => {
+                .then(async (artist) => {
                     this.tracksArtistIds.add(String(tracksId));
+                    await this.enrichTracksWithReleaseInfo(artist.tracks);
                     this.tracksArtistCache.set(String(tracksId), artist);
                     if (artist.tracks) this.cacheTracks(artist.tracks);
                     for (const album of [...(artist.albums || []), ...(artist.eps || [])]) {
@@ -700,6 +715,133 @@ export class MusicAPI {
             this.tracksTrackCache.get(String(this.getTracksId(id, 'track'))) ||
             this.tracksTrackCache.get(String(this.getTracksId(id)))
         );
+    }
+
+    // Copies label/copyright from release results onto tracks that belong to
+    // them, so combined searches can avoid re-fetching the same release.
+    applyReleaseInfoFromAlbums(tracks, albums) {
+        if (!Array.isArray(tracks) || tracks.length === 0) return tracks;
+        if (!Array.isArray(albums) || albums.length === 0) return tracks;
+
+        const releases = new Map();
+        for (const album of albums) {
+            const releaseId = String(album?.tracksReleaseId || album?.releaseId || album?.id || '');
+            if (!releaseId || (!album.label && !album.copyright)) continue;
+            releases.set(releaseId, album);
+        }
+        if (releases.size === 0) return tracks;
+
+        for (const track of tracks) {
+            const release = releases.get(this.getTrackReleaseId(track));
+            if (!release) continue;
+            track.label = track.label || release.label || '';
+            track.copyright = track.copyright || release.copyright || '';
+            if (!track.copyrights?.length) track.copyrights = release.copyrights || [];
+            track.album = track.album || {};
+            track.album.label = track.album.label || release.label || '';
+            track.album.copyright = track.album.copyright || release.copyright || '';
+            if (!track.album.copyrights?.length) track.album.copyrights = release.copyrights || [];
+        }
+        return tracks;
+    }
+
+    getTrackReleaseId(track) {
+        const id =
+            track?.album?.tracksReleaseId ||
+            track?.album?.releaseId ||
+            track?.album?.id ||
+            track?.tracksReleaseId ||
+            track?.releaseId;
+        return id == null ? '' : String(id);
+    }
+
+    // Tracks returned by search do not include their release's label or
+    // copyright, so resolve those (cached per release) before callers apply
+    // content filters.
+    async enrichTracksWithReleaseInfo(tracks, options = {}) {
+        if (!Array.isArray(tracks) || tracks.length === 0) return tracks;
+
+        const pendingIds = new Set();
+        for (const track of tracks) {
+            if (!track || track.label || track.copyright) continue;
+            if (track.album?.label || track.album?.copyright) continue;
+            const releaseId = this.getTrackReleaseId(track);
+            if (releaseId) pendingIds.add(releaseId);
+        }
+        if (pendingIds.size === 0) return tracks;
+
+        const releaseIds = [...pendingIds];
+        const infos = new Map();
+        const concurrency = Math.max(1, Math.min(options.releaseInfoConcurrency || 4, releaseIds.length));
+        let cursor = 0;
+
+        const worker = async () => {
+            while (cursor < releaseIds.length) {
+                const releaseId = releaseIds[cursor++];
+                try {
+                    const info = await this.tracksStreamerAPI.getReleaseInfo(releaseId, { signal: options.signal });
+                    if (info) infos.set(releaseId, info);
+                } catch (error) {
+                    if (error.name === 'AbortError') throw error;
+                }
+            }
+        };
+
+        await Promise.all(Array.from({ length: concurrency }, () => worker()));
+
+        for (const track of tracks) {
+            const info = infos.get(this.getTrackReleaseId(track));
+            if (!info) continue;
+            track.label = track.label || info.label || '';
+            track.copyright = track.copyright || info.copyright || '';
+            if (!track.copyrights?.length) track.copyrights = info.copyrights || [];
+            track.album = track.album || {};
+            track.album.label = track.album.label || info.label || '';
+            track.album.copyright = track.album.copyright || info.copyright || '';
+            if (!track.album.copyrights?.length) track.album.copyrights = info.copyrights || [];
+        }
+        return tracks;
+    }
+
+    async enrichAlbumsWithReleaseInfo(albums, options = {}) {
+        if (!Array.isArray(albums) || albums.length === 0) return albums;
+
+        const pendingIds = new Set();
+        for (const album of albums) {
+            if (!album || album.copyright || album.label) continue;
+            const releaseId = album.tracksReleaseId || album.releaseId || album.id;
+            if (releaseId) pendingIds.add(String(releaseId));
+        }
+        if (pendingIds.size === 0) return albums;
+
+        const releaseIds = [...pendingIds];
+        const infos = new Map();
+        const concurrency = Math.max(1, Math.min(options.releaseInfoConcurrency || 4, releaseIds.length));
+        let cursor = 0;
+
+        const worker = async () => {
+            while (cursor < releaseIds.length) {
+                const releaseId = releaseIds[cursor++];
+                try {
+                    const info = await this.tracksStreamerAPI.getReleaseInfo(releaseId, { signal: options.signal });
+                    if (info) infos.set(releaseId, info);
+                } catch (error) {
+                    if (error.name === 'AbortError') throw error;
+                }
+            }
+        };
+
+        await Promise.all(Array.from({ length: concurrency }, () => worker()));
+
+        for (const album of albums) {
+            const releaseId = String(album.tracksReleaseId || album.releaseId || album.id || '');
+            const info = infos.get(releaseId);
+            if (!info) continue;
+            album.label = album.label || info.label || '';
+            album.copyright = album.copyright || info.copyright || '';
+            if (!album.copyrights?.length) album.copyrights = info.copyrights || [];
+        }
+        return albums;
     }
 
     cacheTracksResults(results) {

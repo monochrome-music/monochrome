@@ -53,12 +53,10 @@ import {
     createTrackFromSong,
 } from './tracker.js';
 
-let _isBlockedCopyright = (_c) => false;
 let _isBlockedTrackerProject = (_s, _p) => false;
 let _isBlockedTrackerTrack = (_t) => false;
 import('./content-filter.ts')
     .then((m) => {
-        _isBlockedCopyright = m.isBlockedCopyright;
         _isBlockedTrackerProject = m.isBlockedTrackerProject;
         _isBlockedTrackerTrack = m.isBlockedTrackerTrack;
     })
@@ -726,19 +724,9 @@ export class UIRenderer {
             return `<video src="${videoCoverUrl}" poster="${imageUrl}" class="${className}" alt="${alt}" preload="metadata" playsinline muted></video>`;
         }
 
-        if (
-            isEditorsPick &&
-            cover &&
-            typeof cover === 'string' &&
-            !cover.startsWith('http') &&
-            !cover.startsWith('blob:') &&
-            !cover.startsWith('assets/')
-        ) {
-            const formattedId = String(cover).replace(/-/g, '/');
-            const tidalUrl = `https://resources.tidal.com/images/${formattedId}/320x320.jpg`;
-            const wsrvUrl = `https://wsrv.nl/?url=${encodeURIComponent(tidalUrl)}&w=250&h=250&output=webp`;
+        if (isEditorsPick && cover && typeof cover === 'string' && !cover.startsWith('http')) {
             const fetchPriorityAttr = loading === 'eager' ? ' fetchpriority="high"' : '';
-            return `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${wsrvUrl}" class="${className}" alt="${alt}" loading="${loading}"${fetchPriorityAttr} onerror="this.src='images/monochrome_logo.svg';this.onerror=null;">`;
+            return `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="images/monochrome_logo.svg" class="${className}" alt="${alt}" loading="${loading}"${fetchPriorityAttr}>`;
         }
 
         const loadingAttr = loading && loading !== 'eager' ? ` loading="${loading}"` : '';
@@ -4988,7 +4976,7 @@ export class UIRenderer {
         const blocked = new Set();
         const allowed = new Set();
         for (const track of tracks || []) {
-            const target = _isBlockedCopyright(track?.copyright) ? blocked : allowed;
+            const target = contentBlockingSettings.shouldHideTrack(track) ? blocked : allowed;
             if (track?.artist?.id != null) target.add(String(track.artist.id));
             for (const artist of track?.artists || []) {
                 if (artist?.id != null) target.add(String(artist.id));
@@ -5078,9 +5066,9 @@ export class UIRenderer {
             const { blocked: blockedArtistIds, allowed: allowedArtistIds } =
                 this._collectLabelBlockedArtistIds(finalTracks);
 
-            finalTracks = finalTracks.filter((t) => !_isBlockedCopyright(t.copyright));
-            finalVideos = finalVideos.filter((t) => !_isBlockedCopyright(t.copyright));
-            finalAlbums = finalAlbums.filter((t) => !_isBlockedCopyright(t.copyright));
+            finalTracks = contentBlockingSettings.filterTracks(finalTracks);
+            finalVideos = contentBlockingSettings.filterTracks(finalVideos);
+            finalAlbums = contentBlockingSettings.filterAlbums(finalAlbums);
             finalArtists = this._filterArtistsByLabel(finalArtists, blockedArtistIds, allowedArtistIds);
 
             this._searchState = {
@@ -5137,7 +5125,7 @@ export class UIRenderer {
                             true
                         );
                         const result = await this.api.searchTracks(state.query, fetchOptions);
-                        state.tracks = (result.items || []).filter((t) => !_isBlockedCopyright(t.copyright));
+                        state.tracks = contentBlockingSettings.filterTracks(result.items || []);
                     }
                     await this._renderSearchTracks(state);
                     break;
@@ -5149,7 +5137,7 @@ export class UIRenderer {
                             false
                         );
                         const result = await this.api.searchAlbums(state.query, fetchOptions);
-                        let albums = (result.items || []).filter((a) => !_isBlockedCopyright(a.copyright));
+                        let albums = contentBlockingSettings.filterAlbums(result.items || []);
                         if (albums.length === 0 && state.tracks?.length > 0) {
                             const albumMap = new Map();
                             state.tracks.forEach((track) => {
@@ -5258,7 +5246,7 @@ export class UIRenderer {
         if (
             !state.artistsEnriched &&
             state.artists.length &&
-            !state.artists.some((artist) => artist.provider === 'apple')
+            !state.artists.some((artist) => artist.provider === 'apple' || artist.provider === 'tracks')
         ) {
             try {
                 state.artists = await this.api.tidalAPI.enrichArtistsWithPicture(state.artists);
@@ -5484,8 +5472,8 @@ export class UIRenderer {
             this.currentAlbumId = albumId;
 
             if (
-                _isBlockedCopyright(album.copyright) ||
-                (tracks.length > 0 && tracks.every((track) => _isBlockedCopyright(track.copyright)))
+                contentBlockingSettings.shouldHideAlbum(album) ||
+                (tracks.length > 0 && tracks.every((track) => contentBlockingSettings.shouldHideTrack(track)))
             ) {
                 imageEl.src = '';
                 imageEl.style.backgroundColor = 'transparent';
@@ -6796,9 +6784,9 @@ export class UIRenderer {
                 }
             });
 
-            artist.tracks = artist.tracks.filter((t) => !_isBlockedCopyright(t.copyright));
-            artist.albums = artist.albums.filter((t) => !_isBlockedCopyright(t.copyright));
-            if (artist.eps) artist.eps = artist.eps.filter((t) => !_isBlockedCopyright(t.copyright));
+            artist.tracks = contentBlockingSettings.filterTracks(artist.tracks);
+            artist.albums = contentBlockingSettings.filterAlbums(artist.albums);
+            if (artist.eps) artist.eps = contentBlockingSettings.filterAlbums(artist.eps);
 
             await this.renderListWithTracks(tracksContainer, artist.tracks, true);
 
@@ -7797,7 +7785,7 @@ export class UIRenderer {
             track = await this.api.getTrackMetadata(trackId);
             this.currentTrackPageId = track.id;
 
-            if (_isBlockedCopyright(track.copyright)) {
+            if (contentBlockingSettings.shouldHideTrack(track)) {
                 document.getElementById('page-track').innerHTML =
                     '<p style="padding: 2rem; color: var(--muted-foreground);">This content is unavailable due to a DMCA notice.</p>';
                 return;

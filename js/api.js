@@ -22,7 +22,7 @@ import {
 import { APICache } from './cache.js';
 import { DashDownloader } from './dash-downloader.ts';
 import { HlsDownloader } from './hls-downloader.js';
-import { getProxyUrl, wrapTidalUrl } from './proxy-utils.js';
+import { getProxyUrl } from './proxy-utils.js';
 import { loadFfmpeg, FfmpegError, ffmpeg } from './ffmpeg.js';
 import { triggerDownload, applyAudioPostProcessing } from './download-utils.ts';
 import { isCustomFormat } from './ffmpegFormats.ts';
@@ -30,7 +30,6 @@ import { DownloadProgress } from './progressEvents.js';
 import { resolveDownloadTotalBytes } from './downloadProgressUtils.js';
 import { readableStreamIterator } from './readableStreamIterator.js';
 import { tracksStreamerAPI } from './tracks-api.js';
-import { HiFiClient, TidalResponse } from './HiFi.ts';
 import { canBrowserStreamAtmosQuality } from './platform-detection.js';
 import {
     TrackAlbum,
@@ -138,7 +137,6 @@ export class LosslessAPI {
 
     async fetchWithRetry(relativePath, options = {}) {
         const type = options.type || 'api';
-        const isSearchRequest = relativePath.startsWith('/search/');
         const getInstances = async (forceRefresh = false) => {
             if (forceRefresh && this.settings && typeof this.settings.refreshInstances === 'function') {
                 try {
@@ -194,12 +192,11 @@ export class LosslessAPI {
                 const instance = instances[instanceIndex % instances.length];
                 const baseUrl = typeof instance === 'string' ? instance : instance.url;
 
-                const isTidal = baseUrl.includes('api.tidal.com') || baseUrl.includes('openapi.tidal.com');
                 const targetUrl = baseUrl.endsWith('/')
                     ? `${baseUrl}${relativePath.substring(1)}`
                     : `${baseUrl}${relativePath}`;
 
-                const url = isTidal ? wrapTidalUrl(targetUrl) : targetUrl;
+                const url = targetUrl;
 
                 try {
                     const response = await fetch(url, { signal: options.signal });
@@ -262,47 +259,13 @@ export class LosslessAPI {
             return response;
         }
 
-        const shouldTryNative =
-            type !== 'streaming' || relativePath.startsWith('/trackManifests') || relativePath.startsWith('/track');
-        let nativeError = null;
-
-        if (shouldTryNative) {
-            try {
-                if (import.meta.env.DEV) {
-                    console.log(relativePath);
-                }
-
-                // HiFiClient.query fans out across the native TIDAL endpoints used by the route
-                // implementation, including api.tidal.com and openapi.tidal.com where applicable.
-                return await HiFiClient.instance.query(relativePath);
-            } catch (err) {
-                if (options.directOnly) {
-                    throw err;
-                }
-
-                nativeError = err;
-
-                if (import.meta.env.DEV && isSearchRequest) {
-                    console.warn(
-                        `[search] native TIDAL query failed for ${relativePath}, trying HiFi worker instances`,
-                        err
-                    );
-                } else {
-                    console.warn(
-                        `Native TIDAL query failed for ${relativePath}. Falling back to configured HiFi API instances...`,
-                        err
-                    );
-                }
-            }
-        }
+        const isStreamingRequest = type === 'streaming';
+        const isUserInstancesOnly = !!options.userInstancesOnly;
 
         try {
             return await tryInstances(await getInstances(false));
         } catch (error) {
-            if (nativeError && (type === 'streaming' || options.userInstancesOnly)) {
-                throw nativeError;
-            }
-            if (type === 'streaming' || options.userInstancesOnly) {
+            if (isStreamingRequest || isUserInstancesOnly) {
                 throw error;
             }
         }
@@ -310,11 +273,10 @@ export class LosslessAPI {
         try {
             return await tryInstances(await getInstances(true));
         } catch (error) {
-            // GRRRRR T YOU PISS ME OFFFF
-            if (nativeError && /^No (user )?API instances configured/.test(error?.message || '')) {
+            if (/^No (user )?API instances configured/.test(error?.message || '')) {
                 throw new Error(
                     "This is an error on the DSPs end :( their v1 API is down, and sadly we're unable to fix it on our side. It should resolve itself after some time, however.",
-                    { cause: nativeError }
+                    { cause: error }
                 );
             }
             throw error;
@@ -776,9 +738,7 @@ export class LosslessAPI {
                 items: enrichedTracks,
             };
 
-            if (!(response instanceof TidalResponse)) {
-                await this.cache.set('search_tracks', query, result);
-            }
+            await this.cache.set('search_tracks', query, result);
             return result;
         } catch (error) {
             if (error.name === 'AbortError') throw error;
@@ -806,9 +766,7 @@ export class LosslessAPI {
                 items: enrichedTracks,
             };
 
-            if (!(response instanceof TidalResponse)) {
-                await this.cache.set('search_tracks', cacheKey, result);
-            }
+            await this.cache.set('search_tracks', cacheKey, result);
             return result;
         } catch (error) {
             if (error.name === 'AbortError') throw error;
@@ -832,9 +790,7 @@ export class LosslessAPI {
                 items: enrichedArtists,
             };
 
-            if (!(response instanceof TidalResponse)) {
-                await this.cache.set('search_artists', query, result);
-            }
+            await this.cache.set('search_artists', query, result);
             return result;
         } catch (error) {
             if (error.name === 'AbortError') throw error;
@@ -857,9 +813,7 @@ export class LosslessAPI {
                 items: this.deduplicateAlbums(preparedItems),
             };
 
-            if (!(response instanceof TidalResponse)) {
-                await this.cache.set('search_albums', query, result);
-            }
+            await this.cache.set('search_albums', query, result);
             return result;
         } catch (error) {
             if (error.name === 'AbortError') throw error;
@@ -881,9 +835,7 @@ export class LosslessAPI {
                 items: normalized.items.map((p) => this.preparePlaylist(p)),
             };
 
-            if (!(response instanceof TidalResponse)) {
-                await this.cache.set('search_playlists', query, result);
-            }
+            await this.cache.set('search_playlists', query, result);
             return result;
         } catch (error) {
             if (error.name === 'AbortError') throw error;
@@ -907,9 +859,7 @@ export class LosslessAPI {
                 items: normalized.items.map((v) => this.prepareVideo(v)),
             };
 
-            if (!(response instanceof TidalResponse)) {
-                await this.cache.set('search_videos', query, result);
-            }
+            await this.cache.set('search_videos', query, result);
             return result;
         } catch (error) {
             if (error.name === 'AbortError') throw error;
@@ -935,9 +885,7 @@ export class LosslessAPI {
             originalTrackUrl: data.OriginalTrackUrl || null,
         };
 
-        if (!(response instanceof TidalResponse)) {
-            await this.cache.set('video', id, result);
-        }
+        await this.cache.set('video', id, result);
         return result;
     }
 
@@ -1081,9 +1029,7 @@ export class LosslessAPI {
 
         const result = { album, tracks };
 
-        if (!(response instanceof TidalResponse)) {
-            await this.cache.set('album', id, result);
-        }
+        await this.cache.set('album', id, result);
         return result;
     }
 
@@ -1201,9 +1147,7 @@ export class LosslessAPI {
 
         const result = { playlist, tracks };
 
-        if (!(response instanceof TidalResponse)) {
-            await this.cache.set('playlist', id, result);
-        }
+        await this.cache.set('playlist', id, result);
         return result;
     }
 
@@ -1245,9 +1189,7 @@ export class LosslessAPI {
         };
 
         const result = { mix, tracks };
-        if (!(response instanceof TidalResponse)) {
-            await this.cache.set('mix', id, result);
-        }
+        await this.cache.set('mix', id, result);
         return result;
     }
 
@@ -1421,9 +1363,7 @@ export class LosslessAPI {
 
         const result = { ...artist, albums, eps, tracks, videos };
 
-        if (!(primaryResponse instanceof TidalResponse)) {
-            await this.cache.set('artist', cacheKey, result);
-        }
+        await this.cache.set('artist', cacheKey, result);
         return result;
     }
 
@@ -1500,9 +1440,7 @@ export class LosslessAPI {
                 hasMore,
             };
 
-            if (!(response instanceof TidalResponse)) {
-                await this.cache.set('artist', cacheKey, result);
-            }
+            await this.cache.set('artist', cacheKey, result);
             return result;
         } catch (e) {
             console.warn('Failed to fetch artist top tracks:', e);
@@ -1526,9 +1464,7 @@ export class LosslessAPI {
 
             const result = items.map((artist) => this.prepareArtist(artist));
 
-            if (!(response instanceof TidalResponse)) {
-                await this.cache.set('similar_artists', artistId, result);
-            }
+            await this.cache.set('similar_artists', artistId, result);
             return result;
         } catch (e) {
             console.warn('Failed to fetch similar artists:', e);
@@ -1551,9 +1487,7 @@ export class LosslessAPI {
                         text: data.text,
                         source: data.source || 'Tidal',
                     };
-                    if (!(response instanceof TidalResponse)) {
-                        await this.cache.set('artist', cacheKey, bio);
-                    }
+                    await this.cache.set('artist', cacheKey, bio);
                     return bio;
                 }
             }
@@ -1578,9 +1512,7 @@ export class LosslessAPI {
 
             const result = items.map((album) => this.prepareAlbum(album));
 
-            if (!(response instanceof TidalResponse)) {
-                await this.cache.set('similar_albums', albumId, result);
-            }
+            await this.cache.set('similar_albums', albumId, result);
             return result;
         } catch (e) {
             console.warn('Failed to fetch similar albums:', e);
@@ -1784,49 +1716,10 @@ export class LosslessAPI {
         const cached = await this.cache.get('recommendations', id);
         if (cached) return cached;
 
-        try {
-            const token = await HiFiClient.instance?.fetchToken?.().catch(() => null);
-            const headers = token ? { Authorization: `Bearer ${token}` } : {};
-
-            const mixUrl = wrapTidalUrl(
-                `https://tidal.com/v1/tracks/${id}/mix?countryCode=US&locale=en_US&deviceType=BROWSER`
-            );
-            const mixResponse = await fetch(mixUrl, { headers });
-            if (!mixResponse.ok) {
-                throw new Error(`Failed to fetch track mix: HTTP ${mixResponse.status}`);
-            }
-            const mixJson = await mixResponse.json();
-            const mixId = mixJson.id || mixJson.data?.id;
-            if (!mixId) return [];
-
-            const itemsUrl = wrapTidalUrl(
-                `https://tidal.com/v1/mixes/${mixId}/items?countryCode=US&locale=en_US&deviceType=BROWSER`
-            );
-            const itemsResponse = await fetch(itemsUrl, { headers });
-            if (!itemsResponse.ok) {
-                throw new Error(`Failed to fetch mix items: HTTP ${itemsResponse.status}`);
-            }
-            const itemsJson = await itemsResponse.json();
-            let rawItems = itemsJson.items || itemsJson.data?.items || [];
-
-            if (rawItems.length > 0) {
-                const firstTrack = rawItems[0]?.item || rawItems[0]?.track || rawItems[0];
-                if (firstTrack && String(firstTrack.id) === String(id)) {
-                    rawItems = rawItems.slice(1);
-                }
-            }
-
-            const tracks = rawItems
-                .map((entry) => entry.item || entry.track || entry)
-                .filter((item) => item && (item.id || item.title))
-                .map((item) => this.prepareTrack(item));
-
-            await this.cache.set('recommendations', id, tracks);
-            return tracks;
-        } catch (error) {
-            console.error('Failed to fetch recommendations via track mix API:', error);
-            return [];
-        }
+        // Track radio used to come from TIDAL's mix endpoints. The configured
+        // catalog instances do not expose an equivalent route, so let callers
+        // fall back to their own recommendation logic.
+        return [];
     }
 
     async getTrackFromDevMode(id, quality = 'LOSSLESS') {
@@ -1891,9 +1784,7 @@ export class LosslessAPI {
             result = this.parseTrackLookup([{ id: Number(id), duration: 0 }, playbackInfo]);
         }
 
-        if (!(response instanceof TidalResponse)) {
-            await this.cache.set('track', cacheKey, result);
-        }
+        await this.cache.set('track', cacheKey, result);
         return result;
     }
 
@@ -2886,9 +2777,7 @@ export class LosslessAPI {
             throw new Error(`Could not resolve video stream URL for ID: ${id}`);
         }
 
-        if (!(lookup instanceof TidalResponse)) {
-            this.streamCache.set(cacheKey, streamUrl);
-        }
+        this.streamCache.set(cacheKey, streamUrl);
         return streamUrl;
     }
 
@@ -3302,8 +3191,9 @@ export class LosslessAPI {
             return id;
         }
 
-        const formattedId = String(id).replace(/-/g, '/');
-        return `https://resources.tidal.com/images/${formattedId}/${size}x${size}.jpg`;
+        // Bare IDs are TIDAL image references; catalog responses always provide
+        // full artwork URLs, so do not reach out to TIDAL for legacy IDs.
+        return 'images/monochrome_logo.svg';
     }
 
     getCoverSrcset(id) {
@@ -3314,9 +3204,7 @@ export class LosslessAPI {
             return '';
         }
 
-        const formattedId = String(id).replace(/-/g, '/');
-        const baseUrl = `https://resources.tidal.com/images/${formattedId}`;
-        return `${baseUrl}/160x160.jpg 160w, ${baseUrl}/320x320.jpg 320w, ${baseUrl}/640x640.jpg 640w`;
+        return '';
     }
 
     getArtistPictureUrl(id, size = '320') {
@@ -3328,8 +3216,7 @@ export class LosslessAPI {
             return id;
         }
 
-        const formattedId = String(id).replace(/-/g, '/');
-        return `https://resources.tidal.com/images/${formattedId}/${size}x${size}.jpg`;
+        return 'images/monochrome_logo.svg';
     }
 
     getArtistPictureSrcset(id) {
@@ -3337,9 +3224,7 @@ export class LosslessAPI {
             return '';
         }
 
-        const formattedId = String(id).replace(/-/g, '/');
-        const baseUrl = `https://resources.tidal.com/images/${formattedId}`;
-        return `${baseUrl}/160x160.jpg 160w, ${baseUrl}/320x320.jpg 320w, ${baseUrl}/640x640.jpg 640w`;
+        return '';
     }
 
     getVideoCoverUrl(imageId, size = '1280') {
@@ -3354,8 +3239,7 @@ export class LosslessAPI {
             return imageId;
         }
 
-        const formattedId = String(imageId).replace(/-/g, '/');
-        return `https://resources.tidal.com/images/${formattedId}/${size}x720.jpg`;
+        return null;
     }
 
     async clearCache() {
