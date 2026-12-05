@@ -53,12 +53,10 @@ import {
     createTrackFromSong,
 } from './tracker.js';
 
-let _isBlockedLabel = (_l) => false;
 let _isBlockedTrackerProject = (_s, _p) => false;
 let _isBlockedTrackerTrack = (_t) => false;
 import('./content-filter.ts')
     .then((m) => {
-        _isBlockedLabel = m.isBlockedLabel;
         _isBlockedTrackerProject = m.isBlockedTrackerProject;
         _isBlockedTrackerTrack = m.isBlockedTrackerTrack;
     })
@@ -4976,28 +4974,6 @@ export class UIRenderer {
         }
     }
 
-    _collectLabelBlockedArtistIds(tracks) {
-        const blocked = new Set();
-        const allowed = new Set();
-        for (const track of tracks || []) {
-            const target = contentBlockingSettings.shouldHideTrack(track) ? blocked : allowed;
-            if (track?.artist?.id != null) target.add(String(track.artist.id));
-            for (const artist of track?.artists || []) {
-                if (artist?.id != null) target.add(String(artist.id));
-            }
-        }
-        return { blocked, allowed };
-    }
-
-    _filterArtistsByLabel(artists, blockedArtistIds, allowedArtistIds) {
-        return (artists || []).filter((artist) => {
-            // Drop label profiles that surface as artists (e.g. Global Records).
-            if (_isBlockedLabel(artist?.name)) return false;
-            if (!blockedArtistIds?.size) return true;
-            return !blockedArtistIds.has(String(artist?.id)) || allowedArtistIds?.has(String(artist?.id));
-        });
-    }
-
     async renderSearchPage(query) {
         await this.showPage('search');
         document.getElementById('search-results-title').textContent = `Search Results for "${query}"`;
@@ -5069,13 +5045,9 @@ export class UIRenderer {
                 finalAlbums = Array.from(albumMap.values());
             }
 
-            const { blocked: blockedArtistIds, allowed: allowedArtistIds } =
-                this._collectLabelBlockedArtistIds(finalTracks);
-
             finalTracks = contentBlockingSettings.filterTracks(finalTracks);
             finalVideos = contentBlockingSettings.filterTracks(finalVideos);
             finalAlbums = contentBlockingSettings.filterAlbums(finalAlbums);
-            finalArtists = this._filterArtistsByLabel(finalArtists, blockedArtistIds, allowedArtistIds);
 
             this._searchState = {
                 query,
@@ -5084,8 +5056,6 @@ export class UIRenderer {
                 artists: finalArtists,
                 albums: finalAlbums,
                 playlists: finalPlaylists,
-                blockedArtistIds,
-                allowedArtistIds,
                 artistsEnriched: false,
                 rendered: {},
             };
@@ -5182,7 +5152,6 @@ export class UIRenderer {
                             });
                             artists = Array.from(artistMap.values());
                         }
-                        artists = this._filterArtistsByLabel(artists, state.blockedArtistIds, state.allowedArtistIds);
                         state.artists = artists;
                     }
                     await this._renderSearchArtists(state);
@@ -6551,11 +6520,6 @@ export class UIRenderer {
             tracksContainer.innerHTML = albumsContainer.innerHTML = createPlaceholder(
                 `Could not load artist details. ${error.message}`
             );
-            return;
-        }
-
-        if (contentBlockingSettings?.isHardcodedBlockedArtistCatalog(artist)) {
-            this._blankArtistPage();
             return;
         }
 

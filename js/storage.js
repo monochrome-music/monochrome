@@ -3637,22 +3637,6 @@ export const contentBlockingSettings = {
         return false;
     },
 
-    // Artist objects expose their releases, so we can detect an artist whose
-    // entire catalog belongs to a hardcoded-blocked label (e.g. Global Records).
-    isHardcodedBlockedArtistCatalog(artist) {
-        if (!artist) return false;
-        const tracks = artist.tracks || [];
-        const albums = [...(artist.albums || []), ...(artist.eps || [])].filter(Boolean);
-        if (tracks.length === 0 && albums.length === 0) return false;
-
-        const trackBlocked = (track) => isBlockedMetadata(track) || isBlockedMetadata(track?.album);
-        const albumBlocked = (album) =>
-            isBlockedMetadata(album) ||
-            (Array.isArray(album?.tracks) && album.tracks.length > 0 && album.tracks.every(trackBlocked));
-
-        return tracks.every(trackBlocked) && albums.every(albumBlocked);
-    },
-
     // Filter arrays
     filterTracks(tracks) {
         return tracks.filter((t) => !this.shouldHideTrack(t));

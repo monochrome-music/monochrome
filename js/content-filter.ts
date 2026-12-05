@@ -10,11 +10,10 @@ const _cr = [
     'Z2xvYmFsIHJlY29yZHM=',
 ].map(atob);
 
-// Labels (and imprints distributed by them) that must never be surfaced.
+// Labels that must never be surfaced.
 // Keep the base64 encoding in sync with the blocklist above.
 const _bl = [
     'Z2xvYmFsIHJlY29yZHM=', // global records
-    'a2hr', // khk (Killa Fonic's imprint, distributed by Global Records)
 ].map(atob);
 
 type CopyrightLike = string | { text?: string } | null | undefined;
