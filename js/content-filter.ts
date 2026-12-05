@@ -7,6 +7,7 @@ const _cr = [
     'ZXNzZWw=',
     'emluZGFnaQ==',
     'ZWQgc2hlZXJhbg==',
+    'Z2xvYmFsIHJlY29yZHM=',
 ].map(atob);
 
 export const isBlockedCopyright = (c: string | { text?: string } | null | undefined): boolean => {

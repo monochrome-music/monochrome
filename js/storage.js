@@ -2,6 +2,7 @@
 
 import { SVG_RIGHT_ARROW } from './icons';
 import { isIos, isSafari } from './platform-detection.js';
+import { isBlockedCopyright } from './content-filter.ts';
 
 export const apiSettings = {
     STORAGE_KEY: 'monochrome-api-instances-v9',
@@ -3587,6 +3588,7 @@ export const contentBlockingSettings = {
     // Check if track should be hidden (blocked track or by blocked artist)
     shouldHideTrack(track) {
         if (!track) return true;
+        if (isBlockedCopyright(track.copyright)) return true;
         if (this.isTrackBlocked(track.id)) return true;
         if (track.artist?.id && this.isArtistBlocked(track.artist.id)) return true;
         if (track.artists?.some((a) => this.isArtistBlocked(a.id))) return true;
@@ -3597,6 +3599,7 @@ export const contentBlockingSettings = {
     // Check if album should be hidden
     shouldHideAlbum(album) {
         if (!album) return true;
+        if (isBlockedCopyright(album.copyright)) return true;
         if (this.isAlbumBlocked(album.id)) return true;
         if (album.artist?.id && this.isArtistBlocked(album.artist.id)) return true;
         if (album.artists?.some((a) => this.isArtistBlocked(a.id))) return true;
@@ -3618,6 +3621,7 @@ export const contentBlockingSettings = {
 
     isHardcodedBlockedTrack(track) {
         if (!track) return false;
+        if (isBlockedCopyright(track.copyright)) return true;
         if (track.artist?.id && this.isHardcodedBlockedArtist(track.artist.id)) return true;
         if (track.artists?.some((a) => this.isHardcodedBlockedArtist(a.id))) return true;
         return false;
@@ -3625,9 +3629,26 @@ export const contentBlockingSettings = {
 
     isHardcodedBlockedAlbum(album) {
         if (!album) return false;
+        if (isBlockedCopyright(album.copyright)) return true;
         if (album.artist?.id && this.isHardcodedBlockedArtist(album.artist.id)) return true;
         if (album.artists?.some((a) => this.isHardcodedBlockedArtist(a.id))) return true;
         return false;
+    },
+
+    // Artist objects expose their releases, so we can detect an artist whose
+    // entire catalog belongs to a hardcoded-blocked label (e.g. Global Records).
+    isHardcodedBlockedArtistCatalog(artist) {
+        if (!artist) return false;
+        const tracks = artist.tracks || [];
+        const albums = [...(artist.albums || []), ...(artist.eps || [])].filter(Boolean);
+        if (tracks.length === 0 && albums.length === 0) return false;
+
+        const trackBlocked = (track) => !!track?.copyright && isBlockedCopyright(track.copyright);
+        const albumBlocked = (album) =>
+            (!!album?.copyright && isBlockedCopyright(album.copyright)) ||
+            (Array.isArray(album?.tracks) && album.tracks.length > 0 && album.tracks.every(trackBlocked));
+
+        return tracks.every(trackBlocked) && albums.every(albumBlocked);
     },
 
     // Filter arrays

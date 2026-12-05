@@ -4984,6 +4984,26 @@ export class UIRenderer {
         }
     }
 
+    _collectLabelBlockedArtistIds(tracks) {
+        const blocked = new Set();
+        const allowed = new Set();
+        for (const track of tracks || []) {
+            const target = _isBlockedCopyright(track?.copyright) ? blocked : allowed;
+            if (track?.artist?.id != null) target.add(String(track.artist.id));
+            for (const artist of track?.artists || []) {
+                if (artist?.id != null) target.add(String(artist.id));
+            }
+        }
+        return { blocked, allowed };
+    }
+
+    _filterArtistsByLabel(artists, blockedArtistIds, allowedArtistIds) {
+        if (!blockedArtistIds?.size) return artists;
+        return artists.filter(
+            (artist) => !blockedArtistIds.has(String(artist?.id)) || allowedArtistIds?.has(String(artist?.id))
+        );
+    }
+
     async renderSearchPage(query) {
         await this.showPage('search');
         document.getElementById('search-results-title').textContent = `Search Results for "${query}"`;
@@ -5055,9 +5075,13 @@ export class UIRenderer {
                 finalAlbums = Array.from(albumMap.values());
             }
 
+            const { blocked: blockedArtistIds, allowed: allowedArtistIds } =
+                this._collectLabelBlockedArtistIds(finalTracks);
+
             finalTracks = finalTracks.filter((t) => !_isBlockedCopyright(t.copyright));
             finalVideos = finalVideos.filter((t) => !_isBlockedCopyright(t.copyright));
             finalAlbums = finalAlbums.filter((t) => !_isBlockedCopyright(t.copyright));
+            finalArtists = this._filterArtistsByLabel(finalArtists, blockedArtistIds, allowedArtistIds);
 
             this._searchState = {
                 query,
@@ -5066,6 +5090,8 @@ export class UIRenderer {
                 artists: finalArtists,
                 albums: finalAlbums,
                 playlists: finalPlaylists,
+                blockedArtistIds,
+                allowedArtistIds,
                 artistsEnriched: false,
                 rendered: {},
             };
@@ -5162,6 +5188,11 @@ export class UIRenderer {
                             });
                             artists = Array.from(artistMap.values());
                         }
+                        artists = this._filterArtistsByLabel(
+                            artists,
+                            state.blockedArtistIds,
+                            state.allowedArtistIds
+                        );
                         state.artists = artists;
                     }
                     await this._renderSearchArtists(state);
@@ -5456,7 +5487,10 @@ export class UIRenderer {
             const { album, tracks } = await this.api.getAlbum(albumId, provider);
             this.currentAlbumId = albumId;
 
-            if (_isBlockedCopyright(album.copyright)) {
+            if (
+                _isBlockedCopyright(album.copyright) ||
+                (tracks.length > 0 && tracks.every((track) => _isBlockedCopyright(track.copyright)))
+            ) {
                 imageEl.src = '';
                 imageEl.style.backgroundColor = 'transparent';
                 titleEl.textContent = '';
@@ -6427,34 +6461,38 @@ export class UIRenderer {
         }
     }
 
+    _blankArtistPage() {
+        const nameEl = document.getElementById('artist-detail-name');
+        const metaEl = document.getElementById('artist-detail-meta');
+        const imageEl = document.getElementById('artist-detail-image');
+        if (nameEl) nameEl.textContent = '';
+        if (metaEl) metaEl.textContent = '';
+        if (imageEl) {
+            imageEl.src = '';
+            imageEl.style.backgroundColor = 'var(--muted)';
+        }
+        [
+            'artist-detail-bio',
+            'artist-detail-tracks',
+            'artist-detail-albums',
+            'artist-detail-eps',
+            'artist-detail-similar',
+            'artist-detail-in-library',
+        ].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = '';
+        });
+        ['artist-section-eps', 'artist-section-similar', 'artist-section-in-library'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        });
+    }
+
     async renderArtistPage(artistId, provider = null) {
         if (contentBlockingSettings?.isHardcodedBlockedArtist(artistId)) {
             await this.showPage('artist');
             this.currentArtistId = artistId;
-            const nameEl = document.getElementById('artist-detail-name');
-            const metaEl = document.getElementById('artist-detail-meta');
-            const imageEl = document.getElementById('artist-detail-image');
-            if (nameEl) nameEl.textContent = '';
-            if (metaEl) metaEl.textContent = '';
-            if (imageEl) {
-                imageEl.src = '';
-                imageEl.style.backgroundColor = 'var(--muted)';
-            }
-            [
-                'artist-detail-bio',
-                'artist-detail-tracks',
-                'artist-detail-albums',
-                'artist-detail-eps',
-                'artist-detail-similar',
-                'artist-detail-in-library',
-            ].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) el.innerHTML = '';
-            });
-            ['artist-section-eps', 'artist-section-similar', 'artist-section-in-library'].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) el.style.display = 'none';
-            });
+            this._blankArtistPage();
             return;
         }
         await this.showPage('artist');
@@ -6523,6 +6561,11 @@ export class UIRenderer {
             tracksContainer.innerHTML = albumsContainer.innerHTML = createPlaceholder(
                 `Could not load artist details. ${error.message}`
             );
+            return;
+        }
+
+        if (contentBlockingSettings?.isHardcodedBlockedArtistCatalog(artist)) {
+            this._blankArtistPage();
             return;
         }
 
