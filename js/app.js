@@ -2405,10 +2405,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }, 200);
 
     const handleExternalLink = (query) => {
-        const isExternalLink =
-            query.includes('monochrome.tf/') ||
-            query.includes('monochrome.samidy.com/') ||
-            query.includes('tidal.com/');
+        const isExternalLink = query.includes('monochrome.tf/') || query.includes('monochrome.samidy.com/');
 
         if (isExternalLink) {
             const url = query.startsWith('http') ? query : 'https://' + query;

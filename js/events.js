@@ -479,7 +479,7 @@ async function handleSelectionAction(action) {
                     await downloadTrackWithMetadata(
                         track,
                         downloadQualitySettings.getQuality(),
-                        MusicAPI.instance.tidalAPI,
+                        MusicAPI.instance.catalogAPI,
                         LyricsManager.instance
                     );
                 }
@@ -1917,8 +1917,8 @@ export async function handleTrackAction(
 
         window.open(url, '_blank');
     } else if (action === 'open-in-harmony') {
-        const albumId = item.id;
-        const harmonyUrl = `https://harmony.pulsewidth.org.uk/release?url=${encodeURIComponent(`https://tidal.com/album/${albumId}`)}&gtin=&region=&musicbrainz=&deezer=&itunes=&spotify=&tidal=&beatport=`;
+        const gtin = item.upc || item.gtin || '';
+        const harmonyUrl = `https://harmony.pulsewidth.org.uk/release?url=&gtin=${encodeURIComponent(gtin)}&region=&musicbrainz=&deezer=&itunes=&spotify=&beatport=`;
         window.open(harmonyUrl, '_blank');
     } else if (action === 'track-info') {
         // Show detailed track info modal

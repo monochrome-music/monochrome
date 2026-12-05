@@ -247,16 +247,6 @@ export class Player {
                 useSourceElements: false,
             },
         });
-        shakaPlayer.getNetworkingEngine()?.registerRequestFilter((type, request) => {
-            if (type === shaka.net.NetworkingEngine.RequestType.SEGMENT) {
-                const uris = request.uris;
-                for (let i = 0; i < uris.length; i++) {
-                    if (uris[i].includes('tidal.com')) {
-                        uris[i] = getProxyUrl(uris[i]);
-                    }
-                }
-            }
-        });
         if (updateQualityBadge) {
             shakaPlayer.addEventListener('adaptation', this.updateAdaptiveQualityBadge.bind(this));
             shakaPlayer.addEventListener('variantchanged', this.updateAdaptiveQualityBadge.bind(this));
@@ -1497,7 +1487,7 @@ export class Player {
                     return;
                 }
 
-                // Tidal: Try to get ReplayGain from manifest first, supplement with track info if needed
+                // Manifest ReplayGain: prefer it, supplement with track info if needed
                 const cachedStreamInfo = preparedPlayback ? null : this.preloadCache.get(track.id);
                 const streamInfoPromise = preparedPlayback?.streamInfo
                     ? Promise.resolve(preparedPlayback.streamInfo)

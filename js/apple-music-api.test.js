@@ -270,7 +270,7 @@ describe('Apple Music search ranking', () => {
         }
     });
 
-    test('returns a 429 immediately when a caller has a Tidal fallback', async () => {
+    test('returns a 429 immediately when a caller has a catalog fallback', async () => {
         const originalFetch = globalThis.fetch;
         const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 429 }));
         globalThis.fetch = fetchMock;

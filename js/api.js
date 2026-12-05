@@ -76,7 +76,7 @@ function createAudioSourceReportDetails(track, fallbackId, quality, intent, unif
                 null,
             isrc: track?.isrc || null,
             provider:
-                track?.provider || (String(track?.id ?? fallbackId ?? '').startsWith('apple:') ? 'apple' : 'tidal'),
+                track?.provider || (String(track?.id ?? fallbackId ?? '').startsWith('apple:') ? 'apple' : 'tracks'),
         },
         requestedQuality: quality || null,
         intent,
@@ -1485,14 +1485,14 @@ export class LosslessAPI {
                 if (data && data.text) {
                     const bio = {
                         text: data.text,
-                        source: data.source || 'Tidal',
+                        source: data.source || 'Catalog',
                     };
                     await this.cache.set('artist', cacheKey, bio);
                     return bio;
                 }
             }
         } catch (e) {
-            console.warn('Failed to fetch Tidal biography:', e);
+            console.warn('Failed to fetch artist biography:', e);
         }
         return null;
     }
@@ -1716,7 +1716,7 @@ export class LosslessAPI {
         const cached = await this.cache.get('recommendations', id);
         if (cached) return cached;
 
-        // Track radio used to come from TIDAL's mix endpoints. The configured
+        // Track radio used to come from an upstream mix endpoint. The configured
         // catalog instances do not expose an equivalent route, so let callers
         // fall back to their own recommendation logic.
         return [];
@@ -2556,14 +2556,14 @@ export class LosslessAPI {
         };
     }
 
-    async getUnifiedPlaybackStreamUrl(tidalTrackId, quality = 'LOSSLESS', options = {}) {
+    async getUnifiedPlaybackStreamUrl(trackId, quality = 'LOSSLESS', options = {}) {
         let track = null;
         let envelope = null;
         try {
             track =
                 options.track ||
-                (tidalTrackId && !String(tidalTrackId).startsWith('apple:')
-                    ? await this.getTrackMetadata(tidalTrackId).catch(() => null)
+                (trackId && !String(trackId).startsWith('apple:')
+                    ? await this.getTrackMetadata(trackId).catch(() => null)
                     : null);
             if (!track) return null;
 
@@ -2578,14 +2578,13 @@ export class LosslessAPI {
             }
 
             const selectedSource = String(resource.source || envelope.selected_source || '').toLowerCase();
-            if (!['legacy', 'tidal', 'mono', 'monochrome'].includes(selectedSource)) {
+            if (!['legacy', 'mono', 'monochrome'].includes(selectedSource)) {
                 throw new Error(`Unified Playback selected an unsupported source: ${selectedSource || 'unknown'}`);
             }
 
             let provider = selectedSource;
             if (selectedSource === 'mono') provider = 'monochrome';
             else if (selectedSource === 'legacy') provider = 'legacy';
-            else if (selectedSource === 'tidal') provider = 'tidal';
 
             const isManifest =
                 resource.kind === 'manifest' ||
@@ -2667,14 +2666,14 @@ export class LosslessAPI {
                 mimeType: resource.mime_type || 'audio/mp4',
             };
         } catch (error) {
-            const failureKey = String(track?.id || tidalTrackId || 'unknown');
+            const failureKey = String(track?.id || trackId || 'unknown');
             const previousFailure = this.unifiedPlaybackFailures.get(failureKey);
             this.unifiedPlaybackFailures.set(failureKey, {
                 ...previousFailure,
                 reason: error?.message || String(error),
                 response: previousFailure?.response || envelope,
             });
-            console.warn(`Unified Playback failed for track ${tidalTrackId}:`, error);
+            console.warn(`Unified Playback failed for track ${trackId}:`, error);
             return null;
         }
     }
@@ -2911,13 +2910,13 @@ export class LosslessAPI {
     }
 
     /**
-     * Downloads a track or video from TIDAL in the specified quality.
+     * Downloads a track or video from the catalog in the specified quality.
      *
      * Handles multiple stream types (DASH, HLS, and direct HTTP), applies post-processing
      * for audio tracks, adds metadata, and optionally triggers a browser download.
      *
      * @async
-     * @param {string} id - The TIDAL track or video ID
+     * @param {string} id - The track or video ID
      * @param {string} [quality='HI_RES_LOSSLESS'] - The desired audio quality (e.g., 'HI_RES_LOSSLESS', 'LOSSLESS', 'HIGH', 'NORMAL').
      *                                               Custom FFMPEG formats are transcoded from LOSSLESS.
      * @param {string} filename - The filename to save the downloaded content as
@@ -2947,7 +2946,7 @@ export class LosslessAPI {
         let prefetchPromises = null;
 
         try {
-            // Custom FFMPEG formats are not native TIDAL qualities; download LOSSLESS and transcode
+            // Custom FFMPEG formats are not native catalog qualities; download LOSSLESS and transcode
             quality = normalizeQualityToken(quality) || quality;
             let downloadQuality = isCustomFormat(quality) ? 'LOSSLESS' : quality;
 
@@ -3191,8 +3190,8 @@ export class LosslessAPI {
             return id;
         }
 
-        // Bare IDs are TIDAL image references; catalog responses always provide
-        // full artwork URLs, so do not reach out to TIDAL for legacy IDs.
+        // Bare IDs have no known artwork host; catalog responses always provide
+        // full artwork URLs, so fall back to the bundled logo.
         return 'images/monochrome_logo.svg';
     }
 

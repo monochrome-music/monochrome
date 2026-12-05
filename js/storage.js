@@ -3209,9 +3209,9 @@ export const musicProviderSettings = {
 
     getProvider() {
         try {
-            return localStorage.getItem(this.STORAGE_KEY) || 'tidal';
+            return localStorage.getItem(this.STORAGE_KEY) || 'tracks';
         } catch {
-            return 'tidal';
+            return 'tracks';
         }
     },
 

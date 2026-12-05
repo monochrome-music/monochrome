@@ -21,7 +21,7 @@ import { getCommunityPlaylist } from './community-playlists.js';
 /**
  * MusicAPI - Singleton class that provides a unified interface for accessing music streaming services.
  *
- * Supports multiple providers (primarily Tidal) and includes functionality for searching,
+ * Supports the catalog and Apple Music providers and includes functionality for searching,
  * retrieving metadata, streaming, and managing playlists, artists, albums, tracks, and podcasts.
  *
  * @class MusicAPI
@@ -44,7 +44,7 @@ import { getCommunityPlaylist } from './community-playlists.js';
  * // Get stream URL
  * const streamUrl = await api.getStreamUrl('track-id', 'HIGH');
  *
- * @property {LosslessAPI} tidalAPI - The Tidal API instance
+ * @property {LosslessAPI} catalogAPI - The catalog API instance
  * @property {PodcastsAPI} podcastsAPI - The Podcasts API instance
  * @property {Object} _settings - Configuration settings
  * @property {Map} videoArtworkCache - Cache for video artwork data
@@ -66,7 +66,7 @@ export class MusicAPI {
 
     /** @private */
     constructor(settings) {
-        this.tidalAPI = new LosslessAPI(settings);
+        this.catalogAPI = new LosslessAPI(settings);
         this.appleMusicSearchAPI = new AppleMusicSearchAPI();
         this.tracksStreamerAPI = tracksStreamerAPI;
         this.podcastsAPI = new PodcastsAPI();
@@ -106,7 +106,7 @@ export class MusicAPI {
 
     // Get the appropriate API based on provider
     getAPI() {
-        return this.tidalAPI;
+        return this.catalogAPI;
     }
 
     async canPlayLegacyStream(trackInfo) {
@@ -224,13 +224,13 @@ export class MusicAPI {
 
     async searchPlaylists(query, options = {}) {
         return this.searchSection('playlists', 'playlists', query, options, () =>
-            this.tidalAPI.searchPlaylists(query, options)
+            this.catalogAPI.searchPlaylists(query, options)
         );
     }
 
     async searchVideos(query, options = {}) {
         return this.searchSection('videos', 'music-videos', query, options, () =>
-            this.tidalAPI.searchVideos(query, options)
+            this.catalogAPI.searchVideos(query, options)
         );
     }
 
@@ -471,7 +471,7 @@ export class MusicAPI {
     }
 
     async getArtistSocials(artistName) {
-        return this.tidalAPI.getArtistSocials(artistName);
+        return this.catalogAPI.getArtistSocials(artistName);
     }
 
     async getPlaylist(id, provider = null) {
@@ -497,12 +497,11 @@ export class MusicAPI {
             return request;
         }
 
-        return this.tidalAPI.getPlaylist(id);
+        return this.catalogAPI.getPlaylist(id);
     }
 
     async getMix(id) {
-        // Mixes are always Tidal for now
-        return this.tidalAPI.getMix(id);
+        return this.catalogAPI.getMix(id);
     }
 
     async getTrackRecommendations(id) {
@@ -568,14 +567,14 @@ export class MusicAPI {
         if (typeof id === 'string' && /^(?:https?:|blob:|data:|assets\/)/.test(id)) {
             return id;
         }
-        return this.tidalAPI.getCoverUrl(this.stripProviderPrefix(id), size);
+        return this.catalogAPI.getCoverUrl(this.stripProviderPrefix(id), size);
     }
 
     getCoverSrcset(id) {
         if (typeof id === 'string' && id.startsWith('blob:')) {
             return '';
         }
-        return this.tidalAPI.getCoverSrcset(this.stripProviderPrefix(id));
+        return this.catalogAPI.getCoverSrcset(this.stripProviderPrefix(id));
     }
 
     getVideoCoverUrl(imageId, size = '1280') {
@@ -585,7 +584,7 @@ export class MusicAPI {
         if (typeof imageId === 'string' && imageId.startsWith('blob:')) {
             return imageId;
         }
-        return this.tidalAPI.getVideoCoverUrl(this.stripProviderPrefix(imageId), size);
+        return this.catalogAPI.getVideoCoverUrl(this.stripProviderPrefix(imageId), size);
     }
 
     async getVideoArtwork(title, artist) {
@@ -622,11 +621,11 @@ export class MusicAPI {
             return 'images/monochrome_logo.svg';
         }
         if (typeof id === 'string' && /^(?:https?:|blob:|data:|assets\/)/.test(id)) return id;
-        return this.tidalAPI.getArtistPictureUrl(this.stripProviderPrefix(id), size);
+        return this.catalogAPI.getArtistPictureUrl(this.stripProviderPrefix(id), size);
     }
 
     getArtistPictureSrcset(id) {
-        return this.tidalAPI.getArtistPictureSrcset(this.stripProviderPrefix(id));
+        return this.catalogAPI.getArtistPictureSrcset(this.stripProviderPrefix(id));
     }
 
     async getArtistBanner(artistName) {
@@ -671,19 +670,10 @@ export class MusicAPI {
     }
 
     extractStreamUrlFromManifest(manifest) {
-        return this.tidalAPI.extractStreamUrlFromManifest(manifest);
+        return this.catalogAPI.extractStreamUrlFromManifest(manifest);
     }
 
     // Helper methods
-    getProviderFromId(id) {
-        if (typeof id === 'string') {
-            if (id.startsWith('tracks:') || id.startsWith('mono:')) return 'tracks';
-            if (id.startsWith('t:')) return 'tidal';
-            if (id.startsWith('apple:')) return 'apple';
-        }
-        return null;
-    }
-
     stripProviderPrefix(id) {
         if (typeof id === 'string') {
             if (id.startsWith('q:') || id.startsWith('t:')) {
@@ -974,7 +964,7 @@ export class MusicAPI {
                 hasMore: offset + limit < artist.tracks.length,
             };
         }
-        return this.tidalAPI.getArtistTopTracks(artistId, options);
+        return this.catalogAPI.getArtistTopTracks(artistId, options);
     }
 
     async getSimilarAlbums(albumId) {
@@ -990,21 +980,21 @@ export class MusicAPI {
         const appleSeeds = tracks.filter(
             (track) => track?.provider === 'apple' || this.isAppleId(track?.id) || this.getCachedAppleTrack(track?.id)
         );
-        const tidalSeeds = tracks.filter((track) => !appleSeeds.includes(track));
-        const canFallbackToTidal = tidalSeeds.length > 0;
-        const [appleTracks, tidalTracks] = await Promise.all([
+        const catalogSeeds = tracks.filter((track) => !appleSeeds.includes(track));
+        const canFallbackToCatalog = catalogSeeds.length > 0;
+        const [appleTracks, catalogTracks] = await Promise.all([
             appleSeeds.length
                 ? this.appleMusicSearchAPI
                       .recommendedTracks(appleSeeds, limit, {
                           skipCache: options.skipCache || options.refresh,
-                          retryOnRateLimit: !canFallbackToTidal,
+                          retryOnRateLimit: !canFallbackToCatalog,
                       })
                       .catch((error) => {
-                          if (error.status === 429 && canFallbackToTidal) return [];
+                          if (error.status === 429 && canFallbackToCatalog) return [];
                           throw error;
                       })
                 : [],
-            tidalSeeds.length ? this.tidalAPI.getRecommendedTracksForPlaylist(tidalSeeds, limit, options) : [],
+            catalogSeeds.length ? this.catalogAPI.getRecommendedTracksForPlaylist(catalogSeeds, limit, options) : [],
         ]);
         this.cacheAppleTracks(appleTracks);
         const excluded = new Set([
@@ -1012,9 +1002,9 @@ export class MusicAPI {
             ...Array.from(options.knownTrackIds || [], (id) => String(id)),
         ]);
         const combined = [];
-        for (let index = 0; index < Math.max(appleTracks.length, tidalTracks.length); index += 1) {
+        for (let index = 0; index < Math.max(appleTracks.length, catalogTracks.length); index += 1) {
             if (appleTracks[index]) combined.push(appleTracks[index]);
-            if (tidalTracks[index]) combined.push(tidalTracks[index]);
+            if (catalogTracks[index]) combined.push(catalogTracks[index]);
         }
         const seen = new Set();
         return combined
@@ -1029,7 +1019,7 @@ export class MusicAPI {
 
     // Cache methods
     async clearCache() {
-        await this.tidalAPI.clearCache();
+        await this.catalogAPI.clearCache();
         this.tracksStreamerAPI.clearCache();
         this.videoArtworkCache.clear();
         this.videoArtworkRequests.clear();
@@ -1053,7 +1043,7 @@ export class MusicAPI {
     }
 
     getCacheStats() {
-        return this.tidalAPI.getCacheStats();
+        return this.catalogAPI.getCacheStats();
     }
 
     // Settings accessor for compatibility

@@ -5255,7 +5255,7 @@ export class UIRenderer {
             !state.artists.some((artist) => artist.provider === 'apple' || artist.provider === 'tracks')
         ) {
             try {
-                state.artists = await this.api.tidalAPI.enrichArtistsWithPicture(state.artists);
+                state.artists = await this.api.catalogAPI.enrichArtistsWithPicture(state.artists);
             } catch (e) {
                 console.warn('Artist enrichment failed:', e);
             }
@@ -6259,7 +6259,7 @@ export class UIRenderer {
                     deleteBtn.style.display = 'none';
                 }
 
-                // Hide recommended songs section for tidal playlists
+                // Hide recommended songs section for legacy playlists
                 const recommendedSection = document.getElementById('playlist-section-recommended');
                 if (recommendedSection) {
                     recommendedSection.style.display = 'none';

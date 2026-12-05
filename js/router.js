@@ -31,10 +31,10 @@ export function createRouter(ui) {
         const param = parts.slice(1).join('/');
 
         // Helper to extract provider prefix and ID from params
-        // Supports formats like: /track/t/123 (Tidal), /track/123 (default)
+        // Supports formats like: /track/t/123 (legacy), /track/123 (default)
         const extractProviderAndId = (p) => {
             if (p.startsWith('t/')) {
-                return { provider: 'tidal', id: p.slice(2) };
+                return { provider: 'legacy', id: p.slice(2) };
             }
             if (p.startsWith('apple/')) {
                 return { provider: 'apple', id: p.slice(6) };

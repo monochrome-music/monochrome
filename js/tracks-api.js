@@ -260,6 +260,7 @@ export function normalizeTracksRelease(item) {
         numberOfTracks: trackCount,
         trackCount,
         type: item.releaseType || 'ALBUM',
+        upc: item.upc || item.gtin || '',
         label: item.label || '',
         copyright: item.copyrights?.[0]?.text || '',
         copyrights: Array.isArray(item.copyrights) ? item.copyrights : [],

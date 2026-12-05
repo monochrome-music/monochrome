@@ -1161,7 +1161,7 @@ export async function downloadTrackWithMetadata(
     }
 
     /** @type {LosslessAPI} */
-    const tidalAPI = api.tidalAPI || api;
+    const catalogAPI = api.catalogAPI || api;
 
     const downloadKey = `track-${track.id}`;
     if (ongoingDownloads.has(downloadKey)) {
@@ -1176,7 +1176,7 @@ export async function downloadTrackWithMetadata(
 
     let enriched;
     try {
-        enriched = await tidalAPI.enrichTrack(track, { downloadQuality: quality });
+        enriched = await catalogAPI.enrichTrack(track, { downloadQuality: quality });
     } catch (error) {
         ongoingDownloads.delete(downloadKey);
         const title = track?.title || track?.name || 'this track';

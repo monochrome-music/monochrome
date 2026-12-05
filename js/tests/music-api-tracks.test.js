@@ -106,14 +106,14 @@ describe('MusicAPI primary search and streaming integration', () => {
             lossless: true,
         });
 
-        const tidalStreamSpy = vi.spyOn(api.tidalAPI, 'getStreamUrl');
+        const catalogStreamSpy = vi.spyOn(api.catalogAPI, 'getStreamUrl');
 
         const streamInfo = await api.getStreamUrl('101', 'LOSSLESS', {
             track: { title: 'Some Song', artist: { name: 'Some Artist' } },
         });
 
         expect(resolveSpy).toHaveBeenCalled();
-        expect(tidalStreamSpy).not.toHaveBeenCalled();
+        expect(catalogStreamSpy).not.toHaveBeenCalled();
         expect(streamInfo.url).toBe('https://tracks.monochrome.st/track/101');
         expect(streamInfo.provider).toBe('monochrome');
     });

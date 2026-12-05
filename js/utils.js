@@ -734,7 +734,7 @@ export async function getCoverBlob(api, coverId) {
     const cacheKey = `${coverId}-${requestedSize}`;
     if (coverCache.has(cacheKey)) return coverCache.get(cacheKey);
 
-    // Tidal seems to only support these soooo
+    // Only these sizes are guaranteed to exist upstream
     const supportedSizes = [80, 160, 320, 640, 1280];
     let fetchSize = 1280;
 
