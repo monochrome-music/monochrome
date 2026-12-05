@@ -53,10 +53,12 @@ import {
     createTrackFromSong,
 } from './tracker.js';
 
+let _isBlockedLabel = (_l) => false;
 let _isBlockedTrackerProject = (_s, _p) => false;
 let _isBlockedTrackerTrack = (_t) => false;
 import('./content-filter.ts')
     .then((m) => {
+        _isBlockedLabel = m.isBlockedLabel;
         _isBlockedTrackerProject = m.isBlockedTrackerProject;
         _isBlockedTrackerTrack = m.isBlockedTrackerTrack;
     })
@@ -4986,10 +4988,12 @@ export class UIRenderer {
     }
 
     _filterArtistsByLabel(artists, blockedArtistIds, allowedArtistIds) {
-        if (!blockedArtistIds?.size) return artists;
-        return artists.filter(
-            (artist) => !blockedArtistIds.has(String(artist?.id)) || allowedArtistIds?.has(String(artist?.id))
-        );
+        return (artists || []).filter((artist) => {
+            // Drop label profiles that surface as artists (e.g. Global Records).
+            if (_isBlockedLabel(artist?.name)) return false;
+            if (!blockedArtistIds?.size) return true;
+            return !blockedArtistIds.has(String(artist?.id)) || allowedArtistIds?.has(String(artist?.id));
+        });
     }
 
     async renderSearchPage(query) {

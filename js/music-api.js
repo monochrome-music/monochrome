@@ -14,6 +14,7 @@ import {
     TracksStreamerAPI,
     tracksStreamerAPI,
     normalizeTracksSearchResults,
+    extractTracksSuggestions,
 } from './tracks-api.js';
 import { getCommunityPlaylist } from './community-playlists.js';
 
@@ -235,7 +236,9 @@ export class MusicAPI {
 
     async searchSuggestions(query, options = {}) {
         try {
-            const suggestions = await this.tracksStreamerAPI.suggestions(query, options);
+            const results = await this.searchTracks(query, { ...options, limit: options.limit || 8 });
+            const items = contentBlockingSettings.filterTracks(results?.items || []);
+            const suggestions = extractTracksSuggestions(items, query);
             if (suggestions && suggestions.length > 0) return suggestions;
         } catch (error) {
             if (error.name === 'AbortError') throw error;
