@@ -9,8 +9,54 @@ import {
     normalizeTracksSearchResults,
     extractTracksSuggestions,
     scoreTrackCandidate,
+    parseFlacVorbisTags,
     TracksStreamerAPI,
 } from '../tracks-api.js';
+
+const buildVorbisComment = (tags) => {
+    const encoder = new TextEncoder();
+    const u32 = (value) => {
+        const bytes = new Uint8Array(4);
+        new DataView(bytes.buffer).setUint32(0, value, true);
+        return bytes;
+    };
+    const vendor = encoder.encode('test');
+    const entries = tags.map((tag) => encoder.encode(tag));
+    const length = 4 + vendor.length + 4 + entries.reduce((sum, entry) => sum + 4 + entry.length, 0);
+    const bytes = new Uint8Array(length);
+    let offset = 0;
+    for (const part of [
+        u32(vendor.length),
+        vendor,
+        u32(entries.length),
+        ...entries.flatMap((e) => [u32(e.length), e]),
+    ]) {
+        bytes.set(part, offset);
+        offset += part.length;
+    }
+    return bytes;
+};
+
+const buildFlacBuffer = (tags) => {
+    const comment = buildVorbisComment(tags);
+    const streamInfo = new Uint8Array(34);
+    const header = new Uint8Array([
+        0x66,
+        0x4c,
+        0x61,
+        0x43, // fLaC
+        0x00,
+        0x00,
+        0x00,
+        streamInfo.length, // STREAMINFO, not last
+        ...streamInfo,
+        0x80 | 0x04, // last block, VORBIS_COMMENT
+        (comment.length >> 16) & 0xff,
+        (comment.length >> 8) & 0xff,
+        comment.length & 0xff,
+    ]);
+    return new Uint8Array([...header, ...comment]);
+};
 
 describe('tracks-api module', () => {
     describe('cleanString', () => {
@@ -257,6 +303,26 @@ describe('tracks-api module', () => {
             expect(stream).toBeDefined();
             expect(stream.url).toBe('https://tracks.monochrome.st/track/157107766404747264');
             expect(externalTrack.tracksTrackId).toBe('157107766404747264');
+        });
+    });
+
+    describe('parseFlacVorbisTags', () => {
+        it('extracts upper-cased tags from FLAC metadata blocks', () => {
+            const buffer = buildFlacBuffer([
+                'TITLE=Niciun Glonț Nu Doare Cât Dragostea',
+                'ARTIST=Killa Fonic',
+                'COPYRIGHT=KHK distributed by Global Records',
+            ]);
+
+            const tags = parseFlacVorbisTags(buffer);
+            expect(tags.TITLE).toEqual(['Niciun Glonț Nu Doare Cât Dragostea']);
+            expect(tags.ARTIST).toEqual(['Killa Fonic']);
+            expect(tags.COPYRIGHT).toEqual(['KHK distributed by Global Records']);
+        });
+
+        it('returns null for buffers without FLAC metadata', () => {
+            expect(parseFlacVorbisTags(new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]))).toBeNull();
+            expect(parseFlacVorbisTags(new Uint8Array())).toBeNull();
         });
     });
 });

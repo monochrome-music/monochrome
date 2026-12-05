@@ -7,6 +7,72 @@
 
 export const TRACKS_API_BASE_URL = 'https://tracks.monochrome.st';
 
+const FLAC_TAG_WINDOW_BYTES = 64 * 1024;
+
+const _textDecoder = typeof TextDecoder !== 'undefined' ? new TextDecoder('utf-8') : null;
+
+const decodeVorbisComments = (bytes) => {
+    if (!_textDecoder || bytes.length < 8) return null;
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let offset = 0;
+    const readUint32 = () => {
+        if (offset + 4 > bytes.length) throw new RangeError('Vorbis comment truncated');
+        const value = view.getUint32(offset, true);
+        offset += 4;
+        return value;
+    };
+
+    const vendorLength = readUint32();
+    offset += vendorLength;
+    const count = readUint32();
+    const tags = {};
+
+    for (let i = 0; i < count; i += 1) {
+        const length = readUint32();
+        if (offset + length > bytes.length) break;
+        const entry = _textDecoder.decode(bytes.subarray(offset, offset + length));
+        offset += length;
+        const separator = entry.indexOf('=');
+        if (separator <= 0) continue;
+        const key = entry.slice(0, separator).toUpperCase();
+        const value = entry.slice(separator + 1);
+        (tags[key] ||= []).push(value);
+    }
+
+    return tags;
+};
+
+/**
+ * Reads Vorbis comments out of the leading FLAC metadata blocks.
+ * Returns a map of upper-cased tag names to value arrays, or null when the
+ * buffer does not contain a complete comment block.
+ */
+export function parseFlacVorbisTags(buffer) {
+    const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+    if (bytes.length < 8) return null;
+    if (bytes[0] !== 0x66 || bytes[1] !== 0x4c || bytes[2] !== 0x61 || bytes[3] !== 0x43) return null;
+
+    let offset = 4;
+    while (offset + 4 <= bytes.length) {
+        const type = bytes[offset] & 0x7f;
+        const isLast = (bytes[offset] & 0x80) !== 0;
+        const length = (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3];
+        const bodyStart = offset + 4;
+        const bodyEnd = bodyStart + length;
+
+        if (type === 4) {
+            if (bodyEnd > bytes.length) return null;
+            return decodeVorbisComments(bytes.subarray(bodyStart, bodyEnd));
+        }
+        if (type === 127) return null;
+
+        offset = bodyEnd;
+        if (isLast || offset + 4 > bytes.length) return null;
+    }
+
+    return null;
+}
+
 /**
  * Cleans and normalizes string for fuzzy title/artist matching.
  * @param {string} str
@@ -413,6 +479,7 @@ export class TracksStreamerAPI {
         this.trackCache = new Map();
         this.releaseCache = new Map();
         this.releaseInfoCache = new Map();
+        this.trackInfoFromStreamCache = new Map();
         this.artistCache = new Map();
         this.resolutionCache = new Map();
         this.pendingRequests = new Map();
@@ -650,6 +717,55 @@ export class TracksStreamerAPI {
                 },
             ];
         }
+    }
+
+    /**
+     * Reads the leading FLAC metadata of a catalog track to recover its title,
+     * artists, album and copyright. The catalog has no track-metadata route, so
+     * this is the only way to resolve a track that was opened by direct link.
+     * Upstream: GET /track/:id with a byte range request.
+     */
+    async getTrackInfoFromStream(trackId, options = {}) {
+        const id = String(trackId || '').replace(/^tracks:(?:track:)?/, '');
+        if (!id) return null;
+        if (this.trackInfoFromStreamCache.has(id)) return this.trackInfoFromStreamCache.get(id);
+
+        const response = await this.fetchWithRetry(
+            `${this.baseUrl}/track/${encodeURIComponent(id)}`,
+            {
+                signal: options.signal,
+                headers: {
+                    Accept: 'application/octet-stream',
+                    Range: `bytes=0-${FLAC_TAG_WINDOW_BYTES - 1}`,
+                },
+            },
+            1
+        );
+
+        // Without a partial response the server would send the whole track.
+        if (!response.ok || response.status !== 206) return null;
+
+        const buffer = await response.arrayBuffer();
+        const tags = parseFlacVorbisTags(buffer);
+        if (!tags?.TITLE?.length) return null;
+
+        const track = normalizeTracksTrack({
+            id,
+            trackId: id,
+            title: tags.TITLE[0],
+            artistNames: (tags.ARTIST || []).filter(Boolean),
+            albumTitle: tags.ALBUM?.[0] || '',
+            releaseDate: tags.DATE?.[0] || '',
+            copyright: tags.COPYRIGHT?.[0] || '',
+            isrc: tags.ISRC?.[0] || '',
+            trackNumber: Number(tags.TRACKNUMBER?.[0]) || 1,
+            discNumber: Number(tags.DISCNUMBER?.[0]) || 1,
+        });
+
+        if (!track) return null;
+        this.trackInfoFromStreamCache.set(id, track);
+        this.trackCache.set(id, track);
+        return track;
     }
 
     /**

@@ -297,13 +297,17 @@ export class MusicAPI {
         }
         const appleTrack = this.getCachedAppleTrack(id);
         if (appleTrack) return { track: appleTrack, info: appleTrack, originalTrackUrl: null };
+        if (/^\d{17,20}$/.test(String(id))) {
+            const track = await this.getTrackMetadata(id);
+            return { track, info: track, originalTrackUrl: track?.url || null };
+        }
         const api = this.getAPI();
         const cleanId = this.stripProviderPrefix(id);
         return api.getTrack(cleanId, quality);
     }
 
     async getTrackMetadata(id) {
-        if (this.isTracksId(id, 'track') || this.isTracksId(id)) {
+        if (this.isTracksId(id, 'track')) {
             const cached = this.getCachedTracksTrack(id);
             if (cached) return cached;
             const tracksId = this.getTracksId(id, 'track');
@@ -333,6 +337,14 @@ export class MusicAPI {
         }
         const appleTrack = this.getCachedAppleTrack(id);
         if (appleTrack) return appleTrack;
+        if (/^\d{17,20}$/.test(String(id))) {
+            // Direct link to a track that has not been seen in search yet.
+            const fromStream = await this.tracksStreamerAPI.getTrackInfoFromStream(id).catch(() => null);
+            if (fromStream) {
+                this.cacheTracks([fromStream]);
+                return fromStream;
+            }
+        }
         const api = this.getAPI();
         const cleanId = this.stripProviderPrefix(id);
         return api.getTrackMetadata(cleanId);
@@ -685,8 +697,10 @@ export class MusicAPI {
         if (id.startsWith(type ? `tracks:${type}:` : 'tracks:')) return true;
         if (id.startsWith('mono:')) return true;
         if (/^\d{17,20}$/.test(id)) {
-            // The catalog is the only provider now, so any snowflake ID is a
-            // catalog entity even if it has not been cached yet.
+            // The catalog is the only provider now, so snowflake album/artist
+            // IDs resolve directly. Track metadata has no catalog endpoint, so
+            // only treat cached track IDs as resolvable.
+            if (type === 'track') return this.tracksTrackCache.has(id);
             return true;
         }
         return false;
