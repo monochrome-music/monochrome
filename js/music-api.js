@@ -685,12 +685,9 @@ export class MusicAPI {
         if (id.startsWith(type ? `tracks:${type}:` : 'tracks:')) return true;
         if (id.startsWith('mono:')) return true;
         if (/^\d{17,20}$/.test(id)) {
-            if (type === 'album' && this.tracksAlbumIds.has(id)) return true;
-            if (type === 'artist' && this.tracksArtistIds.has(id)) return true;
-            if (type === 'track' && this.tracksTrackCache.has(id)) return true;
-            if (!type) {
-                return this.tracksTrackCache.has(id) || this.tracksAlbumIds.has(id) || this.tracksArtistIds.has(id);
-            }
+            // The catalog is the only provider now, so any snowflake ID is a
+            // catalog entity even if it has not been cached yet.
+            return true;
         }
         return false;
     }
