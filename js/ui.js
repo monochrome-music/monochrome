@@ -671,6 +671,7 @@ export class UIRenderer {
         return `
             <div class="${classList}"
                  data-track-id="${track.id}"
+                 data-track-index="${index}"
                  ${isVideo ? 'data-type="video"' : 'data-type="track"'}
                  ${track.isLocal ? 'data-is-local="true"' : ''}
                  ${isUnavailable ? 'title="This track is currently unavailable"' : ''}
@@ -1198,15 +1199,28 @@ export class UIRenderer {
         // Check if there are multiple discs in the tracks array
         const hasMultipleDiscs = tracks.some((t) => (t.volumeNumber || t.discNumber || 1) > 1);
 
+        // createTrackItemHTML returns '' for hardcoded-blocked items, so keep the
+        // rows and their tracks paired instead of indexing by list position.
+        const renderedTracks = [];
         tempDiv.innerHTML = tracks
-            .map((track, i) =>
-                this.createTrackItemHTML(track, i, showCover, hasMultipleDiscs, useTrackNumber, inlineLike)
-            )
+            .map((track, i) => {
+                const html = this.createTrackItemHTML(
+                    track,
+                    i,
+                    showCover,
+                    hasMultipleDiscs,
+                    useTrackNumber,
+                    inlineLike
+                );
+                if (html) renderedTracks.push(track);
+                return html;
+            })
             .join('');
 
-        // Bind data to elements immediately using index, avoiding selector ambiguity
+        // Bind data to elements using the same pairing used during rendering,
+        // otherwise a skipped row would shift every later row onto another track.
         Array.from(tempDiv.children).forEach((element, index) => {
-            const track = tracks[index];
+            const track = renderedTracks[index];
             if (element && track) {
                 trackDataStore.set(element, track);
                 // Async update for like button
@@ -6056,14 +6070,18 @@ export class UIRenderer {
                     // Add remove buttons and enable reordering ONLY IF OWNED
                     if (ownedPlaylist) {
                         const trackItems = container.querySelectorAll('.track-item');
-                        trackItems.forEach((item, index) => {
+                        trackItems.forEach((item) => {
+                            // Resolve the row's own track instead of indexing the
+                            // playlist, since filtered-out rows shift positions.
+                            const track = trackDataStore.get(item);
+                            if (!track) return;
                             const actionsDiv = item.querySelector('.track-item-actions');
                             const removeBtn = document.createElement('button');
                             removeBtn.className = 'track-action-btn remove-from-playlist-btn';
                             removeBtn.title = 'Remove from playlist';
                             removeBtn.innerHTML = SVG_BIN(20);
-                            removeBtn.dataset.trackId = currentTracks[index].id;
-                            removeBtn.dataset.type = currentTracks[index].type || 'track';
+                            removeBtn.dataset.trackId = track.id;
+                            removeBtn.dataset.type = track.type || 'track';
 
                             const menuBtn = actionsDiv.querySelector('.track-menu-btn');
                             actionsDiv.insertBefore(removeBtn, menuBtn);
@@ -7506,9 +7524,12 @@ export class UIRenderer {
         let trackItems = Array.from(container.querySelectorAll('.track-item'));
 
         trackItems.forEach((item, index) => {
-            // Re-bind data to cloned elements
-            if (tracks[index]) {
-                trackDataStore.set(item, tracks[index]);
+            // Re-bind data to cloned elements. Use the source list index baked
+            // into the row, because skipped (blocked) rows shift DOM positions.
+            const sourceIndex = Number.parseInt(item.dataset.trackIndex, 10);
+            const sourceTrack = Number.isNaN(sourceIndex) ? tracks[index] : tracks[sourceIndex];
+            if (sourceTrack) {
+                trackDataStore.set(item, sourceTrack);
             }
             item.draggable = true;
             item.dataset.index = index;
@@ -7553,15 +7574,25 @@ export class UIRenderer {
             if (!draggedElement) return;
 
             try {
-                // Get new order from DOM
+                // Get new order from DOM using stable source indices, so rows
+                // skipped as blocked do not shift the mapping.
                 const newTrackItems = Array.from(container.querySelectorAll('.track-item'));
+                const usedIndices = new Set();
                 const newTracks = newTrackItems.map((item) => {
-                    const originalIndex = parseInt(item.dataset.index);
-                    return tracks[originalIndex];
+                    const sourceIndex = Number.parseInt(item.dataset.trackIndex, 10);
+                    usedIndices.add(sourceIndex);
+                    return tracks[sourceIndex];
+                });
+
+                // Keep tracks that were not rendered (blocked) instead of
+                // silently dropping them from the playlist.
+                tracks.forEach((track, index) => {
+                    if (!usedIndices.has(index)) newTracks.push(track);
                 });
 
                 newTrackItems.forEach((item, index) => {
                     item.dataset.index = index;
+                    item.dataset.trackIndex = index;
                 });
 
                 tracks.splice(0, tracks.length, ...newTracks);
