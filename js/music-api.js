@@ -794,8 +794,9 @@ export class MusicAPI {
 
         const pendingIds = new Set();
         for (const track of tracks) {
-            if (!track || track.label || track.copyright) continue;
-            if (track.album?.label || track.album?.copyright) continue;
+            // Label alone is not enough: a release can be distributed by a
+            // blocked label while its display label differs.
+            if (!track || track.copyright || track.album?.copyright) continue;
             const releaseId = this.getTrackReleaseId(track);
             if (releaseId) pendingIds.add(releaseId);
         }
@@ -839,7 +840,7 @@ export class MusicAPI {
 
         const pendingIds = new Set();
         for (const album of albums) {
-            if (!album || album.copyright || album.label) continue;
+            if (!album || album.copyright) continue;
             const releaseId = album.tracksReleaseId || album.releaseId || album.id;
             if (releaseId) pendingIds.add(String(releaseId));
         }
