@@ -2,7 +2,7 @@
 
 import { LosslessAPI } from './api.js';
 import { PodcastsAPI } from './podcasts-api.js';
-import { musicProviderSettings } from './storage.js';
+import { musicProviderSettings, contentBlockingSettings } from './storage.js';
 import {
     AppleMusicSearchAPI,
     clearStoredVideoCovers,
@@ -506,6 +506,21 @@ export class MusicAPI {
 
         if (!track && (this.isTracksId(id) || this.isAppleId(id) || /^\d{17,20}$/.test(String(id)))) {
             track = await this.getTrackMetadata(id).catch(() => null);
+        }
+
+        const isTracksCatalogTrack = track && (track.provider === 'tracks' || track.tracksTrackId || track.recordingId);
+        if (
+            isTracksCatalogTrack &&
+            !track.label &&
+            !track.copyright &&
+            !track.album?.label &&
+            !track.album?.copyright
+        ) {
+            await this.enrichTracksWithReleaseInfo([track], options);
+        }
+
+        if (track && contentBlockingSettings.shouldHideTrack(track)) {
+            throw new Error('This content is unavailable.');
         }
 
         const stream = await this.tracksStreamerAPI.resolveTrackStream(id, quality, {
