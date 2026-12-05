@@ -5188,11 +5188,7 @@ export class UIRenderer {
                             });
                             artists = Array.from(artistMap.values());
                         }
-                        artists = this._filterArtistsByLabel(
-                            artists,
-                            state.blockedArtistIds,
-                            state.allowedArtistIds
-                        );
+                        artists = this._filterArtistsByLabel(artists, state.blockedArtistIds, state.allowedArtistIds);
                         state.artists = artists;
                     }
                     await this._renderSearchArtists(state);
