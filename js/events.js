@@ -20,7 +20,7 @@ import {
     keyboardShortcuts,
 } from './storage.js';
 import { showNotification, downloadTrackWithMetadata, downloadAlbum, downloadPlaylist } from './downloads.js';
-import { downloadQualitySettings } from './storage.js';
+import { downloadQualitySettings, playbackSourceSettings } from './storage.js';
 import { updateTabTitle, navigate } from './router.js';
 import { db } from './db.js';
 import { syncManager } from './accounts/pocketbase.js';
@@ -525,8 +525,8 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
         }
         player.streamRetry.at = now;
         if (player.streamRetry.n >= 2) {
-            // Primary source keeps failing: play this track once from the backup source.
-            if (player.altSourceTrackId === trackId) return;
+            // Primary source keeps failing: play this track once from the backup source (Auto mode only).
+            if (playbackSourceSettings.get() !== 'auto' || player.altSourceTrackId === trackId) return;
             player.altSourceTrackId = trackId;
             const resumeAt = element.currentTime || 0;
             const queueIndex = player.currentQueueIndex;

@@ -3271,6 +3271,24 @@ export const unifiedPlaybackSettings = {
     },
 };
 
+export const playbackSourceSettings = {
+    KEY: 'playback-source',
+    VALUES: ['auto', 'primary', 'backup'],
+
+    get() {
+        try {
+            const v = localStorage.getItem(this.KEY);
+            return this.VALUES.includes(v) ? v : 'auto';
+        } catch {
+            return 'auto';
+        }
+    },
+
+    set(value) {
+        localStorage.setItem(this.KEY, this.VALUES.includes(value) ? value : 'auto');
+    },
+};
+
 export const deezerFallbackSettings = {
     ENABLED_KEY: 'deezer-fallback-enabled',
     API_BASE_URL_KEY: 'deezer-fallback-api-base-url',

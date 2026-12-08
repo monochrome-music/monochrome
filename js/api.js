@@ -19,6 +19,7 @@ import {
     devModeSettings,
     unifiedPlaybackSettings,
     deezerFallbackSettings,
+    playbackSourceSettings,
 } from './storage.js';
 import { APICache } from './cache.js';
 import { DashDownloader } from './dash-downloader.ts';
@@ -2679,10 +2680,19 @@ export class LosslessAPI {
         }
     }
 
+    isStreamInfoForCurrentSource(info) {
+        const source = playbackSourceSettings.get();
+        if (source === 'backup') return info?.provider === 'alt';
+        if (source === 'primary') return info?.provider !== 'alt';
+        return true;
+    }
+
     async getStreamUrl(id, quality = 'LOSSLESS', options = {}) {
         const cacheKey = `stream_info_${id}_${quality}`;
+        const source = playbackSourceSettings.get();
+        const useBackup = options?.alt || source === 'backup';
 
-        if (this.streamCache.has(cacheKey)) {
+        if (!useBackup && this.streamCache.has(cacheKey)) {
             return this.streamCache.get(cacheKey);
         }
 
@@ -2716,7 +2726,7 @@ export class LosslessAPI {
         const isApple = inputTrack?.provider === 'apple' || String(id || '').startsWith('apple:');
         const track = inputTrack || (id && !isApple ? await this.getTrackMetadata(id).catch(() => null) : null);
 
-        if (options?.alt) {
+        if (useBackup) {
             const altResult = await resolveAltStream(track, quality);
             if (altResult?.url) return altResult;
             throw new Error(`No backup stream for track ID: ${id}`);
@@ -2739,8 +2749,10 @@ export class LosslessAPI {
             return streamResult;
         }
 
-        const altResult = await resolveAltStream(track, quality).catch(() => null);
-        if (altResult?.url) return altResult;
+        if (source === 'auto') {
+            const altResult = await resolveAltStream(track, quality).catch(() => null);
+            if (altResult?.url) return altResult;
+        }
 
         throw new Error(`Could not resolve stream URL for track ID: ${id}`);
     }

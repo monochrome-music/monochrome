@@ -38,6 +38,7 @@ import {
     contentBlockingSettings,
     musicProviderSettings,
     deezerFallbackSettings,
+    playbackSourceSettings,
     gaplessPlaybackSettings,
     analyticsSettings,
     modalSettings,
@@ -972,6 +973,17 @@ export async function initializeSettings(scrobbler, player, api, ui) {
         deezerApiBaseUrlInput.value = deezerFallbackSettings.getApiBaseUrl();
         deezerApiBaseUrlInput.addEventListener('change', (e) => {
             deezerFallbackSettings.setApiBaseUrl(e.target.value.trim());
+        });
+    }
+
+    // Playback source setting
+    const playbackSourceSelect = document.getElementById('playback-source-setting');
+    if (playbackSourceSelect) {
+        playbackSourceSelect.value = playbackSourceSettings.get();
+        playbackSourceSelect.addEventListener('change', (e) => {
+            playbackSourceSettings.set(e.target.value);
+            api.streamCache?.clear?.();
+            player.preloadCache?.clear?.();
         });
     }
 

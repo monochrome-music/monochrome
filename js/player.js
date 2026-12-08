@@ -1491,7 +1491,13 @@ export class Player {
                 // After the primary stream has failed repeatedly, events.js marks the track for the backup source.
                 const useAltSource = this.altSourceTrackId === track.id;
                 if (!useAltSource) this.altSourceTrackId = null;
-                const cachedStreamInfo = preparedPlayback || useAltSource ? null : this.preloadCache.get(track.id);
+                const cachedPreload = this.preloadCache.get(track.id);
+                const cachedStreamInfo =
+                    preparedPlayback ||
+                    useAltSource ||
+                    (cachedPreload && !this.api.isStreamInfoForCurrentSource?.(cachedPreload))
+                        ? null
+                        : cachedPreload;
                 const streamInfoPromise = preparedPlayback?.streamInfo
                     ? Promise.resolve(preparedPlayback.streamInfo)
                     : cachedStreamInfo

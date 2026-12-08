@@ -4275,6 +4275,20 @@
                                         <option value="LOW">Low</option>
                                     </select>
                                 </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Playback Source</span>
+                                        <span class="description"
+                                            >Auto uses the primary source and switches to the backup when a stream
+                                            fails. Backup is AAC 320kbps (not lossless).</span
+                                        >
+                                    </div>
+                                    <select id="playback-source-setting">
+                                        <option value="auto">Auto</option>
+                                        <option value="primary">Primary only</option>
+                                        <option value="backup">Backup only</option>
+                                    </select>
+                                </div>
                                 <div
                                     class="setting-item codec-warning"
                                     id="atmos-streaming-warning"
