@@ -14,6 +14,7 @@ import {
     formatDuration,
     escapeHtml,
     getShareUrl,
+    createModal,
 } from './utils.js';
 import { openLyricsPanel, renderLyricsInFullscreen, clearFullscreenLyricsSync } from './lyrics.js';
 import {
@@ -2522,6 +2523,17 @@ export class UIRenderer {
         const list = document.getElementById('donate-crypto-list');
         if (!list || list.dataset.copyBound === 'true') return;
         list.dataset.copyBound = 'true';
+
+        const kofiBtn = document.querySelector('.donate-kofi-btn');
+        if (kofiBtn) {
+            kofiBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                createModal({
+                    title: 'Ko-fi unavailable',
+                    content: '<p>Donations on Ko-fi are temporarily unavailable. We are working to restore them.</p>',
+                });
+            });
+        }
 
         const revealBtn = document.getElementById('donate-crypto-btn');
         const actions = document.getElementById('donate-actions');
