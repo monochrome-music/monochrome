@@ -34,6 +34,7 @@ import { waveformGenerator } from './waveform.js';
 import { SVG_CLOCK, SVG_ATMOS, SVG_TRIANGLE_ALERT, SVG_PLAY, SVG_PAUSE } from './icons.js';
 import { UIRenderer } from './ui.js';
 import { MediaSession } from '@capgo/capacitor-media-session';
+import { withPlaybackSession } from './playback-session.js';
 
 export class Player {
     static #instance = null;
@@ -1501,7 +1502,7 @@ export class Player {
                 const streamInfoPromise = preparedPlayback?.streamInfo
                     ? Promise.resolve(preparedPlayback.streamInfo)
                     : cachedStreamInfo
-                      ? Promise.resolve(cachedStreamInfo)
+                      ? Promise.resolve({ ...cachedStreamInfo, url: withPlaybackSession(cachedStreamInfo.url) })
                       : this.api.getStreamUrl(track.id, this.quality, { track, alt: useAltSource });
 
                 // We only need the legacy track info if we missed getting ReplayGain from the manifest endpoint

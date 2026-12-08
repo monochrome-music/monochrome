@@ -1,6 +1,8 @@
 // Backup catalogue used when a track's primary stream can't be played.
 // Matches by title, artist and duration, then streams lossy AAC.
 
+import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
+
 export const ALT_SOURCE_BASE_URL = 'https://senl.monochrome.st';
 
 const normalize = (value) =>
@@ -67,6 +69,7 @@ export async function resolveAltStream(
     { baseUrl = ALT_SOURCE_BASE_URL, timeoutMs = 8000 } = {}
 ) {
     if (!track?.title) return null;
+    await ensurePlaybackSession();
     const artists = artistNames(track);
     const key = `${normalize(track.title)}|${artists[0] || ''}|${durationSeconds(track)}`;
     if (cache.has(key)) {
@@ -111,7 +114,7 @@ function toStreamInfo(match, quality) {
     const picked = pickBitrate(match.streams, quality);
     if (!picked) return null;
     return {
-        url: picked.url,
+        url: withPlaybackSession(picked.url),
         provider: 'alt',
         playbackType: 'direct',
         mimeType: 'audio/mp4',

@@ -21,6 +21,7 @@ import {
 } from './storage.js';
 import { showNotification, downloadTrackWithMetadata, downloadAlbum, downloadPlaylist } from './downloads.js';
 import { downloadQualitySettings, playbackSourceSettings } from './storage.js';
+import { clearPlaybackSession, isPlaybackSessionRejected } from './playback-session.js';
 import { updateTabTitle, navigate } from './router.js';
 import { db } from './db.js';
 import { syncManager } from './accounts/pocketbase.js';
@@ -518,6 +519,24 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
     // At most 2 tries per track per minute so a really dead track can't loop forever.
     const retryStream = (element, reason) => {
         if (!player.currentTrack) return;
+        // A rejected session isn't the stream's fault: drop it and retry with a fresh one.
+        const failedSrc = element.currentSrc || element.src;
+        if (failedSrc && !retryStream.checkingSession && Date.now() - (retryStream.lastRenew || 0) > 60000) {
+            retryStream.checkingSession = true;
+            void isPlaybackSessionRejected(failedSrc)
+                .then((rejected) => {
+                    if (!rejected) return retryStream(element, reason);
+                    clearPlaybackSession();
+                    retryStream.lastRenew = Date.now();
+                    const resumeAt = element.currentTime || 0;
+                    console.warn(`${reason}: playback session rejected, renewing`);
+                    player.playTrackFromQueue(resumeAt);
+                })
+                .finally(() => {
+                    retryStream.checkingSession = false;
+                });
+            return;
+        }
         const trackId = player.currentTrack.id;
         const now = Date.now();
         if (player.streamRetry?.id !== trackId || now - player.streamRetry.at > 60000) {

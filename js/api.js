@@ -1,5 +1,6 @@
 //js/api.js
 import { resolveAltStream } from './alt-source.js';
+import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 import {
     RATE_LIMIT_ERROR_MESSAGE,
     deriveTrackQuality,
@@ -2692,8 +2693,11 @@ export class LosslessAPI {
         const source = playbackSourceSettings.get();
         const useBackup = options?.alt || source === 'backup';
 
+        if (!devModeSettings.isEnabled()) await ensurePlaybackSession();
+
         if (!useBackup && this.streamCache.has(cacheKey)) {
-            return this.streamCache.get(cacheKey);
+            const cached = this.streamCache.get(cacheKey);
+            return cached?.url ? { ...cached, url: withPlaybackSession(cached.url) } : cached;
         }
 
         if (devModeSettings.isEnabled()) {

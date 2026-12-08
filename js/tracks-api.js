@@ -1,3 +1,4 @@
+import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 // js/tracks-api.js
 
 /**
@@ -731,8 +732,9 @@ export class TracksStreamerAPI {
         if (!id) return null;
         if (this.trackInfoFromStreamCache.has(id)) return this.trackInfoFromStreamCache.get(id);
 
+        await ensurePlaybackSession();
         const response = await this.fetchWithRetry(
-            `${this.baseUrl}/track/${encodeURIComponent(id)}`,
+            withPlaybackSession(`${this.baseUrl}/track/${encodeURIComponent(id)}`),
             {
                 signal: options.signal,
                 headers: {
@@ -1013,7 +1015,7 @@ export class TracksStreamerAPI {
         const streamUrl = `${this.baseUrl}/track/${rawId}`;
 
         return {
-            url: streamUrl,
+            url: withPlaybackSession(streamUrl),
             sourceUrl: streamUrl,
             provider: 'monochrome',
             quality: 'LOSSLESS',
@@ -1039,6 +1041,7 @@ export class TracksStreamerAPI {
      * @returns {Promise<Object|null>} Stream info or null if unresolved
      */
     async resolveTrackStream(idOrTrack, quality = 'LOSSLESS', options = {}) {
+        await ensurePlaybackSession();
         const inputTrack = options.track || (typeof idOrTrack === 'object' ? idOrTrack : null);
         const id = typeof idOrTrack === 'string' ? idOrTrack : String(inputTrack?.id || '');
 
