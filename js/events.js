@@ -514,7 +514,57 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
     let _previousTrackId = null;
     let _trackPlayStartTime = null;
 
+    // Re-request the current track (fresh URL, same position) when its stream dies.
+    // At most 2 tries per track per minute so a really dead track can't loop forever.
+    const retryStream = (element, reason) => {
+        if (!player.currentTrack) return;
+        const trackId = player.currentTrack.id;
+        const now = Date.now();
+        if (player.streamRetry?.id !== trackId || now - player.streamRetry.at > 60000) {
+            player.streamRetry = { id: trackId, n: 0, at: now };
+        }
+        player.streamRetry.at = now;
+        if (player.streamRetry.n >= 2) return;
+        const attempt = ++player.streamRetry.n;
+        const resumeAt = element.currentTime || 0;
+        const queueIndex = player.currentQueueIndex;
+        console.warn(`${reason}, retrying (${attempt}/2) from ${resumeAt.toFixed(1)}s`);
+        setTimeout(() => {
+            if (player.currentTrack?.id === trackId && player.currentQueueIndex === queueIndex) {
+                player.playTrackFromQueue(resumeAt);
+            }
+        }, 700 * attempt);
+    };
+
+    const STALL_TIMEOUT_MS = 12000;
+
     const setupMediaListeners = (element) => {
+        // Browsers often just sit in "loading" forever when a stream connection dies, without
+        // ever firing 'error'. If playback makes no progress for a while, treat it as failed.
+        let stallTimer = null;
+        const clearStall = () => {
+            clearTimeout(stallTimer);
+            stallTimer = null;
+        };
+        const armStall = () => {
+            if (stallTimer || player.activeElement !== element || element.paused) return;
+            const stalledAt = element.currentTime;
+            stallTimer = setTimeout(() => {
+                stallTimer = null;
+                if (player.activeElement !== element || element.paused || !element.src) return;
+                if (element.readyState >= 3 || element.currentTime !== stalledAt) return;
+                retryStream(element, 'Stream stalled');
+            }, STALL_TIMEOUT_MS);
+        };
+        element.addEventListener('waiting', armStall);
+        element.addEventListener('stalled', armStall);
+        element.addEventListener('playing', clearStall);
+        element.addEventListener('pause', clearStall);
+        element.addEventListener('emptied', clearStall);
+        element.addEventListener('timeupdate', () => {
+            if (stallTimer && element.readyState >= 3) clearStall();
+        });
+
         element.addEventListener('loadstart', () => {
             if (player.activeElement === element) {
                 historyLoggedTrackId = null;
@@ -730,6 +780,12 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
                 if (player.isFallbackInProgress || canFallback) {
                     return;
                 }
+            }
+
+            // A dropped stream (network error) or a broken response (format error) leaves the
+            // player stuck at 0:00. Re-request the track, resuming where it was.
+            if (player.currentTrack && error && (error.code === 2 || error.code === 4)) {
+                retryStream(element, 'Stream failed');
             }
         });
 
