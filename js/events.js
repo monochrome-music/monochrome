@@ -524,7 +524,20 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
             player.streamRetry = { id: trackId, n: 0, at: now };
         }
         player.streamRetry.at = now;
-        if (player.streamRetry.n >= 2) return;
+        if (player.streamRetry.n >= 2) {
+            // Primary source keeps failing: play this track once from the backup source.
+            if (player.altSourceTrackId === trackId) return;
+            player.altSourceTrackId = trackId;
+            const resumeAt = element.currentTime || 0;
+            const queueIndex = player.currentQueueIndex;
+            console.warn(`${reason}, switching to backup source from ${resumeAt.toFixed(1)}s`);
+            setTimeout(() => {
+                if (player.currentTrack?.id === trackId && player.currentQueueIndex === queueIndex) {
+                    player.playTrackFromQueue(resumeAt);
+                }
+            }, 700);
+            return;
+        }
         const attempt = ++player.streamRetry.n;
         const resumeAt = element.currentTime || 0;
         const queueIndex = player.currentQueueIndex;

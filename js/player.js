@@ -1488,12 +1488,15 @@ export class Player {
                 }
 
                 // Manifest ReplayGain: prefer it, supplement with track info if needed
-                const cachedStreamInfo = preparedPlayback ? null : this.preloadCache.get(track.id);
+                // After the primary stream has failed repeatedly, events.js marks the track for the backup source.
+                const useAltSource = this.altSourceTrackId === track.id;
+                if (!useAltSource) this.altSourceTrackId = null;
+                const cachedStreamInfo = preparedPlayback || useAltSource ? null : this.preloadCache.get(track.id);
                 const streamInfoPromise = preparedPlayback?.streamInfo
                     ? Promise.resolve(preparedPlayback.streamInfo)
                     : cachedStreamInfo
                       ? Promise.resolve(cachedStreamInfo)
-                      : this.api.getStreamUrl(track.id, this.quality, { track });
+                      : this.api.getStreamUrl(track.id, this.quality, { track, alt: useAltSource });
 
                 // We only need the legacy track info if we missed getting ReplayGain from the manifest endpoint
                 let resolvedStreamInfo = await streamInfoPromise;

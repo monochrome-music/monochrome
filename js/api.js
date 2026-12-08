@@ -1,4 +1,5 @@
 //js/api.js
+import { resolveAltStream } from './alt-source.js';
 import {
     RATE_LIMIT_ERROR_MESSAGE,
     deriveTrackQuality,
@@ -2715,6 +2716,12 @@ export class LosslessAPI {
         const isApple = inputTrack?.provider === 'apple' || String(id || '').startsWith('apple:');
         const track = inputTrack || (id && !isApple ? await this.getTrackMetadata(id).catch(() => null) : null);
 
+        if (options?.alt) {
+            const altResult = await resolveAltStream(track, quality);
+            if (altResult?.url) return altResult;
+            throw new Error(`No backup stream for track ID: ${id}`);
+        }
+
         let streamResult = null;
         try {
             streamResult = await tracksStreamerAPI.resolveTrackStream(id, quality, { track });
@@ -2731,6 +2738,9 @@ export class LosslessAPI {
             this.streamCache.set(cacheKey, streamResult);
             return streamResult;
         }
+
+        const altResult = await resolveAltStream(track, quality).catch(() => null);
+        if (altResult?.url) return altResult;
 
         throw new Error(`Could not resolve stream URL for track ID: ${id}`);
     }
