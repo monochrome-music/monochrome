@@ -1,9 +1,20 @@
-import { cleanString, scoreTrackCandidate } from './tracks-api.js';
+import { cleanString, scoreTrackCandidate, normalizeTracksTrack, normalizeTracksRelease } from './tracks-api.js';
 
 const DEEZER_API = 'https://api.deezer.com';
 const CACHE_TTL = 6 * 60 * 60 * 1000;
 const MATCH_THRESHOLD = 140;
 const COMPILATION_RE = /\b(best of|greatest hits|gold|essential|collection|anthology|hits|live|unplugged|b-sides)\b/i;
+
+function exploreBase() {
+    let stored = '';
+    try {
+        stored = localStorage.getItem('explore-worker-url') || '';
+    } catch {}
+    return (stored || import.meta.env.VITE_EXPLORE_WORKER || 'https://cache12345.opsectron3000.workers.dev').replace(
+        /\/+$/,
+        ''
+    );
+}
 
 function proxyBase() {
     let stored = '';
@@ -252,6 +263,30 @@ export class DeezerRecommendations {
     }
 
     async explore(genreId = 0) {
+        const cached = await this.exploreFromWorker(genreId);
+        if (cached) return cached;
+        return this.exploreLocal(genreId);
+    }
+
+    async exploreFromWorker(genreId) {
+        const base = exploreBase();
+        if (!base) return null;
+        try {
+            const res = await fetch(`${base}/explore?genre=${genreId}`);
+            if (!res.ok) return null;
+            const data = await res.json();
+            const tracks = (data.tracks || []).map(normalizeTracksTrack).filter(Boolean);
+            const newAlbums = (data.newAlbums || []).map(normalizeTracksRelease).filter(Boolean);
+            const albums = (data.albums || []).map(normalizeTracksRelease).filter(Boolean);
+            if (tracks.length + newAlbums.length + albums.length < 12) return null;
+            this.musicApi.cacheTracks?.(tracks);
+            return { newAlbums, albums, tracks };
+        } catch {
+            return null;
+        }
+    }
+
+    async exploreLocal(genreId = 0) {
         const safe = (p) => this.get(p).catch(() => null);
         const [releases, selection, chartAlbums, chartTracks] = await Promise.all([
             safe(`/editorial/${genreId}/releases?limit=30`),
