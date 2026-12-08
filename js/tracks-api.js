@@ -6,7 +6,7 @@ import { ensurePlaybackSession, withPlaybackSession } from './playback-session.j
  * Public Host: https://tracks.monochrome.st
  */
 
-export const TRACKS_API_BASE_URL = 'https://tracks.monochrome.st';
+export const TRACKS_API_BASE_URL = 'https://search-api.monochrome.st/default';
 
 const FLAC_TAG_WINDOW_BYTES = 64 * 1024;
 

@@ -2570,7 +2570,7 @@ export class UIRenderer {
         const sidebarText = document.getElementById('sidebar-donate-goal-text');
 
         try {
-            const response = await fetch('https://tracks.monochrome.st/goal');
+            const response = await fetch('https://search-api.monochrome.st/default/goal');
             const data = await response.json();
             let percentage = 0;
 

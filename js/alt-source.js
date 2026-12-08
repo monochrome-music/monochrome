@@ -3,7 +3,7 @@
 
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 
-export const ALT_SOURCE_BASE_URL = 'https://senl.monochrome.st';
+export const ALT_SOURCE_BASE_URL = 'https://search-api.monochrome.st/senl';
 
 const normalize = (value) =>
     String(value || '')

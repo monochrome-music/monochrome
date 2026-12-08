@@ -2,8 +2,8 @@
 // backends for a few hours. Stream URLs carry the session as `?s=`.
 
 const TURNSTILE_SITE_KEY = '0x4AAAAAAGmew3RJQYpSCpQZ';
-const SESSION_ENDPOINT = 'https://tracks.monochrome.st/session';
-const PROTECTED_HOSTS = new Set(['tracks.monochrome.st', 'senl.monochrome.st']);
+const SESSION_ENDPOINT = 'https://search-api.monochrome.st/session';
+const PROTECTED_HOSTS = new Set(['search-api.monochrome.st', 'tracks.monochrome.st', 'senl.monochrome.st']);
 const STORAGE_KEY = 'playback-session';
 const RENEW_MARGIN_SECS = 30 * 60;
 
