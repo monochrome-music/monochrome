@@ -150,7 +150,6 @@ function createDownloadNotification() {
 function friendlyEnrichError(error) {
     const msg = String(error?.message || error || '');
     if (msg.includes('Could not resolve audio stream')) return 'no audio stream is available for this track';
-    if (msg.includes('DOLBY ATMOS') || msg.includes('Dolby Atmos')) return msg;
     if (msg.includes('status 404')) return 'this track was not found on the provider';
     if (msg.includes('status 422')) return 'this track cannot be downloaded';
     return msg || 'the track could not be prepared for download';
@@ -351,7 +350,6 @@ async function downloadTrackBlob(track, quality, api, signal = null, onProgress 
         signal,
         onProgress,
         triggerDownload: false,
-        calculateDashBytes: false,
     });
 
     // Detect actual format from blob signature BEFORE adding metadata
@@ -1201,7 +1199,6 @@ export async function downloadTrackWithMetadata(
             onProgress: (progress) => {
                 updateDownloadProgress(track.id, progress);
             },
-            calculateDashBytes: true,
             triggerDownload: false,
         });
 

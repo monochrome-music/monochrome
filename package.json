@@ -87,7 +87,6 @@
         "lucide-static": "^0.577.0",
         "mime": "^4.1.0",
         "pocketbase": "^0.26.8",
-        "shaka-player": "^5.0.7",
         "simple-icons": "^16.12.0",
         "svgo": "^4.0.1",
         "typescript-eslint": "^8.57.2",

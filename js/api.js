@@ -9,21 +9,11 @@ import {
     getExtensionFromBlob,
     getTrackDiscNumber,
     normalizeQualityToken,
-    isAtmosQuality,
-    isAc4AtmosQuality,
     getTrackCoverId,
     getCoverBlob,
 } from './utils.js';
-import {
-    preferDolbyAtmosSettings,
-    trackDateSettings,
-    devModeSettings,
-    unifiedPlaybackSettings,
-    playbackSourceSettings,
-} from './storage.js';
+import { trackDateSettings, devModeSettings, playbackSourceSettings } from './storage.js';
 import { APICache } from './cache.js';
-import { DashDownloader } from './dash-downloader.ts';
-import { HlsDownloader } from './hls-downloader.js';
 import { getProxyUrl } from './proxy-utils.js';
 import { loadFfmpeg, FfmpegError, ffmpeg } from './ffmpeg.js';
 import { triggerDownload, applyAudioPostProcessing } from './download-utils.ts';
@@ -32,7 +22,6 @@ import { DownloadProgress } from './progressEvents.js';
 import { resolveDownloadTotalBytes } from './downloadProgressUtils.js';
 import { readableStreamIterator } from './readableStreamIterator.js';
 import { tracksStreamerAPI } from './tracks-api.js';
-import { canBrowserStreamAtmosQuality } from './platform-detection.js';
 import {
     TrackAlbum,
     EnrichedAlbum,
@@ -44,16 +33,8 @@ import {
     PreparedTrack,
 } from './container-classes.js';
 
-export const DASH_MANIFEST_UNAVAILABLE_CODE = 'DASH_MANIFEST_UNAVAILABLE';
-export const UNSUPPORTED_PLAYBACK_CODEC_CODE = 'UNSUPPORTED_PLAYBACK_CODEC';
 export const STRICT_QUALITY_UNAVAILABLE_CODE = 'STRICT_QUALITY_UNAVAILABLE';
 export { resolveDownloadTotalBytes };
-const UNIFIED_PLAYBACK_RATE_LIMITED_UNTIL_KEY = 'unified-playback-rate-limited-until';
-const UNIFIED_PLAYBACK_RATE_LIMIT_DURATION_MS = 30 * 60 * 1000;
-const UNIFIED_TURNSTILE_JWT_KEY = 'unified-playback-turnstile-jwt';
-const UNIFIED_TURNSTILE_EXPIRY_KEY = 'unified-playback-turnstile-expiry';
-const UNIFIED_TURNSTILE_SITE_KEY = '0x4AAAAAADgxqF6QVMm0GLHH';
-const UNIFIED_TURNSTILE_EXPIRY_LEEWAY_SECONDS = 15;
 
 export class LosslessAPI {
     constructor(settings) {
@@ -63,9 +44,6 @@ export class LosslessAPI {
             ttl: 1000 * 60 * 30,
         });
         this.streamCache = new Map();
-        this.unifiedPlaybackRequests = new Map();
-        this.unifiedPlaybackFailures = new Map();
-        this.turnstileLoadPromise = null;
         this._combinedSearchUnavailable = false;
 
         setInterval(
@@ -1568,18 +1546,6 @@ export class LosslessAPI {
         return ['FLAC_HIRES', 'FLAC', 'AACLC', 'HEAACV1', 'EAC3_JOC'];
     }
 
-    shouldUseAdaptiveTrackManifest(download = false) {
-        if (download || typeof localStorage === 'undefined') {
-            return false;
-        }
-
-        try {
-            return (localStorage.getItem('adaptive-playback-quality') || '').toLowerCase() === 'auto';
-        } catch {
-            return false;
-        }
-    }
-
     getAudioQualityFromManifestFormats(formats = []) {
         if (formats.includes('EAC3_JOC')) return 'DOLBY_ATMOS_EAC3_HIGH';
         if (formats.includes('FLAC_HIRES')) return 'HI_RES_LOSSLESS';
@@ -1729,9 +1695,6 @@ export class LosslessAPI {
                 id: String(id),
                 quality: requestedQuality,
             });
-            if (quality === 'DOLBY_ATMOS' || preferDolbyAtmosSettings.isEnabled()) {
-                trackParams.set('immersiveAudio', 'true');
-            }
             response = await this.fetchWithRetry(`/track/?${trackParams.toString()}`, { type: 'streaming' });
             jsonResponse = await response.json();
             const playbackInfo = jsonResponse.data || jsonResponse;
@@ -1742,315 +1705,8 @@ export class LosslessAPI {
         return result;
     }
 
-    getLegacySourceQuality(quality = 'LOSSLESS', { preferAdaptiveAuto = false } = {}) {
-        let adaptiveQuality = null;
-        try {
-            adaptiveQuality =
-                typeof localStorage !== 'undefined'
-                    ? localStorage.getItem('adaptive-playback-quality') || 'auto'
-                    : null;
-        } catch {}
-        if (preferAdaptiveAuto && String(adaptiveQuality || '').toLowerCase() === 'auto') {
-            // Let the unified API check exact UHD and then exact HD cache keys.
-            return null;
-        }
-
-        const qualityMap = {
-            auto: 'UHD',
-            AUTO: 'UHD',
-            ADAPTIVE: 'UHD',
-            HI_RES_LOSSLESS: 'UHD',
-            LOSSLESS: 'HD',
-            HIGH: 'SD_HIGH',
-            LOW: 'SD_LOW',
-            NORMAL: 'SD_MEDIUM',
-            DOLBY_ATMOS_EAC3_HIGH: 'DOLBY_ATMOS_EAC3_HIGH',
-            DOLBY_ATMOS_EAC3_LOW: 'DOLBY_ATMOS_EAC3_LOW',
-            DOLBY_ATMOS_AC4_HIGH: 'DOLBY_ATMOS_AC4_HIGH',
-            DOLBY_ATMOS_AC4_LOW: 'DOLBY_ATMOS_AC4_LOW',
-        };
-        return qualityMap[quality] || qualityMap[normalizeQualityToken(quality)] || 'HD';
-    }
-
-    getUnifiedPlaybackRateLimitedUntil() {
-        try {
-            return Number(localStorage.getItem(UNIFIED_PLAYBACK_RATE_LIMITED_UNTIL_KEY) || 0);
-        } catch {
-            return this.unifiedPlaybackRateLimitedUntil || 0;
-        }
-    }
-
-    isUnifiedPlaybackRateLimited() {
-        return Date.now() < this.getUnifiedPlaybackRateLimitedUntil();
-    }
-
-    setUnifiedPlaybackRateLimited(response = null) {
-        const retryAfter = response?.headers?.get?.('Retry-After');
-        const seconds = Number(retryAfter);
-        const retryAt = Date.parse(retryAfter || '');
-        const until =
-            Number.isFinite(seconds) && seconds > 0
-                ? Date.now() + seconds * 1000
-                : Number.isFinite(retryAt)
-                  ? retryAt
-                  : Date.now() + UNIFIED_PLAYBACK_RATE_LIMIT_DURATION_MS;
-        this.unifiedPlaybackRateLimitedUntil = until;
-        try {
-            localStorage.setItem(UNIFIED_PLAYBACK_RATE_LIMITED_UNTIL_KEY, String(until));
-        } catch {}
-
-        for (const [key, value] of this.streamCache.entries()) {
-            if (value?.provider === 'legacy' || value?.provider === 'monochrome') {
-                this.streamCache.delete(key);
-            }
-        }
-
-        console.warn('Unified Playback API rate limited the client; temporarily falling back');
-    }
-
-    getLegacySelectedQualityInfo(trackInfo) {
-        if (!Array.isArray(trackInfo?.available_qualities)) return null;
-        return trackInfo.available_qualities.find((item) => item.quality === trackInfo.quality_selected) || null;
-    }
-
-    getLegacyCodecString(codec) {
-        const normalized = String(codec || '').toLowerCase();
-        if (normalized === 'flac') return 'fLaC';
-        if (normalized === 'opus') return 'Opus';
-        if (normalized === 'aac' || normalized === 'aac-lc' || normalized === 'mp4a') return 'mp4a.40.2';
-        if (['eac3', 'e-ac-3', 'eac3-joc', 'eac3_joc', 'ec-3'].includes(normalized)) return 'ec-3';
-        if (normalized === 'ac4' || normalized === 'ac-4') return 'ac-4';
-        return normalized;
-    }
-
-    getLegacyMimeType(qualityInfo = null) {
-        const codec = this.getLegacyCodecString(qualityInfo?.codec);
-        return codec ? `audio/mp4; codecs="${codec}"` : 'audio/mp4';
-    }
-
     async canPlayLegacyStream(_trackInfo = null) {
         return false;
-    }
-
-    getLegacyQualityDisplay(trackInfo, qualityInfo = null) {
-        const quality = String(trackInfo?.quality_selected || trackInfo?.quality_requested || '')
-            .trim()
-            .toUpperCase();
-        if (qualityInfo?.bitDepth && qualityInfo?.sampleRate) {
-            const sampleRate =
-                qualityInfo.sampleRate === 44100 ? '44.1' : String(Math.round(qualityInfo.sampleRate / 1000));
-            const prefix = qualityInfo.bitDepth > 16 || qualityInfo.sampleRate > 48000 ? 'HD' : 'FLAC';
-            return `${prefix} ${qualityInfo.bitDepth}/${sampleRate}`;
-        }
-        return quality.replace(/^UHD_/, 'HD ').replace(/^HD_/, 'FLAC ').replace(/_/g, ' ');
-    }
-
-    async fetchWithTimeout(url, options = {}, timeout = 10000) {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), timeout);
-        try {
-            return await fetch(url, {
-                ...options,
-                signal: options.signal || controller.signal,
-            });
-        } finally {
-            clearTimeout(timeoutId);
-        }
-    }
-
-    async loadTurnstile() {
-        if (typeof window === 'undefined' || typeof document === 'undefined') {
-            throw new Error('Turnstile is only available in the browser');
-        }
-        if (window.turnstile) return window.turnstile;
-        if (this.turnstileLoadPromise) return this.turnstileLoadPromise;
-
-        this.turnstileLoadPromise = new Promise((resolve, reject) => {
-            const existing = document.querySelector('script[data-unified-playback-turnstile]');
-            if (existing) {
-                existing.addEventListener('load', () => resolve(window.turnstile), { once: true });
-                existing.addEventListener('error', () => reject(new Error('Failed to load Turnstile')), {
-                    once: true,
-                });
-                return;
-            }
-
-            const script = document.createElement('script');
-            script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-            script.async = true;
-            script.defer = true;
-            script.dataset.unifiedPlaybackTurnstile = 'true';
-            script.onload = () => resolve(window.turnstile);
-            script.onerror = () => reject(new Error('Failed to load Turnstile'));
-            document.head.appendChild(script);
-        }).finally(() => {
-            this.turnstileLoadPromise = null;
-        });
-
-        return this.turnstileLoadPromise;
-    }
-
-    getUnifiedTurnstileContainer() {
-        let panel = document.getElementById('unified-playback-turnstile-panel');
-        if (!panel) {
-            panel = document.createElement('div');
-            panel.id = 'unified-playback-turnstile-panel';
-            panel.style.position = 'fixed';
-            panel.style.right = '16px';
-            panel.style.bottom = '84px';
-            panel.style.zIndex = '9999';
-            panel.style.padding = '12px';
-            panel.style.border = '1px solid var(--border)';
-            panel.style.borderRadius = 'var(--radius-md)';
-            panel.style.background = 'var(--card)';
-            panel.style.color = 'var(--foreground)';
-            panel.style.boxShadow = '0 12px 32px rgba(0, 0, 0, 0.28)';
-            panel.style.display = 'none';
-            panel.innerHTML = `
-                <div style="font-weight: 600; margin-bottom: 0.5rem;">Cloudflare verification</div>
-                <div id="unified-playback-turnstile-container"></div>
-            `;
-            document.body.appendChild(panel);
-        }
-        return panel.querySelector('#unified-playback-turnstile-container');
-    }
-
-    async getUnifiedTurnstileResponse() {
-        const turnstile = await this.loadTurnstile();
-        const container = this.getUnifiedTurnstileContainer();
-        const panel = document.getElementById('unified-playback-turnstile-panel');
-        container.innerHTML = '';
-
-        return await new Promise((resolve, reject) => {
-            let widgetId = null;
-            let timeoutId = null;
-            let settled = false;
-            const finish = (error, token = null) => {
-                if (settled) return;
-                settled = true;
-                clearTimeout(timeoutId);
-                // Remove the widget, but keep the container attached to the DOM.
-                // Cloudflare's SDK schedules an internal reset asynchronously when a
-                // widget settles, and it throws "Nothing to reset found for provided
-                // container" if the container was already detached. Hiding the panel
-                // instead of removing it keeps the container reachable so that
-                // cleanup can complete without erroring.
-                if (widgetId != null && turnstile.remove) {
-                    try {
-                        turnstile.remove(widgetId);
-                    } catch {}
-                }
-                if (panel) panel.style.display = 'none';
-                if (error) reject(error);
-                else resolve(token);
-            };
-            timeoutId = setTimeout(() => finish(new Error('Turnstile timed out')), 30000);
-
-            try {
-                widgetId = turnstile.render(container, {
-                    sitekey: UNIFIED_TURNSTILE_SITE_KEY,
-                    action: 'auth',
-                    execution: 'execute',
-                    appearance: 'interaction-only',
-                    theme: 'auto',
-                    'before-interactive-callback': () => {
-                        if (panel) panel.style.display = 'block';
-                    },
-                    callback: (token) => finish(null, token),
-                    'error-callback': () => finish(new Error('Turnstile failed')),
-                    'expired-callback': () => finish(new Error('Turnstile expired')),
-                });
-                turnstile.execute(widgetId);
-            } catch (error) {
-                finish(error);
-            }
-        });
-    }
-
-    getJwtExpiry(token) {
-        try {
-            const encoded = token.split('.')[1];
-            const normalized = encoded.replace(/-/g, '+').replace(/_/g, '/');
-            const padded = normalized + '='.repeat((4 - (normalized.length % 4)) % 4);
-            return Number(JSON.parse(atob(padded)).exp || 0);
-        } catch {
-            return 0;
-        }
-    }
-
-    clearUnifiedTurnstileJwt() {
-        try {
-            localStorage.removeItem(UNIFIED_TURNSTILE_JWT_KEY);
-            localStorage.removeItem(UNIFIED_TURNSTILE_EXPIRY_KEY);
-        } catch {}
-    }
-
-    getCachedUnifiedTurnstileJwt() {
-        try {
-            const jwt = localStorage.getItem(UNIFIED_TURNSTILE_JWT_KEY);
-            const expiry = Number(localStorage.getItem(UNIFIED_TURNSTILE_EXPIRY_KEY) || 0);
-            if (!jwt || expiry <= Math.floor(Date.now() / 1000) + UNIFIED_TURNSTILE_EXPIRY_LEEWAY_SECONDS) {
-                this.clearUnifiedTurnstileJwt();
-                return null;
-            }
-            return jwt;
-        } catch {
-            return null;
-        }
-    }
-
-    async getUnifiedTurnstileJwt({ forceRefresh = false } = {}) {
-        if (!forceRefresh) {
-            const cachedJwt = this.getCachedUnifiedTurnstileJwt();
-            if (cachedJwt) return cachedJwt;
-            if (this._unifiedTurnstileJwtPromise) return this._unifiedTurnstileJwtPromise;
-        } else {
-            this.clearUnifiedTurnstileJwt();
-        }
-
-        const apiToken = unifiedPlaybackSettings.getApiToken().trim();
-        if (!apiToken) return null;
-
-        this._unifiedTurnstileJwtPromise = (async () => {
-            const turnstileToken = await this.getUnifiedTurnstileResponse();
-            const apiBaseUrl = unifiedPlaybackSettings.getApiBaseUrl().replace(/\/+$/, '');
-            const response = await this.fetchWithTimeout(
-                `${apiBaseUrl}/api/auth/turnstile`,
-                {
-                    method: 'POST',
-                    headers: {
-                        Authorization: `Bearer ${apiToken}`,
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({ turnstile_token: turnstileToken }),
-                    cache: 'no-store',
-                },
-                15000
-            );
-            if (!response.ok) {
-                throw new Error(`Unified Playback Turnstile exchange failed: ${response.status}`);
-            }
-
-            const data = await response.json();
-            const jwt = String(data.access_token || data.jwt || data.token || '').trim();
-            if (!jwt) {
-                throw new Error('Unified Playback Turnstile exchange returned no JWT');
-            }
-            const expiry = this.getJwtExpiry(jwt) || Math.floor(Date.now() / 1000) + 60 * 60;
-            localStorage.setItem(UNIFIED_TURNSTILE_JWT_KEY, jwt);
-            localStorage.setItem(UNIFIED_TURNSTILE_EXPIRY_KEY, String(expiry));
-            return jwt;
-        })().finally(() => {
-            this._unifiedTurnstileJwtPromise = null;
-        });
-
-        return this._unifiedTurnstileJwtPromise;
-    }
-
-    bytesToHex(bytes) {
-        return Array.from(bytes)
-            .map((byte) => byte.toString(16).padStart(2, '0'))
-            .join('');
     }
 
     escapeXml(value) {
@@ -2060,546 +1716,6 @@ export class LosslessAPI {
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&apos;');
-    }
-
-    formatDurationForMpd(seconds) {
-        const duration = Number.isFinite(seconds) && seconds > 0 ? seconds : 3600;
-        return `PT${duration.toFixed(3).replace(/\.?0+$/, '')}S`;
-    }
-
-    readMp4Uint32(bytes, offset) {
-        if (offset + 4 > bytes.length) return null;
-        return ((bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3]) >>> 0;
-    }
-
-    readMp4Uint64(bytes, offset) {
-        const high = this.readMp4Uint32(bytes, offset);
-        const low = this.readMp4Uint32(bytes, offset + 4);
-        if (high == null || low == null) return null;
-        return high * 2 ** 32 + low;
-    }
-
-    readMp4Type(bytes, offset) {
-        if (offset + 4 > bytes.length) return null;
-        return String.fromCharCode(bytes[offset], bytes[offset + 1], bytes[offset + 2], bytes[offset + 3]);
-    }
-
-    findTopLevelMp4Boxes(buffer) {
-        const bytes = new Uint8Array(buffer);
-        const boxes = [];
-        let offset = 0;
-
-        while (offset + 8 <= bytes.length) {
-            const size32 = this.readMp4Uint32(bytes, offset);
-            const type = this.readMp4Type(bytes, offset + 4);
-            if (!size32 || !type) break;
-
-            let size = size32;
-            let headerSize = 8;
-            if (size32 === 1) {
-                size = this.readMp4Uint64(bytes, offset + 8);
-                headerSize = 16;
-            } else if (size32 === 0) {
-                size = bytes.length - offset;
-            }
-
-            if (!Number.isFinite(size) || size < headerSize || offset + size > bytes.length) break;
-            boxes.push({
-                type,
-                start: offset,
-                end: offset + size - 1,
-                size,
-                headerSize,
-            });
-            offset += size;
-        }
-
-        return boxes;
-    }
-
-    findMp4SidxInfo(buffer) {
-        const bytes = new Uint8Array(buffer);
-
-        for (let typeOffset = 4; typeOffset < bytes.length - 32; typeOffset++) {
-            if (this.readMp4Type(bytes, typeOffset) !== 'sidx') continue;
-
-            const boxStart = typeOffset - 4;
-            let size = this.readMp4Uint32(bytes, boxStart);
-            let payloadOffset = typeOffset + 4;
-            if (size === 1) {
-                size = this.readMp4Uint64(bytes, boxStart + 8);
-                payloadOffset = boxStart + 16;
-            }
-
-            if (!Number.isFinite(size) || size < 32 || boxStart + size > bytes.length) continue;
-
-            const version = bytes[payloadOffset];
-            let cursor = payloadOffset + 4;
-            cursor += 4;
-            const timescale = this.readMp4Uint32(bytes, cursor);
-            cursor += 4;
-            if (!timescale) continue;
-
-            let earliestPresentationTime;
-            let firstOffset;
-            if (version === 0) {
-                earliestPresentationTime = this.readMp4Uint32(bytes, cursor);
-                cursor += 4;
-                firstOffset = this.readMp4Uint32(bytes, cursor);
-                cursor += 4;
-            } else if (version === 1) {
-                earliestPresentationTime = this.readMp4Uint64(bytes, cursor);
-                cursor += 8;
-                firstOffset = this.readMp4Uint64(bytes, cursor);
-                cursor += 8;
-            } else {
-                continue;
-            }
-
-            cursor += 2;
-            if (cursor + 2 > boxStart + size) continue;
-            const referenceCount = (bytes[cursor] << 8) | bytes[cursor + 1];
-            cursor += 2;
-            let durationUnits = 0;
-            for (let i = 0; i < referenceCount; i++) {
-                if (cursor + 12 > boxStart + size) {
-                    throw new Error('Protected MP4 has a truncated SIDX');
-                }
-                const chunk = this.readMp4Uint32(bytes, cursor);
-                cursor += 4;
-                const referenceType = (chunk & 0x80000000) >>> 31;
-                const subsegmentDuration = this.readMp4Uint32(bytes, cursor);
-                cursor += 4;
-                cursor += 4;
-                if (referenceType === 1 || subsegmentDuration == null) {
-                    throw new Error('Protected MP4 uses unsupported hierarchical SIDX');
-                }
-                durationUnits += subsegmentDuration;
-            }
-
-            return {
-                start: boxStart,
-                end: boxStart + size - 1,
-                firstSegmentStart: boxStart + size + firstOffset,
-                durationSeconds: durationUnits / timescale,
-                earliestPresentationTime,
-                timescale,
-            };
-        }
-
-        return null;
-    }
-
-    async readInitialBytes(response, maxBytes) {
-        if (!response.body) {
-            const buffer = await response.arrayBuffer();
-            return buffer.slice(0, maxBytes);
-        }
-
-        const reader = response.body.getReader();
-        const chunks = [];
-        let totalBytes = 0;
-
-        try {
-            while (totalBytes < maxBytes) {
-                const { done, value } = await reader.read();
-                if (done || !value) break;
-
-                chunks.push(value);
-                totalBytes += value.byteLength;
-            }
-        } finally {
-            await reader.cancel().catch(() => {});
-        }
-
-        const output = new Uint8Array(Math.min(totalBytes, maxBytes));
-        let offset = 0;
-        for (const chunk of chunks) {
-            const slice = chunk.subarray(0, Math.min(chunk.byteLength, output.byteLength - offset));
-            output.set(slice, offset);
-            offset += slice.byteLength;
-            if (offset >= output.byteLength) break;
-        }
-
-        return output.buffer;
-    }
-
-    getLegacyTrackTitle(track) {
-        const title = String(track?.title || track?.name || '').trim();
-        const version = String(track?.version || '').trim();
-        return title && version ? `${title} (${version})` : title;
-    }
-
-    getLegacyTrackArtist(track) {
-        if (Array.isArray(track?.artists) && track.artists.length > 0) {
-            const artists = track.artists
-                .map((artist) => (typeof artist === 'string' ? artist : artist?.name || artist?.title))
-                .map((name) => String(name || '').trim())
-                .filter(Boolean);
-            if (artists.length > 0) return artists.join(', ');
-        }
-        if (typeof track?.artist === 'string') return track.artist.trim();
-        if (track?.artist?.name) return String(track.artist.name).trim();
-        return '';
-    }
-
-    getLegacyTrackAlbum(track) {
-        if (typeof track?.album === 'string') return track.album.trim();
-        return String(track?.album?.title || track?.album?.name || '').trim();
-    }
-
-    getLegacyTrackDuration(track) {
-        const duration = Number(track?.duration);
-        if (!Number.isFinite(duration) || duration <= 0) return null;
-        return duration > 10000 ? duration / 1000 : duration;
-    }
-
-    buildUnifiedPlaybackLookupParams(track, quality, options = {}) {
-        const title = this.getLegacyTrackTitle(track);
-        if (!title) {
-            throw new Error('Unified Playback lookup requires a track title');
-        }
-
-        const params = new URLSearchParams({ track: title });
-        const artist = this.getLegacyTrackArtist(track);
-        const album = this.getLegacyTrackAlbum(track);
-        const isrc = String(track?.isrc || '')
-            .trim()
-            .toUpperCase();
-        const duration = this.getLegacyTrackDuration(track);
-        const intent = options.intent || 'stream';
-
-        if (artist) params.set('artist', artist);
-        if (album) params.set('album', album);
-        if (isrc) params.set('isrc', isrc);
-        if (duration) params.set('duration', String(Math.round(duration)));
-        if (intent) params.set('intent', intent);
-
-        const canonicalQuality = normalizeQualityToken(quality) || quality;
-        if (canonicalQuality && canonicalQuality !== 'auto' && canonicalQuality !== 'ADAPTIVE') {
-            params.set('quality', canonicalQuality);
-        } else {
-            params.set('quality', 'HI_RES_LOSSLESS');
-        }
-
-        return params;
-    }
-
-    async fetchUnifiedPlaybackEnvelope(track, quality, options = {}) {
-        if (!unifiedPlaybackSettings?.isEnabled() || this.isUnifiedPlaybackRateLimited()) {
-            return null;
-        }
-
-        const apiBaseUrl = unifiedPlaybackSettings.getApiBaseUrl().replace(/\/+$/, '');
-        const apiToken = unifiedPlaybackSettings.getApiToken().trim();
-        if (!apiToken) return null;
-
-        const isDefaultKey = unifiedPlaybackSettings?.isDefaultApiToken
-            ? unifiedPlaybackSettings.isDefaultApiToken(apiToken)
-            : apiToken === unifiedPlaybackSettings?.DEFAULT_API_TOKEN;
-
-        const params = this.buildUnifiedPlaybackLookupParams(track, quality, options);
-        const requestKey = `${apiBaseUrl}\n${apiToken}\n${params.toString()}`;
-        const pendingRequest = this.unifiedPlaybackRequests.get(requestKey);
-        if (pendingRequest) return pendingRequest;
-
-        // Coalesce only overlapping identical lookups. The entry is removed as
-        // soon as it settles because playback resources can contain one-use URLs.
-        const request = (async () => {
-            for (let attempt = 0; attempt < 2; attempt++) {
-                let turnstileJwt = null;
-                if (isDefaultKey || attempt > 0) {
-                    turnstileJwt = await this.getUnifiedTurnstileJwt({ forceRefresh: attempt > 0 }).catch(() => null);
-                    if (!turnstileJwt) return null;
-                } else {
-                    turnstileJwt = this.getCachedUnifiedTurnstileJwt();
-                }
-
-                const headers = {
-                    Accept: 'application/json',
-                    Authorization: `Bearer ${apiToken}`,
-                };
-                if (turnstileJwt) {
-                    headers['X-Turnstile-JWT'] = turnstileJwt;
-                }
-
-                const response = await this.fetchWithTimeout(
-                    `${apiBaseUrl}/api/v2/track/?${params.toString()}`,
-                    {
-                        headers,
-                        cache: 'no-store',
-                    },
-                    20000
-                );
-
-                let envelope = null;
-                try {
-                    envelope = await response.json();
-                } catch {}
-
-                const failureKey = String(track?.id || 'unknown');
-                const rememberFailure = (reason) => {
-                    this.unifiedPlaybackFailures.set(failureKey, {
-                        reason,
-                        status: response.status,
-                        statusText: response.statusText,
-                        response: envelope,
-                    });
-                    if (this.unifiedPlaybackFailures.size > 20) {
-                        this.unifiedPlaybackFailures.delete(this.unifiedPlaybackFailures.keys().next().value);
-                    }
-                };
-
-                if ((response.status === 401 || response.status === 428) && attempt === 0) {
-                    this.clearUnifiedTurnstileJwt();
-                    continue;
-                }
-                if (response.status === 429) {
-                    rememberFailure('rate limited');
-                    this.setUnifiedPlaybackRateLimited(response);
-                    return null;
-                }
-                if (response.status === 404 || response.status === 502) {
-                    rememberFailure('track could not be resolved');
-                    console.warn('Unified Playback could not resolve the track:', envelope?.sources || envelope);
-                    return null;
-                }
-                if (response.status === 401 || response.status === 403 || response.status === 428) {
-                    rememberFailure('authorization failed');
-                    throw new Error(`Unified Playback API authorization failed: ${response.status}`);
-                }
-                if (!response.ok) {
-                    rememberFailure('request failed');
-                    throw new Error(`Unified Playback API failed: ${response.status}`);
-                }
-
-                const schemaMajor = String(envelope?.schema_version || '').split('.')[0];
-                if (schemaMajor !== '1' && schemaMajor !== '2') {
-                    rememberFailure('unsupported schema version');
-                    throw new Error(
-                        `Unsupported Unified Playback schema version: ${envelope?.schema_version || 'missing'}`
-                    );
-                }
-                if (!Array.isArray(envelope.playback) || envelope.playback.length === 0) {
-                    rememberFailure('response contained no playable resources');
-                    console.warn(
-                        'Unified Playback response contained no playable resources:',
-                        envelope?.sources || envelope
-                    );
-                    return null;
-                }
-                this.unifiedPlaybackFailures.delete(failureKey);
-                return envelope;
-            }
-            return null;
-        })();
-
-        this.unifiedPlaybackRequests.set(requestKey, request);
-        try {
-            return await request;
-        } finally {
-            if (this.unifiedPlaybackRequests.get(requestKey) === request) {
-                this.unifiedPlaybackRequests.delete(requestKey);
-            }
-        }
-    }
-
-    getUnifiedPlaybackResource(envelope) {
-        if (!Array.isArray(envelope?.playback)) return null;
-        return envelope.playback.find(
-            (resource) =>
-                resource &&
-                typeof resource.url === 'string' &&
-                resource.url &&
-                (resource.kind === 'audio' || resource.kind === 'manifest') &&
-                (resource.delivery === 'direct' || resource.delivery === 'dash' || resource.delivery === 'hls')
-        );
-    }
-
-    getUnifiedPlaybackCodec(resource) {
-        const source = String(resource?.source || '').toLowerCase();
-        const quality = String(resource?.quality || '').toUpperCase();
-        if (quality.startsWith('DOLBY_ATMOS_AC4_')) return 'ac4';
-        if (quality.startsWith('DOLBY_ATMOS_EAC3_') || quality === 'DOLBY_ATMOS') return 'eac3-joc';
-        if (source === 'legacy' && /^(UHD|HD|HI_RES_LOSSLESS|LOSSLESS)(_|$)/.test(quality)) return 'flac';
-        if (source === 'legacy' && /^(SD|HIGH|LOW)(_|$)/.test(quality)) return 'opus';
-        return resource?.codec?.toLowerCase() || null;
-    }
-
-    getUnifiedPlaybackQualityInfo(resource) {
-        const sampleRate = Number(
-            resource?.sample_rate_hz ?? resource?.sampleRateHz ?? resource?.sample_rate ?? resource?.sampleRate
-        );
-        const bitDepth = Number(resource?.bit_depth ?? resource?.bitDepth);
-        const explicitBitrateKbps = Number(resource?.bitrate_kbps ?? resource?.bitrateKbps);
-        const bandwidth = Number(resource?.bandwidth ?? resource?.bitrate);
-        const channels = Number(resource?.channels);
-
-        return {
-            codec: this.getUnifiedPlaybackCodec(resource),
-            bandwidth: bandwidth || (explicitBitrateKbps ? explicitBitrateKbps * 1000 : null),
-            bitrateKbps: explicitBitrateKbps || (bandwidth ? Math.round(bandwidth / 1000) : null),
-            sampleRate: sampleRate || null,
-            bitDepth: bitDepth || null,
-            channels: channels || null,
-            channelLayout: resource?.channel_layout ?? resource?.channelLayout ?? null,
-        };
-    }
-
-    getUnifiedPlaybackKeyId(resource) {
-        return (
-            resource?.encryption?.key_id ||
-            resource?.encryption?.keyId ||
-            resource?.encryption?.key?.id ||
-            resource?.key_id ||
-            resource?.keyId ||
-            null
-        );
-    }
-
-    getUnifiedPlaybackReplayGain(resource) {
-        const rg = resource?.replay_gain || resource?.replayGain || null;
-        const trackGain = rg?.track_gain_db ?? rg?.trackGainDb ?? resource?.track_gain_db ?? resource?.trackGainDb ?? 0;
-        const trackPeak = rg?.track_peak ?? rg?.trackPeak ?? resource?.track_peak ?? resource?.trackPeak ?? 1;
-        const albumGain = rg?.album_gain_db ?? rg?.albumGainDb ?? resource?.album_gain_db ?? resource?.albumGainDb ?? 0;
-        const albumPeak = rg?.album_peak ?? rg?.albumPeak ?? resource?.album_peak ?? resource?.albumPeak ?? 1;
-        const programLoudness = rg?.program_loudness_lufs ?? resource?.program_loudness_lufs ?? null;
-        const anchorLoudness = rg?.anchor_loudness_lufs ?? resource?.anchor_loudness_lufs ?? null;
-        const truePeak = rg?.true_peak_db ?? resource?.true_peak_db ?? null;
-
-        return {
-            trackReplayGain: typeof trackGain === 'number' ? trackGain : parseFloat(trackGain) || 0,
-            trackPeakAmplitude: typeof trackPeak === 'number' ? trackPeak : parseFloat(trackPeak) || 1,
-            albumReplayGain: typeof albumGain === 'number' ? albumGain : parseFloat(albumGain) || 0,
-            albumPeakAmplitude: typeof albumPeak === 'number' ? albumPeak : parseFloat(albumPeak) || 1,
-            programLoudnessLufs:
-                typeof programLoudness === 'number' ? programLoudness : parseFloat(programLoudness) || null,
-            anchorLoudnessLufs:
-                typeof anchorLoudness === 'number' ? anchorLoudness : parseFloat(anchorLoudness) || null,
-            truePeakDb: typeof truePeak === 'number' ? truePeak : parseFloat(truePeak) || null,
-        };
-    }
-
-    async getUnifiedPlaybackStreamUrl(trackId, quality = 'LOSSLESS', options = {}) {
-        let track = null;
-        let envelope = null;
-        try {
-            track =
-                options.track ||
-                (trackId && !String(trackId).startsWith('apple:')
-                    ? await this.getTrackMetadata(trackId).catch(() => null)
-                    : null);
-            if (!track) return null;
-
-            const intent = options.intent || 'stream';
-            const canonicalQuality = normalizeQualityToken(quality) || quality || 'HI_RES_LOSSLESS';
-            envelope = await this.fetchUnifiedPlaybackEnvelope(track, canonicalQuality, { ...options, intent });
-            if (!envelope) return null;
-
-            const resource = this.getUnifiedPlaybackResource(envelope);
-            if (!resource) {
-                throw new Error('Unified Playback response contained no supported playback resource');
-            }
-
-            const selectedSource = String(resource.source || envelope.selected_source || '').toLowerCase();
-            if (!['legacy', 'mono', 'monochrome'].includes(selectedSource)) {
-                throw new Error(`Unified Playback selected an unsupported source: ${selectedSource || 'unknown'}`);
-            }
-
-            let provider = selectedSource;
-            if (selectedSource === 'mono') provider = 'monochrome';
-            else if (selectedSource === 'legacy') provider = 'legacy';
-
-            const isManifest =
-                resource.kind === 'manifest' ||
-                resource.delivery === 'dash' ||
-                resource.delivery === 'hls' ||
-                (resource.mime_type &&
-                    (resource.mime_type.includes('dash') || resource.mime_type.includes('mpegurl'))) ||
-                (typeof resource.url === 'string' &&
-                    (resource.url.includes('.mpd') ||
-                        resource.url.includes('.m3u8') ||
-                        resource.url.startsWith('data:application/dash+xml')));
-
-            const sourceUrl = resource.url;
-            const qualityInfo = this.getUnifiedPlaybackQualityInfo(resource);
-            const deliveredQuality = resource.quality || envelope.quality_requested || canonicalQuality || quality;
-            const normalizedQuality = normalizeQualityToken(deliveredQuality) || deliveredQuality;
-            const baseResult = {
-                sourceUrl,
-                provider,
-                quality: normalizedQuality,
-                qualityRequested: envelope.quality_requested || canonicalQuality,
-                qualityDisplay:
-                    provider === 'legacy'
-                        ? this.getLegacyQualityDisplay({ quality_selected: normalizedQuality }, qualityInfo)
-                        : provider === 'monochrome'
-                          ? normalizedQuality === 'LOSSLESS'
-                              ? 'FLAC'
-                              : normalizedQuality
-                          : normalizedQuality,
-                keyId: this.getUnifiedPlaybackKeyId(resource),
-                codec: qualityInfo.codec || resource.codec || null,
-                bitDepth: qualityInfo.bitDepth,
-                sampleRate: qualityInfo.sampleRate,
-                sampleRateHz: qualityInfo.sampleRate,
-                bitrateKbps: qualityInfo.bitrateKbps,
-                bandwidth: qualityInfo.bandwidth,
-                channels: qualityInfo.channels,
-                channelLayout: qualityInfo.channelLayout,
-                container: resource.container || null,
-                lossless: resource.lossless ?? null,
-                mediaMimeType: resource.mime_type || (provider === 'monochrome' ? 'audio/flac' : 'audio/mp4'),
-                trackId: envelope.track?.id || null,
-                recordingId: resource.id || null,
-                requestId: envelope.request_id || null,
-                intent: envelope.intent || intent,
-                rgInfo: this.getUnifiedPlaybackReplayGain(resource),
-                waveform: envelope.waveform || resource.waveform || null,
-            };
-
-            if (selectedSource === 'mono' || selectedSource === 'monochrome') {
-                return {
-                    ...baseResult,
-                    url: sourceUrl,
-                    playbackType: isManifest ? 'dash' : 'direct',
-                    mimeType: resource.mime_type || (isManifest ? 'application/dash+xml' : 'audio/flac'),
-                };
-            }
-
-            if (isManifest) {
-                const isHls =
-                    resource.delivery === 'hls' ||
-                    resource.kind === 'hls' ||
-                    (resource.mime_type &&
-                        (resource.mime_type.includes('mpegurl') || resource.mime_type.includes('m3u8'))) ||
-                    (typeof sourceUrl === 'string' && sourceUrl.includes('.m3u8'));
-
-                return {
-                    ...baseResult,
-                    url: sourceUrl,
-                    playbackType: isHls ? 'hls' : 'dash',
-                    mimeType: resource.mime_type || (isHls ? 'application/vnd.apple.mpegurl' : 'application/dash+xml'),
-                };
-            }
-
-            return {
-                ...baseResult,
-                url: sourceUrl,
-                playbackType: 'direct',
-                mimeType: resource.mime_type || 'audio/mp4',
-            };
-        } catch (error) {
-            const failureKey = String(track?.id || trackId || 'unknown');
-            const previousFailure = this.unifiedPlaybackFailures.get(failureKey);
-            this.unifiedPlaybackFailures.set(failureKey, {
-                ...previousFailure,
-                reason: error?.message || String(error),
-                response: previousFailure?.response || envelope,
-            });
-            console.warn(`Unified Playback failed for track ${trackId}:`, error);
-            return null;
-        }
     }
 
     isStreamInfoForCurrentSource(info) {
@@ -2735,7 +1851,7 @@ export class LosslessAPI {
         return streamUrl;
     }
 
-    async enrichTrack(input, { downloadQuality = 'HI_RES_LOSSLESS' }) {
+    async enrichTrack(input, { downloadQuality = 'LOSSLESS' }) {
         downloadQuality = normalizeQualityToken(downloadQuality) || downloadQuality;
 
         const id = input?.id || input;
@@ -2866,12 +1982,12 @@ export class LosslessAPI {
     /**
      * Downloads a track or video from the catalog in the specified quality.
      *
-     * Handles multiple stream types (DASH, HLS, and direct HTTP), applies post-processing
+     * Fetches the direct stream, applies post-processing
      * for audio tracks, adds metadata, and optionally triggers a browser download.
      *
      * @async
      * @param {string} id - The track or video ID
-     * @param {string} [quality='HI_RES_LOSSLESS'] - The desired audio quality (e.g., 'HI_RES_LOSSLESS', 'LOSSLESS', 'HIGH', 'NORMAL').
+     * @param {string} [quality='LOSSLESS'] - The desired audio quality ('LOSSLESS', 'HIGH' or 'LOW').
      *                                               Custom FFMPEG formats are transcoded from LOSSLESS.
      * @param {string} filename - The filename to save the downloaded content as
      * @param {Object} [options={}] - Additional download options
@@ -2879,7 +1995,6 @@ export class LosslessAPI {
      *                                          `(progressEvent) => void`
      * @param {Object} [options.track] - Track metadata object to attach to the audio file
      * @param {Object} [options.enriched] - A result from enrichTrack for this download operation
-     * @param {boolean} [options.calculateDashBytes=true] - Whether to calculate total bytes for DASH streams
      * @param {AbortSignal} [options.signal] - AbortSignal to cancel the download
      * @param {boolean} [options.triggerDownload=true] - Whether to trigger browser download after completion
      *
@@ -2889,13 +2004,13 @@ export class LosslessAPI {
      * @throws {AbortError} If the download is aborted via the signal
      * @throws {FfmpegError} If audio transcoding fails
      */
-    async downloadTrack(id, quality = 'HI_RES_LOSSLESS', filename, options = {}) {
+    async downloadTrack(id, quality = 'LOSSLESS', filename, options = {}) {
         // Load ffmpeg in the background.
         loadFfmpeg().catch(console.error);
         const metadataModule = await import('./metadata.js');
         const { prefetchMetadataObjects, addMetadataToAudio } = metadataModule;
 
-        const { onProgress, track: inputTrack, calculateDashBytes = true } = options;
+        const { onProgress, track: inputTrack } = options;
 
         let prefetchPromises = null;
 
@@ -2913,7 +2028,7 @@ export class LosslessAPI {
             const { lookup, enrichedTrack, isVideo } = enriched;
 
             let streamUrl = enriched.externalStreamUrl || null;
-            let postProcessingQuality = lookup.info?.audioQuality ?? null;
+            const postProcessingQuality = lookup.info?.audioQuality ?? null;
             let blob;
 
             if (streamUrl) {
@@ -2950,72 +2065,14 @@ export class LosslessAPI {
                         throw new Error('Could not resolve manifest');
                     }
 
-                    if (preferDolbyAtmosSettings.isEnabled() && enrichedTrack.audioModes?.includes('DOLBY_ATMOS')) {
-                        try {
-                            const stream = await this.getStreamUrl(id, 'DOLBY_ATMOS_EAC3_HIGH');
-                            const manifestRes = await fetch(stream.url, { signal: options.signal });
-                            const manifestText = await manifestRes.text();
-                            streamUrl = this.extractStreamUrlFromManifest(btoa(manifestText));
-
-                            if (streamUrl) {
-                                postProcessingQuality = 'DOLBY_ATMOS_EAC3_HIGH';
-                            }
-                        } catch (err) {
-                            console.error('Failed to extract Dolby Atmos stream URL:', err);
-                        }
-                    }
-
+                    streamUrl = this.extractStreamUrlFromManifest(manifest);
                     if (!streamUrl) {
-                        streamUrl = this.extractStreamUrlFromManifest(manifest);
-                        if (!streamUrl) {
-                            throw new Error('Could not resolve stream URL');
-                        }
+                        throw new Error('Could not resolve stream URL');
                     }
                 }
             }
 
-            if (
-                streamUrl.startsWith('blob:') ||
-                streamUrl.startsWith('data:') ||
-                enriched.externalStreamType?.includes('dash') ||
-                streamUrl.includes('.mpd')
-            ) {
-                try {
-                    const downloader = new DashDownloader();
-                    blob = await downloader.downloadDashStream(getProxyUrl(streamUrl), {
-                        signal: options.signal,
-                        onProgress,
-                        calculateDashBytes: calculateDashBytes ?? true,
-                    });
-                } catch (dashError) {
-                    console.error('DASH download failed:', dashError);
-                    if (isVideo) throw dashError;
-
-                    // Fallback to LOSSLESS if DASH fails, but not if we're already downloading LOSSLESS
-                    if (downloadQuality !== 'LOSSLESS' && !isAtmosQuality(downloadQuality)) {
-                        console.warn('Falling back to LOSSLESS (16-bit) download.');
-                        return this.downloadTrack(id, 'LOSSLESS', filename, {
-                            ...options,
-                            // The previous resolution belongs to a different strict
-                            // quality and may contain a one-use playback URL.
-                            track: options.track?.enrichedTrack || options.track,
-                            enriched: undefined,
-                        });
-                    }
-                    throw dashError;
-                }
-            } else if (streamUrl.includes('.m3u8') || streamUrl.includes('application/vnd.apple.mpegurl')) {
-                try {
-                    const downloader = new HlsDownloader();
-                    blob = await downloader.downloadHlsStream(getProxyUrl(streamUrl), {
-                        signal: options.signal,
-                        onProgress,
-                    });
-                } catch (hlsError) {
-                    console.error('HLS download failed:', hlsError);
-                    throw hlsError;
-                }
-            } else {
+            {
                 // Try HEAD first to get Content-Length when GET uses chunked encoding (fixes #278)
                 let headContentLength = null;
                 // Monochrome playback URLs may be single-use, so the download GET must be the first request.
@@ -3198,7 +2255,6 @@ export class LosslessAPI {
     async clearCache() {
         await this.cache.clear();
         this.streamCache.clear();
-        this.unifiedPlaybackFailures.clear();
     }
 
     getCacheStats() {

@@ -531,14 +531,6 @@ class CommandPalette {
             },
 
             {
-                id: 'quality-auto',
-                group: 'Audio',
-                icon: 'sliders',
-                label: 'Quality: Auto (Adaptive)',
-                keywords: ['quality', 'auto', 'adaptive', 'streaming', 'bitrate'],
-                action: () => this.setQuality('auto'),
-            },
-            {
                 id: 'quality-low',
                 group: 'Audio',
                 icon: 'sliders',
@@ -560,14 +552,6 @@ class CommandPalette {
                 icon: 'sliders',
                 label: 'Quality: Lossless',
                 keywords: ['quality', 'lossless', 'flac', 'cd', 'streaming'],
-                action: () => this.setQuality('LOSSLESS'),
-            },
-            {
-                id: 'quality-lossless',
-                group: 'Audio',
-                icon: 'sliders',
-                label: 'Quality: Lossless',
-                keywords: ['quality', 'lossless', 'flac', 'streaming'],
                 action: () => this.setQuality('LOSSLESS'),
             },
             {
@@ -1196,34 +1180,19 @@ class CommandPalette {
     }
 
     async setQuality(quality) {
-        const qualityNames = {
-            auto: 'Auto',
-            LOW: 'Low',
-            HIGH: 'High',
-            LOSSLESS: 'Lossless',
-            HI_RES_LOSSLESS: 'Hi-Res',
-        };
+        const qualityNames = { LOW: 'Low', HIGH: 'High', LOSSLESS: 'Lossless' };
 
         if (Player.instance) {
-            // Set fallback API quality (Auto maps back to Hi-Res)
-            const apiQuality = quality === 'auto' ? 'HI_RES_LOSSLESS' : quality;
-            Player.instance.setQuality(apiQuality);
-            localStorage.setItem('playback-quality', apiQuality);
-
-            // Set adaptive streaming quality
-            localStorage.setItem('adaptive-playback-quality', quality);
-            if (Player.instance.forceQuality) Player.instance.forceQuality(quality);
-
+            Player.instance.setQuality(quality);
+            localStorage.setItem('playback-quality', quality);
             const streamingSelect = document.getElementById('streaming-quality-setting');
             if (streamingSelect) streamingSelect.value = quality;
         }
 
         const { downloadQualitySettings } = await import('./storage.js');
-        // Do not pass auto to download quality, resolve it to original fallback
-        const dlQuality = quality === 'auto' ? 'HI_RES_LOSSLESS' : quality;
-        downloadQualitySettings.setQuality(dlQuality);
+        downloadQualitySettings.setQuality(quality);
         const downloadSelect = document.getElementById('download-quality-setting');
-        if (downloadSelect) downloadSelect.value = dlQuality;
+        if (downloadSelect) downloadSelect.value = quality;
 
         await this.notify(`Quality set to ${qualityNames[quality] || quality}`);
     }

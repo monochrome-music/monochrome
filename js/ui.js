@@ -1239,7 +1239,7 @@ export class UIRenderer {
     getFullscreenQualityBadgeHTML(track) {
         const nowPlayingTitle = document.querySelector('.now-playing-bar .title');
         if (nowPlayingTitle && this.player?.currentTrack?.id === track?.id) {
-            const badges = Array.from(nowPlayingTitle.querySelectorAll('.shaka-quality-badge, .quality-badge'));
+            const badges = Array.from(nowPlayingTitle.querySelectorAll('.quality-badge'));
             const liveBadge = badges.find((badge) => getComputedStyle(badge).display !== 'none') || badges[0];
             if (liveBadge) {
                 const badgeClone = liveBadge.cloneNode(true);

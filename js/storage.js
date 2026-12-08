@@ -1,7 +1,6 @@
 //storage.js
 
 import { SVG_RIGHT_ARROW } from './icons';
-import { isIos, isSafari } from './platform-detection.js';
 import { isBlockedMetadata } from './content-filter.ts';
 
 export const apiSettings = {
@@ -745,45 +744,18 @@ export const downloadQualitySettings = {
     STORAGE_KEY: 'download-quality',
     getQuality() {
         try {
-            const stored = localStorage.getItem(this.STORAGE_KEY) || 'HI_RES_LOSSLESS';
-            // Migrate legacy value to renamed format
-            if (stored === 'MP3_320') {
-                this.setQuality('FFMPEG_MP3_320');
-                return 'FFMPEG_MP3_320';
-            }
-
-            // The unified API no longer uses the generic Atmos request. Preserve
-            // the user's intent by migrating it to the shared provider tier.
-            if (stored === 'DOLBY_ATMOS') {
-                this.setQuality('DOLBY_ATMOS_EAC3_HIGH');
-                return 'DOLBY_ATMOS_EAC3_HIGH';
-            }
-
-            return stored;
+            const stored = localStorage.getItem(this.STORAGE_KEY) || 'LOSSLESS';
+            // Migrate legacy values: renamed MP3 format, and Hi-Res/Atmos tiers no source serves.
+            const migrated =
+                stored === 'MP3_320' ? 'FFMPEG_MP3_320' : /^(HI_RES|DOLBY_ATMOS)/.test(stored) ? 'LOSSLESS' : stored;
+            if (migrated !== stored) this.setQuality(migrated);
+            return migrated;
         } catch {
-            return 'HI_RES_LOSSLESS';
+            return 'LOSSLESS';
         }
     },
     setQuality(quality) {
         localStorage.setItem(this.STORAGE_KEY, quality);
-    },
-};
-
-export const preferDolbyAtmosSettings = {
-    STORAGE_KEY: 'prefer-dolby-atmos',
-    isEnabled() {
-        try {
-            const stored = localStorage.getItem(this.STORAGE_KEY);
-            if (stored === null) {
-                return isSafari || isIos;
-            }
-            return stored === 'true';
-        } catch {
-            return isSafari || isIos;
-        }
-    },
-    setEnabled(enabled) {
-        localStorage.setItem(this.STORAGE_KEY, enabled ? 'true' : 'false');
     },
 };
 
@@ -799,24 +771,6 @@ export const losslessContainerSettings = {
     },
     setContainer(container) {
         localStorage.setItem(this.STORAGE_KEY, container);
-    },
-};
-
-export const nativeOsAtmosSettings = {
-    STORAGE_KEY: 'native-os-atmos-rendering',
-    isEnabled() {
-        try {
-            const stored = localStorage.getItem(this.STORAGE_KEY);
-            if (stored === null) {
-                return isSafari || isIos;
-            }
-            return stored === 'true';
-        } catch {
-            return isSafari || isIos;
-        }
-    },
-    setEnabled(enabled) {
-        localStorage.setItem(this.STORAGE_KEY, enabled ? 'true' : 'false');
     },
 };
 
@@ -2103,17 +2057,6 @@ export const binauralDspSettings = {
         all.wideningAmount = Number.isFinite(n) ? Math.max(0, Math.min(2, n)) : 1.0;
         this._setAll(all);
     },
-
-    getAutoEnableForSpatial() {
-        const val = this._getAll().autoEnableForSpatial;
-        return val === undefined ? true : val;
-    },
-
-    setAutoEnableForSpatial(enabled) {
-        const all = this._getAll();
-        all.autoEnableForSpatial = !!enabled;
-        this._setAll(all);
-    },
 };
 
 export const exponentialVolumeSettings = {
@@ -3208,57 +3151,6 @@ export const musicProviderSettings = {
 
     setProvider(provider) {
         localStorage.setItem(this.STORAGE_KEY, provider);
-    },
-};
-
-export const unifiedPlaybackSettings = {
-    ENABLED_KEY: 'unified-playback-enabled',
-    API_BASE_URL_KEY: 'unified-playback-api-base-url',
-    API_TOKEN_KEY: 'unified-playback-api-token',
-    DEFAULT_API_BASE_URL: '',
-    LEGACY_API_BASE_URLS: [],
-    DEFAULT_API_TOKEN: '',
-
-    isEnabled() {
-        return false;
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.ENABLED_KEY, enabled ? 'true' : 'false');
-    },
-
-    getApiBaseUrl() {
-        try {
-            const storedUrl = localStorage.getItem(this.API_BASE_URL_KEY);
-            if (storedUrl && !this.LEGACY_API_BASE_URLS.includes(storedUrl.replace(/\/+$/, ''))) {
-                return storedUrl;
-            }
-            return this.DEFAULT_API_BASE_URL;
-        } catch {
-            return this.DEFAULT_API_BASE_URL;
-        }
-    },
-
-    setApiBaseUrl(url) {
-        localStorage.setItem(this.API_BASE_URL_KEY, url || this.DEFAULT_API_BASE_URL);
-    },
-
-    getApiToken() {
-        try {
-            return '';
-        } catch {
-            return this.DEFAULT_API_TOKEN;
-        }
-    },
-
-    setApiToken(token) {
-        localStorage.setItem(this.API_TOKEN_KEY, token || '');
-    },
-
-    isDefaultApiToken(token) {
-        const currentToken = (token || this.getApiToken() || '').trim();
-        const defaultToken = (this.DEFAULT_API_TOKEN || '').trim();
-        return currentToken === defaultToken;
     },
 };
 

@@ -108,10 +108,6 @@ const IGNORE_ERRORS = [
     // Expected when a track has no resolvable stream on any source. Surfaced
     // to the user as a notification, not a code defect.
     /Could not resolve stream URL for track ID/,
-    /Cannot resolve audio stream: Unified Playback failed and track has no ISRC/,
-    /Could not resolve stream URL: Unified Playback failed and the track has no ISRC/,
-    // Expected when an Atmos download is unavailable with strict quality enabled.
-    /tier is unavailable\. Atmos downloads are strict, so no stereo fallback was used/,
     // Transient chunk load failures (network blips or a stale service worker
     // referencing old hashed assets). Self-heal on reload; not actionable.
     /Failed to fetch dynamically imported module/,

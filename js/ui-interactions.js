@@ -22,7 +22,6 @@ import {
     SVG_SQUARE_PEN,
     SVG_TRASH,
     SVG_EQUAL,
-    SVG_ATMOS,
 } from './icons.js';
 import { hapticSuccess } from './haptics.js';
 import { getLocalFilesSupportInfo } from './platform-detection.js';
@@ -273,20 +272,9 @@ export function initializeUIInteractions(player, api, ui) {
         const trackArtists = getTrackArtists(track, { fallback: 'Unknown' });
         let qualityBadge = '';
         if (isPlaying && player.currentStreamInfo) {
-            const isAtmos =
-                player.currentStreamInfo.codec === 'eac3-joc' ||
-                player.currentStreamInfo.quality?.startsWith('DOLBY_ATMOS') ||
-                track?.audioQuality?.startsWith('DOLBY_ATMOS') ||
-                track?.quality?.startsWith('DOLBY_ATMOS') ||
-                track?.audioModes?.includes('DOLBY_ATMOS');
-
-            if (isAtmos) {
-                qualityBadge = `<span class="quality-badge quality-atmos" title="Dolby Atmos">${SVG_ATMOS(20)}</span>`;
-            } else {
-                const badgeText = formatQualityBadgeText(player.currentStreamInfo, null, player.quality);
-                if (badgeText) {
-                    qualityBadge = `<span class="quality-badge quality-hires" title="${escapeHtml(badgeText)}">${escapeHtml(badgeText)}</span>`;
-                }
+            const badgeText = formatQualityBadgeText(player.currentStreamInfo, null, player.quality);
+            if (badgeText) {
+                qualityBadge = `<span class="quality-badge quality-hires" title="${escapeHtml(badgeText)}">${escapeHtml(badgeText)}</span>`;
             }
         } else {
             qualityBadge = createQualityBadgeHTML(track);

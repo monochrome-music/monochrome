@@ -163,11 +163,16 @@ describe('utils.js', () => {
 
     describe('normalizeQualityToken', () => {
         test('normalizes various quality strings', () => {
-            expect(utils.normalizeQualityToken('HI_RES_LOSSLESS')).toBe('HI_RES_LOSSLESS');
-            expect(utils.normalizeQualityToken('MASTER')).toBe('HI_RES_LOSSLESS');
             expect(utils.normalizeQualityToken('HIFI')).toBe('LOSSLESS');
-            expect(utils.normalizeQualityToken('ATMOS')).toBe('DOLBY_ATMOS_EAC3_HIGH');
-            expect(utils.normalizeQualityToken('DOLBY_ATMOS_AC4_LOW')).toBe('DOLBY_ATMOS_AC4_LOW');
+            expect(utils.normalizeQualityToken('SD_HIGH')).toBe('HIGH');
+            expect(utils.normalizeQualityToken('LD')).toBe('LOW');
+        });
+
+        test('folds legacy Hi-Res and Atmos tiers into LOSSLESS', () => {
+            expect(utils.normalizeQualityToken('HI_RES_LOSSLESS')).toBe('LOSSLESS');
+            expect(utils.normalizeQualityToken('MASTER')).toBe('LOSSLESS');
+            expect(utils.normalizeQualityToken('ATMOS')).toBe('LOSSLESS');
+            expect(utils.normalizeQualityToken('DOLBY_ATMOS_AC4_LOW')).toBe('LOSSLESS');
         });
 
         test('returns null for unknown quality', () => {
@@ -177,9 +182,8 @@ describe('utils.js', () => {
 
     describe('pickBestQuality', () => {
         test('picks the highest quality from list', () => {
-            expect(utils.pickBestQuality(['LOSSLESS', 'HI_RES_LOSSLESS', 'HIGH'])).toBe('HI_RES_LOSSLESS');
+            expect(utils.pickBestQuality(['HIGH', 'LOSSLESS', 'LOW'])).toBe('LOSSLESS');
             expect(utils.pickBestQuality(['LOW', 'HIGH'])).toBe('HIGH');
-            expect(utils.pickBestQuality(['DOLBY_ATMOS_EAC3_HIGH', 'HI_RES_LOSSLESS'])).toBe('DOLBY_ATMOS_EAC3_HIGH');
         });
     });
 
@@ -306,10 +310,8 @@ describe('utils.js', () => {
             ).toBe('FLAC 16/44.1');
         });
 
-        test('falls back to HD FLAC for Hi-Res and FLAC for Lossless when bit depth/sample rate are missing', () => {
-            expect(utils.formatQualityBadgeText({ quality: 'HI_RES_LOSSLESS', codec: 'flac' })).toBe('HD FLAC');
+        test('falls back to FLAC for lossless when bit depth/sample rate are missing', () => {
             expect(utils.formatQualityBadgeText({ quality: 'LOSSLESS', codec: 'flac' })).toBe('FLAC');
-            expect(utils.formatQualityBadgeText(null, null, 'HI_RES_LOSSLESS')).toBe('HD FLAC');
             expect(utils.formatQualityBadgeText(null, null, 'LOSSLESS')).toBe('FLAC');
         });
 
@@ -335,24 +337,6 @@ describe('utils.js', () => {
             });
 
             expect(badge).toContain('HD 24/96');
-            expect(badge).not.toContain('HD FLAC');
-        });
-
-        test('shows Atmos separately from lossless and includes delivered technical details', () => {
-            const badge = utils.createQualityBadgeHTML({
-                playbackQualityInfo: {
-                    codec: 'ac4',
-                    quality: 'DOLBY_ATMOS_AC4_HIGH',
-                    lossless: false,
-                    sampleRateHz: 48000,
-                    bitrateKbps: 261,
-                    channels: 6,
-                    channelLayout: '5.1',
-                },
-            });
-
-            expect(badge).toContain('quality-atmos');
-            expect(badge).toContain('Dolby Atmos · AC-4 · 261 kbps · 48 kHz · 5.1');
             expect(badge).not.toContain('HD FLAC');
         });
     });

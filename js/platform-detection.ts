@@ -32,26 +32,6 @@ export const isWebKitGtk =
     lowerCaseOriginalUserAgent.includes('mozilla') &&
     lowerCaseOriginalUserAgent.includes('linux');
 
-/** Check whether the runtime reports native support for an immersive MP4 codec. */
-export function canBrowserStreamAtmosQuality(quality: string, mediaElement: HTMLMediaElement | null = null): boolean {
-    const normalizedQuality = quality.toUpperCase();
-    const isAc4 = normalizedQuality.startsWith('DOLBY_ATMOS_AC4_');
-    const isEac3 = normalizedQuality.startsWith('DOLBY_ATMOS_EAC3_') || normalizedQuality === 'DOLBY_ATMOS';
-    if (!isAc4 && !isEac3) return true;
-
-    const probe = mediaElement || (typeof document !== 'undefined' ? document.createElement('audio') : null);
-    if (!probe?.canPlayType) return false;
-
-    const mimeTypes = isAc4
-        ? ['audio/mp4; codecs="ac-4"', 'audio/mp4; codecs="ac-4.02.01.01"']
-        : ['audio/mp4; codecs="ec-3"', 'audio/mp4; codecs="eac3"'];
-    return mimeTypes.some(
-        (mimeType) =>
-            probe.canPlayType(mimeType) !== '' ||
-            (typeof MediaSource !== 'undefined' && MediaSource.isTypeSupported?.(mimeType) === true)
-    );
-}
-
 export function getLocalFilesSupportInfo(): { supported: boolean; message: string | null } {
     const isFileSystemAccessSupported = 'showDirectoryPicker' in window;
 

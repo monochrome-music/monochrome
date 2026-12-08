@@ -42,8 +42,6 @@ import {
     gaplessPlaybackSettings,
     analyticsSettings,
     modalSettings,
-    preferDolbyAtmosSettings,
-    nativeOsAtmosSettings,
     binauralDspSettings,
     fullscreenCoverNoRoundSettings,
     fullscreenCoverVanillaTiltSettings,
@@ -61,7 +59,6 @@ import { authManager } from './accounts/auth.js';
 import { syncManager } from './accounts/pocketbase.js';
 import { containerFormats, customFormats } from './ffmpegFormats.ts';
 import { BulkDownloadMethod, modernSettings } from './ModernSettings.js';
-import { canBrowserStreamAtmosQuality } from './platform-detection.js';
 
 async function getButterchurnPresets(...args) {
     const butterchurnModule = await import('./visualizers/butterchurn.js');
@@ -976,88 +973,13 @@ export async function initializeSettings(scrobbler, player, api, ui) {
     // Streaming Quality setting
     const streamingQualitySetting = document.getElementById('streaming-quality-setting');
     if (streamingQualitySetting) {
-        const storedAdaptiveQuality = localStorage.getItem('adaptive-playback-quality') || 'auto';
-        const savedAdaptiveQuality =
-            storedAdaptiveQuality === 'DOLBY_ATMOS' ? 'DOLBY_ATMOS_EAC3_HIGH' : storedAdaptiveQuality;
-        if (storedAdaptiveQuality !== savedAdaptiveQuality) {
-            localStorage.setItem('adaptive-playback-quality', savedAdaptiveQuality);
-            localStorage.setItem('playback-quality', savedAdaptiveQuality);
-        }
-
-        // Map the stored auto state to the dropdown, or if it doesn't match an option, use the playback-quality value
-        const optionExists = Array.from(streamingQualitySetting.options).some(
-            (opt) => opt.value === savedAdaptiveQuality
-        );
-        const savedApiQuality = localStorage.getItem('playback-quality');
-        streamingQualitySetting.value = optionExists
-            ? savedAdaptiveQuality
-            : Array.from(streamingQualitySetting.options).some((opt) => opt.value === savedApiQuality)
-              ? savedApiQuality
-              : 'auto';
-
-        // Drop removed Atmos/Hi-Res choices so playback doesn't request qualities no source serves.
-        if (!Array.from(streamingQualitySetting.options).some((opt) => opt.value === savedApiQuality)) {
-            localStorage.setItem('adaptive-playback-quality', streamingQualitySetting.value);
-            localStorage.removeItem('playback-quality');
-        }
-
-        // Apply initially
-        if (player.forceQuality) player.forceQuality(streamingQualitySetting.value);
-        const apiQuality = streamingQualitySetting.value === 'auto' ? 'HI_RES_LOSSLESS' : streamingQualitySetting.value;
-        player.setQuality(localStorage.getItem('playback-quality') || apiQuality);
-
-        const sourcesDescription = document.getElementById('streaming-quality-sources');
-        const atmosWarning = document.getElementById('atmos-streaming-warning');
-        const atmosWarningText = document.getElementById('atmos-streaming-warning-text');
-        const updateStreamingQualityDetails = () => {
-            const option = streamingQualitySetting.selectedOptions?.[0];
-            if (sourcesDescription) {
-                sourcesDescription.textContent = option?.dataset.sources
-                    ? `Supported sources: ${option.dataset.sources}`
-                    : 'Default playback quality for streams';
-            }
-
-            const isAc4 = streamingQualitySetting.value.startsWith('DOLBY_ATMOS_AC4_');
-            const isEac3 = streamingQualitySetting.value.startsWith('DOLBY_ATMOS_EAC3_');
-            const supported = canBrowserStreamAtmosQuality(streamingQualitySetting.value);
-            const showWarning = isAc4 || (isEac3 && !supported);
-            if (atmosWarning) atmosWarning.style.display = showWarning ? '' : 'none';
-            if (showWarning && atmosWarningText) {
-                atmosWarningText.textContent = supported
-                    ? 'AC-4 streaming support is experimental and may still fail in this browser. AC-4 downloads remain available.'
-                    : `This browser does not report ${isAc4 ? 'AC-4' : 'E-AC-3'} playback support, so this quality cannot be streamed here. You can still use it for downloads.`;
-            }
-        };
-        updateStreamingQualityDetails();
+        localStorage.removeItem('adaptive-playback-quality');
+        streamingQualitySetting.value = player.quality;
+        if (streamingQualitySetting.value !== player.quality) streamingQualitySetting.value = 'LOSSLESS';
 
         streamingQualitySetting.addEventListener('change', (e) => {
-            const val = e.target.value;
-
-            // Set adaptive DASH quality
-            localStorage.setItem('adaptive-playback-quality', val);
-            if (player.forceQuality) player.forceQuality(val);
-
-            // Set fallback API quality
-            const newApiQuality = val === 'auto' ? 'HI_RES_LOSSLESS' : val;
-            player.setQuality(newApiQuality);
-            localStorage.setItem('playback-quality', newApiQuality);
-            updateStreamingQualityDetails();
-        });
-    }
-
-    const preferDolbyAtmosToggle = document.getElementById('prefer-dolby-atmos-toggle');
-    if (preferDolbyAtmosToggle) {
-        preferDolbyAtmosToggle.checked = preferDolbyAtmosSettings.isEnabled();
-        preferDolbyAtmosToggle.addEventListener('change', (e) => {
-            preferDolbyAtmosSettings.setEnabled(e.target.checked);
-        });
-    }
-
-    const nativeOsAtmosToggle = document.getElementById('native-os-atmos-toggle');
-    if (nativeOsAtmosToggle) {
-        nativeOsAtmosToggle.checked = nativeOsAtmosSettings.isEnabled();
-        nativeOsAtmosToggle.addEventListener('change', (e) => {
-            nativeOsAtmosSettings.setEnabled(e.target.checked);
+            player.setQuality(e.target.value);
+            localStorage.setItem('playback-quality', e.target.value);
         });
     }
 
@@ -1066,11 +988,6 @@ export async function initializeSettings(scrobbler, player, api, ui) {
     if (downloadQualitySetting) {
         // Assign categories to the static (native) options already in the HTML
         const staticCategories = {
-            DOLBY_ATMOS_EAC3_HIGH: 'Immersive',
-            DOLBY_ATMOS_EAC3_LOW: 'Immersive',
-            DOLBY_ATMOS_AC4_HIGH: 'Immersive',
-            DOLBY_ATMOS_AC4_LOW: 'Immersive',
-            HI_RES_LOSSLESS: 'Lossless',
             LOSSLESS: 'Lossless',
             HIGH: 'AAC',
             LOW: 'AAC',
@@ -1104,9 +1021,9 @@ export async function initializeSettings(scrobbler, player, api, ui) {
             const m = text.match(/(\d+)\s*kbps/i);
             return m ? parseInt(m[1], 10) : Infinity;
         };
-        const categoryOrder = ['Immersive', 'Lossless', 'AAC', 'MP3', 'OGG', 'Opus'];
+        const categoryOrder = ['Lossless', 'AAC', 'MP3', 'OGG', 'Opus'];
         allOptions.sort((a, b) => {
-            if (a.category === b.category && (a.category === 'Immersive' || a.category === 'Lossless')) return 0;
+            if (a.category === b.category && a.category === 'Lossless') return 0;
             const ai = categoryOrder.indexOf(a.category);
             const bi = categoryOrder.indexOf(b.category);
             const categoryDiff = (ai === -1 ? categoryOrder.length : ai) - (bi === -1 ? categoryOrder.length : bi);
@@ -1162,7 +1079,7 @@ export async function initializeSettings(scrobbler, player, api, ui) {
     function updateLosslessContainerVisibility() {
         if (!losslessContainerSettingItem) return;
         const quality = downloadQualitySettings.getQuality();
-        const isLossless = quality === 'LOSSLESS' || quality === 'HI_RES_LOSSLESS';
+        const isLossless = quality === 'LOSSLESS';
         losslessContainerSettingItem.style.display = isLossless ? '' : 'none';
     }
 
@@ -1416,7 +1333,6 @@ export async function initializeSettings(scrobbler, player, api, ui) {
     // ========================================
     const binauralToggle = document.getElementById('binaural-dsp-toggle');
     const binauralContainer = document.getElementById('binaural-dsp-container');
-    const binauralAutoSpatialToggle = document.getElementById('binaural-auto-spatial-toggle');
     const binauralCrossfeedToggle = document.getElementById('binaural-crossfeed-toggle');
     const binauralCrossfeedLevel = document.getElementById('binaural-crossfeed-level');
     const crossfeedLevelRow = document.getElementById('crossfeed-level-row');
@@ -1435,13 +1351,6 @@ export async function initializeSettings(scrobbler, player, api, ui) {
             const enabled = e.target.checked;
             binauralContainer.style.display = enabled ? 'block' : 'none';
             await audioContextManager.toggleBinaural(enabled);
-        });
-    }
-
-    if (binauralAutoSpatialToggle) {
-        binauralAutoSpatialToggle.checked = binauralDspSettings.getAutoEnableForSpatial();
-        binauralAutoSpatialToggle.addEventListener('change', (e) => {
-            binauralDspSettings.setAutoEnableForSpatial(e.target.checked);
         });
     }
 
@@ -6095,15 +6004,6 @@ export async function initializeSettings(scrobbler, player, api, ui) {
             crossfadeSettings.setEnabled(e.target.checked);
             if (crossfadeDuration) crossfadeDuration.disabled = !e.target.checked;
             if (e.target.checked) {
-                const candidate = player.getNextCrossfadeCandidate?.();
-                const cachedStreamInfo = candidate ? player.preloadCache?.get(candidate.track.id) : null;
-                if (
-                    cachedStreamInfo &&
-                    player.isCrossfadeShakaStream?.(cachedStreamInfo) &&
-                    !cachedStreamInfo.crossfadeShakaPlayer
-                ) {
-                    player.preloadCache.delete(candidate.track.id);
-                }
                 player.preloadNextTracks?.();
                 void player.checkPreloadConditions?.();
             }

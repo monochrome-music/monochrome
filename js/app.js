@@ -410,8 +410,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const audioPlayer = document.getElementById('audio-player');
 
-    // i love ios and macos!!!! webkit fucking SUCKS BULLSHIT sorry ios/macos heads yall getting lossless only playback
-    const storedQuality = localStorage.getItem('playback-quality') || 'HI_RES_LOSSLESS';
+    const storedQuality = localStorage.getItem('playback-quality') || 'LOSSLESS';
     const currentQuality = normalizeQualityToken(storedQuality) || storedQuality;
     if (currentQuality !== storedQuality) localStorage.setItem('playback-quality', currentQuality);
     await Player.initialize(audioPlayer, MusicAPI.instance, currentQuality);

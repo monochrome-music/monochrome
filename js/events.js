@@ -808,22 +808,6 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
             player.isLoadingTrack = false;
             playPauseBtn.innerHTML = SVG_PLAY(20);
 
-            const canFallback =
-                player.quality === 'HI_RES_LOSSLESS' &&
-                errorMsg.includes('Source not supported') &&
-                errorMsg.includes('0x80004005') &&
-                !player.isFallbackRetry;
-
-            if (canFallback) {
-                console.warn('Hi-Res failed due to DASH.js Error (FUCK DASH)');
-            }
-
-            if (player.currentTrack && error && error.code !== 1) {
-                if (player.isFallbackInProgress || canFallback) {
-                    return;
-                }
-            }
-
             // A dropped stream (network error) or a broken response (format error) leaves the
             // player stuck at 0:00. Re-request the track, resuming where it was.
             if (player.currentTrack && error && (error.code === 2 || error.code === 4)) {

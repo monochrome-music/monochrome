@@ -8,22 +8,14 @@ vi.mock('../utils.js', () => ({
     getExtensionFromBlob: vi.fn(),
     getTrackDiscNumber: vi.fn(),
     normalizeQualityToken: vi.fn((quality) => quality),
-    isAtmosQuality: vi.fn((quality) => String(quality || '').startsWith('DOLBY_ATMOS_')),
-    isAc4AtmosQuality: vi.fn((quality) => String(quality || '').startsWith('DOLBY_ATMOS_AC4_')),
     getTrackCoverId: vi.fn(),
     getCoverBlob: vi.fn(),
 }));
 
 vi.mock('../storage.js', () => ({
     playbackSourceSettings: { get: vi.fn(() => 'auto') },
-    preferDolbyAtmosSettings: { isEnabled: vi.fn(() => false) },
     trackDateSettings: { useAlbumYear: vi.fn(() => false) },
     devModeSettings: { isEnabled: vi.fn(() => false), getUrl: vi.fn(() => '') },
-    unifiedPlaybackSettings: {
-        isEnabled: vi.fn(() => false),
-        getApiBaseUrl: vi.fn(() => 'https://unified.example'),
-        getApiToken: vi.fn(() => ''),
-    },
 }));
 
 vi.mock('../cache.js', () => ({
@@ -43,8 +35,6 @@ vi.mock('../playback-session.js', () => ({
     isPlaybackSessionRejected: vi.fn(() => Promise.resolve(false)),
 }));
 
-vi.mock('../dash-downloader.ts', () => ({ DashDownloader: class {} }));
-vi.mock('../hls-downloader.js', () => ({ HlsDownloader: class {} }));
 vi.mock('../proxy-utils.js', () => ({ getProxyUrl: vi.fn((url) => url) }));
 vi.mock('../ffmpeg.js', () => ({ loadFfmpeg: vi.fn(), FfmpegError: class extends Error {}, ffmpeg: vi.fn() }));
 vi.mock('../download-utils.ts', () => ({ triggerDownload: vi.fn(), applyAudioPostProcessing: vi.fn() }));
@@ -55,7 +45,6 @@ vi.mock('../platform-detection.js', () => ({
     isIos: false,
     isSafari: false,
     isChrome: true,
-    canBrowserStreamAtmosQuality: vi.fn(() => true),
 }));
 vi.mock('../container-classes.js', () => ({
     TrackAlbum: class {},
