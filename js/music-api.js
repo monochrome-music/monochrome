@@ -17,6 +17,7 @@ import {
     extractTracksSuggestions,
 } from './tracks-api.js';
 import { getCommunityPlaylist } from './community-playlists.js';
+import { DeezerRecommendations } from './deezer-recs.js';
 
 /**
  * MusicAPI - Singleton class that provides a unified interface for accessing music streaming services.
@@ -69,6 +70,7 @@ export class MusicAPI {
         this.catalogAPI = new LosslessAPI(settings);
         this.appleMusicSearchAPI = new AppleMusicSearchAPI();
         this.tracksStreamerAPI = tracksStreamerAPI;
+        this.deezerRecs = new DeezerRecommendations(this);
         this.podcastsAPI = new PodcastsAPI();
         this._settings = settings;
         this.videoArtworkCache = new Map();
@@ -971,9 +973,24 @@ export class MusicAPI {
         if (this.isAppleId(albumId, 'album') || this.appleAlbumIds.has(String(albumId))) {
             return this.appleMusicSearchAPI.relatedAlbums(this.getAppleId(albumId, 'album'));
         }
+        const cachedRelease = this.tracksStreamerAPI.releaseCache.get(String(this.getTracksId(albumId, 'album')));
+        const release = cachedRelease?.album || cachedRelease;
+        const artistName = release?.artist?.name || release?.artists?.[0]?.name;
+        if (artistName) {
+            try {
+                const albums = await this.deezerRecs.similarAlbumsForArtist(artistName);
+                return albums.filter((a) => String(a.id) !== String(release.id));
+            } catch (error) {
+                console.warn('[getSimilarAlbums] Deezer failed', error);
+            }
+        }
         const api = this.getAPI();
         const cleanId = this.stripProviderPrefix(albumId);
         return api.getSimilarAlbums(cleanId);
+    }
+
+    async getRecommendedAlbumsForTracks(tracks, limit = 12) {
+        return this.deezerRecs.recommendedAlbums(tracks, limit);
     }
 
     async getRecommendedTracksForPlaylist(tracks, limit = 20, options = {}) {
@@ -994,7 +1011,12 @@ export class MusicAPI {
                           throw error;
                       })
                 : [],
-            catalogSeeds.length ? this.catalogAPI.getRecommendedTracksForPlaylist(catalogSeeds, limit, options) : [],
+            catalogSeeds.length
+                ? this.deezerRecs.recommendedTracks(catalogSeeds, limit, options).catch((error) => {
+                      console.warn('[recommendations] Deezer failed', error);
+                      return [];
+                  })
+                : [],
         ]);
         this.cacheAppleTracks(appleTracks);
         const excluded = new Set([
