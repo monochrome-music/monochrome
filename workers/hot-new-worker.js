@@ -257,15 +257,12 @@ async function run(env, genre) {
     return rec;
 }
 
-const running = new Map();
-function runOnce(env, genre) {
-    if (!running.has(genre)) {
-        running.set(
-            genre,
-            run(env, genre).finally(() => running.delete(genre))
-        );
+async function runOnce(env, genre, rec) {
+    if (rec) {
+        rec.ranAt = Date.now();
+        await env.EXPLORE.put(`g:${genre}`, JSON.stringify(rec), { expirationTtl: 14 * 24 * 60 * 60 });
     }
-    return running.get(genre);
+    return run(env, genre);
 }
 
 function needsWork(rec) {
@@ -291,18 +288,22 @@ export default {
         const genre = parseInt(url.searchParams.get('genre') || '0', 10);
         if (!Number.isFinite(genre) || genre < 0) return json({ error: 'bad genre' }, 400);
 
-        let rec = await env.EXPLORE.get(`g:${genre}`, 'json');
-        if (!rec?.out) {
-            rec = await runOnce(env, genre);
-        } else if (needsWork(rec)) {
-            ctx.waitUntil(runOnce(env, genre));
+        try {
+            let rec = await env.EXPLORE.get(`g:${genre}`, 'json');
+            if (!rec?.out) {
+                rec = await runOnce(env, genre, rec);
+            } else if (needsWork(rec)) {
+                ctx.waitUntil(runOnce(env, genre, rec));
+            }
+            return json(rec.out, 200, rec.out.complete ? 600 : 30);
+        } catch (err) {
+            return json({ error: String(err?.stack || err) }, 500, 0);
         }
-        return json(rec.out, 200, rec.out.complete ? 600 : 30);
     },
 
     async scheduled(event, env, ctx) {
         if (!env.EXPLORE) return;
         const rec = await env.EXPLORE.get('g:0', 'json');
-        if (needsWork(rec)) ctx.waitUntil(runOnce(env, 0));
+        if (needsWork(rec)) ctx.waitUntil(runOnce(env, 0, rec));
     },
 };

@@ -49,4 +49,4 @@ jobs:
                     exit 0
                   fi
                   echo "Calling deploy hook..."
-                  curl -fsS -X POST "${{ secrets.DEPLOY_HOOK_URL }}" || curl -fsS "${{ secrets.DEPLOY_HOOK_URL }}"
+                  curl -fsS -X POST "${{ secrets.DEPLOY_HOOK_URL }}" || curl -fsS "${{ secrets.DEPLOY_HOOK_URL }}" || echo "::warning::Deploy hook failed (origin unreachable)"
