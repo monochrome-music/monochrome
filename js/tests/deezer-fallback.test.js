@@ -20,6 +20,7 @@ vi.mock('../utils.js', () => ({
 }));
 
 vi.mock('../storage.js', () => ({
+    playbackSourceSettings: { get: vi.fn(() => 'auto') },
     preferDolbyAtmosSettings: { isEnabled: vi.fn(() => false) },
     trackDateSettings: { useAlbumYear: vi.fn(() => false) },
     devModeSettings: { isEnabled: vi.fn(() => false), getUrl: vi.fn(() => '') },
@@ -32,6 +33,13 @@ vi.mock('../storage.js', () => ({
         isEnabled: vi.fn(() => deezerSettings.enabled),
         getApiBaseUrl: vi.fn(() => deezerSettings.baseUrl),
     },
+}));
+
+vi.mock('../playback-session.js', () => ({
+    ensurePlaybackSession: vi.fn(() => Promise.resolve(null)),
+    clearPlaybackSession: vi.fn(),
+    withPlaybackSession: vi.fn((url) => url),
+    isPlaybackSessionRejected: vi.fn(() => Promise.resolve(false)),
 }));
 
 vi.mock('../dash-downloader.ts', () => ({ DashDownloader: class {} }));
