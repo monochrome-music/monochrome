@@ -546,11 +546,15 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
         player.streamRetry.at = now;
         if (player.streamRetry.n >= 2) {
             // Current source keeps failing: move this track to the next source (Auto mode only).
-            if (playbackSourceSettings.get() !== 'auto') return;
+            const giveUp = () => {
+                player.setLoadingState(false);
+                player.reportUnavailable(player.currentTrack, new Error(reason));
+            };
+            if (playbackSourceSettings.get() !== 'auto') return giveUp();
             const chain = ['primary', 'pooh', 'backup'];
             const current = sourceKeyForProvider(player.currentStreamProvider);
             const next = chain[chain.indexOf(current) + 1];
-            if (!next) return;
+            if (!next) return giveUp();
             player.sourceOverride = { id: trackId, source: next };
             player.streamRetry = { id: trackId, n: 0, at: now };
             const resumeAt = element.currentTime || 0;

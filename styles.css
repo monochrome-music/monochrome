@@ -12083,3 +12083,38 @@ body.sidebar-collapsed #sidebar-nav-donate {
 :root.disable-blur-effects .synced-line.past {
     filter: none !important;
 }
+
+/* Loader while a stream is loading or buffering */
+.now-playing-bar.is-loading .progress-bar,
+#fullscreen-cover-overlay.is-loading .progress-bar {
+    background-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        color-mix(in srgb, var(--foreground, #fff) 35%, transparent) 50%,
+        transparent 100%
+    );
+    background-size: 40% 100%;
+    background-repeat: no-repeat;
+    animation: progress-loading 1.1s linear infinite;
+}
+
+.now-playing-bar.is-loading .served-quality-badge {
+    opacity: 0.5;
+}
+
+@keyframes progress-loading {
+    from {
+        background-position: -40% 0;
+    }
+    to {
+        background-position: 140% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .now-playing-bar.is-loading .progress-bar,
+    #fullscreen-cover-overlay.is-loading .progress-bar {
+        animation: none;
+        background-position: 50% 0;
+    }
+}

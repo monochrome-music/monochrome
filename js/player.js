@@ -11,7 +11,7 @@ import {
     normalizeQualityToken,
 } from './utils.js';
 import { probeStream, servedBadgeHTML } from './stream-badge.js';
-import { sourceKeyForProvider } from './alt-source.js';
+import { PLAYBACK_SOURCES, sourceKeyForProvider } from './alt-source.js';
 import {
     queueManager,
     replayGainSettings,
@@ -22,12 +22,11 @@ import {
     autoplaySettings,
     binauralDspSettings,
     contentBlockingSettings,
-    nativeOsAtmosSettings,
     crossfadeSettings,
     playbackSourceSettings,
 } from './storage.js';
 import { audioContextManager } from './audio-context.js';
-import { isIos, isSafari, isEdge } from './platform-detection.js';
+import { isIos, isSafari } from './platform-detection.js';
 import { db } from './db.js';
 import { getProxyUrl } from './proxy-utils.js';
 import { getReplayGainScale } from './replay-gain.js';
@@ -129,6 +128,20 @@ export class Player {
         if (this.video) {
             this.video.addEventListener('exact-seek-request', handleExactSeekRequest);
         }
+
+        // Show the loader while the active element is waiting for data.
+        const bufferingOn = (e) => {
+            if (e.target === this.activeElement && !e.target.paused) this.setBuffering(true);
+        };
+        const bufferingOff = (e) => {
+            if (e.target === this.activeElement) this.setBuffering(false);
+        };
+        [...this.audioElements, this.video].filter(Boolean).forEach((element) => {
+            element.addEventListener('waiting', bufferingOn);
+            ['playing', 'pause', 'canplaythrough', 'error', 'emptied', 'ended'].forEach((type) =>
+                element.addEventListener(type, bufferingOff)
+            );
+        });
 
         // Apply audio effects when track is ready
         this.audioElements.forEach((element) => {
@@ -1677,6 +1690,8 @@ export class Player {
                 import('./downloads.js')
                     .then(({ showNotification }) => showNotification(error.message))
                     .catch(() => {});
+            } else {
+                this.reportUnavailable(track, error);
             }
         } finally {
             if (this.playbackSequence === currentSequence) {
@@ -1685,8 +1700,45 @@ export class Player {
         }
     }
 
+    setBuffering(isBuffering) {
+        if (this.isBuffering === isBuffering) return;
+        this.isBuffering = isBuffering;
+        if (this.isLoadingTrack) return;
+        this.renderLoader(isBuffering);
+        const btn = document.querySelector('.now-playing-bar .play-pause-btn');
+        if (!btn) return;
+        if (isBuffering) {
+            btn.innerHTML =
+                '<svg class="animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
+        } else {
+            btn.innerHTML = (this.activeElement?.paused ?? true) ? SVG_PLAY(20) : SVG_PAUSE(20);
+        }
+    }
+
+    renderLoader(isLoading) {
+        document
+            .querySelectorAll('.now-playing-bar, #fullscreen-cover-overlay')
+            .forEach((el) => el.classList.toggle('is-loading', isLoading));
+    }
+
+    // Tell the user why a track won't play, naming the source when one was picked.
+    reportUnavailable(track, error) {
+        if (!track || track.isLocal) return;
+        const title = track.title ? `"${track.title}"` : 'This track';
+        const setting = playbackSourceSettings.get();
+        const source = PLAYBACK_SOURCES[setting]?.name;
+        const message = source
+            ? `${title} isn't available from ${source}. Pick another source with the server button.`
+            : `${title} isn't available from any source right now.`;
+        import('./downloads.js')
+            .then(({ showNotification }) => showNotification(message, { type: 'error', reportIssue: !source, error }))
+            .catch(() => {});
+    }
+
     setLoadingState(isLoading) {
         this.isLoadingTrack = isLoading;
+        if (!isLoading) this.isBuffering = false;
+        this.renderLoader(isLoading);
         const playPauseBtn = document.querySelector('.now-playing-bar .play-pause-btn');
         const SPINNER_20 =
             '<svg class="animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
