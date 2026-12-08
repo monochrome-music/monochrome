@@ -3,7 +3,6 @@ import './sentry.js';
 import discordSvg from '../images/discord.svg?svg&size=22';
 import googleSvg from '../images/google.svg?svg&size=22';
 import githubSvg from '../images/github.svg?svg&size=22';
-import { isIos, isSafari } from './platform-detection.js';
 import { hapticLight } from './haptics.js';
 import { MusicAPI } from './music-api.js';
 import {
@@ -37,15 +36,7 @@ import { ThemeStore } from './themeStore.js';
 import './commandPalette.js';
 import { initTracker } from './tracker.js';
 import { initAnalytics } from './analytics.js';
-import {
-    parseCSV,
-    parseJSPF,
-    parseXSPF,
-    parseXML,
-    parseM3U,
-    parseDynamicCSV,
-    importToLibrary,
-} from './playlist-importer.js';
+import { parseJSPF, parseXSPF, parseXML, parseM3U, parseDynamicCSV, importToLibrary } from './playlist-importer.js';
 import { generateFullCSV, generateFullJSON } from './playlist-generator.js';
 import { modernSettings } from './ModernSettings.js';
 import {
@@ -752,13 +743,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     const spotifyBtn = document.getElementById('csv-spotify-btn');
     const appleBtn = document.getElementById('csv-apple-btn');
-    const ytmBtn = document.getElementById('csv-ytm-btn');
     const spotifyGuide = document.getElementById('csv-spotify-guide');
     const appleGuide = document.getElementById('csv-apple-guide');
-    const ytmGuide = document.getElementById('csv-ytm-guide');
     const inputContainer = document.getElementById('csv-input-container');
 
-    if (spotifyBtn && appleBtn && ytmBtn) {
+    if (spotifyBtn && appleBtn) {
         spotifyBtn.addEventListener('click', () => {
             spotifyBtn.classList.remove('btn-secondary');
             spotifyBtn.classList.add('btn-primary');
@@ -768,13 +757,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             appleBtn.classList.add('btn-secondary');
             appleBtn.style.opacity = '0.7';
 
-            ytmBtn.classList.remove('btn-primary');
-            ytmBtn.classList.add('btn-secondary');
-            ytmBtn.style.opacity = '0.7';
-
             spotifyGuide.style.display = 'block';
             appleGuide.style.display = 'none';
-            ytmGuide.style.display = 'none';
             inputContainer.style.display = 'block';
         });
 
@@ -787,33 +771,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             spotifyBtn.classList.add('btn-secondary');
             spotifyBtn.style.opacity = '0.7';
 
-            ytmBtn.classList.remove('btn-primary');
-            ytmBtn.classList.add('btn-secondary');
-            ytmBtn.style.opacity = '0.7';
-
             appleGuide.style.display = 'block';
             spotifyGuide.style.display = 'none';
-            ytmGuide.style.display = 'none';
             inputContainer.style.display = 'block';
-        });
-
-        ytmBtn.addEventListener('click', () => {
-            ytmBtn.classList.remove('btn-secondary');
-            ytmBtn.classList.add('btn-primary');
-            ytmBtn.style.opacity = '1';
-
-            spotifyBtn.classList.remove('btn-primary');
-            spotifyBtn.classList.add('btn-secondary');
-            spotifyBtn.style.opacity = '0.7';
-
-            appleBtn.classList.remove('btn-primary');
-            appleBtn.classList.add('btn-secondary');
-            appleBtn.style.opacity = '0.7';
-
-            ytmGuide.style.display = 'block';
-            spotifyGuide.style.display = 'none';
-            appleGuide.style.display = 'none';
-            inputContainer.style.display = 'none';
         });
     }
 
@@ -1178,8 +1138,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             modal.dataset.editingId = '';
             document.getElementById('import-section').style.display = 'block';
             document.getElementById('csv-file-input').value = '';
-            document.getElementById('ytm-url-input').value = '';
-            document.getElementById('ytm-status').textContent = '';
             document.getElementById('jspf-file-input').value = '';
             document.getElementById('xspf-file-input').value = '';
             document.getElementById('xml-file-input').value = '';
@@ -1330,7 +1288,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                     const importOptions = { strictArtistMatch: true, strictAlbumMatch: isStrictAlbumMatch };
 
                     let tracks = [];
-                    let importSource = 'manual';
                     let cover = document.getElementById('playlist-cover-input').value.trim();
 
                     // Helper function for import progress
@@ -1351,100 +1308,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                         };
                     };
 
-                    const isYTMActive = document.getElementById('csv-ytm-btn')?.classList.contains('btn-primary');
-                    const ytmUrlInput = document.getElementById('ytm-url-input');
-
-                    if (isYTMActive && ytmUrlInput.value.trim()) {
-                        importSource = 'ytm_import';
-                        const url = ytmUrlInput.value.trim();
-                        const playlistId = url.split('list=')[1]?.split('&')[0];
-
-                        const workerUrl = `https://ytmimport.samidy.workers.dev?playlistId=${playlistId}`;
-
-                        if (!playlistId) {
-                            alert("Invalid URL. Make sure it has 'list=' in it.");
-                            return;
-                        }
-
-                        const {
-                            progressElement,
-                            progressFill,
-                            progressCurrent,
-                            progressTotal,
-                            currentTrackElement,
-                            currentArtistElement,
-                        } = setupProgressElements();
-
-                        try {
-                            progressElement.style.display = 'block';
-                            progressFill.style.width = '0%';
-                            progressCurrent.textContent = '0';
-                            currentTrackElement.textContent = 'Fetching from YouTube...';
-                            if (currentArtistElement) currentArtistElement.textContent = '';
-
-                            const response = await fetch(workerUrl);
-                            const songs = await response.json();
-
-                            if (songs.error) throw new Error(songs.error);
-
-                            currentTrackElement.textContent = `Processing ${songs.length} songs...`;
-
-                            const headers = 'Title,Artist,URL\n';
-                            const csvText =
-                                headers +
-                                songs
-                                    .map(
-                                        (s) =>
-                                            `"${s.title.replace(/"/g, '""')}","${s.artist.replace(/"/g, '""')}","${s.url}"`
-                                    )
-                                    .join('\n');
-
-                            const totalTracks = songs.length;
-                            progressTotal.textContent = totalTracks.toString();
-
-                            const result = await parseCSV(
-                                csvText,
-                                MusicAPI.instance,
-                                (progress) => {
-                                    const percentage = totalTracks > 0 ? (progress.current / totalTracks) * 100 : 0;
-                                    progressFill.style.width = `${Math.min(percentage, 100)}%`;
-                                    progressCurrent.textContent = progress.current.toString();
-                                    currentTrackElement.textContent = progress.currentTrack;
-                                    if (currentArtistElement)
-                                        currentArtistElement.textContent = progress.currentArtist || '';
-                                },
-                                importOptions
-                            );
-
-                            tracks = result.tracks;
-                            const missingTracks = result.missingTracks;
-
-                            if (tracks.length === 0) {
-                                alert('No valid tracks found in the YouTube playlist!');
-                                progressElement.style.display = 'none';
-                                return;
-                            }
-
-                            console.log(`Imported ${tracks.length} tracks from YouTube`);
-
-                            if (missingTracks.length > 0) {
-                                setTimeout(() => {
-                                    showMissingTracksNotification(missingTracks, name || 'Untitled');
-                                }, 500);
-                            }
-                        } catch (err) {
-                            console.error('YTM Import Error:', err);
-                            alert(`Error importing from YouTube: ${err.message}`);
-                            progressElement.style.display = 'none';
-                            return;
-                        } finally {
-                            setTimeout(() => {
-                                progressElement.style.display = 'none';
-                            }, 1000);
-                        }
-                    } else if (jspfFileInput.files.length > 0) {
+                    if (jspfFileInput.files.length > 0) {
                         // Import from JSPF
-                        importSource = 'jspf_import';
                         const file = jspfFileInput.files[0];
                         const {
                             progressElement,
@@ -1635,7 +1500,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                         }
                     } else if (xspfFileInput.files.length > 0) {
                         // Import from XSPF
-                        importSource = 'xspf_import';
                         const file = xspfFileInput.files[0];
                         const {
                             progressElement,
@@ -1692,7 +1556,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                         }
                     } else if (xmlFileInput.files.length > 0) {
                         // Import from XML
-                        importSource = 'xml_import';
                         const file = xmlFileInput.files[0];
                         const {
                             progressElement,
@@ -1749,7 +1612,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                         }
                     } else if (m3uFileInput.files.length > 0) {
                         // Import from M3U/M3U8
-                        importSource = 'm3u_import';
                         const file = m3uFileInput.files[0];
                         const {
                             progressElement,

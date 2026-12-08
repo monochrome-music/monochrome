@@ -38,7 +38,6 @@ import {
     EnrichedAlbum,
     EnrichedTrack,
     ReplayGain,
-    PlaybackInfo,
     Track,
     Album,
     PreparedVideo,
@@ -49,59 +48,12 @@ export const DASH_MANIFEST_UNAVAILABLE_CODE = 'DASH_MANIFEST_UNAVAILABLE';
 export const UNSUPPORTED_PLAYBACK_CODEC_CODE = 'UNSUPPORTED_PLAYBACK_CODEC';
 export const STRICT_QUALITY_UNAVAILABLE_CODE = 'STRICT_QUALITY_UNAVAILABLE';
 export { resolveDownloadTotalBytes };
-let lastAudioSourceMissingNotifyAt = 0;
 const UNIFIED_PLAYBACK_RATE_LIMITED_UNTIL_KEY = 'unified-playback-rate-limited-until';
 const UNIFIED_PLAYBACK_RATE_LIMIT_DURATION_MS = 30 * 60 * 1000;
 const UNIFIED_TURNSTILE_JWT_KEY = 'unified-playback-turnstile-jwt';
 const UNIFIED_TURNSTILE_EXPIRY_KEY = 'unified-playback-turnstile-expiry';
 const UNIFIED_TURNSTILE_SITE_KEY = '0x4AAAAAADgxqF6QVMm0GLHH';
 const UNIFIED_TURNSTILE_EXPIRY_LEEWAY_SECONDS = 15;
-
-function createAudioSourceReportDetails(track, fallbackId, quality, intent, unifiedPlayback) {
-    const artistNames = Array.isArray(track?.artists)
-        ? track.artists.map((artist) => artist?.name || (typeof artist === 'string' ? artist : null)).filter(Boolean)
-        : [];
-    const artist =
-        artistNames.join(', ') ||
-        track?.artist?.name ||
-        (typeof track?.artist === 'string' ? track.artist : null) ||
-        null;
-    return {
-        track: {
-            id: track?.id ?? fallbackId ?? null,
-            title: track?.title || track?.name || null,
-            artist,
-            album:
-                track?.album?.title ||
-                track?.album?.name ||
-                (typeof track?.album === 'string' ? track.album : null) ||
-                null,
-            isrc: track?.isrc || null,
-            provider:
-                track?.provider || (String(track?.id ?? fallbackId ?? '').startsWith('apple:') ? 'apple' : 'tracks'),
-        },
-        requestedQuality: quality || null,
-        intent,
-        unifiedPlayback,
-    };
-}
-
-function notifyAudioSourceMissing(details = null) {
-    const now = Date.now();
-    if (now - lastAudioSourceMissingNotifyAt < 3000) return;
-    lastAudioSourceMissingNotifyAt = now;
-    import('./downloads.js')
-        .then((m) =>
-            m.showNotification('Could not find Audio Source', {
-                type: 'error',
-                details,
-                // Transient playback failure, not an actionable bug — don't
-                // offer a GitHub report link (it floods the tracker).
-                reportIssue: false,
-            })
-        )
-        .catch(() => {});
-}
 
 export class LosslessAPI {
     constructor(settings) {
@@ -2697,8 +2649,7 @@ export class LosslessAPI {
         }
 
         const inputTrack = options?.track || null;
-        const isApple = inputTrack?.provider === 'apple' || String(id || '').startsWith('apple:');
-        const track = inputTrack || (id && !isApple ? await this.getTrackMetadata(id).catch(() => null) : null);
+        const track = inputTrack || (id ? await this.getTrackMetadata(id).catch(() => null) : null);
 
         if (useBackup) {
             const altResult = await resolveAltStream(track, quality);
@@ -2789,11 +2740,10 @@ export class LosslessAPI {
 
         const id = input?.id || input;
         const inputTrack = typeof input === 'object' ? input : null;
-        const isApple = inputTrack?.provider === 'apple' || String(id || '').startsWith('apple:');
-        const metadataTrack = id && !isApple ? await this.getTrackMetadata(id).catch(() => null) : null;
+        const metadataTrack = id ? await this.getTrackMetadata(id).catch(() => null) : null;
         const track = metadataTrack
             ? this.prepareTrack({ ...(inputTrack || {}), ...metadataTrack })
-            : inputTrack?.isrc || isApple
+            : inputTrack?.isrc
               ? inputTrack
               : await this.getTrackMetadata(id);
         const isVideo = track?.type?.toLowerCase().includes('video');

@@ -600,9 +600,6 @@
                             >
                                 Apple Music
                             </button>
-                            <button type="button" id="csv-ytm-btn" class="btn-secondary" style="flex: 1; opacity: 0.7">
-                                YouTube Music
-                            </button>
                         </div>
 
                         <div id="csv-spotify-guide" style="display: none; margin-bottom: 1rem">
@@ -628,18 +625,6 @@
                                     >(Apple Music imports are prone to errors)</span
                                 >
                             </p>
-                        </div>
-
-                        <div id="csv-ytm-guide" style="display: none; margin-bottom: 1rem">
-                            <p style="font-size: 0.8rem; margin: 0 0 0.5rem 0">Paste a YouTube Music Playlist URL.</p>
-                            <input
-                                type="text"
-                                id="ytm-url-input"
-                                class="template-input"
-                                placeholder="https://music.youtube.com/playlist?list=..."
-                                style="width: 100%; margin-bottom: 0.5rem"
-                            />
-                            <p id="ytm-status" style="font-size: 0.8rem; margin: 0; opacity: 0.7"></p>
                         </div>
 
                         <div id="csv-input-container" style="display: none">
@@ -1805,12 +1790,6 @@
                                             <span>About</span>
                                         </a>
                                     </li>
-                                    <li class="nav-item" id="sidebar-nav-mobile">
-                                        <a href="/mobile">
-                                            <use svg="!lucide/download.svg" size="24" />
-                                            <span>Download</span>
-                                        </a>
-                                    </li>
                                     <li class="nav-item" id="sidebar-nav-discordbtn">
                                         <a href="discord.html" target="_blank">
                                             <use svg="./images/discord.svg" size="64" />
@@ -2204,9 +2183,6 @@
                     </div>
                     <div class="search-tab-content" id="search-tab-playlists">
                         <div class="card-grid" id="search-playlists-container"></div>
-                    </div>
-                    <div class="search-tab-content" id="search-tab-community-playlists">
-                        <div class="card-grid" id="search-community-playlists-container"></div>
                     </div>
                     <div class="search-tab-content" id="search-tab-podcasts">
                         <div class="card-grid" id="search-podcasts-container"></div>
@@ -6505,133 +6481,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
-                <div id="page-mobile" class="page">
-                    <table
-                        style="
-                            left: 50%;
-                            margin: 0 0 0 50%;
-                            transform: translate(-50%, 0);
-                            width: 100%;
-                            max-width: 1500px;
-                        "
-                    >
-                        <tr>
-                            <td valign="top">
-                                <div
-                                    class="mobile-download-container"
-                                    style="
-                                        text-align: center;
-                                        max-width: 600px;
-                                        margin: 0 auto;
-                                        padding: var(--space-8) var(--space-4);
-                                    "
-                                >
-                                    <h2 class="section-title" style="margin-bottom: var(--space-4)">
-                                        Monochrome Mobile
-                                    </h2>
-                                    <p style="color: var(--muted-foreground); margin-bottom: var(--space-8)">
-                                        Download the app for your device.
-                                    </p>
-                                    <div
-                                        style="
-                                            display: flex;
-                                            flex-wrap: wrap;
-                                            gap: var(--space-4);
-                                            justify-content: center;
-                                            margin-bottom: var(--space-8);
-                                        "
-                                    >
-                                        <a
-                                            href="https://mc.ryzen.top/android.apk"
-                                            class="btn-primary"
-                                            style="display: inline-flex; align-items: center; gap: 8px"
-                                        >
-                                            <use svg="!lucide/download.svg" size="18" />
-                                            Download for Android
-                                        </a>
-                                        <a
-                                            href="https://mc.ryzen.top/ios.ipa"
-                                            class="btn-primary"
-                                            style="display: inline-flex; align-items: center; gap: 8px"
-                                        >
-                                            <use svg="!lucide/download.svg" size="18" />
-                                            Download for iOS
-                                        </a>
-                                    </div>
-                                    <p style="color: var(--muted-foreground); margin-bottom: var(--space-3)">
-                                        The iOS app must be sideloaded. If you need help getting started, check out this
-                                        <a
-                                            href="https://fmhy.net/mobile#ios-sideloading"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            style="color: var(--primary); text-decoration: underline"
-                                            >iOS sideloading guide</a
-                                        >.
-                                    </p>
-                                    <p style="color: var(--color-warning); margin: 0">
-                                        We don't offer support for sideloading. Please do your own research if you run
-                                        into issues.
-                                    </p>
-                                    <p
-                                        style="
-                                            color: var(--muted-foreground);
-                                            margin-top: var(--space-6);
-                                            margin-bottom: 0;
-                                        "
-                                    >
-                                        Downloaded songs are saved to <b>Downloads/Monochrome</b> on your device.
-                                    </p>
-                                </div>
-                            </td>
-                            <td valign="top">
-                                <div
-                                    class="desktop-download-container"
-                                    style="
-                                        text-align: center;
-                                        max-width: 600px;
-                                        margin: 0 auto;
-                                        padding: var(--space-8) var(--space-4);
-                                    "
-                                >
-                                    <h2 class="section-title" style="margin-bottom: var(--space-4)">
-                                        Monochrome Desktop
-                                    </h2>
-                                    <p style="color: var(--muted-foreground); margin-bottom: var(--space-8)">
-                                        Download the app for your desktop device.
-                                    </p>
-                                    <div
-                                        style="
-                                            display: flex;
-                                            flex-wrap: wrap;
-                                            gap: var(--space-4);
-                                            justify-content: center;
-                                            margin-bottom: var(--space-8);
-                                        "
-                                    >
-                                        <a
-                                            href="https://github.com/monochrome-music/desktop-app/releases"
-                                            class="btn-primary"
-                                            style="display: inline-flex; align-items: center; gap: 8px"
-                                        >
-                                            <use svg="!lucide/download.svg" size="18" />
-                                            Download from Github
-                                        </a>
-                                    </div>
-                                    <p style="color: var(--muted-foreground)">
-                                        If you need any help with the desktop app, please reach out to the developer of
-                                        the application. You can find their contact information on the GitHub page
-                                        linked above or
-                                        <a
-                                            href="https://discord.com/users/1520067028046577755"
-                                            style="color: var(--primary); text-decoration: underline"
-                                            ><i>contact @xf8n on Discord</i></a
-                                        >.
-                                    </p>
-                                </div>
-                            </td>
-                        </tr>
-                    </table>
                 </div>
                 <div id="page-reset-password" class="page">
                     <div

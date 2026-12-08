@@ -4,14 +4,7 @@ import { LosslessAPI } from './api.js';
 import { PodcastsAPI } from './podcasts-api.js';
 import { musicProviderSettings, contentBlockingSettings, playbackSourceSettings } from './storage.js';
 import { resolveAltStream, resolvePoohStream } from './alt-source.js';
-import {
-    TRACKS_API_BASE_URL,
-    TracksStreamerAPI,
-    tracksStreamerAPI,
-    normalizeTracksSearchResults,
-    extractTracksSuggestions,
-} from './tracks-api.js';
-import { getCommunityPlaylist } from './community-playlists.js';
+import { TRACKS_API_BASE_URL, tracksStreamerAPI, extractTracksSuggestions } from './tracks-api.js';
 import { DeezerRecommendations } from './deezer-recs.js';
 
 /**
@@ -43,7 +36,6 @@ import { DeezerRecommendations } from './deezer-recs.js';
  * @property {LosslessAPI} catalogAPI - The catalog API instance
  * @property {PodcastsAPI} podcastsAPI - The Podcasts API instance
  * @property {Object} _settings - Configuration settings
- * @property {Map} videoArtworkCache - Cache for video artwork data
  *
  * @throws {Error} Throws if instance is accessed before initialization
  * @throws {Error} Throws if initialize is called more than once
@@ -67,8 +59,6 @@ export class MusicAPI {
         this.deezerRecs = new DeezerRecommendations(this);
         this.podcastsAPI = new PodcastsAPI();
         this._settings = settings;
-        this.videoArtworkCache = new Map();
-        this.videoArtworkRequests = new Map();
         this.tracksTrackCache = new Map();
         this.tracksArtistCache = new Map();
         this.tracksAlbumCache = new Map();
@@ -384,10 +374,6 @@ export class MusicAPI {
     }
 
     async getPlaylist(id, _provider = null) {
-        if (id?.startsWith('VL')) {
-            return getCommunityPlaylist(id);
-        }
-
         return this.catalogAPI.getPlaylist(id);
     }
 
@@ -491,11 +477,6 @@ export class MusicAPI {
         return this.catalogAPI.getVideoCoverUrl(this.stripProviderPrefix(imageId), size);
     }
 
-    async getVideoArtwork() {
-        // Animated covers came from Apple Music, which is no longer used.
-        return null;
-    }
-
     getArtistPictureUrl(id, size = '320') {
         if (!id) {
             return '/images/monochrome_logo.svg';
@@ -506,47 +487,6 @@ export class MusicAPI {
 
     getArtistPictureSrcset(id) {
         return this.catalogAPI.getArtistPictureSrcset(this.stripProviderPrefix(id));
-    }
-
-    async getArtistBanner(artistName) {
-        const cacheKey = `banner-${artistName}`.toLowerCase();
-        if (this.videoArtworkCache.has(cacheKey)) {
-            return this.videoArtworkCache.get(cacheKey);
-        }
-
-        try {
-            const url = `https://artwork-boidu-dev.samidy.workers.dev/artist?a=${encodeURIComponent(artistName)}`;
-            const response = await fetch(url);
-            if (!response.ok) return null;
-            const data = await response.json();
-
-            let hlsUrl = null;
-            if (data.animated) {
-                if (typeof data.animated === 'string') {
-                    hlsUrl = data.animated;
-                } else if (typeof data.animated === 'object') {
-                    hlsUrl = data.animated.hls || data.animated.url || data.animated.hlsUrl || data.animated.videoUrl;
-
-                    if (!hlsUrl) {
-                        for (const key in data.animated) {
-                            if (typeof data.animated[key] === 'string' && data.animated[key].includes('.m3u8')) {
-                                hlsUrl = data.animated[key];
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-
-            const result = {
-                hlsUrl: hlsUrl,
-            };
-            this.videoArtworkCache.set(cacheKey, result);
-            return result;
-        } catch (error) {
-            console.warn('Failed to fetch artist banner:', error);
-            return null;
-        }
     }
 
     extractStreamUrlFromManifest(manifest) {
@@ -839,8 +779,6 @@ export class MusicAPI {
     async clearCache() {
         await this.catalogAPI.clearCache();
         this.tracksStreamerAPI.clearCache();
-        this.videoArtworkCache.clear();
-        this.videoArtworkRequests.clear();
         this.tracksTrackCache.clear();
         this.tracksArtistCache.clear();
         this.tracksAlbumCache.clear();

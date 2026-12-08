@@ -184,15 +184,6 @@ function parseDuration(durationStr) {
 function getDirectUrl(rawUrl) {
     if (!rawUrl) return null;
 
-    // Only return URLs that are known to be direct audio links
-    if (rawUrl.includes('pillows.su/f/')) {
-        const match = rawUrl.match(/pillows\.su\/f\/([a-f0-9]+)/);
-        if (match) return `https://api.pillows.su/api/download/${match[1]}`;
-    } else if (rawUrl.includes('music.froste.lol/song/')) {
-        const match = rawUrl.match(/music\.froste\.lol\/song\/([a-f0-9]+)/);
-        if (match) return `https://music.froste.lol/song/${match[1]}/download`;
-    }
-
     // For other URLs, check if they look like direct audio files
     const audioExtensions = ['.mp3', '.m4a', '.flac', '.wav', '.ogg', '.aac'];
     const hasAudioExt = audioExtensions.some((ext) => rawUrl.toLowerCase().includes(ext));

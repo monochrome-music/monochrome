@@ -40,7 +40,6 @@ import { Visualizer } from './visualizer.js';
 import { audioContextManager } from './audio-context.js';
 import { navigate } from './router.js';
 import { sidePanelManager } from './side-panel.js';
-import { searchCommunityPlaylists } from './community-playlists.js';
 import {
     renderUnreleasedPage as renderUnreleasedTrackerPage,
     renderTrackerArtistPage as renderTrackerArtistContent,
@@ -1427,11 +1426,6 @@ export class UIRenderer {
         coverCard?.classList.toggle('cd', isCdMode);
         cdRing?.classList.toggle('cd', isCdMode);
 
-        const needsVideoCover = track.type !== 'video' && !track.videoCoverResult;
-        const videoCoverRequest = needsVideoCover
-            ? this.api.getVideoArtwork(getTrackTitle(track), getTrackArtists(track))
-            : null;
-
         await this.updateFullscreenMetadata(track, nextTrack);
 
         if (nextTrack) {
@@ -1481,24 +1475,6 @@ export class UIRenderer {
 
         this.setupFullscreenControls();
         overlay.style.display = 'flex';
-
-        if (videoCoverRequest) {
-            try {
-                const result = await videoCoverRequest;
-                const videoCoverUrl = result?.videoUrl || result?.hlsUrl;
-                if (
-                    videoCoverUrl &&
-                    this.player?.currentTrack?.id === track.id &&
-                    getComputedStyle(overlay).display !== 'none'
-                ) {
-                    track.videoCoverUrl = videoCoverUrl;
-                    track.videoCoverResult = result;
-                    await this.updateFullscreenMetadata(track, this.player?.getNextTrack());
-                }
-            } catch (error) {
-                console.warn('Failed to load fullscreen video artwork:', error);
-            }
-        }
 
         if (fullscreenCoverNoRoundSettings.isEnabled()) {
             overlay.classList.add('fullscreen-cover-no-round');
@@ -3843,14 +3819,12 @@ export class UIRenderer {
         const artistsContainer = document.getElementById('search-artists-container');
         const albumsContainer = document.getElementById('search-albums-container');
         const playlistsContainer = document.getElementById('search-playlists-container');
-        const communityPlaylistsContainer = document.getElementById('search-community-playlists-container');
         const podcastsContainer = document.getElementById('search-podcasts-container');
 
         tracksContainer.innerHTML = this.createSkeletonTracks(8, true);
         artistsContainer.innerHTML = this.createSkeletonCards(6, true);
         albumsContainer.innerHTML = this.createSkeletonCards(6, false);
         playlistsContainer.innerHTML = this.createSkeletonCards(6, false);
-        communityPlaylistsContainer.innerHTML = this.createSkeletonCards(6, false);
         podcastsContainer.innerHTML = this.createSkeletonCards(6, true);
 
         if (this.searchAbortController) {
@@ -3871,11 +3845,7 @@ export class UIRenderer {
             let finalAlbums = (results.albums && results.albums.items) || [];
             let finalPlaylists = (results.playlists && results.playlists.items) || [];
 
-            if (
-                finalArtists.length === 0 &&
-                finalTracks.length > 0 &&
-                !finalTracks.some((track) => track.provider === 'apple')
-            ) {
+            if (finalArtists.length === 0 && finalTracks.length > 0) {
                 const artistMap = new Map();
                 finalTracks.forEach((track) => {
                     if (track.artist && !artistMap.has(track.artist.id)) {
@@ -3892,11 +3862,7 @@ export class UIRenderer {
                 finalArtists = Array.from(artistMap.values());
             }
 
-            if (
-                finalAlbums.length === 0 &&
-                finalTracks.length > 0 &&
-                !finalTracks.some((track) => track.provider === 'apple')
-            ) {
+            if (finalAlbums.length === 0 && finalTracks.length > 0) {
                 const albumMap = new Map();
                 finalTracks.forEach((track) => {
                     if (track.album && !albumMap.has(track.album.id)) {
@@ -4030,9 +3996,6 @@ export class UIRenderer {
                     await this._renderSearchPlaylists(state);
                     break;
                 }
-                case 'community-playlists':
-                    await this._renderSearchCommunityPlaylists(state);
-                    break;
                 case 'podcasts':
                     await this.renderPodcastSearchResults(state.query);
                     break;
@@ -4045,7 +4008,6 @@ export class UIRenderer {
                 albums: 'search-albums-container',
                 artists: 'search-artists-container',
                 playlists: 'search-playlists-container',
-                'community-playlists': 'search-community-playlists-container',
             };
             const container = document.getElementById(containerIds[tabName]);
             if (container) {
@@ -4082,7 +4044,7 @@ export class UIRenderer {
         if (
             !state.artistsEnriched &&
             state.artists.length &&
-            !state.artists.some((artist) => artist.provider === 'apple' || artist.provider === 'tracks')
+            !state.artists.some((artist) => artist.provider === 'tracks')
         ) {
             try {
                 state.artists = await this.api.catalogAPI.enrichArtistsWithPicture(state.artists);
@@ -4110,25 +4072,6 @@ export class UIRenderer {
             : createPlaceholder('No playlists found.');
         for (const playlist of state.playlists) {
             const el = playlistsContainer.querySelector(`[data-playlist-id="${playlist.uuid}"]`);
-            if (el) {
-                trackDataStore.set(el, playlist);
-                await this.updateLikeState(el, 'playlist', playlist.uuid);
-            }
-        }
-    }
-
-    async _renderSearchCommunityPlaylists(state) {
-        const container = document.getElementById('search-community-playlists-container');
-
-        if (!state.communityPlaylists) {
-            container.innerHTML = this.createSkeletonCards(6, false);
-            state.communityPlaylists = await searchCommunityPlaylists(state.query, state.signal);
-        }
-        container.innerHTML = state.communityPlaylists.length
-            ? state.communityPlaylists.map((playlist) => this.createPlaylistCardHTML(playlist)).join('')
-            : createPlaceholder('No community playlists found.');
-        for (const playlist of state.communityPlaylists) {
-            const el = container.querySelector(`[data-playlist-id="${playlist.uuid}"]`);
             if (el) {
                 trackDataStore.set(el, playlist);
                 await this.updateLikeState(el, 'playlist', playlist.uuid);
@@ -4327,33 +4270,6 @@ export class UIRenderer {
             }
 
             const videoCoverUrl = album.videoCoverUrl || null;
-
-            if (!videoCoverUrl && tracks.length > 0) {
-                const firstTrack = tracks[0];
-                this.api.getVideoArtwork(firstTrack.title, getTrackArtists(firstTrack)).then(async (result) => {
-                    if (result && this.currentPage === 'album' && this.currentAlbumId === albumId) {
-                        const url = result.videoUrl || result.hlsUrl;
-                        if (!url) return;
-                        album.videoCoverUrl = url;
-                        const currentImageEl = document.getElementById('album-detail-image');
-                        if (currentImageEl && currentImageEl.tagName !== 'VIDEO') {
-                            const video = document.createElement('video');
-                            video.autoplay = true;
-                            video.loop = true;
-                            video.muted = true;
-                            video.playsInline = true;
-                            video.preload = 'auto';
-                            video.className = currentImageEl.className;
-                            video.id = currentImageEl.id;
-                            video.style.opacity = '1';
-                            video.poster = currentImageEl.src;
-
-                            await this.setupHlsVideo(video, result, currentImageEl);
-                            currentImageEl.replaceWith(video);
-                        }
-                    }
-                });
-            }
 
             const coverUrl = videoCoverUrl || this.api.getCoverUrl(album.cover);
 
@@ -6538,49 +6454,16 @@ export class UIRenderer {
 
             let videoCoverUrl = track.videoUrl || track.videoCoverUrl || track.album?.videoCoverUrl || null;
 
-            if (!videoCoverUrl && (track.album || track.type === 'video')) {
-                const fetchArtwork = () => {
-                    this.api.getVideoArtwork(track.title, getTrackArtists(track)).then(async (result) => {
-                        if (result && this.currentPage === 'track' && this.currentTrackPageId === track.id) {
-                            const url = result.videoUrl || result.hlsUrl;
-                            if (!url) return;
-                            track.album = track.album || {};
-                            track.album.videoCoverUrl = url;
-                            const currentImageEl = document.getElementById('track-detail-image');
-                            if (currentImageEl && currentImageEl.tagName !== 'VIDEO') {
-                                const video = document.createElement('video');
-                                video.autoplay = true;
-                                video.loop = true;
-                                video.muted = true;
-                                video.playsInline = true;
-                                video.preload = 'auto';
-                                video.className = currentImageEl.className;
-                                video.id = currentImageEl.id;
-                                video.style.opacity = '1';
-                                video.poster = currentImageEl.src;
-
-                                await this.setupHlsVideo(video, result, currentImageEl);
-                                currentImageEl.replaceWith(video);
-                            }
+            if (!videoCoverUrl && track.type === 'video') {
+                this.api
+                    .getVideoStreamUrl(track.id)
+                    .then(async (url) => {
+                        if (url) {
+                            track.videoUrl = url;
+                            await this.renderTrackPage(trackId, provider);
                         }
-                    });
-                };
-
-                if (track.type === 'video') {
-                    this.api
-                        .getVideoStreamUrl(track.id)
-                        .then(async (url) => {
-                            if (url) {
-                                track.videoUrl = url;
-                                await this.renderTrackPage(trackId, provider);
-                            } else {
-                                fetchArtwork();
-                            }
-                        })
-                        .catch(fetchArtwork);
-                } else {
-                    fetchArtwork();
-                }
+                    })
+                    .catch(() => {});
             }
 
             const coverUrl = videoCoverUrl || this.api.getCoverUrl(track.image || track.cover || track.album?.cover);

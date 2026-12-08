@@ -36,9 +36,6 @@ export function createRouter(ui) {
             if (p.startsWith('t/')) {
                 return { provider: 'legacy', id: p.slice(2) };
             }
-            if (p.startsWith('apple/')) {
-                return { provider: 'apple', id: p.slice(6) };
-            }
             if (p.startsWith('tracks/')) {
                 return { provider: 'tracks', id: p.slice(7) };
             }

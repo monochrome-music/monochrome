@@ -16,8 +16,6 @@ export { default as SVG_EYE_OFF } from '!lucide/eye-off.svg?svg&icon';
 export { default as SVG_EQUAL } from '!lucide/equal.svg?svg&icon';
 export { default as SVG_FACEBOOK } from '../images/facebook.svg?svg&icon';
 export { default as SVG_FOLDER_PLUS } from '!lucide/folder-plus.svg?svg&icon';
-export { default as SVG_GENIUS_ACTIVE } from '../images/genius-active.svg?svg&icon';
-export { default as SVG_GENIUS_INACTIVE } from '../images/genius-inactive.svg?svg&icon';
 export { default as SVG_GLOBE } from '!lucide/globe.svg?svg&icon';
 export { default as SVG_HAND_HEART } from '!lucide/hand-heart.svg?svg&icon';
 export { default as SVG_HEART } from '!lucide/heart.svg?svg&icon&class=heart-icon';
