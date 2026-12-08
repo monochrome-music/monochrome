@@ -506,7 +506,8 @@ class AudioContextManager {
                         8
                     );
                     this.audioContext.destination.channelCountMode = 'explicit';
-                    this.audioContext.destination.channelInterpretation = 'discrete';
+                    // 'speakers' up-mixes mono sources to both ears; stereo and 5.1 map 1:1.
+                    this.audioContext.destination.channelInterpretation = 'speakers';
                 } catch {
                     // Some browsers may not support changing destination channel count
                 }

@@ -6831,7 +6831,11 @@ export class UIRenderer {
         const title = escapeHtml(podcast.title || 'Unknown Podcast');
         const author = escapeHtml(podcast.author || '');
         const image = podcast.image || '';
-        const description = escapeHtml((podcast.description || '').substring(0, 120));
+        const plainDescription = new DOMParser()
+            .parseFromString(podcast.description || '', 'text/html')
+            .body.textContent.replace(/\s+/g, ' ')
+            .trim();
+        const description = escapeHtml(plainDescription.substring(0, 120));
         const episodeCount = podcast.episodeCount || 0;
 
         return `
@@ -6845,7 +6849,7 @@ export class UIRenderer {
                 <div class="card-info">
                     <h3 class="card-title">${title}</h3>
                     <p class="card-subtitle">${author}</p>
-                    <p class="card-description">${description}${podcast.description?.length > 120 ? '...' : ''}</p>
+                    <p class="card-description">${description}${plainDescription.length > 120 ? '...' : ''}</p>
                     <span class="card-meta">${episodeCount} episodes</span>
                 </div>
             </div>
