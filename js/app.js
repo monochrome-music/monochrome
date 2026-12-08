@@ -57,6 +57,20 @@ import {
     SVG_RESET,
 } from './icons.js';
 
+// Any cover image that fails to load falls back to the logo once (covers set from JS have no inline onerror).
+document.addEventListener(
+    'error',
+    (e) => {
+        const img = e.target;
+        if (!(img instanceof HTMLImageElement) || img.dataset.coverFallback) return;
+        if (!/cover|card-image|artwork/i.test(img.className)) return;
+        img.dataset.coverFallback = '1';
+        img.removeAttribute('srcset');
+        img.src = '/images/monochrome_logo.svg';
+    },
+    true
+);
+
 // Capture real iOS state before spoofing (needed for background audio)
 if (typeof window !== 'undefined') {
     const _ua = navigator.userAgent.toLowerCase();

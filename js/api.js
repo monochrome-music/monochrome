@@ -3205,7 +3205,7 @@ export class LosslessAPI {
 
     getCoverUrl(id, size = '320') {
         if (!id) {
-            return 'images/monochrome_logo.svg';
+            return '/images/monochrome_logo.svg';
         }
 
         if (typeof id === 'string' && (id.startsWith('http') || id.startsWith('blob:') || id.startsWith('assets/'))) {
@@ -3214,7 +3214,7 @@ export class LosslessAPI {
 
         // Bare IDs have no known artwork host; catalog responses always provide
         // full artwork URLs, so fall back to the bundled logo.
-        return 'images/monochrome_logo.svg';
+        return '/images/monochrome_logo.svg';
     }
 
     getCoverSrcset(id) {
@@ -3230,14 +3230,14 @@ export class LosslessAPI {
 
     getArtistPictureUrl(id, size = '320') {
         if (!id) {
-            return 'images/monochrome_logo.svg';
+            return '/images/monochrome_logo.svg';
         }
 
         if (typeof id === 'string' && (id.startsWith('http') || id.startsWith('blob:') || id.startsWith('assets/'))) {
             return id;
         }
 
-        return 'images/monochrome_logo.svg';
+        return '/images/monochrome_logo.svg';
     }
 
     getArtistPictureSrcset(id) {
