@@ -4265,12 +4265,7 @@
                                     </div>
                                     <select id="streaming-quality-setting">
                                         <option value="auto">Auto (Adaptive)</option>
-                                        <option value="DOLBY_ATMOS_EAC3_HIGH">Dolby Atmos — E-AC-3 High</option>
-                                        <option value="DOLBY_ATMOS_EAC3_LOW">Dolby Atmos — E-AC-3 Low</option>
-                                        <option value="DOLBY_ATMOS_AC4_HIGH">Dolby Atmos — AC-4 High</option>
-                                        <option value="DOLBY_ATMOS_AC4_LOW">Dolby Atmos — AC-4 Low</option>
-                                        <option value="HI_RES_LOSSLESS">Hi-Res Lossless (24-bit)</option>
-                                        <option value="LOSSLESS">Lossless (16-bit)</option>
+                                        <option value="LOSSLESS">Lossless</option>
                                         <option value="HIGH">High</option>
                                         <option value="LOW">Low</option>
                                     </select>
@@ -4279,56 +4274,24 @@
                                     <div class="info">
                                         <span class="label">Playback Source</span>
                                         <span class="description"
-                                            >Auto uses the primary source and switches to the backup when a stream
-                                            fails. Backup is AAC 320kbps (not lossless).</span
+                                            >default and pooh are lossless FLAC; senl is AAC 320. Auto tries default,
+                                            then pooh, then senl when a stream fails. Also available from the player
+                                            bar.</span
                                         >
                                     </div>
                                     <select id="playback-source-setting">
                                         <option value="auto">Auto</option>
-                                        <option value="primary">Primary only</option>
-                                        <option value="backup">Backup only</option>
+                                        <option value="primary">default (FLAC)</option>
+                                        <option value="pooh">pooh (FLAC)</option>
+                                        <option value="backup">senl (AAC 320)</option>
                                     </select>
-                                </div>
-                                <div
-                                    class="setting-item codec-warning"
-                                    id="atmos-streaming-warning"
-                                    role="status"
-                                    aria-live="polite"
-                                    style="display: none"
-                                >
-                                    <div class="info setting-details">
-                                        <span class="description" id="atmos-streaming-warning-text"></span>
-                                    </div>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Prefer Dolby Atmos</span>
-                                        <span class="description"
-                                            >Automatically request Dolby Atmos spatial audio when available</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="prefer-dolby-atmos-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Native OS Dolby Atmos Rendering</span>
-                                        <span class="description"
-                                            >Render Atmos directly on Safari (Apple Spatial Audio) or Edge (Windows
-                                            Dolby Audio) for full volume</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="native-os-atmos-toggle" checked />
-                                        <span class="slider"></span>
-                                    </label>
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Show Quality Badges</span>
-                                        <span class="description">Display "HD" badge for Hi-Res tracks</span>
+                                        <span class="description"
+                                            >Show the format being played (e.g. FLAC 16/44.1)</span
+                                        >
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="show-quality-badges-toggle" checked />
@@ -5894,42 +5857,6 @@
                             </div>
 
                             <div class="settings-group">
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Deezer Fallback</span>
-                                        <span class="description"
-                                            >Last-resort source when the primary and other fallback providers fail. Tops
-                                            out at 16-bit lossless (FLAC).</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="deezer-fallback-toggle" checked />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Deezer Fallback API URL</span>
-                                        <span class="description">The Deezer fallback API endpoint</span>
-                                    </div>
-                                    <input
-                                        type="text"
-                                        id="deezer-fallback-api-base-url"
-                                        placeholder="https://dzr.tabs-vs-spaces.wtf"
-                                        style="
-                                            width: 220px;
-                                            padding: 0.35rem 0.5rem;
-                                            border: 1px solid var(--border);
-                                            border-radius: var(--radius-md);
-                                            background: var(--card);
-                                            color: var(--foreground);
-                                            font-size: 0.8rem;
-                                        "
-                                    />
-                                </div>
-                            </div>
-
-                            <div class="settings-group">
                                 <div id="api-instance-manager">
                                     <div class="setting-item">
                                         <div class="info">
@@ -6901,6 +6828,14 @@
                         </button>
                         <button id="sleep-timer-btn" title="Sleep Timer" class="mobile-only">
                             <use svg="!lucide/clock.svg" size="20" />
+                        </button>
+                        <button
+                            id="source-btn"
+                            title="Playback source"
+                            aria-label="Playback source"
+                            aria-haspopup="menu"
+                        >
+                            <use svg="!lucide/server.svg" size="20" />
                         </button>
                         <button id="queue-btn" title="Queue">
                             <use svg="!lucide/list.svg" size="24" />

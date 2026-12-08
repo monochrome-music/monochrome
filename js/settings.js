@@ -1,4 +1,5 @@
 //js/settings
+import { applySourceChange } from './source-menu.js';
 import {
     themeManager,
     lastFMStorage,
@@ -37,7 +38,6 @@ import {
     pwaUpdateSettings,
     contentBlockingSettings,
     musicProviderSettings,
-    deezerFallbackSettings,
     playbackSourceSettings,
     gaplessPlaybackSettings,
     analyticsSettings,
@@ -960,30 +960,16 @@ export async function initializeSettings(scrobbler, player, api, ui) {
         });
     }
 
-    const deezerFallbackToggle = document.getElementById('deezer-fallback-toggle');
-    if (deezerFallbackToggle) {
-        deezerFallbackToggle.checked = deezerFallbackSettings.isEnabled();
-        deezerFallbackToggle.addEventListener('change', (e) => {
-            deezerFallbackSettings.setEnabled(e.target.checked);
-        });
-    }
-
-    const deezerApiBaseUrlInput = document.getElementById('deezer-fallback-api-base-url');
-    if (deezerApiBaseUrlInput) {
-        deezerApiBaseUrlInput.value = deezerFallbackSettings.getApiBaseUrl();
-        deezerApiBaseUrlInput.addEventListener('change', (e) => {
-            deezerFallbackSettings.setApiBaseUrl(e.target.value.trim());
-        });
-    }
-
     // Playback source setting
     const playbackSourceSelect = document.getElementById('playback-source-setting');
     if (playbackSourceSelect) {
         playbackSourceSelect.value = playbackSourceSettings.get();
         playbackSourceSelect.addEventListener('change', (e) => {
             playbackSourceSettings.set(e.target.value);
-            api.streamCache?.clear?.();
-            player.preloadCache?.clear?.();
+            applySourceChange(player, api);
+        });
+        window.addEventListener('playback-source-changed', (e) => {
+            if (playbackSourceSelect.value !== e.detail) playbackSourceSelect.value = e.detail;
         });
     }
 
@@ -1002,9 +988,18 @@ export async function initializeSettings(scrobbler, player, api, ui) {
         const optionExists = Array.from(streamingQualitySetting.options).some(
             (opt) => opt.value === savedAdaptiveQuality
         );
+        const savedApiQuality = localStorage.getItem('playback-quality');
         streamingQualitySetting.value = optionExists
             ? savedAdaptiveQuality
-            : localStorage.getItem('playback-quality') || 'auto';
+            : Array.from(streamingQualitySetting.options).some((opt) => opt.value === savedApiQuality)
+              ? savedApiQuality
+              : 'auto';
+
+        // Drop removed Atmos/Hi-Res choices so playback doesn't request qualities no source serves.
+        if (!Array.from(streamingQualitySetting.options).some((opt) => opt.value === savedApiQuality)) {
+            localStorage.setItem('adaptive-playback-quality', streamingQualitySetting.value);
+            localStorage.removeItem('playback-quality');
+        }
 
         // Apply initially
         if (player.forceQuality) player.forceQuality(streamingQualitySetting.value);

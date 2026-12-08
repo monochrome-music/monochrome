@@ -24,6 +24,7 @@ import { LyricsManager, openLyricsPanel, clearLyricsPanelSync } from './lyrics.j
 import { createRouter, updateTabTitle, navigate } from './router.js';
 import { initializePlayerEvents, initializeTrackInteractions, handleTrackAction } from './events.js';
 import { initializeUIInteractions, updateLocalFilesSupportUI } from './ui-interactions.js';
+import { initSourceMenu } from './source-menu.js';
 import { debounce, getShareUrl, normalizeQualityToken, sanitizeForFilename } from './utils.js';
 import { sidePanelManager } from './side-panel.js';
 import { db } from './db.js';
@@ -584,6 +585,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         scrobbler
     );
     initializeUIInteractions(Player.instance, MusicAPI.instance, UIRenderer.instance);
+    initSourceMenu(Player.instance, MusicAPI.instance);
     initializeKeyboardShortcuts(Player.instance, audioPlayer);
 
     // Restore UI state for the current track (like button, theme)
@@ -2394,10 +2396,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (dropdown) dropdown.style.display = 'none';
         if (suggestion.kind === 'song' && suggestion.track?.tracksTrackId) {
             navigate(`/track/${suggestion.track.tracksTrackId}`);
-            return;
-        }
-        if (suggestion.kind === 'song' && suggestion.track?.appleMusicId) {
-            navigate(`/track/apple/${suggestion.track.appleMusicId}`);
             return;
         }
         performSearch(query);

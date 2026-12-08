@@ -7,10 +7,11 @@ import {
     getTrackYearDisplay,
     createQualityBadgeHTML,
     escapeHtml,
-    deriveTrackQuality,
     formatQualityBadgeText,
     normalizeQualityToken,
 } from './utils.js';
+import { probeStream, servedBadgeHTML } from './stream-badge.js';
+import { sourceKeyForProvider } from './alt-source.js';
 import {
     queueManager,
     replayGainSettings,
@@ -23,6 +24,7 @@ import {
     contentBlockingSettings,
     nativeOsAtmosSettings,
     crossfadeSettings,
+    playbackSourceSettings,
 } from './storage.js';
 import { audioContextManager } from './audio-context.js';
 import { isIos, isSafari, isEdge } from './platform-detection.js';
@@ -31,7 +33,7 @@ import { getProxyUrl } from './proxy-utils.js';
 import { getReplayGainScale } from './replay-gain.js';
 import { waveformGenerator } from './waveform.js';
 
-import { SVG_CLOCK, SVG_ATMOS, SVG_TRIANGLE_ALERT, SVG_PLAY, SVG_PAUSE } from './icons.js';
+import { SVG_CLOCK, SVG_ATMOS, SVG_PLAY, SVG_PAUSE } from './icons.js';
 import { UIRenderer } from './ui.js';
 import { MediaSession } from '@capgo/capacitor-media-session';
 import { withPlaybackSession } from './playback-session.js';
@@ -877,6 +879,7 @@ export class Player {
         }
 
         this.currentStreamInfo = streamInfo;
+        this.refreshServedQuality(track, streamInfo);
 
         const isHlsManifest =
             streamInfo.playbackType === 'hls' ||
@@ -912,17 +915,6 @@ export class Player {
             this.currentRgValues = null;
             this.applyReplayGain();
             this.backfillReplayGainFromTrack(track, currentSequence);
-        }
-
-        const deezerHiResFallback =
-            streamInfo.provider === 'deezer' &&
-            (streamInfo.deezerHiRes || deriveTrackQuality(track) === 'HI_RES_LOSSLESS');
-        track.deezerHiResFallback = deezerHiResFallback;
-        if (this.currentTrack?.id === track.id) {
-            this.currentTrack.deezerHiResFallback = deezerHiResFallback;
-        }
-        if (deezerHiResFallback) {
-            this.updateNowPlayingTitle(track);
         }
 
         const retryImmediateHandoff = async (error) => {
@@ -1488,13 +1480,13 @@ export class Player {
                 }
 
                 // Manifest ReplayGain: prefer it, supplement with track info if needed
-                // After the primary stream has failed repeatedly, events.js marks the track for the backup source.
-                const useAltSource = this.altSourceTrackId === track.id;
-                if (!useAltSource) this.altSourceTrackId = null;
+                // In Auto mode, events.js moves a repeatedly failing track to the next source.
+                const sourceOverride = this.sourceOverride?.id === track.id ? this.sourceOverride.source : null;
+                if (!sourceOverride) this.sourceOverride = null;
                 const cachedPreload = this.preloadCache.get(track.id);
                 const cachedStreamInfo =
                     preparedPlayback ||
-                    useAltSource ||
+                    sourceOverride ||
                     (cachedPreload && !this.api.isStreamInfoForCurrentSource?.(cachedPreload))
                         ? null
                         : cachedPreload;
@@ -1502,7 +1494,7 @@ export class Player {
                     ? Promise.resolve(preparedPlayback.streamInfo)
                     : cachedStreamInfo
                       ? Promise.resolve({ ...cachedStreamInfo, url: withPlaybackSession(cachedStreamInfo.url) })
-                      : this.api.getStreamUrl(track.id, this.quality, { track, alt: useAltSource });
+                      : this.api.getStreamUrl(track.id, this.quality, { track, source: sourceOverride });
 
                 // We only need the legacy track info if we missed getting ReplayGain from the manifest endpoint
                 let resolvedStreamInfo = await streamInfoPromise;
@@ -1531,18 +1523,7 @@ export class Player {
                     this.updateNowPlayingTitle(track);
                 }
 
-                const deezerHiResFallback =
-                    resolvedStreamInfo.provider === 'deezer' &&
-                    (resolvedStreamInfo.deezerHiRes || deriveTrackQuality(track) === 'HI_RES_LOSSLESS');
-                track.deezerHiResFallback = deezerHiResFallback;
-                if (this.currentTrack?.id === track.id) {
-                    this.currentTrack.deezerHiResFallback = deezerHiResFallback;
-                }
-                if (deezerHiResFallback) {
-                    this.updateNowPlayingTitle(track);
-                }
-
-                this.updateNowPlayingTitle(track);
+                this.refreshServedQuality(track, resolvedStreamInfo);
                 this.updateAdaptiveQualityBadge();
 
                 this.currentWaveform = resolvedStreamInfo.waveform || null;
@@ -2885,10 +2866,28 @@ export class Player {
         if (!track) return;
         const titleEl = document.querySelector('.now-playing-bar .title');
         if (!titleEl) return;
-        const warning = track.deezerHiResFallback
-            ? `<span class="deezer-hires-warning" role="img" tabindex="0" aria-label="Hi-Res unavailable for this track. Playing in CD-quality lossless instead. That's 16-bit / 44.1 kHz FLAC.">${SVG_TRIANGLE_ALERT(16)}</span>`
-            : '';
-        titleEl.innerHTML = `${escapeHtml(getTrackTitle(track))} ${createQualityBadgeHTML(track)}${warning}`;
+        const served =
+            this.currentStreamInfo && this.currentTrack?.id === track.id && !track.isLocal
+                ? servedBadgeHTML(this.currentStreamInfo)
+                : '';
+        titleEl.innerHTML = `${escapeHtml(getTrackTitle(track))} ${served || createQualityBadgeHTML(track)}`;
+    }
+
+    // Reads the real format of the stream being played and updates the badge.
+    refreshServedQuality(track, streamInfo) {
+        if (!streamInfo || track.isLocal) return;
+        streamInfo.fellBack =
+            playbackSourceSettings.get() === 'auto' && sourceKeyForProvider(streamInfo.provider) !== 'primary';
+        this.updateNowPlayingTitle(track);
+        if (streamInfo.playbackType !== 'direct' && streamInfo.playbackType) return;
+        void probeStream(streamInfo.url, streamInfo.sourceUrl || streamInfo.url).then((probe) => {
+            if (!probe || this.currentStreamInfo !== streamInfo) return;
+            Object.assign(streamInfo, probe, {
+                bitrateKbps: probe.bitrateKbps || (probe.lossless ? null : streamInfo.bitrateKbps),
+            });
+            if (track.playbackQualityInfo) Object.assign(track.playbackQualityInfo, probe);
+            this.updateNowPlayingTitle(track);
+        });
     }
 
     updateAdaptiveQualityBadge() {
@@ -2897,6 +2896,10 @@ export class Player {
         try {
             const titleEl = document.querySelector('.now-playing-bar .title');
             if (!titleEl) return;
+            if (!this.shakaInitialized || titleEl.querySelector('.served-quality-badge')) {
+                titleEl.querySelector('.shaka-quality-badge')?.remove();
+                return;
+            }
 
             let badgeEl = titleEl.querySelector('.shaka-quality-badge');
             if (!badgeEl) {

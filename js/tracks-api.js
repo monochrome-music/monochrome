@@ -474,13 +474,52 @@ export function scoreTrackCandidate(candidate, target) {
 /**
  * TracksStreamerAPI - Client for the Rust Music API Proxy & Track Streamer.
  */
+// Label/copyright per release, kept across page loads so content filtering
+// doesn't refetch every release on each visit.
+class PersistentReleaseInfoCache extends Map {
+    static KEY = 'release-info-cache-v1';
+    static MAX = 3000;
+
+    constructor() {
+        super();
+        try {
+            const stored = JSON.parse(localStorage.getItem(PersistentReleaseInfoCache.KEY) || '[]');
+            for (const [id, info] of stored) super.set(id, info);
+        } catch {
+            /* ignore corrupt cache */
+        }
+        this.saveTimer = null;
+    }
+
+    set(id, info) {
+        super.set(id, {
+            id,
+            label: info?.label || '',
+            copyright: info?.copyright || '',
+            copyrights: info?.copyrights || [],
+        });
+        while (this.size > PersistentReleaseInfoCache.MAX) this.delete(this.keys().next().value);
+        if (!this.saveTimer && typeof localStorage !== 'undefined') {
+            this.saveTimer = setTimeout(() => {
+                this.saveTimer = null;
+                try {
+                    localStorage.setItem(PersistentReleaseInfoCache.KEY, JSON.stringify([...this.entries()]));
+                } catch {
+                    /* quota */
+                }
+            }, 2000);
+        }
+        return this;
+    }
+}
+
 export class TracksStreamerAPI {
     constructor(baseUrl = TRACKS_API_BASE_URL) {
         this.baseUrl = baseUrl.replace(/\/+$/, '');
         this.searchCache = new Map();
         this.trackCache = new Map();
         this.releaseCache = new Map();
-        this.releaseInfoCache = new Map();
+        this.releaseInfoCache = new PersistentReleaseInfoCache();
         this.trackInfoFromStreamCache = new Map();
         this.artistCache = new Map();
         this.resolutionCache = new Map();

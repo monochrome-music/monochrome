@@ -1,5 +1,5 @@
 //js/api.js
-import { resolveAltStream } from './alt-source.js';
+import { resolveAltStream, resolvePoohStream, sourceKeyForProvider } from './alt-source.js';
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 import {
     RATE_LIMIT_ERROR_MESSAGE,
@@ -19,7 +19,6 @@ import {
     trackDateSettings,
     devModeSettings,
     unifiedPlaybackSettings,
-    deezerFallbackSettings,
     playbackSourceSettings,
 } from './storage.js';
 import { APICache } from './cache.js';
@@ -1791,36 +1790,6 @@ export class LosslessAPI {
         return result;
     }
 
-    getDeezerStreamFormat(quality = 'LOSSLESS') {
-        const map = {
-            HI_RES_LOSSLESS: 'FLAC',
-            LOSSLESS: 'FLAC',
-            HIGH: 'MP3_320',
-            LOW: 'MP3_128',
-            NORMAL: 'MP3_128',
-        };
-        return map[quality] || map[normalizeQualityToken(quality)] || 'FLAC';
-    }
-
-    async getDeezerStreamUrl(isrc, quality = 'LOSSLESS') {
-        if (!isrc || !deezerFallbackSettings.isEnabled()) return null;
-        const baseUrl = deezerFallbackSettings.getApiBaseUrl().replace(/\/+$/, '');
-        if (!baseUrl) return null;
-        const format = this.getDeezerStreamFormat(quality);
-        const url = `${baseUrl}/stream/?isrc=${encodeURIComponent(isrc)}&format=${encodeURIComponent(format)}`;
-        try {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 12000);
-            const res = await fetch(getProxyUrl(url), { method: 'HEAD', signal: controller.signal });
-            clearTimeout(timeoutId);
-            if (!res.ok && res.status !== 405 && res.status !== 501) return null;
-        } catch (e) {
-            console.warn(`Deezer fallback failed for ISRC ${isrc}:`, e);
-            return null;
-        }
-        return { url, format, provider: 'deezer', rgInfo: null };
-    }
-
     getLegacySourceQuality(quality = 'LOSSLESS', { preferAdaptiveAuto = false } = {}) {
         let adaptiveQuality = null;
         try {
@@ -2683,19 +2652,20 @@ export class LosslessAPI {
 
     isStreamInfoForCurrentSource(info) {
         const source = playbackSourceSettings.get();
-        if (source === 'backup') return info?.provider === 'alt';
-        if (source === 'primary') return info?.provider !== 'alt';
-        return true;
+        if (source === 'auto') return true;
+        return sourceKeyForProvider(info?.provider) === source;
     }
 
     async getStreamUrl(id, quality = 'LOSSLESS', options = {}) {
         const cacheKey = `stream_info_${id}_${quality}`;
-        const source = playbackSourceSettings.get();
-        const useBackup = options?.alt || source === 'backup';
+        // options.source forces one source (auto-mode failover); otherwise use the setting.
+        const source = options?.source || (options?.alt ? 'backup' : playbackSourceSettings.get());
+        const useBackup = source === 'backup';
+        const usePooh = source === 'pooh';
 
         if (!devModeSettings.isEnabled()) await ensurePlaybackSession();
 
-        if (!useBackup && this.streamCache.has(cacheKey)) {
+        if (!useBackup && !usePooh && this.streamCache.has(cacheKey)) {
             const cached = this.streamCache.get(cacheKey);
             return cached?.url ? { ...cached, url: withPlaybackSession(cached.url) } : cached;
         }
@@ -2736,6 +2706,12 @@ export class LosslessAPI {
             throw new Error(`No backup stream for track ID: ${id}`);
         }
 
+        if (usePooh) {
+            const poohResult = await resolvePoohStream(track, quality);
+            if (poohResult?.url) return poohResult;
+            throw new Error(`No pooh stream for track ID: ${id}`);
+        }
+
         let streamResult = null;
         try {
             streamResult = await tracksStreamerAPI.resolveTrackStream(id, quality, { track });
@@ -2754,6 +2730,8 @@ export class LosslessAPI {
         }
 
         if (source === 'auto') {
+            const poohResult = await resolvePoohStream(track, quality).catch(() => null);
+            if (poohResult?.url) return poohResult;
             const altResult = await resolveAltStream(track, quality).catch(() => null);
             if (altResult?.url) return altResult;
         }

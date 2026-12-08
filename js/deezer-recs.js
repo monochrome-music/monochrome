@@ -79,11 +79,72 @@ function seedArtistName(track) {
     return track?.artist?.name || track?.artists?.[0]?.name || (typeof track?.artist === 'string' ? track.artist : '');
 }
 
+// Deezer item id -> matched catalog item (or null), persisted so the home page doesn't
+// re-run dozens of catalog searches on every visit.
+const MATCH_STORE_KEY = 'dz-match-cache-v1';
+const MATCH_TTL = 7 * 24 * 60 * 60 * 1000;
+const MATCH_MAX = 800;
+
+// Finished recommendation lists, keyed by seed artists. Deezer radio is randomized, so
+// without this every home visit produced new candidates and a fresh round of searches.
+const RECS_STORE_KEY = 'dz-recs-cache-v1';
+const RECS_TTL = 6 * 60 * 60 * 1000;
+const RECS_MAX = 20;
+
+class PersistentCache {
+    constructor(storeKey, ttl, max) {
+        Object.assign(this, { storeKey, ttl, max, map: new Map(), timer: null });
+        try {
+            const now = Date.now();
+            for (const [k, v] of JSON.parse(localStorage.getItem(storeKey) || '[]')) {
+                if (now - v.t < ttl) this.map.set(k, v);
+            }
+        } catch {}
+    }
+
+    get(key) {
+        const v = this.map.get(key);
+        return v && Date.now() - v.t < this.ttl ? v : undefined;
+    }
+
+    delete(key) {
+        this.map.delete(key);
+    }
+
+    set(key, item) {
+        this.map.delete(key);
+        this.map.set(key, { t: Date.now(), item });
+        while (this.map.size > this.max) this.map.delete(this.map.keys().next().value);
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => {
+            try {
+                localStorage.setItem(this.storeKey, JSON.stringify([...this.map]));
+            } catch {
+                try {
+                    localStorage.removeItem(this.storeKey);
+                } catch {}
+            }
+        }, 2000);
+    }
+
+    async wrap(key, fn) {
+        if (!key) return fn();
+        const hit = this.get(key);
+        if (hit) return hit.item;
+        const item = await fn();
+        // Empty lists usually mean upstream trouble; don't pin them.
+        if (!(Array.isArray(item) && item.length === 0)) this.set(key, item);
+        return item;
+    }
+}
+
 export class DeezerRecommendations {
     constructor(musicApi) {
         this.musicApi = musicApi;
         this.cache = new Map();
         this.pending = new Map();
+        this.matches = new PersistentCache(MATCH_STORE_KEY, MATCH_TTL, MATCH_MAX);
+        this.recs = new PersistentCache(RECS_STORE_KEY, RECS_TTL, RECS_MAX);
     }
 
     async get(path) {
@@ -144,11 +205,21 @@ export class DeezerRecommendations {
         return [...new Set(ids.filter(Boolean))];
     }
 
-    async matchTrack(dz) {
+    matchTrack(dz) {
+        return this.matches.wrap(dz?.id ? `t${dz.id}` : null, () => this.searchMatchTrack(dz));
+    }
+
+    matchAlbum(dzAlbum, artistName) {
+        return this.matches.wrap(dzAlbum?.id ? `a${dzAlbum.id}` : null, () =>
+            this.searchMatchAlbum(dzAlbum, artistName)
+        );
+    }
+
+    async searchMatchTrack(dz) {
         const title = dz.title_short || dz.title;
         const artist = dz.artist?.name || '';
         if (!title || !artist) return null;
-        const res = await this.musicApi.searchTracks(`${artist} ${title}`, { limit: 10 });
+        const res = await this.musicApi.searchTracks(`${artist} ${title}`, { limit: 5, skipReleaseInfo: true });
         const target = { title, artist: { name: artist }, duration: dz.duration, isrc: dz.isrc };
         let best = null;
         let bestScore = 0;
@@ -166,8 +237,11 @@ export class DeezerRecommendations {
         return bestScore >= MATCH_THRESHOLD ? best : null;
     }
 
-    async matchAlbum(dzAlbum, artistName) {
-        const res = await this.musicApi.searchAlbums(`${artistName} ${dzAlbum.title}`, { limit: 10 });
+    async searchMatchAlbum(dzAlbum, artistName) {
+        const res = await this.musicApi.searchAlbums(`${artistName} ${dzAlbum.title}`, {
+            limit: 5,
+            skipReleaseInfo: true,
+        });
         const wantTitle = cleanString(dzAlbum.title);
         const wantArtist = cleanString(artistName);
         const artistOk = (a) =>
@@ -186,7 +260,18 @@ export class DeezerRecommendations {
         );
     }
 
+    seedKey(kind, seeds, limit) {
+        const names = [...new Set(seeds.map((s) => cleanString(seedArtistName(s))).filter(Boolean))].sort();
+        return names.length ? `${kind}:${limit}:${names.join(',')}` : null;
+    }
+
     async recommendedTracks(seeds, limit = 20, options = {}) {
+        const key = this.seedKey('t', seeds, limit);
+        if (options.skipCache && key) this.recs.delete(key);
+        return this.recs.wrap(key, () => this.buildRecommendedTracks(seeds, limit, options));
+    }
+
+    async buildRecommendedTracks(seeds, limit, options) {
         const artistIds = await this.seedArtistIds(seeds, 6);
         if (!artistIds.length) return [];
 
@@ -204,7 +289,7 @@ export class DeezerRecommendations {
             }
         );
 
-        const matched = await runPool(candidates.slice(0, Math.ceil(limit * 1.8)), 8, (t) => this.matchTrack(t));
+        const matched = await runPool(candidates.slice(0, Math.ceil(limit * 1.3)), 4, (t) => this.matchTrack(t));
         return matched.filter(Boolean);
     }
 
@@ -234,6 +319,10 @@ export class DeezerRecommendations {
     }
 
     async recommendedAlbums(seeds, limit = 12) {
+        return this.recs.wrap(this.seedKey('a', seeds, limit), () => this.buildRecommendedAlbums(seeds, limit));
+    }
+
+    async buildRecommendedAlbums(seeds, limit) {
         const artistIds = await this.seedArtistIds(seeds, 5);
         if (!artistIds.length) return [];
         return this.albumsFromRelated(artistIds, limit, new Set(artistIds));

@@ -21,6 +21,7 @@ import {
 } from './storage.js';
 import { showNotification, downloadTrackWithMetadata, downloadAlbum, downloadPlaylist } from './downloads.js';
 import { downloadQualitySettings, playbackSourceSettings } from './storage.js';
+import { sourceKeyForProvider } from './alt-source.js';
 import { clearPlaybackSession, isPlaybackSessionRejected } from './playback-session.js';
 import { updateTabTitle, navigate } from './router.js';
 import { db } from './db.js';
@@ -544,12 +545,17 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
         }
         player.streamRetry.at = now;
         if (player.streamRetry.n >= 2) {
-            // Primary source keeps failing: play this track once from the backup source (Auto mode only).
-            if (playbackSourceSettings.get() !== 'auto' || player.altSourceTrackId === trackId) return;
-            player.altSourceTrackId = trackId;
+            // Current source keeps failing: move this track to the next source (Auto mode only).
+            if (playbackSourceSettings.get() !== 'auto') return;
+            const chain = ['primary', 'pooh', 'backup'];
+            const current = sourceKeyForProvider(player.currentStreamProvider);
+            const next = chain[chain.indexOf(current) + 1];
+            if (!next) return;
+            player.sourceOverride = { id: trackId, source: next };
+            player.streamRetry = { id: trackId, n: 0, at: now };
             const resumeAt = element.currentTime || 0;
             const queueIndex = player.currentQueueIndex;
-            console.warn(`${reason}, switching to backup source from ${resumeAt.toFixed(1)}s`);
+            console.warn(`${reason}, switching to next source from ${resumeAt.toFixed(1)}s`);
             setTimeout(() => {
                 if (player.currentTrack?.id === trackId && player.currentQueueIndex === queueIndex) {
                     player.playTrackFromQueue(resumeAt);

@@ -3273,7 +3273,8 @@ export const unifiedPlaybackSettings = {
 
 export const playbackSourceSettings = {
     KEY: 'playback-source',
-    VALUES: ['auto', 'primary', 'backup'],
+    // primary = default (FLAC), pooh = pooh (FLAC), backup = senl (AAC 320).
+    VALUES: ['auto', 'primary', 'pooh', 'backup'],
 
     get() {
         try {
@@ -3285,37 +3286,9 @@ export const playbackSourceSettings = {
     },
 
     set(value) {
-        localStorage.setItem(this.KEY, this.VALUES.includes(value) ? value : 'auto');
-    },
-};
-
-export const deezerFallbackSettings = {
-    ENABLED_KEY: 'deezer-fallback-enabled',
-    API_BASE_URL_KEY: 'deezer-fallback-api-base-url',
-    DEFAULT_API_BASE_URL: 'https://dzr.tabs-vs-spaces.wtf',
-
-    isEnabled() {
-        try {
-            return localStorage.getItem(this.ENABLED_KEY) !== 'false';
-        } catch {
-            return true;
-        }
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.ENABLED_KEY, enabled ? 'true' : 'false');
-    },
-
-    getApiBaseUrl() {
-        try {
-            return localStorage.getItem(this.API_BASE_URL_KEY) || this.DEFAULT_API_BASE_URL;
-        } catch {
-            return this.DEFAULT_API_BASE_URL;
-        }
-    },
-
-    setApiBaseUrl(url) {
-        localStorage.setItem(this.API_BASE_URL_KEY, url || this.DEFAULT_API_BASE_URL);
+        const v = this.VALUES.includes(value) ? value : 'auto';
+        localStorage.setItem(this.KEY, v);
+        window.dispatchEvent(new CustomEvent('playback-source-changed', { detail: v }));
     },
 };
 

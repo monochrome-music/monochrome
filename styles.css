@@ -11933,40 +11933,29 @@ body.sidebar-collapsed #sidebar-nav-donate {
     padding-bottom: 0;
 }
 
-.deezer-hires-warning {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-left: 0.35rem;
-    vertical-align: middle;
-    color: #f59e0b;
-    cursor: help;
+.served-quality-badge {
+    cursor: pointer;
 }
 
-.deezer-hires-warning svg {
-    height: 0.85rem;
-    width: auto;
-}
-
-.deezer-hires-warning:focus-visible {
-    outline: 2px solid #f59e0b;
+.served-quality-badge:focus-visible {
+    outline: 2px solid var(--ring, var(--primary));
     outline-offset: 2px;
-    border-radius: var(--radius-xs);
 }
 
-#hires-fallback-tooltip {
+#stream-info-tooltip {
     position: fixed;
     top: 0;
     left: 0;
-    width: max-content;
+    min-width: 200px;
     max-width: 280px;
     background: var(--card);
     color: var(--card-foreground);
-    padding: 0.7rem 0.8rem;
+    padding: 0.6rem 0.75rem;
     border-radius: var(--radius);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
     z-index: 10000;
+    font-size: 0.78rem;
     opacity: 0;
     visibility: hidden;
     transform: translateY(5px) scale(0.96);
@@ -11975,33 +11964,92 @@ body.sidebar-collapsed #sidebar-nav-donate {
         opacity 0.14s ease,
         transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     pointer-events: none;
-    will-change: transform, opacity;
 }
 
-#hires-fallback-tooltip.visible {
+#stream-info-tooltip.visible {
     opacity: 1;
     visibility: visible;
     transform: translateY(0) scale(1);
 }
 
-#hires-fallback-tooltip .hires-fallback-title {
+#stream-info-tooltip .stream-info-row {
     display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #f59e0b;
-    margin-bottom: 0.3rem;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.12rem 0;
 }
 
-#hires-fallback-tooltip .hires-fallback-title svg {
-    height: 0.9rem;
-    width: auto;
+#stream-info-tooltip .stream-info-row span:first-child {
+    color: var(--muted-foreground);
 }
 
-#hires-fallback-tooltip .hires-fallback-body {
-    font-size: 0.76rem;
-    line-height: 1.45;
+#stream-info-tooltip .stream-info-hint {
+    margin-top: 0.4rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+}
+
+#source-btn.active {
+    color: var(--primary);
+}
+
+.source-menu {
+    position: fixed;
+    z-index: 10000;
+    min-width: 220px;
+    padding: 0.35rem;
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+}
+
+.source-menu-title {
+    padding: 0.35rem 0.6rem 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.source-menu button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border: 0;
+    border-radius: var(--radius-sm, 6px);
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.source-menu button:hover,
+.source-menu button.active {
+    background: var(--secondary);
+}
+
+.source-menu-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.source-menu-name em {
+    margin-left: 0.35rem;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 0.68rem;
+    color: var(--primary);
+}
+
+.source-menu-detail {
+    font-size: 0.72rem;
     color: var(--muted-foreground);
 }
 

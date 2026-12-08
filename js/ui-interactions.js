@@ -22,7 +22,6 @@ import {
     SVG_SQUARE_PEN,
     SVG_TRASH,
     SVG_EQUAL,
-    SVG_TRIANGLE_ALERT,
     SVG_ATMOS,
 } from './icons.js';
 import { hapticSuccess } from './haptics.js';
@@ -660,7 +659,7 @@ export function initializeUIInteractions(player, api, ui) {
                 '.card-title, .card-subtitle, .track-item-details .title, .track-item-details .artist, .now-playing-bar .title, .now-playing-bar .artist, .now-playing-bar .album, .pinned-item-name';
             const target = e.target.closest(selector);
 
-            if (target && !e.target.closest('.deezer-hires-warning')) {
+            if (target && !e.target.closest('.served-quality-badge')) {
                 // Remove native title if present to avoid double tooltip
                 if (target.hasAttribute('title')) {
                     target.removeAttribute('title');
@@ -690,58 +689,74 @@ export function initializeUIInteractions(player, api, ui) {
         });
     }
 
-    let hiresWarningTooltip = null;
-    const showHiresWarning = (anchor) => {
-        if (!hiresWarningTooltip) {
-            hiresWarningTooltip = document.createElement('div');
-            hiresWarningTooltip.id = 'hires-fallback-tooltip';
-            hiresWarningTooltip.setAttribute('role', 'tooltip');
-            hiresWarningTooltip.innerHTML =
-                `<div class="hires-fallback-title">${SVG_TRIANGLE_ALERT(16)}Hi-Res unavailable</div>` +
-                '<div class="hires-fallback-body">We couldn’t source a Hi-Res master for this track, so it’s ' +
-                'playing in CD-quality lossless instead. That’s 16-bit / 44.1 kHz FLAC, the best the fallback ' +
-                'source offers.</div>';
-            document.body.appendChild(hiresWarningTooltip);
+    // Served-quality badge in the player bar: hover/focus/click shows the source and real format.
+    let streamInfoTooltip = null;
+    let pinnedStreamInfo = false;
+    const showStreamInfo = (anchor) => {
+        if (!streamInfoTooltip) {
+            streamInfoTooltip = document.createElement('div');
+            streamInfoTooltip.id = 'stream-info-tooltip';
+            streamInfoTooltip.setAttribute('role', 'tooltip');
+            document.body.appendChild(streamInfoTooltip);
         }
-        hiresWarningTooltip.classList.add('visible');
+        streamInfoTooltip.innerHTML =
+            anchor.dataset.streamInfo + '<div class="stream-info-hint">Change source with the server button</div>';
+        streamInfoTooltip.classList.add('visible');
 
         const anchorRect = anchor.getBoundingClientRect();
-        const ttW = hiresWarningTooltip.offsetWidth;
-        const ttH = hiresWarningTooltip.offsetHeight;
+        const ttW = streamInfoTooltip.offsetWidth;
+        const ttH = streamInfoTooltip.offsetHeight;
         let left = anchorRect.left + anchorRect.width / 2 - ttW / 2;
         let top = anchorRect.top - ttH - 10;
         if (top < 8) top = anchorRect.bottom + 10;
         left = Math.max(8, Math.min(left, window.innerWidth - ttW - 8));
-        hiresWarningTooltip.style.left = `${Math.round(left)}px`;
-        hiresWarningTooltip.style.top = `${Math.round(top)}px`;
+        streamInfoTooltip.style.left = `${Math.round(left)}px`;
+        streamInfoTooltip.style.top = `${Math.round(top)}px`;
     };
-    const hideHiresWarning = () => {
-        if (hiresWarningTooltip) hiresWarningTooltip.classList.remove('visible');
+    const hideStreamInfo = () => {
+        pinnedStreamInfo = false;
+        if (streamInfoTooltip) streamInfoTooltip.classList.remove('visible');
     };
 
     document.body.addEventListener('mouseover', (e) => {
-        const anchor = e.target.closest?.('.deezer-hires-warning');
-        if (anchor) showHiresWarning(anchor);
+        const anchor = e.target.closest?.('.served-quality-badge');
+        if (anchor) showStreamInfo(anchor);
     });
     document.body.addEventListener('mouseout', (e) => {
-        const anchor = e.target.closest?.('.deezer-hires-warning');
-        if (anchor && !anchor.contains(e.relatedTarget)) hideHiresWarning();
+        const anchor = e.target.closest?.('.served-quality-badge');
+        if (anchor && !pinnedStreamInfo && !anchor.contains(e.relatedTarget)) hideStreamInfo();
     });
     document.body.addEventListener('focusin', (e) => {
-        const anchor = e.target.closest?.('.deezer-hires-warning');
-        if (anchor) showHiresWarning(anchor);
+        const anchor = e.target.closest?.('.served-quality-badge');
+        if (anchor) showStreamInfo(anchor);
     });
     document.body.addEventListener('focusout', (e) => {
-        if (e.target.closest?.('.deezer-hires-warning')) hideHiresWarning();
+        if (e.target.closest?.('.served-quality-badge')) hideStreamInfo();
     });
-    window.addEventListener('scroll', hideHiresWarning, true);
+    // Capture phase so the click doesn't also trigger the title's navigation.
+    document.addEventListener(
+        'click',
+        (e) => {
+            const anchor = e.target.closest?.('.served-quality-badge');
+            if (!anchor) return;
+            e.stopPropagation();
+            if (pinnedStreamInfo) {
+                hideStreamInfo();
+            } else {
+                showStreamInfo(anchor);
+                pinnedStreamInfo = true;
+            }
+        },
+        true
+    );
+    window.addEventListener('scroll', hideStreamInfo, true);
 
     // Hide tooltip and context menu on any click to be safe
     document.addEventListener('mousedown', (e) => {
         if (tooltipEl) {
             tooltipEl.classList.remove('visible');
         }
-        hideHiresWarning();
+        if (!e.target.closest?.('.served-quality-badge')) hideStreamInfo();
 
         const contextMenu = document.getElementById('context-menu');
         if (contextMenu && contextMenu.style.display === 'block' && !contextMenu.contains(e.target)) {

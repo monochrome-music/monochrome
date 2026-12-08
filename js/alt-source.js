@@ -1,9 +1,22 @@
-// Backup catalogue used when a track's primary stream can't be played.
-// Matches by title, artist and duration, then streams lossy AAC.
+// Secondary playback sources. Each matches a catalog track by title, artist
+// and duration on its own catalogue:
+//   senl  - AAC up to 320 kbps
+//   pooh  - lossless FLAC, via the unified /stream route
 
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 
-export const ALT_SOURCE_BASE_URL = 'https://search-api.monochrome.st/senl';
+export const API_ROOT = 'https://search-api.monochrome.st';
+export const ALT_SOURCE_BASE_URL = `${API_ROOT}/senl`;
+
+// Codenames only; shown in the UI.
+export const PLAYBACK_SOURCES = {
+    primary: { name: 'default', detail: 'Lossless FLAC' },
+    pooh: { name: 'pooh', detail: 'Lossless FLAC' },
+    backup: { name: 'senl', detail: 'AAC up to 320 kbps' },
+};
+
+export const sourceKeyForProvider = (provider) =>
+    provider === 'alt' ? 'backup' : provider === 'pooh' ? 'pooh' : 'primary';
 
 const normalize = (value) =>
     String(value || '')
@@ -122,6 +135,59 @@ function toStreamInfo(match, quality) {
         quality: picked.kbps >= 320 ? 'HIGH' : 'LOW',
         lossless: false,
         bitrateKbps: picked.kbps,
+        rgInfo: null,
+    };
+}
+
+const poohCache = new Map();
+
+export async function resolvePoohStream(track, quality = 'LOSSLESS', { timeoutMs = 8000 } = {}) {
+    if (!track?.title) return null;
+    await ensurePlaybackSession();
+    const artists = artistNames(track);
+    const key = `${normalize(track.title)}|${artists[0] || ''}|${durationSeconds(track)}`;
+    let match = poohCache.get(key);
+    if (match === undefined) {
+        const query = [track.title, track.artist?.name || track.artists?.[0]?.name || ''].join(' ').trim();
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(`${API_ROOT}/search?q=${encodeURIComponent(query)}&providers=pooh&limit=10`, {
+                signal: controller.signal,
+            });
+            if (!res.ok) return null;
+            const results = (await res.json())?.tracks || [];
+            let bestScore = 0;
+            match = null;
+            for (const candidate of results) {
+                const s = score(track, candidate);
+                if (s > bestScore) {
+                    match = candidate;
+                    bestScore = s;
+                }
+            }
+            if (bestScore < 4) match = null;
+        } catch (e) {
+            console.warn('[pooh] lookup failed:', e);
+            return null;
+        } finally {
+            clearTimeout(timer);
+        }
+        poohCache.set(key, match);
+    }
+    if (!match?.id) return null;
+    const lossy = /LOW|NORMAL|HIGH/i.test(String(quality || '')) && !/LOSSLESS/i.test(String(quality || ''));
+    const q = lossy ? (/LOW|NORMAL/i.test(quality) ? 'low' : 'high') : 'lossless';
+    const url = `${API_ROOT}/stream/${encodeURIComponent(match.id)}?q=${q}`;
+    return {
+        url: withPlaybackSession(url),
+        sourceUrl: url,
+        provider: 'pooh',
+        playbackType: 'direct',
+        mimeType: q === 'lossless' ? 'audio/flac' : 'audio/mpeg',
+        codec: q === 'lossless' ? 'flac' : 'mp3',
+        quality: q === 'lossless' ? 'LOSSLESS' : 'HIGH',
+        lossless: q === 'lossless' && match.lossless !== false,
         rgInfo: null,
     };
 }
