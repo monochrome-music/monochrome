@@ -14,9 +14,9 @@ const getBaseURL = () => {
         hostname.endsWith('monochrome.tf') ||
         hostname === 'monochrome.tf'
     ) {
-        return 'https://auth.monochrome.st';
+        return 'https://api.monochrome.st';
     }
-    return 'https://auth.monochrome.st';
+    return 'https://api.monochrome.st';
 };
 
 export const AUTH_BASE_URL = getBaseURL();

@@ -98,13 +98,13 @@ The application is configured via environment variables. Copy `.env.example` to 
 
 ### Authentication (Better Auth)
 
-Monochrome uses Better Auth for user authentication (defaulting to `https://auth.monochrome.st`). You can configure a custom auth instance using:
+Monochrome uses Better Auth for user authentication (defaulting to `https://api.monochrome.st`). You can configure a custom auth instance using:
 
-- `AUTH_URL`: Your Better Auth endpoint (e.g., `https://auth.monochrome.st`).
+- `AUTH_URL`: Your Better Auth endpoint (e.g., `https://api.monochrome.st`).
 
 ### Database (PocketBase)
 
-Monochrome uses PocketBase to store user data (playlists, favorites, profiles, etc.), defaulting to `https://data.monochrome.st`. You can configure a custom database URL via `POCKETBASE_URL` or run your own instance alongside Monochrome using the `pocketbase` profile:
+Monochrome uses PocketBase to store user data (playlists, favorites, profiles, etc.), defaulting to `https://api.monochrome.st`. You can configure a custom database URL via `POCKETBASE_URL` or run your own instance alongside Monochrome using the `pocketbase` profile:
 
 ```bash
 docker compose --profile pocketbase up -d

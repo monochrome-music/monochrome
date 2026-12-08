@@ -2,7 +2,7 @@ import { AUTH_BASE_URL } from './config.js';
 import { getAuthToken } from './auth.js';
 
 const DATA_BASE_URL =
-    window.__POCKETBASE_URL__ || localStorage.getItem('monochrome-pocketbase-url') || 'https://data.monochrome.st';
+    window.__POCKETBASE_URL__ || localStorage.getItem('monochrome-pocketbase-url') || 'https://api.monochrome.st';
 
 function buildApi(baseUrl, path, options = {}) {
     const token = getAuthToken();
