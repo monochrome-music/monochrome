@@ -1,68 +1,10 @@
-> [!important]
-> April 30th, 2026: this file is currently outdated, as we have switched away from hifi-api (kinda), however were lowk too lazy right now, though it will be updated soon.
-
 # Monochrome Instances
 
-This document lists public instances of Monochrome that you can use. Instances are community-hosted versions of Monochrome that provide access to the application.
+As of now, the only official Monochrome instance is [monochrome.st].
 
----
+An _unofficial_ fork of Monochrome, which runs a modified version of Monochrome's codebase and is not kept up-to-date, is available at [indiachrome.pages.dev].
 
-## Official Instance
+There are no other instances of Monochrome publicly available at this time.
 
-The official Monochrome instance maintained by the core team:
-
-| URL                                                       | Status   | Notes            |
-| --------------------------------------------------------- | -------- | ---------------- |
-| [monochrome.tf](https://monochrome.tf)                    | Official | Primary instance |
-| [lossless.wtf](https://lossless.wtf)                      | Official | Failover mirror  |
-| [if-it-runs-ship-it.lol](https://if-it-runs-ship-it.lol/) | Official | Failover mirror  |
-
----
-
-## Community Instances
-
-PLEASE do not use any rehost of monochrome and complain to us about features not working. They are usually out of date, and do not provide the latest features, and accounts are always broken.
-
-## API Instances
-
-### Official & Community APIs
-
-| Provider          | URL                             | Notes                                                                   |
-| ----------------- | ------------------------------- | ----------------------------------------------------------------------- |
-| **Monochrome**    | `https://api.monochrome.tf`     | Official API                                                            |
-| **Lucida (QQDL)** | `https://wolf.qqdl.site`        | Community hosted                                                        |
-|                   | `https://maus.qqdl.site`        | Community hosted                                                        |
-|                   | `https://vogel.qqdl.site`       | Community hosted                                                        |
-|                   | `https://katze.qqdl.site`       | Community hosted                                                        |
-|                   | `https://hund.qqdl.site`        | Community hosted                                                        |
-| **Kinoplus**      | `https://tidal.kinoplus.online` | Community hosted - [Limited/No-Sub](https://rentry.co/limitedtidalaccs) |
-
----
-
-## Adding Your Instance
-
-Want to add your instance to this list?
-
-1. Ensure your instance is stable and publicly accessible
-2. Open a pull request with your instance details
-3. Include:
-    - Instance URL
-    - Provider name
-    - Type (UI/API/Both)
-    - Brief description
-
----
-
-## Disclaimer
-
-- Community instances are not affiliated with the official Monochrome project
-- Use at your own risk
-- Instance availability and performance may vary
-- The official project does not guarantee uptime for community instances
-
----
-
-## Related Resources
-
-- [Contributing Guide](CONTRIBUTING.md) - Contribute to the project
-- [Main Repository](https://github.com/monochrome-music/monochrome) - Source code
+[monochrome.st]: https://monochrome.st
+[indiachrome.pages.dev]: https://indiachrome.pages.dev
