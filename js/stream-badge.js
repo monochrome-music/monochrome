@@ -1,6 +1,6 @@
 import { escapeHtml } from './utils.js';
 
-const sourceName = (info) => info?.source || info?.provider || 'unknown';
+const sourceName = (info) => (info?.source || info?.provider ? 'Auto' : 'unknown');
 
 const probeCache = new Map();
 
@@ -69,7 +69,11 @@ export function servedDetails(info) {
     }
     if (info?.channels)
         rows.push(['Channels', info.channels === 2 ? 'Stereo' : info.channels === 1 ? 'Mono' : String(info.channels)]);
-    if (info?.excluded?.length) rows.push(['Note', `Switched here after ${info.excluded.join(', ')} failed`]);
+    if (info?.excluded?.length)
+        rows.push([
+            'Note',
+            `Switched after ${info.excluded.length} ${info.excluded.length === 1 ? 'source' : 'sources'} failed`,
+        ]);
     return rows;
 }
 

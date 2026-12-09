@@ -3,8 +3,8 @@ import { ensurePlaybackSession, withPlaybackSession } from './playback-session.j
 export const TRACKS_API_BASE_URL = 'https://search-api.monochrome.st/default';
 export const CATALOG_API_BASE_URL = 'https://search-api.monochrome.st/catalog';
 
-export const isSourceId = (id) => /^(?:newapi|fallback2?):[\w-]+$/.test(String(id || ''));
-const isForeignSourceId = (id) => /^fallback2?:[\w-]+$/.test(String(id || ''));
+export const isSourceId = (id) => /^(?:newapi|fallback2?|x):[\w-]+$/.test(String(id || ''));
+const isForeignSourceId = (id) => /^(?:fallback2?|x):[\w-]+$/.test(String(id || ''));
 
 const FLAC_TAG_WINDOW_BYTES = 64 * 1024;
 
