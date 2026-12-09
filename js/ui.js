@@ -91,6 +91,8 @@ import {
     SVG_CLOCK,
     SVG_SEARCH,
     SVG_CHECKBOX,
+    SVG_LIST,
+    SVG_USER,
 } from './icons.js';
 
 const setFullscreenUIToggleIcon = (button, visualizerOnlyMode) => {
@@ -613,6 +615,7 @@ export class UIRenderer {
         isCompact,
         extraAttributes = '',
         extraClasses = '',
+        countText = '',
     }) {
         const playBtnHTML =
             type !== 'artist'
@@ -626,9 +629,13 @@ export class UIRenderer {
         `
                 : '';
 
+        const countHTML = countText && !isCompact ? `<span class="card-count">${escapeHtml(String(countText))}</span>` : '';
         const cardContent = `
             <div class="card-info">
-                <h3 class="card-title">${title}</h3>
+                <div class="card-title-row">
+                    <h3 class="card-title">${title}</h3>
+                    ${countHTML}
+                </div>
                 ${subtitle ? `<p class="card-subtitle">${subtitle}</p>` : ''}
             </div>`;
 
@@ -652,36 +659,43 @@ export class UIRenderer {
     createPlaylistCardHTML(playlist) {
         const imageId = playlist.squareImage || playlist.image || playlist.uuid;
         const isCompact = cardSettings.isCompactAlbum();
+        const trackCount = playlist.numberOfTracks || playlist.tracks?.length || 0;
+        const subtitle = playlist.description || (playlist.creator?.name ? `By ${playlist.creator.name}` : `${trackCount} songs`);
 
         return this.createBaseCardHTML({
             type: 'playlist',
             id: playlist.uuid,
             href: playlist._href || `/playlist/${playlist.uuid}`,
-            title: playlist.title,
-            subtitle: `${playlist.numberOfTracks || 0} tracks`,
-            imageHTML: `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${this.api.getCoverUrl(imageId)}" alt="${playlist.title}" class="card-image" loading="lazy">`,
+            title: escapeHtml(playlist.title),
+            subtitle: escapeHtml(subtitle),
+            countText: trackCount > 0 ? trackCount : '',
+            imageHTML: `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${this.api.getCoverUrl(imageId)}" alt="${escapeHtml(playlist.title)}" class="card-image" loading="lazy">`,
             actionButtonsHTML: `
                 <button class="like-btn card-like-btn" data-action="toggle-like" data-type="playlist" aria-label="Add to liked" data-tooltip="Add to liked">
                     ${this.createHeartIcon(false)}
                 </button>
             `,
             isCompact,
+            extraClasses: 'card--stacked',
         });
     }
 
     createFolderCardHTML(folder) {
         const imageSrc = folder.cover || 'assets/folder.png';
         const isCompact = cardSettings.isCompactAlbum();
+        const playlistCount = folder.playlists ? folder.playlists.length : 0;
 
         return this.createBaseCardHTML({
             type: 'folder',
             id: folder.id,
             href: `/folder/${folder.id}`,
             title: escapeHtml(folder.name),
-            subtitle: `${folder.playlists ? folder.playlists.length : 0} playlists`,
+            subtitle: `${playlistCount} playlists`,
+            countText: playlistCount > 0 ? playlistCount : '',
             imageHTML: `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${imageSrc}" alt="${escapeHtml(folder.name)}" class="card-image" loading="lazy" onerror="this.src='/assets/folder.png'">`,
             actionButtonsHTML: '',
             isCompact,
+            extraClasses: 'card--stacked card--folder',
         });
     }
 
@@ -694,15 +708,17 @@ export class UIRenderer {
             type: 'mix',
             id: mix.id,
             href: `/mix/${mix.id}`,
-            title: mix.title,
-            subtitle: description,
-            imageHTML: `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${imageSrc}" alt="${mix.title}" class="card-image" loading="lazy">`,
+            title: escapeHtml(mix.title),
+            subtitle: escapeHtml(description),
+            countText: mix.trackCount || '',
+            imageHTML: `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${imageSrc}" alt="${escapeHtml(mix.title)}" class="card-image" loading="lazy">`,
             actionButtonsHTML: `
                 <button class="like-btn card-like-btn" data-action="toggle-like" data-type="mix" aria-label="Add to liked" data-tooltip="Add to liked">
                     ${this.createHeartIcon(false)}
                 </button>
             `,
             isCompact,
+            extraClasses: 'card--stacked',
         });
     }
 
@@ -751,16 +767,16 @@ export class UIRenderer {
         }
 
         const isCompact = cardSettings.isCompactAlbum();
-        const subtitle =
-            customSubtitle || `${playlist.tracks ? playlist.tracks.length : playlist.numberOfTracks || 0} tracks`;
+        const trackCount = playlist.tracks ? playlist.tracks.length : playlist.numberOfTracks || 0;
+        const subtitle = customSubtitle || `${trackCount} songs`;
 
         return this.createBaseCardHTML({
-            type: 'user-playlist', // Note: data-type logic in base might need adjustment if it uses this for buttons.
-            // Actually Base uses type for data attributes. play-card uses data-type="user-playlist" which is correct.
+            type: 'user-playlist',
             id: playlist.id,
             href: `/userplaylist/${playlist.id}`,
             title: escapeHtml(playlist.name),
             subtitle,
+            countText: trackCount > 0 ? trackCount : '',
             imageHTML: imageHTML,
             actionButtonsHTML: `
                 <button class="edit-playlist-btn" data-action="edit-playlist" aria-label="Edit playlist" data-tooltip="Edit playlist">
@@ -775,7 +791,7 @@ export class UIRenderer {
             `,
             isCompact,
             extraAttributes: 'draggable="true"',
-            extraClasses: 'user-playlist',
+            extraClasses: 'user-playlist card--stacked',
         });
     }
 
@@ -808,6 +824,7 @@ export class UIRenderer {
             href: album._href || `/album/${album.id}`,
             title: `${escapeHtml(album.title)} ${explicitBadge} ${qualityBadge}`,
             subtitle: `${escapeHtml(artistName)} • ${yearDisplay}${typeLabel}`,
+            countText: album.numberOfTracks || '',
             imageHTML: this.getCoverHTML(
                 album.cover,
                 escapeHtml(album.title),
@@ -2466,8 +2483,30 @@ export class UIRenderer {
             page.classList.toggle('active', page.id === `page-${pageId}`);
         });
 
-        document.querySelectorAll('.sidebar-nav a').forEach((link) => {
-            const isActive = link.pathname === `/${pageId}` || (pageId === 'home' && link.pathname === '/');
+        const activeLibTab = document.querySelector('#page-library .search-tab.active')?.dataset?.tab || 'playlists';
+        document.querySelectorAll('.sidebar-nav a, .topbar-pill, .mobile-nav-item').forEach((link) => {
+            const linkPath = link.pathname || '';
+            let isActive = false;
+            if (link.closest('.library-shortcuts')) {
+                const shortcut = link.dataset.libraryShortcut || '';
+                isActive = pageId === 'library' && shortcut === activeLibTab;
+            } else {
+                isActive =
+                    linkPath === `/${pageId}` ||
+                    (pageId === 'home' && linkPath === '/') ||
+                    (pageId === 'podcasts-browse' && linkPath === '/podcasts');
+            }
+            link.classList.toggle('active', isActive);
+            if (isActive) {
+                link.setAttribute('aria-current', 'page');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+
+        document.querySelectorAll('.topbar-icon-btn').forEach((link) => {
+            const linkPath = link.pathname || '';
+            const isActive = linkPath === `/${pageId}`;
             link.classList.toggle('active', isActive);
             if (isActive) {
                 link.setAttribute('aria-current', 'page');
@@ -2689,6 +2728,7 @@ export class UIRenderer {
 
     async renderLibraryPage() {
         await this.showPage('library');
+        this.setupLibraryToolbar();
 
         const tracksContainer = document.getElementById('library-tracks-container');
         const albumsContainer = document.getElementById('library-albums-container');
@@ -2844,6 +2884,64 @@ export class UIRenderer {
         }
     }
 
+    setupLibraryToolbar() {
+        const page = document.getElementById('page-library');
+        if (!page || page.dataset.toolbarBound) return;
+        page.dataset.toolbarBound = 'true';
+
+        const gridBtn = document.getElementById('library-view-grid-btn');
+        const listBtn = document.getElementById('library-view-list-btn');
+        const sortBtn = document.getElementById('library-sort-btn');
+        const sortLabel = document.getElementById('library-sort-label');
+        const quickCreateBtn = document.getElementById('library-quick-create-playlist');
+
+        const applyViewMode = (mode) => {
+            page.classList.toggle('library-list-mode', mode === 'list');
+            gridBtn?.classList.toggle('active', mode !== 'list');
+            listBtn?.classList.toggle('active', mode === 'list');
+            try {
+                localStorage.setItem('libraryViewMode', mode);
+            } catch {}
+        };
+
+        const savedView = localStorage.getItem('libraryViewMode') || 'grid';
+        applyViewMode(savedView);
+
+        gridBtn?.addEventListener('click', () => applyViewMode('grid'));
+        listBtn?.addEventListener('click', () => applyViewMode('list'));
+
+        const sortModes = [
+            { key: 'recent', label: 'Recent' },
+            { key: 'alpha', label: 'Alphabetical' },
+        ];
+        sortBtn?.addEventListener('click', () => {
+            const current = sortBtn.dataset.sort || 'recent';
+            const nextIdx = (sortModes.findIndex((m) => m.key === current) + 1) % sortModes.length;
+            const next = sortModes[nextIdx];
+            sortBtn.dataset.sort = next.key;
+            if (sortLabel) sortLabel.textContent = next.label;
+
+            const grids = page.querySelectorAll('.card-grid');
+            grids.forEach((grid) => {
+                const cards = Array.from(grid.querySelectorAll('.card:not(.library-create-dashed-card)'));
+                if (next.key === 'alpha') {
+                    cards.sort((a, b) => {
+                        const ta = a.querySelector('.card-title')?.textContent?.trim() || '';
+                        const tb = b.querySelector('.card-title')?.textContent?.trim() || '';
+                        return ta.localeCompare(tb);
+                    });
+                    cards.forEach((c) => grid.appendChild(c));
+                } else {
+                    void this.renderLibraryPage();
+                }
+            });
+        });
+
+        quickCreateBtn?.addEventListener('click', () => {
+            document.getElementById('library-create-playlist-card')?.click();
+        });
+    }
+
     async renderLocalFiles(container) {
         if (!container) return;
 
@@ -2892,9 +2990,20 @@ export class UIRenderer {
 
         try {
             await this.setupHomeTabs();
+            this.setupShelfControls();
+
+            const customizeBtn = document.getElementById('home-customize-btn');
+            if (customizeBtn && !customizeBtn.dataset.bound) {
+                customizeBtn.dataset.bound = 'true';
+                customizeBtn.addEventListener('click', () => {
+                    settingsUiState.setActiveTab('interface');
+                    navigate('/settings');
+                });
+            }
 
             const welcomeEl = document.getElementById('home-welcome');
             const contentEl = document.getElementById('home-content');
+            const quickGrid = document.getElementById('home-quick-grid');
 
             const history = await db.getHistory();
             const favorites = await db.getFavorites('track');
@@ -2908,6 +3017,7 @@ export class UIRenderer {
             }
 
             if (!hasActivity) {
+                if (quickGrid) quickGrid.style.display = 'none';
                 if (welcomeEl) welcomeEl.style.display = 'block';
                 if (contentEl) contentEl.style.display = 'none';
                 return;
@@ -2915,6 +3025,8 @@ export class UIRenderer {
 
             if (welcomeEl) welcomeEl.style.display = 'none';
             if (contentEl) contentEl.style.display = 'block';
+
+            await this.renderHomeQuickGrid(favorites, playlists);
 
             const refreshSongsBtn = document.getElementById('refresh-songs-btn');
             const refreshAlbumsBtn = document.getElementById('refresh-albums-btn');
@@ -2954,6 +3066,82 @@ export class UIRenderer {
         }
     }
 
+    async renderHomeQuickGrid(favorites = [], playlists = []) {
+        const quickGrid = document.getElementById('home-quick-grid');
+        if (!quickGrid) return;
+
+        const recents = recentActivityManager.getRecents();
+        const items = [];
+
+        if (favorites.length > 0) {
+            items.push({
+                href: '/library',
+                title: 'Liked songs',
+                subtitle: `${favorites.length} tracks`,
+                isLiked: true,
+            });
+        }
+
+        for (const p of playlists.slice(0, 3)) {
+            const cover = p.cover || p.tracks?.find((t) => t.album?.cover)?.album?.cover;
+            items.push({
+                href: `/userplaylist/${p.id}`,
+                title: p.name || 'Playlist',
+                subtitle: `${p.tracks?.length || 0} songs`,
+                cover: cover ? this.api.getCoverUrl(cover, '160') : '/assets/appicon.png',
+            });
+        }
+
+        for (const a of (recents.albums || []).slice(0, 4)) {
+            items.push({
+                href: `/album/${a.id}`,
+                title: a.title,
+                subtitle: a.artist?.name || '',
+                cover: this.api.getCoverUrl(a.cover, '160'),
+            });
+        }
+
+        const slice = items.slice(0, 6);
+        if (slice.length === 0) {
+            quickGrid.style.display = 'none';
+            return;
+        }
+
+        quickGrid.style.display = 'grid';
+        quickGrid.innerHTML = slice
+            .map(
+                (item) => `
+                <a href="${item.href}" class="home-quick-tile">
+                    ${
+                        item.isLiked
+                            ? `<div class="home-quick-art home-quick-art--liked">${SVG_HEART_FILLED(20)}</div>`
+                            : `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${item.cover}" alt="${escapeHtml(item.title)}" class="home-quick-art" loading="lazy">`
+                    }
+                    <div class="home-quick-meta">
+                        <div class="home-quick-title">${escapeHtml(item.title)}</div>
+                        ${item.subtitle ? `<div class="home-quick-sub">${escapeHtml(item.subtitle)}</div>` : ''}
+                    </div>
+                </a>
+            `
+            )
+            .join('');
+    }
+
+    setupShelfControls() {
+        if (document.body.dataset.shelfNavBound) return;
+        document.body.dataset.shelfNavBound = 'true';
+        document.body.addEventListener('click', (e) => {
+            const btn = e.target.closest('.shelf-nav-btn');
+            if (!btn) return;
+            const targetId = btn.dataset.shelf;
+            const shelf = targetId ? document.getElementById(targetId) : null;
+            if (!shelf) return;
+            const dir = btn.classList.contains('shelf-prev') ? -1 : 1;
+            const distance = Math.max(320, Math.round(shelf.clientWidth * 0.78));
+            shelf.scrollBy({ left: dir * distance, behavior: 'smooth' });
+        });
+    }
+
     async setupHomeTabs() {
         const tabs = document.querySelectorAll('.home-tab');
         if (tabs.length === 0) return;
@@ -2963,13 +3151,22 @@ export class UIRenderer {
         for (const tab of tabs) {
             tab.dataset.initialized = 'true';
             tab.addEventListener('click', async () => {
-                document.querySelectorAll('.home-tab').forEach((t) => t.classList.remove('active'));
+                if (tab.dataset.tab === 'podcasts-shortcut') {
+                    navigate('/podcasts');
+                    return;
+                }
+
+                document.querySelectorAll('.home-tab').forEach((t) => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
                 document.querySelectorAll('.home-view').forEach((v) => {
                     v.style.display = 'none';
                     v.classList.remove('active');
                 });
 
                 tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
                 const viewId = `home-view-${tab.dataset.tab}`;
                 const view = document.getElementById(viewId);
                 if (view) {
@@ -2982,6 +3179,292 @@ export class UIRenderer {
                 }
                 if (tab.dataset.tab === 'editors-picks') {
                     await this.renderHomeEditorsPicks(false, 'home-editors-picks');
+                }
+            });
+        }
+    }
+
+    async renderDiscoverPage(genreId = 0) {
+        await this.showPage('discover');
+        this.setupShelfControls();
+
+        const pillsContainer = document.getElementById('discover-genre-pills');
+        const spotlightContainer = document.getElementById('discover-spotlight');
+        const feedContainer = document.getElementById('discover-feed-sections');
+        if (!spotlightContainer || !feedContainer) return;
+
+        spotlightContainer.innerHTML = `<div class="discover-spotlight-skeleton skeleton"></div>`;
+        feedContainer.innerHTML = `<div class="card-grid">${this.createSkeletonCards(8)}</div>`;
+
+        try {
+            const deezer = this.api.deezerRecs;
+            const withTimeout = (promise, ms, fallback) =>
+                Promise.race([
+                    promise.catch(() => fallback),
+                    new Promise((resolve) => setTimeout(() => resolve(fallback), ms)),
+                ]);
+
+            const [genres, data] = await Promise.all([
+                withTimeout(deezer.genres(), 1100, []),
+                withTimeout(deezer.explore(Number(genreId) || 0), 1100, { newAlbums: [], albums: [], tracks: [] }),
+            ]);
+
+            const fallbackGenres = [
+                { id: 132, name: 'Pop' },
+                { id: 116, name: 'Rap/Hip Hop' },
+                { id: 152, name: 'Rock' },
+                { id: 113, name: 'Dance' },
+                { id: 165, name: 'R&B' },
+                { id: 85, name: 'Alternative' },
+                { id: 106, name: 'Electro' },
+                { id: 129, name: 'Jazz' },
+                { id: 98, name: 'Classical' },
+            ];
+            const resolvedGenres = Array.isArray(genres) && genres.length ? genres : fallbackGenres;
+
+            if (pillsContainer) {
+                const topGenres = resolvedGenres.slice(0, 12);
+                pillsContainer.innerHTML = `
+                    <button type="button" class="filter-chip ${Number(genreId) === 0 ? 'active' : ''}" data-discover-genre="0" aria-selected="${Number(genreId) === 0}">Music</button>
+                    ${topGenres
+                        .map(
+                            (g) => `
+                            <button type="button" class="filter-chip ${Number(genreId) === Number(g.id) ? 'active' : ''}" data-discover-genre="${g.id}" aria-selected="${Number(genreId) === Number(g.id)}">
+                                ${escapeHtml(g.name)}
+                            </button>
+                        `
+                        )
+                        .join('')}
+                    <button type="button" class="filter-chip" data-discover-podcasts="true" aria-selected="false">Podcasts</button>
+                `;
+
+                pillsContainer.querySelectorAll('[data-discover-genre]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        void this.renderDiscoverPage(Number(btn.dataset.discoverGenre));
+                    });
+                });
+                pillsContainer.querySelector('[data-discover-podcasts]')?.addEventListener('click', () => {
+                    navigate('/podcasts');
+                });
+            }
+
+            const spotlightItems = [...(data.newAlbums || []), ...(data.albums || [])].slice(0, 5);
+            if (spotlightItems.length) {
+                await this.renderDiscoverSpotlight(spotlightItems);
+            } else {
+                spotlightContainer.innerHTML = `
+                    <div class="discover-fallback-hero">
+                        <div class="discover-fallback-copy">
+                            <h2>Curated highlights and live releases</h2>
+                            <p>Live editorial recommendations appear here when connected to a streaming catalog instance. Browse genres, podcasts, or Editor’s picks anytime.</p>
+                            <div class="home-welcome-actions">
+                                <button type="button" class="btn-primary" id="discover-browse-genres-btn">Browse genres</button>
+                                <button type="button" class="btn-secondary" id="discover-podcasts-btn">Podcasts</button>
+                                <button type="button" class="btn-secondary" id="discover-unreleased-btn">Unreleased vault</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('discover-browse-genres-btn')?.addEventListener('click', () => navigate('/search'));
+                document.getElementById('discover-podcasts-btn')?.addEventListener('click', () => navigate('/podcasts'));
+                document.getElementById('discover-unreleased-btn')?.addEventListener('click', () => navigate('/unreleased'));
+            }
+
+            feedContainer.innerHTML = '';
+            await this.renderExploreSections(feedContainer, data);
+
+            if (feedContainer.children.length === 0) {
+                const browseTiles = resolvedGenres.slice(0, 8);
+                const palette = ['#1e3264', '#bc5900', '#b02897', '#148a08', '#e13300', '#006450', '#503750', '#477d95'];
+                feedContainer.innerHTML = `
+                    <section class="content-section">
+                        <div class="section-header-row">
+                            <h2 class="section-title">Explore by genre</h2>
+                        </div>
+                        <div class="browse-tiles-grid">
+                            ${browseTiles
+                                .map(
+                                    (g, idx) => `
+                                <button type="button" class="browse-tile" data-discover-tile-genre="${g.id}" style="--tile-bg: ${palette[idx % palette.length]}">
+                                    <span class="browse-tile-title">${escapeHtml(g.name)}</span>
+                                    <span class="browse-tile-art" aria-hidden="true"></span>
+                                </button>
+                            `
+                                )
+                                .join('')}
+                        </div>
+                    </section>
+                `;
+                feedContainer.querySelectorAll('[data-discover-tile-genre]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        void this.renderDiscoverPage(Number(btn.dataset.discoverTileGenre));
+                    });
+                });
+            }
+        } catch (err) {
+            console.error('Failed to load Discover page:', err);
+            spotlightContainer.innerHTML = '';
+            feedContainer.innerHTML = createPlaceholder('Could not load Discover feed.');
+        }
+    }
+
+    async renderDiscoverSpotlight(items = []) {
+        const container = document.getElementById('discover-spotlight');
+        if (!container) return;
+
+        if (!items.length) {
+            container.innerHTML = '';
+            return;
+        }
+
+        let currentIndex = 0;
+
+        const renderSlide = async (idx) => {
+            const item = items[idx];
+            if (!item) return;
+            const coverUrl = this.api.getCoverUrl(item.cover, '640');
+            const artistName =
+                typeof item.artist === 'string'
+                    ? item.artist
+                    : item.artist?.name || item.artists?.map((a) => a.name).join(', ') || 'Featured artist';
+            const year = item.releaseDate ? new Date(item.releaseDate).getFullYear() : '';
+            const metaParts = [artistName, year && !Number.isNaN(year) ? year : '', item.numberOfTracks ? `${item.numberOfTracks} songs` : ''].filter(Boolean);
+
+            this.setPageBackground(coverUrl);
+            if (backgroundSettings.isEnabled() && item.cover) {
+                void this.extractAndApplyColor(this.api.getCoverUrl(item.cover, '80'));
+            }
+
+            container.innerHTML = `
+                <div class="discover-spotlight-stage">
+                    <div class="discover-spotlight-media">
+                        <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}" alt="${escapeHtml(item.title)}" class="discover-spotlight-poster" />
+                        <button type="button" class="discover-slide-arrow prev" aria-label="Previous spotlight" data-tooltip="Previous">
+                            ${SVG_LEFT_ARROW(20)}
+                        </button>
+                        <button type="button" class="discover-slide-arrow next" aria-label="Next spotlight" data-tooltip="Next">
+                            ${SVG_RIGHT_ARROW(20)}
+                        </button>
+                        <div class="discover-slide-bars" role="tablist" aria-label="Spotlight slides">
+                            ${items
+                                .map(
+                                    (_s, i) => `
+                                <button type="button" class="discover-slide-bar ${i === idx ? 'active' : ''}" data-slide-idx="${i}" aria-label="Slide ${i + 1}"></button>
+                            `
+                                )
+                                .join('')}
+                        </div>
+                    </div>
+                    <div class="discover-spotlight-info">
+                        <div class="discover-spotlight-card-row">
+                            <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}" alt="${escapeHtml(item.title)}" class="discover-spotlight-thumb" />
+                            <div class="discover-spotlight-heading">
+                                <h1 class="discover-spotlight-title">${escapeHtml(item.title)}</h1>
+                                <div class="discover-spotlight-meta">${escapeHtml(metaParts.join(' • '))}</div>
+                                <div class="discover-spotlight-actions">
+                                    <button type="button" class="btn-primary discover-play-btn" aria-label="Play release" data-tooltip="Play">
+                                        ${SVG_PLAY(20)}
+                                    </button>
+                                    <button type="button" class="btn-secondary like-btn discover-like-btn" aria-label="Save to library" data-tooltip="Save to library">
+                                        ${this.createHeartIcon(false)}
+                                    </button>
+                                    <button type="button" class="btn-secondary discover-open-btn" aria-label="Open album" data-tooltip="Open album">
+                                        ${SVG_LIST(18)}
+                                    </button>
+                                    <button type="button" class="btn-secondary discover-share-btn" aria-label="Copy link" data-tooltip="Copy link">
+                                        ${SVG_SHARE(18)}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const likeBtn = container.querySelector('.discover-like-btn');
+            if (likeBtn && item.id) {
+                const isLiked = await db.isFavorite('album', item.id);
+                likeBtn.innerHTML = this.createHeartIcon(isLiked);
+                likeBtn.classList.toggle('active', isLiked);
+                likeBtn.addEventListener('click', async () => {
+                    const added = await db.toggleFavorite('album', item);
+                    likeBtn.innerHTML = this.createHeartIcon(added);
+                    likeBtn.classList.toggle('active', added);
+                    showToast(added ? 'Saved to library' : 'Removed from library', 'info');
+                });
+            }
+
+            container.querySelector('.discover-play-btn')?.addEventListener('click', async () => {
+                try {
+                    const { tracks } = await this.api.getAlbum(item.id);
+                    if (tracks?.length) {
+                        this.player.setQueue(tracks, 0);
+                        this.player.playTrackFromQueue();
+                    }
+                } catch {
+                    navigate(`/album/${item.id}`);
+                }
+            });
+
+            container.querySelector('.discover-open-btn')?.addEventListener('click', () => {
+                navigate(`/album/${item.id}`);
+            });
+
+            container.querySelector('.discover-share-btn')?.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(getShareUrl(`/album/${item.id}`));
+                    showToast('Link copied to clipboard', 'success');
+                } catch {
+                    showToast('Could not copy link', 'error');
+                }
+            });
+
+            container.querySelector('.discover-slide-arrow.prev')?.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + items.length) % items.length;
+                void renderSlide(currentIndex);
+            });
+            container.querySelector('.discover-slide-arrow.next')?.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % items.length;
+                void renderSlide(currentIndex);
+            });
+            container.querySelectorAll('.discover-slide-bar').forEach((bar) => {
+                bar.addEventListener('click', () => {
+                    currentIndex = Number(bar.dataset.slideIdx) || 0;
+                    void renderSlide(currentIndex);
+                });
+            });
+        };
+
+        await renderSlide(currentIndex);
+    }
+
+    async renderMePage() {
+        await this.showPage('me');
+        const nameEl = document.getElementById('me-hub-name');
+        const subEl = document.getElementById('me-hub-subtitle');
+        const avatarEl = document.getElementById('me-hub-avatar');
+        const accountBtn = document.getElementById('me-hub-account-btn');
+
+        const user = authManager?.user;
+        if (user) {
+            if (nameEl) nameEl.textContent = user.name || user.username || 'Account';
+            if (subEl) subEl.textContent = user.email || (user.username ? `@${user.username}` : 'Signed in');
+            if (avatarEl && user.avatar) {
+                avatarEl.innerHTML = `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${escapeHtml(user.avatar)}" alt="Profile avatar" style="width:100%;height:100%;object-fit:cover;border-radius:50%" />`;
+            }
+        } else {
+            if (nameEl) nameEl.textContent = 'Guest listener';
+            if (subEl) subEl.textContent = 'Sign in to sync playlists, liked tracks, and profiles';
+            if (avatarEl) avatarEl.innerHTML = SVG_USER(28);
+        }
+
+        if (accountBtn && !accountBtn.dataset.bound) {
+            accountBtn.dataset.bound = 'true';
+            accountBtn.addEventListener('click', () => {
+                if (authManager?.user?.username) {
+                    navigate(`/user/@${authManager.user.username}`);
+                } else {
+                    document.getElementById('header-account-btn')?.click();
                 }
             });
         }
@@ -3810,7 +4293,22 @@ export class UIRenderer {
 
     async renderSearchPage(query) {
         await this.showPage('search');
-        document.getElementById('search-results-title').textContent = `Search Results for "${query}"`;
+        this.setupShelfControls();
+
+        const browseView = document.getElementById('search-browse-view');
+        const resultsView = document.getElementById('search-results-view');
+        const cleanQuery = (query || '').trim();
+
+        if (!cleanQuery) {
+            if (browseView) browseView.style.display = 'block';
+            if (resultsView) resultsView.style.display = 'none';
+            await this.renderSearchBrowseView();
+            return;
+        }
+
+        if (browseView) browseView.style.display = 'none';
+        if (resultsView) resultsView.style.display = 'block';
+        document.getElementById('search-results-title').textContent = `Search results for “${cleanQuery}”`;
 
         const tracksContainer = document.getElementById('search-tracks-container');
         const artistsContainer = document.getElementById('search-artists-container');
@@ -3895,6 +4393,146 @@ export class UIRenderer {
             albumsContainer.innerHTML = errorMsg;
             playlistsContainer.innerHTML = errorMsg;
             podcastsContainer.innerHTML = errorMsg;
+        }
+    }
+
+    async renderSearchBrowseView() {
+        const recentSection = document.getElementById('search-recent-section');
+        const recentCards = document.getElementById('search-recent-cards');
+        const clearAllBtn = document.getElementById('search-recent-clear-all');
+        const discoverGrid = document.getElementById('search-browse-discover-grid');
+        const genresGrid = document.getElementById('search-browse-genres-grid');
+
+        if (recentSection && recentCards) {
+            const history = JSON.parse(localStorage.getItem('search-history') || '[]');
+            const recents = recentActivityManager.getRecents();
+            const recentItems = [
+                ...(recents.albums || []).slice(0, 3).map((a) => ({
+                    kind: 'album',
+                    title: a.title,
+                    subtitle: a.artist?.name || 'Album',
+                    href: `/album/${a.id}`,
+                    cover: this.api.getCoverUrl(a.cover, '160'),
+                })),
+                ...history.slice(0, 4).map((q) => ({
+                    kind: 'query',
+                    title: q,
+                    subtitle: 'Search',
+                    query: q,
+                })),
+            ].slice(0, 6);
+
+            if (recentItems.length > 0) {
+                recentSection.style.display = '';
+                recentCards.innerHTML = recentItems
+                    .map((item, idx) =>
+                        item.kind === 'album'
+                            ? `<div class="search-recent-tile" data-href="${item.href}">
+                                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${item.cover}" alt="${escapeHtml(item.title)}" class="search-recent-thumb" loading="lazy">
+                                <div class="search-recent-title">${escapeHtml(item.title)}</div>
+                                <div class="search-recent-sub">${escapeHtml(item.subtitle)}</div>
+                            </div>`
+                            : `<div class="search-recent-tile search-recent-tile--query" data-recent-query="${escapeHtml(item.query)}" data-idx="${idx}">
+                                <button type="button" class="search-recent-remove" data-remove-query="${escapeHtml(item.query)}" aria-label="Remove search" data-tooltip="Remove">${SVG_CLOSE(14)}</button>
+                                <div class="search-recent-thumb search-recent-thumb--icon">${SVG_SEARCH(28)}</div>
+                                <div class="search-recent-title">${escapeHtml(item.title)}</div>
+                                <div class="search-recent-sub">Recent search</div>
+                            </div>`
+                    )
+                    .join('');
+
+                recentCards.querySelectorAll('.search-recent-tile').forEach((tile) => {
+                    tile.addEventListener('click', (e) => {
+                        const removeBtn = e.target.closest('.search-recent-remove');
+                        if (removeBtn) {
+                            e.stopPropagation();
+                            this.removeFromSearchHistory(removeBtn.dataset.removeQuery);
+                            void this.renderSearchBrowseView();
+                            return;
+                        }
+                        if (tile.dataset.href) {
+                            navigate(tile.dataset.href);
+                        } else if (tile.dataset.recentQuery) {
+                            const input = document.getElementById('search-input');
+                            if (input) input.value = tile.dataset.recentQuery;
+                            navigate(`/search/${encodeURIComponent(tile.dataset.recentQuery)}`);
+                        }
+                    });
+                });
+            } else {
+                recentSection.style.display = 'none';
+            }
+
+            if (clearAllBtn && !clearAllBtn.dataset.bound) {
+                clearAllBtn.dataset.bound = 'true';
+                clearAllBtn.addEventListener('click', () => {
+                    localStorage.removeItem('search-history');
+                    void this.renderSearchBrowseView();
+                });
+            }
+        }
+
+        const discoverCategories = [
+            { title: 'Made for you', color: '#1e3264', route: '/' },
+            { title: 'New releases', color: '#c46408', route: '/discover' },
+            { title: 'Trending', color: '#af2896', route: '/discover' },
+            { title: 'Editor’s picks', color: '#1d4ed8', route: '/' },
+            { title: 'Podcasts', color: '#006450', route: '/podcasts' },
+            { title: 'Unreleased vault', color: '#503750', route: '/unreleased' },
+            { title: 'Listening parties', color: '#7d4b32', route: '/parties' },
+            { title: 'Recently played', color: '#477d95', route: '/recent' },
+        ];
+
+        if (discoverGrid) {
+            discoverGrid.innerHTML = discoverCategories
+                .map(
+                    (cat) => `
+                    <a href="${cat.route}" class="browse-tile" style="--tile-bg: ${cat.color}">
+                        <span class="browse-tile-title">${escapeHtml(cat.title)}</span>
+                        <span class="browse-tile-art" aria-hidden="true"></span>
+                    </a>
+                `
+                )
+                .join('');
+        }
+
+        if (genresGrid) {
+            const palette = ['#148a08', '#d84000', '#503750', '#006450', '#b91c1c', '#1e3264', '#ba5d07', '#477d95'];
+            let genres = [];
+            try {
+                genres = await this.api.deezerRecs.genres();
+            } catch {
+                genres = [];
+            }
+
+            const fallbackGenres = [
+                { id: 132, name: 'Pop' },
+                { id: 116, name: 'Hip-Hop' },
+                { id: 152, name: 'Rock' },
+                { id: 106, name: 'Electronic' },
+                { id: 85, name: 'Alternative' },
+                { id: 165, name: 'R&B' },
+                { id: 129, name: 'Jazz' },
+                { id: 98, name: 'Classical' },
+            ];
+            const list = (genres?.length ? genres : fallbackGenres).slice(0, 16);
+
+            genresGrid.innerHTML = list
+                .map(
+                    (genre, idx) => `
+                    <button type="button" class="browse-tile" data-genre-id="${genre.id}" style="--tile-bg: ${palette[idx % palette.length]}">
+                        <span class="browse-tile-title">${escapeHtml(genre.name)}</span>
+                        <span class="browse-tile-art" aria-hidden="true"></span>
+                    </button>
+                `
+                )
+                .join('');
+
+            genresGrid.querySelectorAll('.browse-tile[data-genre-id]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    void this.renderDiscoverPage(Number(btn.dataset.genreId));
+                });
+            });
         }
     }
 
@@ -4355,6 +4993,13 @@ export class UIRenderer {
             await this.renderListWithTracks(tracklistContainer, tracks, false, true);
 
             recentActivityManager.addAlbum(album);
+
+            this.populateDetailAside({
+                tagsContainerId: 'album-detail-tags',
+                artistsContainerId: 'album-detail-artists-aside',
+                artists: album.artists || (album.artist ? [album.artist] : []),
+                tags: [album.type ? album.type.toLowerCase() : 'album', album.audioQuality || 'Lossless'],
+            });
 
             // Update header like button
             const albumLikeBtn = document.getElementById('like-album-btn');
@@ -4897,6 +5542,21 @@ export class UIRenderer {
                     playlistLikeBtn.style.display = 'flex';
                     trackDataStore.set(playlistLikeBtn, playlist);
                 }
+
+                const asideArtists = [];
+                const seenArtists = new Set();
+                for (const t of tracks || []) {
+                    const artistObj = t.artist || t.artists?.[0];
+                    if (artistObj?.id && !seenArtists.has(artistObj.id)) {
+                        seenArtists.add(artistObj.id);
+                        asideArtists.push(artistObj);
+                        if (asideArtists.length >= 6) break;
+                    }
+                }
+                this.populateDetailAside({
+                    artistsContainerId: 'playlist-detail-artists-aside',
+                    artists: asideArtists,
+                });
 
                 // Show/hide Delete button
                 const deleteBtn = document.getElementById('delete-playlist-btn');
@@ -5683,6 +6343,7 @@ export class UIRenderer {
             }
 
             // Render Albums
+            this.setupArtistTabsAndView();
             albumsContainer.innerHTML = artist.albums.length
                 ? artist.albums.map((album) => this.createAlbumCardHTML(album)).join('')
                 : createPlaceholder('No albums found.');
@@ -6604,6 +7265,12 @@ export class UIRenderer {
                     imageEl.src = podcastResult.image;
                     this.setPageBackground(podcastResult.image);
                 }
+                const aboutEl = document.getElementById('podcasts-detail-about');
+                if (aboutEl) {
+                    aboutEl.innerHTML = podcastResult.description
+                        ? `<h3>About</h3><p>${escapeHtml(podcastResult.description)}</p>`
+                        : '';
+                }
 
                 this.podcastState.podcastTitle = podcastResult.title;
                 const _playBtn = document.getElementById('play-podcasts-btn');
@@ -6746,5 +7413,86 @@ export class UIRenderer {
             description: episode.description,
             podcastEpisode: episode,
         };
+    }
+
+    populateDetailAside({ tagsContainerId = null, artistsContainerId = null, artists = [], tags = [] }) {
+        if (tagsContainerId) {
+            const tagsEl = document.getElementById(tagsContainerId);
+            if (tagsEl) {
+                const cleanTags = [...new Set(tags.filter(Boolean).map((t) => String(t).trim()))];
+                tagsEl.innerHTML = cleanTags
+                    .map((tag) => `<span class="detail-tag-pill">${escapeHtml(tag)}</span>`)
+                    .join('');
+            }
+        }
+
+        if (artistsContainerId) {
+            const artistsEl = document.getElementById(artistsContainerId);
+            if (artistsEl) {
+                const validArtists = (artists || []).filter((a) => a && a.name);
+                artistsEl.innerHTML = validArtists
+                    .map((a) => {
+                        const pic = a.picture ? this.api.getArtistPictureUrl(a.picture, '160') : '/assets/appicon.png';
+                        const href = a.id ? `/artist/${a.id}` : '#';
+                        return `
+                            <a href="${href}" class="detail-aside-artist-row">
+                                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${pic}" alt="${escapeHtml(a.name)}" class="detail-aside-artist-avatar" loading="lazy">
+                                <span class="detail-aside-artist-name">${escapeHtml(a.name)}</span>
+                            </a>
+                        `;
+                    })
+                    .join('');
+            }
+        }
+    }
+
+    setupArtistTabsAndView() {
+        const page = document.getElementById('page-artist');
+        if (!page) return;
+
+        const tabs = page.querySelectorAll('.artist-tab');
+        const panels = page.querySelectorAll('.artist-tab-panel');
+        const gridBtn = document.getElementById('artist-albums-grid-btn');
+        const listBtn = document.getElementById('artist-albums-list-btn');
+        const albumsGrid = document.getElementById('artist-detail-albums');
+        const epsGrid = document.getElementById('artist-detail-eps');
+
+        const setActiveTab = (tabName) => {
+            tabs.forEach((t) => {
+                const isActive = t.dataset.artistTab === tabName;
+                t.classList.toggle('active', isActive);
+                t.setAttribute('aria-selected', String(isActive));
+            });
+
+            if (tabName === 'overview') {
+                panels.forEach((p) => p.classList.add('active'));
+            } else {
+                panels.forEach((p) => {
+                    p.classList.toggle('active', p.dataset.artistPanel === tabName);
+                });
+            }
+        };
+
+        const applyDiscographyView = (mode) => {
+            const isList = mode === 'list';
+            albumsGrid?.classList.toggle('discography-list', isList);
+            epsGrid?.classList.toggle('discography-list', isList);
+            gridBtn?.classList.toggle('active', !isList);
+            listBtn?.classList.toggle('active', isList);
+            try {
+                localStorage.setItem('artistDiscographyView', mode);
+            } catch {}
+        };
+
+        applyDiscographyView(localStorage.getItem('artistDiscographyView') || 'grid');
+
+        if (page.dataset.artistTabsBound) return;
+        page.dataset.artistTabsBound = 'true';
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => setActiveTab(tab.dataset.artistTab));
+        });
+        gridBtn?.addEventListener('click', () => applyDiscographyView('grid'));
+        listBtn?.addEventListener('click', () => applyDiscographyView('list'));
     }
 }

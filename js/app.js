@@ -380,8 +380,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.querySelectorAll('.page').forEach((page) => {
             page.classList.toggle('active', page.id === `page-${targetId}`);
         });
-        document.querySelectorAll('.sidebar-nav a').forEach((link) => {
-            const isActive = link.pathname === `/${targetId}` || (targetId === 'home' && link.pathname === '/');
+        const activeLibTab = document.querySelector('#page-library .search-tab.active')?.dataset?.tab || 'playlists';
+        document.querySelectorAll('.sidebar-nav a, .topbar-pill, .mobile-nav-item, .topbar-icon-btn').forEach((link) => {
+            let isActive = false;
+            if (link.closest('.library-shortcuts')) {
+                isActive = targetId === 'library' && link.dataset.libraryShortcut === activeLibTab;
+            } else {
+                isActive = link.pathname === `/${targetId}` || (targetId === 'home' && link.pathname === '/');
+            }
             link.classList.toggle('active', isActive);
             if (isActive) link.setAttribute('aria-current', 'page');
             else link.removeAttribute('aria-current');
@@ -400,7 +406,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     document.getElementById('welcome-explore-btn')?.addEventListener('click', () => {
-        activateHomeTab('explore');
+        navigate('/discover');
     });
     document.getElementById('welcome-picks-btn')?.addEventListener('click', () => {
         activateHomeTab('editors-picks');
@@ -617,12 +623,26 @@ document.addEventListener('DOMContentLoaded', async () => {
     initCustomControls();
     document.documentElement.dataset.appReady = 'true';
 
-    // Track sidebar navigation clicks
+    // Track sidebar navigation clicks and library shortcut tabs
     document.querySelectorAll('.sidebar-nav a').forEach((link) => {
         link.addEventListener('click', () => {
-            const href = link.getAttribute('href');
-            if (href && !href.startsWith('http')) {
-                const item = link.querySelector('span')?.textContent || href;
+            const shortcut = link.dataset.libraryShortcut;
+            if (!shortcut) return;
+            const tabMap = {
+                tracks: 'tracks',
+                albums: 'albums',
+                artists: 'artists',
+                playlists: 'playlists',
+                saves: 'playlists',
+                folders: 'playlists',
+                pins: 'playlists',
+            };
+            const targetTab = tabMap[shortcut];
+            if (targetTab) {
+                setTimeout(() => {
+                    const tabBtn = document.querySelector(`#page-library .search-tab[data-tab="${targetTab}"]`);
+                    if (tabBtn instanceof HTMLElement) tabBtn.click();
+                }, 40);
             }
         });
     });
@@ -646,14 +666,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     document.querySelector('.now-playing-bar')?.addEventListener('click', async (e) => {
-        if (!e.target.closest('.cover')) return;
+        const isFullscreenBtn = Boolean(e.target.closest('#now-playing-fullscreen-btn'));
+        const isMobileTrackTap =
+            window.matchMedia('(max-width: 768px)').matches &&
+            Boolean(e.target.closest('.track-info')) &&
+            !e.target.closest('button');
+        if (!e.target.closest('.cover') && !isFullscreenBtn && !isMobileTrackTap) return;
 
         if (!Player.instance.currentTrack) {
             showToast('No track is currently playing', 'info');
             return;
         }
 
-        const mode = nowPlayingSettings.getMode();
+        const mode = isFullscreenBtn || isMobileTrackTap ? 'cover' : nowPlayingSettings.getMode();
 
         if (mode === 'lyrics') {
             const isActive = sidePanelManager.isActive('lyrics');
@@ -2542,7 +2567,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             modalSettings.closeAllModals();
         }
 
+        delete document.documentElement.dataset.routeReady;
         await router();
+        document.documentElement.dataset.routeReady = 'true';
         if (window.location.pathname.replace(/\/+$/, '') === '/about') {
             void fetchcontributors();
         }

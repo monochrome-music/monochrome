@@ -1,18 +1,132 @@
 /* layout.css */
 
+.app-topbar {
+    grid-area: topbar;
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr auto;
+    align-items: center;
+    gap: 12px;
+    height: var(--topbar-height);
+    padding: 4px 2px 0;
+    position: relative;
+    z-index: 1200;
+}
+
+body.sidebar-collapsed .app-topbar {
+    grid-template-columns: var(--sidebar-collapsed-width) 1fr auto;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 4px;
+}
+
+.topbar-library-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--foreground);
+    min-width: 0;
+    white-space: nowrap;
+    transition: background-color var(--transition-fast);
+}
+
+.topbar-library-brand:hover {
+    background-color: var(--surface-elevated);
+}
+
+body.sidebar-collapsed .topbar-left {
+    justify-content: center;
+    gap: 2px;
+}
+
+.topbar-center {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.topbar-pills {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.topbar-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.topbar-pill:hover {
+    color: var(--foreground);
+    background-color: var(--surface-elevated);
+}
+
+.topbar-pill.active {
+    background-color: var(--surface-elevated);
+    color: var(--foreground);
+    font-weight: 600;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.topbar-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-foreground);
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.topbar-icon-btn:hover,
+.topbar-icon-btn.active {
+    color: var(--foreground);
+    background-color: var(--surface-elevated);
+}
 
 .sidebar {
     --nav-pad-x: 0.75rem;
-    --nav-icon: 20px;
+    --nav-icon: 18px;
     --nav-gap: 0.75rem;
 
     grid-area: sidebar;
     min-height: 0;
-    background-color: var(--background);
-    border-right: 1px solid var(--border);
-    padding: 1rem 0.75rem;
+    background-color: transparent;
+    padding: 4px;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -20,10 +134,23 @@
     display: flex;
     flex-direction: column;
     height: 100%;
+    gap: 4px;
+}
+
+.sidebar-nav.library-shortcuts {
+    flex: 0 0 auto;
 }
 
 .sidebar-nav.main {
     flex: 0 0 auto;
+    border-top: 1px solid var(--border);
+    margin-top: 6px;
+    padding-top: 8px;
+}
+
+.sidebar-row-chevron {
+    margin-left: auto;
+    opacity: 0.6;
 }
 
 .sidebar-bottom-container {
@@ -36,10 +163,10 @@
 
 .sidebar-nav-bottom {
     margin-top: auto;
-    padding-top: 0.75rem;
+    padding-top: 0.5rem;
     flex: 0 0 auto;
     border-top: 1px solid var(--border);
-    background: var(--background);
+    background: transparent;
     position: relative;
 }
 
@@ -49,12 +176,13 @@
     min-width: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: var(--spacing-xl);
+    scrollbar-gutter: stable;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px 28px 32px !important;
     scroll-behavior: smooth;
     position: relative;
-
-    /* Clear the floating now-playing bar cleanly */
-    padding-bottom: calc(var(--player-bar-height-desktop) + 3.5rem) !important;
 }
 
 .server-disruption-sidebar {
@@ -126,37 +254,6 @@
     mask-image: linear-gradient(to bottom, rgb(0, 0, 0, 1) 0%, rgb(0, 0, 0, 0) 100%);
 }
 
-.now-playing-bar {
-    grid-area: player;
-    padding: var(--spacing-sm) var(--spacing-md);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--spacing-sm);
-    z-index: 2100;
-
-    /* Floating bar overrides */
-    width: calc(96% - 190px) !important;
-    left: calc(190px + 2%);
-    bottom: max(15px, env(safe-area-inset-bottom)) !important;
-    border-radius: var(--radius);
-
-    /* Standardized radius */
-    position: fixed !important;
-    background-color: color-mix(in srgb, var(--card) 85%, transparent);
-    backdrop-filter: blur(20px);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-2xl);
-
-    /* Standardized shadow */
-    height: var(--player-bar-height-desktop);
-}
-
-:root[data-theme='white'] .now-playing-bar {
-    background-color: color-mix(in srgb, var(--card) 80%, transparent);
-    border-color: rgb(0, 0, 0, 0.1);
-}
-
 .sidebar-logo {
     display: flex;
     align-items: center;
@@ -190,6 +287,10 @@
     min-width: 0;
 }
 
+body.sidebar-collapsed .topbar-library-brand span {
+    display: none;
+}
+
 #sidebar-toggle {
     padding: 0;
     flex-shrink: 0;
@@ -207,27 +308,30 @@
     display: flex;
     align-items: center;
     gap: var(--nav-gap);
-    padding: 0.6rem var(--nav-pad-x);
+    padding: 0.5rem var(--nav-pad-x);
     border-radius: var(--radius);
     color: var(--muted-foreground);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.25;
     cursor: pointer;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
 }
 
 .search-bar svg.search-icon {
-    width: 20px;
-    height: 20px;
+    width: 17px;
+    height: 17px;
 }
 
 .sidebar-nav .nav-item a:hover {
-    background-color: var(--secondary);
+    background-color: var(--surface-elevated);
     color: var(--foreground);
 }
 
 .sidebar-nav .nav-item a.active {
-    background-color: var(--secondary);
+    background-color: var(--surface-elevated);
     color: var(--foreground);
     font-weight: 600;
 }
@@ -240,7 +344,7 @@
     bottom: 7px;
     width: 3px;
     border-radius: var(--radius-full);
-    background-color: var(--highlight);
+    background-color: var(--accent-text, var(--highlight));
 }
 
 .nav-btn svg {
@@ -456,17 +560,18 @@
 
 .header-search-wrap {
     flex: 1;
-    max-width: 440px;
-    min-width: 0;
+    max-width: 340px;
+    min-width: 140px;
 }
 
 .header-account-btn {
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     overflow: hidden;
     padding: 0;
     border: 1px solid var(--border);
+    background-color: var(--surface-elevated);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -480,7 +585,8 @@
 }
 
 .search-bar input {
-    font-size: 1rem;
+    font-size: 0.9375rem;
+    height: 38px;
     transition:
         box-shadow var(--transition-fast),
         border-color var(--transition-fast),
@@ -498,7 +604,7 @@
 .search-bar svg.search-icon,
 .track-list-search-container svg.search-icon {
     position: absolute;
-    left: 0.75rem;
+    left: 0.85rem;
     top: 50%;
     transform: translateY(-50%);
     color: var(--muted-foreground);
@@ -508,21 +614,27 @@
 .search-bar input,
 .track-list-search-input {
     width: 100%;
-    padding: 0.75rem 2.5rem;
+    padding: 0.5rem 2.25rem 0.5rem 2.4rem;
     background-color: var(--input);
-    border: 1px solid var(--border);
+    border: 1px solid transparent;
     border-radius: var(--radius);
     color: var(--foreground);
     transition:
         box-shadow var(--transition-fast),
-        border-color var(--transition-fast);
+        border-color var(--transition-fast),
+        background-color var(--transition-fast);
 }
 
 .search-bar input:focus,
 .track-list-search-input:focus {
     outline: none;
-    border-color: var(--ring);
-    box-shadow: 0 0 0 3px rgb(var(--highlight-rgb) / 0.2);
+    background-color: var(--surface-elevated);
+    border-color: var(--border);
+    box-shadow: 0 0 0 2px rgb(var(--highlight-rgb) / 0.2);
+}
+
+.mobile-bottom-nav {
+    display: none;
 }
 
 .search-clear-btn {

@@ -736,15 +736,9 @@ html.modal-open body {
 }
 
 @media (min-width: 769px) {
-    body.sidebar-collapsed .app-container {
-        grid-template-columns: 80px 1fr;
-    }
-
-    body.sidebar-collapsed .sidebar-logo span {
-        display: none;
-    }
-
-    body.sidebar-collapsed .sidebar-nav span {
+    body.sidebar-collapsed .sidebar-logo span,
+    body.sidebar-collapsed .sidebar-nav span,
+    body.sidebar-collapsed .sidebar-row-chevron {
         display: none;
     }
 
@@ -757,7 +751,7 @@ html.modal-open body {
 
     body.sidebar-collapsed .sidebar-nav .nav-item a {
         justify-content: center;
-        padding: 0.75rem 0;
+        padding: 0.65rem 0;
     }
 
     body.sidebar-collapsed .pinned-items-header {
@@ -772,71 +766,12 @@ html.modal-open body {
         justify-content: center;
     }
 
-    body.sidebar-collapsed .now-playing-bar {
-        width: calc(96% - 80px) !important;
-        left: calc(80px + 2%);
-    }
-
     body.sidebar-collapsed #sidebar-toggle {
         margin-left: 0 !important;
     }
 }
 
-#page-track .detail-header {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 4rem 2rem;
-    gap: 2rem;
-}
-
-#page-track .detail-header-image {
-    width: 350px;
-    height: 350px;
-    box-shadow: 0 30px 60px rgb(0, 0, 0, 0.5);
-}
-
-#page-track .detail-header-info {
-    align-items: center;
-    width: 100%;
-}
-
-#page-track .detail-header-info .title {
-    justify-content: center;
-    text-align: center;
-    font-size: 3.5rem;
-    margin-bottom: 0.5rem;
-}
-
-#page-track .detail-header-info .meta {
-    justify-content: center;
-    font-size: 1.1rem;
-    opacity: 0.8;
-}
-
-#page-track .detail-header-actions {
-    justify-content: center;
-    margin-top: 2rem;
-}
-
-#page-track .section-title {
-    text-align: center;
-}
-
-@media (max-width: 768px) {
-    #page-track .detail-header {
-        padding: 2rem 1rem;
-    }
-
-    #page-track .detail-header-image {
-        width: 200px;
-        height: 200px;
-    }
-
-    #page-track .detail-header-info .title {
-        font-size: 1.75rem;
-    }
-}
+/* Track detail hero layout handled in pages.css */
 
 .tracker-modal .track-item.loading {
     opacity: 0.7;

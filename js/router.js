@@ -118,6 +118,12 @@ export function createRouter(ui) {
             case 'home':
                 await ui.renderHomePage();
                 break;
+            case 'discover':
+                await ui.renderDiscoverPage();
+                break;
+            case 'me':
+                await ui.renderMePage();
+                break;
             case 'reset-password':
                 await ui.renderResetPasswordPage();
                 break;

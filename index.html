@@ -1256,7 +1256,7 @@
                         <input
                             type="search"
                             id="theme-store-search"
-                            placeholder="Search themes..."
+                            placeholder="Search themes…"
                             class="track-list-search-input"
                             autocomplete="off"
                         />
@@ -1573,128 +1573,52 @@
         </div>
 
         <div class="app-container">
-            <aside class="sidebar" aria-label="Sidebar">
-                <div class="sidebar-content">
-                    <div class="sidebar-logo">
-                        <a href="./" class="sidebar-logo-link">
-                            <use svg="./images/monochrome_logo.svg" size="200" class="app-logo" />
-                            <span>Monochrome</span>
-                        </a>
-                        <button
-                            id="sidebar-toggle"
-                            class="btn-icon desktop-only"
-                            style="margin-left: auto"
-                            aria-label="Collapse sidebar"
-                            data-tooltip="Collapse sidebar"
-                        >
-                            <use svg="!lucide/chevron-left.svg" size="20" />
-                        </button>
-                    </div>
-
-                    <nav class="sidebar-nav main" aria-label="Primary">
-                        <ul>
-                            <li class="nav-item" id="sidebar-nav-home">
-                                <a href="/" class="active" aria-current="page">
-                                    <use svg="!lucide/house.svg" size="24" />
-                                    <span>Home</span>
-                                </a>
-                            </li>
-                            <li class="nav-item" id="sidebar-nav-library">
-                                <a href="/library">
-                                    <use svg="!lucide/library.svg" size="24" />
-                                    <span>Library</span>
-                                </a>
-                            </li>
-                            <li class="nav-item" id="sidebar-nav-recent">
-                                <a href="/recent">
-                                    <use svg="./images/recent.svg" size="24" />
-                                    <span>Recent</span>
-                                </a>
-                            </li>
-                            <li class="nav-item" id="sidebar-nav-unreleased">
-                                <a href="/unreleased">
-                                    <use svg="./images/squares.svg" size="24" />
-                                    <span>Unreleased</span>
-                                </a>
-                            </li>
-                            <li class="nav-item" id="sidebar-nav-donate">
-                                <a href="/donate">
-                                    <use svg="!lucide/hand-heart.svg" size="24" />
-                                    <span>Donate</span>
-                                </a>
-                            </li>
-                            <li class="nav-item" id="sidebar-nav-settings">
-                                <a href="/settings">
-                                    <use svg="!lucide/settings.svg" size="24" />
-                                    <span>Settings</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </nav>
-                    <div class="sidebar-bottom-container">
-                        <nav class="sidebar-nav" id="pinned-items-nav" aria-label="Pinned" style="display: none">
-                            <h4 class="pinned-items-header">Pinned</h4>
-                            <ul id="pinned-items-list">
-                                <!-- Pinned should be injected here -->
-                            </ul>
-                        </nav>
-
-                        <div class="sidebar-nav-bottom">
-                            <nav class="sidebar-nav bottom" aria-label="Community">
-                                <ul>
-                                    <li class="nav-item" id="sidebar-nav-about-bottom">
-                                        <a href="/about">
-                                            <use svg="!lucide/info.svg" size="24" />
-                                            <span>About</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item" id="sidebar-nav-discordbtn">
-                                        <a href="discord.html" target="_blank" rel="noopener noreferrer">
-                                            <use svg="./images/discord.svg" size="24" />
-                                            <span>Discord</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item" id="sidebar-nav-party">
-                                        <a href="/parties" id="sidebar-party-btn">
-                                            <use svg="!lucide/users.svg" size="24" />
-                                            <span>Parties</span>
-                                        </a>
-                                    </li>
-                                    <li class="nav-item" id="sidebar-nav-githubbtn">
-                                        <a href="https://github.com/monochrome-music/monochrome" target="_blank" rel="noopener noreferrer">
-                                            <use svg="./images/github.svg" size="24" />
-                                            <span>GitHub</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </nav>
-                        </div>
-                    </div>
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button class="hamburger-menu" id="hamburger-btn" aria-label="Open menu" data-tooltip="Open menu">
+                        <use svg="!lucide/menu.svg" size="22" />
+                    </button>
+                    <a href="/library" class="topbar-library-brand" aria-label="My Library">
+                        <use svg="!lucide/library.svg" size="20" />
+                        <span>My Library</span>
+                    </a>
+                    <button
+                        id="sidebar-toggle"
+                        class="btn-icon desktop-only"
+                        aria-label="Collapse sidebar"
+                        data-tooltip="Collapse sidebar"
+                    >
+                        <use svg="!lucide/chevron-left.svg" size="18" />
+                    </button>
                 </div>
-            </aside>
 
-            <main id="main-content" class="main-content" tabindex="-1">
-                <div id="page-background"></div>
-                <header class="main-header">
+                <div class="topbar-center">
                     <div class="navigation-controls desktop-only">
                         <button id="nav-back" class="nav-btn" aria-label="Go back" data-tooltip="Go back">
-                            <use svg="!lucide/chevron-left.svg" size="24" />
+                            <use svg="!lucide/chevron-left.svg" size="18" />
                         </button>
                         <button id="nav-forward" class="nav-btn" aria-label="Go forward" data-tooltip="Go forward">
-                            <use svg="!lucide/chevron-right.svg" size="24" />
+                            <use svg="!lucide/chevron-right.svg" size="18" />
                         </button>
                     </div>
-                    <button class="hamburger-menu" id="hamburger-btn" aria-label="Open menu" data-tooltip="Open menu">
-                        <use svg="!lucide/menu.svg" size="24" />
-                    </button>
+                    <nav class="topbar-pills desktop-only" aria-label="Primary">
+                        <a href="/" class="topbar-pill active" data-route="home" aria-current="page">
+                            <use svg="!lucide/house.svg" size="18" />
+                            <span>Home</span>
+                        </a>
+                        <a href="/discover" class="topbar-pill" data-route="discover">
+                            <use svg="!lucide/sparkles.svg" size="18" />
+                            <span>Discover</span>
+                        </a>
+                    </nav>
                     <search class="header-search-wrap">
                         <form class="search-bar" id="search-form" novalidate>
-                            <use svg="!lucide/search.svg" class="search-icon" size="24" />
+                            <use svg="!lucide/search.svg" class="search-icon" size="18" />
                             <input
                                 type="search"
                                 id="search-input"
                                 aria-label="Search tracks, artists, or albums"
-                                placeholder="Search music"
+                                placeholder="Search"
                                 autocomplete="off"
                                 autocorrect="off"
                                 autocapitalize="off"
@@ -1714,6 +1638,45 @@
                             <div id="search-history" class="search-history" style="display: none"></div>
                         </form>
                     </search>
+                </div>
+
+                <div class="topbar-right">
+                    <a
+                        href="/recent"
+                        id="topbar-recent-btn"
+                        class="topbar-icon-btn desktop-only"
+                        aria-label="Recently played"
+                        data-tooltip="Recently played"
+                    >
+                        <use svg="!lucide/bell.svg" size="18" />
+                    </a>
+                    <a
+                        href="/unreleased"
+                        id="topbar-unreleased-btn"
+                        class="topbar-icon-btn desktop-only"
+                        aria-label="Unreleased vault"
+                        data-tooltip="Unreleased"
+                    >
+                        <use svg="!lucide/lock.svg" size="18" />
+                    </a>
+                    <a
+                        href="/parties"
+                        id="topbar-parties-btn"
+                        class="topbar-icon-btn desktop-only"
+                        aria-label="Listening parties"
+                        data-tooltip="Listening parties"
+                    >
+                        <use svg="!lucide/users.svg" size="18" />
+                    </a>
+                    <a
+                        href="/settings"
+                        id="topbar-settings-btn"
+                        class="topbar-icon-btn desktop-only"
+                        aria-label="Settings"
+                        data-tooltip="Settings"
+                    >
+                        <use svg="!lucide/settings.svg" size="18" />
+                    </a>
                     <div class="header-account-control">
                         <button
                             id="header-account-btn"
@@ -1722,7 +1685,7 @@
                             data-tooltip="Account"
                         >
                             <span id="header-account-icon" class="header-account-icon-wrap">
-                                <use svg="!lucide/user.svg" size="20" />
+                                <use svg="!lucide/user.svg" size="18" />
                             </span>
                             <img
                                 crossorigin="anonymous"
@@ -1734,28 +1697,202 @@
                         </button>
                         <div id="header-account-dropdown" class="dropdown-menu"></div>
                     </div>
-                </header>
+                </div>
+            </header>
+
+            <aside class="sidebar" aria-label="Sidebar">
+                <div class="sidebar-content">
+                    <div class="sidebar-logo mobile-only">
+                        <a href="./" class="sidebar-logo-link">
+                            <use svg="./images/monochrome_logo.svg" size="200" class="app-logo" />
+                            <span>Monochrome</span>
+                        </a>
+                    </div>
+
+                    <nav class="sidebar-nav library-shortcuts" aria-label="Library sections">
+                        <ul>
+                            <li class="nav-item">
+                                <a href="/library" data-library-shortcut="pins" class="sidebar-chevron-row">
+                                    <use svg="!lucide/pin.svg" size="18" />
+                                    <span>Pins</span>
+                                    <use svg="!lucide/chevron-right.svg" size="16" class="sidebar-row-chevron" />
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/library" data-library-shortcut="playlists" class="sidebar-chevron-row">
+                                    <use svg="!lucide/list-music.svg" size="18" />
+                                    <span>Playlists</span>
+                                    <use svg="!lucide/chevron-right.svg" size="16" class="sidebar-row-chevron" />
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/library" data-library-shortcut="tracks">
+                                    <use svg="!lucide/heart.svg" size="18" />
+                                    <span>Liked songs</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/library" data-library-shortcut="saves">
+                                    <use svg="!lucide/bookmark.svg" size="18" />
+                                    <span>Saves</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/library" data-library-shortcut="albums">
+                                    <use svg="!lucide/disc.svg" size="18" />
+                                    <span>Albums</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/library" data-library-shortcut="folders">
+                                    <use svg="!lucide/folder.svg" size="18" />
+                                    <span>Folders</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/podcasts">
+                                    <use svg="!lucide/mic.svg" size="18" />
+                                    <span>Podcasts</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/library" data-library-shortcut="artists">
+                                    <use svg="!lucide/users.svg" size="18" />
+                                    <span>Artists</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <nav class="sidebar-nav main" aria-label="Primary">
+                        <ul>
+                            <li class="nav-item" id="sidebar-nav-home">
+                                <a href="/" class="active" aria-current="page">
+                                    <use svg="!lucide/house.svg" size="18" />
+                                    <span>Home</span>
+                                </a>
+                            </li>
+                            <li class="nav-item" id="sidebar-nav-library">
+                                <a href="/library">
+                                    <use svg="!lucide/library.svg" size="18" />
+                                    <span>Library</span>
+                                </a>
+                            </li>
+                            <li class="nav-item" id="sidebar-nav-recent">
+                                <a href="/recent">
+                                    <use svg="./images/recent.svg" size="18" />
+                                    <span>Recent</span>
+                                </a>
+                            </li>
+                            <li class="nav-item" id="sidebar-nav-unreleased">
+                                <a href="/unreleased">
+                                    <use svg="./images/squares.svg" size="18" />
+                                    <span>Unreleased</span>
+                                </a>
+                            </li>
+                            <li class="nav-item" id="sidebar-nav-donate">
+                                <a href="/donate">
+                                    <use svg="!lucide/hand-heart.svg" size="18" />
+                                    <span>Donate</span>
+                                </a>
+                            </li>
+                            <li class="nav-item" id="sidebar-nav-settings">
+                                <a href="/settings">
+                                    <use svg="!lucide/settings.svg" size="18" />
+                                    <span>Settings</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <div class="sidebar-bottom-container">
+                        <nav class="sidebar-nav" id="pinned-items-nav" aria-label="Pinned" style="display: none">
+                            <h4 class="pinned-items-header">Pinned</h4>
+                            <ul id="pinned-items-list">
+                                <!-- Pinned items injected here -->
+                            </ul>
+                        </nav>
+
+                        <div class="sidebar-nav-bottom">
+                            <nav class="sidebar-nav bottom" aria-label="Community">
+                                <ul>
+                                    <li class="nav-item" id="sidebar-nav-about-bottom">
+                                        <a href="/about">
+                                            <use svg="!lucide/info.svg" size="16" />
+                                            <span>About</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item" id="sidebar-nav-discordbtn">
+                                        <a href="discord.html" target="_blank" rel="noopener noreferrer">
+                                            <use svg="./images/discord.svg" size="16" />
+                                            <span>Discord</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item" id="sidebar-nav-party">
+                                        <a href="/parties" id="sidebar-party-btn">
+                                            <use svg="!lucide/users.svg" size="16" />
+                                            <span>Parties</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item" id="sidebar-nav-githubbtn">
+                                        <a
+                                            href="https://github.com/monochrome-music/monochrome"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            <use svg="./images/github.svg" size="16" />
+                                            <span>GitHub</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main id="main-content" class="main-content" tabindex="-1">
+                <div id="page-background"></div>
 
                 <div id="page-home" class="page active">
-                    <div class="page-header-row">
-                        <h1 class="page-title">Home</h1>
-                    </div>
-                    <div class="home-header-tabs" role="tablist" aria-label="Home sections">
-                        <button type="button" class="home-tab active" data-tab="for-you">Home</button>
-                        <button type="button" class="home-tab" data-tab="explore">Hot and new</button>
-                        <button type="button" class="home-tab" data-tab="editors-picks">Editor’s picks</button>
+                    <div class="home-toolbar-row">
+                        <div class="home-filter-pills" role="tablist" aria-label="Home sections">
+                            <button type="button" class="home-tab filter-chip active" data-tab="for-you" aria-selected="true">
+                                All
+                            </button>
+                            <button type="button" class="home-tab filter-chip" data-tab="explore" aria-selected="false">
+                                Music
+                            </button>
+                            <button type="button" class="home-tab filter-chip" data-tab="podcasts-shortcut" aria-selected="false">
+                                Podcasts
+                            </button>
+                            <button type="button" class="home-tab filter-chip" data-tab="editors-picks" aria-selected="false">
+                                Editor’s picks
+                            </button>
+                        </div>
+                        <button
+                            type="button"
+                            id="home-customize-btn"
+                            class="btn-icon home-customize-btn"
+                            aria-label="Customize Home"
+                            data-tooltip="Customize Home"
+                        >
+                            <use svg="!lucide/sliders-horizontal.svg" size="18" />
+                        </button>
                     </div>
 
                     <div id="home-view-for-you" class="home-view active">
+                        <div id="home-quick-grid" class="home-quick-grid" style="display: none"></div>
+
                         <div id="home-welcome" class="home-welcome-card">
-                            <h2 class="home-welcome-title">Start listening in lossless</h2>
+                            <h1 class="home-welcome-title">Start listening in lossless</h1>
                             <p class="home-welcome-desc">
                                 Explore trending releases, browse Editor’s picks, search the catalog, or open a local
                                 music folder.
                             </p>
                             <div class="home-welcome-actions">
                                 <button type="button" id="welcome-explore-btn" class="btn-primary">
-                                    Explore Hot and new
+                                    Explore Discover
                                 </button>
                                 <button type="button" id="welcome-picks-btn" class="btn-secondary">
                                     Editor’s picks
@@ -1767,10 +1904,63 @@
                                     Open local folder
                                 </button>
                             </div>
+                            <div class="home-welcome-grid" aria-label="Quick destinations">
+                                <a href="/discover" class="home-welcome-tile">
+                                    <span class="home-welcome-tile-title">Discover spotlight</span>
+                                    <span class="home-welcome-tile-sub">New releases and editorial picks</span>
+                                </a>
+                                <a href="/search" class="home-welcome-tile">
+                                    <span class="home-welcome-tile-title">Browse genres</span>
+                                    <span class="home-welcome-tile-sub">Explore by genre, mood, and radio</span>
+                                </a>
+                                <a href="/unreleased" class="home-welcome-tile">
+                                    <span class="home-welcome-tile-title">Unreleased vault</span>
+                                    <span class="home-welcome-tile-sub">Curated community archives</span>
+                                </a>
+                                <a href="/parties" class="home-welcome-tile">
+                                    <span class="home-welcome-tile-title">Listening parties</span>
+                                    <span class="home-welcome-tile-sub">Synced rooms with live chat</span>
+                                </a>
+                            </div>
                         </div>
 
                         <div id="home-content" style="display: none">
-                            <section class="content-section">
+                            <section class="content-section" id="home-section-albums">
+                                <div class="section-header-row">
+                                    <h2 class="section-title">Made for you</h2>
+                                    <div class="section-actions">
+                                        <button
+                                            type="button"
+                                            class="shelf-nav-btn shelf-prev"
+                                            data-shelf="home-recommended-albums"
+                                            aria-label="Scroll left"
+                                            data-tooltip="Previous"
+                                        >
+                                            <use svg="!lucide/chevron-left.svg" size="18" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="shelf-nav-btn shelf-next"
+                                            data-shelf="home-recommended-albums"
+                                            aria-label="Scroll right"
+                                            data-tooltip="Next"
+                                        >
+                                            <use svg="!lucide/chevron-right.svg" size="18" />
+                                        </button>
+                                        <button
+                                            class="btn-icon shelf-more-btn"
+                                            id="refresh-albums-btn"
+                                            data-tooltip="Refresh"
+                                            aria-label="Refresh recommended albums"
+                                        >
+                                            <use svg="!lucide/ellipsis.svg" size="18" />
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-shelf" id="home-recommended-albums"></div>
+                            </section>
+
+                            <section class="content-section" id="home-section-songs">
                                 <div class="section-header-row">
                                     <h2 class="section-title">Recommended songs</h2>
                                     <div class="section-actions">
@@ -1783,55 +1973,77 @@
                                             <span>Infinite Radio</span>
                                         </button>
                                         <button
-                                            class="btn-secondary icon-btn"
+                                            class="btn-icon shelf-more-btn"
                                             id="refresh-songs-btn"
                                             data-tooltip="Refresh"
                                             aria-label="Refresh recommended songs"
                                         >
-                                            <use svg="!lucide/rotate-cw.svg" size="16" />
+                                            <use svg="!lucide/ellipsis.svg" size="18" />
                                         </button>
                                     </div>
                                 </div>
                                 <div class="track-list" id="home-recommended-songs"></div>
                             </section>
-                            <section class="content-section">
+
+                            <section class="content-section" id="home-section-artists">
                                 <div class="section-header-row">
-                                    <h2 class="section-title">Recommended albums</h2>
+                                    <h2 class="section-title">Your favorite artists</h2>
                                     <div class="section-actions">
                                         <button
-                                            class="btn-secondary icon-btn"
-                                            id="refresh-albums-btn"
-                                            data-tooltip="Refresh"
-                                            aria-label="Refresh recommended albums"
+                                            type="button"
+                                            class="shelf-nav-btn shelf-prev"
+                                            data-shelf="home-recommended-artists"
+                                            aria-label="Scroll left"
+                                            data-tooltip="Previous"
                                         >
-                                            <use svg="!lucide/rotate-cw.svg" size="16" />
+                                            <use svg="!lucide/chevron-left.svg" size="18" />
                                         </button>
-                                    </div>
-                                </div>
-                                <div class="card-grid" id="home-recommended-albums"></div>
-                            </section>
-                            <section class="content-section">
-                                <div class="section-header-row">
-                                    <h2 class="section-title">Recommended artists</h2>
-                                    <div class="section-actions">
                                         <button
-                                            class="btn-secondary icon-btn"
+                                            type="button"
+                                            class="shelf-nav-btn shelf-next"
+                                            data-shelf="home-recommended-artists"
+                                            aria-label="Scroll right"
+                                            data-tooltip="Next"
+                                        >
+                                            <use svg="!lucide/chevron-right.svg" size="18" />
+                                        </button>
+                                        <button
+                                            class="btn-icon shelf-more-btn"
                                             id="refresh-artists-btn"
                                             data-tooltip="Refresh"
                                             aria-label="Refresh recommended artists"
                                         >
-                                            <use svg="!lucide/rotate-cw.svg" size="16" />
+                                            <use svg="!lucide/ellipsis.svg" size="18" />
                                         </button>
                                     </div>
                                 </div>
-                                <div class="card-grid" id="home-recommended-artists"></div>
+                                <div class="card-shelf" id="home-recommended-artists"></div>
                             </section>
-                            <section class="content-section">
+
+                            <section class="content-section" id="home-section-recent">
                                 <div class="section-header-row">
                                     <h2 class="section-title">Jump back in</h2>
                                     <div class="section-actions">
                                         <button
-                                            class="btn-secondary icon-btn"
+                                            type="button"
+                                            class="shelf-nav-btn shelf-prev"
+                                            data-shelf="home-recent-mixed"
+                                            aria-label="Scroll left"
+                                            data-tooltip="Previous"
+                                        >
+                                            <use svg="!lucide/chevron-left.svg" size="18" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="shelf-nav-btn shelf-next"
+                                            data-shelf="home-recent-mixed"
+                                            aria-label="Scroll right"
+                                            data-tooltip="Next"
+                                        >
+                                            <use svg="!lucide/chevron-right.svg" size="18" />
+                                        </button>
+                                        <button
+                                            class="btn-icon shelf-more-btn"
                                             id="clear-recent-btn"
                                             data-tooltip="Clear history"
                                             aria-label="Clear history"
@@ -1840,7 +2052,7 @@
                                         </button>
                                     </div>
                                 </div>
-                                <div class="card-grid" id="home-recent-mixed"></div>
+                                <div class="card-shelf" id="home-recent-mixed"></div>
                             </section>
                         </div>
                     </div>
@@ -1856,6 +2068,16 @@
                             <div class="card-grid" id="home-editors-picks"></div>
                         </section>
                     </div>
+                </div>
+
+                <div id="page-discover" class="page">
+                    <div class="discover-filter-bar" id="discover-genre-pills" role="tablist" aria-label="Discover categories">
+                        <button type="button" class="filter-chip active" data-discover-genre="0" aria-selected="true">
+                            Music
+                        </button>
+                    </div>
+                    <div id="discover-spotlight" class="discover-spotlight"></div>
+                    <div id="discover-feed-sections" class="discover-feed-sections"></div>
                 </div>
 
                 <div id="page-parties" class="page">
@@ -1969,38 +2191,95 @@
                 </div>
 
                 <div id="page-search" class="page">
-                    <h1 class="page-title" id="search-results-title">Search results</h1>
-                    <div class="search-tabs">
-                        <button class="search-tab active" data-tab="tracks">Tracks</button>
-                        <button class="search-tab" data-tab="albums">Albums</button>
-                        <button class="search-tab" data-tab="artists">Artists</button>
-                        <button class="search-tab" data-tab="playlists">Playlists</button>
-                        <button class="search-tab" data-tab="podcasts">Podcasts</button>
+                    <div id="search-browse-view" class="search-browse-view">
+                        <section class="content-section" id="search-recent-section" style="display: none">
+                            <div class="section-header-row">
+                                <h2 class="section-title">Recent searches</h2>
+                                <button type="button" id="search-recent-clear-all" class="btn-icon" aria-label="Clear recent searches" data-tooltip="Clear recent searches">
+                                    <use svg="!lucide/ellipsis.svg" size="18" />
+                                </button>
+                            </div>
+                            <div id="search-recent-cards" class="search-recent-cards"></div>
+                        </section>
+
+                        <section class="content-section">
+                            <h1 class="page-title" style="margin-bottom: 1.25rem">Browse all</h1>
+                            <div id="search-browse-discover-group" class="search-browse-group">
+                                <div class="section-header-row">
+                                    <h2 class="section-title">Discover</h2>
+                                </div>
+                                <div id="search-browse-discover-grid" class="browse-tiles-grid"></div>
+                            </div>
+
+                            <div id="search-browse-genres-group" class="search-browse-group">
+                                <div class="section-header-row">
+                                    <h2 class="section-title">Genres</h2>
+                                </div>
+                                <div id="search-browse-genres-grid" class="browse-tiles-grid"></div>
+                            </div>
+                        </section>
                     </div>
-                    <div class="search-tab-content active" id="search-tab-tracks">
-                        <div class="track-list" id="search-tracks-container"></div>
-                    </div>
-                    <div class="search-tab-content" id="search-tab-albums">
-                        <div class="card-grid" id="search-albums-container"></div>
-                    </div>
-                    <div class="search-tab-content" id="search-tab-artists">
-                        <div class="card-grid" id="search-artists-container"></div>
-                    </div>
-                    <div class="search-tab-content" id="search-tab-playlists">
-                        <div class="card-grid" id="search-playlists-container"></div>
-                    </div>
-                    <div class="search-tab-content" id="search-tab-podcasts">
-                        <div class="card-grid" id="search-podcasts-container"></div>
+
+                    <div id="search-results-view" class="search-results-view" style="display: none">
+                        <h1 class="page-title" id="search-results-title">Search results</h1>
+                        <div class="search-tabs" role="tablist" aria-label="Search result categories">
+                            <button type="button" class="search-tab active" data-tab="tracks" aria-selected="true">Tracks</button>
+                            <button type="button" class="search-tab" data-tab="albums" aria-selected="false">Albums</button>
+                            <button type="button" class="search-tab" data-tab="artists" aria-selected="false">Artists</button>
+                            <button type="button" class="search-tab" data-tab="playlists" aria-selected="false">Playlists</button>
+                            <button type="button" class="search-tab" data-tab="podcasts" aria-selected="false">Podcasts</button>
+                        </div>
+                        <div class="search-tab-content active" id="search-tab-tracks">
+                            <div class="track-list" id="search-tracks-container"></div>
+                        </div>
+                        <div class="search-tab-content" id="search-tab-albums">
+                            <div class="card-grid" id="search-albums-container"></div>
+                        </div>
+                        <div class="search-tab-content" id="search-tab-artists">
+                            <div class="card-grid" id="search-artists-container"></div>
+                        </div>
+                        <div class="search-tab-content" id="search-tab-playlists">
+                            <div class="card-grid" id="search-playlists-container"></div>
+                        </div>
+                        <div class="search-tab-content" id="search-tab-podcasts">
+                            <div class="card-grid" id="search-podcasts-container"></div>
+                        </div>
                     </div>
                 </div>
 
                 <div id="page-library" class="page">
-                    <div class="page-header-row">
-                        <h1 class="page-title">Library</h1>
+                    <div class="library-topbar">
+                        <div class="search-tabs library-filter-tabs" role="tablist" aria-label="Library sections">
+                            <button type="button" class="search-tab active" data-tab="playlists" aria-selected="true">Playlists</button>
+                            <button type="button" class="search-tab" data-tab="tracks" aria-selected="false">Liked songs</button>
+                            <button type="button" class="search-tab" data-tab="albums" aria-selected="false">Albums</button>
+                            <button type="button" class="search-tab" data-tab="artists" aria-selected="false">Artists</button>
+                            <button type="button" class="search-tab" data-tab="local" aria-selected="false">Local files</button>
+                        </div>
+                        <div class="library-topbar-right">
+                            <div class="library-view-switch" role="group" aria-label="Library view mode">
+                                <button type="button" id="library-view-list-btn" class="library-tool-btn" aria-label="List view" data-tooltip="List view">
+                                    <use svg="!lucide/layout-list.svg" size="18" />
+                                </button>
+                                <button type="button" id="library-view-grid-btn" class="library-tool-btn active" aria-label="Grid view" data-tooltip="Grid view">
+                                    <use svg="!lucide/layout-grid.svg" size="18" />
+                                </button>
+                            </div>
+                            <button type="button" id="library-sort-btn" class="library-tool-pill" data-sort="recent">
+                                <use svg="!lucide/arrow-up-down.svg" size="15" />
+                                <span id="library-sort-label">Recent</span>
+                            </button>
+                            <button type="button" id="library-quick-create-playlist" class="library-tool-btn" aria-label="Create playlist" data-tooltip="Create playlist">
+                                <use svg="!lucide/plus.svg" size="20" />
+                            </button>
+                        </div>
                     </div>
-                    <section class="content-section">
+
+                    <h1 class="page-title visually-hidden">Library</h1>
+
+                    <section class="content-section" id="library-playlists-overview">
                         <div class="library-header">
-                            <h2 class="section-title">My playlists</h2>
+                            <h2 class="section-title">My playlists & folders</h2>
                         </div>
                         <div class="card-grid" id="my-folders-container"></div>
                         <div class="card-grid" id="my-playlists-container">
@@ -2032,15 +2311,7 @@
                     </section>
 
                     <section class="content-section">
-                        <h2 class="section-title">Liked items & local files</h2>
-                        <div class="search-tabs">
-                            <button class="search-tab active" data-tab="tracks">Liked tracks</button>
-                            <button class="search-tab" data-tab="albums">Albums</button>
-                            <button class="search-tab" data-tab="artists">Artists</button>
-                            <button class="search-tab" data-tab="playlists">Playlists and mixes</button>
-                            <button class="search-tab" data-tab="local">Local files</button>
-                        </div>
-                        <div class="search-tab-content active" id="library-tab-tracks">
+                        <div class="search-tab-content" id="library-tab-tracks">
                             <div
                                 id="library-liked-tracks-toolbar"
                                 class="library-liked-tracks-toolbar"
@@ -2114,7 +2385,7 @@
                         <div class="search-tab-content" id="library-tab-artists">
                             <div class="card-grid" id="library-artists-container"></div>
                         </div>
-                        <div class="search-tab-content" id="library-tab-playlists">
+                        <div class="search-tab-content active" id="library-tab-playlists">
                             <div class="card-grid" id="library-playlists-container"></div>
                         </div>
                         <div class="search-tab-content" id="library-tab-local">
@@ -2187,30 +2458,39 @@
                 </div>
 
                 <div id="page-podcasts" class="page">
-                    <header class="detail-header">
-                        <img
-                            crossorigin="anonymous"
-                            referrerpolicy="no-referrer"
-                            id="podcasts-detail-image"
-                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                            alt=""
-                            class="detail-header-image artist"
-                        />
-                        <div class="detail-header-info">
-                            <div class="type">Podcast</div>
-                            <h1 class="title" id="podcasts-detail-name"></h1>
-                            <div class="meta" id="podcasts-detail-meta"></div>
-                            <div class="detail-header-actions">
-                                <button id="play-podcasts-btn" class="btn-primary" data-tooltip="Play latest episode">
-                                    <use svg="./images/play.svg" size="20" />
-                                    <span>Play latest</span>
-                                </button>
+                    <div class="detail-split-layout">
+                        <div class="detail-split-main">
+                            <header class="detail-header detail-header--split">
+                                <div class="detail-header-info">
+                                    <div class="type">Podcast</div>
+                                    <h1 class="title" id="podcasts-detail-name"></h1>
+                                    <div class="meta" id="podcasts-detail-meta"></div>
+                                    <div class="detail-header-actions">
+                                        <button id="play-podcasts-btn" class="btn-primary" data-tooltip="Play latest episode">
+                                            <use svg="./images/play.svg" size="20" />
+                                            <span>Play latest</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </header>
+                            <div class="content-section">
+                                <h2 class="section-title">All episodes</h2>
+                                <div class="track-list" id="podcasts-episodes-container"></div>
                             </div>
                         </div>
-                    </header>
-                    <div class="content-section">
-                        <h2 class="section-title">Episodes</h2>
-                        <div class="track-list" id="podcasts-episodes-container"></div>
+                        <aside class="detail-split-aside">
+                            <div class="detail-aside-cover-wrap">
+                                <img
+                                    crossorigin="anonymous"
+                                    referrerpolicy="no-referrer"
+                                    id="podcasts-detail-image"
+                                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                                    alt="Podcast cover"
+                                    class="detail-header-image"
+                                />
+                            </div>
+                            <div id="podcasts-detail-about" class="detail-aside-about"></div>
+                        </aside>
                     </div>
                 </div>
 
@@ -2260,79 +2540,89 @@
                 </div>
 
                 <div id="page-album" class="page">
-                    <header class="detail-header">
-                        <img
-                            crossorigin="anonymous"
-                            referrerpolicy="no-referrer"
-                            id="album-detail-image"
-                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                            alt=""
-                            class="detail-header-image"
-                        />
-                        <div class="detail-header-info">
-                            <h1 class="title" id="album-detail-title"></h1>
-                            <div class="meta" id="album-detail-meta"></div>
-                            <div class="meta" id="album-detail-producer"></div>
-                            <br />
-                            <div class="ratings" id="album-detail-ratings-critics"></div>
-                            <div class="ratings" id="album-detail-ratings-users"></div>
-                            <div class="detail-header-actions">
-                                <button id="play-album-btn" class="btn-primary" data-tooltip="Play album">
-                                    <use svg="./images/play.svg" size="20" />
-                                    <span>Play album</span>
-                                </button>
-                                <button id="shuffle-album-btn" class="btn-secondary" data-tooltip="Shuffle">
-                                    <use svg="!lucide/shuffle.svg" size="18" />
-                                    <span>Shuffle</span>
-                                </button>
-                                <button id="album-mix-btn" class="btn-secondary" style="display: none" data-tooltip="Mix">
-                                    <use svg="./images/mix.svg" size="20" />
-                                    <span>Mix</span>
-                                </button>
-                                <button id="download-album-btn" class="btn-secondary" data-tooltip="Download">
-                                    <use svg="!lucide/download.svg" size="20" />
-                                    <span>Download</span>
-                                </button>
-                                <button id="add-album-to-playlist-btn" class="btn-secondary" data-tooltip="Add to playlist">
-                                    <use svg="!lucide/plus.svg" size="20" />
-                                    <span>Add to playlist</span>
-                                </button>
-                                <button
-                                    id="like-album-btn"
-                                    class="btn-secondary like-btn"
-                                    data-action="toggle-like"
-                                    data-type="album"
-                                    data-tooltip="Save to favorites"
-                                >
-                                    <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
-                                    <span>Save</span>
-                                </button>
-                                <button
-                                    id="album-menu-btn"
-                                    class="btn-secondary"
-                                    data-action="card-menu"
-                                    data-type="album"
-                                    aria-label="More options"
-                                    data-tooltip="More options"
-                                >
-                                    <use svg="!lucide/ellipsis-vertical.svg" size="24" />
-                                </button>
-                            </div>
+                    <div class="detail-split-layout">
+                        <div class="detail-split-main">
+                            <header class="detail-header detail-header--split">
+                                <div class="detail-header-info">
+                                    <h1 class="title" id="album-detail-title"></h1>
+                                    <div class="meta" id="album-detail-meta"></div>
+                                    <div class="meta" id="album-detail-producer"></div>
+                                    <div class="ratings" id="album-detail-ratings-critics"></div>
+                                    <div class="ratings" id="album-detail-ratings-users"></div>
+                                    <div class="detail-header-actions">
+                                        <button id="play-album-btn" class="btn-primary" data-tooltip="Play album">
+                                            <use svg="./images/play.svg" size="20" />
+                                            <span>Play album</span>
+                                        </button>
+                                        <button id="shuffle-album-btn" class="btn-secondary" data-tooltip="Shuffle">
+                                            <use svg="!lucide/shuffle.svg" size="18" />
+                                            <span>Shuffle</span>
+                                        </button>
+                                        <button id="album-mix-btn" class="btn-secondary" style="display: none" data-tooltip="Mix">
+                                            <use svg="./images/mix.svg" size="20" />
+                                            <span>Mix</span>
+                                        </button>
+                                        <button id="download-album-btn" class="btn-secondary" data-tooltip="Download">
+                                            <use svg="!lucide/download.svg" size="20" />
+                                            <span>Download</span>
+                                        </button>
+                                        <button id="add-album-to-playlist-btn" class="btn-secondary" data-tooltip="Add to playlist">
+                                            <use svg="!lucide/plus.svg" size="20" />
+                                            <span>Add to playlist</span>
+                                        </button>
+                                        <button
+                                            id="like-album-btn"
+                                            class="btn-secondary like-btn"
+                                            data-action="toggle-like"
+                                            data-type="album"
+                                            data-tooltip="Save to favorites"
+                                        >
+                                            <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
+                                            <span>Save</span>
+                                        </button>
+                                        <button
+                                            id="album-menu-btn"
+                                            class="btn-secondary"
+                                            data-action="card-menu"
+                                            data-type="album"
+                                            aria-label="More options"
+                                            data-tooltip="More options"
+                                        >
+                                            <use svg="!lucide/ellipsis.svg" size="20" />
+                                        </button>
+                                    </div>
+                                </div>
+                            </header>
+                            <div class="track-list" id="album-detail-tracklist"></div>
                         </div>
-                    </header>
-                    <div class="album-content-layout">
-                        <div class="track-list" id="album-detail-tracklist"></div>
 
+                        <aside class="detail-split-aside">
+                            <div class="detail-aside-cover-wrap">
+                                <img
+                                    crossorigin="anonymous"
+                                    referrerpolicy="no-referrer"
+                                    id="album-detail-image"
+                                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                                    alt="Album cover"
+                                    class="detail-header-image"
+                                />
+                            </div>
+                            <div id="album-detail-tags" class="detail-tags"></div>
+                            <div id="album-detail-artists-aside" class="detail-aside-artists"></div>
+                        </aside>
+                    </div>
+
+                    <div class="album-content-layout">
                         <section
                             class="content-section"
                             id="album-section-more-albums"
-                            style="display: none; margin-top: 3rem"
+                            style="display: none; margin-top: 2.5rem"
                         >
                             <h2 class="section-title" id="album-title-more-albums">More from artist</h2>
                             <div class="card-grid" id="album-detail-more-albums"></div>
                         </section>
 
-                        <section class="content-section" id="album-section-eps" style="display: none; margin-top: 3rem">
+                        <section class="content-section" id="album-section-eps" style="display: none; margin-top: 2.5rem">
                             <h2 class="section-title" id="album-title-eps">EPs and singles</h2>
                             <div class="card-grid" id="album-detail-eps"></div>
                         </section>
@@ -2340,7 +2630,7 @@
                         <section
                             class="content-section"
                             id="album-section-similar-artists"
-                            style="display: none; margin-top: 3rem"
+                            style="display: none; margin-top: 2.5rem"
                         >
                             <h2 class="section-title">Similar artists</h2>
                             <div class="card-grid" id="album-detail-similar-artists"></div>
@@ -2349,7 +2639,7 @@
                         <section
                             class="content-section"
                             id="album-section-similar-albums"
-                            style="display: none; margin-top: 3rem"
+                            style="display: none; margin-top: 2.5rem"
                         >
                             <h2 class="section-title">Similar albums</h2>
                             <div class="card-grid" id="album-detail-similar-albums"></div>
@@ -2358,77 +2648,85 @@
                 </div>
 
                 <section id="page-playlist" class="page">
-                    <header class="detail-header">
-                        <div class="detail-header-cover-container">
-                            <img
-                                crossorigin="anonymous"
-                                referrerpolicy="no-referrer"
-                                id="playlist-detail-image"
-                                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                                class="detail-header-image"
-                                alt="Playlist Cover"
-                            />
-                            <div id="playlist-detail-collage" class="detail-header-collage" style="display: none"></div>
-                        </div>
-                        <div class="detail-header-info">
-                            <h1 class="title" id="playlist-detail-title"></h1>
-                            <div class="meta" id="playlist-detail-meta"></div>
-                            <div class="meta detail-description" id="playlist-detail-description"></div>
-                            <div class="detail-header-actions">
-                                <button id="play-playlist-btn" class="btn-primary" data-tooltip="Play">
-                                    <use svg="./images/play.svg" size="20" />
-                                    <span>Play</span>
-                                </button>
-                                <button id="shuffle-playlist-btn" class="btn-secondary" data-tooltip="Shuffle">
-                                    <use svg="!lucide/shuffle.svg" size="18" />
-                                    <span>Shuffle</span>
-                                </button>
-                                <button id="download-playlist-btn" class="btn-secondary" data-tooltip="Download">
-                                    <use svg="!lucide/download.svg" size="20" />
-                                    <span>Download</span>
-                                </button>
+                    <div class="detail-split-layout">
+                        <div class="detail-split-main">
+                            <header class="detail-header detail-header--split">
+                                <div class="detail-header-info">
+                                    <h1 class="title" id="playlist-detail-title"></h1>
+                                    <div class="meta" id="playlist-detail-meta"></div>
+                                    <div class="meta detail-description" id="playlist-detail-description"></div>
+                                    <div class="detail-header-actions">
+                                        <button id="play-playlist-btn" class="btn-primary" data-tooltip="Play">
+                                            <use svg="./images/play.svg" size="20" />
+                                            <span>Play</span>
+                                        </button>
+                                        <button id="shuffle-playlist-btn" class="btn-secondary" data-tooltip="Shuffle">
+                                            <use svg="!lucide/shuffle.svg" size="18" />
+                                            <span>Shuffle</span>
+                                        </button>
+                                        <button id="download-playlist-btn" class="btn-secondary" data-tooltip="Download">
+                                            <use svg="!lucide/download.svg" size="20" />
+                                            <span>Download</span>
+                                        </button>
+                                        <button
+                                            id="like-playlist-btn"
+                                            class="btn-secondary like-btn"
+                                            data-action="toggle-like"
+                                            data-type="playlist"
+                                            data-tooltip="Save to favorites"
+                                        >
+                                            <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
+                                            <span>Save</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </header>
+                            <form class="track-list-search-container" novalidate onsubmit="return false;">
+                                <use svg="!lucide/search.svg" class="search-icon" size="18" />
+                                <input
+                                    type="search"
+                                    id="track-list-search-input"
+                                    aria-label="Search playlist tracks"
+                                    placeholder="Search tracks…"
+                                    class="track-list-search-input"
+                                    autocomplete="off"
+                                    autocorrect="off"
+                                    autocapitalize="off"
+                                    spellcheck="false"
+                                />
                                 <button
-                                    id="like-playlist-btn"
-                                    class="btn-secondary like-btn"
-                                    data-action="toggle-like"
-                                    data-type="playlist"
-                                    data-tooltip="Save to favorites"
+                                    type="button"
+                                    class="search-clear-btn btn-icon"
+                                    aria-label="Clear search"
+                                    data-tooltip="Clear search"
+                                    style="display: none"
                                 >
-                                    <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
-                                    <span>Save</span>
+                                    &times;
                                 </button>
-                            </div>
+                            </form>
+                            <div id="playlist-detail-tracklist" class="track-list"></div>
                         </div>
-                    </header>
-                    <form class="track-list-search-container" novalidate onsubmit="return false;">
-                        <use svg="!lucide/search.svg" class="search-icon" size="20" />
-                        <input
-                            type="search"
-                            id="track-list-search-input"
-                            aria-label="Search playlist tracks"
-                            placeholder="Search tracks…"
-                            class="track-list-search-input"
-                            autocomplete="off"
-                            autocorrect="off"
-                            autocapitalize="off"
-                            spellcheck="false"
-                        />
-                        <button
-                            type="button"
-                            class="search-clear-btn btn-icon"
-                            aria-label="Clear search"
-                            data-tooltip="Clear search"
-                            style="display: none"
-                        >
-                            &times;
-                        </button>
-                    </form>
-                    <div id="playlist-detail-tracklist" class="track-list"></div>
+
+                        <aside class="detail-split-aside">
+                            <div class="detail-header-cover-container">
+                                <img
+                                    crossorigin="anonymous"
+                                    referrerpolicy="no-referrer"
+                                    id="playlist-detail-image"
+                                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                                    class="detail-header-image"
+                                    alt="Playlist cover"
+                                />
+                                <div id="playlist-detail-collage" class="detail-header-collage" style="display: none"></div>
+                            </div>
+                            <div id="playlist-detail-artists-aside" class="detail-aside-artists"></div>
+                        </aside>
+                    </div>
 
                     <section
                         class="content-section"
                         id="playlist-section-recommended"
-                        style="display: none; margin-top: 3rem"
+                        style="display: none; margin-top: 2.5rem"
                     >
                         <div class="section-header-row">
                             <div>
@@ -2470,43 +2768,51 @@
                 </section>
 
                 <section id="page-mix" class="page">
-                    <header class="detail-header">
-                        <img
-                            crossorigin="anonymous"
-                            referrerpolicy="no-referrer"
-                            id="mix-detail-image"
-                            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-                            class="detail-header-image"
-                            alt="Mix cover"
-                        />
-                        <div class="detail-header-info">
-                            <h1 class="title" id="mix-detail-title"></h1>
-                            <div class="meta" id="mix-detail-meta"></div>
-                            <div class="meta detail-description" id="mix-detail-description"></div>
-                            <div class="detail-header-actions">
-                                <button id="play-mix-btn" class="btn-primary" data-tooltip="Play">
-                                    <use svg="./images/play.svg" size="20" />
-                                    <span>Play</span>
-                                </button>
-                                <button id="download-mix-btn" class="btn-secondary" data-tooltip="Download">
-                                    <use svg="!lucide/download.svg" size="20" />
-                                    <span>Download</span>
-                                </button>
-                                <button
-                                    id="like-mix-btn"
-                                    class="btn-secondary like-btn"
-                                    data-action="toggle-like"
-                                    data-type="mix"
-                                    data-tooltip="Save to favorites"
-                                    style="display: none"
-                                >
-                                    <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
-                                    <span>Save</span>
-                                </button>
-                            </div>
+                    <div class="detail-split-layout">
+                        <div class="detail-split-main">
+                            <header class="detail-header detail-header--split">
+                                <div class="detail-header-info">
+                                    <h1 class="title" id="mix-detail-title"></h1>
+                                    <div class="meta" id="mix-detail-meta"></div>
+                                    <div class="meta detail-description" id="mix-detail-description"></div>
+                                    <div class="detail-header-actions">
+                                        <button id="play-mix-btn" class="btn-primary" data-tooltip="Play">
+                                            <use svg="./images/play.svg" size="20" />
+                                            <span>Play</span>
+                                        </button>
+                                        <button id="download-mix-btn" class="btn-secondary" data-tooltip="Download">
+                                            <use svg="!lucide/download.svg" size="20" />
+                                            <span>Download</span>
+                                        </button>
+                                        <button
+                                            id="like-mix-btn"
+                                            class="btn-secondary like-btn"
+                                            data-action="toggle-like"
+                                            data-type="mix"
+                                            data-tooltip="Save to favorites"
+                                            style="display: none"
+                                        >
+                                            <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
+                                            <span>Save</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </header>
+                            <div id="mix-detail-tracklist" class="track-list"></div>
                         </div>
-                    </header>
-                    <div id="mix-detail-tracklist" class="track-list"></div>
+                        <aside class="detail-split-aside">
+                            <div class="detail-aside-cover-wrap">
+                                <img
+                                    crossorigin="anonymous"
+                                    referrerpolicy="no-referrer"
+                                    id="mix-detail-image"
+                                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                                    class="detail-header-image"
+                                    alt="Mix cover"
+                                />
+                            </div>
+                        </aside>
+                    </div>
                 </section>
 
                 <div id="page-artist" class="page">
@@ -2524,11 +2830,20 @@
                             <h1 class="title" id="artist-detail-name"></h1>
                             <div class="meta" id="artist-detail-meta"></div>
                             <div id="artist-detail-socials" class="artist-socials"></div>
-                            <div id="artist-detail-bio" class="artist-bio"></div>
                             <div class="detail-header-actions">
                                 <button id="play-artist-radio-btn" class="btn-primary" data-tooltip="Artist radio">
                                     <use svg="!lucide/radio.svg" size="20" />
                                     <span>Radio</span>
+                                </button>
+                                <button
+                                    id="like-artist-btn"
+                                    class="btn-secondary like-btn artist-follow-btn"
+                                    data-action="toggle-like"
+                                    data-type="artist"
+                                    data-tooltip="Save to favorites"
+                                >
+                                    <use svg="!lucide/heart.svg" class="heart-icon" size="18" />
+                                    <span>Save</span>
                                 </button>
                                 <button id="shuffle-artist-btn" class="btn-secondary" data-tooltip="Shuffle">
                                     <use svg="!lucide/shuffle.svg" size="18" />
@@ -2542,80 +2857,107 @@
                                     <use svg="!lucide/download.svg" size="20" />
                                     <span>Download</span>
                                 </button>
-                                <button
-                                    id="like-artist-btn"
-                                    class="btn-secondary like-btn"
-                                    data-action="toggle-like"
-                                    data-type="artist"
-                                    data-tooltip="Save to favorites"
-                                >
-                                    <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
-                                    <span>Save</span>
-                                </button>
                             </div>
                         </div>
                     </header>
-                    <section class="content-section">
-                        <h2 class="section-title">Popular tracks</h2>
-                        <div class="track-list" id="artist-detail-tracks"></div>
-                    </section>
-                    <section class="content-section" id="artist-section-in-library" style="display: none">
-                        <h2 class="section-title">
-                            <button
-                                id="in-library-toggle"
-                                aria-expanded="false"
-                                aria-controls="artist-detail-in-library"
-                                style="
-                                    background: none;
-                                    border: none;
-                                    color: inherit;
-                                    font: inherit;
-                                    cursor: pointer;
-                                    display: flex;
-                                    align-items: center;
-                                    gap: 0.5rem;
-                                    padding: 0;
-                                    user-select: none;
-                                "
-                            >
-                                In your library
-                                <use
-                                    svg="!lucide/chevron-right.svg"
-                                    size="22"
-                                    id="in-library-chevron"
-                                    style="transition: transform 0.25s ease; flex-shrink: 0"
-                                />
+
+                    <div class="artist-tabs-bar">
+                        <div class="artist-tabs" role="tablist" aria-label="Artist sections">
+                            <button type="button" class="artist-tab active" data-artist-tab="overview" aria-selected="true">Home</button>
+                            <button type="button" class="artist-tab" data-artist-tab="albums" aria-selected="false">Albums</button>
+                            <button type="button" class="artist-tab" data-artist-tab="eps" aria-selected="false">Singles and EPs</button>
+                            <button type="button" class="artist-tab" data-artist-tab="about" aria-selected="false">About</button>
+                            <button type="button" class="artist-tab" data-artist-tab="similar" aria-selected="false">Similar artists</button>
+                        </div>
+                        <div class="artist-view-toggle" id="artist-discography-view-toggle">
+                            <button type="button" id="artist-albums-list-btn" class="library-tool-btn" aria-label="List view" data-tooltip="List view">
+                                <use svg="!lucide/layout-list.svg" size="18" />
                             </button>
-                        </h2>
-                        <div class="track-list" id="artist-detail-in-library" hidden></div>
-                    </section>
-                    <section class="content-section">
-                        <h2 class="section-title">Albums</h2>
-                        <div class="card-grid" id="artist-detail-albums"></div>
-                    </section>
-                    <section class="content-section" id="artist-section-eps" style="display: none">
-                        <h2 class="section-title">EPs and singles</h2>
-                        <div class="card-grid" id="artist-detail-eps"></div>
-                    </section>
-                    <section
-                        class="content-section"
-                        id="artist-section-load-unreleased"
-                        style="display: none; margin: 1.5rem 0"
-                    >
-                        <button id="load-unreleased-btn" class="btn-secondary">Load unreleased projects</button>
-                    </section>
-                    <section class="content-section" id="artist-section-unreleased" style="display: none">
-                        <h2 class="section-title">Unreleased music</h2>
-                        <div class="card-grid" id="artist-detail-unreleased"></div>
-                    </section>
-                    <section class="content-section" id="artist-section-similar" style="display: none">
-                        <h2 class="section-title">Similar artists</h2>
-                        <div class="card-grid" id="artist-detail-similar"></div>
-                    </section>
+                            <button type="button" id="artist-albums-grid-btn" class="library-tool-btn active" aria-label="Grid view" data-tooltip="Grid view">
+                                <use svg="!lucide/layout-grid.svg" size="18" />
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="artist-tab-panel active" data-artist-panel="overview">
+                        <section class="content-section">
+                            <h2 class="section-title">Popular tracks</h2>
+                            <div class="track-list" id="artist-detail-tracks"></div>
+                        </section>
+                        <section class="content-section" id="artist-section-in-library" style="display: none">
+                            <h2 class="section-title">
+                                <button
+                                    id="in-library-toggle"
+                                    aria-expanded="false"
+                                    aria-controls="artist-detail-in-library"
+                                    style="
+                                        background: none;
+                                        border: none;
+                                        color: inherit;
+                                        font: inherit;
+                                        cursor: pointer;
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 0.5rem;
+                                        padding: 0;
+                                        user-select: none;
+                                    "
+                                >
+                                    In your library
+                                    <use
+                                        svg="!lucide/chevron-right.svg"
+                                        size="22"
+                                        id="in-library-chevron"
+                                        style="transition: transform 0.25s ease; flex-shrink: 0"
+                                    />
+                                </button>
+                            </h2>
+                            <div class="track-list" id="artist-detail-in-library" hidden></div>
+                        </section>
+                    </div>
+
+                    <div class="artist-tab-panel active" data-artist-panel="albums">
+                        <section class="content-section">
+                            <h2 class="section-title">Albums</h2>
+                            <div class="card-grid" id="artist-detail-albums"></div>
+                        </section>
+                    </div>
+
+                    <div class="artist-tab-panel active" data-artist-panel="eps">
+                        <section class="content-section" id="artist-section-eps" style="display: none">
+                            <h2 class="section-title">EPs and singles</h2>
+                            <div class="card-grid" id="artist-detail-eps"></div>
+                        </section>
+                    </div>
+
+                    <div class="artist-tab-panel active" data-artist-panel="about">
+                        <section class="content-section" id="artist-section-about">
+                            <h2 class="section-title">About</h2>
+                            <div id="artist-detail-bio" class="artist-bio"></div>
+                        </section>
+                        <section
+                            class="content-section"
+                            id="artist-section-load-unreleased"
+                            style="display: none; margin: 1.5rem 0"
+                        >
+                            <button id="load-unreleased-btn" class="btn-secondary">Load unreleased projects</button>
+                        </section>
+                        <section class="content-section" id="artist-section-unreleased" style="display: none">
+                            <h2 class="section-title">Unreleased music</h2>
+                            <div class="card-grid" id="artist-detail-unreleased"></div>
+                        </section>
+                    </div>
+
+                    <div class="artist-tab-panel active" data-artist-panel="similar">
+                        <section class="content-section" id="artist-section-similar" style="display: none">
+                            <h2 class="section-title">Similar artists</h2>
+                            <div class="card-grid" id="artist-detail-similar"></div>
+                        </section>
+                    </div>
                 </div>
 
                 <div id="page-track" class="page">
-                    <header class="detail-header">
+                    <header class="detail-header detail-header--song">
                         <img
                             crossorigin="anonymous"
                             referrerpolicy="no-referrer"
@@ -2636,14 +2978,6 @@
                                     <use svg="./images/play.svg" size="20" />
                                     <span>Play</span>
                                 </button>
-                                <button id="track-lyrics-btn" class="btn-secondary" data-tooltip="Lyrics">
-                                    <use svg="./images/mic.svg" size="20" />
-                                    <span>Lyrics</span>
-                                </button>
-                                <button id="share-track-btn" class="btn-secondary" data-tooltip="Share">
-                                    <use svg="!lucide/share.svg" size="20" />
-                                    <span>Share</span>
-                                </button>
                                 <button
                                     id="like-track-btn"
                                     class="btn-secondary like-btn"
@@ -2654,9 +2988,17 @@
                                     <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
                                     <span>Save</span>
                                 </button>
+                                <button id="track-lyrics-btn" class="btn-secondary" data-tooltip="Lyrics">
+                                    <use svg="./images/mic.svg" size="20" />
+                                    <span>Lyrics</span>
+                                </button>
                                 <button id="download-track-btn" class="btn-secondary" data-tooltip="Download">
                                     <use svg="!lucide/download.svg" size="20" />
                                     <span>Download</span>
+                                </button>
+                                <button id="share-track-btn" class="btn-secondary" data-tooltip="Share">
+                                    <use svg="!lucide/share.svg" size="20" />
+                                    <span>Share</span>
                                 </button>
                             </div>
                         </div>
@@ -2669,6 +3011,57 @@
                         <h2 class="section-title">Similar tracks</h2>
                         <div class="track-list" id="track-detail-similar-tracks"></div>
                     </section>
+                </div>
+
+                <div id="page-me" class="page">
+                    <h1 class="page-title" style="margin-bottom: 1.25rem">Profile and account</h1>
+                    <div class="me-hub-card">
+                        <div class="me-hub-user">
+                            <div class="me-hub-avatar" id="me-hub-avatar">
+                                <use svg="!lucide/user.svg" size="28" />
+                            </div>
+                            <div class="me-hub-info">
+                                <h2 id="me-hub-name">Guest listener</h2>
+                                <p id="me-hub-subtitle">Sign in or configure sync in Settings</p>
+                            </div>
+                        </div>
+                        <div class="me-hub-actions">
+                            <button type="button" id="me-hub-account-btn" class="btn-primary">Account</button>
+                            <a href="/settings" class="btn-secondary">Settings</a>
+                        </div>
+                    </div>
+                    <nav class="me-hub-links" aria-label="Account shortcuts">
+                        <a href="/recent" class="me-hub-row">
+                            <use svg="!lucide/history.svg" size="20" />
+                            <span>Listening history</span>
+                            <use svg="!lucide/chevron-right.svg" size="18" class="me-hub-chevron" />
+                        </a>
+                        <a href="/library" class="me-hub-row">
+                            <use svg="!lucide/library.svg" size="20" />
+                            <span>Library and local files</span>
+                            <use svg="!lucide/chevron-right.svg" size="18" class="me-hub-chevron" />
+                        </a>
+                        <a href="/parties" class="me-hub-row">
+                            <use svg="!lucide/users.svg" size="20" />
+                            <span>Listening parties</span>
+                            <use svg="!lucide/chevron-right.svg" size="18" class="me-hub-chevron" />
+                        </a>
+                        <a href="/unreleased" class="me-hub-row">
+                            <use svg="!lucide/lock.svg" size="20" />
+                            <span>Unreleased vault</span>
+                            <use svg="!lucide/chevron-right.svg" size="18" class="me-hub-chevron" />
+                        </a>
+                        <a href="/settings" class="me-hub-row">
+                            <use svg="!lucide/settings.svg" size="20" />
+                            <span>Settings and privacy</span>
+                            <use svg="!lucide/chevron-right.svg" size="18" class="me-hub-chevron" />
+                        </a>
+                        <a href="/about" class="me-hub-row">
+                            <use svg="!lucide/info.svg" size="20" />
+                            <span>About Monochrome</span>
+                            <use svg="!lucide/chevron-right.svg" size="18" class="me-hub-chevron" />
+                        </a>
+                    </nav>
                 </div>
 
                 <div id="page-profile" class="page">
@@ -5054,7 +5447,7 @@
                                         <span class="description">Container format for lossless downloads</span>
                                     </div>
                                     <select id="lossless-container-setting">
-                                        <option value="nochange">Don't change</option>
+                                        <option value="nochange">Don’t change</option>
                                     </select>
                                 </div>
                                 <div class="setting-item">
@@ -6041,44 +6434,26 @@
             </main>
 
             <footer class="now-playing-bar">
-                <div class="track-info">
-                    <img
-                        crossorigin="anonymous"
-                        referrerpolicy="no-referrer"
-                        src="/assets/appicon.png"
-                        alt="Current Track Cover"
-                        class="cover"
-                        fetchpriority="high"
-                    />
-                    <div class="details">
-                        <div class="title-row">
-                            <div class="title">Select a song</div>
-                            <span class="np-quality"></span>
-                        </div>
-                        <div class="album"></div>
-                        <div class="artist"></div>
-                    </div>
-                </div>
                 <div class="player-controls">
                     <div id="radio-loading-indicator">
                         <div class="animate-spin"></div>
                         <span>Finding more songs for you…</span>
                     </div>
                     <div class="buttons">
-                        <button id="shuffle-btn" aria-label="Shuffle" data-tooltip="Shuffle">
-                            <use svg="!lucide/shuffle.svg" size="24" />
+                        <button class="play-pause-btn" aria-label="Play" data-tooltip="Play">
+                            <use svg="./images/play.svg" size="18" />
                         </button>
                         <button id="prev-btn" aria-label="Previous" data-tooltip="Previous">
-                            <use svg="!lucide/arrow-left-to-line.svg" size="24" />
-                        </button>
-                        <button class="play-pause-btn" aria-label="Play" data-tooltip="Play">
-                            <use svg="./images/play.svg" size="20" />
+                            <use svg="!lucide/skip-back.svg" size="18" />
                         </button>
                         <button id="next-btn" aria-label="Next" data-tooltip="Next">
-                            <use svg="!lucide/arrow-right-to-line.svg" size="24" />
+                            <use svg="!lucide/skip-forward.svg" size="18" />
+                        </button>
+                        <button id="shuffle-btn" aria-label="Shuffle" data-tooltip="Shuffle">
+                            <use svg="!lucide/shuffle.svg" size="17" />
                         </button>
                         <button id="repeat-btn" aria-label="Repeat" data-tooltip="Repeat">
-                            <use svg="!lucide/repeat.svg" size="24" />
+                            <use svg="!lucide/repeat.svg" size="17" />
                         </button>
                     </div>
                     <div class="progress-container">
@@ -6089,7 +6464,36 @@
                         </div>
                         <span id="total-duration">0:00</span>
                     </div>
+                    <div class="volume-slider-row desktop-only">
+                        <button id="volume-btn" aria-label="Mute" data-tooltip="Mute">
+                            <use svg="!lucide/volume-2.svg" size="18" />
+                        </button>
+                        <div id="volume-bar" class="volume-bar">
+                            <div id="volume-fill" class="volume-fill"></div>
+                            <span id="volume-tooltip" class="volume-tooltip"></span>
+                        </div>
+                    </div>
                 </div>
+
+                <div class="track-info">
+                    <img
+                        crossorigin="anonymous"
+                        referrerpolicy="no-referrer"
+                        src="/assets/appicon.png"
+                        alt="Current track cover"
+                        class="cover"
+                        fetchpriority="high"
+                    />
+                    <div class="details">
+                        <div class="title-row">
+                            <div class="title">Select a song</div>
+                            <span class="np-quality"></span>
+                        </div>
+                        <div class="artist"></div>
+                        <div class="album"></div>
+                    </div>
+                </div>
+
                 <div class="volume-controls">
                     <div class="player-actions-row">
                         <button
@@ -6099,7 +6503,7 @@
                             aria-label="Open listening party"
                             style="display: none"
                         >
-                            <use svg="!lucide/users.svg" size="20" />
+                            <use svg="!lucide/users.svg" size="18" />
                         </button>
                         <button
                             id="now-playing-like-btn"
@@ -6109,7 +6513,7 @@
                             data-tooltip="Save to favorites"
                             style="display: none"
                         >
-                            <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
+                            <use svg="!lucide/heart.svg" class="heart-icon" size="18" />
                         </button>
                         <button
                             id="now-playing-add-playlist-btn"
@@ -6117,14 +6521,26 @@
                             class="desktop-only"
                             aria-label="Add to playlist"
                         >
-                            <use svg="!lucide/list-plus.svg" size="20" />
+                            <use svg="!lucide/list-plus.svg" size="18" />
                         </button>
-
                         <button id="toggle-lyrics-btn" data-tooltip="Lyrics" style="display: none" aria-label="Lyrics">
-                            <use svg="!lucide/mic-vocal.svg" size="20" />
+                            <use svg="!lucide/mic-vocal.svg" size="18" />
                         </button>
-                        <button id="download-current-btn" aria-label="Download current track" data-tooltip="Download current track" class="desktop-only">
-                            <use svg="!lucide/download.svg" size="20" />
+                        <button
+                            id="download-current-btn"
+                            aria-label="Download current track"
+                            data-tooltip="Download current track"
+                            class="desktop-only"
+                        >
+                            <use svg="!lucide/download.svg" size="18" />
+                        </button>
+                        <button
+                            id="sleep-timer-btn-desktop"
+                            class="desktop-only"
+                            aria-label="Sleep timer"
+                            data-tooltip="Sleep timer"
+                        >
+                            <use svg="!lucide/clock.svg" size="18" />
                         </button>
                         <button
                             id="mobile-add-playlist-btn"
@@ -6132,29 +6548,48 @@
                             data-tooltip="Add to playlist"
                             aria-label="Add to playlist"
                         >
-                            <use svg="!lucide/list-plus.svg" size="20" />
+                            <use svg="!lucide/list-plus.svg" size="18" />
                         </button>
                         <button id="sleep-timer-btn" aria-label="Sleep timer" data-tooltip="Sleep timer" class="mobile-only">
-                            <use svg="!lucide/clock.svg" size="20" />
+                            <use svg="!lucide/clock.svg" size="18" />
+                        </button>
+                        <button
+                            id="now-playing-fullscreen-btn"
+                            class="desktop-only now-playing-fullscreen-btn"
+                            aria-label="Fullscreen player"
+                            data-tooltip="Fullscreen player"
+                        >
+                            <use svg="!lucide/maximize-2.svg" size="16" />
                         </button>
                         <button id="queue-btn" aria-label="Queue" data-tooltip="Queue">
-                            <use svg="!lucide/list.svg" size="24" />
-                        </button>
-                    </div>
-                    <div class="volume-slider-row desktop-only">
-                        <button id="volume-btn" aria-label="Mute" data-tooltip="Mute">
-                            <use svg="!lucide/volume-2.svg" size="20" />
-                        </button>
-                        <div id="volume-bar" class="volume-bar">
-                            <div id="volume-fill" class="volume-fill"></div>
-                            <span id="volume-tooltip" class="volume-tooltip"></span>
-                        </div>
-                        <button id="sleep-timer-btn-desktop" aria-label="Sleep timer" data-tooltip="Sleep timer">
-                            <use svg="!lucide/clock.svg" size="20" />
+                            <use svg="!lucide/list.svg" size="20" />
                         </button>
                     </div>
                 </div>
             </footer>
+
+            <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+                <a href="/" class="mobile-nav-item active" data-route="home" aria-current="page">
+                    <use svg="!lucide/house.svg" size="20" />
+                    <span>Home</span>
+                </a>
+                <a href="/discover" class="mobile-nav-item" data-route="discover">
+                    <use svg="!lucide/sparkles.svg" size="20" />
+                    <span>Discover</span>
+                </a>
+                <a href="/search" class="mobile-nav-item" data-route="search">
+                    <use svg="!lucide/search.svg" size="20" />
+                    <span>Search</span>
+                </a>
+                <a href="/library" class="mobile-nav-item" data-route="library">
+                    <use svg="!lucide/library.svg" size="20" />
+                    <span>Library</span>
+                </a>
+                <a href="/me" class="mobile-nav-item" data-route="me">
+                    <use svg="!lucide/user.svg" size="20" />
+                    <span>Me</span>
+                </a>
+            </nav>
         </div>
     </body>
 </html>

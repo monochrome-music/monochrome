@@ -66,10 +66,12 @@
     --radius-2xl: 24px;
     --radius-full: 9999px;
     --radius: var(--radius-md);
-    --player-bar-height-desktop: 90px;
-    --player-bar-height-mobile: 130px;
-    --sidebar-width: 240px;
-    --sidebar-collapsed-width: 70px;
+    --player-bar-height-desktop: 78px;
+    --player-bar-height-mobile: 64px;
+    --mobile-nav-height: 60px;
+    --topbar-height: 56px;
+    --sidebar-width: 224px;
+    --sidebar-collapsed-width: 72px;
     --duration-instant: 0ms;
     --duration-fast: 150ms;
     --duration-normal: 220ms;
@@ -142,6 +144,11 @@
     --color-warning-hover: #d97706;
     --color-info: #3b82f6;
     --color-info-hover: #2563eb;
+    --shell-bg: color-mix(in srgb, var(--background) 78%, #000);
+    --surface-elevated: color-mix(in srgb, var(--card) 85%, var(--foreground) 5%);
+    --surface-hover: var(--secondary);
+    --accent-text: var(--highlight);
+    --player-bar-bg: color-mix(in srgb, var(--card) 92%, var(--background));
 }
 
 :lang(ja) {
@@ -151,25 +158,30 @@
 :root[data-theme='monochrome'] {
     color-scheme: dark;
 
-    --background: #0a0a0a;
-    --foreground: #f5f5f5;
-    --card: #141414;
-    --card-foreground: #f5f5f5;
-    --primary: #f5f5f5;
-    --primary-foreground: #0a0a0a;
-    --secondary: #1f1f1f;
-    --secondary-foreground: #e0e0e0;
-    --muted: #1f1f1f;
-    --muted-foreground: #a0a0a0;
-    --border: #2a2a2a;
-    --input: #1f1f1f;
-    --ring: #f5f5f5;
-    --highlight: #f5f5f5;
-    --highlight-rgb: 245, 245, 245;
+    --shell-bg: #050505;
+    --background: #111;
+    --foreground: #f5f5f7;
+    --card: #181818;
+    --card-foreground: #f5f5f7;
+    --surface-elevated: #202023;
+    --surface-hover: #26262a;
+    --primary: #1ed760;
+    --primary-foreground: #060606;
+    --secondary: #222226;
+    --secondary-foreground: #e4e4e7;
+    --muted: #1e1e22;
+    --muted-foreground: #9e9ea7;
+    --border: rgb(255 255 255 / 0.08);
+    --input: #1b1b1e;
+    --ring: #1ed760;
+    --highlight: #1ed760;
+    --highlight-rgb: 30, 215, 96;
+    --accent-text: #1ed760;
     --active-highlight: var(--highlight);
-    --explicit-badge: #f5f5f5;
+    --explicit-badge: #e4e4e7;
     --text-danger: #f87171;
     --surface-success: #059669;
+    --player-bar-bg: #161618;
 }
 
 :root[data-theme='dark'] {
@@ -352,24 +364,29 @@
 :root[data-theme='white'] {
     color-scheme: light;
 
-    --background: #f5f5f5;
-    --foreground: #1a1a1a;
-    --card: #e8e8e8;
-    --card-foreground: #1a1a1a;
-    --primary: #1a1a1a;
-    --primary-foreground: #f5f5f5;
-    --secondary: #ddd;
-    --secondary-foreground: #2a2a2a;
-    --muted: #e0e0e0;
-    --muted-foreground: #555;
-    --border: #ccc;
-    --input: #e0e0e0;
-    --ring: #1a1a1a;
-    --highlight: #1a1a1a;
-    --highlight-rgb: 26, 26, 26;
+    --shell-bg: #f1f2f4;
+    --background: #fff;
+    --foreground: #111114;
+    --card: #f4f4f6;
+    --card-foreground: #111114;
+    --surface-elevated: #ececef;
+    --surface-hover: #e4e4e8;
+    --primary: #1ed760;
+    --primary-foreground: #060606;
+    --secondary: #e8e8ec;
+    --secondary-foreground: #1e1e24;
+    --muted: #ececef;
+    --muted-foreground: #52525b;
+    --border: rgb(0 0 0 / 0.09);
+    --input: #ececef;
+    --ring: #117a37;
+    --highlight: #1ed760;
+    --highlight-rgb: 30, 215, 96;
+    --accent-text: #117a37;
     --active-highlight: var(--highlight);
-    --explicit-badge: #1a1a1a;
+    --explicit-badge: #111114;
     --text-danger: #b91c1c;
+    --player-bar-bg: rgb(246 246 248 / 0.94);
     --cover-filter: blur(50px) brightness(1.6) opacity(0.35);
 }
 
@@ -994,9 +1011,20 @@ ul {
     height: 100vh;
     height: 100dvh;
     min-height: 0;
+    background-color: var(--shell-bg, var(--background));
+    padding: 0 8px 8px;
+    gap: 8px;
     grid-template:
+        'topbar topbar' var(--topbar-height)
         'sidebar main' 1fr
-        'player player' auto / 210px 1fr;
+        'player player' auto / var(--sidebar-width) 1fr;
+}
+
+body.sidebar-collapsed .app-container {
+    grid-template:
+        'topbar topbar' var(--topbar-height)
+        'sidebar main' 1fr
+        'player player' auto / var(--sidebar-collapsed-width) 1fr;
 }
 
 /* ==========================================================================
