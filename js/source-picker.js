@@ -37,7 +37,9 @@ export async function resolveCatalogId(id, track, tracksStreamerAPI, quality) {
     const direct = catalogId(id, track);
     if (direct || !track) return direct;
     const found = await tracksStreamerAPI.resolveTrackStream(id, quality, { track }).catch(() => null);
-    const match = String(found?.sourceUrl || found?.url || '').match(/\/track\/(\d{17,20})/);
+    const match = String(found?.sourceUrl || found?.url || '').match(
+        /\/track\/(\d{17,20}|(?:newapi|fallback2?):[\w-]+)/
+    );
     return match ? match[1] : null;
 }
 

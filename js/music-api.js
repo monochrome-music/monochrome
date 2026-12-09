@@ -4,7 +4,7 @@ import { LosslessAPI } from './api.js';
 import { PodcastsAPI } from './podcasts-api.js';
 import { musicProviderSettings, contentBlockingSettings } from './storage.js';
 import { pickStream, resolveCatalogId } from './source-picker.js';
-import { TRACKS_API_BASE_URL, tracksStreamerAPI, extractTracksSuggestions } from './tracks-api.js';
+import { TRACKS_API_BASE_URL, tracksStreamerAPI, extractTracksSuggestions, isSourceId } from './tracks-api.js';
 import { DeezerRecommendations } from './deezer-recs.js';
 
 /**
@@ -257,6 +257,13 @@ export class MusicAPI {
     }
 
     async getTrackMetadata(id) {
+        if (isSourceId(id)) {
+            const cached = this.getCachedTracksTrack(id);
+            if (cached) return cached;
+            const track = await this.tracksStreamerAPI.getTrack(id).catch(() => null);
+            if (track) this.cacheTracks([track]);
+            return track;
+        }
         if (this.isTracksId(id, 'track')) {
             const cached = this.getCachedTracksTrack(id);
             if (cached) return cached;
@@ -502,6 +509,7 @@ export class MusicAPI {
         if (typeof id !== 'string') return false;
         if (id.startsWith(type ? `tracks:${type}:` : 'tracks:')) return true;
         if (id.startsWith('mono:')) return true;
+        if (isSourceId(id)) return true;
         if (/^\d{17,20}$/.test(id)) {
             // The catalog is the only provider now, so snowflake album/artist
             // IDs resolve directly. Track metadata has no catalog endpoint, so

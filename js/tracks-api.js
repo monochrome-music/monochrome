@@ -7,6 +7,10 @@ import { ensurePlaybackSession, withPlaybackSession } from './playback-session.j
  */
 
 export const TRACKS_API_BASE_URL = 'https://search-api.monochrome.st/default';
+export const CATALOG_API_BASE_URL = 'https://search-api.monochrome.st/catalog';
+
+export const isSourceId = (id) => /^(?:newapi|fallback2?):[\w-]+$/.test(String(id || ''));
+const isForeignSourceId = (id) => /^fallback2?:[\w-]+$/.test(String(id || ''));
 
 const FLAC_TAG_WINDOW_BYTES = 64 * 1024;
 
@@ -514,8 +518,9 @@ class PersistentReleaseInfoCache extends Map {
 }
 
 export class TracksStreamerAPI {
-    constructor(baseUrl = TRACKS_API_BASE_URL) {
+    constructor(baseUrl = TRACKS_API_BASE_URL, catalogUrl = CATALOG_API_BASE_URL) {
         this.baseUrl = baseUrl.replace(/\/+$/, '');
+        this.catalogUrl = catalogUrl.replace(/\/+$/, '');
         this.searchCache = new Map();
         this.trackCache = new Map();
         this.releaseCache = new Map();
@@ -562,6 +567,34 @@ export class TracksStreamerAPI {
         throw lastError || new Error(`Failed to fetch ${url}`);
     }
 
+    async fetchCatalog(path, options = {}, legacy = true) {
+        try {
+            const response = await this.fetchWithRetry(`${this.catalogUrl}${path}`, options);
+            if (response.ok || !legacy || response.status === 400) return response;
+        } catch (error) {
+            if (error.name === 'AbortError' || !legacy) throw error;
+        }
+        return this.fetchWithRetry(`${this.baseUrl}${path}`, options);
+    }
+
+    async getTrack(trackId, options = {}) {
+        const id = String(trackId || '');
+        if (!id) return null;
+        if (this.trackCache.has(id)) return this.trackCache.get(id);
+        const response = await this.fetchCatalog(
+            `/tracks/${encodeURIComponent(id)}`,
+            { signal: options.signal },
+            false
+        );
+        if (!response.ok) return null;
+        const track = normalizeTracksTrack(await response.json());
+        if (track) {
+            this.trackCache.set(id, track);
+            this.trackCache.set(String(track.id), track);
+        }
+        return track;
+    }
+
     /**
      * Unified search across tracks, releases, artists, and playlists.
      * Upstream: GET /search?q=:query
@@ -582,8 +615,9 @@ export class TracksStreamerAPI {
         }
 
         const request = (async () => {
-            const url = `${this.baseUrl}/search?q=${encodeURIComponent(cleanQuery)}`;
-            const response = await this.fetchWithRetry(url, { signal: options.signal });
+            const response = await this.fetchCatalog(`/search?q=${encodeURIComponent(cleanQuery)}`, {
+                signal: options.signal,
+            });
             if (!response.ok) {
                 throw new Error(`Search request failed with status: ${response.status}`);
             }
@@ -632,8 +666,9 @@ export class TracksStreamerAPI {
             return this.searchCache.get(cacheKey);
         }
 
-        const url = `${this.baseUrl}/search/tracks?q=${encodeURIComponent(cleanQuery)}&limit=${limit}`;
-        const response = await this.fetchWithRetry(url, { signal: options.signal });
+        const response = await this.fetchCatalog(`/search/tracks?q=${encodeURIComponent(cleanQuery)}&limit=${limit}`, {
+            signal: options.signal,
+        });
         if (!response.ok) {
             throw new Error(`Track search failed with status: ${response.status}`);
         }
@@ -672,8 +707,10 @@ export class TracksStreamerAPI {
             return this.searchCache.get(cacheKey);
         }
 
-        const url = `${this.baseUrl}/search/releases?q=${encodeURIComponent(cleanQuery)}&limit=${limit}`;
-        const response = await this.fetchWithRetry(url, { signal: options.signal });
+        const response = await this.fetchCatalog(
+            `/search/releases?q=${encodeURIComponent(cleanQuery)}&limit=${limit}`,
+            { signal: options.signal }
+        );
         if (!response.ok) {
             throw new Error(`Release search failed with status: ${response.status}`);
         }
@@ -711,8 +748,9 @@ export class TracksStreamerAPI {
             return this.searchCache.get(cacheKey);
         }
 
-        const url = `${this.baseUrl}/search/artists?q=${encodeURIComponent(cleanQuery)}&limit=${limit}`;
-        const response = await this.fetchWithRetry(url, { signal: options.signal });
+        const response = await this.fetchCatalog(`/search/artists?q=${encodeURIComponent(cleanQuery)}&limit=${limit}`, {
+            signal: options.signal,
+        });
         if (!response.ok) {
             throw new Error(`Artist search failed with status: ${response.status}`);
         }
@@ -832,14 +870,21 @@ export class TracksStreamerAPI {
             return info;
         }
 
+        if (isForeignSourceId(id)) {
+            const info = { id, label: this.releaseCache.get(id)?.label || '', copyright: '', copyrights: [] };
+            this.releaseInfoCache.set(id, info);
+            return info;
+        }
+
         const requestKey = `release-info:${id}`;
         if (this.pendingRequests.has(requestKey)) {
             return this.pendingRequests.get(requestKey);
         }
 
         const request = (async () => {
-            const url = `${this.baseUrl}/releases/${id}`;
-            const response = await this.fetchWithRetry(url, { signal: options.signal });
+            const response = await this.fetchCatalog(`/releases/${encodeURIComponent(id)}`, {
+                signal: options.signal,
+            });
             if (!response.ok) {
                 throw new Error(`Release info fetch failed with status: ${response.status}`);
             }
@@ -881,8 +926,11 @@ export class TracksStreamerAPI {
         }
 
         const request = (async () => {
-            const url = `${this.baseUrl}/releases/${id}`;
-            const response = await this.fetchWithRetry(url, { signal: options.signal });
+            const response = await this.fetchCatalog(
+                `/releases/${encodeURIComponent(id)}`,
+                { signal: options.signal },
+                !isSourceId(id)
+            );
             if (!response.ok) {
                 throw new Error(`Album fetch failed with status: ${response.status}`);
             }
@@ -946,8 +994,11 @@ export class TracksStreamerAPI {
         }
 
         const request = (async () => {
-            const url = `${this.baseUrl}/artists/${id}`;
-            const response = await this.fetchWithRetry(url, { signal: options.signal });
+            const response = await this.fetchCatalog(
+                `/artists/${encodeURIComponent(id)}`,
+                { signal: options.signal },
+                !isSourceId(id)
+            );
             if (!response.ok) {
                 throw new Error(`Artist fetch failed with status: ${response.status}`);
             }
