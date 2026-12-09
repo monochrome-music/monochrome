@@ -65,7 +65,20 @@ export default defineConfig(({ mode }) => {
         },
         optimizeDeps: {
             exclude: ['pocketbase', '@ffmpeg/ffmpeg', '@ffmpeg/util'],
-            include: ['workbox-window', '@sentry/browser', '@capacitor/haptics', 'fuse.js'],
+            include: [
+                'workbox-window',
+                '@sentry/browser',
+                '@capacitor/haptics',
+                'fuse.js',
+                // Pre-bundle everything tests pull in, so vitest doesn't reload mid-run on a cold cache.
+                '@capacitor/core',
+                '@capacitor/app',
+                '@capacitor/browser',
+                '@capgo/capacitor-media-session',
+                'hls.js',
+                'better-auth/client',
+                'client-zip',
+            ],
         },
         server: {
             fs: {
