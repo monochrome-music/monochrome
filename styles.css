@@ -1492,9 +1492,14 @@ ul {
     right: 0.25rem;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 1.5rem;
-    line-height: 1;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
     z-index: 1;
+}
+
+.search-clear-btn svg {
+    display: block;
 }
 
 body.has-page-background .search-bar input {
