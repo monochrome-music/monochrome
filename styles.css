@@ -1206,7 +1206,6 @@ ul {
     font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.25;
-
     cursor: pointer;
 }
 
@@ -2952,8 +2951,8 @@ body.multi-select-mode .track-item:hover {
     width: 6px;
     height: 6px;
     margin-left: 0.45rem;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
+    border-right: 1.5px solid currentcolor;
+    border-bottom: 1.5px solid currentcolor;
     transform: translateY(-2px) rotate(45deg);
     transition: transform 0.15s ease;
 }
@@ -3772,7 +3771,7 @@ input:checked + .slider::before {
 @property --np-fade-l {
     syntax: '<length>';
     inherits: false;
-    initial-value: 0px;
+    initial-value: 0;
 }
 
 @property --np-fade-r {
@@ -6780,7 +6779,6 @@ html.modal-open body {
     background: rgb(0 0 0 / 0.55);
     backdrop-filter: blur(6px);
     opacity: 0;
-
     transition:
         opacity 0.14s ease-in,
         display 0.14s allow-discrete,
@@ -12333,7 +12331,6 @@ img.cd {
     align-items: center;
     gap: 0.5rem;
     pointer-events: none;
-
     padding: 0 var(--nav-pad-x) 0.55rem calc(var(--nav-pad-x) + var(--nav-icon) + var(--nav-gap));
 }
 
