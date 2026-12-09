@@ -60,7 +60,7 @@ function challengeBox() {
 async function solveFramedChallenge() {
     const box = challengeBox();
     const frame = document.createElement('iframe');
-    frame.src = `${CHALLENGE_ORIGIN}/challenge.html`;
+    frame.src = `${CHALLENGE_ORIGIN}/challenge`;
     frame.title = 'Playback check';
     frame.style.cssText = 'display:block;width:300px;height:65px;border:0;background:transparent';
     box.lastElementChild.appendChild(frame);
