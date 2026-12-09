@@ -7205,7 +7205,7 @@ function filterSettings(query) {
             const labelText = label?.textContent?.toLowerCase() || '';
             const descriptionText = description?.textContent?.toLowerCase() || '';
 
-            const matches = labelText.includes(query) || descriptionText.includes(query);
+            const matches = !item.closest('.trimmed') && (labelText.includes(query) || descriptionText.includes(query));
 
             if (matches) {
                 item.style.display = '';

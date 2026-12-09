@@ -13634,3 +13634,7 @@ img.cd {
     cursor: not-allowed !important;
     transform: none;
 }
+
+#page-settings .trimmed {
+    display: none !important;
+}
