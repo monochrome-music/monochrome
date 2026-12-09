@@ -2745,10 +2745,11 @@
                     </form>
                     <div class="settings-tabs">
                         <button class="settings-tab active" data-tab="appearance">Appearance</button>
+                        <button class="settings-tab" data-tab="interface">Interface</button>
                         <button class="settings-tab" data-tab="audio">Audio</button>
                         <button class="settings-tab" data-tab="scrobbling">Scrobbling</button>
                         <button class="settings-tab" data-tab="downloads">Downloads</button>
-                        <button class="settings-tab" data-tab="system">Data</button>
+                        <button class="settings-tab" data-tab="system">System</button>
                     </div>
                     <div class="settings-tab-content active" id="settings-tab-appearance">
                         <div class="settings-list">
@@ -2828,7 +2829,7 @@
                                         <button class="btn-secondary" id="reset-custom-theme">Reset</button>
                                     </div>
                                 </div>
-                                <div class="setting-item trimmed">
+                                <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Community Themes</span>
                                         <span class="description">Browse and apply themes made by the community</span>
@@ -2837,7 +2838,7 @@
                                 </div>
                             </div>
 
-                            <div class="settings-group trimmed">
+                            <div class="settings-group">
                                 <h3 class="settings-group-title">Typography</h3>
                                 <div class="setting-item font-settings-container">
                                     <div class="info">
@@ -2963,7 +2964,7 @@
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                                <div class="setting-item trimmed">
+                                <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Waveform Seekbar</span>
                                         <span class="description"
@@ -2987,7 +2988,7 @@
                                 </div>
                             </div>
 
-                            <div class="settings-group trimmed">
+                            <div class="settings-group">
                                 <h3 class="settings-group-title">Fullscreen Player</h3>
                                 <div class="setting-item">
                                     <div class="info">
@@ -3034,7 +3035,7 @@
                                 </div>
                             </div>
 
-                            <div class="settings-group trimmed">
+                            <div class="settings-group">
                                 <h3 class="settings-group-title">Visualizer</h3>
                                 <div class="setting-item">
                                     <div class="info">
@@ -3161,7 +3162,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="settings-tab-content trimmed" id="settings-tab-interface">
+                    <div class="settings-tab-content" id="settings-tab-interface">
                         <div class="settings-list">
                             <div class="settings-group">
                                 <h3 class="settings-group-title">Home Page</h3>
@@ -3526,7 +3527,7 @@
                                         <option value="12">12 seconds</option>
                                     </select>
                                 </div>
-                                <div class="setting-item trimmed">
+                                <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Remove Silence</span>
                                         <span class="description">Skip leading and trailing silence</span>
@@ -3536,7 +3537,7 @@
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                                <div class="setting-item trimmed">
+                                <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Playback Speed</span>
                                         <span class="description">Playback rate (0.01x–100x)</span>
@@ -3570,7 +3571,7 @@
                                         </button>
                                     </div>
                                 </div>
-                                <div class="setting-item trimmed">
+                                <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Preserve Pitch</span>
                                         <span class="description">Keep the original pitch when changing speed</span>
@@ -3595,14 +3596,14 @@
                                         <option value="album">Album</option>
                                     </select>
                                 </div>
-                                <div class="setting-item trimmed">
+                                <div class="setting-item">
                                     <div class="info">
                                         <span class="label">ReplayGain Pre-Amp</span>
                                         <span class="description">Extra gain in dB</span>
                                     </div>
                                     <input type="number" id="replay-gain-preamp" value="3" step="0.5" />
                                 </div>
-                                <div class="setting-item trimmed">
+                                <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Exponential Volume</span>
                                         <span class="description">Finer control at low volume</span>
@@ -3612,7 +3613,7 @@
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                                <div class="setting-item trimmed">
+                                <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Mono Audio</span>
                                         <span class="description">Combine left and right channels</span>
@@ -3624,7 +3625,7 @@
                                 </div>
                             </div>
 
-                            <div class="settings-group trimmed">
+                            <div class="settings-group">
                                 <h3 class="settings-group-title">Spatial Audio</h3>
                                 <div class="setting-item">
                                     <div class="info">
@@ -4678,7 +4679,7 @@
                     </div>
                     <div class="settings-tab-content" id="settings-tab-scrobbling">
                         <div class="settings-list">
-                            <div class="settings-group trimmed">
+                            <div class="settings-group">
                                 <h3 class="settings-group-title">General</h3>
                                 <div class="setting-item">
                                     <div class="info">
@@ -4706,7 +4707,7 @@
                                 </div>
                             </div>
 
-                            <div class="settings-group trimmed">
+                            <div class="settings-group">
                                 <h3 class="settings-group-title">Sonosphere</h3>
                                 <div class="setting-item">
                                     <div class="info">
@@ -4827,11 +4828,7 @@
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                                <div
-                                    class="setting-item trimmed"
-                                    id="lastfm-custom-creds-toggle-setting"
-                                    style="display: none"
-                                >
+                                <div class="setting-item" id="lastfm-custom-creds-toggle-setting" style="display: none">
                                     <div class="info">
                                         <span class="label">Use Custom API Credentials</span>
                                         <span class="description">Use your own Last.fm API key and secret</span>
@@ -4841,11 +4838,7 @@
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                                <div
-                                    class="setting-item trimmed"
-                                    id="lastfm-custom-creds-setting"
-                                    style="display: none"
-                                >
+                                <div class="setting-item" id="lastfm-custom-creds-setting" style="display: none">
                                     <div class="info">
                                         <span class="label">Custom API Credentials</span>
                                         <span class="description">Reconnect after saving</span>
@@ -4877,7 +4870,7 @@
                                 </div>
                             </div>
 
-                            <div class="settings-group trimmed">
+                            <div class="settings-group">
                                 <h3 class="settings-group-title">Libre.fm</h3>
                                 <div class="setting-item">
                                     <div class="info">
@@ -4938,11 +4931,7 @@
                                         class="template-input"
                                     />
                                 </div>
-                                <div
-                                    class="setting-item trimmed"
-                                    id="listenbrainz-custom-url-setting"
-                                    style="display: none"
-                                >
+                                <div class="setting-item" id="listenbrainz-custom-url-setting" style="display: none">
                                     <div class="info">
                                         <span class="label">Custom API URL</span>
                                         <span class="description">Optional; leave empty for the official server</span>
@@ -4954,7 +4943,7 @@
                                         class="template-input"
                                     />
                                 </div>
-                                <div class="setting-item trimmed" id="listenbrainz-love-setting" style="display: none">
+                                <div class="setting-item" id="listenbrainz-love-setting" style="display: none">
                                     <div class="info">
                                         <span class="label">Love on Like</span>
                                         <span class="description">Love tracks on ListenBrainz when you like them</span>
@@ -4966,7 +4955,7 @@
                                 </div>
                             </div>
 
-                            <div class="settings-group trimmed">
+                            <div class="settings-group">
                                 <h3 class="settings-group-title">Maloja</h3>
                                 <div class="setting-item">
                                     <div class="info">
@@ -5045,7 +5034,7 @@
                                 </div>
                             </div>
 
-                            <div class="settings-group trimmed">
+                            <div class="settings-group">
                                 <h3 class="settings-group-title">Bulk Downloads</h3>
                                 <div class="setting-item">
                                     <div class="info">
@@ -5088,7 +5077,7 @@
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                                <div class="setting-item">
+                                <div class="setting-item trimmed">
                                     <div class="info">
                                         <span class="label">Force ZIP as Blob</span>
                                         <span class="description">Build ZIPs in memory; use if streaming fails</span>
@@ -5100,7 +5089,7 @@
                                 </div>
                             </div>
 
-                            <div class="settings-group trimmed">
+                            <div class="settings-group">
                                 <h3 class="settings-group-title">File Naming</h3>
                                 <div class="setting-item">
                                     <div class="info">
@@ -5143,7 +5132,7 @@
                                 </div>
                             </div>
 
-                            <div class="settings-group trimmed">
+                            <div class="settings-group">
                                 <h3 class="settings-group-title">Metadata &amp; Extras</h3>
                                 <div class="setting-item">
                                     <div class="info">
@@ -5179,7 +5168,7 @@
                                 </div>
                             </div>
 
-                            <div class="settings-group trimmed">
+                            <div class="settings-group">
                                 <h3 class="settings-group-title">Playlist Files</h3>
                                 <div class="setting-item">
                                     <div class="info">
@@ -5201,7 +5190,7 @@
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                                <div class="setting-item">
+                                <div class="setting-item trimmed">
                                     <div class="info">
                                         <span class="label">Generate CUE</span>
                                         <span class="description">Include a CUE sheet</span>
@@ -5211,7 +5200,7 @@
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                                <div class="setting-item">
+                                <div class="setting-item trimmed">
                                     <div class="info">
                                         <span class="label">Generate NFO</span>
                                         <span class="description">Include an NFO file for media centers</span>
@@ -5221,7 +5210,7 @@
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                                <div class="setting-item">
+                                <div class="setting-item trimmed">
                                     <div class="info">
                                         <span class="label">Generate JSON</span>
                                         <span class="description">Include a JSON file with full metadata</span>
@@ -5302,14 +5291,14 @@
                         <div class="settings-list">
                             <div class="settings-group">
                                 <h3 class="settings-group-title">General</h3>
-                                <div class="setting-item trimmed">
+                                <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Keyboard Shortcuts</span>
                                         <span class="description">View and customize keyboard shortcuts</span>
                                     </div>
                                     <button id="customize-shortcuts-btn" class="btn-secondary">Customize</button>
                                 </div>
-                                <div class="setting-item trimmed">
+                                <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Auto-Update App</span>
                                         <span class="description"
@@ -5355,7 +5344,7 @@
                                         />
                                     </div>
                                 </div>
-                                <div class="setting-item trimmed">
+                                <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Settings Backup</span>
                                         <span class="description">Export or import all app settings as JSON</span>
@@ -5371,7 +5360,7 @@
                                         />
                                     </div>
                                 </div>
-                                <div class="setting-item trimmed">
+                                <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Cache</span>
                                         <span class="description" id="cache-info"
