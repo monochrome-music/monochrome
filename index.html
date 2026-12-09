@@ -146,8 +146,8 @@
                 }
             })();
         </script>
-      <script type="module" crossorigin src="./assets/index-BDelYsD4.js"></script>
-      <link rel="stylesheet" crossorigin href="./assets/index-8TD3xUSM.css">
+      <script type="module" crossorigin src="./assets/index-BPqw4FbQ.js"></script>
+      <link rel="stylesheet" crossorigin href="./assets/index-Dqwo2lxX.css">
     </head>
 
     <body>
@@ -4235,7 +4235,6 @@
                                         >
                                     </div>
                                     <select id="streaming-quality-setting">
-                                        <option value="auto">Auto (Adaptive)</option>
                                         <option value="LOSSLESS">Lossless</option>
                                         <option value="HIGH">High</option>
                                         <option value="LOW">Low</option>
@@ -4434,8 +4433,7 @@
                                     <div class="info">
                                         <span class="label">Binaural / Spatial DSP</span>
                                         <span class="description"
-                                            >Multichannel HRTF rendering for Atmos &amp; 3D Audio, crossfeed for
-                                            stereo</span
+                                            >Multichannel HRTF rendering for 3D Audio, crossfeed for stereo</span
                                         >
                                     </div>
                                     <label class="toggle-switch">
@@ -4447,19 +4445,6 @@
                                 <div class="binaural-dsp-container" id="binaural-dsp-container" style="display: none">
                                     <div class="binaural-status" id="binaural-status">
                                         <span class="binaural-mode-label">Mode: Stereo</span>
-                                    </div>
-
-                                    <div class="binaural-sub-setting">
-                                        <div class="info">
-                                            <span class="label">Auto-enable for Spatial Audio</span>
-                                            <span class="description"
-                                                >Automatically activate when Atmos or 3D content is detected</span
-                                            >
-                                        </div>
-                                        <label class="toggle-switch">
-                                            <input type="checkbox" id="binaural-auto-spatial-toggle" checked />
-                                            <span class="slider"></span>
-                                        </label>
                                     </div>
 
                                     <div class="binaural-sub-setting">
@@ -5509,23 +5494,10 @@
                                             >
                                         </div>
                                         <select id="download-quality-setting">
-                                            <option value="DOLBY_ATMOS_EAC3_HIGH">Dolby Atmos — E-AC-3 High</option>
-                                            <option value="DOLBY_ATMOS_EAC3_LOW">Dolby Atmos — E-AC-3 Low</option>
-                                            <option value="DOLBY_ATMOS_AC4_HIGH">Dolby Atmos — AC-4 High</option>
-                                            <option value="DOLBY_ATMOS_AC4_LOW">Dolby Atmos — AC-4 Low</option>
-                                            <option value="HI_RES_LOSSLESS">Hi-Res Lossless (24-bit)</option>
-                                            <option value="LOSSLESS">Lossless (16-bit)</option>
+                                            <option value="LOSSLESS">Lossless</option>
                                             <option value="HIGH">High</option>
                                             <option value="LOW">Low</option>
                                         </select>
-                                    </div>
-                                    <div class="setting-item" id="hi-res-download-warning" style="display: none">
-                                        <div class="info setting-details">
-                                            <span class="description">
-                                                24-bit downloads may crash the browser on some devices, or be missing
-                                                metadata.
-                                            </span>
-                                        </div>
                                     </div>
                                 </div>
                                 <div class="setting-item">
