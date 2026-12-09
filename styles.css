@@ -13627,3 +13627,10 @@ img.cd {
 .party-chat-messages > .chat-msg:first-child {
     margin-top: auto;
 }
+
+.auth-unavailable,
+.auth-unavailable:hover {
+    opacity: 0.4;
+    cursor: not-allowed !important;
+    transform: none;
+}

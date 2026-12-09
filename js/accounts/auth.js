@@ -436,6 +436,20 @@ export class AuthManager {
 
         if (!connectBtn) return;
 
+        const setUnavailable = (btn, label, off) => {
+            if (!btn) return;
+            btn.disabled = off;
+            btn.classList.toggle('auth-unavailable', off);
+            if (off) {
+                btn.textContent = `${label} (temporarily unavailable)`;
+                btn.title = 'Temporarily unavailable';
+                btn.onclick = null;
+            } else {
+                btn.removeAttribute('title');
+            }
+        };
+        setUnavailable(connectBtn, '', false);
+
         if (window.__AUTH_GATE__) {
             connectBtn.textContent = 'Sign Out';
             connectBtn.classList.add('danger');
@@ -482,15 +496,14 @@ export class AuthManager {
             if (discordBtn) discordBtn.style.display = 'none';
             if (statusText) statusText.textContent = `Signed in as ${user.email}`;
         } else {
-            connectBtn.textContent = 'Connect with Google';
             connectBtn.classList.remove('danger');
-            connectBtn.onclick = () => this.signInWithGoogle();
+            setUnavailable(connectBtn, 'Connect with Google', true);
 
             if (clearDataBtn) clearDataBtn.style.display = 'none';
             if (emailToggleBtn) emailToggleBtn.style.display = 'inline-block';
             if (githubBtn) {
                 githubBtn.style.display = 'inline-block';
-                githubBtn.onclick = () => this.signInWithGitHub();
+                setUnavailable(githubBtn, 'Connect with GitHub', true);
             }
             if (discordBtn) {
                 discordBtn.style.display = 'inline-block';

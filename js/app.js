@@ -2651,8 +2651,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <span style="font-size:0.75rem;color:var(--muted-foreground);padding:0.25rem 0.5rem">Connect with</span>
                     <div style="display:flex;width:100%;justify-content:space-evenly;padding:0.25rem 0.5rem;align-items:center">
                         <button id="header-discord-auth" title="Discord" style="${iconBtnStyle}">${discordSvg}</button>
-                        <button id="header-google-auth" title="Google" style="${iconBtnStyle}">${googleSvg}</button>
-                        <button id="header-github-auth" title="GitHub" style="${iconBtnStyle}">${githubSvg}</button>
+                        <button id="header-google-auth" class="auth-unavailable" title="Google: temporarily unavailable" disabled style="${iconBtnStyle}">${googleSvg}</button>
+                        <button id="header-github-auth" class="auth-unavailable" title="GitHub: temporarily unavailable" disabled style="${iconBtnStyle}">${githubSvg}</button>
                     </div>
                     <hr style="border:none;border-top:1px solid var(--border);margin:0.25rem 0">
                     <button class="btn-secondary" id="header-email-auth">Connect with Email</button>
@@ -2664,6 +2664,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     svg.style.display = 'block';
                     svg.style.filter = 'brightness(0) invert(1)';
                     svg.style.transition = 'filter 0.15s';
+                    if (btn.disabled) continue;
                     btn.addEventListener('mouseenter', () => {
                         svg.style.filter = 'brightness(0) invert(0.5)';
                     });
@@ -2672,8 +2673,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                     });
                 }
 
-                document.getElementById('header-google-auth').onclick = () => authManager.signInWithGoogle();
-                document.getElementById('header-github-auth').onclick = () => authManager.signInWithGitHub();
                 document.getElementById('header-discord-auth').onclick = () => authManager.signInWithDiscord();
                 document.getElementById('header-email-auth').onclick = () => {
                     document.getElementById('email-auth-modal').classList.add('active');
