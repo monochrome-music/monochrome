@@ -20,7 +20,7 @@ import { isCustomFormat } from './ffmpegFormats.ts';
 import { DownloadProgress } from './progressEvents.js';
 import { resolveDownloadTotalBytes } from './downloadProgressUtils.js';
 import { readableStreamIterator } from './readableStreamIterator.js';
-import { tracksStreamerAPI } from './tracks-api.js';
+import { isSourceId, tracksStreamerAPI } from './tracks-api.js';
 import {
     TrackAlbum,
     EnrichedAlbum,
@@ -1779,7 +1779,7 @@ export class LosslessAPI {
 
         const id = input?.id || input;
         const inputTrack = typeof input === 'object' ? input : null;
-        const metadataTrack = id ? await this.getTrackMetadata(id).catch(() => null) : null;
+        const metadataTrack = id && !isSourceId(id) ? await this.getTrackMetadata(id).catch(() => null) : null;
         const track = metadataTrack
             ? this.prepareTrack({ ...(inputTrack || {}), ...metadataTrack })
             : inputTrack?.isrc || inputTrack?.title
@@ -1859,6 +1859,7 @@ export class LosslessAPI {
 
         if (
             track.album?.id &&
+            !isSourceId(track.album.id) &&
             (track.album?.totalDiscs == null || track.album?.numberOfTracksOnDisc == null || !track.album?.cover)
         ) {
             try {

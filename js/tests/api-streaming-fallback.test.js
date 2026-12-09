@@ -68,6 +68,7 @@ const { resolveTrackStreamMock, directStreamMock, pickStreamMock } = vi.hoisted(
 }));
 
 vi.mock('../tracks-api.js', () => ({
+    isSourceId: (id) => /^(?:newapi|fallback2?|x):[\w-]+$/.test(String(id || '')),
     tracksStreamerAPI: {
         resolveTrackStream: resolveTrackStreamMock,
         getStreamUrl: directStreamMock,

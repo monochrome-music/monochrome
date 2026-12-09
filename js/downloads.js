@@ -689,6 +689,7 @@ async function startBulkDownload({
         completeBulkDownload(notification, true, null, {
             failedTracks: stats?.failed || 0,
             totalTracks: stats?.total || 0,
+            firstError: stats?.firstError,
         });
 
         if (modernSettings.bulkDownloadMethod === BulkDownloadMethod.LocalMedia) {
@@ -947,6 +948,7 @@ export async function downloadDiscography(artist, selectedReleases, api, quality
         completeBulkDownload(notification, true, null, {
             failedTracks: stats.failed,
             totalTracks: stats.total,
+            firstError: stats.firstError,
         });
     } catch (error) {
         if (error?.name === 'AbortError' || signal.aborted) {
@@ -1045,7 +1047,12 @@ function updateBulkDownloadProgress(notifEl, current, total, currentItem, progre
     statusEl.textContent = `${Math.floor(current + 1)}/${total} - ${currentItem}`;
 }
 
-function completeBulkDownload(notifEl, success = true, message = null, { failedTracks = 0, totalTracks = 0 } = {}) {
+function completeBulkDownload(
+    notifEl,
+    success = true,
+    message = null,
+    { failedTracks = 0, totalTracks = 0, firstError = null } = {}
+) {
     const progressFill = notifEl.querySelector('.download-progress-fill');
     const statusEl = notifEl.querySelector('.download-status');
     const dismissBtn = notifEl.querySelector('.download-cancel');
@@ -1057,7 +1064,7 @@ function completeBulkDownload(notifEl, success = true, message = null, { failedT
         const succeeded = Math.max(0, totalTracks - failedTracks);
         progressFill.style.width = '100%';
         progressFill.style.background = '#f59e0b';
-        statusEl.textContent = `warning: ${succeeded}/${totalTracks} downloaded - ${failedTracks} failed`;
+        statusEl.textContent = `warning: ${succeeded}/${totalTracks} downloaded - ${failedTracks} failed${firstError ? ` (${firstError})` : ''}`;
         statusEl.style.color = '#f59e0b';
     } else if (success) {
         progressFill.style.width = '100%';
