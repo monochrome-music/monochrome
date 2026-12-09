@@ -37,8 +37,11 @@ export const STRICT_QUALITY_UNAVAILABLE_CODE = 'STRICT_QUALITY_UNAVAILABLE';
 export { resolveDownloadTotalBytes };
 
 export class LosslessAPI {
-    constructor(settings) {
+    constructor(settings, deps = {}) {
         this.settings = settings;
+        this.sourcePicker = deps.sourcePicker || { pickStream, resolveCatalogId };
+        this.playbackSession = deps.playbackSession || { ensurePlaybackSession, withPlaybackSession };
+        this.tracksAPI = deps.tracksStreamerAPI || tracksStreamerAPI;
         this.cache = new APICache({
             maxSize: 200,
             ttl: 1000 * 60 * 30,
@@ -1730,11 +1733,11 @@ export class LosslessAPI {
         // The backend picks the source; `options.exclude` lists sources that already failed here.
         const exclude = options?.exclude || [];
 
-        if (!devModeSettings.isEnabled()) await ensurePlaybackSession();
+        if (!devModeSettings.isEnabled()) await this.playbackSession.ensurePlaybackSession();
 
         if (!exclude.length && this.streamCache.has(cacheKey)) {
             const cached = this.streamCache.get(cacheKey);
-            return cached?.url ? { ...cached, url: withPlaybackSession(cached.url) } : cached;
+            return cached?.url ? { ...cached, url: this.playbackSession.withPlaybackSession(cached.url) } : cached;
         }
 
         if (devModeSettings.isEnabled()) {
@@ -1764,11 +1767,11 @@ export class LosslessAPI {
         }
 
         const track = options?.track || (id ? await this.getTrackMetadata(id).catch(() => null) : null);
-        const cid = await resolveCatalogId(id, track, tracksStreamerAPI, quality);
+        const cid = await this.sourcePicker.resolveCatalogId(id, track, this.tracksAPI, quality);
         if (!cid) throw new Error(`Could not resolve stream URL for track ID: ${id}`);
 
         try {
-            const picked = await pickStream(cid, quality, { track, exclude });
+            const picked = await this.sourcePicker.pickStream(cid, quality, { track, exclude });
             if (picked) {
                 if (!exclude.length) this.streamCache.set(cacheKey, picked);
                 return picked;
@@ -1776,7 +1779,7 @@ export class LosslessAPI {
         } catch (err) {
             console.warn('[source-picker] unavailable, using default source:', err);
             if (!exclude.length && /^\d{17,20}$/.test(cid)) {
-                const direct = tracksStreamerAPI.getStreamUrl(cid, quality, { track });
+                const direct = this.tracksAPI.getStreamUrl(cid, quality, { track });
                 if (direct?.url) return { ...direct, provider: 'default', source: 'default' };
             }
         }

@@ -7,7 +7,19 @@ import { defineConfig } from 'eslint/config';
 
 export default defineConfig(
     {
-        ignores: ['**/dist/**', '**/node_modules/**', '**/legacy/**', '**/bin/**', '**/www/**', '**/public/lib/**'],
+        ignores: [
+            '**/dist/**',
+            '**/dev-dist/**',
+            '**/node_modules/**',
+            '**/legacy/**',
+            '**/bin/**',
+            '**/www/**',
+            '**/public/lib/**',
+            '**/.cache/**',
+            '**/.agent-local/**',
+            '**/.venv/**',
+            '**/__screenshots__/**',
+        ],
     },
     js.configs.recommended,
     prettierConfig,
@@ -50,7 +62,7 @@ export default defineConfig(
         },
     },
     {
-        files: ['**/*.js'],
+        files: ['**/*.js', '**/*.mjs'],
         rules: {
             '@typescript-eslint/no-unsafe-assignment': 'off',
             '@typescript-eslint/no-unsafe-call': 'off',

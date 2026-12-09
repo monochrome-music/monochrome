@@ -1,14 +1,9 @@
 //router.js
 import { getTrackArtists } from './utils.js';
 import { loadProfile } from './profile.js';
+import { navigate } from './navigation.js';
 
-export function navigate(path) {
-    if (path === window.location.pathname) {
-        return;
-    }
-    window.history.pushState({}, '', path);
-    window.dispatchEvent(new PopStateEvent('popstate'));
-}
+export { navigate };
 
 export function createRouter(ui) {
     const router = async () => {

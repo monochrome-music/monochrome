@@ -493,28 +493,26 @@ class AudioContextManager {
                 this.audioContext = new AudioContext();
             }
 
-            if (true) {
-                if (!this.sources.has(audioElement)) {
-                    const src = this.audioContext.createMediaElementSource(audioElement);
-                    this.sources.set(audioElement, src);
-                }
-                this.source = this.sources.get(audioElement);
-
-                try {
-                    this.audioContext.destination.channelCount = Math.min(
-                        this.audioContext.destination.maxChannelCount,
-                        8
-                    );
-                    this.audioContext.destination.channelCountMode = 'explicit';
-                    // 'speakers' up-mixes mono sources to both ears; stereo and 5.1 map 1:1.
-                    this.audioContext.destination.channelInterpretation = 'speakers';
-                } catch {
-                    // Some browsers may not support changing destination channel count
-                }
-
-                this.binauralDsp = new BinauralDSP(this.audioContext);
-                void this._loadBinauralSettings();
+            if (!this.sources.has(audioElement)) {
+                const src = this.audioContext.createMediaElementSource(audioElement);
+                this.sources.set(audioElement, src);
             }
+            this.source = this.sources.get(audioElement);
+
+            try {
+                this.audioContext.destination.channelCount = Math.min(
+                    this.audioContext.destination.maxChannelCount,
+                    8
+                );
+                this.audioContext.destination.channelCountMode = 'explicit';
+                // 'speakers' up-mixes mono sources to both ears; stereo and 5.1 map 1:1.
+                this.audioContext.destination.channelInterpretation = 'speakers';
+            } catch {
+                // Some browsers may not support changing destination channel count
+            }
+
+            this.binauralDsp = new BinauralDSP(this.audioContext);
+            void this._loadBinauralSettings();
 
             this.analyser = this.audioContext.createAnalyser();
             this.analyser.fftSize = 1024;
@@ -564,31 +562,27 @@ class AudioContextManager {
         }
         if (this.audio === audioElement) return;
 
-        if (true) {
-            try {
-                if (this.source) {
-                    try {
-                        this.source.disconnect();
-                    } catch {
-                        // node may already be disconnected
-                    }
+        try {
+            if (this.source) {
+                try {
+                    this.source.disconnect();
+                } catch {
+                    // node may already be disconnected
                 }
-
-                this.audio = audioElement;
-
-                if (!this.sources.has(audioElement)) {
-                    this.sources.set(audioElement, this.audioContext.createMediaElementSource(audioElement));
-                }
-                this.source = this.sources.get(audioElement);
-
-                if (this.isInitialized) {
-                    this._connectGraph();
-                }
-            } catch (e) {
-                console.warn('changeSource failed:', e);
             }
-        } else {
+
             this.audio = audioElement;
+
+            if (!this.sources.has(audioElement)) {
+                this.sources.set(audioElement, this.audioContext.createMediaElementSource(audioElement));
+            }
+            this.source = this.sources.get(audioElement);
+
+            if (this.isInitialized) {
+                this._connectGraph();
+            }
+        } catch (e) {
+            console.warn('changeSource failed:', e);
         }
     }
 

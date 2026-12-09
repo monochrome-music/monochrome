@@ -3,6 +3,7 @@ import { getTrackTitle, getTrackArtists, buildTrackFilename, escapeHtml } from '
 import { SVG_CLOSE, SVG_MINUS, SVG_PLUS, SVG_RESET, SVG_LANGUAGES, SVG_ELLIPSIS, SVG_SPEECH } from './icons.js';
 import { sidePanelManager } from './side-panel.js';
 import { disableBlurEffectsSettings } from './storage.js';
+import { showToast } from './ui/components/index.js';
 
 function applyBlurEffectsPreferenceToLyrics() {
     // am-lyrics renders its blur styles inside a shadow root.
@@ -19,7 +20,7 @@ const loadAmLyrics = () => {
     if (images.length === 0) {
         import('@uimaxbai/am-lyrics/am-lyrics.js').catch(console.error);
     } else {
-        Promise.all(
+        void Promise.all(
             images.map(
                 (img) =>
                     new Promise((res) => {
@@ -193,7 +194,7 @@ export class LyricsManager {
 
             // Also patch fetch just in case
             if (!window._originalFetch) {
-                window._originalFetch = window.fetch;
+                window._originalFetch = window.fetch.bind(window);
                 window.fetch = async (url, options) => {
                     const urlStr = url instanceof URL ? url.toString() : url.url;
                     if (urlStr.includes('/dict/') && urlStr.includes('.dat.gz')) {
@@ -423,7 +424,7 @@ export class LyricsManager {
     getLRC(lyricsData, track) {
         const lrcContent = this.generateLRCContent(lyricsData, track);
         if (!lrcContent) {
-            alert('No synced lyrics available for this track');
+            showToast('No synced lyrics available for this track', 'info');
             return;
         }
 
@@ -434,6 +435,7 @@ export class LyricsManager {
 
     downloadLRC(lyricsData, track) {
         const blob = this.getLRC(lyricsData, track);
+        if (!blob) return;
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -513,7 +515,7 @@ export class LyricsManager {
     downloadTTML(lyricsData, track) {
         const blob = this.getTTML(lyricsData, track);
         if (!blob) {
-            alert('No synced lyrics available for this track');
+            showToast('No synced lyrics available for this track', 'info');
             return;
         }
         const url = URL.createObjectURL(blob);
@@ -725,23 +727,23 @@ export function openLyricsPanel(track, audioPlayer, lyricsManager, forceOpen = f
         const asian = trackHasAsianText(track);
 
         container.innerHTML = `
-            <button type="button" class="btn-icon lyrics-ctl" data-ctl="romanize" title="Romanization" aria-pressed="false">
+            <button type="button" class="btn-icon lyrics-ctl" data-ctl="romanize" aria-label="Romanization" data-tooltip="Romanization" aria-pressed="false">
                 ${SVG_SPEECH(18)}
             </button>
-            <button type="button" class="btn-icon lyrics-ctl" data-ctl="translate" title="Translate to English" aria-pressed="false">
+            <button type="button" class="btn-icon lyrics-ctl" data-ctl="translate" aria-label="Translate to English" data-tooltip="Translate to English" aria-pressed="false">
                 ${SVG_LANGUAGES(18)}
             </button>
             <div class="lyrics-more">
-                <button type="button" class="btn-icon lyrics-ctl" data-ctl="more" title="More" aria-haspopup="menu" aria-expanded="false">
+                <button type="button" class="btn-icon lyrics-ctl" data-ctl="more" aria-label="More lyrics options" data-tooltip="More" aria-haspopup="menu" aria-expanded="false">
                     ${SVG_ELLIPSIS(18)}
                 </button>
                 <div class="lyrics-menu" role="menu" hidden>
                     <div class="lyrics-menu-label">Sync offset</div>
                     <div class="lyrics-menu-offset">
-                        <button type="button" class="btn-icon" data-ctl="offset-minus" title="Lyrics earlier (−0.5s)">${SVG_MINUS(16)}</button>
+                        <button type="button" class="btn-icon" data-ctl="offset-minus" aria-label="Lyrics earlier (-0.5s)" data-tooltip="Lyrics earlier (−0.5s)">${SVG_MINUS(16)}</button>
                         <span class="lyrics-timing-display" id="lyrics-timing-display"></span>
-                        <button type="button" class="btn-icon" data-ctl="offset-plus" title="Lyrics later (+0.5s)">${SVG_PLUS(16)}</button>
-                        <button type="button" class="btn-icon" data-ctl="offset-reset" title="Reset offset">${SVG_RESET(14)}</button>
+                        <button type="button" class="btn-icon" data-ctl="offset-plus" aria-label="Lyrics later (+0.5s)" data-tooltip="Lyrics later (+0.5s)">${SVG_PLUS(16)}</button>
+                        <button type="button" class="btn-icon" data-ctl="offset-reset" aria-label="Reset offset" data-tooltip="Reset offset">${SVG_RESET(14)}</button>
                     </div>
                     ${
                         asian
@@ -758,7 +760,7 @@ export function openLyricsPanel(track, audioPlayer, lyricsManager, forceOpen = f
                     </div>
                 </div>
             </div>
-            <button id="close-side-panel-btn" class="btn-icon" title="Close">
+            <button id="close-side-panel-btn" class="btn-icon" aria-label="Close lyrics" data-tooltip="Close">
                 ${SVG_CLOSE(20)}
             </button>
         `;

@@ -1,10 +1,9 @@
 // js/accounts/auth.js
 import { AUTH_BASE_URL, authClient } from './config.js';
+import { showToast } from '../ui/components/index.js';
 
 const LEGACY_AUTH_TOKEN_KEY = 'monochrome-auth-token';
 const NATIVE_OAUTH_HANDLED_URLS_KEY = 'monochrome-native-oauth-handled-urls';
-const NATIVE_OAUTH_SCHEME = 'monochrome';
-const NATIVE_OAUTH_HOST = 'auth-callback';
 let authToken = localStorage.getItem(LEGACY_AUTH_TOKEN_KEY) || '';
 
 function normalizeUser(user) {
@@ -217,7 +216,7 @@ export class AuthManager {
         const nativeOAuthError = getNativeOAuthError(params);
         if (nativeOAuthError) {
             console.error('Native OAuth failed:', nativeOAuthError);
-            alert(`Login failed: ${nativeOAuthError}`);
+            showToast(`Sign in failed: ${nativeOAuthError}`, 'error');
             return true;
         }
 
@@ -262,7 +261,7 @@ export class AuthManager {
         });
 
         const launchEvent = await App.getLaunchUrl?.();
-        if (launchEvent?.url) this.handleNativeOAuthCallback(launchEvent.url);
+        if (launchEvent?.url) void this.handleNativeOAuthCallback(launchEvent.url);
     }
 
     async handleNativeOAuthCallback(url) {
@@ -326,7 +325,7 @@ export class AuthManager {
             });
         } catch (error) {
             console.error('Login failed:', error);
-            alert(`Login failed: ${error.message}`);
+            showToast(`Sign in failed: ${error.message}`, 'error');
         }
     }
 
@@ -352,7 +351,7 @@ export class AuthManager {
             return this.user;
         } catch (error) {
             console.error('Email Login failed:', error);
-            alert(`Login failed: ${error.message}`);
+            showToast(`Sign in failed: ${error.message}`, 'error');
             throw error;
         }
     }
@@ -373,7 +372,7 @@ export class AuthManager {
             return this.user;
         } catch (error) {
             console.error('Sign Up failed:', error);
-            alert(`Sign Up failed: ${error.message}`);
+            showToast(`Sign up failed: ${error.message}`, 'error');
             throw error;
         }
     }
@@ -385,10 +384,10 @@ export class AuthManager {
                 redirectTo: window.location.origin + '/reset-password',
             });
             if (error) throw new Error(error.message);
-            alert(`Password reset email sent to ${email}`);
+            showToast(`Password reset email sent to ${email}`, 'success');
         } catch (error) {
             console.error('Password reset failed:', error);
-            alert(`Failed to send reset email: ${error.message}`);
+            showToast(`Failed to send reset email: ${error.message}`, 'error');
             throw error;
         }
     }

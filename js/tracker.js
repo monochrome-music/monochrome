@@ -1,8 +1,9 @@
 //js/tracker.js
 import { escapeHtml, trackDataStore, formatTime } from './utils.js';
-import { navigate } from './router.js';
+import { navigate } from './navigation.js';
 import { SVG_MENU, SVG_PLAY, SVG_HEART } from './icons.js';
 import { Player } from './player.js';
+import { showToast } from './ui/components/index.js';
 
 let artistsData = [];
 
@@ -255,7 +256,7 @@ function createTrackerTrackItemHTML(track, index) {
     const actionsHTML = isUnavailable
         ? ''
         : `
-        <button class="track-menu-btn" type="button" title="More options">
+        <button class="track-menu-btn" type="button" aria-label="More options" data-tooltip="More options">
             ${SVG_MENU(20)}
         </button>
     `;
@@ -263,7 +264,7 @@ function createTrackerTrackItemHTML(track, index) {
     return `
         <div class="track-item ${isUnavailable ? 'unavailable' : ''}" 
              data-track-id="${track.id}"
-             ${isUnavailable ? 'title="This track is currently unavailable"' : ''}>
+             ${isUnavailable ? 'data-tooltip="This track is currently unavailable"' : ''}>
             ${trackNumberHTML}
             <div class="track-item-info">
                 <div class="track-item-details">
@@ -319,10 +320,10 @@ function renderTrackerTracks(container, tracks) {
 // Create project card HTML - EXACTLY like album cards
 export function createProjectCardHTML(era, _artist, sheetId, trackCount) {
     const playBtnHTML = `
-        <button class="play-btn card-play-btn" data-action="play-card" data-type="tracker-project" data-id="${encodeURIComponent(era.name)}" title="Play">
+        <button class="play-btn card-play-btn" data-action="play-card" data-type="tracker-project" data-id="${encodeURIComponent(era.name)}" aria-label="Play" data-tooltip="Play">
             ${SVG_PLAY(20)}
         </button>
-        <button class="card-menu-btn" data-action="card-menu" data-type="tracker-project" data-id="${encodeURIComponent(era.name)}" title="Menu">
+        <button class="card-menu-btn" data-action="card-menu" data-type="tracker-project" data-id="${encodeURIComponent(era.name)}" aria-label="Menu" data-tooltip="Menu">
             ${SVG_MENU(20)}
         </button>
     `;
@@ -335,7 +336,7 @@ export function createProjectCardHTML(era, _artist, sheetId, trackCount) {
                      class="card-image"
                      loading="lazy"
                      onerror="this.src='/images/monochrome_logo.svg'">
-                <button class="like-btn card-like-btn" data-action="toggle-like" data-type="tracker-project" title="Add to Liked">
+                <button class="like-btn card-like-btn" data-action="toggle-like" data-type="tracker-project" aria-label="Add to liked" data-tooltip="Add to liked">
                     ${SVG_HEART(20)}
                 </button>
                 ${playBtnHTML}
@@ -410,7 +411,7 @@ export async function renderTrackerArtistPage(sheetId, container) {
     // Set up download button
     if (downloadBtn) {
         downloadBtn.onclick = () => {
-            alert('Bulk download coming soon! You can download individual tracks from the project pages.');
+            showToast('Bulk download is not available yet. Download individual tracks from project pages.', 'info');
         };
     }
 
@@ -423,7 +424,8 @@ export async function renderTrackerArtistPage(sheetId, container) {
         searchContainer.innerHTML = `
             <input type="text" 
                    id="unreleased-search-input" 
-                   placeholder="Search all unreleased songs..." 
+                   aria-label="Search unreleased songs"
+                   placeholder="Search all unreleased songs…" 
                    style="width: 100%; 
                           padding: 0.75rem 1rem; 
                           border-radius: var(--radius); 
@@ -632,7 +634,7 @@ export async function renderTrackerProjectPage(sheetId, projectName, container, 
     if (downloadBtn) {
         downloadBtn.innerHTML = `<span>Download</span>`;
         downloadBtn.onclick = () => {
-            alert('Project download coming soon! You can download individual tracks from the menu.');
+            showToast('Project download is not available yet. Download individual tracks from the menu.', 'info');
         };
     }
 

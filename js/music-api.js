@@ -53,9 +53,10 @@ export class MusicAPI {
     }
 
     /** @private */
-    constructor(settings) {
-        this.catalogAPI = new LosslessAPI(settings);
-        this.tracksStreamerAPI = tracksStreamerAPI;
+    constructor(settings, deps = {}) {
+        this.catalogAPI = deps.catalogAPI || new LosslessAPI(settings, deps);
+        this.tracksStreamerAPI = deps.tracksStreamerAPI || tracksStreamerAPI;
+        this.sourcePicker = deps.sourcePicker || { pickStream, resolveCatalogId };
         this.deezerRecs = new DeezerRecommendations(this);
         this.podcastsAPI = new PodcastsAPI();
         this._settings = settings;
@@ -423,11 +424,11 @@ export class MusicAPI {
         }
 
         // The backend picks the source; `options.exclude` lists sources that already failed here.
-        const cid = await resolveCatalogId(id, track, this.tracksStreamerAPI, quality);
+        const cid = await this.sourcePicker.resolveCatalogId(id, track, this.tracksStreamerAPI, quality);
         if (!cid) throw new Error(`Could not resolve stream URL for track ID: ${id}`);
         const exclude = options?.exclude || [];
         try {
-            const picked = await pickStream(cid, quality, { track, exclude });
+            const picked = await this.sourcePicker.pickStream(cid, quality, { track, exclude });
             if (picked) return picked;
         } catch (error) {
             // Picker unreachable: play from the default source directly rather than not at all.

@@ -4,6 +4,88 @@ import { SVG_RIGHT_ARROW } from './icons';
 import { isBlockedMetadata } from './content-filter.ts';
 import { closeModal, topModal } from './modal.js';
 
+function readBoolStorage(key, defaultValue = false) {
+    try {
+        const val = localStorage.getItem(key);
+        return val === null ? defaultValue : val === 'true';
+    } catch {
+        return defaultValue;
+    }
+}
+
+function writeBoolStorage(key, enabled) {
+    localStorage.setItem(key, enabled ? 'true' : 'false');
+}
+
+function readStringStorage(key, fallback = '') {
+    try {
+        return localStorage.getItem(key) || fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function createToggleSetting(storageKey, defaultValue = false) {
+    return {
+        STORAGE_KEY: storageKey,
+        isEnabled() {
+            return readBoolStorage(this.STORAGE_KEY, defaultValue);
+        },
+        setEnabled(enabled) {
+            writeBoolStorage(this.STORAGE_KEY, enabled);
+        },
+    };
+}
+
+function createScrobbleSettings({
+    enabledKey,
+    tokenKey = null,
+    customUrlKey = null,
+    loveOnLikeKey = null,
+}) {
+    const settings = {
+        ENABLED_KEY: enabledKey,
+        isEnabled() {
+            return readBoolStorage(this.ENABLED_KEY, false);
+        },
+        setEnabled(enabled) {
+            writeBoolStorage(this.ENABLED_KEY, enabled);
+        },
+    };
+
+    if (tokenKey) {
+        settings.TOKEN_KEY = tokenKey;
+        settings.getToken = function () {
+            return readStringStorage(this.TOKEN_KEY, '');
+        };
+        settings.setToken = function (token) {
+            localStorage.setItem(this.TOKEN_KEY, token);
+        };
+    }
+
+    if (customUrlKey) {
+        settings.CUSTOM_URL_KEY = customUrlKey;
+        settings.getCustomUrl = function () {
+            return readStringStorage(this.CUSTOM_URL_KEY, '');
+        };
+        settings.setCustomUrl = function (url) {
+            localStorage.setItem(this.CUSTOM_URL_KEY, url);
+        };
+    }
+
+    if (loveOnLikeKey) {
+        settings.LOVE_ON_LIKE_KEY = loveOnLikeKey;
+        settings.shouldLoveOnLike = function () {
+            return readBoolStorage(this.LOVE_ON_LIKE_KEY, false);
+        };
+        settings.setLoveOnLike = function (enabled) {
+            writeBoolStorage(this.LOVE_ON_LIKE_KEY, enabled);
+        };
+    }
+
+    return settings;
+}
+
 export const apiSettings = {
     STORAGE_KEY: 'monochrome-api-instances-v9',
     INSTANCES_URLS: [],
@@ -499,32 +581,13 @@ export const nowPlayingSettings = {
     },
 };
 
-export const gaplessPlaybackSettings = {
-    STORAGE_KEY: 'gapless-playback-enabled',
-
-    isEnabled() {
-        try {
-            const val = localStorage.getItem(this.STORAGE_KEY);
-            return val === null ? true : val === 'true';
-        } catch {
-            return true;
-        }
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.STORAGE_KEY, enabled ? 'true' : 'false');
-    },
-};
+export const gaplessPlaybackSettings = createToggleSetting('gapless-playback-enabled', true);
 
 export const fullscreenCoverClickSettings = {
     STORAGE_KEY: 'fullscreen-cover-click-action',
 
     getAction() {
-        try {
-            return localStorage.getItem(this.STORAGE_KEY) || 'exit';
-        } catch {
-            return 'exit';
-        }
+        return readStringStorage(this.STORAGE_KEY, 'exit');
     },
 
     setAction(action) {
@@ -536,45 +599,22 @@ export const lyricsSettings = {
     DOWNLOAD_WITH_TRACKS: 'lyrics-download-with-tracks',
 
     shouldDownloadLyrics() {
-        try {
-            return localStorage.getItem(this.DOWNLOAD_WITH_TRACKS) === 'true';
-        } catch {
-            return false;
-        }
+        return readBoolStorage(this.DOWNLOAD_WITH_TRACKS, false);
     },
 
     setDownloadLyrics(enabled) {
-        localStorage.setItem(this.DOWNLOAD_WITH_TRACKS, enabled ? 'true' : 'false');
+        writeBoolStorage(this.DOWNLOAD_WITH_TRACKS, enabled);
     },
 };
 
-export const backgroundSettings = {
-    STORAGE_KEY: 'album-background-enabled',
-
-    isEnabled() {
-        try {
-            // Default to true if not set
-            return localStorage.getItem(this.STORAGE_KEY) !== 'false';
-        } catch {
-            return true;
-        }
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.STORAGE_KEY, enabled ? 'true' : 'false');
-    },
-};
+export const backgroundSettings = createToggleSetting('album-background-enabled', true);
 
 export const disableBlurEffectsSettings = {
     STORAGE_KEY: 'disable-blur-effects',
     ROOT_CLASS: 'disable-blur-effects',
 
     isEnabled() {
-        try {
-            return localStorage.getItem(this.STORAGE_KEY) === 'true';
-        } catch {
-            return false;
-        }
+        return readBoolStorage(this.STORAGE_KEY, false);
     },
 
     apply() {
@@ -588,59 +628,16 @@ export const disableBlurEffectsSettings = {
     },
 
     setEnabled(enabled) {
-        localStorage.setItem(this.STORAGE_KEY, enabled ? 'true' : 'false');
+        writeBoolStorage(this.STORAGE_KEY, enabled);
         this.apply();
     },
 };
 
-export const dynamicColorSettings = {
-    STORAGE_KEY: 'dynamic-color-enabled',
+export const dynamicColorSettings = createToggleSetting('dynamic-color-enabled', true);
 
-    isEnabled() {
-        try {
-            // Default to true if not set
-            return localStorage.getItem(this.STORAGE_KEY) !== 'false';
-        } catch {
-            return true;
-        }
-    },
+export const fullscreenCoverNoRoundSettings = createToggleSetting('fullscreen-cover-no-round', true);
 
-    setEnabled(enabled) {
-        localStorage.setItem(this.STORAGE_KEY, enabled ? 'true' : 'false');
-    },
-};
-
-export const fullscreenCoverNoRoundSettings = {
-    STORAGE_KEY: 'fullscreen-cover-no-round',
-
-    isEnabled() {
-        try {
-            return localStorage.getItem(this.STORAGE_KEY) !== 'false';
-        } catch {
-            return true;
-        }
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.STORAGE_KEY, enabled ? 'true' : 'false');
-    },
-};
-
-export const fullscreenCoverVanillaTiltSettings = {
-    STORAGE_KEY: 'fullscreen-cover-vanilla-tilt',
-
-    isEnabled() {
-        try {
-            return localStorage.getItem(this.STORAGE_KEY) !== 'false';
-        } catch {
-            return true;
-        }
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.STORAGE_KEY, enabled ? 'true' : 'false');
-    },
-};
+export const fullscreenCoverVanillaTiltSettings = createToggleSetting('fullscreen-cover-vanilla-tilt', true);
 
 export const fullscreenCoverTiltDistanceSettings = {
     STORAGE_KEY: 'fullscreen-cover-tilt-distance',
@@ -706,22 +703,7 @@ export const cardSettings = {
     },
 };
 
-export const artistBannerSettings = {
-    STORAGE_KEY: 'artist-banners-enabled',
-
-    isEnabled() {
-        try {
-            const val = localStorage.getItem(this.STORAGE_KEY);
-            return val === null ? true : val === 'true';
-        } catch {
-            return true;
-        }
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.STORAGE_KEY, enabled ? 'true' : 'false');
-    },
-};
+export const artistBannerSettings = createToggleSetting('artist-banners-enabled', true);
 
 export const replayGainSettings = {
     STORAGE_KEY_MODE: 'replay-gain-mode', // 'off', 'track', 'album'
@@ -889,22 +871,7 @@ export const donationPromptSettings = {
     },
 };
 
-export const qualityBadgeSettings = {
-    STORAGE_KEY: 'show-quality-badges',
-
-    isEnabled() {
-        try {
-            const val = localStorage.getItem(this.STORAGE_KEY);
-            return val === null ? true : val === 'true';
-        } catch {
-            return true;
-        }
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.STORAGE_KEY, enabled ? 'true' : 'false');
-    },
-};
+export const qualityBadgeSettings = createToggleSetting('show-quality-badges', true);
 
 export const trackDateSettings = {
     STORAGE_KEY: 'use-album-release-year',
@@ -2208,160 +2175,28 @@ export const sidebarSettings = {
     },
 };
 
-export const sonosphereSettings = {
-    ENABLED_KEY: 'sonosphere-enabled',
-    LOVE_ON_LIKE_KEY: 'sonosphere-love-on-like',
+export const sonosphereSettings = createScrobbleSettings({
+    enabledKey: 'sonosphere-enabled',
+    loveOnLikeKey: 'sonosphere-love-on-like',
+});
 
-    isEnabled() {
-        try {
-            return localStorage.getItem(this.ENABLED_KEY) === 'true';
-        } catch {
-            return false;
-        }
-    },
+export const listenBrainzSettings = createScrobbleSettings({
+    enabledKey: 'listenbrainz-enabled',
+    tokenKey: 'listenbrainz-token',
+    customUrlKey: 'listenbrainz-custom-url',
+    loveOnLikeKey: 'listenbrainz-love-on-like',
+});
 
-    setEnabled(enabled) {
-        localStorage.setItem(this.ENABLED_KEY, enabled ? 'true' : 'false');
-    },
+export const malojaSettings = createScrobbleSettings({
+    enabledKey: 'maloja-enabled',
+    tokenKey: 'maloja-token',
+    customUrlKey: 'maloja-custom-url',
+});
 
-    shouldLoveOnLike() {
-        try {
-            return localStorage.getItem(this.LOVE_ON_LIKE_KEY) === 'true';
-        } catch {
-            return false;
-        }
-    },
-
-    setLoveOnLike(enabled) {
-        localStorage.setItem(this.LOVE_ON_LIKE_KEY, enabled ? 'true' : 'false');
-    },
-};
-
-export const listenBrainzSettings = {
-    ENABLED_KEY: 'listenbrainz-enabled',
-    TOKEN_KEY: 'listenbrainz-token',
-    CUSTOM_URL_KEY: 'listenbrainz-custom-url',
-    LOVE_ON_LIKE_KEY: 'listenbrainz-love-on-like',
-
-    isEnabled() {
-        try {
-            return localStorage.getItem(this.ENABLED_KEY) === 'true';
-        } catch {
-            return false;
-        }
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.ENABLED_KEY, enabled ? 'true' : 'false');
-    },
-
-    getToken() {
-        try {
-            return localStorage.getItem(this.TOKEN_KEY) || '';
-        } catch {
-            return '';
-        }
-    },
-
-    setToken(token) {
-        localStorage.setItem(this.TOKEN_KEY, token);
-    },
-
-    getCustomUrl() {
-        try {
-            return localStorage.getItem(this.CUSTOM_URL_KEY) || '';
-        } catch {
-            return '';
-        }
-    },
-
-    setCustomUrl(url) {
-        localStorage.setItem(this.CUSTOM_URL_KEY, url);
-    },
-
-    shouldLoveOnLike() {
-        try {
-            return localStorage.getItem(this.LOVE_ON_LIKE_KEY) === 'true';
-        } catch {
-            return false;
-        }
-    },
-
-    setLoveOnLike(enabled) {
-        localStorage.setItem(this.LOVE_ON_LIKE_KEY, enabled ? 'true' : 'false');
-    },
-};
-
-export const malojaSettings = {
-    ENABLED_KEY: 'maloja-enabled',
-    TOKEN_KEY: 'maloja-token',
-    CUSTOM_URL_KEY: 'maloja-custom-url',
-
-    isEnabled() {
-        try {
-            return localStorage.getItem(this.ENABLED_KEY) === 'true';
-        } catch {
-            return false;
-        }
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.ENABLED_KEY, enabled ? 'true' : 'false');
-    },
-
-    getToken() {
-        try {
-            return localStorage.getItem(this.TOKEN_KEY) || '';
-        } catch {
-            return '';
-        }
-    },
-
-    setToken(token) {
-        localStorage.setItem(this.TOKEN_KEY, token);
-    },
-
-    getCustomUrl() {
-        try {
-            return localStorage.getItem(this.CUSTOM_URL_KEY) || '';
-        } catch {
-            return '';
-        }
-    },
-
-    setCustomUrl(url) {
-        localStorage.setItem(this.CUSTOM_URL_KEY, url);
-    },
-};
-
-export const libreFmSettings = {
-    ENABLED_KEY: 'librefm-enabled',
-    LOVE_ON_LIKE_KEY: 'librefm-love-on-like',
-
-    isEnabled() {
-        try {
-            return localStorage.getItem(this.ENABLED_KEY) === 'true';
-        } catch {
-            return false;
-        }
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.ENABLED_KEY, enabled ? 'true' : 'false');
-    },
-
-    shouldLoveOnLike() {
-        try {
-            return localStorage.getItem(this.LOVE_ON_LIKE_KEY) === 'true';
-        } catch {
-            return false;
-        }
-    },
-
-    setLoveOnLike(enabled) {
-        localStorage.setItem(this.LOVE_ON_LIKE_KEY, enabled ? 'true' : 'false');
-    },
-};
+export const libreFmSettings = createScrobbleSettings({
+    enabledKey: 'librefm-enabled',
+    loveOnLikeKey: 'librefm-love-on-like',
+});
 
 export const homePageSettings = {
     SHOW_RECOMMENDED_SONGS_KEY: 'home-show-recommended-songs',
@@ -2468,18 +2303,7 @@ export const homePageSettings = {
 
 export const radioSettings = {
     ENABLED_KEY: 'radio-enabled',
-
-    isEnabled() {
-        try {
-            return localStorage.getItem(this.ENABLED_KEY) === 'true';
-        } catch {
-            return false;
-        }
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.ENABLED_KEY, enabled ? 'true' : 'false');
-    },
+    ...createToggleSetting('radio-enabled', false),
 };
 
 // fuck you binimum for adding this bullshit
@@ -2497,46 +2321,25 @@ export const autoplaySettings = {
     SMART_RECS_KEY: 'smart-recommendations-enabled',
 
     isEnabled() {
-        try {
-            return localStorage.getItem(this.ENABLED_KEY) === 'true';
-        } catch {
-            return false;
-        }
+        return readBoolStorage(this.ENABLED_KEY, false);
     },
 
     setEnabled(enabled) {
-        localStorage.setItem(this.ENABLED_KEY, enabled ? 'true' : 'false');
+        writeBoolStorage(this.ENABLED_KEY, enabled);
     },
 
     isSmartRecsEnabled() {
-        try {
-            const val = localStorage.getItem(this.SMART_RECS_KEY);
-            return val === null ? true : val === 'true';
-        } catch {
-            return true;
-        }
+        return readBoolStorage(this.SMART_RECS_KEY, true);
     },
 
     setSmartRecsEnabled(enabled) {
-        localStorage.setItem(this.SMART_RECS_KEY, enabled ? 'true' : 'false');
+        writeBoolStorage(this.SMART_RECS_KEY, enabled);
     },
 };
 
 export const analyticsSettings = {
     ENABLED_KEY: 'analytics-enabled',
-
-    isEnabled() {
-        try {
-            const val = localStorage.getItem(this.ENABLED_KEY);
-            return val === null ? true : val === 'true';
-        } catch {
-            return true;
-        }
-    },
-
-    setEnabled(enabled) {
-        localStorage.setItem(this.ENABLED_KEY, enabled ? 'true' : 'false');
-    },
+    ...createToggleSetting('analytics-enabled', true),
 };
 
 export const sidebarSectionSettings = {

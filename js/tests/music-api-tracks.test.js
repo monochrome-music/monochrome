@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('../api.js', () => {
+vi.mock(import('../api.js'), () => {
     return {
         LosslessAPI: class {
             searchTracks = vi.fn().mockResolvedValue({ items: [] });
@@ -27,10 +27,20 @@ if (typeof globalThis.localStorage === 'undefined') {
     };
 }
 
+vi.mock(import('../playback-session.js'), () => ({
+    ensurePlaybackSession: vi.fn(() => Promise.resolve(null)),
+    clearPlaybackSession: vi.fn(),
+    withPlaybackSession: vi.fn((url) => url),
+    isPlaybackSessionRejected: vi.fn(() => Promise.resolve(false)),
+}));
+
 const { pickStreamMock } = vi.hoisted(() => ({ pickStreamMock: vi.fn() }));
-vi.mock('../source-picker.js', async (importOriginal) => ({
-    ...(await importOriginal()),
+vi.mock(import('../source-picker.js'), () => ({
+    API_ROOT: 'https://search-api.monochrome.st',
+    catalogId: (id) => String(id ?? ''),
+    resolveCatalogId: async (id) => String(id ?? ''),
     pickStream: pickStreamMock,
+    reportPlayback: vi.fn(),
 }));
 
 import { MusicAPI } from '../music-api.js';
@@ -39,11 +49,25 @@ describe('MusicAPI primary search and streaming integration', () => {
     let api;
 
     beforeEach(() => {
-        // Create fresh instance with mock settings
-        api = new MusicAPI({
-            apiBaseUrl: 'https://api.tidal.com',
-            apiToken: 'mock-token',
-        });
+        pickStreamMock.mockReset();
+        // Create fresh instance with injected test doubles to isolate from network/Turnstile
+        api = new MusicAPI(
+            {
+                apiBaseUrl: 'https://api.tidal.com',
+                apiToken: 'mock-token',
+                getInstances: vi.fn(async () => []),
+            },
+            {
+                sourcePicker: {
+                    resolveCatalogId: vi.fn(async (id) => String(id ?? '')),
+                    pickStream: pickStreamMock,
+                },
+                playbackSession: {
+                    ensurePlaybackSession: vi.fn(() => Promise.resolve(null)),
+                    withPlaybackSession: vi.fn((url) => url),
+                },
+            }
+        );
     });
 
     it('uses tracksStreamerAPI as primary search', async () => {

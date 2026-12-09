@@ -40,8 +40,10 @@ export default defineConfig(({ mode }) => {
     const isDev = mode === 'development';
 
     return {
+        root: path.resolve(__dirname),
         test: {
             // https://vitest.dev/guide/browser/
+            exclude: ['**/node_modules/**', '**/dist/**', 'tests/**'],
             browser: {
                 enabled: true,
                 provider: playwright({
@@ -127,7 +129,8 @@ export default defineConfig(({ mode }) => {
             uploadPlugin(),
             blobAssetPlugin(),
             svgUse(),
-            VitePWA({
+            !process.env.VITEST &&
+                VitePWA({
                 registerType: 'prompt',
                 devOptions: {
                     enabled: true,

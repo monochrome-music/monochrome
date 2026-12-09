@@ -339,12 +339,16 @@ if (isWorker) {
                 }
 
                 try {
-                    const result = (await addMetadataToAudio({
+                    const result = await addMetadataToAudio({
                         ...event.data,
                         returnType: 'uint8array',
-                    } as _AddMetadataMessage)) as Uint8Array;
+                    });
 
-                    if (result.buffer !== event.data.audioData.buffer) {
+                    if (
+                        result instanceof Uint8Array &&
+                        result.buffer instanceof ArrayBuffer &&
+                        result.buffer !== event.data.audioData.buffer
+                    ) {
                         transfer.push(result.buffer);
                     }
 
@@ -370,7 +374,7 @@ if (isWorker) {
                 try {
                     const result = await getMetadataFromAudio({
                         ...event.data,
-                    } as _GetMetadataMessage);
+                    });
                     self.postMessage(
                         {
                             type: event.data.type,

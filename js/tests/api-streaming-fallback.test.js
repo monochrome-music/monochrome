@@ -27,7 +27,7 @@ vi.mock('../cache.js', () => ({
     },
 }));
 
-vi.mock('../playback-session.js', () => ({
+vi.mock(import('../playback-session.js'), () => ({
     ensurePlaybackSession: vi.fn(() => Promise.resolve(null)),
     clearPlaybackSession: vi.fn(),
     withPlaybackSession: vi.fn((url) => url),
@@ -67,16 +67,19 @@ const { resolveTrackStreamMock, directStreamMock, pickStreamMock } = vi.hoisted(
     pickStreamMock: vi.fn(),
 }));
 
-vi.mock('../tracks-api.js', () => ({
+vi.mock(import('../tracks-api.js'), () => ({
     tracksStreamerAPI: {
         resolveTrackStream: resolveTrackStreamMock,
         getStreamUrl: directStreamMock,
     },
 }));
 
-vi.mock('../source-picker.js', async (importOriginal) => ({
-    ...(await importOriginal()),
+vi.mock(import('../source-picker.js'), () => ({
+    API_ROOT: 'https://search-api.monochrome.st',
+    catalogId: (id) => String(id ?? ''),
+    resolveCatalogId: async (id) => String(id ?? ''),
     pickStream: pickStreamMock,
+    reportPlayback: vi.fn(),
 }));
 
 const { LosslessAPI } = await import('../api.js');
@@ -87,11 +90,27 @@ describe('LosslessAPI stream resolution (backend source picker)', () => {
     let api;
 
     beforeEach(() => {
-        api = new LosslessAPI({ getInstances: vi.fn(async () => []) });
-        vi.spyOn(api, 'getTrackMetadata').mockResolvedValue({ id: ID, isrc: 'TESTISRC123' });
         resolveTrackStreamMock.mockReset();
         directStreamMock.mockReset();
         pickStreamMock.mockReset();
+        api = new LosslessAPI(
+            { getInstances: vi.fn(async () => []) },
+            {
+                sourcePicker: {
+                    resolveCatalogId: vi.fn(async (id) => String(id ?? '')),
+                    pickStream: pickStreamMock,
+                },
+                playbackSession: {
+                    ensurePlaybackSession: vi.fn(() => Promise.resolve(null)),
+                    withPlaybackSession: vi.fn((url) => url),
+                },
+                tracksStreamerAPI: {
+                    resolveTrackStream: resolveTrackStreamMock,
+                    getStreamUrl: directStreamMock,
+                },
+            }
+        );
+        vi.spyOn(api, 'getTrackMetadata').mockResolvedValue({ id: ID, isrc: 'TESTISRC123' });
     });
 
     test('returns the stream the backend picked', async () => {

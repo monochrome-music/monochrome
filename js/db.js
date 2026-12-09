@@ -1,3 +1,5 @@
+import { minifyLibraryItem } from './accounts/syncUtils.js';
+
 // A value IndexedDB can use as a record key for a keyPath store.
 function isValidIDBKey(value) {
     if (value === null || value === undefined) return false;
@@ -280,124 +282,13 @@ export class MusicDatabase {
     }
 
     _minifyItem(type, item) {
-        if (!item) return item;
-        const normalizedType = (type || '').toLowerCase();
-
-        // Base properties to keep
-        const base = {
-            id: item.id,
-            addedAt: item.addedAt || null,
-        };
-
-        if (normalizedType === 'track') {
-            return {
-                ...base,
-                title: item.title || null,
-                duration: item.duration || null,
-                explicit: item.explicit || false,
-                // Keep minimal artist info
-                artist: item.artist || (item.artists && item.artists.length > 0 ? item.artists[0] : null) || null,
-                artists: item.artists?.map((a) => ({ id: a.id, name: a.name || null })) || [],
-                // Keep minimal album info
-                album: item.album
-                    ? {
-                          id: item.album.id,
-                          title: item.album.title || null,
-                          cover: item.album.cover || null,
-                          releaseDate: item.album.releaseDate || null,
-                          vibrantColor: item.album.vibrantColor || null,
-                          artist: item.album.artist || null,
-                          numberOfTracks: item.album.numberOfTracks || null,
-                          mediaMetadata: item.album.mediaMetadata ? { tags: item.album.mediaMetadata.tags } : null,
-                      }
-                    : null,
-                copyright: item.copyright || null,
-                isrc: item.isrc || null,
-                trackNumber: item.trackNumber || null,
-                // Fallback date
-                streamStartDate: item.streamStartDate || null,
-                // Keep version if exists
-                version: item.version || null,
-                // Keep mix info
-                mixes: item.mixes || null,
-                isTracker: item.isTracker || (item.id && String(item.id).startsWith('tracker-')),
-                trackerInfo: item.trackerInfo || null,
-                isPodcast: item.isPodcast || (item.id && String(item.id).startsWith('podcast_')) || null,
-                enclosureUrl: item.enclosureUrl || null,
-                enclosureType: item.enclosureType || null,
-                enclosureLength: item.enclosureLength || null,
-                audioUrl: item.remoteUrl || item.audioUrl || null,
-                remoteUrl: item.remoteUrl || null,
-                audioQuality: item.audioQuality || null,
-                mediaMetadata: item.mediaMetadata ? { tags: item.mediaMetadata.tags } : null,
-            };
-        }
-
-        if (normalizedType === 'video') {
-            return {
-                ...base,
-                type: 'video',
-                title: item.title || null,
-                duration: item.duration || null,
-                image: item.image || item.cover || null,
-                artist: item.artist || (item.artists && item.artists.length > 0 ? item.artists[0] : null) || null,
-                artists: item.artists?.map((a) => ({ id: a.id, name: a.name || null })) || [],
-                album: item.album || { title: 'Video', cover: item.image || item.cover },
-            };
-        }
-
-        if (type === 'album') {
-            return {
-                ...base,
-                title: item.title || null,
-                cover: item.cover || null,
-                releaseDate: item.releaseDate || null,
-                explicit: item.explicit || false,
-                // UI uses singular 'artist'
-                artist: item.artist
-                    ? { name: item.artist.name || null, id: item.artist.id }
-                    : item.artists?.[0]
-                      ? { name: item.artists[0].name || null, id: item.artists[0].id }
-                      : null,
-                // Keep type and track count for UI labels
-                type: item.type || null,
-                numberOfTracks: item.numberOfTracks || null,
-            };
-        }
-
-        if (type === 'artist') {
-            return {
-                ...base,
-                name: item.name || null,
-                picture: item.picture || item.image || null, // Handle both just in case
-            };
-        }
-
-        if (type === 'playlist') {
-            return {
-                uuid: item.uuid || item.id,
-                addedAt: item.addedAt || item.createdAt || null,
-                title: item.title || item.name || null,
-                // UI checks squareImage || image || uuid
-                image: item.image || item.squareImage || item.cover || null,
-                numberOfTracks: item.numberOfTracks || (item.tracks ? item.tracks.length : 0),
-                user: item.user ? { name: item.user.name || null } : null,
-            };
-        }
-
-        if (type === 'mix') {
-            return {
-                id: item.id,
-                addedAt: item.addedAt,
-                title: item.title,
-                subTitle: item.subTitle,
-                description: item.description,
-                mixType: item.mixType,
-                cover: item.cover,
-            };
-        }
-
-        return item;
+        return minifyLibraryItem(type, item, {
+            defaultAddedAtNow: false,
+            includeLocalTrackFields: true,
+            includeMediaMetadata: true,
+            playlistCreatedAtFallback: true,
+            includeMixDescription: true,
+        });
     }
 
     _minifyPinnedItem(item, type) {

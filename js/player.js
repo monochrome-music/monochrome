@@ -28,8 +28,10 @@ import { getReplayGainScale } from './replay-gain.js';
 import { waveformGenerator } from './waveform.js';
 
 import { SVG_CLOCK, SVG_PLAY, SVG_PAUSE, SVG_PLAY_LARGE, SVG_PAUSE_LARGE } from './icons.js';
-import { UIRenderer } from './ui.js';
+import { getPlayerPresenter } from './playerPresenter.js';
+import { showNotification } from './notifications.js';
 import { MediaSession } from '@capgo/capacitor-media-session';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { withPlaybackSession } from './playback-session.js';
 
 const PLAYBACK_POSITION_KEY = 'monochrome-playback-position';
@@ -1271,12 +1273,13 @@ export class Player {
                 const played = await this.safePlay(activeElement);
                 if (!played) return;
             } else if (track.type === 'video') {
-                if (UIRenderer.instance) {
+                const presenter = getPlayerPresenter();
+                if (presenter) {
                     const isInFullscreen =
                         document.getElementById('fullscreen-cover-overlay')?.style.display === 'flex';
                     if (!isInFullscreen) {
-                        const lyricsManager = UIRenderer.instance.lyricsManager;
-                        UIRenderer.instance.showFullscreenCover(
+                        const lyricsManager = presenter.lyricsManager;
+                        presenter.showFullscreenCover(
                             track,
                             this.getNextTrack(),
                             lyricsManager,
@@ -1411,9 +1414,7 @@ export class Player {
 
             console.error(`Could not play track: ${trackTitle}`, error);
             if (error?.code === 'UNSUPPORTED_PLAYBACK_CODEC' || error?.code === 'STRICT_QUALITY_UNAVAILABLE') {
-                import('./downloads.js')
-                    .then(({ showNotification }) => showNotification(error.message))
-                    .catch(() => {});
+                showNotification(error.message);
             } else {
                 this.reportUnavailable(track, error);
             }
@@ -1458,7 +1459,9 @@ export class Player {
             if (!btn || btn.dataset.state === state) continue;
             btn.dataset.state = state;
             btn.innerHTML = loading ? spinner(size) : state === 'paused' ? play(size) : pause(size);
-            btn.title = state === 'playing' ? 'Pause' : state === 'paused' ? 'Play' : 'Loading';
+            const label = state === 'playing' ? 'Pause' : state === 'paused' ? 'Play' : 'Loading';
+            btn.dataset.tooltip = label;
+            btn.setAttribute('aria-label', label);
         }
     }
 
@@ -1496,9 +1499,7 @@ export class Player {
         this.lastUnavailable = { id: track.id, at: now };
         const title = track.title ? `"${track.title}"` : 'This track';
         const message = `${title} isn't available from any source right now.`;
-        import('./downloads.js')
-            .then(({ showNotification }) => showNotification(message, { type: 'error', reportIssue: true, error }))
-            .catch(() => {});
+        showNotification(message, { type: 'error', reportIssue: true, error });
     }
 
     setLoadingState(isLoading) {
@@ -1969,8 +1970,7 @@ export class Player {
                     knownTrackIds: knownTrackIds,
                 });
 
-                const { autoplaySettings: _autoplaySettings } = await import('./storage.js');
-                if (_autoplaySettings.isSmartRecsEnabled()) {
+                if (autoplaySettings.isSmartRecsEnabled()) {
                     const { smartRecommendations } = await import('./smart-recommendations.js');
                     recommendations = smartRecommendations.filterRecommendations(recommendations);
                     recommendations = smartRecommendations.rankRecommendations(recommendations);
@@ -2094,7 +2094,6 @@ export class Player {
         this.autoplayFetchPromise = (async () => {
             try {
                 const { smartRecommendations } = await import('./smart-recommendations.js');
-                const { autoplaySettings: _autoplaySettings } = await import('./storage.js');
 
                 const currentQueue = this.getCurrentQueue();
                 const recentQueueTracks = currentQueue.slice(
@@ -2131,7 +2130,7 @@ export class Player {
                     knownTrackIds: knownTrackIds,
                 });
 
-                if (_autoplaySettings.isSmartRecsEnabled()) {
+                if (autoplaySettings.isSmartRecsEnabled()) {
                     recommendations = smartRecommendations.filterRecommendations(recommendations);
                     recommendations = smartRecommendations.rankRecommendations(recommendations);
                 }
@@ -2172,21 +2171,17 @@ export class Player {
                 return;
             }
 
-            import('./storage.js')
-                .then(async ({ contentBlockingSettings }) => {
-                    const track = currentQueue[this.currentQueueIndex];
-                    if (track?.isUnavailable || contentBlockingSettings.shouldHideTrack(track)) {
-                        return this.playPrev(recursiveCount + 1);
-                    }
-                    import('./listening-tracker.js')
-                        .then(({ listeningTracker }) => {
-                            listeningTracker.onSkip();
-                            listeningTracker.forceFlush();
-                        })
-                        .catch(() => {});
-                    await this.playTrackFromQueue(0, recursiveCount);
+            const track = currentQueue[this.currentQueueIndex];
+            if (track?.isUnavailable || contentBlockingSettings.shouldHideTrack(track)) {
+                return this.playPrev(recursiveCount + 1);
+            }
+            import('./listening-tracker.js')
+                .then(({ listeningTracker }) => {
+                    listeningTracker.onSkip();
+                    listeningTracker.forceFlush();
                 })
-                .catch(console.error);
+                .catch(() => {});
+            void this.playTrackFromQueue(0, recursiveCount);
         }
     }
 
@@ -2504,9 +2499,7 @@ export class Player {
                 }
                 this.currentTrack = null;
                 this.currentQueueIndex = -1;
-                if (UIRenderer.instance) {
-                    UIRenderer.instance.setCurrentTrack(null);
-                }
+                getPlayerPresenter()?.setCurrentTrack(null);
             }
         }
 
@@ -2547,9 +2540,7 @@ export class Player {
         this.originalQueueBeforeShuffle = [];
         this.currentQueueIndex = -1;
         await this.saveQueueState();
-        if (UIRenderer.instance) {
-            UIRenderer.instance.setCurrentTrack(null);
-        }
+        getPlayerPresenter()?.setCurrentTrack(null);
         if (window.renderQueueFunction) {
             await window.renderQueueFunction();
         }
@@ -2705,12 +2696,10 @@ export class Player {
         if (this._bgAudioPending) return;
         this._bgAudioPending = true;
 
-        // Lazy-load Capacitor core; no-op on web/iOS
+        // Android (Capacitor) foreground audio service; no-op on web/iOS
         void (async () => {
             try {
-                const { Capacitor } = await import('@capacitor/core');
                 if (Capacitor.getPlatform() !== 'android') return;
-                const { registerPlugin } = await import('@capacitor/core');
                 if (!this._bgAudioPlugin) {
                     this._bgAudioPlugin = registerPlugin('BackgroundAudio');
                 }
@@ -2878,7 +2867,8 @@ export class Player {
             document.getElementById('sleep-timer-btn-desktop'),
         ]) {
             if (!btn) continue;
-            btn.title = title;
+            btn.dataset.tooltip = title;
+            btn.setAttribute('aria-label', title);
             btn.classList.toggle('active', !!label);
             btn.style.color = '';
             if (!label) {

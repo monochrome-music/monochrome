@@ -10,10 +10,11 @@ import {
 } from './utils.js';
 import { sidePanelManager } from './side-panel.js';
 import { removeModal } from './modal.js';
-import { downloadQualitySettings, contentBlockingSettings } from './storage.js';
+import { downloadQualitySettings, contentBlockingSettings, settingsUiState } from './storage.js';
 import { db } from './db.js';
 import { syncManager } from './accounts/pocketbase.js';
-import { showNotification, downloadTracks } from './downloads.js';
+import { showNotification } from './notifications.js';
+import { downloadTracks } from './downloads.js';
 import {
     SVG_CLOSE,
     SVG_BIN,
@@ -136,19 +137,19 @@ export function initializeUIInteractions(player, api, ui) {
         const showActionBtns = currentQueue.length > 0;
 
         container.innerHTML = `
-            <button id="download-queue-btn" class="btn-icon" title="Download Queue" style="display: ${showActionBtns ? 'flex' : 'none'}">
+            <button id="download-queue-btn" class="btn-icon" aria-label="Download queue" data-tooltip="Download queue" style="display: ${showActionBtns ? 'flex' : 'none'}">
                 ${SVG_DOWNLOAD(20)}
             </button>
-            <button id="like-queue-btn" class="btn-icon" title="Add Queue to Liked" style="display: ${showActionBtns ? 'flex' : 'none'}">
+            <button id="like-queue-btn" class="btn-icon" aria-label="Add queue to liked" data-tooltip="Add queue to liked" style="display: ${showActionBtns ? 'flex' : 'none'}">
                 ${SVG_HEART(20)}
             </button>
-            <button id="add-queue-to-playlist-btn" class="btn-icon" title="Add Queue to Playlist" style="display: ${showActionBtns ? 'flex' : 'none'}">
+            <button id="add-queue-to-playlist-btn" class="btn-icon" aria-label="Add queue to playlist" data-tooltip="Add queue to playlist" style="display: ${showActionBtns ? 'flex' : 'none'}">
                 ${SVG_SQUARE_PEN(20)}
             </button>
-            <button id="clear-queue-btn" class="btn-icon" title="Clear Queue" style="display: ${showActionBtns ? 'flex' : 'none'}">
+            <button id="clear-queue-btn" class="btn-icon" aria-label="Clear queue" data-tooltip="Clear queue" style="display: ${showActionBtns ? 'flex' : 'none'}">
                 ${SVG_TRASH(20)}
             </button>
-            <button id="close-side-panel-btn" class="btn-icon" title="Close">
+            <button id="close-side-panel-btn" class="btn-icon" aria-label="Close queue" data-tooltip="Close">
                 ${SVG_CLOSE(20)}
             </button>
         `;
@@ -274,13 +275,13 @@ export function initializeUIInteractions(player, api, ui) {
         if (isPlaying && player.currentStreamInfo) {
             const badgeText = formatQualityBadgeText(player.currentStreamInfo, null, player.quality);
             if (badgeText) {
-                qualityBadge = `<span class="quality-badge quality-hires" title="${escapeHtml(badgeText)}">${escapeHtml(badgeText)}</span>`;
+                qualityBadge = `<span class="quality-badge quality-hires" data-tooltip="${escapeHtml(badgeText)}">${escapeHtml(badgeText)}</span>`;
             }
         } else {
             qualityBadge = createQualityBadgeHTML(track);
         }
         const blockedTitle = isBlocked
-            ? `title="Blocked: ${contentBlockingSettings.isTrackBlocked(track.id) ? 'Track blocked' : contentBlockingSettings.isArtistBlocked(track.artist?.id) ? 'Artist blocked' : 'Album blocked'}"`
+            ? `data-tooltip="Blocked: ${contentBlockingSettings.isTrackBlocked(track.id) ? 'Track blocked' : contentBlockingSettings.isArtistBlocked(track.artist?.id) ? 'Artist blocked' : 'Album blocked'}"`
             : '';
 
         const isVideo = track.type === 'video';
@@ -301,10 +302,10 @@ export function initializeUIInteractions(player, api, ui) {
                 </div>
             </div>
             <div class="track-item-duration">${isBlocked ? '--:--' : formatTime(track.duration)}</div>
-            <button class="queue-like-btn" data-action="toggle-like" title="Add to Liked">
+            <button class="queue-like-btn" data-action="toggle-like" aria-label="Add to liked" data-tooltip="Add to liked">
                 ${SVG_HEART(20)}
             </button>
-            <button class="queue-remove-btn" data-track-index="${index}" title="Remove from queue">
+            <button class="queue-remove-btn" data-track-index="${index}" aria-label="Remove from queue" data-tooltip="Remove from queue">
                 ${SVG_BIN(20)}
             </button>
         </div>
@@ -706,11 +707,7 @@ export function initializeUIInteractions(player, api, ui) {
             document.getElementById(contentId)?.classList.add('active');
 
             // Save active tab
-            import('./storage.js')
-                .then(({ settingsUiState }) => {
-                    settingsUiState.setActiveTab(tab.dataset.tab);
-                })
-                .catch(console.error);
+            settingsUiState.setActiveTab(tab.dataset.tab);
         });
     });
 
@@ -833,25 +830,25 @@ export function initializeUIInteractions(player, api, ui) {
     };
 
     document.body.addEventListener('mouseover', (e) => {
-        const anchor = e.target.closest?.('.served-quality-badge');
+        const anchor = e.target instanceof Element ? e.target.closest('.served-quality-badge') : null;
         if (anchor) showStreamInfo(anchor);
     });
     document.body.addEventListener('mouseout', (e) => {
-        const anchor = e.target.closest?.('.served-quality-badge');
+        const anchor = e.target instanceof Element ? e.target.closest('.served-quality-badge') : null;
         if (anchor && !pinnedStreamInfo && !anchor.contains(e.relatedTarget)) hideStreamInfo();
     });
     document.body.addEventListener('focusin', (e) => {
-        const anchor = e.target.closest?.('.served-quality-badge');
+        const anchor = e.target instanceof Element ? e.target.closest('.served-quality-badge') : null;
         if (anchor) showStreamInfo(anchor);
     });
     document.body.addEventListener('focusout', (e) => {
-        if (e.target.closest?.('.served-quality-badge')) hideStreamInfo();
+        if (e.target instanceof Element && e.target.closest('.served-quality-badge')) hideStreamInfo();
     });
     // Capture phase so the click doesn't also trigger the title's navigation.
     document.addEventListener(
         'click',
         (e) => {
-            const anchor = e.target.closest?.('.served-quality-badge');
+            const anchor = e.target instanceof Element ? e.target.closest('.served-quality-badge') : null;
             if (!anchor) return;
             e.stopPropagation();
             if (pinnedStreamInfo) {
@@ -870,7 +867,7 @@ export function initializeUIInteractions(player, api, ui) {
         if (tooltipEl) {
             tooltipEl.classList.remove('visible');
         }
-        if (!e.target.closest?.('.served-quality-badge')) hideStreamInfo();
+        if (!(e.target instanceof Element && e.target.closest('.served-quality-badge'))) hideStreamInfo();
 
         const contextMenu = document.getElementById('context-menu');
         if (contextMenu && contextMenu.style.display === 'block' && !contextMenu.contains(e.target)) {

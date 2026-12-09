@@ -1,7 +1,13 @@
 import { debounce } from './utils.js';
 import { db } from './db.js';
 import Fuse from 'fuse.js';
-import { navigate } from './router.js';
+import { navigate } from './navigation.js';
+import { showNotification } from './notifications.js';
+import { downloadTracks } from './downloads.js';
+import { handleTrackAction } from './events.js';
+import { openEditProfile } from './profile.js';
+import { authManager } from './accounts/auth.js';
+import { themeManager, visualizerSettings, downloadQualitySettings } from './storage.js';
 import {
     SVG_SEARCH,
     SVG_HOUSE,
@@ -657,7 +663,6 @@ class CommandPalette {
                 label: 'Edit Profile',
                 keywords: ['edit', 'profile', 'username', 'avatar', 'display name'],
                 action: async () => {
-                    const { openEditProfile } = await import('./profile.js');
                     await openEditProfile();
                 },
             },
@@ -668,7 +673,6 @@ class CommandPalette {
                 label: 'Sign Out',
                 keywords: ['sign out', 'log out', 'logout', 'disconnect'],
                 action: async () => {
-                    const { authManager } = await import('./accounts/auth.js');
                     await authManager.signOut();
                 },
             },
@@ -1148,7 +1152,6 @@ class CommandPalette {
     }
 
     async setTheme(theme) {
-        const { themeManager } = await import('./storage.js');
         themeManager.setTheme(theme);
         const themeOptions = document.querySelectorAll('.theme-option');
         themeOptions.forEach((opt) => {
@@ -1159,7 +1162,6 @@ class CommandPalette {
     }
 
     async toggleVisualizer() {
-        const { visualizerSettings } = await import('./storage.js');
         const current = visualizerSettings.isEnabled();
         visualizerSettings.setEnabled(!current);
         await this.notify(`Visualizer ${!current ? 'enabled' : 'disabled'}`);
@@ -1171,7 +1173,6 @@ class CommandPalette {
     }
 
     async setVisualizerPreset(preset) {
-        const { visualizerSettings } = await import('./storage.js');
         visualizerSettings.setPreset(preset);
         if (UIRenderer.instance.visualizer) {
             UIRenderer.instance.visualizer.setPreset(preset);
@@ -1189,7 +1190,6 @@ class CommandPalette {
             if (streamingSelect) streamingSelect.value = quality;
         }
 
-        const { downloadQualitySettings } = await import('./storage.js');
         downloadQualitySettings.setQuality(quality);
         const downloadSelect = document.getElementById('download-quality-setting');
         if (downloadSelect) downloadSelect.value = quality;
@@ -1215,7 +1215,6 @@ class CommandPalette {
             return;
         }
 
-        const { handleTrackAction } = await import('./events.js');
         const scrobbler = window.monochromeScrobbler;
 
         let likedCount = 0;
@@ -1241,8 +1240,6 @@ class CommandPalette {
             return;
         }
 
-        const { downloadTracks } = await import('./downloads.js');
-        const { downloadQualitySettings } = await import('./storage.js');
         await downloadTracks(queue, ui.api, downloadQualitySettings.getQuality(), ui.lyricsManager);
     }
 
@@ -1269,7 +1266,7 @@ class CommandPalette {
     }
 
     async notify(message) {
-        await import('./downloads.js').then((m) => m.showNotification(message)).catch(console.error);
+        showNotification(message);
     }
 }
 

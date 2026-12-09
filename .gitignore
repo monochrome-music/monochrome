@@ -29,3 +29,7 @@ bun.lockb,
 bun.lock
 .wrangler
 .opencode
+# Agent local workspace
+.venv/
+.cache/
+.agent-local/
