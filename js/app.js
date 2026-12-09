@@ -724,15 +724,53 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
+    let sidebarAnimTimer = 0;
     document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
-        document.body.classList.toggle('sidebar-collapsed');
-        const isCollapsed = document.body.classList.contains('sidebar-collapsed');
+        const body = document.body;
         const toggleBtn = document.getElementById('sidebar-toggle');
+        const logo = document.querySelector('.sidebar-logo');
+        const movers = [document.querySelector('.sidebar-logo .app-logo'), toggleBtn].filter(Boolean);
+        const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.innerWidth > 768;
+        const ease = 'cubic-bezier(0.32, 0.72, 0, 1)';
+        const duration = 460;
+
+        let before = null;
+        if (animate) {
+            document
+                .querySelectorAll('.sidebar-logo span, .sidebar-nav .nav-item a > span, .pinned-item-name')
+                .forEach((el, i) => el.style.setProperty('--sb-i', String(i)));
+            before = { h: logo?.offsetHeight || 0, rects: movers.map((el) => el.getBoundingClientRect()) };
+            body.classList.add('sidebar-animating');
+        }
+
+        body.classList.toggle('sidebar-collapsed');
+        const isCollapsed = body.classList.contains('sidebar-collapsed');
         if (toggleBtn) {
             toggleBtn.innerHTML = isCollapsed ? SVG_RIGHT_ARROW(20) : SVG_LEFT_ARROW(20);
         }
-        // Save sidebar state to localStorage
         sidebarSettings.setCollapsed(isCollapsed);
+
+        if (!animate) return;
+        if (logo) {
+            logo.animate({ height: [`${before.h}px`, `${logo.offsetHeight}px`] }, { duration, easing: ease });
+        }
+        movers.forEach((el, i) => {
+            const a = before.rects[i];
+            const b = el.getBoundingClientRect();
+            const dx = a.left - b.left;
+            const dy = a.top - b.top;
+            if (dx || dy) {
+                el.animate({ transform: [`translate(${dx}px, ${dy}px)`, 'none'] }, { duration, easing: ease });
+            }
+        });
+        toggleBtn
+            ?.querySelector('svg')
+            ?.animate(
+                { transform: [`rotate(${isCollapsed ? -180 : 180}deg) scale(0.8)`, 'none'] },
+                { duration, easing: ease }
+            );
+        clearTimeout(sidebarAnimTimer);
+        sidebarAnimTimer = window.setTimeout(() => body.classList.remove('sidebar-animating'), duration + 300);
     });
 
     // Import tab switching in playlist modal

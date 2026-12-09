@@ -7813,13 +7813,68 @@ html.modal-open body {
         transform: translateX(-100%);
         z-index: 2200;
         transition:
-            transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-            box-shadow 0.3s ease;
+            transform 0.28s cubic-bezier(0.4, 0, 0.9, 0.6),
+            box-shadow 0.28s ease;
     }
 
     .sidebar.is-open {
         transform: translateX(0);
-        box-shadow: 0 0 20px rgb(0, 0, 0, 0.5);
+        box-shadow: 0 0 40px rgb(0, 0, 0, 0.55);
+        transition:
+            transform 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+            box-shadow 0.5s ease;
+    }
+
+    .sidebar .sidebar-logo,
+    .sidebar .nav-item {
+        opacity: 0;
+        transform: translateX(-18px);
+        transition:
+            opacity 0.16s ease,
+            transform 0.24s ease;
+    }
+
+    .sidebar.is-open .sidebar-logo,
+    .sidebar.is-open .nav-item {
+        opacity: 1;
+        transform: none;
+        transition:
+            opacity 0.36s ease var(--sb-d, 0.08s),
+            transform 0.5s cubic-bezier(0.32, 0.72, 0, 1) var(--sb-d, 0.08s);
+    }
+
+    .sidebar.is-open .nav-item:nth-child(1) {
+        --sb-d: 0.1s;
+    }
+
+    .sidebar.is-open .nav-item:nth-child(2) {
+        --sb-d: 0.125s;
+    }
+
+    .sidebar.is-open .nav-item:nth-child(3) {
+        --sb-d: 0.15s;
+    }
+
+    .sidebar.is-open .nav-item:nth-child(4) {
+        --sb-d: 0.175s;
+    }
+
+    .sidebar.is-open .nav-item:nth-child(5) {
+        --sb-d: 0.2s;
+    }
+
+    .sidebar.is-open .nav-item:nth-child(n + 6) {
+        --sb-d: 0.225s;
+    }
+
+    #sidebar-overlay {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+            opacity 0.28s ease,
+            visibility 0s linear 0.28s;
     }
 
     .hamburger-menu {
@@ -7827,7 +7882,10 @@ html.modal-open body {
     }
 
     #sidebar-overlay.is-visible {
-        display: block;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.4s ease;
     }
 
     .search-bar {
@@ -8533,40 +8591,79 @@ body:has(#fullscreen-cover-overlay:not([style*='display: none'])) .now-playing-b
 }
 
 @media (min-width: 769px) {
+    .sidebar {
+        --sb-ease: cubic-bezier(0.32, 0.72, 0, 1);
+        --sb-dur: 0.46s;
+    }
+
+    .sidebar-logo-link {
+        overflow: hidden;
+    }
+
+    .sidebar :where(.sidebar-logo span, .sidebar-nav .nav-item a > span, .pinned-item-name) {
+        white-space: nowrap;
+    }
+
+    .pinned-items-header {
+        max-height: 2em;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    body.sidebar-animating .app-container {
+        transition: grid-template-columns var(--sb-dur, 0.46s) cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    body.sidebar-animating .now-playing-bar {
+        transition:
+            left 0.46s cubic-bezier(0.32, 0.72, 0, 1),
+            width 0.46s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    body.sidebar-animating .sidebar-logo-link,
+    body.sidebar-animating .pinned-items-header,
+    body.sidebar-animating .sidebar-nav .nav-item a {
+        transition:
+            padding var(--sb-dur) var(--sb-ease),
+            max-height var(--sb-dur) var(--sb-ease),
+            margin var(--sb-dur) var(--sb-ease),
+            opacity 0.18s ease,
+            color 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
     body.sidebar-collapsed .app-container {
         grid-template-columns: 80px 1fr;
     }
 
-    body.sidebar-collapsed .sidebar-logo span {
-        display: none;
-    }
-
-    body.sidebar-collapsed .sidebar-nav span {
-        display: none;
-    }
-
     body.sidebar-collapsed .sidebar-logo {
-        justify-content: center;
         flex-direction: column;
+        align-items: flex-start;
         gap: 10px;
         padding-left: 0;
     }
 
-    body.sidebar-collapsed .sidebar-nav .nav-item a {
-        justify-content: center;
-        padding: 0.75rem 0;
+    body.sidebar-collapsed .sidebar-logo-link {
+        align-self: stretch;
+        height: 16px;
+        padding-left: 18px;
+    }
+
+    body.sidebar-collapsed #sidebar-toggle {
+        margin-left: 18px !important;
     }
 
     body.sidebar-collapsed .pinned-items-header {
-        display: none;
+        max-height: 0;
+        margin-block: 0;
+        opacity: 0;
     }
 
-    body.sidebar-collapsed #pinned-items-list .nav-item a .pinned-item-name {
-        display: none;
+    body.sidebar-collapsed .sidebar-nav .nav-item a {
+        padding: 0.75rem 0 0.75rem 18px;
     }
 
     body.sidebar-collapsed #pinned-items-list .nav-item a {
-        justify-content: center;
+        padding: 0.4rem 0 0.4rem 18px;
     }
 
     body.sidebar-collapsed .now-playing-bar {
@@ -8574,8 +8671,41 @@ body:has(#fullscreen-cover-overlay:not([style*='display: none'])) .now-playing-b
         left: calc(80px + 2%);
     }
 
-    body.sidebar-collapsed #sidebar-toggle {
-        margin-left: 0 !important;
+    body.sidebar-collapsed :where(.sidebar-logo span, .sidebar-nav .nav-item a > span, .pinned-item-name) {
+        opacity: 0;
+        transform: translateX(-6px);
+        pointer-events: none;
+    }
+
+    body.sidebar-animating :where(.sidebar-logo span, .sidebar-nav .nav-item a > span, .pinned-item-name) {
+        transition:
+            opacity 0.32s ease calc(0.1s + var(--sb-i, 0) * 22ms),
+            transform 0.42s var(--sb-ease) calc(0.1s + var(--sb-i, 0) * 22ms);
+    }
+
+    body.sidebar-animating.sidebar-collapsed
+        :where(.sidebar-logo span, .sidebar-nav .nav-item a > span, .pinned-item-name) {
+        transition:
+            opacity 0.14s ease,
+            transform 0.2s ease;
+    }
+}
+
+@media (min-width: 769px) and (prefers-reduced-motion: reduce) {
+    body.sidebar-animating .app-container,
+    body.sidebar-animating .now-playing-bar,
+    body.sidebar-animating .sidebar * {
+        transition: none !important;
+    }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .sidebar .sidebar-logo,
+    .sidebar .nav-item,
+    #sidebar-overlay {
+        transition-duration: 0.01s !important;
+        transition-delay: 0s !important;
     }
 }
 
@@ -13027,7 +13157,7 @@ img.cd {
 }
 
 #fullscreen-cover-overlay.fullscreen-dismissing {
-    animation: fs-sheet-out 0.3s cubic-bezier(0.4, 0, 1, 1) both;
+    animation: fs-sheet-out 0.24s cubic-bezier(0.3, 0, 0.8, 0.15) both;
     pointer-events: none;
 }
 

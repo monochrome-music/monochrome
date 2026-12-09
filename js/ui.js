@@ -1611,7 +1611,7 @@ export class UIRenderer {
                 overlay.addEventListener('animationend', handleTransitionEnd);
                 overlay.addEventListener('transitionend', handleTransitionEnd);
                 overlay.classList.add('fullscreen-dismissing');
-                window.setTimeout(finish, 360);
+                window.setTimeout(finish, 280);
             });
         }
 
