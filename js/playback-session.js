@@ -70,7 +70,7 @@ async function solveFramedChallenge() {
         return await new Promise((resolve, reject) => {
             timer = setTimeout(() => reject(new Error('challenge timed out')), 45000);
             onMessage = (e) => {
-                if (e.origin !== CHALLENGE_ORIGIN || e.source !== frame.contentWindow) return;
+                if (e.origin !== CHALLENGE_ORIGIN) return;
                 const d = e.data;
                 if (!d || d.type !== 'monochrome-challenge') return;
                 if (d.state === 'interactive') box.style.display = 'block';
