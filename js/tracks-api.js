@@ -1,10 +1,4 @@
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
-// js/tracks-api.js
-
-/**
- * API client and normalizers for Music API Proxy & Track Streamer (Rust port).
- * Public Host: https://tracks.monochrome.st
- */
 
 export const TRACKS_API_BASE_URL = 'https://search-api.monochrome.st/default';
 export const CATALOG_API_BASE_URL = 'https://search-api.monochrome.st/catalog';
@@ -47,11 +41,6 @@ const decodeVorbisComments = (bytes) => {
     return tags;
 };
 
-/**
- * Reads Vorbis comments out of the leading FLAC metadata blocks.
- * Returns a map of upper-cased tag names to value arrays, or null when the
- * buffer does not contain a complete comment block.
- */
 export function parseFlacVorbisTags(buffer) {
     const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
     if (bytes.length < 8) return null;
@@ -78,27 +67,17 @@ export function parseFlacVorbisTags(buffer) {
     return null;
 }
 
-/**
- * Cleans and normalizes string for fuzzy title/artist matching.
- * @param {string} str
- * @returns {string}
- */
 export function cleanString(str) {
     return String(str || '')
         .toLowerCase()
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/\b(feat|featuring|ft)\.?\s+.*$/i, '')
-        .replace(/[\(\[\{].*?[\)\]\}]/g, '')
+        .replace(/[([{].*?[)\]}]/g, '')
         .replace(/[^a-z0-9]/g, '')
         .trim();
 }
 
-/**
- * Normalizes a raw track from tracks.monochrome.st.
- * @param {Object} item
- * @returns {Object} Normalized track
- */
 export function normalizeTracksTrack(item) {
     if (!item) return null;
     const trackId = String(item.trackId || item.id || '');
@@ -206,11 +185,6 @@ export function normalizeTracksTrack(item) {
     };
 }
 
-/**
- * Normalizes a release/album from tracks.monochrome.st.
- * @param {Object} item
- * @returns {Object} Normalized album
- */
 export function normalizeTracksRelease(item) {
     if (!item) return null;
     const releaseId = String(item.releaseId || item.id || '');
@@ -273,11 +247,6 @@ export function normalizeTracksRelease(item) {
     };
 }
 
-/**
- * Normalizes an artist from tracks.monochrome.st.
- * @param {Object} item
- * @returns {Object} Normalized artist
- */
 export function normalizeTracksArtist(item) {
     if (!item) return null;
     const artistId = String(item.artistId || item.id || '');
@@ -303,11 +272,6 @@ export function normalizeTracksArtist(item) {
     };
 }
 
-/**
- * Normalizes a playlist from tracks.monochrome.st.
- * @param {Object} item
- * @returns {Object} Normalized playlist
- */
 export function normalizeTracksPlaylist(item) {
     if (!item) return null;
     const playlistId = String(item.playlistId || item.id || '');
@@ -329,11 +293,6 @@ export function normalizeTracksPlaylist(item) {
     };
 }
 
-/**
- * Normalizes unified search results from tracks.monochrome.st.
- * @param {Object} response
- * @returns {Object} Standardized search results for UI consumption
- */
 export function normalizeTracksSearchResults(response = {}) {
     const rawTracks = response.tracks || [];
     const rawReleases = response.releases || [];
@@ -374,12 +333,6 @@ export function normalizeTracksSearchResults(response = {}) {
     };
 }
 
-/**
- * Extracts search suggestions from tracks search results.
- * @param {Object|Array} results
- * @param {string} query
- * @returns {Array} List of suggestion objects
- */
 export function extractTracksSuggestions(results, query) {
     const suggestions = [];
     const seen = new Set();
@@ -420,16 +373,9 @@ export function extractTracksSuggestions(results, query) {
     return suggestions;
 }
 
-/**
- * Scores a candidate track against a target track for playback streaming resolution.
- * @param {Object} candidate
- * @param {Object} target
- * @returns {number} Score (higher is better, 100+ is a strong match)
- */
 export function scoreTrackCandidate(candidate, target) {
     if (!candidate || !target) return 0;
 
-    // 1. Exact ISRC match is definitive
     const targetIsrc = (target.isrc || '').trim().toLowerCase();
     const candidateIsrc = (candidate.isrc || '').trim().toLowerCase();
     if (targetIsrc && candidateIsrc && targetIsrc === candidateIsrc) {
@@ -461,7 +407,6 @@ export function scoreTrackCandidate(candidate, target) {
         }
     }
 
-    // Check duration similarity (within 6 seconds)
     const targetDur = target.duration > 1000 ? Math.round(target.duration / 1000) : Math.round(target.duration || 0);
     const candDur =
         candidate.duration > 1000 ? Math.round(candidate.duration / 1000) : Math.round(candidate.duration || 0);
@@ -475,11 +420,6 @@ export function scoreTrackCandidate(candidate, target) {
     return score;
 }
 
-/**
- * TracksStreamerAPI - Client for the Rust Music API Proxy & Track Streamer.
- */
-// Label/copyright per release, kept across page loads so content filtering
-// doesn't refetch every release on each visit.
 class PersistentReleaseInfoCache extends Map {
     static KEY = 'release-info-cache-v1';
     static MAX = 3000;
@@ -489,9 +429,7 @@ class PersistentReleaseInfoCache extends Map {
         try {
             const stored = JSON.parse(localStorage.getItem(PersistentReleaseInfoCache.KEY) || '[]');
             for (const [id, info] of stored) super.set(id, info);
-        } catch {
-            /* ignore corrupt cache */
-        }
+        } catch {}
         this.saveTimer = null;
     }
 
@@ -508,9 +446,7 @@ class PersistentReleaseInfoCache extends Map {
                 this.saveTimer = null;
                 try {
                     localStorage.setItem(PersistentReleaseInfoCache.KEY, JSON.stringify([...this.entries()]));
-                } catch {
-                    /* quota */
-                }
+                } catch {}
             }, 2000);
         }
         return this;
@@ -531,9 +467,6 @@ export class TracksStreamerAPI {
         this.pendingRequests = new Map();
     }
 
-    /**
-     * Internal fetch with retries on transient errors (502, 503, 504).
-     */
     async fetchWithRetry(url, options = {}, retries = 2) {
         let lastError = null;
         for (let attempt = 0; attempt <= retries; attempt++) {
@@ -595,10 +528,6 @@ export class TracksStreamerAPI {
         return track;
     }
 
-    /**
-     * Unified search across tracks, releases, artists, and playlists.
-     * Upstream: GET /search?q=:query
-     */
     async search(query, options = {}) {
         const cleanQuery = (query || '').trim();
         if (!cleanQuery) {
@@ -625,7 +554,6 @@ export class TracksStreamerAPI {
             const data = await response.json();
             const normalized = normalizeTracksSearchResults(data);
 
-            // Index tracks, releases, and artists in local caches
             for (const track of normalized.tracks.items) {
                 this.trackCache.set(String(track.tracksTrackId), track);
                 this.trackCache.set(String(track.id), track);
@@ -652,10 +580,6 @@ export class TracksStreamerAPI {
         }
     }
 
-    /**
-     * Track-specific search with optional limit.
-     * Upstream: GET /search/tracks?q=:query&limit=:limit
-     */
     async searchTracks(query, options = {}) {
         const cleanQuery = (query || '').trim();
         if (!cleanQuery) return { items: [] };
@@ -693,10 +617,6 @@ export class TracksStreamerAPI {
         return result;
     }
 
-    /**
-     * Release-specific search with optional limit.
-     * Upstream: GET /search/releases?q=:query&limit=:limit
-     */
     async searchAlbums(query, options = {}) {
         const cleanQuery = (query || '').trim();
         if (!cleanQuery) return { items: [] };
@@ -734,10 +654,6 @@ export class TracksStreamerAPI {
         return result;
     }
 
-    /**
-     * Artist-specific search with optional limit.
-     * Upstream: GET /search/artists?q=:query&limit=:limit
-     */
     async searchArtists(query, options = {}) {
         const cleanQuery = (query || '').trim();
         if (!cleanQuery) return { items: [] };
@@ -774,9 +690,6 @@ export class TracksStreamerAPI {
         return result;
     }
 
-    /**
-     * Search suggestions for search autocomplete dropdown.
-     */
     async suggestions(query, options = {}) {
         const cleanQuery = (query || '').trim();
         if (!cleanQuery) return [];
@@ -798,12 +711,6 @@ export class TracksStreamerAPI {
         }
     }
 
-    /**
-     * Reads the leading FLAC metadata of a catalog track to recover its title,
-     * artists, album and copyright. The catalog has no track-metadata route, so
-     * this is the only way to resolve a track that was opened by direct link.
-     * Upstream: GET /track/:id with a byte range request.
-     */
     async getTrackInfoFromStream(trackId, options = {}) {
         const id = String(trackId || '').replace(/^tracks:(?:track:)?/, '');
         if (!id) return null;
@@ -822,7 +729,6 @@ export class TracksStreamerAPI {
             1
         );
 
-        // Without a partial response the server would send the whole track.
         if (!response.ok || response.status !== 206) return null;
 
         const buffer = await response.arrayBuffer();
@@ -848,10 +754,6 @@ export class TracksStreamerAPI {
         return track;
     }
 
-    /**
-     * Fetches just the label/copyright metadata for a release.
-     * Upstream: GET /releases/:id
-     */
     async getReleaseInfo(releaseId, options = {}) {
         const id = String(releaseId).replace(/^tracks:(?:album:)?/, '');
         if (!id) return null;
@@ -909,10 +811,6 @@ export class TracksStreamerAPI {
         }
     }
 
-    /**
-     * Fetches album/release information by ID.
-     * Upstream: GET /releases/:id
-     */
     async getAlbum(releaseId, options = {}) {
         const id = String(releaseId).replace(/^tracks:(?:album:)?/, '');
         if (this.releaseCache.has(id)) {
@@ -977,10 +875,6 @@ export class TracksStreamerAPI {
         }
     }
 
-    /**
-     * Fetches artist profile, discography, and biography.
-     * Upstream: GET /artists/:id
-     */
     async getArtist(artistId, options = {}) {
         const id = String(artistId).replace(/^tracks:(?:artist:)?/, '');
         if (this.artistCache.has(id)) {
@@ -1010,8 +904,6 @@ export class TracksStreamerAPI {
             const eps = (data.singles || []).map(normalizeTracksRelease).filter(Boolean);
             const compilations = (data.compilations || []).map(normalizeTracksRelease).filter(Boolean);
 
-            // Release metadata (label/copyright) lets the client hide blocked
-            // labels even when a track response does not carry it itself.
             const releaseInfoById = new Map();
             for (const release of [...(data.albums || []), ...(data.singles || []), ...(data.compilations || [])]) {
                 const releaseId = String(release.releaseId || release.id || '');
@@ -1044,7 +936,6 @@ export class TracksStreamerAPI {
             const rawTopTracks = data.topTracks || [];
             let topTracks = rawTopTracks.map(normalizeTracksTrack).filter(Boolean).map(withReleaseInfo);
 
-            // If topTracks was empty, extract up to 10 sample tracks from albums/singles
             if (topTracks.length === 0) {
                 const sampleTracks = [];
                 for (const rel of [...(data.albums || []), ...(data.singles || [])]) {
@@ -1093,13 +984,6 @@ export class TracksStreamerAPI {
         }
     }
 
-    /**
-     * Returns direct streaming information for a track on tracks.monochrome.st.
-     * @param {string} trackIdOrRecordingId
-     * @param {string} quality
-     * @param {Object} options
-     * @returns {Object} Stream info object
-     */
     getStreamUrl(trackIdOrRecordingId, quality = 'LOSSLESS', options = {}) {
         const rawId = String(trackIdOrRecordingId || '').replace(/^tracks:(?:track:)?/, '');
         const streamUrl = `${this.baseUrl}/track/${rawId}`;
@@ -1120,22 +1004,11 @@ export class TracksStreamerAPI {
         };
     }
 
-    /**
-     * Resolves a track stream from tracks.monochrome.st.
-     * If the track is native to tracks.monochrome.st, returns immediate stream URL.
-     * If external, searches by title+artist/ISRC on tracks.monochrome.st and resolves the highest quality FLAC stream.
-     *
-     * @param {string|Object} idOrTrack
-     * @param {string} quality
-     * @param {Object} options
-     * @returns {Promise<Object|null>} Stream info or null if unresolved
-     */
     async resolveTrackStream(idOrTrack, quality = 'LOSSLESS', options = {}) {
         await ensurePlaybackSession();
         const inputTrack = options.track || (typeof idOrTrack === 'object' ? idOrTrack : null);
         const id = typeof idOrTrack === 'string' ? idOrTrack : String(inputTrack?.id || '');
 
-        // 1. Direct match: Already a tracks.monochrome.st track
         if (inputTrack?.tracksTrackId || inputTrack?.recordingId) {
             const trackId = inputTrack.tracksTrackId || inputTrack.recordingId;
             return this.getStreamUrl(trackId, quality, { track: inputTrack });
@@ -1146,12 +1019,10 @@ export class TracksStreamerAPI {
             return this.getStreamUrl(cleanId, quality, { track: inputTrack });
         }
 
-        // Check if id is a 17-20 digit numeric snowflake (Rythm/Coda ID)
         if (/^\d{17,20}$/.test(id)) {
             return this.getStreamUrl(id, quality, { track: inputTrack });
         }
 
-        // 2. Check resolution cache
         const resKey = `${inputTrack?.artist?.name || ''}::${inputTrack?.title || ''}::${inputTrack?.isrc || ''}::${id}`;
         if (this.resolutionCache.has(resKey)) {
             const cachedTrackId = this.resolutionCache.get(resKey);
@@ -1160,7 +1031,6 @@ export class TracksStreamerAPI {
             }
         }
 
-        // 3. Resolve external track by metadata
         const title = inputTrack?.title;
         const artist =
             inputTrack?.artist?.name ||
@@ -1191,7 +1061,6 @@ export class TracksStreamerAPI {
                 }
             }
 
-            // Require minimum match threshold (85) or exact ISRC (200)
             if (bestCandidate && bestScore >= 85) {
                 const resolvedTrackId = bestCandidate.tracksTrackId || bestCandidate.trackId;
                 this.resolutionCache.set(resKey, resolvedTrackId);
@@ -1209,9 +1078,6 @@ export class TracksStreamerAPI {
         }
     }
 
-    /**
-     * Clears in-memory caches.
-     */
     clearCache() {
         this.searchCache.clear();
         this.trackCache.clear();

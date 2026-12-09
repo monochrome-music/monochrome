@@ -1,4 +1,3 @@
-//js/api.js
 import { pickStream, reportPlayback, resolveCatalogId } from './source-picker.js';
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 import {
@@ -116,7 +115,7 @@ export class LosslessAPI {
         };
 
         const tryInstances = async (instances) => {
-            const maxTotalAttempts = instances.length * 2; // Allow some retries across instances
+            const maxTotalAttempts = instances.length * 2;
             let lastError = null;
             let instanceIndex = Math.floor(Math.random() * instances.length);
 
@@ -334,7 +333,6 @@ export class LosslessAPI {
 
         if (albumIdsToFetch.length === 0) return tracks;
 
-        // Limit the number of albums to fetch to prevent spamming
         const limitedIds = albumIdsToFetch.slice(0, maxRequests);
         if (albumIdsToFetch.length > maxRequests) {
             console.warn(`[Enrich] Too many albums to fetch (${albumIdsToFetch.length}). limiting to ${maxRequests}.`);
@@ -342,7 +340,6 @@ export class LosslessAPI {
 
         const albumDateMap = new Map();
 
-        // Chunk requests to avoid spamming
         const chunkSize = 5;
         for (let i = 0; i < limitedIds.length; i += chunkSize) {
             const chunk = limitedIds.slice(i, i + chunkSize);
@@ -504,7 +501,6 @@ export class LosslessAPI {
                 return null;
             }
 
-            // Check if it's a DASH manifest (XML)
             if (decoded.includes('<MPD')) {
                 const blob = new Blob([decoded], { type: 'application/dash+xml' });
                 return URL.createObjectURL(blob);
@@ -542,13 +538,11 @@ export class LosslessAPI {
         const unique = new Map();
 
         for (const album of albums) {
-            // Key based on title and numberOfTracks (excluding duration and explicit)
             const key = JSON.stringify([album.title, album.numberOfTracks || 0]);
 
             if (unique.has(key)) {
                 const existing = unique.get(key);
 
-                // Priority 1: Explicit
                 if (album.explicit && !existing.explicit) {
                     unique.set(key, album);
                     continue;
@@ -557,7 +551,6 @@ export class LosslessAPI {
                     continue;
                 }
 
-                // Priority 2: More Metadata Tags (if explicit status is same)
                 const existingTags = existing.mediaMetadata?.tags?.length || 0;
                 const newTags = album.mediaMetadata?.tags?.length || 0;
 
@@ -828,27 +821,22 @@ export class LosslessAPI {
         const response = await this.fetchWithRetry(`/album/?id=${id}`);
         const jsonData = await response.json();
 
-        // Unwrap the data property if it exists
         const data = jsonData.data || jsonData;
 
         let album, tracksSection;
 
         if (data && typeof data === 'object' && !Array.isArray(data)) {
-            // Check for album metadata at root level
             if ('numberOfTracks' in data || 'title' in data) {
                 album = this.prepareAlbum(data);
             }
 
-            // Set tracksSection if items exist
             if ('items' in data) {
                 tracksSection = data;
 
-                // If we still don't have album but have items with tracks, try to extract album from first track
                 if (!album && data.items && data.items.length > 0) {
                     const firstItem = data.items[0];
                     const track = firstItem.item || firstItem;
 
-                    // Check if track has album property
                     if (track && track.album) {
                         album = this.prepareAlbum(track.album);
                     }
@@ -858,7 +846,6 @@ export class LosslessAPI {
 
         if (!album) throw new Error('Album not found');
 
-        // If album exists but has no artist, try to extract from tracks
         if (!album.artist && tracksSection?.items && tracksSection.items.length > 0) {
             const firstTrack = tracksSection.items[0];
             const track = firstTrack.item || firstTrack;
@@ -867,7 +854,6 @@ export class LosslessAPI {
             }
         }
 
-        // If album exists but has no releaseDate, try to extract from tracks
         if (!album.releaseDate && tracksSection?.items && tracksSection.items.length > 0) {
             const firstTrack = tracksSection.items[0];
             const track = firstTrack.item || firstTrack;
@@ -883,7 +869,6 @@ export class LosslessAPI {
 
         let tracks = (tracksSection?.items || []).map((i) => this.prepareTrack(i.item || i));
 
-        // Handle pagination if there are more tracks
         if (album && album.numberOfTracks > tracks.length) {
             let offset = tracks.length;
             const SAFE_MAX_TRACKS = 10000;
@@ -912,17 +897,8 @@ export class LosslessAPI {
                     const preparedItems = nextItems.map((i) => this.prepareTrack(i.item || i));
                     if (preparedItems.length === 0) break;
 
-                    // Safeguard: If API ignores offset, it returns the first page again.
-                    // Check if the first new item matches the very first track we have.
                     if (tracks.length > 0 && preparedItems[0].id === tracks[0].id) {
                         break;
-                    }
-
-                    // Also check if the first new item matches the last track we have (overlap check)
-                    if (tracks.length > 0 && preparedItems[0].id === tracks[tracks.length - 1].id) {
-                        // If it's just one overlap, maybe we should skip it?
-                        // But usually offset should be precise.
-                        // If we see exact same id as first track, it's definitely a loop.
                     }
 
                     tracks = tracks.concat(preparedItems);
@@ -934,7 +910,6 @@ export class LosslessAPI {
             }
         }
 
-        // Enrich tracks with album releaseDate if available
         if (album?.releaseDate) {
             tracks = tracks.map((track) => {
                 if (track.album && !track.album.releaseDate) {
@@ -946,8 +921,6 @@ export class LosslessAPI {
 
         tracks = tracks.map((t) => {
             if (t.album) {
-                // Propagate the parent album's cover to each track's album sub-object when
-                // the API omits it in the per-track album object (common for album endpoints).
                 t.album = new TrackAlbum({
                     ...t.album,
                     cover: t.album.cover || album.cover,
@@ -972,23 +945,19 @@ export class LosslessAPI {
         const response = await this.fetchWithRetry(`/playlist/?id=${id}`);
         const jsonData = await response.json();
 
-        // Unwrap the data property if it exists
         const data = jsonData.data || jsonData;
 
         let playlist = null;
         let tracksSection = null;
 
-        // Check for direct playlist property (common in v2 responses)
         if (data.playlist) {
             playlist = data.playlist;
         }
 
-        // Check for direct items property
         if (data.items) {
             tracksSection = { items: data.items };
         }
 
-        // Fallback: iterate if we still missed something or if structure is flat array
         if (!playlist || !tracksSection) {
             const entries = Array.isArray(data) ? data : [data];
             for (const entry of entries) {
@@ -1007,7 +976,6 @@ export class LosslessAPI {
             }
         }
 
-        // Fallback 2: If we have a list of entries but no explicit playlist object, try to find one that looks like a playlist
         if (!playlist && Array.isArray(data)) {
             for (const entry of data) {
                 if (entry && typeof entry === 'object' && ('uuid' in entry || 'numberOfTracks' in entry)) {
@@ -1021,7 +989,6 @@ export class LosslessAPI {
 
         let tracks = (tracksSection?.items || []).map((i) => this.prepareTrack(i.item || i));
 
-        // Handle pagination if there are more tracks
         if (playlist.numberOfTracks > tracks.length) {
             let offset = tracks.length;
             const SAFE_MAX_TRACKS = 10000;
@@ -1050,8 +1017,6 @@ export class LosslessAPI {
                     const preparedItems = nextItems.map((i) => this.prepareTrack(i.item || i));
                     if (preparedItems.length === 0) break;
 
-                    // Safeguard: If API ignores offset, it returns the first page again.
-                    // Check if the first new item matches the very first track we have.
                     if (tracks.length > 0 && preparedItems[0].id === tracks[0].id) {
                         break;
                     }
@@ -1064,10 +1029,6 @@ export class LosslessAPI {
                 }
             }
         }
-
-        // Enrich tracks with album release dates
-        // Removed to reduce API load. Playlists can be very large.
-        // tracks = await this.enrichTracksWithAlbumDates(tracks);
 
         tracks = tracks.map((t) => {
             if (t.album) {
@@ -1099,8 +1060,6 @@ export class LosslessAPI {
 
         let tracks = items.map((i) => this.prepareTrack(i.item || i));
 
-        // Enrich tracks with album release dates
-        // Limited to reduce API load
         tracks = await this.enrichTracksWithAlbumDates(tracks, 10);
 
         tracks = tracks.map((t) => {
@@ -1191,7 +1150,6 @@ export class LosslessAPI {
         const primaryResponse = await this.fetchWithRetry(`/artist/?id=${artistId}`);
         const primaryJsonData = await primaryResponse.json();
 
-        // Unwrap data property if it exists, then unwrap artist property if it exists
         let primaryData = primaryJsonData.data || primaryJsonData;
         const rawArtist = primaryData.artist || (Array.isArray(primaryData) ? primaryData[0] : primaryData);
 
@@ -1297,7 +1255,6 @@ export class LosslessAPI {
             (a, b) => new Date(b.releaseDate || 0) - new Date(a.releaseDate || 0)
         );
 
-        // Enrich tracks with album release dates
         const tracks = options.lightweight ? topTracks : await this.enrichTracksWithAlbumDates(topTracks);
 
         const result = { ...artist, albums, eps, tracks, videos };
@@ -1318,7 +1275,6 @@ export class LosslessAPI {
         }
 
         try {
-            // Use f parameter with skip_tracks=true to get toptracks from the dedicated endpoint
             const response = await this.fetchWithRetry(
                 `/artist/?f=${artistId}&skip_tracks=true&offset=${offset}&limit=${limit}`
             );
@@ -1332,15 +1288,12 @@ export class LosslessAPI {
                 data.tracks?.length
             );
 
-            // Extract tracks from the response
             let tracks = [];
 
-            // Check for tracks array directly (from toptracks endpoint)
             if (Array.isArray(data.tracks)) {
                 tracks = data.tracks;
             }
 
-            // Also scan for tracks in the data structure
             if (tracks.length === 0) {
                 const trackMap = new Map();
                 const isTrack = (v) => v?.id && v.duration;
@@ -1370,7 +1323,6 @@ export class LosslessAPI {
             tracks = tracks.map((t) => this.prepareTrack(t)).sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
             tracks = await this.enrichTracksWithAlbumDates(tracks);
 
-            // Safeguard: If API ignores offset, it returns the same first tracks
             const hasMore = tracks.length === limit && (offset === 0 || tracks[0]?.id !== options.firstTrackId);
             const result = {
                 tracks,
@@ -1398,7 +1350,6 @@ export class LosslessAPI {
             });
             const data = await response.json();
 
-            // Handle various response structures
             const items = data.artists || data.items || data.data || (Array.isArray(data) ? data : []);
 
             const result = items.map((artist) => this.prepareArtist(artist));
@@ -1518,16 +1469,13 @@ export class LosslessAPI {
             return apiResponse;
         }
 
-        // unwrap { version, data } if present
         const raw = apiResponse.data ?? apiResponse;
 
-        // fabricate the track object expected by parseTrackLookup
         const trackStub = {
             duration: raw.duration ?? 0,
             id: raw.trackId ?? null,
         };
 
-        // return exactly what parseTrackLookup expects
         return [trackStub, raw];
     }
 
@@ -1643,9 +1591,6 @@ export class LosslessAPI {
         const cached = await this.cache.get('recommendations', id);
         if (cached) return cached;
 
-        // Track radio used to come from an upstream mix endpoint. The configured
-        // catalog instances do not expose an equivalent route, so let callers
-        // fall back to their own recommendation logic.
         return [];
     }
 
@@ -1727,7 +1672,6 @@ export class LosslessAPI {
 
     async getStreamUrl(id, quality = 'LOSSLESS', options = {}) {
         const cacheKey = `stream_info_${id}_${quality}`;
-        // The backend picks the source; `options.exclude` lists sources that already failed here.
         const exclude = options?.exclude || [];
 
         if (!devModeSettings.isEnabled()) await ensurePlaybackSession();
@@ -1922,8 +1866,6 @@ export class LosslessAPI {
                 enrichedTrack.album = new EnrichedAlbum({
                     ...albumData.album,
                     ...enrichedTrack.album,
-                    // Preserve the full album's cover when the track's album cover is null/undefined,
-                    // since some API responses omit or null-out cover in the track's album sub-object.
                     cover: enrichedTrack.album?.cover || albumData.album?.cover,
                 });
 
@@ -1970,33 +1912,7 @@ export class LosslessAPI {
         return result;
     }
 
-    /**
-     * Downloads a track or video from the catalog in the specified quality.
-     *
-     * Fetches the direct stream, applies post-processing
-     * for audio tracks, adds metadata, and optionally triggers a browser download.
-     *
-     * @async
-     * @param {string} id - The track or video ID
-     * @param {string} [quality='LOSSLESS'] - The desired audio quality ('LOSSLESS', 'HIGH' or 'LOW').
-     *                                               Custom FFMPEG formats are transcoded from LOSSLESS.
-     * @param {string} filename - The filename to save the downloaded content as
-     * @param {Object} [options={}] - Additional download options
-     * @param {Function} [options.onProgress] - Callback function for progress updates with signature:
-     *                                          `(progressEvent) => void`
-     * @param {Object} [options.track] - Track metadata object to attach to the audio file
-     * @param {Object} [options.enriched] - A result from enrichTrack for this download operation
-     * @param {AbortSignal} [options.signal] - AbortSignal to cancel the download
-     * @param {boolean} [options.triggerDownload=true] - Whether to trigger browser download after completion
-     *
-     * @returns {Promise<Blob>} The downloaded content as a Blob object
-     *
-     * @throws {Error} If stream URL cannot be resolved, manifest is missing, or download fails
-     * @throws {AbortError} If the download is aborted via the signal
-     * @throws {FfmpegError} If audio transcoding fails
-     */
     async downloadTrack(id, quality = 'LOSSLESS', filename, options = {}) {
-        // Load ffmpeg in the background.
         loadFfmpeg().catch(console.error);
         const metadataModule = await import('./metadata.js');
         const { prefetchMetadataObjects, addMetadataToAudio } = metadataModule;
@@ -2006,7 +1922,6 @@ export class LosslessAPI {
         let prefetchPromises = null;
 
         try {
-            // Custom FFMPEG formats are not native catalog qualities; download LOSSLESS and transcode
             quality = normalizeQualityToken(quality) || quality;
             let downloadQuality = isCustomFormat(quality) ? 'LOSSLESS' : quality;
 
@@ -2064,9 +1979,7 @@ export class LosslessAPI {
             }
 
             {
-                // Try HEAD first to get Content-Length when GET uses chunked encoding (fixes #278)
                 let headContentLength = null;
-                // Monochrome playback URLs may be single-use, so the download GET must be the first request.
                 if (enriched.externalProvider !== 'monochrome') {
                     try {
                         const headResponse = await fetch(streamUrl, {
@@ -2078,9 +1991,7 @@ export class LosslessAPI {
                             const cl = headResponse.headers.get('Content-Length');
                             if (cl) headContentLength = parseInt(cl, 10);
                         }
-                    } catch (_) {
-                        /* ignore HEAD failure; proceed with GET */
-                    }
+                    } catch (_) {}
                 }
 
                 let pick = enriched.pick || null;
@@ -2134,7 +2045,6 @@ export class LosslessAPI {
                 blob = await applyAudioPostProcessing(blob, quality, onProgress, options.signal, postProcessingQuality);
             }
 
-            // Add metadata if track information is provided
             if (enrichedTrack) {
                 onProgress?.({
                     stage: 'processing',
@@ -2165,11 +2075,9 @@ export class LosslessAPI {
             }
 
             if (options.triggerDownload ?? true) {
-                // Detect actual format and fix filename extension if needed
                 const detectedExtension = await getExtensionFromBlob(blob);
                 let finalFilename = filename;
 
-                // Replace extension if it doesn't match detected format
                 const currentExtension = filename.split('.').pop()?.toLowerCase();
                 if (currentExtension && currentExtension !== detectedExtension) {
                     finalFilename = filename.replace(/\.[^.]+$/, `.${detectedExtension}`);
@@ -2206,8 +2114,6 @@ export class LosslessAPI {
             return id;
         }
 
-        // Bare IDs have no known artwork host; catalog responses always provide
-        // full artwork URLs, so fall back to the bundled logo.
         return '/images/monochrome_logo.svg';
     }
 

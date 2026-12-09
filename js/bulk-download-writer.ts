@@ -1,8 +1,5 @@
 import { triggerDownload } from './download-utils';
 
-/**
- * A single entry to be included in a ZIP archive or written directly to a folder.
- */
 export interface WriterEntry {
     name: string;
     lastModified: Date;
@@ -18,18 +15,10 @@ async function loadClientZip() {
     }
 }
 
-/**
- * Interface for writing a collection of file entries to an output destination.
- * Each implementation handles its own output selection (save dialog, directory picker, etc.)
- * and throws a DOMException with name 'AbortError' if the user cancels.
- */
 export interface IBulkDownloadWriter {
     write(files: AsyncIterable<WriterEntry>): Promise<void>;
 }
 
-/**
- * Triggers individual downloads for each file entry, one after another.
- */
 class SequentialFileWriter implements IBulkDownloadWriter {
     constructor() {}
 
@@ -61,10 +50,6 @@ const sequentialFileWriter = new SequentialFileWriter();
 
 export { sequentialFileWriter as SequentialFileWriter };
 
-/**
- * Streams a ZIP archive to a file via the File System Access API.
- * Prompts the user to choose a save location with showSaveFilePicker.
- */
 export class ZipStreamWriter implements IBulkDownloadWriter {
     constructor(private readonly suggestedFilename: string) {}
 
@@ -81,10 +66,6 @@ export class ZipStreamWriter implements IBulkDownloadWriter {
     }
 }
 
-/**
- * Collects a ZIP archive into a Blob and triggers a browser download.
- * Works on all browsers without requiring the File System Access API.
- */
 export class ZipBlobWriter implements IBulkDownloadWriter {
     constructor(private readonly filename: string) {}
 
@@ -96,52 +77,27 @@ export class ZipBlobWriter implements IBulkDownloadWriter {
     }
 }
 
-/**
- * Writes files directly into a user-chosen folder using the standard browser
- * File System Access API (showDirectoryPicker). Subdirectories embedded in
- * file entry names are created automatically.
- *
- * Use the static {@link FolderPickerWriter.create} method to obtain an instance;
- * the constructor is private so the directory handle is always set before use.
- */
 export class FolderPickerWriter implements IBulkDownloadWriter {
     private constructor(private readonly dirHandle: FileSystemDirectoryHandle) {}
 
-    /** Returns the underlying directory handle (e.g. to persist it for later re-use). */
     getDirHandle(): FileSystemDirectoryHandle {
         return this.dirHandle;
     }
 
-    /**
-     * Creates a {@link FolderPickerWriter} from an already-obtained handle
-     * without showing a directory picker.  Useful when re-using a stored handle
-     * whose permission has already been verified by the caller.
-     */
     static fromHandle(handle: FileSystemDirectoryHandle): FolderPickerWriter {
         return new FolderPickerWriter(handle);
     }
 
-    /**
-     * Prompts the user to pick a writable directory, or re-uses a previously
-     * saved handle when one is supplied and write permission can be obtained.
-     * Returns a new {@link FolderPickerWriter} bound to the chosen directory.
-     * If the user dismisses the picker, the promise rejects with a DOMException
-     * whose name is "AbortError".
-     */
     static async create(savedHandle?: FileSystemDirectoryHandle | null): Promise<FolderPickerWriter> {
-        // Try to re-use a saved handle first
         if (savedHandle) {
             try {
                 const permission = await savedHandle.requestPermission({ mode: 'readwrite' });
                 if (permission === 'granted') {
                     return new FolderPickerWriter(savedHandle);
                 }
-            } catch {
-                // Fall through to show the picker
-            }
+            } catch {}
         }
 
-        // showDirectoryPicker is part of the File System Access API (not yet in all TS DOM libs)
         try {
             const dirHandle: FileSystemDirectoryHandle = await window.showDirectoryPicker({
                 mode: 'readwrite',
@@ -198,11 +154,6 @@ export function isFileSystemWriteBroken(): boolean {
     return fileSystemWritesBroken;
 }
 
-/**
- * Wraps a File System Access writer and falls back to a regular browser download
- * when the browser exposes the API but writing fails (e.g. createWritable on Android).
- * Entries the primary writer already committed are not repeated.
- */
 export class FallbackWriter implements IBulkDownloadWriter {
     constructor(
         private readonly primary: IBulkDownloadWriter,

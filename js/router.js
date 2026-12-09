@@ -1,4 +1,3 @@
-//router.js
 import { getTrackArtists } from './utils.js';
 import { loadProfile } from './profile.js';
 
@@ -30,8 +29,6 @@ export function createRouter(ui) {
         const page = parts[0];
         const param = parts.slice(1).join('/');
 
-        // Helper to extract provider prefix and ID from params
-        // Supports formats like: /track/t/123 (legacy), /track/123 (default)
         const extractProviderAndId = (p) => {
             if (p.startsWith('t/')) {
                 return { provider: 'legacy', id: p.slice(2) };

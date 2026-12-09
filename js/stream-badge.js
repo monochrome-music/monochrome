@@ -1,7 +1,3 @@
-// Shows what the listener is actually being served: the format is sniffed from
-// the first bytes of the stream rather than taken from catalog metadata. The
-// source is the codename the backend's picker chose.
-
 import { escapeHtml } from './utils.js';
 
 const sourceName = (info) => info?.source || info?.provider || 'unknown';
@@ -11,7 +7,6 @@ const probeCache = new Map();
 function parseHead(bytes) {
     const ascii = (from, len) => String.fromCharCode(...bytes.slice(from, from + len));
     if (ascii(0, 4) === 'fLaC' && bytes.length >= 22) {
-        // STREAMINFO follows the 4-byte block header at offset 4.
         const sampleRateHz = (bytes[18] << 12) | (bytes[19] << 4) | (bytes[20] >> 4);
         const channels = ((bytes[20] >> 1) & 0x7) + 1;
         const bitDepth = (((bytes[20] & 0x1) << 4) | (bytes[21] >> 4)) + 1;
@@ -25,7 +20,6 @@ function parseHead(bytes) {
     return null;
 }
 
-/** Fetches the first 42 bytes of a direct stream and reads its real format. */
 export async function probeStream(url, cacheKey = url) {
     if (!url || !/^https?:/.test(url)) return null;
     if (probeCache.has(cacheKey)) return probeCache.get(cacheKey);

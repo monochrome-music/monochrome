@@ -79,14 +79,10 @@ function seedArtistName(track) {
     return track?.artist?.name || track?.artists?.[0]?.name || (typeof track?.artist === 'string' ? track.artist : '');
 }
 
-// Deezer item id -> matched catalog item (or null), persisted so the home page doesn't
-// re-run dozens of catalog searches on every visit.
 const MATCH_STORE_KEY = 'dz-match-cache-v1';
 const MATCH_TTL = 7 * 24 * 60 * 60 * 1000;
 const MATCH_MAX = 800;
 
-// Finished recommendation lists, keyed by seed artists. Deezer radio is randomized, so
-// without this every home visit produced new candidates and a fresh round of searches.
 const RECS_STORE_KEY = 'dz-recs-cache-v1';
 const RECS_TTL = 6 * 60 * 60 * 1000;
 const RECS_MAX = 20;
@@ -132,7 +128,6 @@ class PersistentCache {
         const hit = this.get(key);
         if (hit) return hit.item;
         const item = await fn();
-        // Empty lists usually mean upstream trouble; don't pin them.
         if (!(Array.isArray(item) && item.length === 0)) this.set(key, item);
         return item;
     }
