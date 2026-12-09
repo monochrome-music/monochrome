@@ -304,9 +304,7 @@ export function completeDownloadTask(trackId, success = true, message = null) {
         progressFill.style.background = '#10b981';
         statusEl.textContent = '✓ Downloaded';
         statusEl.style.color = '#10b981';
-        cancelBtn.remove();
-
-        setTimeout(() => removeDownloadTask(trackId), 3000);
+        cancelBtn.title = 'Dismiss';
     } else {
         progressFill.style.background = '#ef4444';
         statusEl.textContent = message || '✗ Download failed';
@@ -314,9 +312,7 @@ export function completeDownloadTask(trackId, success = true, message = null) {
         cancelBtn.innerHTML = `
             ${SVG_CLOSE(20)}
         `;
-        cancelBtn.onclick = () => removeDownloadTask(trackId);
-
-        setTimeout(() => removeDownloadTask(trackId), 5000);
+        cancelBtn.title = 'Dismiss';
     }
 }
 
@@ -1100,6 +1096,8 @@ function updateBulkDownloadProgress(notifEl, current, total, currentItem, progre
 function completeBulkDownload(notifEl, success = true, message = null, { failedTracks = 0, totalTracks = 0 } = {}) {
     const progressFill = notifEl.querySelector('.download-progress-fill');
     const statusEl = notifEl.querySelector('.download-status');
+    const dismissBtn = notifEl.querySelector('.download-cancel');
+    if (dismissBtn) dismissBtn.title = 'Dismiss';
 
     const partial = success && failedTracks > 0;
 
@@ -1109,30 +1107,15 @@ function completeBulkDownload(notifEl, success = true, message = null, { failedT
         progressFill.style.background = '#f59e0b';
         statusEl.textContent = `warning: ${succeeded}/${totalTracks} downloaded - ${failedTracks} failed`;
         statusEl.style.color = '#f59e0b';
-
-        setTimeout(() => {
-            notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
-            setTimeout(() => notifEl.remove(), 300);
-        }, 8000);
     } else if (success) {
         progressFill.style.width = '100%';
         progressFill.style.background = '#10b981';
         statusEl.textContent = '✓ Download complete';
         statusEl.style.color = '#10b981';
-
-        setTimeout(() => {
-            notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
-            setTimeout(() => notifEl.remove(), 300);
-        }, 3000);
     } else {
         progressFill.style.background = '#ef4444';
         statusEl.textContent = message || '✗ Download failed';
         statusEl.style.color = '#ef4444';
-
-        setTimeout(() => {
-            notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
-            setTimeout(() => notifEl.remove(), 300);
-        }, 5000);
     }
 }
 
