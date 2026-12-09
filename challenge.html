@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="robots" content="noindex" />
+        <title>Monochrome</title>
+        <style>
+            html,
+            body {
+                margin: 0;
+                background: transparent;
+                overflow: hidden;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="w"></div>
+        <script>
+            const PARENTS = ['tauri://localhost', 'http://tauri.localhost', 'https://tauri.localhost'];
+            const send = (msg) => {
+                if (window.parent === window) return;
+                for (const o of PARENTS) window.parent.postMessage({ type: 'monochrome-challenge', ...msg }, o);
+            };
+            window.onTurnstile = () => {
+                const id = turnstile.render('#w', {
+                    sitekey: '0x4AAAAAAGmew3RJQYpSCpQZ',
+                    appearance: 'interaction-only',
+                    'before-interactive-callback': () => send({ state: 'interactive' }),
+                    'after-interactive-callback': () => send({ state: 'idle' }),
+                    callback: (token) => send({ state: 'done', token }),
+                    'error-callback': () => send({ state: 'error' }),
+                    'timeout-callback': () => turnstile.reset(id),
+                });
+            };
+        </script>
+        <script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstile"
+            async
+            defer
+        ></script>
+    </body>
+</html>
