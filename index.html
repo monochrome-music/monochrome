@@ -116,13 +116,17 @@
                     if (localStorage.getItem('disable-blur-effects') === 'true') {
                         document.documentElement.classList.add('disable-blur-effects');
                     }
-
-                    const theme = localStorage.getItem('monochrome-theme');
+                    const theme = localStorage.getItem('monochrome-theme') || 'system';
                     const css = localStorage.getItem('custom_theme_css');
                     const palette = localStorage.getItem('monochrome-custom-theme');
-                    if (!theme) return;
+                    const resolved =
+                        theme === 'system'
+                            ? matchMedia('(prefers-color-scheme: dark)').matches
+                                ? 'monochrome'
+                                : 'white'
+                            : theme;
 
-                    document.documentElement.setAttribute('data-theme', theme);
+                    document.documentElement.setAttribute('data-theme', resolved);
 
                     if (theme === 'custom') {
                         if (css) {
@@ -146,8 +150,8 @@
                 }
             })();
         </script>
-      <script type="module" crossorigin src="./assets/index-DGJBt2Mb.js"></script>
-      <link rel="stylesheet" crossorigin href="./assets/index-xoTSw2x6.css">
+      <script type="module" crossorigin src="./assets/index-C239ucR1.js"></script>
+      <link rel="stylesheet" crossorigin href="./assets/index-x5NhmDe1.css">
     </head>
 
     <body>
@@ -1036,38 +1040,44 @@
         <div id="email-auth-modal" class="modal">
             <div class="modal-overlay"></div>
             <div class="modal-content email-auth-modal-content">
-                <div class="email-auth-modal-header">
-                    <h3>Email Authentication</h3>
-                    <button
-                        type="button"
-                        class="btn-icon email-auth-modal-close"
-                        id="email-auth-modal-close"
-                        title="Close"
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                <div class="modal-header">
+                    <div class="modal-heading">
+                        <h3 class="modal-title">Sign in with email</h3>
+                        <p class="modal-description">Sync your library, playlists and settings across devices.</p>
+                    </div>
+                    <button type="button" class="modal-x" id="email-auth-modal-close" aria-label="Close">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
                     </button>
                 </div>
-                <input
-                    type="email"
-                    id="auth-email"
-                    class="template-input email-auth-input"
-                    placeholder="Email Address"
-                />
-                <div class="email-auth-password-block">
-                    <input
-                        type="password"
-                        id="auth-password"
-                        class="template-input email-auth-input"
-                        placeholder="Password"
-                    />
-                    <button type="button" id="reset-password-btn" class="email-auth-forgot-link">
-                        Forgot password?
-                    </button>
-                </div>
-                <div class="email-auth-actions">
-                    <button type="button" id="email-signin-btn" class="btn-primary email-auth-submit">Sign In</button>
-                    <button type="button" id="email-signup-btn" class="btn-secondary email-auth-submit">Sign Up</button>
-                </div>
+                <form class="email-auth-form" onsubmit="return false;">
+                    <div class="modal-field">
+                        <label class="modal-label" for="auth-email">Email</label>
+                        <input
+                            type="email"
+                            id="auth-email"
+                            class="modal-input"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                        />
+                    </div>
+                    <div class="modal-field">
+                        <span class="modal-label-row">
+                            <label class="modal-label" for="auth-password">Password</label>
+                            <button type="button" id="reset-password-btn" class="modal-link">Forgot?</button>
+                        </span>
+                        <input
+                            type="password"
+                            id="auth-password"
+                            class="modal-input"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                        />
+                    </div>
+                    <button type="submit" id="email-signin-btn" class="btn-primary modal-btn-block">Sign in</button>
+                    <p class="email-auth-alt">
+                        No account? <button type="button" id="email-signup-btn" class="modal-link">Create one</button>
+                    </p>
+                </form>
             </div>
         </div>
 
@@ -1172,30 +1182,41 @@
 
         <div id="sleep-timer-modal" class="modal">
             <div class="modal-overlay"></div>
-            <div class="modal-content" style="max-width: 300px">
-                <h3 style="text-align: center; margin-bottom: 1.5rem">Sleep Timer</h3>
-                <div class="timer-options">
-                    <button class="timer-option btn-secondary" data-minutes="5">5 minutes</button>
-                    <button class="timer-option btn-secondary" data-minutes="15">15 minutes</button>
-                    <button class="timer-option btn-secondary" data-minutes="30">30 minutes</button>
-                    <button class="timer-option btn-secondary" data-minutes="60">1 hour</button>
-                    <button class="timer-option btn-secondary" data-minutes="120">2 hours</button>
-                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem">
+            <div class="modal-content modal-sm">
+                <div class="modal-header">
+                    <div class="modal-heading">
+                        <h3 class="modal-title">Sleep timer</h3>
+                        <p class="modal-description">Music fades out and pauses when time's up.</p>
+                    </div>
+                    <button type="button" class="modal-x" id="cancel-sleep-timer" aria-label="Close">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <div class="sleep-status" hidden>
+                    <div>
+                        <div class="sleep-status-label">Stopping in</div>
+                        <div class="sleep-status-time"></div>
+                    </div>
+                    <div class="sleep-status-actions">
+                        <button type="button" id="sleep-extend-btn" class="btn-secondary">+15 min</button>
+                        <button type="button" id="sleep-off-btn" class="btn-secondary">Turn off</button>
+                    </div>
+                </div>
+                <div class="sleep-presets"></div>
+                <div class="sleep-custom">
+                    <div class="sleep-custom-input">
                         <input
                             type="number"
                             id="custom-minutes"
-                            class="template-input"
+                            class="modal-input"
                             placeholder="Custom"
                             min="1"
-                            max="480"
+                            max="720"
+                            inputmode="numeric"
                         />
-                        <button class="timer-option btn-primary" id="custom-timer-btn" style="padding: 0.5rem 1rem">
-                            Set
-                        </button>
+                        <span>min</span>
                     </div>
-                </div>
-                <div class="modal-actions" style="justify-content: center">
-                    <button id="cancel-sleep-timer" class="btn-secondary">Cancel</button>
+                    <button type="button" class="btn-primary" id="custom-timer-btn">Start</button>
                 </div>
             </div>
         </div>
@@ -2008,55 +2029,34 @@
                 </div>
 
                 <div id="page-parties" class="page">
-                    <div style="text-align: center; padding: 4rem 2rem; max-width: 600px; margin: 0 auto">
+                    <div class="parties-landing">
                         <h2 class="section-title">Listening Parties</h2>
-                        <p style="color: var(--muted-foreground); margin-bottom: 2rem">
-                            Listen to music together with your friends in real-time. Host controls the music, everyone
+                        <p class="parties-lede">
+                            Listen to music together with your friends in real time. Host controls the music, everyone
                             enjoys it.
                         </p>
-                        <div
-                            id="parties-disabled-notice"
-                            style="
-                                display: none;
-                                margin-bottom: 2rem;
-                                padding: 1rem;
-                                border: 1px solid var(--border);
-                                border-radius: 8px;
-                                background: var(--card);
-                                color: var(--muted-foreground);
-                                text-align: left;
-                            "
-                        >
-                            <strong style="display: block; color: var(--foreground); margin-bottom: 0.35rem">
-                                Temporarily unavailable
-                            </strong>
+                        <div id="parties-disabled-notice" class="parties-notice" style="display: none">
+                            <strong>Temporarily unavailable</strong>
                             Listening parties could not connect to the realtime server. Try again in a moment.
                         </div>
-                        <div id="parties-auth-required" style="display: none; margin-bottom: 2rem">
-                            <p style="margin-bottom: 1rem; color: var(--muted-foreground); font-size: 0.9rem">
-                                Hosting as a guest works. Signing in uses your profile name and avatar in the chat.
-                            </p>
-                            <button id="parties-login-btn" class="btn-secondary">Sign In / Sign Up</button>
-                        </div>
-                        <div id="parties-active-party" style="display: none; margin-bottom: 2rem">
-                            <p style="margin-bottom: 1rem; color: var(--muted-foreground); font-size: 0.9rem">
-                                You are already in a listening party.
-                            </p>
-                            <button id="parties-return-btn" class="btn-primary" style="width: 100%">
-                                Return to Party
-                            </button>
-                        </div>
-                        <div id="parties-host-controls" style="display: none">
-                            <input
-                                type="text"
-                                id="party-name-input"
-                                class="template-input"
-                                placeholder="Party Name"
-                                style="margin-bottom: 1rem"
-                            />
-                            <button id="create-party-btn" class="btn-primary" style="width: 100%">
-                                Create Listening Party
-                            </button>
+                        <div class="parties-panel">
+                            <div id="parties-auth-required" class="parties-auth" style="display: none">
+                                <p>Hosting as a guest works. Sign in to use your profile name and avatar in chat.</p>
+                                <button id="parties-login-btn" class="btn-secondary">Sign In</button>
+                            </div>
+                            <div id="parties-active-party" class="parties-form" style="display: none">
+                                <p class="parties-hint">You are already in a listening party.</p>
+                                <button id="parties-return-btn" class="btn-primary">Return to Party</button>
+                            </div>
+                            <div id="parties-host-controls" class="parties-form" style="display: none">
+                                <input
+                                    type="text"
+                                    id="party-name-input"
+                                    class="template-input"
+                                    placeholder="Party Name"
+                                />
+                                <button id="create-party-btn" class="btn-primary">Create Listening Party</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2721,7 +2721,7 @@
                             <div id="artist-detail-bio" class="artist-bio"></div>
                             <div class="detail-header-actions">
                                 <button id="play-artist-radio-btn" class="btn-primary" title="Artist Radio">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-volume-1" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6"/></svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-radio" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478M19.075 4.933a10 10 0 0 1 0 14.134M4.925 19.067a10 10 0 0 1 0-14.134M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></svg>
                                     <span>Radio</span>
                                 </button>
                                 <button id="shuffle-artist-btn" class="btn-primary" title="Shuffle">
@@ -6551,7 +6551,10 @@
                         fetchpriority="high"
                     />
                     <div class="details">
-                        <div class="title">Select a song</div>
+                        <div class="title-row">
+                            <div class="title">Select a song</div>
+                            <span class="np-quality"></span>
+                        </div>
                         <div class="album"></div>
                         <div class="artist"></div>
                     </div>
