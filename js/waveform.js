@@ -1,4 +1,5 @@
 // js/waveform.js
+import { isNativeAudio, nativePeaks } from './native-audio.js';
 
 export class WaveformGenerator {
     constructor() {
@@ -202,6 +203,16 @@ export class WaveformGenerator {
     async getWaveform(url, trackId) {
         if (this.cache.has(trackId)) {
             return this.cache.get(trackId);
+        }
+
+        if (isNativeAudio) {
+            try {
+                const result = await nativePeaks(url);
+                this.cache.set(trackId, result);
+                return result;
+            } catch (error) {
+                console.warn('Native waveform failed, falling back:', error);
+            }
         }
 
         try {

@@ -5,6 +5,7 @@
 import { isIos, isSafari } from './platform-detection.js';
 import { equalizerSettings, monoAudioSettings, binauralDspSettings } from './storage.js';
 import { BinauralDSP } from './binaural-dsp.js';
+import { isNativeAudio, makeNativeManager } from './native-audio.js';
 
 // Generate frequency array for given number of bands using logarithmic spacing
 function generateFrequencies(bandCount, minFreq = 20, maxFreq = 20000) {
@@ -440,6 +441,14 @@ class AudioContextManager {
         return baseQ * scalingFactor;
     }
 
+    _createSource(audioElement) {
+        return this.audioContext.createMediaElementSource(audioElement);
+    }
+
+    _autoResume() {
+        return true;
+    }
+
     /**
      * Register a callback to be called when audio graph is reconnected
      * @param {Function} callback - Function to call when graph changes
@@ -495,8 +504,7 @@ class AudioContextManager {
 
             if (true) {
                 if (!this.sources.has(audioElement)) {
-                    const src = this.audioContext.createMediaElementSource(audioElement);
-                    this.sources.set(audioElement, src);
+                    this.sources.set(audioElement, this._createSource(audioElement));
                 }
                 this.source = this.sources.get(audioElement);
 
@@ -542,7 +550,7 @@ class AudioContextManager {
                 if (this.audioContext.state === 'interrupted' || this.audioContext.state === 'suspended') {
                     console.log(`[AudioContext] State changed to ${this.audioContext.state}, attempting resume`);
                     setTimeout(() => {
-                        if (this.audioContext && this.audioContext.state !== 'running' && (this.source || true)) {
+                        if (this.audioContext && this.audioContext.state !== 'running' && this._autoResume()) {
                             this.audioContext.resume().catch((e) => {
                                 console.warn('[AudioContext] Auto-resume failed:', e);
                             });
@@ -577,7 +585,7 @@ class AudioContextManager {
                 this.audio = audioElement;
 
                 if (!this.sources.has(audioElement)) {
-                    this.sources.set(audioElement, this.audioContext.createMediaElementSource(audioElement));
+                    this.sources.set(audioElement, this._createSource(audioElement));
                 }
                 this.source = this.sources.get(audioElement);
 
@@ -597,7 +605,7 @@ class AudioContextManager {
 
         try {
             if (!this.sources.has(audioElement)) {
-                this.sources.set(audioElement, this.audioContext.createMediaElementSource(audioElement));
+                this.sources.set(audioElement, this._createSource(audioElement));
             }
             const source = this.sources.get(audioElement);
             const gainNode = this.audioContext.createGain();
@@ -1623,7 +1631,9 @@ class AudioContextManager {
 }
 
 // Export singleton instance
-export const audioContextManager = new AudioContextManager();
+export const audioContextManager = isNativeAudio
+    ? new (makeNativeManager(AudioContextManager))()
+    : new AudioContextManager();
 
 // Export presets and helper functions for settings UI
 export {

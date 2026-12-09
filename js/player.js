@@ -22,6 +22,7 @@ import {
 } from './storage.js';
 import { audioContextManager } from './audio-context.js';
 import { isIos, isSafari } from './platform-detection.js';
+import { isNativeAudio, nativizeMediaElement } from './native-audio.js';
 import { db } from './db.js';
 import { getProxyUrl } from './proxy-utils.js';
 import { getReplayGainScale } from './replay-gain.js';
@@ -56,6 +57,10 @@ export class Player {
             audioElement.insertAdjacentElement('afterend', crossfadeAudio);
         } catch {
             /* audio element unavailable; crossfade will be skipped */
+        }
+        if (isNativeAudio) {
+            nativizeMediaElement(audioElement, 0);
+            nativizeMediaElement(crossfadeAudio, 1);
         }
         this.audioElements = [audioElement, crossfadeAudio];
         this.video = document.getElementById('video-player');
@@ -269,7 +274,7 @@ export class Player {
     }
 
     shouldUseNativeVolumeControl() {
-        return isSafari;
+        return isSafari && !isNativeAudio;
     }
 
     applyReplayGain() {
@@ -2222,7 +2227,7 @@ export class Player {
     }
 
     shouldCorrectSafariSeek() {
-        return (isSafari || isIos) && this.currentStreamProvider === 'monochrome';
+        return (isSafari || isIos) && !isNativeAudio && this.currentStreamProvider === 'monochrome';
     }
 
     clampSeekTime(time, element = this.activeElement) {

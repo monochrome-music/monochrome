@@ -1521,7 +1521,9 @@ body.has-page-background .track-item:hover {
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--card);
+    background-color: var(--background, #000);
+    background-image: linear-gradient(var(--card), var(--card));
+    backdrop-filter: blur(24px);
     border: 1px solid var(--border);
     border-top: none;
     border-radius: 0 0 var(--radius) var(--radius);
@@ -1754,6 +1756,26 @@ input[type='search']::-webkit-search-cancel-button {
 
 .animate-spin {
     animation: spin 1s linear infinite;
+    transform-origin: 50% 50%;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+svg.animate-spin {
+    display: block;
+    flex-shrink: 0;
+}
+
+.player-controls .buttons .play-pause-btn svg.animate-spin {
+    width: 20px;
+    height: 20px;
+}
+
+@media (max-width: 480px) {
+    .player-controls .buttons .play-pause-btn svg.animate-spin {
+        width: 16px;
+        height: 16px;
+    }
 }
 
 .content-section {
