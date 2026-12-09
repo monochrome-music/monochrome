@@ -1,10 +1,10 @@
 # Monochrome Instances
 
-As of now, the only official Monochrome instance is [monochrome.st].
+Purpose: distinguishes the official hosted Monochrome deployment from unofficial public forks. Read when: checking instance status, reporting deployment bugs, or pointing users to a hosted app.
+Last verified: 2026-12-09.
 
-An _unofficial_ fork of Monochrome, which runs a modified version of Monochrome's codebase and is not kept up-to-date, is available at [indiachrome.pages.dev].
+## Status
 
-There are no other instances of Monochrome publicly available at this time.
-
-[monochrome.st]: https://monochrome.st
-[indiachrome.pages.dev]: https://indiachrome.pages.dev
+- Official hosted instance: [monochrome.st](https://monochrome.st).
+- Unofficial public fork (runs a modified codebase and is not maintained upstream): [indiachrome.pages.dev](https://indiachrome.pages.dev).
+- No other public Monochrome instances are officially operated.

@@ -22,6 +22,8 @@ const VIEWPORT_HEIGHTS = {
 
 const DEFAULT_ROUTES = [
     { name: 'home', path: '/' },
+    { name: 'discover', path: '/discover' },
+    { name: 'search', path: '/search' },
     { name: 'library', path: '/library' },
     { name: 'settings', path: '/settings' },
     { name: 'parties', path: '/parties' },
@@ -94,7 +96,15 @@ async function applyThemeBeforeLoad(context, theme) {
 
 async function waitForPageReady(page) {
     await page.waitForLoadState('domcontentloaded');
-    await page.waitForFunction(() => document.documentElement.dataset.appReady === 'true', { timeout: 10000 }).catch(
+    await page
+        .waitForFunction(
+            () =>
+                document.documentElement.dataset.appReady === 'true' &&
+                document.documentElement.dataset.routeReady === 'true',
+            { timeout: 10000 }
+        )
+        .catch(() => {});
+    await page.waitForFunction(() => document.querySelectorAll('.skeleton').length === 0, { timeout: 2500 }).catch(
         () => {}
     );
     await page.evaluate(async () => {

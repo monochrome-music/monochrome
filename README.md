@@ -25,6 +25,10 @@ An open-source, privacy-respecting, ad-free web music player built as a client-r
 | --- | --- | --- | --- |
 | Home, light | ![Home, light, 375px](docs/screenshots/home-375px-light.png) | ![Home, light, 768px](docs/screenshots/home-768px-light.png) | ![Home, light, 1440px](docs/screenshots/home-1440px-light.png) |
 | Home, dark | ![Home, dark, 375px](docs/screenshots/home-375px-dark.png) | ![Home, dark, 768px](docs/screenshots/home-768px-dark.png) | ![Home, dark, 1440px](docs/screenshots/home-1440px-dark.png) |
+| Discover, light | ![Discover, light, 375px](docs/screenshots/discover-375px-light.png) | ![Discover, light, 768px](docs/screenshots/discover-768px-light.png) | ![Discover, light, 1440px](docs/screenshots/discover-1440px-light.png) |
+| Discover, dark | ![Discover, dark, 375px](docs/screenshots/discover-375px-dark.png) | ![Discover, dark, 768px](docs/screenshots/discover-768px-dark.png) | ![Discover, dark, 1440px](docs/screenshots/discover-1440px-dark.png) |
+| Search, light | ![Search, light, 375px](docs/screenshots/search-375px-light.png) | ![Search, light, 768px](docs/screenshots/search-768px-light.png) | ![Search, light, 1440px](docs/screenshots/search-1440px-light.png) |
+| Search, dark | ![Search, dark, 375px](docs/screenshots/search-375px-dark.png) | ![Search, dark, 768px](docs/screenshots/search-768px-dark.png) | ![Search, dark, 1440px](docs/screenshots/search-1440px-dark.png) |
 | Library, light | ![Library, light, 375px](docs/screenshots/library-375px-light.png) | ![Library, light, 768px](docs/screenshots/library-768px-light.png) | ![Library, light, 1440px](docs/screenshots/library-1440px-light.png) |
 | Library, dark | ![Library, dark, 375px](docs/screenshots/library-375px-dark.png) | ![Library, dark, 768px](docs/screenshots/library-768px-dark.png) | ![Library, dark, 1440px](docs/screenshots/library-1440px-dark.png) |
 | Settings, light | ![Settings, light, 375px](docs/screenshots/settings-375px-light.png) | ![Settings, light, 768px](docs/screenshots/settings-768px-light.png) | ![Settings, light, 1440px](docs/screenshots/settings-1440px-light.png) |
