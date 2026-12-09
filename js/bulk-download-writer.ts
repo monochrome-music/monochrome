@@ -191,3 +191,77 @@ export class FolderPickerWriter implements IBulkDownloadWriter {
         }
     }
 }
+
+let fileSystemWritesBroken = false;
+
+export function isFileSystemWriteBroken(): boolean {
+    return fileSystemWritesBroken;
+}
+
+/**
+ * Wraps a File System Access writer and falls back to a regular browser download
+ * when the browser exposes the API but writing fails (e.g. createWritable on Android).
+ * Entries the primary writer already committed are not repeated.
+ */
+export class FallbackWriter implements IBulkDownloadWriter {
+    constructor(
+        private readonly primary: IBulkDownloadWriter,
+        private readonly makeFallback: () => IBulkDownloadWriter,
+        private readonly resumable: boolean
+    ) {}
+
+    async write(files: AsyncIterable<WriterEntry>): Promise<void> {
+        const source = files[Symbol.asyncIterator]();
+        let current: WriterEntry | null = null;
+        let pending = false;
+        let consumed = 0;
+        let sourceError = false;
+
+        const view: AsyncIterable<WriterEntry> = {
+            [Symbol.asyncIterator]: () => ({
+                next: async () => {
+                    pending = false;
+                    let result: IteratorResult<WriterEntry>;
+                    try {
+                        result = await source.next();
+                    } catch (error) {
+                        sourceError = true;
+                        throw error;
+                    }
+                    if (!result.done) {
+                        current = result.value as WriterEntry;
+                        pending = true;
+                        consumed += 1;
+                    }
+                    return result;
+                },
+                return: async () => ({ done: true, value: undefined }),
+            }),
+        };
+
+        try {
+            await this.primary.write(view);
+            return;
+        } catch (error) {
+            const aborted = error instanceof DOMException && error.name === 'AbortError';
+            const canResume = this.resumable || consumed === 0;
+            if (aborted || sourceError || !canResume) {
+                await source.return?.();
+                throw error;
+            }
+            console.warn('File System Access write failed, falling back to browser download:', error);
+            fileSystemWritesBroken = true;
+        }
+
+        const replay = pending ? current : null;
+        const rest = (async function* () {
+            if (replay) yield replay;
+            while (true) {
+                const result = await source.next();
+                if (result.done) return;
+                yield result.value;
+            }
+        })();
+        await this.makeFallback().write(rest);
+    }
+}

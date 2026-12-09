@@ -14,7 +14,14 @@ import {
 } from './utils.js';
 import { lyricsSettings, playlistSettings } from './storage.js';
 import { generateM3U, generateM3U8, generateCUE, generateNFO, generateJSON } from './playlist-generator.js';
-import { ZipStreamWriter, ZipBlobWriter, FolderPickerWriter, SequentialFileWriter } from './bulk-download-writer.ts';
+import {
+    ZipStreamWriter,
+    ZipBlobWriter,
+    FolderPickerWriter,
+    SequentialFileWriter,
+    FallbackWriter,
+    isFileSystemWriteBroken,
+} from './bulk-download-writer.ts';
 import { FfmpegProgress } from './ffmpeg.types.js';
 import { DownloadProgress, ProgressMessage, SegmentedDownloadProgress } from './progressEvents.js';
 import { db } from './db.js';
@@ -563,7 +570,7 @@ async function createSingleTrackFolderWriter() {
     if (!modernSettings.downloadSinglesToFolder) return null;
 
     const method = modernSettings.bulkDownloadMethod;
-    const hasFolderPicker = 'showDirectoryPicker' in window;
+    const hasFolderPicker = 'showDirectoryPicker' in window && !isFileSystemWriteBroken();
 
     if (method === BulkDownloadMethod.LocalMedia) {
         const localHandle = await db.getSetting('local_folder_handle');
@@ -615,10 +622,23 @@ async function createSingleTrackFolderWriter() {
  * or null when individual sequential downloads should be used.
  */
 async function createBulkWriter(folderName) {
+    const writer = await createPreferredBulkWriter(folderName);
+    const fallback = () => new ZipBlobWriter(`${folderName}.zip`);
+    if (writer instanceof FolderPickerWriter) return new FallbackWriter(writer, fallback, true);
+    if (writer instanceof ZipStreamWriter) return new FallbackWriter(writer, fallback, false);
+    return writer;
+}
+
+async function createPreferredBulkWriter(folderName) {
     const method = modernSettings.bulkDownloadMethod;
     const forceZipBlob = modernSettings.forceZipBlob;
-    const hasFileSystemAccess = 'showSaveFilePicker' in window && 'createWritable' in FileSystemFileHandle.prototype;
-    const hasFolderPicker = 'showDirectoryPicker' in window;
+    const fsBroken = isFileSystemWriteBroken();
+    const hasFileSystemAccess =
+        !fsBroken &&
+        'showSaveFilePicker' in window &&
+        typeof FileSystemFileHandle !== 'undefined' &&
+        'createWritable' in FileSystemFileHandle.prototype;
+    const hasFolderPicker = !fsBroken && 'showDirectoryPicker' in window;
 
     // ── Local Media Folder method ────────────────────────────────────────────
     if (method === BulkDownloadMethod.LocalMedia) {
@@ -1181,7 +1201,10 @@ export async function downloadTrackWithMetadata(
     try {
         // Resolve the folder writer before registering the download task so that
         // any permission prompt (requestPermission) shows before the UI task appears.
-        const folderWriter = (await createSingleTrackFolderWriter()) || SequentialFileWriter;
+        const preferredWriter = await createSingleTrackFolderWriter();
+        const folderWriter = preferredWriter
+            ? new FallbackWriter(preferredWriter, () => SequentialFileWriter, true)
+            : SequentialFileWriter;
 
         addDownloadTask(track.id, enrichedTrack, filename, api, controller);
 
