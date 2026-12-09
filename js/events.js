@@ -6,6 +6,7 @@ import {
     getTrackArtists,
     positionMenu,
     getShareUrl,
+    copyText,
     escapeHtml,
 } from './utils.js';
 import {
@@ -1932,12 +1933,7 @@ export async function handleTrackAction(
         const typeForUrl = type === 'user-playlist' ? 'userplaylist' : type;
         const url = getShareUrl(storedHref ? storedHref : `/${typeForUrl}/${item.id || item.uuid}`);
 
-        await navigator.clipboard
-            .writeText(url)
-            .then(() => {
-                showNotification('Link copied to clipboard!');
-            })
-            .catch(console.error);
+        if (await copyText(url)) showNotification('Link copied to clipboard!');
     } else if (action === 'open-in-new-tab') {
         // Use stored href from card if available, otherwise construct URL
         const contextMenu = document.getElementById('context-menu');

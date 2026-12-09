@@ -771,8 +771,33 @@ export function positionMenu(menu, x, y, anchorRect = null) {
     menu.style.visibility = 'visible';
 }
 
+export async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+            ok = document.execCommand('copy');
+        } catch {
+            ok = false;
+        }
+        ta.remove();
+        return ok;
+    }
+}
+
 export const getShareUrl = (path) => {
-    const baseUrl = window.NL_MODE ? 'https://monochrome.tf' : window.location.origin;
+    const origin = window.location.origin;
+    const isApp =
+        window.NL_MODE || window.__TAURI_INTERNALS__ || !/^https?:/.test(origin) || /tauri\.localhost$/.test(origin);
+    const baseUrl = isApp ? 'https://monochrome.st' : origin;
     const safePath = path.startsWith('/') ? path : `/${path}`;
     return `${baseUrl}${safePath}`;
 };

@@ -242,6 +242,11 @@ export class MusicAPI {
         const tracksTrack = this.getCachedTracksTrack(id);
         if (tracksTrack) return tracksTrack;
         if (/^\d{17,20}$/.test(String(id))) {
+            const fromCatalog = await this.tracksStreamerAPI.getTrack(id).catch(() => null);
+            if (fromCatalog) {
+                this.cacheTracks([fromCatalog]);
+                return fromCatalog;
+            }
             const fromStream = await this.tracksStreamerAPI.getTrackInfoFromStream(id).catch(() => null);
             if (fromStream) {
                 this.cacheTracks([fromStream]);
