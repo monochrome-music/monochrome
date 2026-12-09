@@ -2869,6 +2869,7 @@ export class UIRenderer {
         await this.showPage('home');
         if (this.renderLock && Date.now() - this.renderLock < 20000) return;
         const lock = (this.renderLock = Date.now());
+        let unlockLater = false;
 
         try {
             await this.setupHomeTabs();
@@ -2912,17 +2913,18 @@ export class UIRenderer {
                     }
                 };
 
-            await this.renderHomeRecent();
-
-            // Load dynamic sections in parallel with pre-fetched seeds
-            const seeds = await this.getSeeds();
-            await Promise.all([
+            const seeds = this.getSeeds();
+            unlockLater = true;
+            void Promise.allSettled([
+                this.renderHomeRecent(),
                 this.renderHomeSongs(false, seeds),
                 this.renderHomeAlbums(false, seeds),
                 this.renderHomeArtists(false, seeds),
-            ]);
+            ]).finally(() => {
+                if (this.renderLock === lock) this.renderLock = 0;
+            });
         } finally {
-            if (this.renderLock === lock) this.renderLock = 0;
+            if (!unlockLater && this.renderLock === lock) this.renderLock = 0;
         }
     }
 
@@ -3163,7 +3165,7 @@ export class UIRenderer {
             }
 
             try {
-                const seeds = providedSeeds || (await this.getSeeds());
+                const seeds = await (providedSeeds || this.getSeeds());
 
                 const [favorites, playlists, history] = await Promise.all([
                     db.getFavorites('track'),
@@ -3226,7 +3228,7 @@ export class UIRenderer {
             }
 
             try {
-                const seeds = providedSeeds || (await this.getSeeds());
+                const seeds = await (providedSeeds || this.getSeeds());
                 if (seeds.length) {
                     const similarAlbums = await this.api.getRecommendedAlbumsForTracks(seeds, 16);
                     const filteredAlbums = await this.filterUserContent(similarAlbums, 'album');
@@ -3511,7 +3513,7 @@ export class UIRenderer {
             }
 
             try {
-                const seeds = providedSeeds || (await this.getSeeds());
+                const seeds = await (providedSeeds || this.getSeeds());
                 const artistSeed = seeds.find((t) => (t.artist && t.artist.id) || (t.artists && t.artists.length > 0));
                 const artistId = artistSeed ? artistSeed.artist?.id || artistSeed.artists?.[0]?.id : null;
 
