@@ -33,6 +33,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { openEditProfile } from './profile.js';
 import { ThemeStore } from './themeStore.js';
 import './commandPalette.js';
+import { initModals } from './modal.js';
 import { initTracker } from './tracker.js';
 import { initAnalytics } from './analytics.js';
 import { parseJSPF, parseXSPF, parseXML, parseM3U, parseDynamicCSV, importToLibrary } from './playlist-importer.js';
@@ -362,6 +363,7 @@ async function uploadCoverImage(file) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+    initModals();
     await modernSettings.waitPending();
 
     // Request persistent storage to reduce risk of browser wiping data on updates or cleanup

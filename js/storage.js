@@ -2,6 +2,7 @@
 
 import { SVG_RIGHT_ARROW } from './icons';
 import { isBlockedMetadata } from './content-filter.ts';
+import { closeModal, topModal } from './modal.js';
 
 export const apiSettings = {
     STORAGE_KEY: 'monochrome-api-instances-v9',
@@ -3198,9 +3199,6 @@ export const modalSettings = {
         if (document.querySelector('.modal.active')) {
             return true;
         }
-        if (document.querySelector('.modal-overlay')) {
-            return true;
-        }
         const modalIds = [
             'playlist-modal',
             'folder-modal',
@@ -3223,36 +3221,8 @@ export const modalSettings = {
     },
 
     closeAllModals() {
-        // Close all modal overlays
-        document.querySelectorAll('.modal-overlay').forEach((modal) => {
-            modal.remove();
-        });
-
-        // Close all modals with active class
-        document.querySelectorAll('.modal.active').forEach((modal) => {
-            modal.classList.remove('active');
-        });
-
-        // Close specific modals by ID
-        const modalIds = [
-            'playlist-modal',
-            'folder-modal',
-            'playlist-select-modal',
-            'shortcuts-modal',
-            'missing-tracks-modal',
-            'sleep-timer-modal',
-            'discography-download-modal',
-            'custom-db-modal',
-            'tracker-modal',
-            'epilepsy-warning-modal',
-        ];
-
-        modalIds.forEach((id) => {
-            const modal = document.getElementById(id);
-            if (modal) {
-                modal.classList.remove('active');
-            }
-        });
+        for (let i = 0, top; i < 20 && (top = topModal()); i++) closeModal(top);
+        document.querySelectorAll('.modal.active').forEach((modal) => modal.classList.remove('active'));
     },
 };
 

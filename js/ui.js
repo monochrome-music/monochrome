@@ -1,5 +1,7 @@
 //js/ui.js
 import { showNotification } from './downloads.js';
+import { removeModal } from './modal.js';
+import { renderSocialLinksHTML } from './social-links.js';
 import {
     formatTime,
     createPlaceholder,
@@ -78,13 +80,6 @@ import {
     SVG_BIN,
     SVG_TRASH,
     SVG_GLOBE,
-    SVG_INSTAGRAM,
-    SVG_FACEBOOK,
-    SVG_YOUTUBE,
-    SVG_TWITTER,
-    SVG_LINK,
-    SVG_SOUNDCLOUD,
-    SVG_APPLE,
     SVG_REPEAT,
     SVG_REPEAT_ONE,
     SVG_PLAY_LARGE,
@@ -1237,7 +1232,7 @@ export class UIRenderer {
     }
 
     getFullscreenQualityBadgeHTML(track) {
-        const nowPlayingTitle = document.querySelector('.now-playing-bar .title');
+        const nowPlayingTitle = document.querySelector('.now-playing-bar .np-quality');
         if (nowPlayingTitle && this.player?.currentTrack?.id === track?.id) {
             const badges = Array.from(nowPlayingTitle.querySelectorAll('.quality-badge'));
             const liveBadge = badges.find((badge) => getComputedStyle(badge).display !== 'none') || badges[0];
@@ -2580,7 +2575,7 @@ export class UIRenderer {
 
         const authServerAvailable = await this.checkPartiesServerAvailable();
         if (areListeningPartiesDisabled() || !authServerAvailable) {
-            if (disabledNotice) disabledNotice.style.display = 'block';
+            if (disabledNotice) disabledNotice.style.display = '';
             if (hostControls) hostControls.style.display = 'none';
             if (authRequired) authRequired.style.display = 'none';
             if (activeParty) activeParty.style.display = 'none';
@@ -2589,7 +2584,7 @@ export class UIRenderer {
 
         if (disabledNotice) disabledNotice.style.display = 'none';
         if (partyManager.currentParty?.id) {
-            if (activeParty) activeParty.style.display = 'block';
+            if (activeParty) activeParty.style.display = '';
             if (hostControls) hostControls.style.display = 'none';
             if (authRequired) authRequired.style.display = 'none';
             if (returnBtn) returnBtn.onclick = () => navigate(`/party/${partyManager.currentParty.id}`);
@@ -2597,11 +2592,11 @@ export class UIRenderer {
         }
 
         if (activeParty) activeParty.style.display = 'none';
-        if (hostControls) hostControls.style.display = 'block';
+        if (hostControls) hostControls.style.display = '';
         if (authManager.user) {
             if (authRequired) authRequired.style.display = 'none';
         } else {
-            if (authRequired) authRequired.style.display = 'block';
+            if (authRequired) authRequired.style.display = '';
             if (loginBtn) loginBtn.onclick = () => navigate('/account');
         }
     }
@@ -5287,7 +5282,7 @@ export class UIRenderer {
                             e.preventDefault();
                             e.stopPropagation();
                         }
-                        modal.remove();
+                        removeModal(modal);
                     };
 
                     modal.querySelector('.modal-overlay').onclick = close;
@@ -5304,7 +5299,7 @@ export class UIRenderer {
                                 e.stopPropagation();
                                 const { type, id } = link.dataset;
                                 if (type && id) {
-                                    modal.remove();
+                                    removeModal(modal);
                                     navigate(`/${type}/t/${id}`);
                                 }
                             }
@@ -5428,7 +5423,7 @@ export class UIRenderer {
 
             this.api.getArtistSocials(artist.name).then((links) => {
                 if (socialsEl && links.length > 0) {
-                    socialsEl.innerHTML = links.map((link) => this.createSocialLinkHTML(link)).join('');
+                    socialsEl.innerHTML = renderSocialLinksHTML(links);
                 }
             });
 
@@ -5828,40 +5823,6 @@ export class UIRenderer {
             // Secondary sections failing must not wipe out content that already rendered.
             console.error('Failed to render artist page sections:', error);
         }
-    }
-
-    createSocialLinkHTML(link) {
-        const url = link.url;
-
-        if (url.includes('tidal.com')) return '';
-
-        let icon = SVG_GLOBE(24);
-        let title = 'Website';
-
-        if (url.includes('twitter.com') || url.includes('x.com')) {
-            icon = SVG_TWITTER(24);
-            title = 'Twitter';
-        } else if (url.includes('instagram.com')) {
-            icon = SVG_INSTAGRAM(24);
-            title = 'Instagram';
-        } else if (url.includes('facebook.com')) {
-            icon = SVG_FACEBOOK(24);
-            title = 'Facebook';
-        } else if (url.includes('youtube.com')) {
-            icon = SVG_YOUTUBE(24);
-            title = 'YouTube';
-        } else if (url.includes('spotify.com') || url.includes('open.spotify.com')) {
-            icon = SVG_LINK(24);
-            title = 'Spotify';
-        } else if (url.includes('soundcloud.com')) {
-            icon = SVG_SOUNDCLOUD(24);
-            title = 'SoundCloud';
-        } else if (url.includes('apple.com')) {
-            icon = SVG_APPLE(24);
-            title = 'Apple Music';
-        }
-
-        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="social-link" title="${title}">${icon}</a>`;
     }
 
     async renderRecentPage() {

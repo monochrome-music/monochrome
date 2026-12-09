@@ -5,7 +5,6 @@ import {
     getTrackTitle,
     getTrackArtistsHTML,
     getTrackYearDisplay,
-    createQualityBadgeHTML,
     escapeHtml,
     normalizeQualityToken,
 } from './utils.js';
@@ -32,6 +31,8 @@ import { SVG_CLOCK, SVG_PLAY, SVG_PAUSE } from './icons.js';
 import { UIRenderer } from './ui.js';
 import { MediaSession } from '@capgo/capacitor-media-session';
 import { withPlaybackSession } from './playback-session.js';
+
+const PLAYBACK_POSITION_KEY = 'monochrome-playback-position';
 
 export class Player {
     static #instance = null;
@@ -150,6 +151,8 @@ export class Player {
         }
 
         this.loadQueueState();
+        this.restorePlaybackPosition();
+        this.trackPlaybackPosition();
         await this.setupMediaSession();
 
         this.radioEnabled = radioSettings.isEnabled();
@@ -282,7 +285,7 @@ export class Player {
         const curvedVolume = exponentialVolumeSettings.applyCurve(this.userVolume);
 
         // Calculate effective volume
-        return Math.max(0, Math.min(1, curvedVolume * scale));
+        return Math.max(0, Math.min(1, curvedVolume * scale * (this._sleepFade ?? 1)));
     }
 
     applyAudioEffects() {
@@ -376,6 +379,7 @@ export class Player {
                         setImgSrcset(coverEl);
                     }
                 }
+                this.ensureNowPlayingCover(track);
                 if (titleEl) {
                     this.updateNowPlayingTitle(track);
                 }
@@ -404,6 +408,122 @@ export class Player {
                 this.updateMediaSession(track);
             }
         }
+    }
+
+    savePlaybackPosition() {
+        const el = this.activeElement;
+        const track = this.currentTrack;
+        if (!track || !el) return;
+        if (!(el.src || el.currentSrc)) return;
+        const time = el.currentTime;
+        const duration = el.duration || track.duration || 0;
+        try {
+            if (!time || (duration && duration - time < 5)) {
+                localStorage.removeItem(PLAYBACK_POSITION_KEY);
+            } else {
+                localStorage.setItem(
+                    PLAYBACK_POSITION_KEY,
+                    JSON.stringify({ id: String(track.id), time: Math.floor(time * 10) / 10 })
+                );
+            }
+        } catch {}
+    }
+
+    restorePlaybackPosition() {
+        this.resumePosition = 0;
+        const track = this.currentTrack;
+        if (!track) return;
+        let saved = null;
+        try {
+            saved = JSON.parse(localStorage.getItem(PLAYBACK_POSITION_KEY) || 'null');
+        } catch {}
+        if (!saved || saved.id !== String(track.id) || !(saved.time > 0)) return;
+        this.resumePosition = saved.time;
+        const duration = track.duration || 0;
+        const pct = duration ? Math.min(100, (saved.time / duration) * 100) : 0;
+        document.querySelectorAll('#progress-fill, #fs-progress-fill').forEach((el) => (el.style.width = `${pct}%`));
+        document
+            .querySelectorAll('#current-time, #fs-current-time')
+            .forEach((el) => (el.textContent = formatTime(saved.time)));
+    }
+
+    trackPlaybackPosition() {
+        let last = 0;
+        const onTime = (e) => {
+            if (e.target !== this.activeElement) return;
+            const now = Date.now();
+            if (now - last < 3000) return;
+            last = now;
+            this.savePlaybackPosition();
+        };
+        const onPause = (e) => {
+            if (e.target === this.activeElement) this.savePlaybackPosition();
+        };
+        [...this.audioElements, this.video].filter(Boolean).forEach((element) => {
+            element.addEventListener('timeupdate', onTime);
+            element.addEventListener('pause', onPause);
+            element.addEventListener('seeked', onPause);
+        });
+        window.addEventListener('pagehide', () => this.savePlaybackPosition());
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') this.savePlaybackPosition();
+        });
+    }
+
+    ensureNowPlayingCover(track, imgEl = document.querySelector('.now-playing-bar .cover')) {
+        if (!track || !imgEl || imgEl.tagName !== 'IMG' || track.isLocal || track.type === 'video') return;
+        const fallback = '/images/monochrome_logo.svg';
+        const lookup = async () => {
+            const key = `${track.id}:${track.album?.id ?? ''}`;
+            this._coverLookups ??= new Map();
+            if (this._coverLookups.has(key)) return this._coverLookups.get(key);
+            const pending = (async () => {
+                let cover = null;
+                if (track.album?.id) {
+                    cover = (await this.api.getAlbum(track.album.id).catch(() => null))?.album?.cover || null;
+                }
+                if (
+                    !cover &&
+                    track.id &&
+                    !track.isPodcast &&
+                    !track.isTracker &&
+                    !/^(podcast_|tracker-)/.test(String(track.id))
+                ) {
+                    const meta = await this.api.getTrackMetadata(track.id).catch(() => null);
+                    cover = meta?.album?.cover || meta?.image || meta?.cover || null;
+                }
+                return cover;
+            })();
+            this._coverLookups.set(key, pending);
+            return pending;
+        };
+        const apply = async () => {
+            const cover = await lookup();
+            const url = cover && this.api.getCoverUrl(cover);
+            if (!url || url === fallback || this.currentTrack?.id !== track.id) return;
+            track.album = { ...(track.album || {}), cover };
+            const current = document.querySelector('.now-playing-bar .cover');
+            if (current?.tagName === 'IMG') {
+                current.removeAttribute('srcset');
+                current.src = url;
+            }
+            this.updateMediaSession(track);
+            void this.saveQueueState().catch(() => {});
+        };
+        const src = imgEl.getAttribute('src') || '';
+        if (!src || src.endsWith(fallback)) {
+            void apply();
+            return;
+        }
+        imgEl.addEventListener(
+            'error',
+            () => {
+                imgEl.removeAttribute('srcset');
+                imgEl.src = fallback;
+                void apply();
+            },
+            { once: true }
+        );
     }
 
     async saveQueueState() {
@@ -842,6 +962,7 @@ export class Player {
     }
 
     async playTrackFromQueue(startTime = 0, recursiveCount = 0, _isRetry = false, options = {}) {
+        this.resumePosition = 0;
         const { preserveGestureToken = false, preparedPlayback = null } = options;
 
         const currentSequence = ++this.playbackSequence;
@@ -989,6 +1110,7 @@ export class Player {
                         imgEl.removeAttribute('sizes');
                     }
                 }
+                this.ensureNowPlayingCover(track, imgEl);
             }
             if (this.audio) {
                 const isInFullscreen = document.getElementById('fullscreen-cover-overlay')?.style.display === 'flex';
@@ -1166,19 +1288,13 @@ export class Player {
                 }
 
                 // Manifest ReplayGain: prefer it, supplement with track info if needed
-                // events.js adds a source here when it keeps failing for this track; the backend skips it.
-                if (this.sourceRetry && this.sourceRetry.id !== track.id) this.sourceRetry = null;
-                const exclude = this.sourceRetry?.exclude || [];
                 const cachedPreload = this.preloadCache.get(track.id);
-                const cachedStreamInfo =
-                    preparedPlayback || (cachedPreload && exclude.includes(cachedPreload.source))
-                        ? null
-                        : cachedPreload;
+                const cachedStreamInfo = preparedPlayback ? null : cachedPreload;
                 const streamInfoPromise = preparedPlayback?.streamInfo
                     ? Promise.resolve(preparedPlayback.streamInfo)
                     : cachedStreamInfo
                       ? Promise.resolve({ ...cachedStreamInfo, url: withPlaybackSession(cachedStreamInfo.url) })
-                      : this.api.getStreamUrl(track.id, this.quality, { track, exclude });
+                      : this.api.getStreamUrl(track.id, this.quality, { track });
 
                 // We only need the legacy track info if we missed getting ReplayGain from the manifest endpoint
                 let resolvedStreamInfo = await streamInfoPromise;
@@ -1303,6 +1419,9 @@ export class Player {
     // Tell the user why a track won't play, naming the source when one was picked.
     reportUnavailable(track, error) {
         if (!track || track.isLocal) return;
+        const now = Date.now();
+        if (this.lastUnavailable?.id === track.id && now - this.lastUnavailable.at < 30000) return;
+        this.lastUnavailable = { id: track.id, at: now };
         const title = track.title ? `"${track.title}"` : 'This track';
         const message = `${title} isn't available from any source right now.`;
         import('./downloads.js')
@@ -2021,7 +2140,9 @@ export class Player {
 
         if (!hasSource || el.error) {
             if (this.currentTrack) {
-                await this.playTrackFromQueue(0, 0);
+                const startAt = !el.error ? this.resumePosition || 0 : 0;
+                this.resumePosition = 0;
+                await this.playTrackFromQueue(startAt, 0);
             }
             return;
         }
@@ -2443,11 +2564,11 @@ export class Player {
         if (!track) return;
         const titleEl = document.querySelector('.now-playing-bar .title');
         if (!titleEl) return;
-        const served =
-            this.currentStreamInfo && this.currentTrack?.id === track.id && !track.isLocal
-                ? servedBadgeHTML(this.currentStreamInfo)
-                : '';
-        titleEl.innerHTML = `${escapeHtml(getTrackTitle(track))} ${served || createQualityBadgeHTML(track)}`;
+        titleEl.innerHTML = `<span class="title-text"><span class="title-scroll">${escapeHtml(getTrackTitle(track))}</span></span>`;
+        const info = this.currentStreamInfo;
+        const known = info && info.codec && this.currentTrack?.id === track.id && !track.isLocal;
+        const badgeEl = document.querySelector('.now-playing-bar .np-quality');
+        if (badgeEl) badgeEl.innerHTML = known ? servedBadgeHTML(info) : '';
     }
 
     // Reads the real format of the stream being played, updates the badge, and
@@ -2612,37 +2733,59 @@ export class Player {
 
     // Sleep Timer Methods
     setSleepTimer(minutes) {
-        this.clearSleepTimer(); // Clear any existing timer
-
-        this.sleepTimerEndTime = Date.now() + minutes * 60 * 1000;
-
-        this.sleepTimer = setTimeout(
-            () => {
-                this.activeElement.pause();
-                this.clearSleepTimer();
-                this.updateSleepTimerUI();
-            },
-            minutes * 60 * 1000
-        );
-
-        // Update UI every second
-        this.sleepTimerInterval = setInterval(() => {
+        this.clearSleepTimer();
+        if (minutes === 'track') {
+            this.sleepAtTrackEnd = true;
+            this.sleepTimer = 'track';
             this.updateSleepTimerUI();
-        }, 1000);
+            return;
+        }
+        this.sleepTimerEndTime = Date.now() + minutes * 60 * 1000;
+        this.sleepTimer = 'countdown';
+        this.sleepTimerInterval = setInterval(() => this._tickSleepTimer(), 250);
+        this._tickSleepTimer();
+    }
 
+    extendSleepTimer(minutes) {
+        if (this.sleepTimer !== 'countdown') return this.setSleepTimer(minutes);
+        this.sleepTimerEndTime += minutes * 60 * 1000;
+        this._tickSleepTimer();
+    }
+
+    _tickSleepTimer() {
+        const SLEEP_FADE_MS = 20000;
+        const left = this.sleepTimerEndTime - Date.now();
+        if (left <= 0) {
+            this.activeElement.pause();
+            this.clearSleepTimer();
+            return;
+        }
+        const fade = left < SLEEP_FADE_MS ? left / SLEEP_FADE_MS : 1;
+        if (fade !== (this._sleepFade ?? 1)) {
+            this._sleepFade = fade;
+            this.applyReplayGain();
+        }
         this.updateSleepTimerUI();
     }
 
+    consumeSleepAtTrackEnd() {
+        if (!this.sleepAtTrackEnd) return false;
+        this.clearSleepTimer();
+        return true;
+    }
+
     clearSleepTimer() {
-        if (this.sleepTimer) {
-            clearTimeout(this.sleepTimer);
-            this.sleepTimer = null;
-        }
         if (this.sleepTimerInterval) {
             clearInterval(this.sleepTimerInterval);
             this.sleepTimerInterval = null;
         }
+        this.sleepTimer = null;
         this.sleepTimerEndTime = null;
+        this.sleepAtTrackEnd = false;
+        if (this._sleepFade !== undefined && this._sleepFade !== 1) {
+            this._sleepFade = 1;
+            this.applyReplayGain();
+        }
         this.updateSleepTimerUI();
     }
 
@@ -2657,35 +2800,35 @@ export class Player {
     }
 
     updateSleepTimerUI() {
-        const timerBtn = document.getElementById('sleep-timer-btn');
-        const timerBtnDesktop = document.getElementById('sleep-timer-btn-desktop');
-
-        const updateBtn = (btn) => {
-            if (!btn) return;
-            if (this.isSleepTimerActive()) {
-                const remaining = this.getSleepTimerRemaining();
-                if (remaining > 0) {
-                    const minutes = Math.floor(remaining / 60);
-                    const seconds = remaining % 60;
-                    btn.innerHTML = `<span style="font-size: 12px; font-weight: bold;">${minutes}:${seconds.toString().padStart(2, '0')}</span>`;
-                    btn.title = `Sleep Timer: ${minutes}:${seconds.toString().padStart(2, '0')} remaining`;
-                    btn.classList.add('active');
-                    btn.style.color = 'var(--primary)';
-                } else {
-                    btn.innerHTML = SVG_CLOCK(20);
-                    btn.title = 'Sleep Timer';
-                    btn.classList.remove('active');
-                    btn.style.color = '';
-                }
-            } else {
-                btn.innerHTML = SVG_CLOCK(20);
-                btn.title = 'Sleep Timer';
-                btn.classList.remove('active');
-                btn.style.color = '';
+        const remaining = this.getSleepTimerRemaining();
+        let label = '';
+        let title = 'Sleep Timer';
+        if (this.sleepTimer === 'track') {
+            label = 'END';
+            title = 'Sleep Timer: stops after this track';
+        } else if (remaining > 0) {
+            const h = Math.floor(remaining / 3600);
+            const m = Math.floor((remaining % 3600) / 60);
+            const sec = remaining % 60;
+            label = h ? `${h}:${String(m).padStart(2, '0')}` : `${m}:${String(sec).padStart(2, '0')}`;
+            title = `Sleep Timer: ${label} remaining`;
+        }
+        for (const btn of [
+            document.getElementById('sleep-timer-btn'),
+            document.getElementById('sleep-timer-btn-desktop'),
+        ]) {
+            if (!btn) continue;
+            btn.title = title;
+            btn.classList.toggle('active', !!label);
+            btn.style.color = '';
+            if (!label) {
+                if (btn.dataset.sleepLabel !== '') btn.innerHTML = SVG_CLOCK(20);
+                btn.dataset.sleepLabel = '';
+            } else if (btn.dataset.sleepLabel !== label) {
+                btn.innerHTML = `<span class="sleep-timer-label">${label}</span>`;
+                btn.dataset.sleepLabel = label;
             }
-        };
-
-        updateBtn(timerBtn);
-        updateBtn(timerBtnDesktop);
+        }
+        document.dispatchEvent(new CustomEvent('sleeptimer:tick', { detail: { label, remaining } }));
     }
 }

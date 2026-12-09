@@ -1,6 +1,6 @@
 //js/lyrics.js
 import { getTrackTitle, getTrackArtists, buildTrackFilename, escapeHtml } from './utils.js';
-import { SVG_CLOSE, SVG_MINUS, SVG_PLUS, SVG_RESET, SVG_GLOBE } from './icons.js';
+import { SVG_CLOSE, SVG_MINUS, SVG_PLUS, SVG_RESET, SVG_LANGUAGES, SVG_ELLIPSIS, SVG_SPEECH } from './icons.js';
 import { sidePanelManager } from './side-panel.js';
 import { disableBlurEffectsSettings } from './storage.js';
 
@@ -720,80 +720,132 @@ export function openLyricsPanel(track, audioPlayer, lyricsManager, forceOpen = f
     manager.timingOffset = manager.getTimingOffset(track.id);
 
     const renderControls = (container) => {
-        const isRomajiMode = manager.getRomajiMode();
-        manager.isRomajiMode = isRomajiMode;
-        const offsetDisplay = manager.getOffsetDisplayString(manager.timingOffset);
+        manager.isRomajiMode = manager.getRomajiMode();
+        const getEl = () => sidePanelManager.panel.querySelector('am-lyrics');
+        const asian = trackHasAsianText(track);
 
         container.innerHTML = `
-            <div class="lyrics-timing-controls">
-                <button id="lyrics-timing-minus-btn" class="btn-icon" title="Decrease delay (lyrics earlier) -0.5s">
-                    ${SVG_MINUS(18)}
-                </button>
-                <span id="lyrics-timing-display" class="lyrics-timing-display" title="Current timing offset">${offsetDisplay}</span>
-                <button id="lyrics-timing-plus-btn" class="btn-icon" title="Increase delay (lyrics later) +0.5s">
-                    ${SVG_PLUS(18)}
-                </button>
-                <button id="lyrics-timing-reset-btn" class="btn-icon" title="Reset timing offset">
-                    ${SVG_RESET(16)}
-                </button>
-            </div>
-            <button id="romaji-toggle-btn" class="btn-icon" title="Toggle Romaji (Japanese to Latin)" data-enabled="${isRomajiMode}" style="color: ${isRomajiMode ? 'var(--primary)' : ''}">
-                ${SVG_GLOBE(20)}
+            <button type="button" class="btn-icon lyrics-ctl" data-ctl="romanize" title="Romanization" aria-pressed="false">
+                ${SVG_SPEECH(18)}
             </button>
+            <button type="button" class="btn-icon lyrics-ctl" data-ctl="translate" title="Translate to English" aria-pressed="false">
+                ${SVG_LANGUAGES(18)}
+            </button>
+            <div class="lyrics-more">
+                <button type="button" class="btn-icon lyrics-ctl" data-ctl="more" title="More" aria-haspopup="menu" aria-expanded="false">
+                    ${SVG_ELLIPSIS(18)}
+                </button>
+                <div class="lyrics-menu" role="menu" hidden>
+                    <div class="lyrics-menu-label">Sync offset</div>
+                    <div class="lyrics-menu-offset">
+                        <button type="button" class="btn-icon" data-ctl="offset-minus" title="Lyrics earlier (−0.5s)">${SVG_MINUS(16)}</button>
+                        <span class="lyrics-timing-display" id="lyrics-timing-display"></span>
+                        <button type="button" class="btn-icon" data-ctl="offset-plus" title="Lyrics later (+0.5s)">${SVG_PLUS(16)}</button>
+                        <button type="button" class="btn-icon" data-ctl="offset-reset" title="Reset offset">${SVG_RESET(14)}</button>
+                    </div>
+                    ${
+                        asian
+                            ? `<div class="lyrics-menu-sep"></div>
+                    <button type="button" class="lyrics-menu-item" role="menuitemcheckbox" data-ctl="romaji">Replace Japanese with romaji<span class="lyrics-menu-check"></span></button>`
+                            : ''
+                    }
+                    <div class="lyrics-menu-sep"></div>
+                    <div class="lyrics-menu-label">Download</div>
+                    <div class="lyrics-menu-row">
+                        <button type="button" class="lyrics-menu-chip" data-dl="lrc">LRC</button>
+                        <button type="button" class="lyrics-menu-chip" data-dl="ttml">TTML</button>
+                        <button type="button" class="lyrics-menu-chip" data-dl="plain">Text</button>
+                    </div>
+                </div>
+            </div>
             <button id="close-side-panel-btn" class="btn-icon" title="Close">
                 ${SVG_CLOSE(20)}
             </button>
         `;
 
-        container.querySelector('#close-side-panel-btn').addEventListener('click', () => {
+        const q = (sel) => container.querySelector(sel);
+        const menu = q('.lyrics-menu');
+        const moreBtn = q('[data-ctl="more"]');
+
+        const sync = () => {
+            const el = getEl();
+            q('[data-ctl="romanize"]').setAttribute('aria-pressed', String(!!el?.showRomanization));
+            q('[data-ctl="translate"]').setAttribute('aria-pressed', String(!!el?.showTranslation));
+            q('#lyrics-timing-display').textContent = manager.getOffsetDisplayString(manager.timingOffset);
+            q('[data-ctl="romaji"]')?.setAttribute('aria-checked', String(!!manager.isRomajiMode));
+        };
+        sync();
+        container._lyricsSync = sync;
+
+        const setMenu = (open) => {
+            menu.hidden = !open;
+            moreBtn.setAttribute('aria-expanded', String(open));
+        };
+        const onDocClick = (e) => {
+            if (!container.isConnected) return document.removeEventListener('pointerdown', onDocClick, true);
+            if (!e.target.closest('.lyrics-more')) setMenu(false);
+        };
+        document.addEventListener('pointerdown', onDocClick, true);
+        menu.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                e.stopPropagation();
+                setMenu(false);
+                moreBtn.focus();
+            }
+        });
+
+        const setOffset = (ms) => {
+            manager.timingOffset = ms;
+            if (ms === 0) manager.resetTimingOffset(track.id);
+            else manager.setTimingOffset(track.id, ms);
+            sync();
+        };
+
+        container.addEventListener('click', async (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const el = getEl();
+            if (btn.dataset.dl) {
+                if (!el?.lyrics?.length) return;
+                el.downloadFormat = btn.dataset.dl;
+                el.downloadLyrics();
+                setMenu(false);
+                return;
+            }
+            switch (btn.dataset.ctl) {
+                case 'more':
+                    setMenu(menu.hidden);
+                    break;
+                case 'romanize':
+                case 'translate': {
+                    if (!el) return;
+                    const key = btn.dataset.ctl === 'romanize' ? 'Romanization' : 'Translation';
+                    const p = el[`toggle${key}`]?.();
+                    localStorage.setItem(`lyrics-${btn.dataset.ctl}`, el[`show${key}`] ? '1' : '0');
+                    sync();
+                    await p;
+                    break;
+                }
+                case 'offset-minus':
+                    setOffset(manager.timingOffset - 500);
+                    break;
+                case 'offset-plus':
+                    setOffset(manager.timingOffset + 500);
+                    break;
+                case 'offset-reset':
+                    setOffset(0);
+                    break;
+                case 'romaji':
+                    if (el) await manager.toggleRomajiMode(el);
+                    sync();
+                    break;
+            }
+        });
+
+        q('#close-side-panel-btn').addEventListener('click', () => {
             sidePanelManager.close();
             clearLyricsPanelSync(audioPlayer, sidePanelManager.panel);
         });
-
-        // Timing adjustment controls
-        const updateTimingDisplay = () => {
-            const display = container.querySelector('#lyrics-timing-display');
-            if (display) {
-                display.textContent = manager.getOffsetDisplayString(manager.timingOffset);
-            }
-        };
-
-        container.querySelector('#lyrics-timing-minus-btn')?.addEventListener('click', () => {
-            manager.timingOffset -= 500; // Decrease by 0.5 seconds
-            manager.setTimingOffset(track.id, manager.timingOffset);
-            updateTimingDisplay();
-        });
-
-        container.querySelector('#lyrics-timing-plus-btn')?.addEventListener('click', () => {
-            manager.timingOffset += 500; // Increase by 0.5 seconds
-            manager.setTimingOffset(track.id, manager.timingOffset);
-            updateTimingDisplay();
-        });
-
-        container.querySelector('#lyrics-timing-reset-btn')?.addEventListener('click', () => {
-            manager.timingOffset = 0;
-            manager.resetTimingOffset(track.id);
-            updateTimingDisplay();
-        });
-
-        // Romaji toggle button handler
-        const romajiBtn = container.querySelector('#romaji-toggle-btn');
-        if (romajiBtn) {
-            const updateRomajiBtn = () => {
-                const enabled = manager.isRomajiMode;
-                romajiBtn.setAttribute('data-enabled', enabled);
-                romajiBtn.style.color = enabled ? 'var(--primary)' : '';
-            };
-            updateRomajiBtn();
-
-            romajiBtn.addEventListener('click', async () => {
-                const amLyrics = sidePanelManager.panel.querySelector('am-lyrics');
-                if (amLyrics) {
-                    await manager.toggleRomajiMode(amLyrics);
-                    updateRomajiBtn();
-                }
-            });
-        }
     };
 
     const renderContent = async (container) => {
@@ -908,6 +960,41 @@ function applyFullscreenLyricsShadowTweaks(amLyrics, container) {
     requestAnimationFrame(tryInject);
 }
 
+function hideBuiltInLyricsToolbar(amLyrics) {
+    const inject = () => {
+        const root = amLyrics.shadowRoot;
+        if (!root) return false;
+        if (!root.getElementById('monochrome-hide-lyrics-header')) {
+            const style = document.createElement('style');
+            style.id = 'monochrome-hide-lyrics-header';
+            style.textContent = '.lyrics-header { display: none !important; }';
+            root.appendChild(style);
+        }
+        return true;
+    };
+    let tries = 0;
+    const tick = () => !inject() && ++tries < 60 && requestAnimationFrame(tick);
+    tick();
+}
+
+function applySavedLyricsToggles(amLyrics) {
+    const wants = {
+        Romanization: localStorage.getItem('lyrics-romanize') === '1',
+        Translation: localStorage.getItem('lyrics-translate') === '1',
+    };
+    if (!wants.Romanization && !wants.Translation) return;
+    let tries = 0;
+    const timer = setInterval(() => {
+        if (!amLyrics.isConnected || ++tries > 60) return clearInterval(timer);
+        if (!amLyrics.lyrics?.length || amLyrics.isLoading) return;
+        clearInterval(timer);
+        for (const key of ['Romanization', 'Translation']) {
+            if (wants[key] && !amLyrics[`show${key}`]) void amLyrics[`toggle${key}`]?.();
+        }
+        sidePanelManager.controlsElement?._lyricsSync?.();
+    }, 250);
+}
+
 async function renderLyricsComponent(container, track, audioPlayer, lyricsManager) {
     container.innerHTML = '<div class="lyrics-loading">Loading lyrics...</div>';
 
@@ -953,6 +1040,8 @@ async function renderLyricsComponent(container, track, audioPlayer, lyricsManage
 
         container.appendChild(amLyrics);
         applyFullscreenLyricsShadowTweaks(amLyrics, container);
+        hideBuiltInLyricsToolbar(amLyrics);
+        applySavedLyricsToggles(amLyrics);
 
         lyricsManager.setupLyricsObserver(amLyrics);
 

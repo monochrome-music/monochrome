@@ -185,16 +185,27 @@ export function showNotification(message, options = {}) {
         notifEl.appendChild(reportLink);
     }
 
+    let dismissed = false;
+    const dismiss = () => {
+        if (dismissed) return;
+        dismissed = true;
+        notifEl.style.animation = 'slide-out 0.3s ease forwards';
+        setTimeout(() => notifEl.remove(), 300);
+    };
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'notification-close';
+    closeBtn.setAttribute('aria-label', 'Dismiss');
+    closeBtn.innerHTML = SVG_CLOSE(16);
+    closeBtn.addEventListener('click', dismiss);
+    notifEl.classList.add('dismissible');
+    notifEl.appendChild(closeBtn);
+
     container.appendChild(notifEl);
 
     // Auto remove
-    setTimeout(
-        () => {
-            notifEl.style.animation = 'slide-out 0.3s ease forwards';
-            setTimeout(() => notifEl.remove(), 300);
-        },
-        isError ? 10000 : 1500
-    );
+    setTimeout(dismiss, isError ? 10000 : 1500);
 }
 
 export function addDownloadTask(trackId, track, _filename, api, abortController) {

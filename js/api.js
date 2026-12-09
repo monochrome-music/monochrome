@@ -1157,8 +1157,15 @@ export class LosslessAPI {
                             'streaming',
                             'official homepage',
                             'youtube',
+                            'video channel',
+                            'free streaming',
                             'soundcloud',
                             'bandcamp',
+                            'patronage',
+                            'last.fm',
+                            'discogs',
+                            'songkick',
+                            'bandsintown',
                         ].includes(rel.type)
                     ) {
                         links.push({ type: rel.type, url: rel.url.resource });

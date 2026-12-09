@@ -8,11 +8,21 @@ import uploadPlugin from './vite-plugin-upload.js';
 import { playwright } from '@vitest/browser-playwright';
 import { execSync } from 'child_process';
 
-function proxyAudioPlugin() {
+const DEV_API_PREFIX = '/__api';
+const DEV_API_TARGET = 'https://api.monochrome.st';
+
+function devCorsProxyPlugin() {
     return {
-        name: 'proxy-audio-dev',
-        configureServer(server) {
-            // No longer needed: local proxy-audio middleware replaced by remote proxy
+        name: 'dev-cors-proxy',
+        apply: 'serve' as const,
+        transformIndexHtml() {
+            return [
+                {
+                    tag: 'script',
+                    injectTo: 'head-prepend' as const,
+                    children: `window.__AUTH_URL__ = window.__POCKETBASE_URL__ = location.origin + '${DEV_API_PREFIX}';`,
+                },
+            ];
         },
     };
 }
@@ -81,6 +91,16 @@ export default defineConfig(({ mode }) => {
             ],
         },
         server: {
+            proxy: {
+                [DEV_API_PREFIX]: {
+                    target: DEV_API_TARGET,
+                    changeOrigin: true,
+                    secure: true,
+                    rewrite: (p) => p.slice(DEV_API_PREFIX.length),
+                    cookieDomainRewrite: '',
+                    headers: { origin: 'https://monochrome.st' },
+                },
+            },
             fs: {
                 allow: ['.', 'node_modules'],
                 // host: true,
@@ -102,7 +122,7 @@ export default defineConfig(({ mode }) => {
             },
         },
         plugins: [
-            proxyAudioPlugin(),
+            devCorsProxyPlugin(),
             authGatePlugin(),
             uploadPlugin(),
             blobAssetPlugin(),
@@ -119,6 +139,7 @@ export default defineConfig(({ mode }) => {
                     skipWaiting: true,
                     clientsClaim: true,
                     globPatterns: ['index.html', 'manifest.json'],
+                    importScripts: ['media-readahead.js'],
                     cleanupOutdatedCaches: true,
                     maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3 MiB limit
                     // Define runtime caching strategies

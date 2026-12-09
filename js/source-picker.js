@@ -28,7 +28,7 @@ export function catalogId(id, track) {
     if (linked && /^\d{17,20}$/.test(String(linked))) return String(linked);
     const stripped = raw.replace(/^(?:tracks|mono):(?:track:)?/, '');
     if (/^\d{17,20}$/.test(stripped)) return stripped;
-    if (/^(?:default|pooh|senl):[\w-]+$/.test(raw)) return raw;
+    if (/^(?:newapi|fallback2?|default|pooh|senl):[\w-]+$/.test(raw)) return raw;
     return null;
 }
 

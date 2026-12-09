@@ -1,4 +1,5 @@
 import { syncManager } from './accounts/pocketbase.js';
+import { removeModal } from './modal.js';
 import { authManager } from './accounts/auth.js';
 import { Player } from './player.js';
 import { navigate } from './router.js';
@@ -45,7 +46,7 @@ class Modal {
             document.body.appendChild(modal);
 
             const cleanup = (val) => {
-                modal.remove();
+                removeModal(modal);
                 resolve(val);
             };
 

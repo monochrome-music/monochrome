@@ -20,6 +20,7 @@ import {
     keyboardShortcuts,
 } from './storage.js';
 import { showNotification, downloadTrackWithMetadata, downloadAlbum, downloadPlaylist } from './downloads.js';
+import { removeModal } from './modal.js';
 import { downloadQualitySettings } from './storage.js';
 import { reportPlayback } from './source-picker.js';
 import { clearPlaybackSession, isPlaybackSessionRejected } from './playback-session.js';
@@ -298,14 +299,12 @@ document.addEventListener('keydown', async (e) => {
 
 async function showMultiSelectPlaylistModal(tracks) {
     const modal = document.createElement('div');
-    modal.className = 'modal-overlay';
-    modal.style.cssText =
-        'position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 10000;';
+    modal.className = 'modal active';
     modal.innerHTML = `
-        <div class="modal-content" style="background: var(--card); border-radius: var(--radius); padding: 1.5rem; min-width: 350px; max-width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
-                <h3 style="margin: 0;">Add to Playlist</h3>
-                <button class="modal-close" style="background: none; border: none; color: var(--foreground); font-size: 1.5rem; cursor: pointer; padding: 0; line-height: 1;">&times;</button>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add to Playlist</h3>
+                <button type="button" class="modal-close modal-x" aria-label="Close">&times;</button>
             </div>
             <div class="playlist-body" style="max-height: 300px; overflow-y: auto;">
                 <div class="create-new-playlist" style="padding: 12px; cursor: pointer; border-bottom: 1px solid var(--border); color: var(--primary); font-weight: 500;">
@@ -317,8 +316,7 @@ async function showMultiSelectPlaylistModal(tracks) {
     `;
 
     const closeModal = () => {
-        modal.remove();
-        document.body.style.overflow = '';
+        removeModal(modal);
     };
 
     modal.querySelector('.modal-close').addEventListener('click', closeModal);
@@ -327,7 +325,6 @@ async function showMultiSelectPlaylistModal(tracks) {
     });
 
     document.body.appendChild(modal);
-    document.body.style.overflow = 'hidden';
 
     await db.getPlaylists(true).then((playlists) => {
         const listEl = modal.querySelector('.playlist-list');
@@ -516,67 +513,37 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
     let _previousTrackId = null;
     let _trackPlayStartTime = null;
 
-    // Re-request the current track (fresh URL, same position) when its stream dies.
-    // At most 2 tries per track per minute so a really dead track can't loop forever.
     const retryStream = (element, reason) => {
         if (!player.currentTrack) return;
-        // A rejected session isn't the stream's fault: drop it and retry with a fresh one.
         const failedSrc = element.currentSrc || element.src;
         if (failedSrc && !retryStream.checkingSession && Date.now() - (retryStream.lastRenew || 0) > 60000) {
             retryStream.checkingSession = true;
             void isPlaybackSessionRejected(failedSrc)
                 .then((rejected) => {
-                    if (!rejected) return retryStream(element, reason);
+                    if (!rejected) return failStream(element, reason);
                     clearPlaybackSession();
                     retryStream.lastRenew = Date.now();
-                    const resumeAt = element.currentTime || 0;
                     console.warn(`${reason}: playback session rejected, renewing`);
-                    player.playTrackFromQueue(resumeAt);
+                    player.playTrackFromQueue(element.currentTime || 0);
                 })
                 .finally(() => {
                     retryStream.checkingSession = false;
                 });
             return;
         }
-        const trackId = player.currentTrack.id;
-        const now = Date.now();
-        if (player.streamRetry?.id !== trackId || now - player.streamRetry.at > 60000) {
-            player.streamRetry = { id: trackId, n: 0, at: now };
-        }
-        player.streamRetry.at = now;
-        if (player.streamRetry.n >= 2) {
-            // This source keeps failing: tell the picker and ask it for the next best one.
-            const giveUp = () => {
-                player.setLoadingState(false);
-                player.reportUnavailable(player.currentTrack, new Error(reason));
-            };
-            const failed = player.currentStreamInfo;
-            reportPlayback(failed, false);
-            const tried = player.sourceRetry?.id === trackId ? player.sourceRetry.exclude : [];
-            const source = failed?.source;
-            if (!source || tried.includes(source) || tried.length >= 2) return giveUp();
-            player.sourceRetry = { id: trackId, exclude: [...tried, source] };
-            player.preloadCache?.delete?.(trackId);
-            player.streamRetry = { id: trackId, n: 0, at: now };
-            const resumeAt = element.currentTime || 0;
-            const queueIndex = player.currentQueueIndex;
-            console.warn(`${reason}, switching to next source from ${resumeAt.toFixed(1)}s`);
-            setTimeout(() => {
-                if (player.currentTrack?.id === trackId && player.currentQueueIndex === queueIndex) {
-                    player.playTrackFromQueue(resumeAt);
-                }
-            }, 700);
-            return;
-        }
-        const attempt = ++player.streamRetry.n;
-        const resumeAt = element.currentTime || 0;
-        const queueIndex = player.currentQueueIndex;
-        console.warn(`${reason}, retrying (${attempt}/2) from ${resumeAt.toFixed(1)}s`);
-        setTimeout(() => {
-            if (player.currentTrack?.id === trackId && player.currentQueueIndex === queueIndex) {
-                player.playTrackFromQueue(resumeAt);
-            }
-        }, 700 * attempt);
+        failStream(element, reason);
+    };
+
+    const failStream = (element, reason) => {
+        const failed = player.currentStreamInfo;
+        const key = failed?.pickId || element.currentSrc || element.src || player.currentTrack?.id;
+        if (failStream.lastKey === key) return;
+        failStream.lastKey = key;
+        console.warn(`${reason}, giving up`);
+        reportPlayback(failed, false);
+        element.pause();
+        player.setLoadingState(false);
+        player.reportUnavailable(player.currentTrack, new Error(reason));
     };
 
     const STALL_TIMEOUT_MS = 12000;
@@ -686,6 +653,7 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
             }
             listeningTracker.forceFlush();
             _previousTrackId = null;
+            if (player.consumeSleepAtTrackEnd()) return;
             void player.playNext(0, { preserveGestureToken: true });
         });
 
@@ -868,24 +836,14 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
     // Sleep Timer for desktop
     if (sleepTimerBtnDesktop) {
         sleepTimerBtnDesktop.addEventListener('click', () => {
-            if (player.isSleepTimerActive()) {
-                player.clearSleepTimer();
-                showNotification('Sleep timer cancelled');
-            } else {
-                showSleepTimerModal(player);
-            }
+            showSleepTimerModal(player);
         });
     }
 
     // Sleep Timer for mobile
     if (sleepTimerBtnMobile) {
         sleepTimerBtnMobile.addEventListener('click', () => {
-            if (player.isSleepTimerActive()) {
-                player.clearSleepTimer();
-                showNotification('Sleep timer cancelled');
-            } else {
-                showSleepTimerModal(player);
-            }
+            showSleepTimerModal(player);
         });
     }
 
@@ -2017,8 +1975,8 @@ export async function handleTrackAction(
                 : 'Unknown';
 
             infoHTML = `
-                <div style="padding: 1.5rem; max-width: 500px; max-height: 80vh; overflow-y: auto;">
-                    <h3 style="margin-bottom: 1rem; font-size: 1.3rem; font-weight: 600;">${escapeHtml(item.title)}</h3>
+                <div class="modal-content medium">
+                    <h3 class="modal-title" style="margin-bottom: 1rem;">${escapeHtml(item.title)}</h3>
                     <div style="color: var(--muted-foreground); font-size: 0.9rem; line-height: 1.8;">
                         <div style="margin-bottom: 1rem; padding: 0.75rem; background: var(--accent); border-radius: 8px;">
                             <p style="color: var(--primary); font-weight: 500;">Unreleased Track</p>
@@ -2087,8 +2045,8 @@ export async function handleTrackAction(
             const bitrate = item.bitrate ? `${item.bitrate} kbps` : '';
 
             infoHTML = `
-                <div style="padding: 1.5rem; max-width: 500px; max-height: 80vh; overflow-y: auto;">
-                    <h3 style="margin-bottom: 1rem; font-size: 1.3rem; font-weight: 600;">${escapeHtml(item.title)}</h3>
+                <div class="modal-content medium">
+                    <h3 class="modal-title" style="margin-bottom: 1rem;">${escapeHtml(item.title)}</h3>
                     <div style="color: var(--muted-foreground); font-size: 0.9rem; line-height: 1.8;">
                         <div style="display: grid; gap: 0.5rem;">
                             <p><strong style="color: var(--foreground);">Artist:</strong> ${escapeHtml(getTrackArtists(item))}</p>
@@ -2144,16 +2102,14 @@ export async function handleTrackAction(
 
         // Create and show modal
         const modal = document.createElement('div');
-        modal.className = 'modal-overlay';
-        modal.style.cssText =
-            'position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 10000;';
+        modal.className = 'modal active';
         modal.innerHTML = infoHTML;
         modal.onclick = (e) => {
-            if (e.target === modal) modal.remove();
+            if (e.target === modal) removeModal(modal);
         };
         const closeBtn = modal.querySelector('.track-info-close-btn');
         if (closeBtn) {
-            closeBtn.onclick = () => modal.remove();
+            closeBtn.onclick = () => removeModal(modal);
         }
         document.body.appendChild(modal);
     } else if (action === 'open-original-url') {
@@ -2981,51 +2937,104 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
     }
 }
 
+const SLEEP_PRESETS = [
+    [15, '15 min'],
+    [30, '30 min'],
+    [45, '45 min'],
+    [60, '1 hour'],
+    [90, '1.5 hours'],
+    [120, '2 hours'],
+];
+
+function formatMinutes(m) {
+    if (m < 60) return `${m} minute${m === 1 ? '' : 's'}`;
+    const h = m / 60;
+    return Number.isInteger(h) ? `${h} hour${h === 1 ? '' : 's'}` : `${Math.floor(h)}h ${m % 60}m`;
+}
+
+let sleepModalBound = false;
+
 function showSleepTimerModal(player) {
     const modal = document.getElementById('sleep-timer-modal');
     if (!modal) return;
+    const grid = modal.querySelector('.sleep-presets');
+    const status = modal.querySelector('.sleep-status');
+    const statusTime = modal.querySelector('.sleep-status-time');
+    const custom = document.getElementById('custom-minutes');
 
-    const closeModal = () => {
-        modal.classList.remove('active');
-        cleanup();
+    if (!grid.childElementCount) {
+        grid.innerHTML =
+            SLEEP_PRESETS.map(
+                ([m, l]) => `<button type="button" class="sleep-chip" data-minutes="${m}">${l}</button>`
+            ).join('') +
+            '<button type="button" class="sleep-chip sleep-chip-wide" data-minutes="track">End of current track</button>';
+    }
+
+    const render = () => {
+        const active = player.isSleepTimerActive();
+        status.hidden = !active;
+        if (!active) return;
+        if (player.sleepTimer === 'track') {
+            statusTime.textContent = 'After this track';
+        } else {
+            const r = player.getSleepTimerRemaining() || 0;
+            const h = Math.floor(r / 3600);
+            const m = Math.floor((r % 3600) / 60);
+            const s = r % 60;
+            statusTime.textContent = `${h ? `${h}:${String(m).padStart(2, '0')}` : m}:${String(s).padStart(2, '0')}`;
+        }
+        modal.querySelector('#sleep-extend-btn').hidden = player.sleepTimer === 'track';
     };
 
-    const handleOptionClick = (e) => {
-        const timerOption = e.target.closest('.timer-option');
-        if (timerOption) {
-            let minutes;
-            if (timerOption.id === 'custom-timer-btn') {
-                const customInput = document.getElementById('custom-minutes');
-                minutes = parseInt(customInput.value);
-                if (!minutes || minutes < 1) {
-                    showNotification('Please enter a valid number of minutes');
+    if (!sleepModalBound) {
+        sleepModalBound = true;
+        const close = () => modal.classList.remove('active');
+        const start = (minutes) => {
+            player.setSleepTimer(minutes);
+            showNotification(
+                minutes === 'track'
+                    ? 'Playback will stop after this track'
+                    : `Sleep timer set for ${formatMinutes(minutes)}`
+            );
+            close();
+        };
+        modal.addEventListener('click', (e) => {
+            const chip = e.target.closest('.sleep-chip');
+            if (chip) {
+                const v = chip.dataset.minutes;
+                start(v === 'track' ? 'track' : parseInt(v, 10));
+                return;
+            }
+            const id = e.target.closest('button')?.id;
+            if (id === 'custom-timer-btn') {
+                const m = parseInt(custom.value, 10);
+                if (!m || m < 1 || m > 720) {
+                    custom.focus();
+                    custom.classList.add('invalid');
                     return;
                 }
-            } else {
-                minutes = parseInt(timerOption.dataset.minutes);
+                custom.value = '';
+                start(m);
+            } else if (id === 'sleep-off-btn') {
+                player.clearSleepTimer();
+                showNotification('Sleep timer turned off');
+                close();
+            } else if (id === 'sleep-extend-btn') {
+                player.extendSleepTimer(15);
+                render();
+            } else if (id === 'cancel-sleep-timer' || e.target.classList.contains('modal-overlay')) {
+                close();
             }
+        });
+        custom.addEventListener('input', () => custom.classList.remove('invalid'));
+        custom.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') document.getElementById('custom-timer-btn').click();
+        });
+        document.addEventListener('sleeptimer:tick', () => {
+            if (modal.classList.contains('active')) render();
+        });
+    }
 
-            if (minutes) {
-                player.setSleepTimer(minutes);
-                showNotification(`Sleep timer set for ${minutes} minute${minutes === 1 ? '' : 's'}`);
-                closeModal();
-            }
-        }
-    };
-
-    const handleCancel = (e) => {
-        if (e.target.id === 'cancel-sleep-timer' || e.target.classList.contains('modal-overlay')) {
-            closeModal();
-        }
-    };
-
-    const cleanup = () => {
-        modal.removeEventListener('click', handleOptionClick);
-        modal.removeEventListener('click', handleCancel);
-    };
-
-    modal.addEventListener('click', handleOptionClick);
-    modal.addEventListener('click', handleCancel);
-
+    render();
     modal.classList.add('active');
 }

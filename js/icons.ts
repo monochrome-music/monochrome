@@ -75,3 +75,6 @@ export { default as SVG_VIDEO } from '!lucide/video.svg?svg&icon';
 export { default as SVG_VOLUME } from '!lucide/volume-2.svg?svg&icon';
 export { default as SVG_VOLUME_1 } from '!lucide/volume-1.svg?svg&icon';
 export { default as SVG_YOUTUBE } from '../images/youtube.svg?svg&icon';
+export { default as SVG_LANGUAGES } from '!lucide/languages.svg?svg&icon';
+export { default as SVG_ELLIPSIS } from '!lucide/ellipsis.svg?svg&icon';
+export { default as SVG_SPEECH } from '!lucide/speech.svg?svg&icon';
