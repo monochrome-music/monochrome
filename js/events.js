@@ -30,7 +30,7 @@ import { syncManager } from './accounts/pocketbase.js';
 import { waveformGenerator } from './waveform.js';
 import { audioContextManager } from './audio-context.js';
 import { hapticLongPress, hapticMedium, hapticLight } from './haptics.js';
-import { SVG_BIN, SVG_MUTE, SVG_PAUSE, SVG_PLAY, SVG_VOLUME, SVG_CHECKBOX, SVG_CHECKBOX_CHECKED } from './icons.js';
+import { SVG_BIN, SVG_MUTE, SVG_VOLUME, SVG_CHECKBOX, SVG_CHECKBOX_CHECKED } from './icons.js';
 import { partyManager } from './listening-party.js';
 import { MusicAPI } from './music-api.js';
 import { LyricsManager } from './lyrics.js';
@@ -64,7 +64,7 @@ function showDonationPrompt() {
         </div>
     `;
     const dismiss = () => {
-        el.style.animation = 'slide-out 0.3s ease forwards';
+        el.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
         setTimeout(() => el.remove(), 300);
     };
     el.querySelector('[data-action="dismiss"]').onclick = dismiss;
@@ -583,8 +583,6 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
         element.addEventListener('play', async () => {
             if (player.activeElement !== element) return;
 
-            player.isLoadingTrack = false;
-
             if (!audioContextManager.isReady()) {
                 audioContextManager.init(element);
             }
@@ -619,7 +617,7 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
                 await updateWaveform();
             }
 
-            playPauseBtn.innerHTML = SVG_PAUSE(20);
+            player.renderPlayState();
             player.updateMediaSessionPlaybackState();
             player.updateMediaSessionPositionState();
             updateTabTitle(player);
@@ -633,9 +631,7 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
 
         element.addEventListener('pause', () => {
             if (player.activeElement !== element) return;
-            if (!player.isLoadingTrack) {
-                playPauseBtn.innerHTML = SVG_PLAY(20);
-            }
+            player.renderPlayState();
             player.updateMediaSessionPlaybackState();
             player.updateMediaSessionPositionState();
         });
@@ -773,8 +769,7 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
             }
 
             console.error(`Media playback error (${element.id}):`, errorMsg, e);
-            player.isLoadingTrack = false;
-            playPauseBtn.innerHTML = SVG_PLAY(20);
+            player.setLoadingState(false);
 
             if (player.currentTrack && error && (error.code === 2 || error.code === 4)) {
                 retryStream(element, 'Stream failed');

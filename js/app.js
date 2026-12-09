@@ -5,6 +5,7 @@ import googleSvg from '../images/google.svg?svg&size=22';
 import githubSvg from '../images/github.svg?svg&size=22';
 import { hapticLight } from './haptics.js';
 import { MusicAPI } from './music-api.js';
+import { initPrefetch } from './prefetch.js';
 import {
     apiSettings,
     themeManager,
@@ -60,6 +61,24 @@ document.addEventListener(
         img.dataset.coverFallback = '1';
         img.removeAttribute('srcset');
         img.src = '/images/monochrome_logo.svg';
+    },
+    true
+);
+
+document.addEventListener(
+    'animationstart',
+    (e) => {
+        if (!/spin|skeleton|shimmer|progress-loading|pulse/.test(e.animationName)) return;
+        for (const anim of e.target.getAnimations()) {
+            if (
+                anim instanceof CSSAnimation &&
+                anim.animationName === e.animationName &&
+                anim.playState === 'running' &&
+                anim.effect?.getTiming().iterations === Infinity
+            ) {
+                anim.startTime = 0;
+            }
+        }
     },
     true
 );
@@ -297,7 +316,7 @@ function showOfflineNotification() {
     document.body.appendChild(notification);
 
     setTimeout(() => {
-        notification.style.animation = 'slide-out 0.3s ease forwards';
+        notification.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
         setTimeout(() => notification.remove(), 300);
     }, 5000);
 }
@@ -305,7 +324,7 @@ function showOfflineNotification() {
 function hideOfflineNotification() {
     const notification = document.querySelector('.offline-notification');
     if (notification) {
-        notification.style.animation = 'slide-out 0.3s ease forwards';
+        notification.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
         setTimeout(() => notification.remove(), 300);
     }
 }
@@ -421,6 +440,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initTracker().catch(console.error);
 
     await UIRenderer.initialize(MusicAPI.instance, Player.instance);
+    initPrefetch(MusicAPI.instance);
 
     /**
      * Scans the configured local media folder and refreshes `window.localFilesCache`.

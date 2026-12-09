@@ -189,7 +189,7 @@ export function showNotification(message, options = {}) {
     const dismiss = () => {
         if (dismissed) return;
         dismissed = true;
-        notifEl.style.animation = 'slide-out 0.3s ease forwards';
+        notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
         setTimeout(() => notifEl.remove(), 300);
     };
 
@@ -325,7 +325,7 @@ function removeDownloadTask(trackId) {
     if (!task) return;
 
     const { taskEl } = task;
-    taskEl.style.animation = 'slide-out 0.3s ease forwards';
+    taskEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
 
     setTimeout(() => {
         taskEl.remove();
@@ -342,7 +342,7 @@ function removeBulkDownloadTask(notifEl) {
     const task = bulkDownloadTasks.get(notifEl);
     if (!task) return;
 
-    notifEl.style.animation = 'slide-out 0.3s ease forwards';
+    notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
 
     setTimeout(() => {
         notifEl.remove();
@@ -1111,7 +1111,7 @@ function completeBulkDownload(notifEl, success = true, message = null, { failedT
         statusEl.style.color = '#f59e0b';
 
         setTimeout(() => {
-            notifEl.style.animation = 'slide-out 0.3s ease forwards';
+            notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
             setTimeout(() => notifEl.remove(), 300);
         }, 8000);
     } else if (success) {
@@ -1121,7 +1121,7 @@ function completeBulkDownload(notifEl, success = true, message = null, { failedT
         statusEl.style.color = '#10b981';
 
         setTimeout(() => {
-            notifEl.style.animation = 'slide-out 0.3s ease forwards';
+            notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
             setTimeout(() => notifEl.remove(), 300);
         }, 3000);
     } else {
@@ -1130,7 +1130,7 @@ function completeBulkDownload(notifEl, success = true, message = null, { failedT
         statusEl.style.color = '#ef4444';
 
         setTimeout(() => {
-            notifEl.style.animation = 'slide-out 0.3s ease forwards';
+            notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
             setTimeout(() => notifEl.remove(), 300);
         }, 5000);
     }

@@ -27,7 +27,7 @@ import { getProxyUrl } from './proxy-utils.js';
 import { getReplayGainScale } from './replay-gain.js';
 import { waveformGenerator } from './waveform.js';
 
-import { SVG_CLOCK, SVG_PLAY, SVG_PAUSE } from './icons.js';
+import { SVG_CLOCK, SVG_PLAY, SVG_PAUSE, SVG_PLAY_LARGE, SVG_PAUSE_LARGE } from './icons.js';
 import { UIRenderer } from './ui.js';
 import { MediaSession } from '@capgo/capacitor-media-session';
 import { withPlaybackSession } from './playback-session.js';
@@ -124,16 +124,30 @@ export class Player {
             this.video.addEventListener('exact-seek-request', handleExactSeekRequest);
         }
 
-        // Show the loader while the active element is waiting for data.
         const bufferingOn = (e) => {
-            if (e.target === this.activeElement && !e.target.paused) this.setBuffering(true);
+            if (e.target !== this.activeElement || e.target.paused) return;
+            clearTimeout(this.bufferingTimer);
+            this.bufferingTimer = setTimeout(() => {
+                const el = this.activeElement;
+                if (el === e.target && !el.paused && el.readyState < 3) this.setBuffering(true);
+            }, 350);
         };
         const bufferingOff = (e) => {
-            if (e.target === this.activeElement) this.setBuffering(false);
+            if (e.target !== this.activeElement) return;
+            clearTimeout(this.bufferingTimer);
+            this.setBuffering(false);
+            this.renderPlayState();
+        };
+        const onPlay = (e) => {
+            if (e.target !== this.activeElement) return;
+            if (e.target.readyState < 3) this.setBuffering(true);
+            this.renderPlayState();
         };
         [...this.audioElements, this.video].filter(Boolean).forEach((element) => {
             element.addEventListener('waiting', bufferingOn);
-            ['playing', 'pause', 'canplaythrough', 'error', 'emptied', 'ended'].forEach((type) =>
+            element.addEventListener('stalled', bufferingOn);
+            element.addEventListener('play', onPlay);
+            ['playing', 'pause', 'error', 'emptied', 'ended'].forEach((type) =>
                 element.addEventListener(type, bufferingOff)
             );
         });
@@ -1398,22 +1412,39 @@ export class Player {
     setBuffering(isBuffering) {
         if (this.isBuffering === isBuffering) return;
         this.isBuffering = isBuffering;
-        if (this.isLoadingTrack) return;
-        this.renderLoader(isBuffering);
-        const btn = document.querySelector('.now-playing-bar .play-pause-btn');
-        if (!btn) return;
-        if (isBuffering) {
-            btn.innerHTML =
-                '<svg class="animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
-        } else {
-            btn.innerHTML = (this.activeElement?.paused ?? true) ? SVG_PLAY(20) : SVG_PAUSE(20);
-        }
+        this.renderPlayState();
     }
 
     renderLoader(isLoading) {
         document
             .querySelectorAll('.now-playing-bar, #fullscreen-cover-overlay')
             .forEach((el) => el.classList.toggle('is-loading', isLoading));
+    }
+
+    playVisualState() {
+        if (this.isLoadingTrack || this.isBuffering) return 'loading';
+        return (this.activeElement?.paused ?? true) ? 'paused' : 'playing';
+    }
+
+    renderPlayState() {
+        const state = this.playVisualState();
+        const loading = state === 'loading';
+        this.renderLoader(loading);
+        document
+            .getElementById('fullscreen-cover-overlay')
+            ?.classList.toggle('fullscreen-paused', this.activeElement?.paused ?? true);
+        const spinner = (size) =>
+            `<svg class="animate-spin" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`;
+        const targets = [
+            [document.querySelector('.now-playing-bar .play-pause-btn'), 20, SVG_PLAY, SVG_PAUSE],
+            [document.getElementById('fs-play-pause-btn'), 32, SVG_PLAY_LARGE, SVG_PAUSE_LARGE],
+        ];
+        for (const [btn, size, play, pause] of targets) {
+            if (!btn || btn.dataset.state === state) continue;
+            btn.dataset.state = state;
+            btn.innerHTML = loading ? spinner(size) : state === 'paused' ? play(size) : pause(size);
+            btn.title = state === 'playing' ? 'Pause' : state === 'paused' ? 'Play' : 'Loading';
+        }
     }
 
     recoverMidPlay(element, reason) {
@@ -1433,7 +1464,6 @@ export class Player {
         rec.at = Date.now();
         if (pos >= 1) rec.pos = pos;
         console.warn(`${reason}, retrying (${rec.count}/3)`);
-        this.isBuffering = false;
         this.setBuffering(true);
         const delay = 750 * 2 ** (rec.count - 1);
         setTimeout(() => {
@@ -1459,20 +1489,8 @@ export class Player {
     setLoadingState(isLoading) {
         this.isLoadingTrack = isLoading;
         if (!isLoading) this.isBuffering = false;
-        this.renderLoader(isLoading);
-        const playPauseBtn = document.querySelector('.now-playing-bar .play-pause-btn');
-        const SPINNER_20 =
-            '<svg class="animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
-        const SPINNER_32 =
-            '<svg class="animate-spin" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
-        if (isLoading) {
-            if (playPauseBtn) playPauseBtn.innerHTML = SPINNER_20;
-            const fsBtn = document.getElementById('fs-play-pause-btn');
-            if (fsBtn) fsBtn.innerHTML = SPINNER_32;
-        } else {
-            const isPaused = this.activeElement?.paused ?? true;
-            if (playPauseBtn) playPauseBtn.innerHTML = isPaused ? SVG_PLAY(20) : SVG_PAUSE(20);
-        }
+        clearTimeout(this.bufferingTimer);
+        this.renderPlayState();
     }
 
     resetProgressUI() {
