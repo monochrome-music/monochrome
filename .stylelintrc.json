@@ -8,5 +8,13 @@
         "color-function-notation": null,
         "alpha-value-notation": null
     },
-    "ignoreFiles": ["dist/**/*.css", "node_modules/**/*.css", "legacy/**/*.css", "www/**/*.css"]
+    "ignoreFiles": [
+        "dist/**/*.css",
+        "dev-dist/**/*.css",
+        "node_modules/**/*.css",
+        ".cache/**/*.css",
+        ".agent-local/**/*.css",
+        "legacy/**/*.css",
+        "www/**/*.css"
+    ]
 }

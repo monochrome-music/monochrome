@@ -24,6 +24,7 @@
             })();
         </script>
         <meta name="referrer" content="no-referrer" />
+        <meta name="color-scheme" content="light dark" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <title>Monochrome</title>
         <link rel="canonical" href="https://monochrome.tf/" />
@@ -176,6 +177,7 @@
     </head>
 
     <body>
+        <a href="#main-content" class="skip-link">Skip to main content</a>
         <audio id="audio-player" crossorigin="anonymous" style="display: none"></audio>
         <video id="video-player" crossorigin="anonymous" style="display: none"></video>
 
@@ -240,19 +242,19 @@
                     Block artist
                 </li>
                 <li data-action="delete-user-playlist" data-type-filter="user-playlist" class="danger">
-                    Delete Playlist
+                    Delete playlist
                 </li>
             </ul>
         </div>
 
         <div id="sort-menu" style="display: none">
             <ul>
-                <li data-sort="custom">Playlist Order</li>
-                <li data-sort="added-newest" class="requires-added-date">Date Added (Newest)</li>
-                <li data-sort="added-oldest" class="requires-added-date">Date Added (Oldest)</li>
-                <li data-sort="title">Title (A-Z)</li>
-                <li data-sort="artist">Artist (A-Z)</li>
-                <li data-sort="album">Album (A-Z)</li>
+                <li data-sort="custom">Playlist order</li>
+                <li data-sort="added-newest" class="requires-added-date">Date added (newest)</li>
+                <li data-sort="added-oldest" class="requires-added-date">Date added (oldest)</li>
+                <li data-sort="title">Title (A to Z)</li>
+                <li data-sort="artist">Artist (A to Z)</li>
+                <li data-sort="album">Album (A to Z)</li>
             </ul>
         </div>
 
@@ -269,15 +271,15 @@
                 <li data-action="eq-channel-mid" class="eq-ctx-channel">Mid</li>
                 <li data-action="eq-channel-side" class="eq-ctx-channel">Side</li>
                 <li class="separator"></li>
-                <li data-action="eq-type-lowshelf" class="eq-ctx-type">Low Shelf</li>
+                <li data-action="eq-type-lowshelf" class="eq-ctx-type">Low shelf</li>
                 <li data-action="eq-type-peaking" class="eq-ctx-type">Peaking</li>
-                <li data-action="eq-type-highshelf" class="eq-ctx-type">High Shelf</li>
+                <li data-action="eq-type-highshelf" class="eq-ctx-type">High shelf</li>
             </ul>
         </div>
 
         <div id="eq-empty-context-menu">
             <ul>
-                <li data-action="eq-add-node">Add Node</li>
+                <li data-action="eq-add-node">Add node</li>
             </ul>
         </div>
 
@@ -317,21 +319,22 @@
                 <button
                     id="toggle-fullscreen-lyrics-mobile-btn"
                     class="fullscreen-mobile-lyrics-toggle"
-                    title="Hide Lyrics"
+                    aria-label="Hide lyrics"
+                    data-tooltip="Hide lyrics"
                 >
                     <use svg="!lucide/mic-vocal.svg" size="18" />
                 </button>
-                <button id="toggle-ui-btn" class="fullscreen-ui-toggle" title="Toggle UI">
+                <button id="toggle-ui-btn" class="fullscreen-ui-toggle" aria-label="Toggle UI" data-tooltip="Toggle UI">
                     <use svg="!lucide/eye-off.svg" size="24" />
                 </button>
                 <div class="fullscreen-top-actions">
-                    <button id="toggle-fullscreen-lyrics-btn" class="fullscreen-lyrics-toggle" title="Hide Lyrics">
+                    <button id="toggle-fullscreen-lyrics-btn" class="fullscreen-lyrics-toggle" aria-label="Hide lyrics" data-tooltip="Hide lyrics">
                         <use svg="!lucide/mic-vocal.svg" size="20" />
                     </button>
-                    <button id="fs-visualizer-btn" class="fs-visualizer-btn" title="Disable Visualizer">
+                    <button id="fs-visualizer-btn" class="fs-visualizer-btn" aria-label="Disable visualizer" data-tooltip="Disable visualizer">
                         <use svg="!lucide/audio-lines.svg" size="20" />
                     </button>
-                    <button id="close-fullscreen-cover-btn" title="Close"><use svg="!lucide/x.svg" size="24" /></button>
+                    <button id="close-fullscreen-cover-btn" aria-label="Close" data-tooltip="Close"><use svg="!lucide/x.svg" size="24" /></button>
                 </div>
                 <div class="fullscreen-shell">
                     <div class="fullscreen-main-view">
@@ -375,31 +378,32 @@
                                     <span id="fs-total-duration">0:00</span>
                                 </div>
                                 <div class="fullscreen-buttons">
-                                    <button id="fs-like-btn" class="btn-icon like-btn" title="Like">
+                                    <button id="fs-like-btn" class="btn-icon like-btn" aria-label="Save to favorites" data-tooltip="Save to favorites">
                                         <use svg="!lucide/heart.svg" class="heart-icon" size="24" />
                                     </button>
-                                    <button id="fs-shuffle-btn" title="Shuffle">
+                                    <button id="fs-shuffle-btn" aria-label="Shuffle" data-tooltip="Shuffle">
                                         <use svg="!lucide/shuffle.svg" size="24" />
                                     </button>
-                                    <button id="fs-prev-btn" title="Previous">
+                                    <button id="fs-prev-btn" aria-label="Previous" data-tooltip="Previous">
                                         <use svg="!lucide/arrow-left-to-line.svg" size="24" />
                                     </button>
-                                    <button id="fs-play-pause-btn" class="play-pause-btn" title="Play">
+                                    <button id="fs-play-pause-btn" class="play-pause-btn" aria-label="Play" data-tooltip="Play">
                                         <use svg="./images/play-large.svg" size="32" />
                                     </button>
-                                    <button id="fs-next-btn" title="Next">
+                                    <button id="fs-next-btn" aria-label="Next" data-tooltip="Next">
                                         <use svg="!lucide/arrow-right-to-line.svg" size="24" />
                                     </button>
-                                    <button id="fs-add-playlist-btn" class="btn-icon" title="Add to Playlist">
+                                    <button id="fs-add-playlist-btn" class="btn-icon" aria-label="Add to playlist" data-tooltip="Add to playlist">
                                         <use svg="!lucide/square-pen.svg" size="24" />
                                     </button>
-                                    <button id="fs-repeat-btn" title="Repeat">
+                                    <button id="fs-repeat-btn" aria-label="Repeat" data-tooltip="Repeat">
                                         <use svg="!lucide/repeat.svg" size="24" />
                                     </button>
                                     <button
                                         id="fs-quality-btn"
                                         class="fs-quality-btn"
-                                        title="Quality"
+                                        aria-label="Audio quality"
+                                        data-tooltip="Audio quality"
                                         style="display: none"
                                     >
                                         <use svg="!lucide/pencil-line.svg" size="20" />
@@ -408,7 +412,7 @@
                                     <div id="fs-quality-menu" class="fs-quality-menu" style="display: none"></div>
                                 </div>
                                 <div class="fullscreen-volume-container">
-                                    <button id="fs-volume-btn" class="fs-volume-btn" title="Mute">
+                                    <button id="fs-volume-btn" class="fs-volume-btn" aria-label="Mute" data-tooltip="Mute">
                                         <use svg="!lucide/volume-1.svg" size="24" />
                                     </button>
                                     <div id="fs-volume-bar" class="fs-volume-bar">
@@ -435,7 +439,7 @@
             <div class="modal-overlay"></div>
             <div class="modal-content pl-modal">
                 <div class="pl-head">
-                    <h3 id="playlist-modal-title" class="modal-title">Create Playlist</h3>
+                    <h3 id="playlist-modal-title" class="modal-title">Create playlist</h3>
                 </div>
                 <div class="pl-body">
                     <div class="pl-top">
@@ -443,7 +447,8 @@
                             type="button"
                             id="playlist-cover-upload-btn"
                             class="pl-cover"
-                            title="Upload cover image"
+                            aria-label="Upload cover image"
+                            data-tooltip="Upload cover image"
                         >
                             <img id="playlist-cover-preview" alt="" />
                             <span class="pl-cover-ph">
@@ -453,6 +458,7 @@
                         </button>
                         <input type="file" id="playlist-cover-file-input" accept="image/*" hidden />
                         <div class="pl-fields">
+                            <label class="visually-hidden" for="playlist-name-input">Playlist name</label>
                             <input
                                 type="text"
                                 id="playlist-name-input"
@@ -460,6 +466,7 @@
                                 placeholder="Playlist name"
                                 autocomplete="off"
                             />
+                            <label class="visually-hidden" for="playlist-description-input">Description</label>
                             <textarea
                                 id="playlist-description-input"
                                 class="template-input"
@@ -474,13 +481,14 @@
                             type="button"
                             id="playlist-cover-toggle-url-btn"
                             class="pl-link"
-                            title="Use an image URL"
+                            data-tooltip="Use an image URL"
                         >
                             Paste URL
                         </button>
                         <span id="playlist-cover-upload-status" style="display: none">
                             <span id="playlist-cover-upload-text"></span>
                         </span>
+                        <label class="visually-hidden" for="playlist-cover-input">Cover image URL</label>
                         <input
                             type="url"
                             id="playlist-cover-input"
@@ -501,13 +509,19 @@
                         </label>
                     </div>
 
-                    <details id="import-section" class="pl-import" style="display: none">
-                        <summary>
+                    <div id="import-section" class="pl-import" style="display: none">
+                        <button
+                            type="button"
+                            id="import-section-toggle"
+                            class="pl-import-summary"
+                            data-disclosure-target="import-section-body"
+                            aria-expanded="false"
+                        >
                             <use svg="!lucide/file-up.svg" size="16" />
                             <span>Import tracks from a file</span>
                             <use svg="!lucide/chevron-down.svg" size="16" class="pl-chevron" />
-                        </summary>
-                        <div class="pl-import-inner">
+                        </button>
+                        <div id="import-section-body" class="pl-import-inner" hidden>
                             <div class="import-tabs" role="tablist">
                                 <button type="button" class="import-tab active" data-import-type="csv">CSV</button>
                                 <button type="button" class="import-tab" data-import-type="jspf">JSPF</button>
@@ -571,9 +585,9 @@
                                 <p class="pl-hint">Extended M3U / M3U8 files.</p>
                             </div>
 
-                            <p class="pl-warn">Matching isn't perfect, so check the playlist after importing.</p>
+                            <p class="pl-warn">Matching isn’t always exact, so review the playlist after importing.</p>
                         </div>
-                    </details>
+                    </div>
                 </div>
 
                 <div class="modal-actions pl-foot">
@@ -587,26 +601,27 @@
         <div id="edit-profile-modal" class="modal">
             <div class="modal-overlay"></div>
             <div class="modal-content">
-                <h3>Edit Profile</h3>
+                <h3>Edit profile</h3>
                 <div style="margin-bottom: 1rem">
-                    <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Username</label>
+                    <label for="edit-profile-username" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Username</label>
                     <input type="text" id="edit-profile-username" class="template-input" placeholder="username" />
                     <p
                         id="username-error"
-                        style="color: #ef4444; font-size: 0.8rem; display: none; margin-top: 0.25rem"
+                        class="text-danger"
+                        style="font-size: 0.8rem; display: none; margin-top: 0.25rem"
                     ></p>
                 </div>
                 <div style="margin-bottom: 1rem">
-                    <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Display Name</label>
+                    <label for="edit-profile-display-name" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Display name</label>
                     <input
                         type="text"
                         id="edit-profile-display-name"
                         class="template-input"
-                        placeholder="Display Name"
+                        placeholder="Display name"
                     />
                 </div>
                 <div style="margin-bottom: 1rem">
-                    <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Avatar URL</label>
+                    <label for="edit-profile-avatar" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Avatar URL</label>
                     <div style="display: flex; gap: 0.5rem; align-items: stretch">
                         <input
                             type="url"
@@ -652,7 +667,7 @@
                                 border-radius: var(--radius);
                                 cursor: pointer;
                             "
-                            title="Switch to URL input"
+                            data-tooltip="Switch to URL input"
                         >
                             or URL
                         </button>
@@ -663,7 +678,7 @@
                     ></div>
                 </div>
                 <div style="margin-bottom: 1rem">
-                    <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Banner URL</label>
+                    <label for="edit-profile-banner" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Banner URL</label>
                     <div style="display: flex; gap: 0.5rem; align-items: stretch">
                         <input
                             type="url"
@@ -709,7 +724,7 @@
                                 border-radius: var(--radius);
                                 cursor: pointer;
                             "
-                            title="Switch to URL input"
+                            data-tooltip="Switch to URL input"
                         >
                             or URL
                         </button>
@@ -720,15 +735,15 @@
                     ></div>
                 </div>
                 <div style="margin-bottom: 1rem">
-                    <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem"
-                        >Status (Listening to...)</label
+                    <label for="edit-profile-status-search" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem"
+                        >Status (Listening to…)</label
                     >
                     <div class="status-picker-container">
                         <input
                             type="text"
                             id="edit-profile-status-search"
                             class="template-input"
-                            placeholder="Search for a song or album..."
+                            placeholder="Search for a song or album…"
                             autocomplete="off"
                         />
                         <div id="status-search-results" class="search-results-dropdown"></div>
@@ -781,8 +796,8 @@
                     </div>
                 </div>
                 <div style="margin-bottom: 1rem">
-                    <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem"
-                        >Favorite Albums (Max 5)</label
+                    <label for="edit-favorite-albums-search" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem"
+                        >Favorite albums (max 5)</label
                     >
                     <div
                         id="edit-favorite-albums-list"
@@ -793,44 +808,44 @@
                             type="text"
                             id="edit-favorite-albums-search"
                             class="template-input"
-                            placeholder="Search for an album..."
+                            placeholder="Search for an album…"
                             autocomplete="off"
                         />
                         <div id="edit-favorite-albums-results" class="search-results-dropdown"></div>
                     </div>
                 </div>
                 <div style="margin-bottom: 1rem">
-                    <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">About Me</label>
+                    <label for="edit-profile-about" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">About me</label>
                     <textarea
                         id="edit-profile-about"
                         class="template-input"
                         style="resize: vertical; min-height: 80px"
-                        placeholder="Tell us about yourself"
+                        placeholder="Tell listeners about yourself"
                     ></textarea>
                 </div>
                 <div style="margin-bottom: 1rem">
-                    <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Website</label>
-                    <input type="url" id="edit-profile-website" class="template-input" placeholder="https://..." />
+                    <label for="edit-profile-website" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Website</label>
+                    <input type="url" id="edit-profile-website" class="template-input" placeholder="https://…" />
                 </div>
                 <div style="margin-bottom: 1rem">
-                    <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Last.fm Username</label>
-                    <input type="text" id="edit-profile-lastfm" class="template-input" placeholder="Last.fm Username" />
+                    <label for="edit-profile-lastfm" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Last.fm username</label>
+                    <input type="text" id="edit-profile-lastfm" class="template-input" placeholder="Last.fm username" />
                     <p style="font-size: 0.8rem; color: var(--muted-foreground); margin-top: 0.5rem; line-height: 1.5">
                         Integrating Last.fm enables recent activity and top stats on your profile. Authorize it in
-                        <strong>Settings &gt; Scrobbling</strong>. Note: Last.fm authorization is stored locally and
+                        <strong>Settings &gt; Scrobbling</strong>. Last.fm authorization is stored locally and
                         must be repeated on each device.
                     </p>
                 </div>
 
                 <h4 style="margin-top: 1.5rem; margin-bottom: 1rem; font-size: 1rem">Privacy</h4>
                 <div class="setting-item" style="padding: 0.5rem 0; border: none">
-                    <div class="info"><span class="label">Public Playlists</span></div>
+                    <div class="info"><span class="label">Public playlists</span></div>
                     <label class="toggle-switch"
                         ><input type="checkbox" id="privacy-playlists-toggle" checked /><span class="slider"></span
                     ></label>
                 </div>
                 <div class="setting-item" style="padding: 0.5rem 0; border: none">
-                    <div class="info"><span class="label">Show Last.fm Link & Stats</span></div>
+                    <div class="info"><span class="label">Show Last.fm link and stats</span></div>
                     <label class="toggle-switch"
                         ><input type="checkbox" id="privacy-lastfm-toggle" checked /><span class="slider"></span
                     ></label>
@@ -838,7 +853,7 @@
 
                 <div class="modal-actions">
                     <button id="edit-profile-cancel" class="btn-secondary">Cancel</button>
-                    <button id="edit-profile-save" class="btn-primary">Save Profile</button>
+                    <button id="edit-profile-save" class="btn-primary">Save profile</button>
                 </div>
             </div>
         </div>
@@ -846,20 +861,22 @@
         <div id="folder-modal" class="modal">
             <div class="modal-overlay"></div>
             <div class="modal-content">
-                <h3 id="folder-modal-title">Create Folder</h3>
+                <h3 id="folder-modal-title">Create folder</h3>
+                <label class="modal-label" for="folder-name-input" style="display: block; margin-top: 1rem">Folder name</label>
                 <input
                     type="text"
                     id="folder-name-input"
                     class="template-input"
                     placeholder="Folder name"
-                    style="margin: 1rem 0"
+                    style="margin: 0.35rem 0 1rem"
                 />
+                <label class="modal-label" for="folder-cover-input" style="display: block">Icon URL (optional)</label>
                 <input
                     type="url"
                     id="folder-cover-input"
                     class="template-input"
-                    placeholder="Icon URL (optional)"
-                    style="margin: 0.5rem 0"
+                    placeholder="https://…/icon.png"
+                    style="margin: 0.35rem 0 1rem"
                 />
                 <div class="modal-actions">
                     <button id="folder-modal-cancel" class="btn-secondary">Cancel</button>
@@ -874,13 +891,13 @@
                 <div class="modal-header">
                     <div class="modal-heading">
                         <h3 class="modal-title">Sign in with email</h3>
-                        <p class="modal-description">Sync your library, playlists and settings across devices.</p>
+                        <p class="modal-description">Sync your library, playlists, and settings across devices.</p>
                     </div>
                     <button type="button" class="modal-x" id="email-auth-modal-close" aria-label="Close">
                         <use svg="!lucide/x.svg" size="18" />
                     </button>
                 </div>
-                <form class="email-auth-form" onsubmit="return false;">
+                <form class="email-auth-form" novalidate onsubmit="return false;">
                     <div class="modal-field">
                         <label class="modal-label" for="auth-email">Email</label>
                         <input
@@ -915,7 +932,7 @@
         <div id="playlist-select-modal" class="modal">
             <div class="modal-overlay"></div>
             <div class="modal-content">
-                <h3>Add to Playlist</h3>
+                <h3>Add to playlist</h3>
                 <div id="playlist-select-list" class="modal-list">
                     <!-- Options will be injected here -->
                 </div>
@@ -928,7 +945,7 @@
         <div id="goto-playlist-modal" class="modal">
             <div class="modal-overlay"></div>
             <div class="modal-content">
-                <h3>Go to Playlist</h3>
+                <h3>Go to playlist</h3>
                 <div id="goto-playlist-list" class="modal-list">
                     <!-- Options will be injected here -->
                 </div>
@@ -942,18 +959,18 @@
             <div class="modal-overlay"></div>
             <div class="modal-content medium">
                 <div class="shortcuts-header">
-                    <h3>Keyboard Shortcuts</h3>
-                    <button class="close-shortcuts">&times;</button>
+                    <h3>Keyboard shortcuts</h3>
+                    <button type="button" class="close-shortcuts" aria-label="Close">&times;</button>
                 </div>
                 <div class="shortcuts-content">
-                    <div class="shortcut-item"><kbd>Space</kbd><span>Play / Pause</span></div>
-                    <div class="shortcut-item"><kbd>→</kbd><span>Seek forward 10s</span></div>
-                    <div class="shortcut-item"><kbd>←</kbd><span>Seek backward 10s</span></div>
+                    <div class="shortcut-item"><kbd>Space</kbd><span>Play or pause</span></div>
+                    <div class="shortcut-item"><kbd>→</kbd><span>Seek forward 10 s</span></div>
+                    <div class="shortcut-item"><kbd>←</kbd><span>Seek backward 10 s</span></div>
                     <div class="shortcut-item"><kbd>Shift</kbd> + <kbd>→</kbd><span>Next track</span></div>
                     <div class="shortcut-item"><kbd>Shift</kbd> + <kbd>←</kbd><span>Previous track</span></div>
                     <div class="shortcut-item"><kbd>↑</kbd><span>Volume up</span></div>
                     <div class="shortcut-item"><kbd>↓</kbd><span>Volume down</span></div>
-                    <div class="shortcut-item"><kbd>M</kbd><span>Mute / Unmute</span></div>
+                    <div class="shortcut-item"><kbd>M</kbd><span>Mute or unmute</span></div>
                     <div class="shortcut-item"><kbd>S</kbd><span>Toggle shuffle</span></div>
                     <div class="shortcut-item"><kbd>R</kbd><span>Toggle repeat</span></div>
                     <div class="shortcut-item"><kbd>Q</kbd><span>Open queue</span></div>
@@ -971,15 +988,15 @@
             <div class="modal-overlay"></div>
             <div class="modal-content medium">
                 <div class="shortcuts-header">
-                    <h3>Customize Shortcuts</h3>
-                    <button class="close-customize-shortcuts">&times;</button>
+                    <h3>Customize shortcuts</h3>
+                    <button type="button" class="close-customize-shortcuts" aria-label="Close">&times;</button>
                 </div>
                 <div class="customize-shortcuts-content">
-                    <p class="shortcut-hint">Click on a shortcut to rebind it. Press the new key combination.</p>
+                    <p class="shortcut-hint">Select a shortcut to rebind it, then press the new key combination.</p>
                     <div id="shortcuts-list" class="shortcuts-list"></div>
                 </div>
                 <div class="customize-shortcuts-actions">
-                    <button id="reset-shortcuts-btn" class="btn-secondary">Reset to Defaults</button>
+                    <button id="reset-shortcuts-btn" class="btn-secondary">Reset to defaults</button>
                     <button id="close-customize-shortcuts-btn" class="btn-primary">Done</button>
                 </div>
             </div>
@@ -989,24 +1006,23 @@
             <div class="modal-overlay"></div>
             <div class="modal-content wide">
                 <div class="missing-tracks-header">
-                    <h3>Note</h3>
-                    <button class="close-missing-tracks">&times;</button>
+                    <h3>Unmatched tracks</h3>
+                    <button type="button" class="close-missing-tracks" aria-label="Close">&times;</button>
                 </div>
                 <div class="missing-tracks-content">
                     <p>
-                        Unfortunately, some songs weren't able to be added. This could be an issue with our import
-                        system - try searching for the song and adding it. It could also be due to Monochrome not having
-                        the song :(
+                        Some tracks could not be matched automatically during import. Search for them manually to add
+                        any tracks available in the catalog.
                     </p>
                     <div class="missing-tracks-list">
-                        <h4>Missing Tracks:</h4>
+                        <h4>Missing tracks</h4>
                         <ul id="missing-tracks-list-ul"></ul>
                     </div>
                 </div>
                 <div class="missing-tracks-actions">
-                    <button class="btn-secondary" id="copy-missing-tracks-btn">Copy to Clipboard</button>
+                    <button class="btn-secondary" id="copy-missing-tracks-btn">Copy to clipboard</button>
                     <button class="btn-secondary" id="export-missing-tracks-csv-btn">Export as CSV</button>
-                    <button class="btn-secondary" id="close-missing-tracks-btn">OK</button>
+                    <button class="btn-primary" id="close-missing-tracks-btn">Close</button>
                 </div>
             </div>
         </div>
@@ -1055,34 +1071,29 @@
             <div class="modal-overlay"></div>
             <div class="modal-content" style="max-width: 500px">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem">
-                    <h3 style="margin: 0">Download Discography</h3>
+                    <h3 style="margin: 0">Download discography</h3>
                     <button
-                        class="close-modal-btn"
-                        style="
-                            background: none;
-                            border: none;
-                            font-size: 24px;
-                            cursor: pointer;
-                            color: var(--muted-foreground);
-                        "
+                        type="button"
+                        class="close-modal-btn modal-x"
+                        aria-label="Close"
                     >
-                        &times;
+                        <use svg="!lucide/x.svg" size="18" />
                     </button>
                 </div>
                 <p style="margin-bottom: 1rem; color: var(--muted-foreground)">
                     Select which releases to download for <span id="discography-artist-name"></span>:
                 </p>
-                <div style="display: flex; flex-direction: column; gap: 1rem">
-                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer">
-                        <input type="checkbox" id="download-albums" checked />
+                <div class="mono-checkbox-group">
+                    <label class="mono-checkbox-label">
+                        <input type="checkbox" class="mono-checkbox" id="download-albums" checked />
                         <span>Albums (<span id="albums-count">0</span>)</span>
                     </label>
-                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer">
-                        <input type="checkbox" id="download-eps" />
+                    <label class="mono-checkbox-label">
+                        <input type="checkbox" class="mono-checkbox" id="download-eps" />
                         <span>EPs (<span id="eps-count">0</span>)</span>
                     </label>
-                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer">
-                        <input type="checkbox" id="download-singles" />
+                    <label class="mono-checkbox-label">
+                        <input type="checkbox" class="mono-checkbox" id="download-singles" />
                         <span>Singles (<span id="singles-count">0</span>)</span>
                     </label>
                 </div>
@@ -1097,27 +1108,30 @@
             <div class="modal-overlay"></div>
             <div class="modal-content">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem">
-                    <h3 style="margin: 0">Custom Database/Auth</h3>
+                    <h3 style="margin: 0">Custom database and auth</h3>
                     <button
                         id="custom-db-reset"
                         class="btn-secondary danger"
                         style="padding: 0.4rem 0.8rem; font-size: 0.8rem"
                     >
-                        Reset to Defaults
+                        Reset to defaults
                     </button>
                 </div>
                 <p style="font-size: 0.9rem; color: var(--muted-foreground); margin-bottom: 1rem">
-                    Configure custom PocketBase and Auth instances. Leave empty to use defaults.
+                    Configure custom PocketBase and auth instances. Leave empty to use defaults.
                     <br />
-                    A Guide To Set This Up Can Be Found
+                    Read the
                     <a
                         href="https://github.com/monochrome-music/monochrome/blob/main/DOCKER.md"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         style="text-decoration: underline"
-                        >Here</a
-                    >.
+                        >Docker deployment guide</a
+                    >
+                    for setup details.
                 </p>
                 <div style="margin-bottom: 1rem">
-                    <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">PocketBase URL</label>
+                    <label for="custom-pb-url" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">PocketBase URL</label>
                     <input
                         type="url"
                         id="custom-pb-url"
@@ -1126,7 +1140,7 @@
                     />
                 </div>
                 <div style="margin-bottom: 1rem">
-                    <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem"
+                    <label for="custom-appwrite-endpoint" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem"
                         >Auth URL (Better Auth)</label
                     >
                     <input
@@ -1138,7 +1152,7 @@
                 </div>
                 <div class="modal-actions">
                     <button id="custom-db-cancel" class="btn-secondary">Cancel</button>
-                    <button id="custom-db-save" class="btn-primary">Save & Reload</button>
+                    <button id="custom-db-save" class="btn-primary">Save and reload</button>
                 </div>
             </div>
         </div>
@@ -1150,18 +1164,13 @@
                 style="height: 80vh; display: flex; flex-direction: column; max-height: 80vh"
             >
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem">
-                    <h3 style="margin: 0">Theme Store</h3>
+                    <h3 style="margin: 0">Theme store</h3>
                     <button
-                        class="close-modal-btn"
-                        style="
-                            background: none;
-                            border: none;
-                            font-size: 1.5rem;
-                            cursor: pointer;
-                            color: var(--muted-foreground);
-                        "
+                        type="button"
+                        class="close-modal-btn modal-x"
+                        aria-label="Close"
                     >
-                        &times;
+                        <use svg="!lucide/x.svg" size="18" />
                     </button>
                 </div>
 
@@ -1223,7 +1232,7 @@
                                     class="btn-primary"
                                     style="width: 100%; max-width: 200px"
                                 >
-                                    Apply Theme
+                                    Apply theme
                                 </button>
                             </div>
                         </div>
@@ -1276,32 +1285,32 @@
                             gap: 1rem;
                         "
                     >
-                        <p>You need to be logged in to upload themes.</p>
-                        <button class="btn-primary" id="theme-store-login-btn">Go to Login</button>
+                        <p>Sign in to upload themes.</p>
+                        <button class="btn-primary" id="theme-store-login-btn">Sign in</button>
                     </div>
-                    <form id="theme-upload-form">
+                    <form id="theme-upload-form" novalidate>
                         <div style="margin-bottom: 1rem">
-                            <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Theme Name</label>
+                            <label for="theme-upload-name" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Theme name</label>
                             <input
                                 type="text"
                                 id="theme-upload-name"
                                 class="template-input"
-                                placeholder="My Awesome Theme"
+                                placeholder="Minimal slate"
                                 required
                             />
                         </div>
                         <div style="margin-bottom: 1rem">
-                            <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Description</label>
+                            <label for="theme-upload-desc" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">Description</label>
                             <textarea
                                 id="theme-upload-desc"
                                 class="template-input"
-                                placeholder="Describe your theme..."
+                                placeholder="Describe your theme"
                                 style="min-height: 80px; resize: vertical"
                             ></textarea>
                         </div>
                         <div style="margin-bottom: 1rem">
-                            <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem"
-                                >Author Website (Optional)</label
+                            <label for="theme-upload-website" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem"
+                                >Author website (optional)</label
                             >
                             <input
                                 type="url"
@@ -1310,34 +1319,35 @@
                                 placeholder="https://example.com"
                             />
                             <p style="font-size: 0.8rem; color: var(--muted-foreground); margin-top: 0.25rem">
-                                It is recommended to create a Monochrome profile instead.
+                                Creating a Monochrome profile links your themes automatically.
                             </p>
                         </div>
                         <div style="margin-bottom: 1rem">
-                            <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">CSS</label>
+                            <label for="theme-upload-css" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem">CSS</label>
                             <p style="font-size: 0.8rem; color: var(--muted-foreground); margin-bottom: 0.5rem">
                                 Define your CSS variables or custom styles here.
                                 <a
                                     href="https://github.com/monochrome-music/monochrome/blob/main/THEME_GUIDE.md"
                                     target="_blank"
+                                    rel="noopener noreferrer"
                                     style="text-decoration: underline; color: var(--primary)"
-                                    >Read the Theme Guide</a
+                                    >Read the Theme guide</a
                                 >.
                             </p>
                             <div class="theme-editor-toolbar">
                                 <div class="color-picker-group">
-                                    <input type="color" id="te-bg-color" title="Background" />
-                                    <input type="color" id="te-fg-color" title="Foreground" />
-                                    <input type="color" id="te-primary-color" title="Primary" />
-                                    <input type="color" id="te-sec-color" title="Secondary" />
-                                    <input type="color" id="te-accent-color" title="Accent/Highlight" />
-                                    <input type="color" id="te-card-color" title="Card Background" />
-                                    <input type="color" id="te-border-color" title="Border Color" />
-                                    <input type="color" id="te-muted-color" title="Muted Text" />
+                                    <input type="color" id="te-bg-color" aria-label="Background color" data-tooltip="Background" />
+                                    <input type="color" id="te-fg-color" aria-label="Foreground color" data-tooltip="Foreground" />
+                                    <input type="color" id="te-primary-color" aria-label="Primary color" data-tooltip="Primary" />
+                                    <input type="color" id="te-sec-color" aria-label="Secondary color" data-tooltip="Secondary" />
+                                    <input type="color" id="te-accent-color" aria-label="Accent color" data-tooltip="Accent" />
+                                    <input type="color" id="te-card-color" aria-label="Card background" data-tooltip="Card background" />
+                                    <input type="color" id="te-border-color" aria-label="Border color" data-tooltip="Border" />
+                                    <input type="color" id="te-muted-color" aria-label="Muted text color" data-tooltip="Muted text" />
                                 </div>
                                 <div class="style-picker-group">
-                                    <select id="te-font-family" title="Font Family">
-                                        <option value="">Font...</option>
+                                    <select id="te-font-family" aria-label="Font family">
+                                        <option value="">Font…</option>
                                         <option value="'Inter', sans-serif">Inter</option>
                                         <option value="system-ui, -apple-system, sans-serif">System</option>
                                         <option value="'Courier New', monospace">Mono</option>
@@ -1346,20 +1356,21 @@
                                     <input
                                         type="text"
                                         id="te-font-custom"
-                                        placeholder="Custom Font..."
+                                        aria-label="Custom font family"
+                                        placeholder="Custom font"
                                         style="
-                                            height: 24px;
-                                            padding: 0 4px;
+                                            height: 28px;
+                                            padding: 0 8px;
                                             font-size: 0.75rem;
-                                            width: 100px;
+                                            width: 110px;
                                             border: 1px solid var(--border);
                                             border-radius: var(--radius-sm);
                                             background: var(--input);
                                             color: var(--foreground);
                                         "
                                     />
-                                    <select id="te-radius" title="Border Radius">
-                                        <option value="">Radius...</option>
+                                    <select id="te-radius" aria-label="Border radius">
+                                        <option value="">Radius…</option>
                                         <option value="0px">Square</option>
                                         <option value="4px">Small</option>
                                         <option value="8px">Medium</option>
@@ -1400,9 +1411,9 @@
                                 class="btn-secondary"
                                 style="display: none"
                             >
-                                Cancel Edit
+                                Cancel edit
                             </button>
-                            <button type="submit" id="theme-upload-submit-btn" class="btn-primary">Upload Theme</button>
+                            <button type="submit" id="theme-upload-submit-btn" class="btn-primary">Upload theme</button>
                         </div>
                     </form>
                 </div>
@@ -1451,9 +1462,9 @@
         <div id="epilepsy-warning-modal" class="modal">
             <div class="modal-overlay"></div>
             <div class="modal-content">
-                <h3 style="color: #ef4444; display: flex; align-items: center; gap: 0.5rem">
+                <h3 class="text-danger" style="display: flex; align-items: center; gap: 0.5rem">
                     <use svg="!lucide/triangle-alert.svg" size="24" />
-                    Photosensitivity Warning
+                    Photosensitivity warning
                 </h3>
                 <p style="margin: 1rem 0; line-height: 1.5">
                     The visualizer contains flashing lights and rapidly moving patterns that may trigger seizures for
@@ -1464,7 +1475,7 @@
                 </p>
                 <div class="modal-actions" style="flex-direction: column; gap: 0.5rem">
                     <button id="epilepsy-accept-btn" class="btn-primary" style="width: 100%">
-                        Proceed & Don't Show Again
+                        Proceed and don’t show again
                     </button>
                     <button id="epilepsy-cancel-btn" class="btn-secondary" style="width: 100%">Cancel</button>
                 </div>
@@ -1474,14 +1485,14 @@
         <div id="desktop-update-modal" class="modal">
             <div class="modal-overlay"></div>
             <div class="modal-content">
-                <h3>Update Available</h3>
+                <h3>Update available</h3>
                 <p>A new version of Monochrome is available.</p>
                 <div
                     id="desktop-update-notes"
                     style="
                         margin: 1rem 0;
                         padding: 1rem;
-                        background: var(--background-secondary);
+                        background: var(--secondary);
                         border-radius: var(--radius);
                         max-height: 200px;
                         overflow-y: auto;
@@ -1490,7 +1501,7 @@
                 ></div>
                 <div class="modal-actions">
                     <button id="desktop-update-cancel" class="btn-secondary">Later</button>
-                    <button id="desktop-update-confirm" class="btn-primary">Update Now</button>
+                    <button id="desktop-update-confirm" class="btn-primary">Update now</button>
                 </div>
             </div>
         </div>
@@ -1509,6 +1520,7 @@
                         stroke-width="2"
                         stroke-linecap="round"
                         stroke-linejoin="round"
+                        aria-hidden="true"
                     >
                         <circle cx="11" cy="11" r="8" />
                         <path d="m21 21-4.3-4.3" />
@@ -1516,7 +1528,7 @@
                     <input
                         type="text"
                         id="command-palette-input"
-                        placeholder="Search commands, music, settings..."
+                        placeholder="Search commands, music, or settings"
                         autocomplete="off"
                         spellcheck="false"
                         aria-label="Command palette search"
@@ -1525,7 +1537,7 @@
                         aria-controls="command-palette-results"
                         aria-autocomplete="list"
                     />
-                    <kbd class="command-palette-kbd">ESC</kbd>
+                    <kbd class="command-palette-kbd">Esc</kbd>
                 </div>
                 <div id="command-palette-results" class="command-palette-results" role="listbox"></div>
                 <div class="command-palette-footer">
@@ -1561,7 +1573,7 @@
         </div>
 
         <div class="app-container">
-            <aside class="sidebar">
+            <aside class="sidebar" aria-label="Sidebar">
                 <div class="sidebar-content">
                     <div class="sidebar-logo">
                         <a href="./" class="sidebar-logo-link">
@@ -1572,16 +1584,17 @@
                             id="sidebar-toggle"
                             class="btn-icon desktop-only"
                             style="margin-left: auto"
-                            title="Collapse Sidebar"
+                            aria-label="Collapse sidebar"
+                            data-tooltip="Collapse sidebar"
                         >
                             <use svg="!lucide/chevron-left.svg" size="20" />
                         </button>
                     </div>
 
-                    <nav class="sidebar-nav main">
+                    <nav class="sidebar-nav main" aria-label="Primary">
                         <ul>
                             <li class="nav-item" id="sidebar-nav-home">
-                                <a href="/">
+                                <a href="/" class="active" aria-current="page">
                                     <use svg="!lucide/house.svg" size="24" />
                                     <span>Home</span>
                                 </a>
@@ -1619,7 +1632,7 @@
                         </ul>
                     </nav>
                     <div class="sidebar-bottom-container">
-                        <nav class="sidebar-nav" id="pinned-items-nav" style="display: none">
+                        <nav class="sidebar-nav" id="pinned-items-nav" aria-label="Pinned" style="display: none">
                             <h4 class="pinned-items-header">Pinned</h4>
                             <ul id="pinned-items-list">
                                 <!-- Pinned should be injected here -->
@@ -1627,7 +1640,7 @@
                         </nav>
 
                         <div class="sidebar-nav-bottom">
-                            <nav class="sidebar-nav bottom">
+                            <nav class="sidebar-nav bottom" aria-label="Community">
                                 <ul>
                                     <li class="nav-item" id="sidebar-nav-about-bottom">
                                         <a href="/about">
@@ -1636,8 +1649,8 @@
                                         </a>
                                     </li>
                                     <li class="nav-item" id="sidebar-nav-discordbtn">
-                                        <a href="discord.html" target="_blank">
-                                            <use svg="./images/discord.svg" size="64" />
+                                        <a href="discord.html" target="_blank" rel="noopener noreferrer">
+                                            <use svg="./images/discord.svg" size="24" />
                                             <span>Discord</span>
                                         </a>
                                     </li>
@@ -1648,7 +1661,7 @@
                                         </a>
                                     </li>
                                     <li class="nav-item" id="sidebar-nav-githubbtn">
-                                        <a href="https://github.com/monochrome-music/monochrome" target="_blank">
+                                        <a href="https://github.com/monochrome-music/monochrome" target="_blank" rel="noopener noreferrer">
                                             <use svg="./images/github.svg" size="24" />
                                             <span>GitHub</span>
                                         </a>
@@ -1660,56 +1673,53 @@
                 </div>
             </aside>
 
-            <main class="main-content">
+            <main id="main-content" class="main-content" tabindex="-1">
                 <div id="page-background"></div>
                 <header class="main-header">
                     <div class="navigation-controls desktop-only">
-                        <button id="nav-back" class="nav-btn" title="Go Back">
+                        <button id="nav-back" class="nav-btn" aria-label="Go back" data-tooltip="Go back">
                             <use svg="!lucide/chevron-left.svg" size="24" />
                         </button>
-                        <button id="nav-forward" class="nav-btn" title="Go Forward">
+                        <button id="nav-forward" class="nav-btn" aria-label="Go forward" data-tooltip="Go forward">
                             <use svg="!lucide/chevron-right.svg" size="24" />
                         </button>
                     </div>
-                    <button class="hamburger-menu" id="hamburger-btn" title="Open navigation">
+                    <button class="hamburger-menu" id="hamburger-btn" aria-label="Open menu" data-tooltip="Open menu">
                         <use svg="!lucide/menu.svg" size="24" />
                     </button>
-                    <form class="search-bar" id="search-form">
-                        <use svg="!lucide/search.svg" class="search-icon" size="24" />
-                        <input
-                            type="search"
-                            id="search-input"
-                            placeholder="Search for tracks, artists, albums..."
-                            autocomplete="off"
-                            autocorrect="off"
-                            autocapitalize="off"
-                            spellcheck="false"
-                            aria-autocomplete="list"
-                            aria-controls="search-history"
-                        />
-                        <button
-                            type="button"
-                            class="search-clear-btn btn-icon"
-                            title="Clear search"
-                            style="display: none"
-                        >
-                            &times;
-                        </button>
-                        <div id="search-history" class="search-history" style="display: none"></div>
-                    </form>
+                    <search class="header-search-wrap">
+                        <form class="search-bar" id="search-form" novalidate>
+                            <use svg="!lucide/search.svg" class="search-icon" size="24" />
+                            <input
+                                type="search"
+                                id="search-input"
+                                aria-label="Search tracks, artists, or albums"
+                                placeholder="Search music"
+                                autocomplete="off"
+                                autocorrect="off"
+                                autocapitalize="off"
+                                spellcheck="false"
+                                aria-autocomplete="list"
+                                aria-controls="search-history"
+                            />
+                            <button
+                                type="button"
+                                class="search-clear-btn btn-icon"
+                                aria-label="Clear search"
+                                data-tooltip="Clear search"
+                                style="display: none"
+                            >
+                                &times;
+                            </button>
+                            <div id="search-history" class="search-history" style="display: none"></div>
+                        </form>
+                    </search>
                     <div class="header-account-control">
                         <button
                             id="header-account-btn"
-                            class="btn-icon"
-                            title="Account"
-                            style="
-                                width: 36px;
-                                height: 36px;
-                                border-radius: 50%;
-                                overflow: hidden;
-                                padding: 0;
-                                border: 1px solid var(--border);
-                            "
+                            class="btn-icon header-account-btn"
+                            aria-label="Account"
+                            data-tooltip="Account"
                         >
                             <span id="header-account-icon" class="header-account-icon-wrap">
                                 <use svg="!lucide/user.svg" size="20" />
@@ -1726,30 +1736,48 @@
                     </div>
                 </header>
 
-                <div id="page-home" class="page">
-                    <div class="home-header-tabs">
-                        <button class="home-tab active" data-tab="for-you">Home</button>
-                        <button class="home-tab" data-tab="explore">Hot & New</button>
-                        <button class="home-tab" data-tab="editors-picks">Editor's Picks</button>
+                <div id="page-home" class="page active">
+                    <div class="page-header-row">
+                        <h1 class="page-title">Home</h1>
+                    </div>
+                    <div class="home-header-tabs" role="tablist" aria-label="Home sections">
+                        <button type="button" class="home-tab active" data-tab="for-you">Home</button>
+                        <button type="button" class="home-tab" data-tab="explore">Hot and new</button>
+                        <button type="button" class="home-tab" data-tab="editors-picks">Editor’s picks</button>
                     </div>
 
                     <div id="home-view-for-you" class="home-view active">
-                        <div id="home-welcome" style="display: none; text-align: center; padding: 4rem 2rem">
-                            <h2 style="margin-bottom: 1rem">Welcome to Monochrome</h2>
-                            <p style="color: var(--muted-foreground)">
-                                You haven't listened to anything yet. Search for your favorite songs to get started!
+                        <div id="home-welcome" class="home-welcome-card">
+                            <h2 class="home-welcome-title">Start listening in lossless</h2>
+                            <p class="home-welcome-desc">
+                                Explore trending releases, browse Editor’s picks, search the catalog, or open a local
+                                music folder.
                             </p>
+                            <div class="home-welcome-actions">
+                                <button type="button" id="welcome-explore-btn" class="btn-primary">
+                                    Explore Hot and new
+                                </button>
+                                <button type="button" id="welcome-picks-btn" class="btn-secondary">
+                                    Editor’s picks
+                                </button>
+                                <button type="button" id="welcome-search-btn" class="btn-secondary">
+                                    Search catalog
+                                </button>
+                                <button type="button" id="welcome-local-btn" class="btn-secondary">
+                                    Open local folder
+                                </button>
+                            </div>
                         </div>
 
                         <div id="home-content" style="display: none">
                             <section class="content-section">
                                 <div class="section-header-row">
-                                    <h2 class="section-title">Recommended Songs</h2>
+                                    <h2 class="section-title">Recommended songs</h2>
                                     <div class="section-actions">
                                         <button
                                             class="btn-secondary section-action-btn"
                                             id="home-start-infinite-radio-btn"
-                                            title="Start Infinite Radio"
+                                            data-tooltip="Start Infinite Radio"
                                         >
                                             <use svg="!lucide/radio.svg" size="16" />
                                             <span>Infinite Radio</span>
@@ -1757,8 +1785,8 @@
                                         <button
                                             class="btn-secondary icon-btn"
                                             id="refresh-songs-btn"
-                                            title="Refresh"
-                                            aria-label="Refresh"
+                                            data-tooltip="Refresh"
+                                            aria-label="Refresh recommended songs"
                                         >
                                             <use svg="!lucide/rotate-cw.svg" size="16" />
                                         </button>
@@ -1768,13 +1796,13 @@
                             </section>
                             <section class="content-section">
                                 <div class="section-header-row">
-                                    <h2 class="section-title">Recommended Albums</h2>
+                                    <h2 class="section-title">Recommended albums</h2>
                                     <div class="section-actions">
                                         <button
                                             class="btn-secondary icon-btn"
                                             id="refresh-albums-btn"
-                                            title="Refresh"
-                                            aria-label="Refresh"
+                                            data-tooltip="Refresh"
+                                            aria-label="Refresh recommended albums"
                                         >
                                             <use svg="!lucide/rotate-cw.svg" size="16" />
                                         </button>
@@ -1784,13 +1812,13 @@
                             </section>
                             <section class="content-section">
                                 <div class="section-header-row">
-                                    <h2 class="section-title">Recommended Artists</h2>
+                                    <h2 class="section-title">Recommended artists</h2>
                                     <div class="section-actions">
                                         <button
                                             class="btn-secondary icon-btn"
                                             id="refresh-artists-btn"
-                                            title="Refresh"
-                                            aria-label="Refresh"
+                                            data-tooltip="Refresh"
+                                            aria-label="Refresh recommended artists"
                                         >
                                             <use svg="!lucide/rotate-cw.svg" size="16" />
                                         </button>
@@ -1800,13 +1828,13 @@
                             </section>
                             <section class="content-section">
                                 <div class="section-header-row">
-                                    <h2 class="section-title">Jump Back In</h2>
+                                    <h2 class="section-title">Jump back in</h2>
                                     <div class="section-actions">
                                         <button
                                             class="btn-secondary icon-btn"
                                             id="clear-recent-btn"
-                                            title="Clear History"
-                                            aria-label="Clear History"
+                                            data-tooltip="Clear history"
+                                            aria-label="Clear history"
                                         >
                                             <use svg="!lucide/trash.svg" size="16" />
                                         </button>
@@ -1832,10 +1860,9 @@
 
                 <div id="page-parties" class="page">
                     <div class="parties-landing">
-                        <h2 class="section-title">Listening Parties</h2>
+                        <h1 class="page-title">Parties</h1>
                         <p class="parties-lede">
-                            Listen to music together with your friends in real time. Host controls the music, everyone
-                            enjoys it.
+                            Listen together in real time. The host controls playback for everyone in the room.
                         </p>
                         <div id="parties-disabled-notice" class="parties-notice" style="display: none">
                             <strong>Temporarily unavailable</strong>
@@ -1844,20 +1871,21 @@
                         <div class="parties-panel">
                             <div id="parties-auth-required" class="parties-auth" style="display: none">
                                 <p>Hosting as a guest works. Sign in to use your profile name and avatar in chat.</p>
-                                <button id="parties-login-btn" class="btn-secondary">Sign In</button>
+                                <button id="parties-login-btn" class="btn-secondary">Sign in</button>
                             </div>
                             <div id="parties-active-party" class="parties-form" style="display: none">
                                 <p class="parties-hint">You are already in a listening party.</p>
-                                <button id="parties-return-btn" class="btn-primary">Return to Party</button>
+                                <button id="parties-return-btn" class="btn-primary">Return to party</button>
                             </div>
                             <div id="parties-host-controls" class="parties-form" style="display: none">
+                                <label class="visually-hidden" for="party-name-input">Party name</label>
                                 <input
                                     type="text"
                                     id="party-name-input"
                                     class="template-input"
-                                    placeholder="Party Name"
+                                    placeholder="Party name"
                                 />
-                                <button id="create-party-btn" class="btn-primary">Create Listening Party</button>
+                                <button id="create-party-btn" class="btn-primary">Create listening party</button>
                             </div>
                         </div>
                     </div>
@@ -1930,8 +1958,8 @@
                                     type="button"
                                     id="party-chat-send-btn"
                                     class="party-chat-send"
-                                    title="Send"
-                                    aria-label="Send"
+                                    data-tooltip="Send message"
+                                    aria-label="Send message"
                                 >
                                     <use svg="!lucide/send-horizontal.svg" size="16" />
                                 </button>
@@ -1941,7 +1969,7 @@
                 </div>
 
                 <div id="page-search" class="page">
-                    <h2 class="section-title" id="search-results-title">Search Results</h2>
+                    <h1 class="page-title" id="search-results-title">Search results</h1>
                     <div class="search-tabs">
                         <button class="search-tab active" data-tab="tracks">Tracks</button>
                         <button class="search-tab" data-tab="albums">Albums</button>
@@ -1967,9 +1995,12 @@
                 </div>
 
                 <div id="page-library" class="page">
+                    <div class="page-header-row">
+                        <h1 class="page-title">Library</h1>
+                    </div>
                     <section class="content-section">
                         <div class="library-header">
-                            <h2>My Playlists</h2>
+                            <h2 class="section-title">My playlists</h2>
                         </div>
                         <div class="card-grid" id="my-folders-container"></div>
                         <div class="card-grid" id="my-playlists-container">
@@ -2001,13 +2032,13 @@
                     </section>
 
                     <section class="content-section">
-                        <h2 class="section-title">Liked Items & Local Files</h2>
+                        <h2 class="section-title">Liked items & local files</h2>
                         <div class="search-tabs">
-                            <button class="search-tab active" data-tab="tracks">Liked Tracks</button>
+                            <button class="search-tab active" data-tab="tracks">Liked tracks</button>
                             <button class="search-tab" data-tab="albums">Albums</button>
                             <button class="search-tab" data-tab="artists">Artists</button>
-                            <button class="search-tab" data-tab="playlists">Playlists and Mixes</button>
-                            <button class="search-tab" data-tab="local">Local Files</button>
+                            <button class="search-tab" data-tab="playlists">Playlists and mixes</button>
+                            <button class="search-tab" data-tab="local">Local files</button>
                         </div>
                         <div class="search-tab-content active" id="library-tab-tracks">
                             <div
@@ -2015,13 +2046,14 @@
                                 class="library-liked-tracks-toolbar"
                                 style="display: none"
                             >
-                                <form class="library-liked-search track-list-search-container" onsubmit="return false;">
+                                <form class="library-liked-search track-list-search-container" novalidate onsubmit="return false;">
                                     <use svg="!lucide/search.svg" class="search-icon" size="18" />
                                     <input
                                         type="search"
                                         id="library-liked-tracks-search"
                                         class="track-list-search-input"
-                                        placeholder="Search liked tracks..."
+                                        aria-label="Search liked tracks"
+                                        placeholder="Search liked tracks…"
                                         autocomplete="off"
                                         autocorrect="off"
                                         autocapitalize="off"
@@ -2030,7 +2062,8 @@
                                     <button
                                         type="button"
                                         class="search-clear-btn btn-icon"
-                                        title="Clear search"
+                                        aria-label="Clear search"
+                                        data-tooltip="Clear search"
                                         style="display: none"
                                     >
                                         &times;
@@ -2041,7 +2074,8 @@
                                         type="button"
                                         id="library-liked-tracks-view-list"
                                         class="btn-icon library-liked-view-btn"
-                                        title="List view"
+                                        aria-label="List view"
+                                        data-tooltip="List view"
                                     >
                                         <use svg="!lucide/layout-list.svg" size="18" />
                                     </button>
@@ -2049,37 +2083,24 @@
                                         type="button"
                                         id="library-liked-tracks-view-grid"
                                         class="btn-icon library-liked-view-btn"
-                                        title="Card view"
+                                        aria-label="Card view"
+                                        data-tooltip="Card view"
                                     >
                                         <use svg="!lucide/layout-grid.svg" size="18" />
                                     </button>
                                     <button
                                         id="shuffle-liked-tracks-btn"
-                                        class="btn-secondary"
-                                        style="
-                                            width: 32px;
-                                            height: 32px;
-                                            padding: 0;
-                                            align-items: center;
-                                            justify-content: center;
-                                            border-radius: 50%;
-                                        "
-                                        title="Shuffle Liked Tracks"
+                                        class="btn-secondary btn-circle-sm"
+                                        aria-label="Shuffle liked tracks"
+                                        data-tooltip="Shuffle liked tracks"
                                     >
                                         <use svg="!lucide/shuffle.svg" size="16" />
                                     </button>
                                     <button
                                         id="download-liked-tracks-btn"
-                                        class="btn-secondary"
-                                        style="
-                                            width: 32px;
-                                            height: 32px;
-                                            padding: 0;
-                                            align-items: center;
-                                            justify-content: center;
-                                            border-radius: 50%;
-                                        "
-                                        title="Download Liked Tracks"
+                                        class="btn-secondary btn-circle-sm"
+                                        aria-label="Download liked tracks"
+                                        data-tooltip="Download liked tracks"
                                     >
                                         <use svg="!lucide/download.svg" size="16" />
                                     </button>
@@ -2101,14 +2122,15 @@
                                 <div id="local-files-intro" style="padding: 20px; text-align: center">
                                     <button id="select-local-folder-btn" class="btn-secondary">
                                         <use svg="!lucide/folder.svg" size="20" />
-                                        <span id="select-local-folder-text">Select Music Folder</span>
+                                        <span id="select-local-folder-text">Select music folder</span>
                                     </button>
                                     <p
                                         id="local-browser-warning"
-                                        style="display: none; color: #ef4444; margin-top: 10px; font-size: 0.9rem"
+                                        class="text-danger"
+                                        style="display: none; margin-top: 10px; font-size: 0.9rem"
                                     >
-                                        Your browser doesn't support the File System Access API, which is required for
-                                        Local Files. We recommend
+                                        Your browser doesn’t support the File System Access API, which is required for
+                                        local files. We recommend
                                         <a
                                             href="https://helium.computer/"
                                             target="_blank"
@@ -2117,9 +2139,9 @@
                                             >Helium</a
                                         >.
                                     </p>
-                                    <p style="margin-top: 10px; font-size: 0.9rem; color: var(--muted-foreground)">
+                                    <p class="text-muted" style="margin-top: 10px; font-size: 0.9rem">
                                         Select a folder on your device to play local files. <br />
-                                        Note: Metadata reading is basic (FLAC/MP3 tags).
+                                        Note: Metadata reading is basic (FLAC and MP3 tags).
                                     </p>
                                 </div>
                                 <div
@@ -2131,13 +2153,13 @@
                                         padding: 10px 20px;
                                     "
                                 >
-                                    <h3>Local Files</h3>
+                                    <h3>Local files</h3>
                                     <button
                                         id="change-local-folder-btn"
                                         class="btn-secondary"
                                         style="font-size: 0.8rem; padding: 4px 8px"
                                     >
-                                        Change Folder
+                                        Change folder
                                     </button>
                                 </div>
                                 <div id="local-files-list"></div>
@@ -2147,11 +2169,9 @@
                 </div>
 
                 <div id="page-recent" class="page">
-                    <div
-                        style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem"
-                    >
-                        <h2 class="section-title" style="margin-bottom: 0">Recently played</h2>
-                        <button class="btn-secondary" id="clear-history-btn" title="Clear History">
+                    <div class="page-header-row" style="margin-bottom: 1rem">
+                        <h1 class="page-title">Recently played</h1>
+                        <button class="btn-secondary" id="clear-history-btn" data-tooltip="Clear listening history">
                             <use svg="!lucide/trash-2.svg" size="16" />
                             <span>Clear</span>
                         </button>
@@ -2160,6 +2180,9 @@
                 </div>
 
                 <div id="page-unreleased" class="page">
+                    <div class="page-header-row">
+                        <h1 class="page-title">Unreleased</h1>
+                    </div>
                     <div id="unreleased-content" style="padding: 1rem 0"></div>
                 </div>
 
@@ -2178,9 +2201,9 @@
                             <h1 class="title" id="podcasts-detail-name"></h1>
                             <div class="meta" id="podcasts-detail-meta"></div>
                             <div class="detail-header-actions">
-                                <button id="play-podcasts-btn" class="btn-primary" title="Play Latest Episode">
+                                <button id="play-podcasts-btn" class="btn-primary" data-tooltip="Play latest episode">
                                     <use svg="./images/play.svg" size="20" />
-                                    <span>Play Latest</span>
+                                    <span>Play latest</span>
                                 </button>
                             </div>
                         </div>
@@ -2192,7 +2215,9 @@
                 </div>
 
                 <div id="page-podcasts-browse" class="page">
-                    <h2 class="section-title">Browse Podcasts</h2>
+                    <div class="page-header-row">
+                        <h1 class="page-title">Browse podcasts</h1>
+                    </div>
                     <div class="search-tabs">
                         <button class="search-tab active" data-tab="trending">Trending</button>
                         <button class="search-tab" data-tab="recent">Recent</button>
@@ -2216,17 +2241,17 @@
                             class="detail-header-image artist"
                         />
                         <div class="detail-header-info">
-                            <div class="type">Unreleased Artist</div>
+                            <div class="type">Unreleased artist</div>
                             <h1 class="title" id="tracker-artist-detail-name"></h1>
                             <div class="meta" id="tracker-artist-detail-meta"></div>
                             <div class="detail-header-actions">
-                                <button id="play-tracker-artist-btn" class="btn-primary" title="Shuffle Play">
+                                <button id="play-tracker-artist-btn" class="btn-primary" data-tooltip="Shuffle play">
                                     <use svg="./images/play.svg" size="20" />
-                                    <span>Shuffle Play</span>
+                                    <span>Shuffle play</span>
                                 </button>
-                                <button id="download-tracker-artist-btn" class="btn-primary" title="Download">
+                                <button id="download-tracker-artist-btn" class="btn-secondary" data-tooltip="Download all">
                                     <use svg="!lucide/download.svg" size="20" />
-                                    <span>Download All</span>
+                                    <span>Download all</span>
                                 </button>
                             </div>
                         </div>
@@ -2252,32 +2277,32 @@
                             <div class="ratings" id="album-detail-ratings-critics"></div>
                             <div class="ratings" id="album-detail-ratings-users"></div>
                             <div class="detail-header-actions">
-                                <button id="play-album-btn" class="btn-primary" title="Play Album">
+                                <button id="play-album-btn" class="btn-primary" data-tooltip="Play album">
                                     <use svg="./images/play.svg" size="20" />
-                                    <span>Play Album</span>
+                                    <span>Play album</span>
                                 </button>
-                                <button id="shuffle-album-btn" class="btn-primary" title="Shuffle">
+                                <button id="shuffle-album-btn" class="btn-secondary" data-tooltip="Shuffle">
                                     <use svg="!lucide/shuffle.svg" size="18" />
                                     <span>Shuffle</span>
                                 </button>
-                                <button id="album-mix-btn" class="btn-primary" style="display: none" title="Mix">
+                                <button id="album-mix-btn" class="btn-secondary" style="display: none" data-tooltip="Mix">
                                     <use svg="./images/mix.svg" size="20" />
                                     <span>Mix</span>
                                 </button>
-                                <button id="download-album-btn" class="btn-primary" title="Download">
+                                <button id="download-album-btn" class="btn-secondary" data-tooltip="Download">
                                     <use svg="!lucide/download.svg" size="20" />
                                     <span>Download</span>
                                 </button>
-                                <button id="add-album-to-playlist-btn" class="btn-secondary" title="Add to Playlist">
+                                <button id="add-album-to-playlist-btn" class="btn-secondary" data-tooltip="Add to playlist">
                                     <use svg="!lucide/plus.svg" size="20" />
-                                    <span>Add to Playlist</span>
+                                    <span>Add to playlist</span>
                                 </button>
                                 <button
                                     id="like-album-btn"
                                     class="btn-secondary like-btn"
                                     data-action="toggle-like"
                                     data-type="album"
-                                    title="Save to Favorites"
+                                    data-tooltip="Save to favorites"
                                 >
                                     <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
                                     <span>Save</span>
@@ -2287,7 +2312,8 @@
                                     class="btn-secondary"
                                     data-action="card-menu"
                                     data-type="album"
-                                    title="More options"
+                                    aria-label="More options"
+                                    data-tooltip="More options"
                                 >
                                     <use svg="!lucide/ellipsis-vertical.svg" size="24" />
                                 </button>
@@ -2302,12 +2328,12 @@
                             id="album-section-more-albums"
                             style="display: none; margin-top: 3rem"
                         >
-                            <h2 class="section-title" id="album-title-more-albums">from Artist</h2>
+                            <h2 class="section-title" id="album-title-more-albums">More from artist</h2>
                             <div class="card-grid" id="album-detail-more-albums"></div>
                         </section>
 
                         <section class="content-section" id="album-section-eps" style="display: none; margin-top: 3rem">
-                            <h2 class="section-title" id="album-title-eps">EPs and Singles</h2>
+                            <h2 class="section-title" id="album-title-eps">EPs and singles</h2>
                             <div class="card-grid" id="album-detail-eps"></div>
                         </section>
 
@@ -2316,7 +2342,7 @@
                             id="album-section-similar-artists"
                             style="display: none; margin-top: 3rem"
                         >
-                            <h2 class="section-title">Similar Artists</h2>
+                            <h2 class="section-title">Similar artists</h2>
                             <div class="card-grid" id="album-detail-similar-artists"></div>
                         </section>
 
@@ -2325,7 +2351,7 @@
                             id="album-section-similar-albums"
                             style="display: none; margin-top: 3rem"
                         >
-                            <h2 class="section-title">Similar Albums</h2>
+                            <h2 class="section-title">Similar albums</h2>
                             <div class="card-grid" id="album-detail-similar-albums"></div>
                         </section>
                     </div>
@@ -2347,17 +2373,17 @@
                         <div class="detail-header-info">
                             <h1 class="title" id="playlist-detail-title"></h1>
                             <div class="meta" id="playlist-detail-meta"></div>
-                            <div class="meta" id="playlist-detail-description" class="detail-description"></div>
+                            <div class="meta detail-description" id="playlist-detail-description"></div>
                             <div class="detail-header-actions">
-                                <button id="play-playlist-btn" class="btn-primary" title="Play">
+                                <button id="play-playlist-btn" class="btn-primary" data-tooltip="Play">
                                     <use svg="./images/play.svg" size="20" />
                                     <span>Play</span>
                                 </button>
-                                <button id="shuffle-playlist-btn" class="btn-primary" title="Shuffle">
+                                <button id="shuffle-playlist-btn" class="btn-secondary" data-tooltip="Shuffle">
                                     <use svg="!lucide/shuffle.svg" size="18" />
                                     <span>Shuffle</span>
                                 </button>
-                                <button id="download-playlist-btn" class="btn-primary" title="Download">
+                                <button id="download-playlist-btn" class="btn-secondary" data-tooltip="Download">
                                     <use svg="!lucide/download.svg" size="20" />
                                     <span>Download</span>
                                 </button>
@@ -2366,7 +2392,7 @@
                                     class="btn-secondary like-btn"
                                     data-action="toggle-like"
                                     data-type="playlist"
-                                    title="Save to Favorites"
+                                    data-tooltip="Save to favorites"
                                 >
                                     <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
                                     <span>Save</span>
@@ -2374,12 +2400,13 @@
                             </div>
                         </div>
                     </header>
-                    <form class="track-list-search-container" onsubmit="return false;">
+                    <form class="track-list-search-container" novalidate onsubmit="return false;">
                         <use svg="!lucide/search.svg" class="search-icon" size="20" />
                         <input
                             type="search"
                             id="track-list-search-input"
-                            placeholder="Search tracks..."
+                            aria-label="Search playlist tracks"
+                            placeholder="Search tracks…"
                             class="track-list-search-input"
                             autocomplete="off"
                             autocorrect="off"
@@ -2389,7 +2416,8 @@
                         <button
                             type="button"
                             class="search-clear-btn btn-icon"
-                            title="Clear search"
+                            aria-label="Clear search"
+                            data-tooltip="Clear search"
                             style="display: none"
                         >
                             &times;
@@ -2404,13 +2432,14 @@
                     >
                         <div class="section-header-row">
                             <div>
-                                <h2 class="section-title">Recommended Songs</h2>
-                                <p style="color: grey; margin-bottom: 15px">Suggested Songs From Your Playlist</p>
+                                <h2 class="section-title">Recommended songs</h2>
+                                <p class="text-muted" style="margin-bottom: 15px">Suggested songs from your playlist</p>
                             </div>
                             <button
                                 id="refresh-recommended-songs-btn"
                                 class="btn-secondary icon-btn"
-                                title="Refresh Recommendations"
+                                aria-label="Refresh recommendations"
+                                data-tooltip="Refresh recommendations"
                             >
                                 <use svg="!lucide/rotate-cw.svg" size="16" />
                             </button>
@@ -2427,13 +2456,13 @@
                             id="folder-detail-image"
                             src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                             class="detail-header-image"
-                            alt="Folder Cover"
+                            alt="Folder cover"
                         />
                         <div class="detail-header-info">
                             <h1 class="title" id="folder-detail-title"></h1>
                             <div class="meta" id="folder-detail-meta"></div>
                             <div class="detail-header-actions">
-                                <button id="delete-folder-btn" class="btn-secondary danger">Delete Folder</button>
+                                <button id="delete-folder-btn" class="btn-secondary danger">Delete folder</button>
                             </div>
                         </div>
                     </header>
@@ -2448,18 +2477,18 @@
                             id="mix-detail-image"
                             src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                             class="detail-header-image"
-                            alt="Mix Cover"
+                            alt="Mix cover"
                         />
                         <div class="detail-header-info">
                             <h1 class="title" id="mix-detail-title"></h1>
                             <div class="meta" id="mix-detail-meta"></div>
-                            <div class="meta" id="mix-detail-description" class="detail-description"></div>
+                            <div class="meta detail-description" id="mix-detail-description"></div>
                             <div class="detail-header-actions">
-                                <button id="play-mix-btn" class="btn-primary" title="Play">
+                                <button id="play-mix-btn" class="btn-primary" data-tooltip="Play">
                                     <use svg="./images/play.svg" size="20" />
                                     <span>Play</span>
                                 </button>
-                                <button id="download-mix-btn" class="btn-primary" title="Download">
+                                <button id="download-mix-btn" class="btn-secondary" data-tooltip="Download">
                                     <use svg="!lucide/download.svg" size="20" />
                                     <span>Download</span>
                                 </button>
@@ -2468,7 +2497,7 @@
                                     class="btn-secondary like-btn"
                                     data-action="toggle-like"
                                     data-type="mix"
-                                    title="Save to Favorites"
+                                    data-tooltip="Save to favorites"
                                     style="display: none"
                                 >
                                     <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
@@ -2497,19 +2526,19 @@
                             <div id="artist-detail-socials" class="artist-socials"></div>
                             <div id="artist-detail-bio" class="artist-bio"></div>
                             <div class="detail-header-actions">
-                                <button id="play-artist-radio-btn" class="btn-primary" title="Artist Radio">
+                                <button id="play-artist-radio-btn" class="btn-primary" data-tooltip="Artist radio">
                                     <use svg="!lucide/radio.svg" size="20" />
                                     <span>Radio</span>
                                 </button>
-                                <button id="shuffle-artist-btn" class="btn-primary" title="Shuffle">
+                                <button id="shuffle-artist-btn" class="btn-secondary" data-tooltip="Shuffle">
                                     <use svg="!lucide/shuffle.svg" size="18" />
                                     <span>Shuffle</span>
                                 </button>
-                                <button id="artist-mix-btn" class="btn-primary" style="display: none" title="Mix">
+                                <button id="artist-mix-btn" class="btn-secondary" style="display: none" data-tooltip="Mix">
                                     <use svg="./images/mix.svg" size="20" />
                                     <span>Mix</span>
                                 </button>
-                                <button id="download-discography-btn" class="btn-primary" title="Download">
+                                <button id="download-discography-btn" class="btn-secondary" data-tooltip="Download">
                                     <use svg="!lucide/download.svg" size="20" />
                                     <span>Download</span>
                                 </button>
@@ -2518,7 +2547,7 @@
                                     class="btn-secondary like-btn"
                                     data-action="toggle-like"
                                     data-type="artist"
-                                    title="Save to Favorites"
+                                    data-tooltip="Save to favorites"
                                 >
                                     <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
                                     <span>Save</span>
@@ -2527,7 +2556,7 @@
                         </div>
                     </header>
                     <section class="content-section">
-                        <h2 class="section-title">Popular Tracks</h2>
+                        <h2 class="section-title">Popular tracks</h2>
                         <div class="track-list" id="artist-detail-tracks"></div>
                     </section>
                     <section class="content-section" id="artist-section-in-library" style="display: none">
@@ -2549,7 +2578,7 @@
                                     user-select: none;
                                 "
                             >
-                                In Your Library
+                                In your library
                                 <use
                                     svg="!lucide/chevron-right.svg"
                                     size="22"
@@ -2565,7 +2594,7 @@
                         <div class="card-grid" id="artist-detail-albums"></div>
                     </section>
                     <section class="content-section" id="artist-section-eps" style="display: none">
-                        <h2 class="section-title">EPs and Singles</h2>
+                        <h2 class="section-title">EPs and singles</h2>
                         <div class="card-grid" id="artist-detail-eps"></div>
                     </section>
                     <section
@@ -2573,14 +2602,14 @@
                         id="artist-section-load-unreleased"
                         style="display: none; margin: 1.5rem 0"
                     >
-                        <button id="load-unreleased-btn" class="btn-primary">Load Unreleased Projects</button>
+                        <button id="load-unreleased-btn" class="btn-secondary">Load unreleased projects</button>
                     </section>
                     <section class="content-section" id="artist-section-unreleased" style="display: none">
-                        <h2 class="section-title">Unreleased Music</h2>
+                        <h2 class="section-title">Unreleased music</h2>
                         <div class="card-grid" id="artist-detail-unreleased"></div>
                     </section>
                     <section class="content-section" id="artist-section-similar" style="display: none">
-                        <h2 class="section-title">Similar Artists</h2>
+                        <h2 class="section-title">Similar artists</h2>
                         <div class="card-grid" id="artist-detail-similar"></div>
                     </section>
                 </div>
@@ -2593,7 +2622,7 @@
                             id="track-detail-image"
                             src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                             class="detail-header-image"
-                            alt="Track Cover"
+                            alt="Track cover"
                         />
                         <div class="detail-header-info">
                             <div class="type">Song</div>
@@ -2603,15 +2632,15 @@
                                 <span id="track-detail-year"></span>
                             </div>
                             <div class="detail-header-actions">
-                                <button id="play-track-btn" class="btn-primary" title="Play">
+                                <button id="play-track-btn" class="btn-primary" data-tooltip="Play">
                                     <use svg="./images/play.svg" size="20" />
                                     <span>Play</span>
                                 </button>
-                                <button id="track-lyrics-btn" class="btn-secondary" title="Lyrics">
+                                <button id="track-lyrics-btn" class="btn-secondary" data-tooltip="Lyrics">
                                     <use svg="./images/mic.svg" size="20" />
                                     <span>Lyrics</span>
                                 </button>
-                                <button id="share-track-btn" class="btn-secondary" title="Share">
+                                <button id="share-track-btn" class="btn-secondary" data-tooltip="Share">
                                     <use svg="!lucide/share.svg" size="20" />
                                     <span>Share</span>
                                 </button>
@@ -2620,12 +2649,12 @@
                                     class="btn-secondary like-btn"
                                     data-action="toggle-like"
                                     data-type="track"
-                                    title="Save to Favorites"
+                                    data-tooltip="Save to favorites"
                                 >
                                     <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
                                     <span>Save</span>
                                 </button>
-                                <button id="download-track-btn" class="btn-secondary" title="Download">
+                                <button id="download-track-btn" class="btn-secondary" data-tooltip="Download">
                                     <use svg="!lucide/download.svg" size="20" />
                                     <span>Download</span>
                                 </button>
@@ -2633,11 +2662,11 @@
                         </div>
                     </header>
                     <section class="content-section" id="track-album-section">
-                        <h2 class="section-title">More from Album</h2>
+                        <h2 class="section-title">More from album</h2>
                         <div class="track-list" id="track-detail-album-tracks"></div>
                     </section>
                     <section class="content-section" id="track-similar-section" style="display: none">
-                        <h2 class="section-title">Similar Tracks</h2>
+                        <h2 class="section-title">Similar tracks</h2>
                         <div class="track-list" id="track-detail-similar-tracks"></div>
                     </section>
                 </div>
@@ -2664,6 +2693,7 @@
                                         id="profile-website"
                                         href="#"
                                         target="_blank"
+                                        rel="noopener noreferrer"
                                         class="profile-link"
                                         style="display: none"
                                         >Website</a
@@ -2672,6 +2702,7 @@
                                         id="profile-lastfm"
                                         href="#"
                                         target="_blank"
+                                        rel="noopener noreferrer"
                                         class="profile-link"
                                         style="display: none"
                                         >Last.fm</a
@@ -2680,21 +2711,21 @@
                             </div>
                             <div class="profile-actions">
                                 <button id="profile-edit-btn" class="btn-secondary" style="display: none">
-                                    Edit Profile
+                                    Edit profile
                                 </button>
                             </div>
                         </div>
                     </div>
                     <div class="profile-content">
-                        <h2 class="section-title">Public Playlists</h2>
+                        <h2 class="section-title">Public playlists</h2>
                         <div class="card-grid" id="profile-playlists-container"></div>
                         <div id="profile-favorite-albums-section" style="display: none; margin-top: 3rem">
-                            <h2 class="section-title">Favorite Albums of All Time</h2>
+                            <h2 class="section-title">Favorite albums of all time</h2>
                             <div id="profile-favorite-albums-container"></div>
                         </div>
                         <div id="profile-recent-scrobbles-section" style="display: none; margin-top: 3rem">
                             <div style="display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1rem">
-                                <h2 class="section-title" style="margin-bottom: 0">Recent Scrobbling</h2>
+                                <h2 class="section-title" style="margin-bottom: 0">Recent scrobbling</h2>
                                 <span style="font-size: 0.8rem; color: var(--muted-foreground)"
                                     >Powered by Last.fm</span
                                 >
@@ -2702,24 +2733,26 @@
                             <div class="track-list" id="profile-recent-scrobbles-container"></div>
                         </div>
                         <div id="profile-top-artists-section" style="display: none; margin-top: 3rem">
-                            <h2 class="section-title">Top Artists</h2>
+                            <h2 class="section-title">Top artists</h2>
                             <div class="card-grid" id="profile-top-artists-container"></div>
                         </div>
                         <div id="profile-top-albums-section" style="display: none; margin-top: 3rem">
-                            <h2 class="section-title">Top Albums</h2>
+                            <h2 class="section-title">Top albums</h2>
                             <div class="card-grid" id="profile-top-albums-container"></div>
                         </div>
                         <div id="profile-top-tracks-section" style="display: none; margin-top: 3rem">
-                            <h2 class="section-title">Top Tracks</h2>
+                            <h2 class="section-title">Top tracks</h2>
                             <div class="track-list" id="profile-top-tracks-container"></div>
                         </div>
                     </div>
                 </div>
 
                 <div id="page-settings" class="page">
-                    <h2 class="section-title">Settings</h2>
+                    <h1 class="page-title">Settings</h1>
                     <form
                         class="track-list-search-container settings-search-container"
+                        novalidate
+                        aria-label="Search settings"
                         onsubmit="return false;"
                         style="margin: 1rem 0"
                     >
@@ -2727,7 +2760,8 @@
                         <input
                             type="search"
                             id="settings-search-input"
-                            placeholder="Search settings..."
+                            aria-label="Search settings"
+                            placeholder="Search settings…"
                             class="track-list-search-input"
                             autocomplete="off"
                             autocorrect="off"
@@ -2737,7 +2771,8 @@
                         <button
                             type="button"
                             class="search-clear-btn btn-icon"
-                            title="Clear search"
+                            aria-label="Clear search"
+                            data-tooltip="Clear search"
                             style="display: none"
                         >
                             ×
@@ -2762,19 +2797,19 @@
                                         <span class="description">Choose a color scheme</span>
                                     </div>
                                 </div>
-                                <div class="theme-picker" id="theme-picker">
-                                    <div class="theme-option" data-theme="system">System</div>
-                                    <div class="theme-option" data-theme="monochrome">Black</div>
-                                    <div class="theme-option" data-theme="white">White</div>
-                                    <div class="theme-option" data-theme="dark">Dark</div>
-                                    <div class="theme-option" data-theme="ocean">Ocean</div>
-                                    <div class="theme-option" data-theme="purple">Purple</div>
-                                    <div class="theme-option" data-theme="forest">Forest</div>
-                                    <div class="theme-option" data-theme="mocha">Mocha</div>
-                                    <div class="theme-option" data-theme="machiatto">Machiatto</div>
-                                    <div class="theme-option" data-theme="frappe">Frappé</div>
-                                    <div class="theme-option" data-theme="latte">Latte</div>
-                                    <div class="theme-option" data-theme="custom">Custom</div>
+                                <div class="theme-picker" id="theme-picker" role="group" aria-label="Theme selection">
+                                    <button type="button" class="theme-option" data-theme="system" aria-pressed="false">System</button>
+                                    <button type="button" class="theme-option" data-theme="monochrome" aria-pressed="false">Black</button>
+                                    <button type="button" class="theme-option" data-theme="white" aria-pressed="false">White</button>
+                                    <button type="button" class="theme-option" data-theme="dark" aria-pressed="false">Dark</button>
+                                    <button type="button" class="theme-option" data-theme="ocean" aria-pressed="false">Ocean</button>
+                                    <button type="button" class="theme-option" data-theme="purple" aria-pressed="false">Purple</button>
+                                    <button type="button" class="theme-option" data-theme="forest" aria-pressed="false">Forest</button>
+                                    <button type="button" class="theme-option" data-theme="mocha" aria-pressed="false">Mocha</button>
+                                    <button type="button" class="theme-option" data-theme="machiatto" aria-pressed="false">Machiatto</button>
+                                    <button type="button" class="theme-option" data-theme="frappe" aria-pressed="false">Frappé</button>
+                                    <button type="button" class="theme-option" data-theme="latte" aria-pressed="false">Latte</button>
+                                    <button type="button" class="theme-option" data-theme="custom" aria-pressed="false">Custom</button>
                                 </div>
                                 <div id="applied-community-theme-container" style="display: none; margin-top: 1rem">
                                     <button
@@ -2931,10 +2966,11 @@
                                             value="100"
                                             step="1"
                                             class="font-size-number-input"
-                                            title="Enter font size percentage"
+                                            aria-label="Font size percentage"
+                                            data-tooltip="Enter font size percentage"
                                         />
                                         <span class="font-size-unit">%</span>
-                                        <button id="font-size-reset" class="btn-secondary" title="Reset to default">
+                                        <button id="font-size-reset" class="btn-secondary" data-tooltip="Reset to default">
                                             Reset
                                         </button>
                                     </div>
@@ -3129,8 +3165,8 @@
                                         <span class="label">Butterchurn Preset</span>
                                         <span class="description">Select a specific preset</span>
                                     </div>
-                                    <select id="butterchurn-specific-preset-select">
-                                        <option value="">Loading...</option>
+                                    <select id="butterchurn-specific-preset-select" aria-label="Butterchurn preset">
+                                        <option value="">Loading…</option>
                                     </select>
                                 </div>
                                 <div class="setting-item" id="butterchurn-cycle-setting" style="display: none">
@@ -3417,10 +3453,10 @@
                                     </div>
                                 </div>
                                 <div class="sidebar-settings-section sidebar-settings-bottom">
-                                    <span class="sidebar-settings-section-label">BOTTOM SECTION</span>
+                                    <span class="sidebar-settings-section-label">Bottom section</span>
                                     <div class="setting-item">
                                         <div class="info">
-                                            <span class="label">Show About in Sidebar</span>
+                                            <span class="label">Show About in sidebar</span>
                                             <span class="description"
                                                 >Display the About link in the sidebar navigation</span
                                             >
@@ -3566,7 +3602,7 @@
                                         <button
                                             id="playback-speed-reset"
                                             class="btn-secondary"
-                                            title="Reset to default"
+                                            data-tooltip="Reset to default"
                                         >
                                             Reset
                                         </button>
@@ -3735,7 +3771,7 @@
                                             <button class="autoeq-mode-btn active" data-mode="autoeq">AutoEQ</button>
                                             <button class="autoeq-mode-btn" data-mode="speaker">Speaker EQ</button>
                                         </div>
-                                        <button class="eq-howto-btn" id="eq-howto-btn" title="How to use">?</button>
+                                        <button class="eq-howto-btn" id="eq-howto-btn" aria-label="How to use equalizer" data-tooltip="How to use">?</button>
                                     </div>
 
                                     <!-- Tutorial Panel -->
@@ -3983,14 +4019,14 @@
                                             <button
                                                 id="legacy-geq-save-preset-btn"
                                                 class="btn-secondary"
-                                                title="Save current EQ as a preset"
+                                                data-tooltip="Save current EQ as a preset"
                                             >
                                                 Save
                                             </button>
                                             <button
                                                 id="legacy-geq-delete-preset-btn"
                                                 class="btn-secondary"
-                                                title="Delete selected custom preset"
+                                                data-tooltip="Delete selected custom preset"
                                                 style="display: none"
                                             >
                                                 Delete
@@ -4027,21 +4063,21 @@
                                             <button
                                                 id="legacy-geq-import-btn"
                                                 class="btn-secondary"
-                                                title="Import EQ from text file (frequency/gain pairs, Q values ignored)"
+                                                data-tooltip="Import EQ from text file (frequency and gain pairs, Q values ignored)"
                                             >
                                                 Import
                                             </button>
                                             <button
                                                 id="legacy-geq-export-btn"
                                                 class="btn-secondary"
-                                                title="Export EQ to text file"
+                                                data-tooltip="Export EQ to text file"
                                             >
                                                 Export
                                             </button>
                                             <button
                                                 id="legacy-geq-export-csv-btn"
                                                 class="btn-secondary"
-                                                title="Export EQ as Equalizer APO GraphicEQ config line"
+                                                data-tooltip="Export EQ as Equalizer APO GraphicEQ config line"
                                             >
                                                 Export APO
                                             </button>
@@ -4124,7 +4160,7 @@
                                                 <input
                                                     type="text"
                                                     id="autoeq-headphone-search"
-                                                    placeholder="Search model (e.g. HD 600)..."
+                                                    placeholder="Search model (e.g. HD 600)…"
                                                     autocomplete="off"
                                                     aria-label="Search headphone model"
                                                 />
@@ -4144,16 +4180,16 @@
                                     <div class="autoeq-controls-section">
                                         <div class="autoeq-control-group">
                                             <label class="autoeq-control-label" for="autoeq-headphone-select"
-                                                >HEADPHONE MODEL</label
+                                                >Headphone model</label
                                             >
                                             <div class="autoeq-select-wrapper">
                                                 <select id="autoeq-headphone-select" aria-label="Headphone model">
-                                                    <option value="">Select a headphone...</option>
+                                                    <option value="">Select a headphone…</option>
                                                 </select>
                                                 <button
                                                     id="autoeq-import-measurement-btn"
                                                     class="autoeq-settings-btn"
-                                                    title="Import measurement file"
+                                                    data-tooltip="Import measurement file"
                                                     aria-label="Import measurement file"
                                                 >
                                                     <use svg="!lucide/file-input.svg" size="16" />
@@ -4162,8 +4198,8 @@
                                         </div>
 
                                         <div class="autoeq-control-group">
-                                            <label class="autoeq-control-label"
-                                                >TARGET
+                                            <label class="autoeq-control-label" for="autoeq-target-select"
+                                                >Target
                                                 <span
                                                     style="
                                                         font-weight: 400;
@@ -4175,7 +4211,7 @@
                                                 ></label
                                             >
                                             <div class="autoeq-select-wrapper">
-                                                <select id="autoeq-target-select">
+                                                <select id="autoeq-target-select" aria-label="Target curve">
                                                     <option value="harman_oe_2018">Harman Over-Ear 2018</option>
                                                     <option value="harman_ie_2019">Harman In-Ear 2019</option>
                                                     <option value="seap">SEAP</option>
@@ -4190,7 +4226,7 @@
                                                 <button
                                                     id="autoeq-import-target-btn"
                                                     class="autoeq-settings-btn"
-                                                    title="Import target curve"
+                                                    data-tooltip="Import target curve"
                                                     aria-label="Import target curve"
                                                 >
                                                     <use svg="!lucide/file-up.svg" size="16" />
@@ -4207,7 +4243,7 @@
                                         <div class="autoeq-controls-row">
                                             <div class="autoeq-control-mini">
                                                 <label class="autoeq-control-label" for="autoeq-band-count"
-                                                    >FILTER BANDS</label
+                                                    >Filter bands</label
                                                 >
                                                 <select id="autoeq-band-count" aria-label="Filter bands">
                                                     <option value="5">5</option>
@@ -4218,7 +4254,7 @@
                                                 </select>
                                             </div>
                                             <div class="autoeq-control-mini">
-                                                <label class="autoeq-control-label" for="autoeq-max-freq">MAX HZ</label>
+                                                <label class="autoeq-control-label" for="autoeq-max-freq">Max Hz</label>
                                                 <select id="autoeq-max-freq" aria-label="Maximum frequency">
                                                     <option value="6000">6k</option>
                                                     <option value="8000">8k</option>
@@ -4230,7 +4266,7 @@
                                             </div>
                                             <div class="autoeq-control-mini">
                                                 <label class="autoeq-control-label" for="autoeq-sample-rate"
-                                                    >SAMPLE RATE</label
+                                                    >Sample rate</label
                                                 >
                                                 <select id="autoeq-sample-rate" aria-label="Sample rate">
                                                     <option value="44100">44.1k</option>
@@ -4244,7 +4280,7 @@
                                             <button
                                                 id="autoeq-download-btn"
                                                 class="autoeq-download-btn"
-                                                title="Export EQ settings"
+                                                data-tooltip="Export EQ settings"
                                                 aria-label="Export EQ settings"
                                             >
                                                 <use svg="!lucide/download.svg" size="20" />
@@ -4262,7 +4298,7 @@
                                     <div class="autoeq-saved-section" id="autoeq-saved-section">
                                         <div class="autoeq-saved-header" id="autoeq-saved-toggle">
                                             <div class="autoeq-saved-header-left">
-                                                <span class="autoeq-saved-title">SAVED PROFILES</span>
+                                                <span class="autoeq-saved-title">Saved profiles</span>
                                                 <span class="autoeq-saved-count" id="autoeq-saved-count">0</span>
                                             </div>
                                             <div class="autoeq-saved-header-right">
@@ -4270,11 +4306,11 @@
                                                     type="text"
                                                     id="autoeq-profile-name"
                                                     class="autoeq-profile-name-input"
-                                                    placeholder="Profile name..."
+                                                    placeholder="Profile name…"
                                                     aria-label="AutoEQ profile name"
                                                     maxlength="50"
                                                 />
-                                                <button id="autoeq-save-btn" class="btn-primary autoeq-save-btn">
+                                                <button id="autoeq-save-btn" class="btn-secondary autoeq-save-btn">
                                                     Save
                                                 </button>
                                                 <button
@@ -4297,7 +4333,7 @@
                                         <!-- Config + Channel Tabs -->
                                         <div class="speaker-eq-header">
                                             <div class="speaker-eq-config-row">
-                                                <select id="speaker-config-select" class="speaker-config-select">
+                                                <select id="speaker-config-select" class="speaker-config-select" aria-label="Speaker configuration">
                                                     <option value="2.0">2.0 Stereo</option>
                                                     <option value="5.1">5.1 Surround</option>
                                                     <option value="7.1">7.1 Surround</option>
@@ -4305,14 +4341,14 @@
                                                 <button
                                                     id="speaker-export-btn"
                                                     class="btn-secondary"
-                                                    title="Export all channels as JSON"
+                                                    data-tooltip="Export all channels as JSON"
                                                 >
                                                     Export JSON
                                                 </button>
                                                 <button
                                                     id="speaker-import-btn"
                                                     class="btn-secondary"
-                                                    title="Import EQ settings from JSON"
+                                                    data-tooltip="Import EQ settings from JSON"
                                                 >
                                                     Import JSON
                                                 </button>
@@ -4332,7 +4368,7 @@
                                         <div class="speaker-eq-controls">
                                             <div class="speaker-eq-measurement-row">
                                                 <div class="autoeq-control-group" style="flex: 1">
-                                                    <label class="autoeq-control-label">MEASUREMENT</label>
+                                                    <label class="autoeq-control-label">Measurement</label>
                                                     <div class="autoeq-select-wrapper">
                                                         <span
                                                             id="speaker-measurement-status"
@@ -4344,7 +4380,7 @@
                                                         <button
                                                             id="speaker-measure-btn"
                                                             class="autoeq-settings-btn speaker-measure-btn"
-                                                            title="Measure room with pink noise"
+                                                            data-tooltip="Measure room with pink noise"
                                                             aria-label="Measure room with pink noise"
                                                         >
                                                             <use svg="!lucide/mic.svg" size="16" />
@@ -4352,7 +4388,7 @@
                                                         <button
                                                             id="speaker-import-measurement-btn"
                                                             class="autoeq-settings-btn"
-                                                            title="Import measurement file"
+                                                            data-tooltip="Import measurement file"
                                                             aria-label="Import measurement file"
                                                         >
                                                             <use svg="!lucide/file-up.svg" size="16" />
@@ -4360,7 +4396,7 @@
                                                         <button
                                                             id="speaker-clear-measurement-btn"
                                                             class="autoeq-settings-btn"
-                                                            title="Clear measurement"
+                                                            data-tooltip="Clear measurement"
                                                             aria-label="Clear measurement"
                                                             style="display: none"
                                                         >
@@ -4378,9 +4414,9 @@
                                                     class="autoeq-control-group"
                                                     style="min-width: 150px; flex: 0 1 auto"
                                                 >
-                                                    <label class="autoeq-control-label">TARGET</label>
+                                                    <label class="autoeq-control-label" for="speaker-target-select">Target</label>
                                                     <div class="autoeq-select-wrapper">
-                                                        <select id="speaker-target-select">
+                                                        <select id="speaker-target-select" aria-label="Speaker target curve">
                                                             <option value="harman_room">Harman In-Room (2013)</option>
                                                             <option value="seap_bass">SEAP Bass (Room)</option>
                                                             <option value="flat">Flat</option>
@@ -4388,7 +4424,7 @@
                                                         <button
                                                             id="speaker-import-target-btn"
                                                             class="autoeq-settings-btn"
-                                                            title="Import target curve"
+                                                            data-tooltip="Import target curve"
                                                             aria-label="Import target curve"
                                                         >
                                                             <use svg="!lucide/file-up.svg" size="16" />
@@ -4404,15 +4440,15 @@
                                             </div>
                                             <div class="speaker-eq-params-row">
                                                 <div class="autoeq-control-mini">
-                                                    <label class="autoeq-control-label">BANDS</label>
-                                                    <select id="speaker-band-count">
+                                                    <label class="autoeq-control-label" for="speaker-band-count">Bands</label>
+                                                    <select id="speaker-band-count" aria-label="Speaker EQ bands">
                                                         <option value="5">5</option>
                                                         <option value="10" selected>10</option>
                                                         <option value="15">15</option>
                                                     </select>
                                                 </div>
                                                 <div class="autoeq-control-mini speaker-eq-slider-control">
-                                                    <label class="autoeq-control-label bass">BASS LIMIT</label>
+                                                    <label class="autoeq-control-label bass" for="speaker-bass-cutoff">Bass limit</label>
                                                     <div class="speaker-eq-slider-row">
                                                         <input
                                                             type="range"
@@ -4431,7 +4467,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="autoeq-control-mini speaker-eq-slider-control">
-                                                    <label class="autoeq-control-label room">ROOM LIMIT</label>
+                                                    <label class="autoeq-control-label room" for="speaker-room-limit">Room limit</label>
                                                     <div class="speaker-eq-slider-row">
                                                         <input
                                                             type="range"
@@ -4450,7 +4486,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="autoeq-control-mini speaker-eq-slider-control">
-                                                    <label class="autoeq-control-label">PREAMP</label>
+                                                    <label class="autoeq-control-label" for="speaker-preamp-slider">Preamp</label>
                                                     <div class="speaker-eq-slider-row">
                                                         <input
                                                             type="range"
@@ -4474,16 +4510,16 @@
                                                 <button
                                                     id="speaker-autoeq-all-btn"
                                                     class="autoeq-run-btn speaker-all-btn"
-                                                    title="Run AutoEQ on all channels that have measurements"
+                                                    data-tooltip="Run AutoEQ on all channels that have measurements"
                                                 >
-                                                    AutoEQ All
+                                                    AutoEQ all
                                                 </button>
                                                 <button
                                                     id="speaker-measure-all-btn"
                                                     class="autoeq-run-btn speaker-all-btn"
-                                                    title="Measure once and apply averaged result to all channels"
+                                                    data-tooltip="Measure once and apply averaged result to all channels"
                                                 >
-                                                    Measure All
+                                                    Measure all
                                                 </button>
                                                 <span
                                                     id="speaker-eq-status"
@@ -4499,7 +4535,7 @@
                                     <div class="speaker-saved-section" id="speaker-saved-section" style="display: none">
                                         <div class="autoeq-saved-header" id="speaker-saved-toggle">
                                             <div class="autoeq-saved-header-left">
-                                                <span class="autoeq-saved-title">SPEAKER PROFILES</span>
+                                                <span class="autoeq-saved-title">Speaker profiles</span>
                                                 <span class="autoeq-saved-count" id="speaker-saved-count">0</span>
                                             </div>
                                             <div class="autoeq-saved-header-right">
@@ -4507,11 +4543,11 @@
                                                     type="text"
                                                     id="speaker-profile-name"
                                                     class="autoeq-profile-name-input"
-                                                    placeholder="Profile name..."
+                                                    placeholder="Profile name…"
                                                     aria-label="Speaker EQ profile name"
                                                     maxlength="50"
                                                 />
-                                                <button id="speaker-save-btn" class="btn-primary autoeq-save-btn">
+                                                <button id="speaker-save-btn" class="btn-secondary autoeq-save-btn">
                                                     Save
                                                 </button>
                                                 <button
@@ -4532,7 +4568,7 @@
                                     <!-- Parametric EQ Filters (collapsible) -->
                                     <div class="autoeq-filters-section" id="autoeq-filters-section">
                                         <div class="autoeq-filters-header" id="autoeq-filters-toggle">
-                                            <span>PARAMETRIC EQ FILTERS</span>
+                                            <span>Parametric EQ filters</span>
                                             <button
                                                 class="autoeq-collapse-btn"
                                                 id="autoeq-filters-collapse"
@@ -4546,8 +4582,8 @@
                                             <!-- Preset Selector (visible in parametric mode) -->
                                             <div class="autoeq-preset-row" id="autoeq-preset-row" style="display: none">
                                                 <div class="autoeq-control-group">
-                                                    <label class="autoeq-control-label">PRESET</label>
-                                                    <select id="parametric-preset-select">
+                                                    <label class="autoeq-control-label" for="parametric-preset-select">Preset</label>
+                                                    <select id="parametric-preset-select" aria-label="Parametric EQ preset">
                                                         <option value="">Custom</option>
                                                         <option value="flat">Flat</option>
                                                         <option value="bass_boost">Bass Boost</option>
@@ -4590,7 +4626,7 @@
                                             >
                                                 <div class="autoeq-saved-header">
                                                     <div class="autoeq-saved-header-left">
-                                                        <span class="autoeq-saved-title">SAVED PROFILES</span>
+                                                        <span class="autoeq-saved-title">Saved profiles</span>
                                                         <span class="autoeq-saved-count" id="parametric-saved-count"
                                                             >0</span
                                                         >
@@ -4600,13 +4636,13 @@
                                                             type="text"
                                                             id="parametric-profile-name"
                                                             class="autoeq-profile-name-input"
-                                                            placeholder="Profile name..."
+                                                            placeholder="Profile name…"
                                                             aria-label="Parametric EQ profile name"
                                                             maxlength="50"
                                                         />
                                                         <button
                                                             id="parametric-save-btn"
-                                                            class="btn-primary autoeq-save-btn"
+                                                            class="btn-secondary autoeq-save-btn"
                                                         >
                                                             Save
                                                         </button>
@@ -4622,14 +4658,14 @@
                                                 <button
                                                     id="parametric-import-btn"
                                                     class="btn-secondary"
-                                                    title="Import EQ from text file"
+                                                    data-tooltip="Import EQ from text file"
                                                 >
                                                     Import
                                                 </button>
                                                 <button
                                                     id="parametric-export-btn"
                                                     class="btn-secondary"
-                                                    title="Export EQ to text file"
+                                                    data-tooltip="Export EQ to text file"
                                                 >
                                                     Export
                                                 </button>
@@ -4637,21 +4673,21 @@
                                                 <button
                                                     id="autoeq-add-band-btn"
                                                     class="btn-secondary"
-                                                    title="Add a new EQ band"
+                                                    data-tooltip="Add a new EQ band"
                                                 >
-                                                    + Add Band
+                                                    Add band
                                                 </button>
                                                 <button
                                                     id="autoeq-remove-band-btn"
                                                     class="btn-secondary"
-                                                    title="Remove last EQ band"
+                                                    data-tooltip="Remove last EQ band"
                                                 >
-                                                    - Remove Band
+                                                    Remove band
                                                 </button>
                                                 <button
                                                     id="autoeq-reset-bands-btn"
                                                     class="btn-secondary"
-                                                    title="Reset all bands to flat"
+                                                    data-tooltip="Reset all bands to flat"
                                                 >
                                                     Reset
                                                 </button>
@@ -4760,7 +4796,7 @@
                                 </div>
                                 <div id="lastfm-credential-auth" style="display: none; margin-top: 12px">
                                     <div id="lastfm-credential-form" style="display: none">
-                                        <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: var(--muted)">
+                                        <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: var(--muted-foreground)">
                                             Enter your Last.fm credentials:
                                         </p>
                                         <input
@@ -5401,40 +5437,19 @@
                                         Nothing blocked yet.
                                     </p>
                                     <div id="blocked-artists-section" style="display: none">
-                                        <h4
-                                            style="
-                                                font-size: 0.75rem;
-                                                text-transform: uppercase;
-                                                color: var(--muted-foreground);
-                                                margin: 0.75rem 0 0.25rem;
-                                            "
-                                        >
+                                        <h4 class="blocked-group-heading">
                                             Artists
                                         </h4>
                                         <ul id="blocked-artists-list" class="blocked-items-list"></ul>
                                     </div>
                                     <div id="blocked-albums-section" style="display: none">
-                                        <h4
-                                            style="
-                                                font-size: 0.75rem;
-                                                text-transform: uppercase;
-                                                color: var(--muted-foreground);
-                                                margin: 0.75rem 0 0.25rem;
-                                            "
-                                        >
+                                        <h4 class="blocked-group-heading">
                                             Albums
                                         </h4>
                                         <ul id="blocked-albums-list" class="blocked-items-list"></ul>
                                     </div>
                                     <div id="blocked-tracks-section" style="display: none">
-                                        <h4
-                                            style="
-                                                font-size: 0.75rem;
-                                                text-transform: uppercase;
-                                                color: var(--muted-foreground);
-                                                margin: 0.75rem 0 0.25rem;
-                                            "
-                                        >
+                                        <h4 class="blocked-group-heading">
                                             Tracks
                                         </h4>
                                         <ul id="blocked-tracks-list" class="blocked-items-list"></ul>
@@ -5443,10 +5458,10 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Danger Zone</h3>
+                                <h3 class="settings-group-title">Danger zone</h3>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">Reset Local Data</span>
+                                        <span class="label">Reset local data</span>
                                         <span class="description"
                                             >Clear all local storage and cache (cloud sync is kept)</span
                                         >
@@ -5455,13 +5470,13 @@
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">Clear Cloud Data</span>
+                                        <span class="label">Clear cloud data</span>
                                         <span class="description"
-                                            >Delete all your data from the cloud; cannot be undone</span
+                                            >Delete all your data from the cloud. This cannot be undone.</span
                                         >
                                     </div>
                                     <button id="auth-clear-cloud-btn" class="btn-secondary danger">
-                                        Clear Cloud Data
+                                        Clear cloud data
                                     </button>
                                 </div>
                             </div>
@@ -5479,7 +5494,7 @@
                 </div>
 
                 <div id="page-about" class="page">
-                    <h2 class="section-title" style="text-align: center">About Monochrome</h2>
+                    <h1 class="page-title" style="text-align: center">About Monochrome</h1>
                     <div class="about-content">
                         <p class="about-description">
                             Monochrome is a lightweight, privacy-focused music streaming client designed for
@@ -5490,9 +5505,10 @@
                         <div class="about-donate">
                             <h2 class="section-title" style="text-align: center">Support Monochrome</h2>
                             <p style="text-align: center" class="donate-description">
-                                If Monochrome has been useful to you and you're able to, consider making a donation.
+                                If Monochrome has been useful to you and you’re able to help, consider making a
+                                donation.
                                 <br />
-                                It helps pay for the server and domain, and you get to support us :)
+                                Donations cover server and domain costs.
                             </p>
                             <div
                                 class="donate-button"
@@ -5534,8 +5550,8 @@
                                 </a>
                             </div>
                         </div>
-                        <p style="text-align: center; color: grey">
-                            made with
+                        <p class="text-muted" style="text-align: center">
+                            Made with
                             <svg
                                 class="about-heart"
                                 width="13"
@@ -5549,13 +5565,10 @@
                                 />
                             </svg>
                             by
-                            <a href="https://instagram.com/edideaur/" style="text-decoration: underline">Edideaur</a>.
-                        </p>
-                        <p style="text-align: center; color: grey">
-                            We also take paid code commissions (we don't work for free)! Contact any of us for details.
+                            <a href="https://instagram.com/edideaur/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline">Edideaur</a>.
                         </p>
                         <br />
-                        <h3 style="text-align: center">Contributors List:</h3>
+                        <h3 style="text-align: center">Contributors</h3>
                         <br />
                         <div class="about-contributors"></div>
                         <div class="about-contributors-failed"></div>
@@ -5580,10 +5593,10 @@
                     </div>
                 </div>
                 <div id="page-account" class="page">
-                    <h2 class="section-title" style="text-align: center">Sign Up / Sign In</h2>
+                    <h1 class="page-title" style="text-align: center">Sign up or sign in</h1>
                     <div class="account-content">
                         <p style="text-align: center" class="account-description">
-                            Make an account to allow syncing your library between devices.
+                            Make an account to sync your library between devices.
                         </p>
                         <div
                             class="account-buttons"
@@ -5600,25 +5613,23 @@
                             <button id="auth-connect-btn" class="btn-secondary">Connect with Google</button>
                             <button id="auth-github-btn" class="btn-secondary">Connect with GitHub</button>
                             <button id="auth-discord-btn" class="btn-secondary">Connect with Discord</button>
-                            <button id="toggle-email-auth-btn" class="btn-secondary">Connect with Email</button>
+                            <button id="toggle-email-auth-btn" class="btn-secondary">Connect with email</button>
                             <button id="view-my-profile-btn" class="btn-secondary" style="display: none">
-                                View My Profile
+                                View my profile
                             </button>
                         </div>
 
-                        <p id="auth-status" style="text-align: center; padding-top: 15px; color: #8b8b93">
+                        <p id="auth-status" class="text-muted" style="text-align: center; padding-top: 15px">
                             Sync your library across devices
                         </p>
-                        <p style="padding-top: 50px; text-align: center; color: #8b8b93">
-                            We only store music data and a randomized ID to find out which Google/Email account is
-                            which.
+                        <p class="text-muted" style="padding-top: 50px; text-align: center">
+                            We only store music data and a randomized ID to match your sign-in method.
                             <br />
-                            All data is anonymous. We do not store anything like emails, usernames, or anything
-                            sensitive. <br />
+                            All synced library data is anonymous. We do not store emails, usernames, or sensitive fields.
                         </p>
-                        <p style="padding-top: 50px; text-align: center; color: #8b8b93">
-                            However, if you want complete control over your data, we allow you to use your own Database
-                            Configuration.
+                        <p class="text-muted" style="padding-top: 50px; text-align: center">
+                            If you want complete control over your data, you can point Monochrome to your own database
+                            configuration.
                         </p>
                         <div
                             style="
@@ -5630,24 +5641,24 @@
                             "
                         >
                             <a id="advanced-config-link" class="btn-secondary" href="/settings"
-                                >Advanced: Custom Configuration</a
+                                >Custom configuration</a
                             >
                         </div>
                     </div>
                 </div>
                 <div id="page-donate" class="page">
                     <div class="donate-page-wrapper">
-                        <h2 class="section-title donate-page-title">Support Monochrome</h2>
+                        <h1 class="page-title donate-page-title">Support Monochrome</h1>
                         <p class="donate-page-desc">
-                            If Monochrome has been useful to you and you're able to, consider making a donation. It
-                            helps pay for the server and domain, and you get to support us :)
+                            If Monochrome has been useful to you and you’re able to help, consider making a donation
+                            to cover server and domain costs.
                         </p>
                         <div class="donate-actions" id="donate-actions">
                             <button
                                 type="button"
-                                class="btn-primary donate-kofi-btn"
+                                class="btn-secondary donate-kofi-btn"
                                 disabled
-                                title="Ko-fi is temporarily unavailable"
+                                data-tooltip="Ko-fi is temporarily unavailable"
                             >
                                 Ko-fi (unavailable)
                             </button>
@@ -5926,11 +5937,11 @@
                         class="reset-password-container"
                         style="text-align: center; padding: var(--space-8); max-width: 400px; margin: 0 auto"
                     >
-                        <h2 class="section-title" style="margin-bottom: var(--space-10)">Reset your Password</h2>
+                        <h1 class="page-title" style="margin-bottom: var(--space-10)">Reset your password</h1>
 
                         <div
                             id="reset-password-error"
-                            class="message error-msg"
+                            class="message error-msg text-danger"
                             style="
                                 display: none;
                                 padding: var(--space-3) 0;
@@ -5938,7 +5949,6 @@
                                 font-size: var(--text-sm);
                                 margin-bottom: var(--space-4);
                                 background: transparent;
-                                color: #ff6b6b;
                                 text-align: left;
                             "
                         ></div>
@@ -5957,12 +5967,13 @@
                             "
                         ></div>
 
-                        <form id="reset-password-form">
-                            <div style="margin-bottom: var(--space-4)">
+                        <form id="reset-password-form" novalidate>
+                            <div style="margin-bottom: var(--space-4); text-align: left">
+                                <label for="reset-password-input" class="visually-hidden">New password</label>
                                 <input
                                     type="password"
                                     id="reset-password-input"
-                                    placeholder="New Password"
+                                    placeholder="New password"
                                     required
                                     minlength="8"
                                     style="
@@ -5978,11 +5989,12 @@
                                     "
                                 />
                             </div>
-                            <div style="margin-bottom: var(--space-6)">
+                            <div style="margin-bottom: var(--space-6); text-align: left">
+                                <label for="reset-password-confirm" class="visually-hidden">Confirm new password</label>
                                 <input
                                     type="password"
                                     id="reset-password-confirm"
-                                    placeholder="Confirm New Password"
+                                    placeholder="Confirm new password"
                                     required
                                     minlength="8"
                                     style="
@@ -6004,7 +6016,7 @@
                                 class="btn-primary"
                                 style="width: 100%; justify-content: center"
                             >
-                                <span id="reset-password-btn-text">Reset Password</span>
+                                <span id="reset-password-btn-text">Reset password</span>
                                 <div
                                     id="reset-password-btn-spinner"
                                     class="animate-spin"
@@ -6050,20 +6062,22 @@
                 <div class="player-controls">
                     <div id="radio-loading-indicator">
                         <div class="animate-spin"></div>
-                        <span>Finding more songs for you...</span>
+                        <span>Finding more songs for you…</span>
                     </div>
                     <div class="buttons">
-                        <button id="shuffle-btn" title="Shuffle">
+                        <button id="shuffle-btn" aria-label="Shuffle" data-tooltip="Shuffle">
                             <use svg="!lucide/shuffle.svg" size="24" />
                         </button>
-                        <button id="prev-btn" title="Previous">
+                        <button id="prev-btn" aria-label="Previous" data-tooltip="Previous">
                             <use svg="!lucide/arrow-left-to-line.svg" size="24" />
                         </button>
-                        <button class="play-pause-btn" title="Play"></button>
-                        <button id="next-btn" title="Next">
+                        <button class="play-pause-btn" aria-label="Play" data-tooltip="Play">
+                            <use svg="./images/play.svg" size="20" />
+                        </button>
+                        <button id="next-btn" aria-label="Next" data-tooltip="Next">
                             <use svg="!lucide/arrow-right-to-line.svg" size="24" />
                         </button>
-                        <button id="repeat-btn" title="Repeat">
+                        <button id="repeat-btn" aria-label="Repeat" data-tooltip="Repeat">
                             <use svg="!lucide/repeat.svg" size="24" />
                         </button>
                     </div>
@@ -6081,7 +6095,7 @@
                         <button
                             id="now-playing-party-btn"
                             class="now-playing-party-btn"
-                            title="Open listening party"
+                            data-tooltip="Open listening party"
                             aria-label="Open listening party"
                             style="display: none"
                         >
@@ -6091,46 +6105,51 @@
                             id="now-playing-like-btn"
                             class="like-btn"
                             data-action="toggle-like"
-                            title="Save to Favorites"
+                            aria-label="Save to favorites"
+                            data-tooltip="Save to favorites"
                             style="display: none"
-                        ></button>
+                        >
+                            <use svg="!lucide/heart.svg" class="heart-icon" size="20" />
+                        </button>
                         <button
                             id="now-playing-add-playlist-btn"
-                            title="Add to playlist"
+                            data-tooltip="Add to playlist"
                             class="desktop-only"
                             aria-label="Add to playlist"
                         >
                             <use svg="!lucide/list-plus.svg" size="20" />
                         </button>
 
-                        <button id="toggle-lyrics-btn" title="Lyrics" style="display: none" aria-label="Lyrics">
+                        <button id="toggle-lyrics-btn" data-tooltip="Lyrics" style="display: none" aria-label="Lyrics">
                             <use svg="!lucide/mic-vocal.svg" size="20" />
                         </button>
-                        <button id="download-current-btn" title="Download current track" class="desktop-only">
+                        <button id="download-current-btn" aria-label="Download current track" data-tooltip="Download current track" class="desktop-only">
                             <use svg="!lucide/download.svg" size="20" />
                         </button>
                         <button
                             id="mobile-add-playlist-btn"
                             class="mobile-only"
-                            title="Add to playlist"
+                            data-tooltip="Add to playlist"
                             aria-label="Add to playlist"
                         >
                             <use svg="!lucide/list-plus.svg" size="20" />
                         </button>
-                        <button id="sleep-timer-btn" title="Sleep Timer" class="mobile-only">
+                        <button id="sleep-timer-btn" aria-label="Sleep timer" data-tooltip="Sleep timer" class="mobile-only">
                             <use svg="!lucide/clock.svg" size="20" />
                         </button>
-                        <button id="queue-btn" title="Queue">
+                        <button id="queue-btn" aria-label="Queue" data-tooltip="Queue">
                             <use svg="!lucide/list.svg" size="24" />
                         </button>
                     </div>
                     <div class="volume-slider-row desktop-only">
-                        <button id="volume-btn" title="Mute"></button>
+                        <button id="volume-btn" aria-label="Mute" data-tooltip="Mute">
+                            <use svg="!lucide/volume-2.svg" size="20" />
+                        </button>
                         <div id="volume-bar" class="volume-bar">
                             <div id="volume-fill" class="volume-fill"></div>
                             <span id="volume-tooltip" class="volume-tooltip"></span>
                         </div>
-                        <button id="sleep-timer-btn-desktop" title="Sleep Timer">
+                        <button id="sleep-timer-btn-desktop" aria-label="Sleep timer" data-tooltip="Sleep timer">
                             <use svg="!lucide/clock.svg" size="20" />
                         </button>
                     </div>
