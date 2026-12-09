@@ -16,6 +16,7 @@ vi.mock('../storage.js', () => ({
     qualityBadgeSettings: { isEnabled: vi.fn(() => true) },
     coverArtSizeSettings: { getSize: vi.fn(() => '1280') },
     trackDateSettings: { useAlbumYear: vi.fn(() => false) },
+    binauralDspSettings: {},
 }));
 
 describe('utils.js', () => {
