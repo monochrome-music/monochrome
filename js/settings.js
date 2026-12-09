@@ -6892,58 +6892,7 @@ export async function initializeSettings(scrobbler, player, api, ui) {
                 )
             ) {
                 try {
-                    // Clear all localStorage
-                    const keysToPreserve = [];
-                    // Optionally preserve certain keys if needed
-
-                    // Get all keys
-                    const allKeys = Object.keys(localStorage);
-
-                    // Clear each key except preserved ones
-                    allKeys.forEach((key) => {
-                        if (!keysToPreserve.includes(key)) {
-                            localStorage.removeItem(key);
-                        }
-                    });
-
-                    // Clear IndexedDB - try to clear individual stores, fallback to deleting database
-                    try {
-                        const stores = [
-                            'favorites_tracks',
-                            'favorites_videos',
-                            'favorites_albums',
-                            'favorites_artists',
-                            'favorites_playlists',
-                            'favorites_mixes',
-                            'history_tracks',
-                            'user_playlists',
-                            'user_folders',
-                            'settings',
-                            'pinned_items',
-                        ];
-
-                        for (const storeName of stores) {
-                            try {
-                                await db.performTransaction(storeName, 'readwrite', (store) => store.clear());
-                            } catch {
-                                // Store might not exist, continue
-                            }
-                        }
-                    } catch (dbError) {
-                        console.log('Could not clear IndexedDB stores:', dbError);
-                        // Try to delete the entire database as fallback
-                        try {
-                            const deleteRequest = indexedDB.deleteDatabase('MonochromeDB');
-                            await new Promise((resolve, reject) => {
-                                deleteRequest.onsuccess = resolve;
-                                deleteRequest.onerror = reject;
-                            });
-                        } catch (deleteError) {
-                            console.log('Could not delete IndexedDB:', deleteError);
-                        }
-                    }
-
-                    alert('All local data has been cleared. The app will now reload.');
+                    localStorage.setItem('monochrome-reset-pending', '1');
                     window.location.reload();
                 } catch (error) {
                     console.error('Failed to reset local data:', error);

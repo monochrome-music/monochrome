@@ -2,6 +2,27 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
+        <script>
+            (() => {
+                try {
+                    if (localStorage.getItem('monochrome-reset-pending') !== '1') return;
+                    localStorage.clear();
+                    sessionStorage.clear();
+                    const known = ['MonochromeDB', 'monochrome-cache'];
+                    known.forEach((n) => indexedDB.deleteDatabase(n));
+                    indexedDB
+                        .databases?.()
+                        .then((dbs) =>
+                            dbs.forEach((d) => d.name && !known.includes(d.name) && indexedDB.deleteDatabase(d.name))
+                        )
+                        .catch(() => {});
+                    window.caches
+                        ?.keys()
+                        .then((keys) => keys.forEach((k) => caches.delete(k)))
+                        .catch(() => {});
+                } catch {}
+            })();
+        </script>
         <meta name="referrer" content="no-referrer" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <title>Monochrome</title>
