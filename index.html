@@ -426,326 +426,150 @@
 
         <div id="playlist-modal" class="modal">
             <div class="modal-overlay"></div>
-            <div class="modal-content">
-                <h3 id="playlist-modal-title">Create Playlist</h3>
-                <input
-                    type="text"
-                    id="playlist-name-input"
-                    class="template-input"
-                    placeholder="Playlist name"
-                    style="margin: 1rem 0"
-                />
-                <div
-                    id="playlist-cover-wrapper"
-                    style="margin: 0.5rem 0; display: flex; gap: 0.5rem; align-items: stretch"
-                >
-                    <input
-                        type="url"
-                        id="playlist-cover-input"
-                        class="template-input"
-                        placeholder="Cover image URL"
-                        style="flex: 1; margin: 0; display: none"
-                    />
-                    <input type="file" id="playlist-cover-file-input" accept="image/*" style="display: none" />
-                    <button
-                        type="button"
-                        id="playlist-cover-upload-btn"
-                        class="template-btn"
-                        style="
-                            flex: 1;
-                            padding: 0.5rem;
-                            font-size: 0.85rem;
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            gap: 0.5rem;
-                        "
-                    >
-                        <use svg="!lucide/upload.svg" size="16" />
-                        <span id="playlist-cover-btn-text">Upload</span>
-                    </button>
-                    <button
-                        type="button"
-                        id="playlist-cover-toggle-url-btn"
-                        class="template-btn"
-                        style="padding: 0.5rem; font-size: 0.85rem; white-space: nowrap"
-                        title="Switch to URL input"
-                    >
-                        or URL
-                    </button>
+            <div class="modal-content pl-modal">
+                <div class="pl-head">
+                    <h3 id="playlist-modal-title" class="modal-title">Create Playlist</h3>
                 </div>
-                <div
-                    id="playlist-cover-upload-status"
-                    style="display: none; margin: -0.25rem 0 0.5rem 0; font-size: 0.75rem; opacity: 0.8"
-                >
-                    <span id="playlist-cover-upload-text"></span>
-                </div>
-                <textarea
-                    id="playlist-description-input"
-                    class="template-input"
-                    placeholder="Description (optional)"
-                    style="margin: 0.5rem 0; min-height: 80px; resize: vertical"
-                ></textarea>
-                <br />
-                <div
-                    id="import-section"
-                    style="
-                        display: none;
-                        margin: 1rem 0;
-                        padding: 1rem;
-                        border: 1px solid var(--border);
-                        border-radius: var(--radius);
-                        background: var(--background-secondary);
-                    "
-                >
-                    <div
-                        class="import-tabs"
-                        style="
-                            display: flex;
-                            gap: 0.5rem;
-                            margin-bottom: 1rem;
-                            border-bottom: 1px solid var(--border);
-                            padding-bottom: 0.5rem;
-                        "
-                    >
+                <div class="pl-body">
+                    <div class="pl-top">
                         <button
                             type="button"
-                            class="import-tab active"
-                            data-import-type="csv"
-                            style="
-                                background: transparent;
-                                border: none;
-                                color: var(--foreground);
-                                cursor: pointer;
-                                padding: 0.25rem 0.5rem;
-                            "
+                            id="playlist-cover-upload-btn"
+                            class="pl-cover"
+                            title="Upload cover image"
                         >
-                            CSV
+                            <img id="playlist-cover-preview" alt="" />
+                            <span class="pl-cover-ph">
+                                <use svg="!lucide/image-plus.svg" size="22" />
+                                <span id="playlist-cover-btn-text">Cover</span>
+                            </span>
                         </button>
-                        <button
-                            type="button"
-                            class="import-tab"
-                            data-import-type="jspf"
-                            style="
-                                background: transparent;
-                                border: none;
-                                color: var(--foreground);
-                                cursor: pointer;
-                                padding: 0.25rem 0.5rem;
-                                opacity: 0.7;
-                            "
-                        >
-                            JSPF
-                        </button>
-                        <button
-                            type="button"
-                            class="import-tab"
-                            data-import-type="xspf"
-                            style="
-                                background: transparent;
-                                border: none;
-                                color: var(--foreground);
-                                cursor: pointer;
-                                padding: 0.25rem 0.5rem;
-                                opacity: 0.7;
-                            "
-                        >
-                            XSPF
-                        </button>
-                        <button
-                            type="button"
-                            class="import-tab"
-                            data-import-type="xml"
-                            style="
-                                background: transparent;
-                                border: none;
-                                color: var(--foreground);
-                                cursor: pointer;
-                                padding: 0.25rem 0.5rem;
-                                opacity: 0.7;
-                            "
-                        >
-                            XML
-                        </button>
-                        <button
-                            type="button"
-                            class="import-tab"
-                            data-import-type="m3u"
-                            style="
-                                background: transparent;
-                                border: none;
-                                color: var(--foreground);
-                                cursor: pointer;
-                                padding: 0.25rem 0.5rem;
-                                opacity: 0.7;
-                            "
-                        >
-                            M3U
-                        </button>
-                    </div>
-
-                    <div id="csv-import-panel" class="import-panel active">
-                        <p style="margin-bottom: 0.5rem; font-size: 0.9rem">Import from CSV</p>
-
-                        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem">
-                            <button
-                                type="button"
-                                id="csv-spotify-btn"
-                                class="btn-secondary"
-                                style="flex: 1; opacity: 0.7"
-                            >
-                                Spotify
-                            </button>
-                            <button
-                                type="button"
-                                id="csv-apple-btn"
-                                class="btn-secondary"
-                                style="flex: 1; opacity: 0.7"
-                            >
-                                Apple Music
-                            </button>
-                        </div>
-
-                        <div id="csv-spotify-guide" style="display: none; margin-bottom: 1rem">
-                            <p style="font-size: 0.8rem; margin: 0">
-                                Please use
-                                <a href="https://exportify.app/" target="_blank" style="text-decoration: underline"
-                                    >Exportify</a
-                                >
-                                to export your Spotify playlist into a .csv.
-                            </p>
-                        </div>
-
-                        <div id="csv-apple-guide" style="display: none; margin-bottom: 1rem">
-                            <p style="font-size: 0.8rem; margin: 0">
-                                Please use
-                                <a
-                                    href="https://www.tunemymusic.com/transfer/spotify-to-apple-music"
-                                    target="_blank"
-                                    style="text-decoration: underline"
-                                    >TuneMyMusic</a
-                                >
-                                to export your Apple Music playlist into a .csv. <br /><span style="opacity: 0.7"
-                                    >(Apple Music imports are prone to errors)</span
-                                >
-                            </p>
-                        </div>
-
-                        <div id="csv-input-container" style="display: none">
+                        <input type="file" id="playlist-cover-file-input" accept="image/*" hidden />
+                        <div class="pl-fields">
                             <input
-                                type="file"
-                                id="csv-file-input"
-                                class="btn-secondary"
-                                accept=".csv"
-                                style="width: 100%; margin-bottom: 0.5rem"
+                                type="text"
+                                id="playlist-name-input"
+                                class="template-input"
+                                placeholder="Playlist name"
+                                autocomplete="off"
                             />
-                            <p style="font-size: 0.8rem; margin: 0; opacity: 0.7">
-                                Make sure its headers are in English.
-                            </p>
+                            <textarea
+                                id="playlist-description-input"
+                                class="template-input"
+                                placeholder="Description (optional)"
+                                rows="2"
+                            ></textarea>
                         </div>
+                    </div>
 
-                        <div
-                            class="setting-item"
-                            style="margin-top: 1rem; margin-bottom: 1rem; background: transparent"
+                    <div id="playlist-cover-wrapper" class="pl-cover-url">
+                        <button
+                            type="button"
+                            id="playlist-cover-toggle-url-btn"
+                            class="pl-link"
+                            title="Use an image URL"
                         >
-                            <div class="info">
-                                <span style="font-size: 0.9rem; font-weight: 600">Strict Album Matching</span>
-                                <span style="font-size: 0.8rem; max-width: 14rem">
-                                    Album name should strictly match CSV metadata. Disable for better discovery.
-                                </span>
-                            </div>
-                            <label class="toggle-switch">
-                                <input type="checkbox" id="strict-album-match-toggle" />
-                                <span class="slider"></span>
-                            </label>
+                            Paste URL
+                        </button>
+                        <span id="playlist-cover-upload-status" style="display: none">
+                            <span id="playlist-cover-upload-text"></span>
+                        </span>
+                        <input
+                            type="url"
+                            id="playlist-cover-input"
+                            class="template-input"
+                            placeholder="https://…/cover.jpg"
+                            style="display: none"
+                        />
+                    </div>
+
+                    <div class="setting-item pl-row">
+                        <div class="info">
+                            <span class="label">Public</span>
+                            <span class="description">Anyone with the link can view it.</span>
                         </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="playlist-public-toggle" />
+                            <span class="slider"></span>
+                        </label>
                     </div>
 
-                    <div id="jspf-import-panel" class="import-panel" style="display: none">
-                        <p style="margin-bottom: 0.5rem; font-size: 0.9rem">Import from JSPF</p>
-                        <p style="font-size: 0.8rem; margin: 0">
-                            JSPF (JSON Shareable Playlist Format) is supported by many media players. Import playlists
-                            with rich metadata including MusicBrainz identifiers.
-                        </p>
-                        <br />
-                        <input
-                            type="file"
-                            id="jspf-file-input"
-                            class="btn-secondary"
-                            accept=".json,.jspf"
-                            style="width: 100%; margin-bottom: 0.5rem"
-                        />
-                    </div>
+                    <details id="import-section" class="pl-import" style="display: none">
+                        <summary>
+                            <use svg="!lucide/file-up.svg" size="16" />
+                            <span>Import tracks from a file</span>
+                            <use svg="!lucide/chevron-down.svg" size="16" class="pl-chevron" />
+                        </summary>
+                        <div class="pl-import-inner">
+                            <div class="import-tabs" role="tablist">
+                                <button type="button" class="import-tab active" data-import-type="csv">CSV</button>
+                                <button type="button" class="import-tab" data-import-type="jspf">JSPF</button>
+                                <button type="button" class="import-tab" data-import-type="xspf">XSPF</button>
+                                <button type="button" class="import-tab" data-import-type="xml">XML</button>
+                                <button type="button" class="import-tab" data-import-type="m3u">M3U</button>
+                            </div>
 
-                    <div id="xspf-import-panel" class="import-panel" style="display: none">
-                        <p style="margin-bottom: 0.5rem; font-size: 0.9rem">Import from XSPF</p>
-                        <p style="font-size: 0.8rem; margin: 0">
-                            XSPF (XML Shareable Playlist Format) is a standard XML playlist format supported by many
-                            media players including VLC, Audacious, and Clementine.
-                        </p>
-                        <br />
-                        <input
-                            type="file"
-                            id="xspf-file-input"
-                            class="btn-secondary"
-                            accept=".xspf,.xml"
-                            style="width: 100%; margin-bottom: 0.5rem"
-                        />
-                    </div>
+                            <div id="csv-import-panel" class="import-panel active">
+                                <div class="pl-source">
+                                    <button type="button" id="csv-spotify-btn" class="btn-secondary">Spotify</button>
+                                    <button type="button" id="csv-apple-btn" class="btn-secondary">Apple Music</button>
+                                </div>
+                                <p id="csv-spotify-guide" class="pl-hint" style="display: none">
+                                    Export with
+                                    <a href="https://exportify.app/" target="_blank" rel="noopener">Exportify</a>, then
+                                    pick the .csv.
+                                </p>
+                                <p id="csv-apple-guide" class="pl-hint" style="display: none">
+                                    Export with
+                                    <a
+                                        href="https://www.tunemymusic.com/transfer/spotify-to-apple-music"
+                                        target="_blank"
+                                        rel="noopener"
+                                        >TuneMyMusic</a
+                                    >, then pick the .csv. Apple Music exports match less reliably.
+                                </p>
+                                <div id="csv-input-container" style="display: none">
+                                    <input type="file" id="csv-file-input" class="pl-file" accept=".csv" />
+                                    <p class="pl-hint">CSV headers must be in English.</p>
+                                </div>
+                                <div class="setting-item pl-row">
+                                    <div class="info">
+                                        <span class="label">Strict album matching</span>
+                                        <span class="description">Only match tracks from the same album.</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="strict-album-match-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
 
-                    <div id="xml-import-panel" class="import-panel" style="display: none">
-                        <p style="margin-bottom: 0.5rem; font-size: 0.9rem">Import from XML</p>
-                        <p style="font-size: 0.8rem; margin: 0">
-                            Import playlists from generic XML formats including iTunes XML playlists, Winamp XML, and
-                            other custom XML playlist formats.
-                        </p>
-                        <br />
-                        <input
-                            type="file"
-                            id="xml-file-input"
-                            class="btn-secondary"
-                            accept=".xml"
-                            style="width: 100%; margin-bottom: 0.5rem"
-                        />
-                    </div>
+                            <div id="jspf-import-panel" class="import-panel" style="display: none">
+                                <input type="file" id="jspf-file-input" class="pl-file" accept=".json,.jspf" />
+                                <p class="pl-hint">JSON playlists, including MusicBrainz IDs.</p>
+                            </div>
 
-                    <div id="m3u-import-panel" class="import-panel" style="display: none">
-                        <p style="margin-bottom: 0.5rem; font-size: 0.9rem">Import from M3U/M3U8</p>
-                        <p style="font-size: 0.8rem; margin: 0">
-                            M3U is the most widely supported playlist format. Import from any M3U or M3U8 playlist file.
-                            Track information is extracted from the extended M3U format.
-                        </p>
-                        <br />
-                        <input
-                            type="file"
-                            id="m3u-file-input"
-                            class="btn-secondary"
-                            accept=".m3u,.m3u8"
-                            style="width: 100%; margin-bottom: 0.5rem"
-                        />
-                    </div>
+                            <div id="xspf-import-panel" class="import-panel" style="display: none">
+                                <input type="file" id="xspf-file-input" class="pl-file" accept=".xspf,.xml" />
+                                <p class="pl-hint">From VLC, Audacious, Clementine and others.</p>
+                            </div>
 
-                    <p style="font-size: 0.8rem; margin: 0">
-                        <b>Warning:</b> This feature isn't perfect and is prone to errors! Please check your playlist
-                        after to remove any unwanted songs that were added by the system.
-                    </p>
+                            <div id="xml-import-panel" class="import-panel" style="display: none">
+                                <input type="file" id="xml-file-input" class="pl-file" accept=".xml" />
+                                <p class="pl-hint">iTunes, Winamp and other XML playlists.</p>
+                            </div>
+
+                            <div id="m3u-import-panel" class="import-panel" style="display: none">
+                                <input type="file" id="m3u-file-input" class="pl-file" accept=".m3u,.m3u8" />
+                                <p class="pl-hint">Extended M3U / M3U8 files.</p>
+                            </div>
+
+                            <p class="pl-warn">Matching isn't perfect, so check the playlist after importing.</p>
+                        </div>
+                    </details>
                 </div>
 
-                <div
-                    class="setting-item"
-                    style="margin-bottom: 1rem; padding: 0; border: none; background: transparent"
-                >
-                    <div class="info">
-                        <span class="label">Public Playlist</span>
-                        <span class="description">Visible to anyone with the link.</span>
-                    </div>
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="playlist-public-toggle" />
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <div class="modal-actions">
+                <div class="modal-actions pl-foot">
                     <button id="playlist-share-btn" class="btn-secondary" style="display: none">Share</button>
                     <button id="playlist-modal-cancel" class="btn-secondary">Cancel</button>
                     <button id="playlist-modal-save" class="btn-primary">Save</button>
@@ -1186,7 +1010,6 @@
                 <div class="modal-header">
                     <div class="modal-heading">
                         <h3 class="modal-title">Sleep timer</h3>
-                        <p class="modal-description">Music fades out and pauses when time's up.</p>
                     </div>
                     <button type="button" class="modal-x" id="cancel-sleep-timer" aria-label="Close">
                         <use svg="!lucide/x.svg" size="18" />
@@ -1823,7 +1646,7 @@
                                             <span>Parties</span>
                                         </a>
                                     </li>
-                                    <li class="nav-item" id="sidebar-nav-githubbtn" style="display: none">
+                                    <li class="nav-item" id="sidebar-nav-githubbtn">
                                         <a href="https://github.com/monochrome-music/monochrome" target="_blank">
                                             <use svg="./images/github.svg" size="24" />
                                             <span>GitHub</span>
@@ -2062,104 +1885,79 @@
                 </div>
 
                 <div id="page-party-detail" class="page">
-                    <div class="party-container">
-                        <header class="detail-header">
-                            <div class="detail-header-info">
-                                <div class="type">Listening Party</div>
-                                <h1 class="title" id="party-title">Party Name</h1>
-                                <div class="meta" id="party-meta">Host: ...</div>
-                                <div class="detail-header-actions">
-                                    <button id="leave-party-btn" class="btn-secondary danger">Leave Party</button>
-                                    <button id="copy-party-link-btn" class="btn-secondary">Copy Invite Link</button>
-                                </div>
-                            </div>
-                        </header>
-
-                        <div
-                            class="party-content-layout"
-                            style="display: grid; grid-template-columns: 1fr 350px; gap: 2rem; margin-top: 2rem"
-                        >
-                            <div class="party-main-section">
-                                <section class="content-section">
-                                    <h2 class="section-title">Currently Playing</h2>
-                                    <div id="party-current-track-display"></div>
-                                </section>
-
-                                <section class="content-section">
-                                    <h2 class="section-title">Participants (<span id="party-member-count">0</span>)</h2>
-                                    <div id="party-members-list" class="card-grid compact"></div>
-                                </section>
-
-                                <section class="content-section" id="party-requests-section">
-                                    <h2 class="section-title">Song Requests</h2>
-                                    <div id="party-requests-list" class="track-list"></div>
-                                </section>
-                            </div>
-
-                            <div class="party-sidebar-section">
-                                <div
-                                    class="party-chat-container"
-                                    style="
-                                        display: flex;
-                                        flex-direction: column;
-                                        height: 600px;
-                                        background: var(--background-secondary);
-                                        border-radius: var(--radius);
-                                        border: 1px solid var(--border);
-                                    "
-                                >
-                                    <div
-                                        class="chat-header"
-                                        style="padding: 1rem; border-bottom: 1px solid var(--border); font-weight: 600"
-                                    >
-                                        Chat
-                                    </div>
-                                    <div
-                                        id="party-chat-messages"
-                                        style="
-                                            flex: 1;
-                                            overflow-y: auto;
-                                            padding: 1rem;
-                                            display: flex;
-                                            flex-direction: column;
-                                            gap: 0.5rem;
-                                            min-height: 0;
-                                        "
-                                    ></div>
-                                    <div
-                                        id="party-typing-indicator"
-                                        class="party-typing-indicator"
-                                        aria-live="polite"
-                                        hidden
-                                    >
-                                        <span class="party-typing-dots" aria-hidden="true"
-                                            ><span></span><span></span><span></span
-                                        ></span>
-                                        <span class="party-typing-text"></span>
-                                    </div>
-                                    <div
-                                        class="chat-input-container"
-                                        style="
-                                            padding: 1rem;
-                                            border-top: 1px solid var(--border);
-                                            display: flex;
-                                            gap: 0.5rem;
-                                        "
-                                    >
-                                        <input
-                                            type="text"
-                                            id="party-chat-input"
-                                            class="template-input"
-                                            placeholder="Say something..."
-                                            style="flex: 1"
-                                        />
-                                        <button id="party-chat-send-btn" class="btn-primary" style="padding: 0 1rem">
-                                            Send
+                    <div class="party-room">
+                        <div class="party-main">
+                            <section class="party-hero" id="party-hero">
+                                <div class="party-hero-bg" aria-hidden="true"></div>
+                                <div class="party-hero-top">
+                                    <span class="party-live"><span class="party-live-dot"></span>Listening Party</span>
+                                    <div class="party-actions">
+                                        <button id="copy-party-link-btn" class="party-action">
+                                            <use svg="!lucide/link.svg" size="15" />
+                                            <span>Copy invite</span>
+                                        </button>
+                                        <button id="leave-party-btn" class="party-action danger">
+                                            <use svg="!lucide/log-out.svg" size="15" />
+                                            <span>Leave</span>
                                         </button>
                                     </div>
                                 </div>
+                                <div class="party-hero-head">
+                                    <h1 class="party-title" id="party-title">Party</h1>
+                                    <div class="party-meta" id="party-meta"></div>
+                                </div>
+                                <div id="party-current-track-display"></div>
+                            </section>
+
+                            <div class="party-panels">
+                                <section class="party-panel">
+                                    <header class="party-panel-head">
+                                        <h2>Listeners</h2>
+                                        <span class="party-count" id="party-member-count">0</span>
+                                    </header>
+                                    <div id="party-members-list" class="party-members"></div>
+                                </section>
+
+                                <section class="party-panel" id="party-requests-section">
+                                    <header class="party-panel-head">
+                                        <h2>Requests</h2>
+                                    </header>
+                                    <div id="party-requests-list" class="party-requests"></div>
+                                </section>
                             </div>
                         </div>
+
+                        <aside class="party-chat">
+                            <header class="party-panel-head">
+                                <h2>Chat</h2>
+                            </header>
+                            <div id="party-chat-messages" class="party-chat-messages"></div>
+                            <div id="party-typing-indicator" class="party-typing-indicator" aria-live="polite" hidden>
+                                <span class="party-typing-dots" aria-hidden="true"
+                                    ><span></span><span></span><span></span
+                                ></span>
+                                <span class="party-typing-text"></span>
+                            </div>
+                            <div class="party-chat-form">
+                                <input
+                                    type="text"
+                                    id="party-chat-input"
+                                    class="party-chat-input"
+                                    placeholder="Message"
+                                    autocomplete="off"
+                                    maxlength="500"
+                                />
+                                <button
+                                    type="button"
+                                    id="party-chat-send-btn"
+                                    class="party-chat-send"
+                                    title="Send"
+                                    aria-label="Send"
+                                >
+                                    <use svg="!lucide/send-horizontal.svg" size="16" />
+                                </button>
+                            </div>
+                        </aside>
                     </div>
                 </div>
 
@@ -2969,8 +2767,8 @@
                     <div class="settings-tabs">
                         <button class="settings-tab active" data-tab="appearance">Appearance</button>
                         <button class="settings-tab" data-tab="interface">Interface</button>
-                        <button class="settings-tab" data-tab="scrobbling">Scrobbling</button>
                         <button class="settings-tab" data-tab="audio">Audio</button>
+                        <button class="settings-tab" data-tab="scrobbling">Scrobbling</button>
                         <button class="settings-tab" data-tab="downloads">Downloads</button>
                         <button class="settings-tab" data-tab="instances">Instances</button>
                         <button class="settings-tab" data-tab="system">System</button>
@@ -2978,10 +2776,11 @@
                     <div class="settings-tab-content active" id="settings-tab-appearance">
                         <div class="settings-list">
                             <div class="settings-group">
+                                <h3 class="settings-group-title">Theme</h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Theme</span>
-                                        <span class="description">Choose your preferred color scheme</span>
+                                        <span class="description">Choose a color scheme</span>
                                     </div>
                                 </div>
                                 <div class="theme-picker" id="theme-picker">
@@ -3055,12 +2854,14 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Community Themes</span>
-                                        <span class="description"
-                                            >Browse and apply themes created by the community</span
-                                        >
+                                        <span class="description">Browse and apply themes made by the community</span>
                                     </div>
                                     <button id="open-theme-store-btn" class="btn-secondary">Open Theme Store</button>
                                 </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Typography</h3>
                                 <div class="setting-item font-settings-container">
                                     <div class="info">
                                         <span class="label">Font</span>
@@ -3131,9 +2932,9 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Font Size</span>
-                                        <span class="description">Adjust the base font size (50% - 200%)</span>
+                                        <span class="description">Base font size (50–200%)</span>
                                     </div>
-                                    <div class="font-size-control">
+                                    <div class="setting-control font-size-control">
                                         <input
                                             type="range"
                                             id="font-size-slider"
@@ -3159,16 +2960,17 @@
                                         </button>
                                     </div>
                                 </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Effects</h3>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">Waveform Seekbar</span>
-                                        <span class="description"
-                                            >Show a visual waveform of the track in the progress bar
-                                            (Experimental)</span
-                                        >
+                                        <span class="label">Dynamic Colors</span>
+                                        <span class="description">Match the accent color to the current album art</span>
                                     </div>
                                     <label class="toggle-switch">
-                                        <input type="checkbox" id="waveform-toggle" />
+                                        <input type="checkbox" id="dynamic-color-toggle" checked />
                                         <span class="slider"></span>
                                     </label>
                                 </div>
@@ -3176,8 +2978,7 @@
                                     <div class="info">
                                         <span class="label">Album Cover Background</span>
                                         <span class="description"
-                                            >Use the album cover as a blurred background on album pages and as primary
-                                            color</span
+                                            >Use a blurred album cover as the album page background</span
                                         >
                                     </div>
                                     <label class="toggle-switch">
@@ -3187,82 +2988,81 @@
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
+                                        <span class="label">Waveform Seekbar</span>
+                                        <span class="description"
+                                            >Show the track waveform in the progress bar (experimental)</span
+                                        >
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="waveform-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
                                         <span class="label">Disable Blur Effects</span>
-                                        <span class="description">Turn off visual blur effects throughout the app</span>
+                                        <span class="description">Turn off blur effects throughout the app</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="disable-blur-effects-toggle" />
                                         <span class="slider"></span>
                                     </label>
                                 </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Fullscreen Player</h3>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">Dynamic Colors</span>
+                                        <span class="label">Cover Click Action</span>
                                         <span class="description"
-                                            >Automatically change the app accent color based on the currently playing
-                                            track's album art</span
+                                            >What happens when you click the cover in fullscreen</span
                                         >
                                     </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="dynamic-color-toggle" checked />
-                                        <span class="slider"></span>
-                                    </label>
+                                    <select id="fullscreen-cover-click-action">
+                                        <option value="exit">Exit fullscreen</option>
+                                        <option value="hide-ui">Hide UI</option>
+                                        <option value="pause-resume">Pause/resume</option>
+                                        <option value="next">Next track</option>
+                                        <option value="previous">Previous track</option>
+                                        <option value="nothing">Do nothing</option>
+                                    </select>
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">No Round Album Cover</span>
-                                        <span class="description">Do not round the album cover in fullscreen view</span>
+                                        <span class="label">Square Album Cover</span>
+                                        <span class="description">Don't round the album cover in fullscreen</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="fullscreen-cover-no-round-toggle" checked />
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                                <div class="setting-item">
+                                <div class="setting-item" id="cd-album-cover-setting">
                                     <div class="info">
-                                        <span class="label">Vanilla Tilt Album Cover</span>
-                                        <span class="description"
-                                            >Enable 3D tilt effect on the album cover in fullscreen view</span
+                                        <span class="label" id="cd-album-cover-label">CD Album Cover</span>
+                                        <span class="description" id="cd-album-cover-description"
+                                            >Spin the album cover like a CD in fullscreen</span
                                         >
                                     </div>
                                     <label class="toggle-switch">
-                                        <input type="checkbox" id="fullscreen-cover-vanilla-tilt-toggle" checked />
+                                        <input
+                                            type="checkbox"
+                                            id="cd-album-cover-toggle"
+                                            aria-labelledby="cd-album-cover-label"
+                                            aria-describedby="cd-album-cover-description"
+                                        />
                                         <span class="slider"></span>
                                     </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Tilt Distance</span>
-                                        <span class="description">Max tilt distance (default: 10)</span>
-                                    </div>
-                                    <input
-                                        type="range"
-                                        id="fullscreen-cover-tilt-distance"
-                                        min="0"
-                                        max="30"
-                                        value="10"
-                                    />
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Tilt Speed</span>
-                                        <span class="description">Tilt animation speed in ms (default: 240)</span>
-                                    </div>
-                                    <input
-                                        type="range"
-                                        id="fullscreen-cover-tilt-speed"
-                                        min="50"
-                                        max="1000"
-                                        value="240"
-                                    />
                                 </div>
                             </div>
 
                             <div class="settings-group">
+                                <h3 class="settings-group-title">Visualizer</h3>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">Full-screen Visualizer</span>
-                                        <span class="description">Enable the visualizer in full-screen mode</span>
+                                        <span class="label">Fullscreen Visualizer</span>
+                                        <span class="description">Show the visualizer in fullscreen</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="visualizer-enabled-toggle" checked />
@@ -3272,7 +3072,7 @@
                                 <div class="setting-item" id="visualizer-preset-setting">
                                     <div class="info">
                                         <span class="label">Visualizer Style</span>
-                                        <span class="description">Select the visualization style</span>
+                                        <span class="description">Visualization style (reloads the app)</span>
                                     </div>
                                     <select id="visualizer-preset-select">
                                         <option value="lcd">LCD Pixels</option>
@@ -3285,9 +3085,7 @@
                                 <div class="setting-item" id="visualizer-mode-setting">
                                     <div class="info">
                                         <span class="label">Visualizer Mode</span>
-                                        <span class="description"
-                                            >Choose how the visualizer is displayed in full-screen</span
-                                        >
+                                        <span class="description">How the visualizer is drawn in fullscreen</span>
                                     </div>
                                     <select id="visualizer-mode-select">
                                         <option value="solid">Solid Background</option>
@@ -3296,10 +3094,8 @@
                                 </div>
                                 <div class="setting-item" id="visualizer-smart-intensity-setting">
                                     <div class="info">
-                                        <span class="label">Smart Intensity Switching</span>
-                                        <span class="description"
-                                            >Automatically adjust visualizer intensity based on song energy</span
-                                        >
+                                        <span class="label">Smart Intensity</span>
+                                        <span class="description">Adjust intensity to the song's energy</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="smart-intensity-toggle" checked />
@@ -3310,15 +3106,13 @@
                                     <div class="info">
                                         <span class="label">Visualizer Sensitivity</span>
                                         <span class="description"
-                                            >Adjust the intensity of the visualizer effects.
+                                            >Intensity of visualizer effects.
                                             <strong
-                                                >Warning: High sensitivity may cause flashing lights and rapid motion,
-                                                which can trigger seizures in people with photosensitive
-                                                epilepsy.</strong
+                                                >High values may cause flashing that can trigger seizures.</strong
                                             ></span
                                         >
                                     </div>
-                                    <div style="display: flex; align-items: center; gap: 10px">
+                                    <div class="setting-control">
                                         <input
                                             type="range"
                                             id="visualizer-sensitivity-slider"
@@ -3326,24 +3120,16 @@
                                             max="2.0"
                                             step="0.1"
                                             value="0.6"
-                                            style="width: 100px"
                                         />
-                                        <span
-                                            id="visualizer-sensitivity-value"
-                                            style="font-size: 0.9rem; min-width: 3em; text-align: right"
-                                            >60%</span
-                                        >
+                                        <span id="visualizer-sensitivity-value" class="setting-value">60%</span>
                                     </div>
                                 </div>
                                 <div class="setting-item" id="visualizer-dimming-setting">
                                     <div class="info">
                                         <span class="label">Visualizer Brightness</span>
-                                        <span class="description"
-                                            >Adjust the brightness of the visualizer. Lower this if the visualizer is
-                                            too bright for you.</span
-                                        >
+                                        <span class="description">Lower this if the visualizer is too bright</span>
                                     </div>
-                                    <div style="display: flex; align-items: center; gap: 10px">
+                                    <div class="setting-control">
                                         <input
                                             type="range"
                                             id="visualizer-dimming-slider"
@@ -3351,24 +3137,9 @@
                                             max="1.0"
                                             step="0.05"
                                             value="1.0"
-                                            style="width: 100px"
                                         />
-                                        <span
-                                            id="visualizer-dimming-value"
-                                            style="font-size: 0.9rem; min-width: 3em; text-align: right"
-                                            >100%</span
-                                        >
+                                        <span id="visualizer-dimming-value" class="setting-value">100%</span>
                                     </div>
-                                </div>
-                                <div class="setting-item" id="butterchurn-cycle-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">Cycle Presets</span>
-                                        <span class="description">Automatically change visualizer presets</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="butterchurn-cycle-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
                                 </div>
                                 <div
                                     class="setting-item"
@@ -3376,34 +3147,34 @@
                                     style="display: none"
                                 >
                                     <div class="info">
-                                        <span class="label">Current Preset</span>
-                                        <span class="description">Select a specific Butterchurn preset</span>
+                                        <span class="label">Butterchurn Preset</span>
+                                        <span class="description">Select a specific preset</span>
                                     </div>
-                                    <select id="butterchurn-specific-preset-select" style="width: 200px">
+                                    <select id="butterchurn-specific-preset-select">
                                         <option value="">Loading...</option>
                                     </select>
+                                </div>
+                                <div class="setting-item" id="butterchurn-cycle-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">Cycle Presets</span>
+                                        <span class="description">Change presets automatically</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="butterchurn-cycle-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
                                 </div>
                                 <div class="setting-item" id="butterchurn-duration-setting" style="display: none">
                                     <div class="info">
                                         <span class="label">Cycle Duration</span>
                                         <span class="description">Seconds between preset changes</span>
                                     </div>
-                                    <input
-                                        type="number"
-                                        id="butterchurn-duration-input"
-                                        min="5"
-                                        max="300"
-                                        value="30"
-                                        class="template-input"
-                                        style="width: 80px"
-                                    />
+                                    <input type="number" id="butterchurn-duration-input" min="5" max="300" value="30" />
                                 </div>
                                 <div class="setting-item" id="butterchurn-randomize-setting" style="display: none">
                                     <div class="info">
                                         <span class="label">Randomize Presets</span>
-                                        <span class="description"
-                                            >Select next preset randomly instead of sequentially</span
-                                        >
+                                        <span class="description">Pick the next preset at random</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="butterchurn-randomize-toggle" />
@@ -3411,34 +3182,16 @@
                                     </label>
                                 </div>
                             </div>
-                            <div class="settings-group">
-                                <div class="setting-item" id="cd-album-cover-setting">
-                                    <div class="info">
-                                        <span class="label" id="cd-album-cover-label">CD Album Cover</span>
-                                        <span class="description" id="cd-album-cover-description"
-                                            >Spin album cover and add CD hole in fullscreen</span
-                                        >
-                                    </div>
-                                </div>
-                                <label class="toggle-switch">
-                                    <input
-                                        type="checkbox"
-                                        id="cd-album-cover-toggle"
-                                        aria-labelledby="cd-album-cover-label"
-                                        aria-describedby="cd-album-cover-description"
-                                    />
-                                    <span class="slider"></span>
-                                </label>
-                            </div>
                         </div>
                     </div>
                     <div class="settings-tab-content" id="settings-tab-interface">
                         <div class="settings-list">
                             <div class="settings-group">
+                                <h3 class="settings-group-title">Home Page</h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Show Recommended Songs</span>
-                                        <span class="description">Display recommended songs on the home page</span>
+                                        <span class="description">Show recommended songs on the home page</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="show-recommended-songs-toggle" checked />
@@ -3448,7 +3201,7 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Show Recommended Albums</span>
-                                        <span class="description">Display recommended albums on the home page</span>
+                                        <span class="description">Show recommended albums on the home page</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="show-recommended-albums-toggle" checked />
@@ -3458,7 +3211,7 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Show Recommended Artists</span>
-                                        <span class="description">Display recommended artists on the home page</span>
+                                        <span class="description">Show recommended artists on the home page</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="show-recommended-artists-toggle" checked />
@@ -3468,9 +3221,7 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Show Jump Back In</span>
-                                        <span class="description"
-                                            >Display recent albums, playlists, and mixes on the home page</span
-                                        >
+                                        <span class="description">Show recent albums, playlists and mixes</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="show-jump-back-in-toggle" checked />
@@ -3480,50 +3231,41 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Show Editor's Picks</span>
-                                        <span class="description"
-                                            >Display curated album selections on the home page</span
-                                        >
+                                        <span class="description">Show curated album picks</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="show-editors-picks-toggle" checked />
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                            </div>
-
-                            <div class="settings-group">
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Shuffle Editor's Picks</span>
-                                        <span class="description"
-                                            >Randomize the order of editor's picks on each load</span
-                                        >
+                                        <span class="description">Randomize the order on each load</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="shuffle-editors-picks-toggle" checked />
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                            </div>
-
-                            <div class="settings-group">
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Editor's Picks Source</span>
-                                        <span class="description">Choose which editor's picks file to display</span>
+                                        <span class="description">Which editor's picks list to show</span>
                                     </div>
-                                    <select id="editors-picks-source-select" class="select-dropdown">
+                                    <select id="editors-picks-source-select">
                                         <option value="current">Current</option>
                                     </select>
                                 </div>
                             </div>
 
                             <div class="settings-group">
+                                <h3 class="settings-group-title">Cards &amp; Tracks</h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Compact Artists</span>
                                         <span class="description"
-                                            >Show artist cards in a compact, horizontal layout</span
+                                            >Show artist cards in a compact horizontal layout</span
                                         >
                                     </div>
                                     <label class="toggle-switch">
@@ -3533,29 +3275,93 @@
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">Artist Banners</span>
-                                        <span class="description">Display video banners on artist pages</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="artist-banners-toggle" checked />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
                                         <span class="label">Compact Albums</span>
-                                        <span class="description"
-                                            >Show album cards in a compact, horizontal layout</span
-                                        >
+                                        <span class="description">Show album cards in a compact horizontal layout</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="compact-album-toggle" />
                                         <span class="slider"></span>
                                     </label>
                                 </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Show Quality Badges</span>
+                                        <span class="description">Show the playing format (e.g. FLAC 16/44.1)</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="show-quality-badges-toggle" checked />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Album Release Year</span>
+                                        <span class="description"
+                                            >Show the original album year instead of the track date</span
+                                        >
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="use-album-release-year-toggle" checked />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Now Playing</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Album Art Click Action</span>
+                                        <span class="description">What opens when you click the player album art</span>
+                                    </div>
+                                    <select id="now-playing-mode">
+                                        <option value="album">Go to Album</option>
+                                        <option value="cover">Fullscreen Mode</option>
+                                        <option value="lyrics">Lyrics Panel</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Romaji Lyrics</span>
+                                        <span class="description">Show Japanese lyrics in Latin characters</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="romaji-lyrics-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Navigation</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Close Panels on Navigation</span>
+                                        <span class="description"
+                                            >Close modals, lyrics and queue when changing pages</span
+                                        >
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="close-modals-on-navigation-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Back Closes Panels First</span>
+                                        <span class="description"
+                                            >Pressing back closes open panels before navigating</span
+                                        >
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="intercept-back-to-close-modals-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
                             </div>
 
                             <div class="settings-group" id="sidebar-order-settings-group">
+                                <h3 class="settings-group-title">Sidebar</h3>
                                 <div class="sidebar-settings-section sidebar-settings-main">
                                     <span class="sidebar-settings-section-label">TOP SECTION</span>
                                     <div class="setting-item">
@@ -3615,19 +3421,6 @@
                                         </div>
                                         <label class="toggle-switch">
                                             <input type="checkbox" id="sidebar-show-donate-toggle" checked />
-                                            <span class="slider"></span>
-                                        </label>
-                                    </div>
-                                    <div class="setting-item">
-                                        <div class="info">
-                                            <span class="label">Donation Reminders</span>
-                                            <span class="description"
-                                                >Occasionally show a notification inviting you to support
-                                                Monochrome</span
-                                            >
-                                        </div>
-                                        <label class="toggle-switch">
-                                            <input type="checkbox" id="donation-prompts-toggle" checked />
                                             <span class="slider"></span>
                                         </label>
                                     </div>
@@ -3698,533 +3491,16 @@
                             </div>
 
                             <div class="settings-group">
+                                <h3 class="settings-group-title">Notifications</h3>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">Close Modals on Navigation</span>
-                                        <span class="description"
-                                            >Close open modals and panels (like lyrics, queue) when navigating back or
-                                            to a new page</span
-                                        >
+                                        <span class="label">Donation Reminders</span>
+                                        <span class="description">Occasionally invite you to support Monochrome</span>
                                     </div>
                                     <label class="toggle-switch">
-                                        <input type="checkbox" id="close-modals-on-navigation-toggle" />
+                                        <input type="checkbox" id="donation-prompts-toggle" checked />
                                         <span class="slider"></span>
                                     </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Intercept Back to Close Modals</span>
-                                        <span class="description"
-                                            >When pressing back, close open modals/panels first without navigating.
-                                            Press back again to actually go back.</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="intercept-back-to-close-modals-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Now Playing View Mode</span>
-                                        <span class="description">Choose what shows when you click the album art</span>
-                                    </div>
-                                    <select id="now-playing-mode">
-                                        <option value="album">Go to Album</option>
-                                        <option value="cover">Fullscreen Mode</option>
-                                        <option value="lyrics">Lyrics Panel</option>
-                                    </select>
-                                </div>
-
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Fullscreen Cover Click Action</span>
-                                        <span class="description"
-                                            >Choose what happens when you click the cover in fullscreen mode</span
-                                        >
-                                    </div>
-                                    <select id="fullscreen-cover-click-action">
-                                        <option value="exit">Exit fullscreen mode</option>
-                                        <option value="hide-ui">Hide UI</option>
-                                        <option value="pause-resume">Pause/resume track</option>
-                                        <option value="next">Skip song</option>
-                                        <option value="previous">Previous song</option>
-                                        <option value="nothing">Do nothing</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="settings-tab-content" id="settings-tab-scrobbling">
-                        <div class="settings-list">
-                            <div class="settings-group">
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Scrobble Threshold</span>
-                                        <span class="description"
-                                            >Percentage of track to play before scrobbling (1-100%)</span
-                                        >
-                                    </div>
-                                    <div style="display: flex; align-items: center; gap: 10px">
-                                        <input
-                                            type="range"
-                                            id="scrobble-percentage-slider"
-                                            min="1"
-                                            max="100"
-                                            step="1"
-                                            value="75"
-                                            style="width: 100px"
-                                        />
-                                        <input
-                                            type="number"
-                                            id="scrobble-percentage-input"
-                                            min="1"
-                                            max="100"
-                                            value="75"
-                                            style="
-                                                width: 50px;
-                                                font-size: 0.9rem;
-                                                text-align: center;
-                                                padding: 4px;
-                                                border: 1px solid var(--border-color);
-                                                border-radius: 4px;
-                                                background: var(--input-bg);
-                                                color: var(--text-color);
-                                            "
-                                        />
-                                        <span style="font-size: 0.9rem">%</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="settings-group">
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Sonosphere Scrobbling</span>
-                                        <span class="description" id="sonosphere-status"
-                                            >Connect your Sonosphere account to scrobble tracks</span
-                                        >
-                                    </div>
-                                    <div id="sonosphere-controls">
-                                        <button id="sonosphere-connect-btn" class="btn-secondary">
-                                            Connect Sonosphere
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div class="setting-item" id="sonosphere-toggle-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">Enable Scrobbling</span>
-                                        <span class="description">Automatically scrobble played tracks</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="sonosphere-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-
-                                <div class="setting-item" id="sonosphere-love-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">Love on Like</span>
-                                        <span class="description"
-                                            >Automatically 'love' tracks on Sonosphere when you like them</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="sonosphere-love-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                            </div>
-
-                            <div class="settings-group">
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Last.fm Scrobbling</span>
-                                        <span class="description" id="lastfm-status"
-                                            >Connect your Last.fm account to scrobble tracks</span
-                                        >
-                                    </div>
-                                    <div id="lastfm-controls">
-                                        <button id="lastfm-connect-btn" class="btn-secondary">Connect Last.fm</button>
-                                    </div>
-                                    <div id="lastfm-credential-auth" style="display: none; margin-top: 12px">
-                                        <div id="lastfm-credential-form" style="display: none">
-                                            <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: var(--muted)">
-                                                Enter your Last.fm credentials:
-                                            </p>
-                                            <input
-                                                type="text"
-                                                id="lastfm-username"
-                                                placeholder="Username"
-                                                style="
-                                                    padding: 8px;
-                                                    border-radius: 4px;
-                                                    border: 1px solid var(--border);
-                                                    background: var(--background);
-                                                    color: var(--foreground);
-                                                    width: 100%;
-                                                    margin-bottom: 8px;
-                                                "
-                                            />
-                                            <input
-                                                type="password"
-                                                id="lastfm-password"
-                                                placeholder="Password"
-                                                style="
-                                                    padding: 8px;
-                                                    border-radius: 4px;
-                                                    border: 1px solid var(--border);
-                                                    background: var(--background);
-                                                    color: var(--foreground);
-                                                    width: 100%;
-                                                    margin-bottom: 8px;
-                                                "
-                                            />
-                                            <div style="display: flex; gap: 8px">
-                                                <button
-                                                    id="lastfm-login-credentials"
-                                                    class="btn-secondary"
-                                                    style="padding: 6px 12px; font-size: 0.85rem; flex: 1"
-                                                >
-                                                    Login
-                                                </button>
-                                                <button
-                                                    id="lastfm-use-oauth"
-                                                    class="btn-secondary"
-                                                    style="padding: 6px 12px; font-size: 0.85rem; flex: 1"
-                                                >
-                                                    Use OAuth Instead
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div id="lastfm-credential-auth-secondary" style="display: none; margin-top: 12px">
-                                        <div style="display: flex; flex-direction: column; gap: 8px">
-                                            <div id="lastfm-credential-toggle-container-secondary">
-                                                <button
-                                                    id="lastfm-show-credential-auth-secondary"
-                                                    class="btn-secondary"
-                                                    style="padding: 6px 12px; font-size: 0.85rem; width: 100%"
-                                                >
-                                                    Login with Username/Password
-                                                </button>
-                                            </div>
-                                            <div id="lastfm-credential-form-secondary" style="display: none">
-                                                <input
-                                                    type="text"
-                                                    id="lastfm-username-secondary"
-                                                    placeholder="Last.fm Username"
-                                                    style="
-                                                        padding: 8px;
-                                                        border-radius: 4px;
-                                                        border: 1px solid var(--border);
-                                                        background: var(--background);
-                                                        color: var(--foreground);
-                                                        width: 100%;
-                                                        margin-bottom: 8px;
-                                                    "
-                                                />
-                                                <input
-                                                    type="password"
-                                                    id="lastfm-password-secondary"
-                                                    placeholder="Last.fm Password"
-                                                    style="
-                                                        padding: 8px;
-                                                        border-radius: 4px;
-                                                        border: 1px solid var(--border);
-                                                        background: var(--background);
-                                                        color: var(--foreground);
-                                                        width: 100%;
-                                                        margin-bottom: 8px;
-                                                    "
-                                                />
-                                                <div style="display: flex; gap: 8px">
-                                                    <button
-                                                        id="lastfm-login-credentials-secondary"
-                                                        class="btn-secondary"
-                                                        style="padding: 6px 12px; font-size: 0.85rem; flex: 1"
-                                                    >
-                                                        Login
-                                                    </button>
-                                                    <button
-                                                        id="lastfm-use-oauth-secondary"
-                                                        class="btn-secondary"
-                                                        style="padding: 6px 12px; font-size: 0.85rem; flex: 1"
-                                                    >
-                                                        Use OAuth
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div id="lastfm-credential-auth-alt" style="margin-top: 12px; display: none">
-                                        <div style="display: flex; flex-direction: column; gap: 8px">
-                                            <input
-                                                type="text"
-                                                id="lastfm-username-alt"
-                                                placeholder="Last.fm Username"
-                                                style="
-                                                    padding: 8px;
-                                                    border-radius: 4px;
-                                                    border: 1px solid var(--border);
-                                                    background: var(--background);
-                                                    color: var(--foreground);
-                                                "
-                                            />
-                                            <input
-                                                type="password"
-                                                id="lastfm-password-alt"
-                                                placeholder="Last.fm Password"
-                                                style="
-                                                    padding: 8px;
-                                                    border-radius: 4px;
-                                                    border: 1px solid var(--border);
-                                                    background: var(--background);
-                                                    color: var(--foreground);
-                                                "
-                                            />
-                                            <div style="display: flex; gap: 8px; margin-top: 4px">
-                                                <button
-                                                    id="lastfm-login-credentials-alt"
-                                                    class="btn-secondary"
-                                                    style="padding: 6px 12px; font-size: 0.85rem"
-                                                >
-                                                    Login with Credentials
-                                                </button>
-                                                <button
-                                                    id="lastfm-use-oauth-alt"
-                                                    class="btn-secondary"
-                                                    style="padding: 6px 12px; font-size: 0.85rem"
-                                                >
-                                                    Use OAuth Instead
-                                                </button>
-                                            </div>
-                                            <div style="display: flex; gap: 8px; margin-top: 4px">
-                                                <button
-                                                    id="lastfm-show-credential-auth-alt"
-                                                    class="btn-secondary"
-                                                    style="padding: 6px 12px; font-size: 0.85rem"
-                                                >
-                                                    Login with Username/Password
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="setting-item" id="lastfm-toggle-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">Enable Scrobbling</span>
-                                        <span class="description">Automatically scrobble played tracks</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="lastfm-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-
-                                <div class="setting-item" id="lastfm-love-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">Love on Like</span>
-                                        <span class="description"
-                                            >Automatically 'love' tracks on Last.fm when you like them</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="lastfm-love-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-
-                                <div class="setting-item" id="lastfm-custom-creds-toggle-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">Use Custom API Credentials</span>
-                                        <span class="description">Use your own Last.fm API key and secret</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="lastfm-custom-creds-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-
-                                <div class="setting-item" id="lastfm-custom-creds-setting" style="display: none">
-                                    <div class="info" style="flex: 1; min-width: 0">
-                                        <span class="label">Custom API Credentials</span>
-                                        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px">
-                                            <input
-                                                type="text"
-                                                id="lastfm-custom-api-key"
-                                                placeholder="API Key"
-                                                style="
-                                                    padding: 8px;
-                                                    border-radius: 4px;
-                                                    border: 1px solid var(--border);
-                                                    background: var(--background);
-                                                    color: var(--foreground);
-                                                "
-                                            />
-                                            <input
-                                                type="password"
-                                                id="lastfm-custom-api-secret"
-                                                placeholder="API Secret"
-                                                style="
-                                                    padding: 8px;
-                                                    border-radius: 4px;
-                                                    border: 1px solid var(--border);
-                                                    background: var(--background);
-                                                    color: var(--foreground);
-                                                "
-                                            />
-                                            <div style="display: flex; gap: 8px; margin-top: 4px">
-                                                <button
-                                                    id="lastfm-save-custom-creds"
-                                                    class="btn-secondary"
-                                                    style="padding: 6px 12px; font-size: 0.85rem"
-                                                >
-                                                    Save Credentials
-                                                </button>
-                                                <button
-                                                    id="lastfm-clear-custom-creds"
-                                                    class="btn-secondary danger"
-                                                    style="padding: 6px 12px; font-size: 0.85rem; display: none"
-                                                >
-                                                    Clear
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="settings-group">
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Libre.fm Scrobbling</span>
-                                        <span class="description" id="librefm-status"
-                                            >Connect your Libre.fm account to scrobble tracks</span
-                                        >
-                                    </div>
-                                    <div id="librefm-controls">
-                                        <button id="librefm-connect-btn" class="btn-secondary">Connect Libre.fm</button>
-                                    </div>
-                                </div>
-
-                                <div class="setting-item" id="librefm-toggle-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">Enable Scrobbling</span>
-                                        <span class="description">Automatically scrobble played tracks</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="librefm-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-
-                                <div class="setting-item" id="librefm-love-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">Love on Like</span>
-                                        <span class="description"
-                                            >Automatically 'love' tracks on Libre.fm when you like them</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="librefm-love-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                            </div>
-
-                            <div class="settings-group">
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">ListenBrainz Scrobbling</span>
-                                        <span class="description"
-                                            >Submit listens to ListenBrainz (requires User Token)</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="listenbrainz-enabled-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item" id="listenbrainz-token-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">User Token</span>
-                                        <span class="description">Found on your ListenBrainz profile page</span>
-                                    </div>
-                                    <input
-                                        type="password"
-                                        id="listenbrainz-token-input"
-                                        placeholder="Enter Token"
-                                        class="template-input"
-                                        style="width: 250px"
-                                    />
-                                </div>
-                                <div class="setting-item" id="listenbrainz-custom-url-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">Custom API URL (Optional)</span>
-                                        <span class="description">Leave empty to use official ListenBrainz server</span>
-                                    </div>
-                                    <input
-                                        type="url"
-                                        id="listenbrainz-custom-url-input"
-                                        placeholder="https://api.listenbrainz.org"
-                                        class="template-input"
-                                        style="width: 250px"
-                                    />
-                                </div>
-                                <div class="setting-item" id="listenbrainz-love-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">Love on Like</span>
-                                        <span class="description"
-                                            >Automatically 'love' tracks on ListenBrainz when you like them</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="listenbrainz-love-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                            </div>
-
-                            <div class="settings-group">
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Maloja Scrobbling</span>
-                                        <span class="description">Submit listens to a self-hosted Maloja server</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="maloja-enabled-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item" id="maloja-token-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">API Key</span>
-                                        <span class="description">Found in your Maloja settings</span>
-                                    </div>
-                                    <input
-                                        type="password"
-                                        id="maloja-token-input"
-                                        placeholder="Enter API Key"
-                                        class="template-input"
-                                        style="width: 250px"
-                                    />
-                                </div>
-                                <div class="setting-item" id="maloja-custom-url-setting" style="display: none">
-                                    <div class="info">
-                                        <span class="label">Maloja Server URL</span>
-                                        <span class="description">Your Maloja instance URL</span>
-                                    </div>
-                                    <input
-                                        type="url"
-                                        id="maloja-custom-url-input"
-                                        placeholder="https://maloja.example.com"
-                                        class="template-input"
-                                        style="width: 250px"
-                                    />
                                 </div>
                             </div>
                         </div>
@@ -4232,11 +3508,12 @@
                     <div class="settings-tab-content" id="settings-tab-audio">
                         <div class="settings-list">
                             <div class="settings-group">
+                                <h3 class="settings-group-title">Playback</h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Streaming Quality</span>
                                         <span class="description" id="streaming-quality-sources"
-                                            >Default playback quality for streams</span
+                                            >Default quality for streams</span
                                         >
                                     </div>
                                     <select id="streaming-quality-setting">
@@ -4247,58 +3524,8 @@
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">Show Quality Badges</span>
-                                        <span class="description"
-                                            >Show the format being played (e.g. FLAC 16/44.1)</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="show-quality-badges-toggle" checked />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Album release year</span>
-                                        <span class="description"
-                                            >Show original album year instead of track/remaster date</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="use-album-release-year-toggle" checked />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Gapless Playback</span>
-                                        <span class="description">Play audio without interruption between tracks</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="gapless-playback-toggle" checked />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Remove Silence</span>
-                                        <span class="description"
-                                            >Skip leading silence and move to the next track when trailing silence
-                                            begins</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="silence-removal-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
                                         <span class="label">Crossfade</span>
-                                        <span class="description"
-                                            >Overlap tracks with an equal-power fade; when silence removal is enabled,
-                                            the fade starts before trailing silence</span
-                                        >
+                                        <span class="description">Overlap the end and start of tracks</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="crossfade-toggle" />
@@ -4308,7 +3535,7 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Crossfade Duration</span>
-                                        <span class="description">Choose how long both tracks overlap</span>
+                                        <span class="description">How long tracks overlap</span>
                                     </div>
                                     <select id="crossfade-duration">
                                         <option value="1">1 second</option>
@@ -4322,62 +3549,22 @@
                                         <option value="12">12 seconds</option>
                                     </select>
                                 </div>
-                            </div>
-
-                            <div class="settings-group">
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">ReplayGain Mode</span>
-                                        <span class="description">Normalize volume across tracks</span>
-                                    </div>
-                                    <select id="replay-gain-mode">
-                                        <option value="off">Off</option>
-                                        <option value="track">Track</option>
-                                        <option value="album">Album</option>
-                                    </select>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">ReplayGain Pre-Amp</span>
-                                        <span class="description">Adjust gain manually (dB)</span>
-                                    </div>
-                                    <input
-                                        type="number"
-                                        id="replay-gain-preamp"
-                                        value="3"
-                                        step="0.5"
-                                        style="width: 80px"
-                                    />
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Mono Audio</span>
-                                        <span class="description">Combine left and right channels into mono</span>
+                                        <span class="label">Remove Silence</span>
+                                        <span class="description">Skip leading and trailing silence</span>
                                     </div>
                                     <label class="toggle-switch">
-                                        <input type="checkbox" id="mono-audio-toggle" />
+                                        <input type="checkbox" id="silence-removal-toggle" />
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Exponential Volume</span>
-                                        <span class="description"
-                                            >Use logarithmic volume curve for finer low-volume control</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="exponential-volume-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Playback Speed</span>
-                                        <span class="description">Adjust playback speed (0.01x - 100x)</span>
+                                        <span class="description">Playback rate (0.01x–100x)</span>
                                     </div>
-                                    <div class="playback-speed-control">
+                                    <div class="setting-control playback-speed-control">
                                         <input
                                             type="range"
                                             id="playback-speed-slider"
@@ -4406,23 +3593,67 @@
                                         </button>
                                     </div>
                                 </div>
-
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Preserve Pitch</span>
-                                        <span class="description">Keep original pitch when changing speed</span>
+                                        <span class="description">Keep the original pitch when changing speed</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="preserve-pitch-toggle" />
                                         <span class="slider"></span>
                                     </label>
                                 </div>
+                            </div>
 
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Volume</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">ReplayGain Mode</span>
+                                        <span class="description">Normalize volume across tracks</span>
+                                    </div>
+                                    <select id="replay-gain-mode">
+                                        <option value="off">Off</option>
+                                        <option value="track">Track</option>
+                                        <option value="album">Album</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">ReplayGain Pre-Amp</span>
+                                        <span class="description">Extra gain in dB</span>
+                                    </div>
+                                    <input type="number" id="replay-gain-preamp" value="3" step="0.5" />
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Exponential Volume</span>
+                                        <span class="description">Finer control at low volume</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="exponential-volume-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Mono Audio</span>
+                                        <span class="description">Combine left and right channels</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="mono-audio-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Spatial Audio</h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Binaural / Spatial DSP</span>
                                         <span class="description"
-                                            >Multichannel HRTF rendering for 3D Audio, crossfeed for stereo</span
+                                            >HRTF rendering for 3D audio, crossfeed for stereo</span
                                         >
                                     </div>
                                     <label class="toggle-switch">
@@ -4430,7 +3661,6 @@
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-
                                 <div class="binaural-dsp-container" id="binaural-dsp-container" style="display: none">
                                     <div class="binaural-status" id="binaural-status">
                                         <span class="binaural-mode-label">Mode: Stereo</span>
@@ -4501,21 +3731,20 @@
                                         />
                                     </div>
                                 </div>
+                            </div>
 
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Equalizer</h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">EQ Studio</span>
-                                        <span class="description"
-                                            >Multi-mode equalizer with AutoEQ, M/S processing &amp; room
-                                            correction</span
-                                        >
+                                        <span class="description">Graphic, parametric, AutoEQ and room correction</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="equalizer-enabled-toggle" />
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-
                                 <div class="equalizer-container" id="equalizer-container" style="display: none">
                                     <!-- Mode Toggle + How To -->
                                     <div class="autoeq-mode-row">
@@ -5460,7 +4689,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Hidden file inputs -->
                                     <input
                                         type="file"
                                         id="autoeq-import-measurement-file"
@@ -5471,23 +4699,339 @@
                             </div>
                         </div>
                     </div>
+                    <div class="settings-tab-content" id="settings-tab-scrobbling">
+                        <div class="settings-list">
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">General</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Scrobble Threshold</span>
+                                        <span class="description">How much of a track to play before scrobbling</span>
+                                    </div>
+                                    <div class="setting-control">
+                                        <input
+                                            type="range"
+                                            id="scrobble-percentage-slider"
+                                            min="1"
+                                            max="100"
+                                            step="1"
+                                            value="75"
+                                        />
+                                        <input
+                                            type="number"
+                                            id="scrobble-percentage-input"
+                                            min="1"
+                                            max="100"
+                                            value="75"
+                                        />
+                                        <span class="setting-unit">%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Sonosphere</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Sonosphere Account</span>
+                                        <span class="description" id="sonosphere-status"
+                                            >Connect your Sonosphere account to scrobble tracks</span
+                                        >
+                                    </div>
+                                    <div id="sonosphere-controls">
+                                        <button id="sonosphere-connect-btn" class="btn-secondary">
+                                            Connect Sonosphere
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="setting-item" id="sonosphere-toggle-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">Enable Scrobbling</span>
+                                        <span class="description">Scrobble played tracks to Sonosphere</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="sonosphere-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item" id="sonosphere-love-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">Love on Like</span>
+                                        <span class="description">Love tracks on Sonosphere when you like them</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="sonosphere-love-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Last.fm</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Last.fm Account</span>
+                                        <span class="description" id="lastfm-status"
+                                            >Connect your Last.fm account to scrobble tracks</span
+                                        >
+                                    </div>
+                                    <div id="lastfm-controls">
+                                        <button id="lastfm-connect-btn" class="btn-secondary">Connect Last.fm</button>
+                                    </div>
+                                </div>
+                                <div id="lastfm-credential-auth" style="display: none; margin-top: 12px">
+                                    <div id="lastfm-credential-form" style="display: none">
+                                        <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: var(--muted)">
+                                            Enter your Last.fm credentials:
+                                        </p>
+                                        <input
+                                            type="text"
+                                            id="lastfm-username"
+                                            placeholder="Username"
+                                            style="
+                                                padding: 8px;
+                                                border-radius: 4px;
+                                                border: 1px solid var(--border);
+                                                background: var(--background);
+                                                color: var(--foreground);
+                                                width: 100%;
+                                                margin-bottom: 8px;
+                                            "
+                                        />
+                                        <input
+                                            type="password"
+                                            id="lastfm-password"
+                                            placeholder="Password"
+                                            style="
+                                                padding: 8px;
+                                                border-radius: 4px;
+                                                border: 1px solid var(--border);
+                                                background: var(--background);
+                                                color: var(--foreground);
+                                                width: 100%;
+                                                margin-bottom: 8px;
+                                            "
+                                        />
+                                        <div style="display: flex; gap: 8px">
+                                            <button
+                                                id="lastfm-login-credentials"
+                                                class="btn-secondary"
+                                                style="padding: 6px 12px; font-size: 0.85rem; flex: 1"
+                                            >
+                                                Login
+                                            </button>
+                                            <button
+                                                id="lastfm-use-oauth"
+                                                class="btn-secondary"
+                                                style="padding: 6px 12px; font-size: 0.85rem; flex: 1"
+                                            >
+                                                Use OAuth Instead
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="setting-item" id="lastfm-toggle-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">Enable Scrobbling</span>
+                                        <span class="description">Scrobble played tracks to Last.fm</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="lastfm-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item" id="lastfm-love-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">Love on Like</span>
+                                        <span class="description">Love tracks on Last.fm when you like them</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="lastfm-love-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item" id="lastfm-custom-creds-toggle-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">Use Custom API Credentials</span>
+                                        <span class="description">Use your own Last.fm API key and secret</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="lastfm-custom-creds-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item" id="lastfm-custom-creds-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">Custom API Credentials</span>
+                                        <span class="description">Reconnect after saving</span>
+                                    </div>
+                                    <div class="setting-control setting-control-stack">
+                                        <input
+                                            type="text"
+                                            id="lastfm-custom-api-key"
+                                            placeholder="API Key"
+                                            class="template-input"
+                                        />
+                                        <input
+                                            type="password"
+                                            id="lastfm-custom-api-secret"
+                                            placeholder="API Secret"
+                                            class="template-input"
+                                        />
+                                        <div class="setting-control">
+                                            <button id="lastfm-save-custom-creds" class="btn-secondary">Save</button>
+                                            <button
+                                                id="lastfm-clear-custom-creds"
+                                                class="btn-secondary danger"
+                                                style="display: none"
+                                            >
+                                                Clear
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Libre.fm</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Libre.fm Account</span>
+                                        <span class="description" id="librefm-status"
+                                            >Connect your Libre.fm account to scrobble tracks</span
+                                        >
+                                    </div>
+                                    <div id="librefm-controls">
+                                        <button id="librefm-connect-btn" class="btn-secondary">Connect Libre.fm</button>
+                                    </div>
+                                </div>
+                                <div class="setting-item" id="librefm-toggle-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">Enable Scrobbling</span>
+                                        <span class="description">Scrobble played tracks to Libre.fm</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="librefm-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item" id="librefm-love-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">Love on Like</span>
+                                        <span class="description">Love tracks on Libre.fm when you like them</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="librefm-love-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">ListenBrainz</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">ListenBrainz Scrobbling</span>
+                                        <span class="description"
+                                            >Submit listens to ListenBrainz (requires a user token)</span
+                                        >
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="listenbrainz-enabled-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item" id="listenbrainz-token-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">User Token</span>
+                                        <span class="description">Found on your ListenBrainz profile page</span>
+                                    </div>
+                                    <input
+                                        type="password"
+                                        id="listenbrainz-token-input"
+                                        placeholder="Enter token"
+                                        class="template-input"
+                                    />
+                                </div>
+                                <div class="setting-item" id="listenbrainz-custom-url-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">Custom API URL</span>
+                                        <span class="description">Optional; leave empty for the official server</span>
+                                    </div>
+                                    <input
+                                        type="url"
+                                        id="listenbrainz-custom-url-input"
+                                        placeholder="https://api.listenbrainz.org"
+                                        class="template-input"
+                                    />
+                                </div>
+                                <div class="setting-item" id="listenbrainz-love-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">Love on Like</span>
+                                        <span class="description">Love tracks on ListenBrainz when you like them</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="listenbrainz-love-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Maloja</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Maloja Scrobbling</span>
+                                        <span class="description">Submit listens to a self-hosted Maloja server</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="maloja-enabled-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item" id="maloja-token-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">API Key</span>
+                                        <span class="description">Found in your Maloja settings</span>
+                                    </div>
+                                    <input
+                                        type="password"
+                                        id="maloja-token-input"
+                                        placeholder="Enter API key"
+                                        class="template-input"
+                                    />
+                                </div>
+                                <div class="setting-item" id="maloja-custom-url-setting" style="display: none">
+                                    <div class="info">
+                                        <span class="label">Server URL</span>
+                                        <span class="description">Your Maloja instance URL</span>
+                                    </div>
+                                    <input
+                                        type="url"
+                                        id="maloja-custom-url-input"
+                                        placeholder="https://maloja.example.com"
+                                        class="template-input"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="settings-tab-content" id="settings-tab-downloads">
                         <div class="settings-list">
                             <div class="settings-group">
-                                <div>
-                                    <div class="setting-item">
-                                        <div class="info">
-                                            <span class="label">Download Quality</span>
-                                            <span class="description" id="download-quality-sources"
-                                                >Quality for track downloads</span
-                                            >
-                                        </div>
-                                        <select id="download-quality-setting">
-                                            <option value="LOSSLESS">Lossless</option>
-                                            <option value="HIGH">High</option>
-                                            <option value="LOW">Low</option>
-                                        </select>
+                                <h3 class="settings-group-title">Quality</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Download Quality</span>
+                                        <span class="description" id="download-quality-sources"
+                                            >Quality for track downloads</span
+                                        >
                                     </div>
+                                    <select id="download-quality-setting">
+                                        <option value="LOSSLESS">Lossless</option>
+                                        <option value="HIGH">High</option>
+                                        <option value="LOW">Low</option>
+                                    </select>
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
@@ -5498,14 +5042,26 @@
                                         <option value="nochange">Don't change</option>
                                     </select>
                                 </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Cover Art Size</span>
+                                        <span class="description">Size of downloaded and embedded cover art</span>
+                                    </div>
+                                    <input
+                                        type="text"
+                                        id="cover-art-size-setting"
+                                        class="template-input template-input-sm"
+                                        placeholder="1280x1280"
+                                    />
+                                </div>
                             </div>
+
                             <div class="settings-group">
+                                <h3 class="settings-group-title">Bulk Downloads</h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Bulk Download Method</span>
-                                        <span class="description"
-                                            >Choose how multiple tracks are downloaded together</span
-                                        >
+                                        <span class="description">How multiple tracks are saved</span>
                                     </div>
                                     <select id="bulk-download-method">
                                         <option value="zip">ZIP Archive</option>
@@ -5517,9 +5073,7 @@
                                 <div class="setting-item" id="remember-folder-setting">
                                     <div class="info">
                                         <span class="label">Remember Last Folder</span>
-                                        <span class="description"
-                                            >Re-use the last chosen directory for Folder Picker downloads</span
-                                        >
+                                        <span class="description">Reuse the last folder chosen with Folder Picker</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="remember-folder-toggle" />
@@ -5529,7 +5083,7 @@
                                 <div class="setting-item" id="reset-saved-folder-setting">
                                     <div class="info">
                                         <span class="label">Reset Saved Folder</span>
-                                        <span class="description">Clear the remembered Folder Picker directory</span>
+                                        <span class="description">Forget the remembered folder</span>
                                     </div>
                                     <button id="reset-saved-folder-btn" class="btn-secondary">Reset</button>
                                 </div>
@@ -5537,8 +5091,7 @@
                                     <div class="info">
                                         <span class="label">Single Downloads to Folder</span>
                                         <span class="description"
-                                            >Save individual track downloads directly to the configured folder instead
-                                            of triggering a browser download</span
+                                            >Save single tracks to the folder instead of the browser</span
                                         >
                                     </div>
                                     <label class="toggle-switch">
@@ -5549,10 +5102,7 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Force ZIP as Blob</span>
-                                        <span class="description"
-                                            >Download ZIP in memory instead of streaming to disk (use if ZIP streaming
-                                            causes issues)</span
-                                        >
+                                        <span class="description">Build ZIPs in memory; use if streaming fails</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="force-zip-blob-toggle" />
@@ -5560,64 +5110,14 @@
                                     </label>
                                 </div>
                             </div>
+
                             <div class="settings-group">
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Write Artists Separately</span>
-                                        <span class="description"
-                                            >Write artists separately to metadata. Requires player support.</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="write-artists-separately-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="settings-group">
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Download Lyrics</span>
-                                        <span class="description"
-                                            >Include .lrc files when downloading tracks/albums</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="download-lyrics-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Romaji Lyrics</span>
-                                        <span class="description"
-                                            >Convert Japanese lyrics to Romaji (Latin characters)</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="romaji-lyrics-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Cover Art Size</span>
-                                        <span class="description">Size for downloaded/embedded cover art</span>
-                                    </div>
-                                    <input
-                                        type="text"
-                                        id="cover-art-size-setting"
-                                        class="template-input"
-                                        style="width: 120px; text-align: right"
-                                        placeholder="1280x1280"
-                                    />
-                                </div>
+                                <h3 class="settings-group-title">File Naming</h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Filename Template</span>
                                         <span class="description"
-                                            >Customize download filenames. Available: {discNumber}, {trackNumber},
-                                            {artist}, {title}, {album}</span
+                                            >{discNumber}, {trackNumber}, {artist}, {title}, {album}</span
                                         >
                                     </div>
                                     <input
@@ -5631,8 +5131,8 @@
                                     <div class="info">
                                         <span class="label">Folder Template</span>
                                         <span class="description"
-                                            >Customize album folder names. Use <code>/</code> for nested folders.
-                                            Available: {albumTitle}, {albumArtist}, {year}</span
+                                            >{albumTitle}, {albumArtist}, {year}; use <code>/</code> for
+                                            subfolders</span
                                         >
                                     </div>
                                     <input
@@ -5642,13 +5142,60 @@
                                         placeholder="{albumTitle} - {albumArtist} - monochrome.tf"
                                     />
                                 </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Separate Discs</span>
+                                        <span class="description">Put multi-disc releases in Disc folders</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="separate-discs-zip-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
                             </div>
 
                             <div class="settings-group">
+                                <h3 class="settings-group-title">Metadata &amp; Extras</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Write Artists Separately</span>
+                                        <span class="description"
+                                            >Write each artist as its own tag (needs player support)</span
+                                        >
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="write-artists-separately-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Download Lyrics</span>
+                                        <span class="description">Include .lrc files</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="download-lyrics-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Include Cover File</span>
+                                        <span class="description">Include cover.jpg</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="include-cover-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Playlist Files</h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Generate M3U</span>
-                                        <span class="description">Include M3U playlist files in downloads</span>
+                                        <span class="description">Include an M3U playlist</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="generate-m3u-toggle" checked />
@@ -5658,9 +5205,7 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Generate M3U8</span>
-                                        <span class="description"
-                                            >Include extended M3U8 playlist files in downloads</span
-                                        >
+                                        <span class="description">Include an extended M3U8 playlist</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="generate-m3u8-toggle" />
@@ -5670,9 +5215,7 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Generate CUE</span>
-                                        <span class="description"
-                                            >Include CUE sheets for gapless playback in downloads</span
-                                        >
+                                        <span class="description">Include a CUE sheet</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="generate-cue-toggle" />
@@ -5682,9 +5225,7 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Generate NFO</span>
-                                        <span class="description"
-                                            >Include NFO files for media center compatibility</span
-                                        >
+                                        <span class="description">Include an NFO file for media centers</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="generate-nfo-toggle" />
@@ -5694,16 +5235,13 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Generate JSON</span>
-                                        <span class="description">Include JSON files with rich metadata</span>
+                                        <span class="description">Include a JSON file with full metadata</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="generate-json-toggle" />
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                            </div>
-
-                            <div class="settings-group">
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Relative Paths</span>
@@ -5714,28 +5252,6 @@
                                         <span class="slider"></span>
                                     </label>
                                 </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Separate Discs</span>
-                                        <span class="description"
-                                            >Put tracks in Disc folders when a release has multiple discs</span
-                                        >
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="separate-discs-zip-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Include Cover File</span>
-                                        <span class="description">Include cover.jpg in downloads</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="include-cover-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -5743,12 +5259,33 @@
                     <div class="settings-tab-content" id="settings-tab-instances">
                         <div class="settings-list">
                             <div class="settings-group">
+                                <h3 class="settings-group-title">API Instances</h3>
+                                <div id="api-instance-manager">
+                                    <div class="setting-item">
+                                        <div class="info">
+                                            <span class="label">API Instances</span>
+                                            <span class="description">Manage and prioritize API instances</span>
+                                        </div>
+                                        <button id="refresh-speed-test-btn" class="btn-secondary">Refresh List</button>
+                                    </div>
+                                    <ul id="api-instance-list"></ul>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Advanced</h3>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label" style="color: #f59e0b">Dev Mode</span>
+                                        <span class="label">Custom Database &amp; Auth</span>
+                                        <span class="description">Use your own PocketBase and auth instances</span>
+                                    </div>
+                                    <button id="custom-db-btn" class="btn-secondary">Configure</button>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Dev Mode</span>
                                         <span class="description"
-                                            >Route all API requests through a local catalog API server. Requires a
-                                            compatible server running at the specified URL.</span
+                                            >Route all API requests through a local catalog API server</span
                                         >
                                     </div>
                                     <label class="toggle-switch">
@@ -5759,47 +5296,14 @@
                                 <div class="setting-item" id="dev-mode-url-setting" style="display: none">
                                     <div class="info">
                                         <span class="label">Dev Mode API URL</span>
-                                        <span class="description">The URL of your local catalog API instance</span>
+                                        <span class="description">URL of your local catalog API</span>
                                     </div>
                                     <input
                                         type="text"
                                         id="dev-mode-url-input"
                                         placeholder="http://127.0.0.1:8000"
-                                        style="
-                                            width: 220px;
-                                            padding: 0.35rem 0.5rem;
-                                            border: 1px solid var(--border);
-                                            border-radius: var(--radius-md);
-                                            background: var(--card);
-                                            color: var(--foreground);
-                                            font-size: 0.8rem;
-                                        "
+                                        class="template-input"
                                     />
-                                </div>
-                            </div>
-
-                            <div class="settings-group">
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">ADVANCED: Custom Database/Auth</span>
-                                        <span class="description">Configure custom PocketBase and Auth instances</span>
-                                    </div>
-                                    <button id="custom-db-btn" class="btn-secondary">Configure</button>
-                                </div>
-                            </div>
-
-                            <div class="settings-group">
-                                <div id="api-instance-manager">
-                                    <div class="setting-item">
-                                        <div class="info">
-                                            <span class="label">API Instances</span>
-                                            <span class="description">Manage and prioritize API instances.</span>
-                                        </div>
-                                        <button id="refresh-speed-test-btn" class="btn-secondary">
-                                            Refresh Instance List
-                                        </button>
-                                    </div>
-                                    <ul id="api-instance-list"></ul>
                                 </div>
                             </div>
                         </div>
@@ -5808,6 +5312,7 @@
                     <div class="settings-tab-content" id="settings-tab-system">
                         <div class="settings-list">
                             <div class="settings-group">
+                                <h3 class="settings-group-title">General</h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Keyboard Shortcuts</span>
@@ -5817,18 +5322,9 @@
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">Cache</span>
-                                        <span class="description" id="cache-info"
-                                            >Stores API responses to reduce requests</span
-                                        >
-                                    </div>
-                                    <button id="clear-cache-btn" class="btn-secondary">Clear Cache</button>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
                                         <span class="label">Auto-Update App</span>
                                         <span class="description"
-                                            >Automatically reload when a new version is available</span
+                                            >Reload automatically when a new version is available</span
                                         >
                                     </div>
                                     <label class="toggle-switch">
@@ -5851,37 +5347,15 @@
                             </div>
 
                             <div class="settings-group">
+                                <h3 class="settings-group-title">Data</h3>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">Reset Local Data</span>
-                                        <span class="description"
-                                            >Clear all local storage and cached data (does not affect cloud sync)</span
-                                        >
-                                    </div>
-                                    <button id="reset-local-data-btn" class="btn-secondary danger">Reset</button>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Clear Cloud Data</span>
-                                        <span class="description"
-                                            >Delete all your data from the cloud (cannot be undone)</span
-                                        >
-                                    </div>
-                                    <button id="auth-clear-cloud-btn" class="btn-secondary danger">
-                                        Clear Cloud Data
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="settings-group">
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Backup & Restore</span>
+                                        <span class="label">Library Backup</span>
                                         <span class="description"
                                             >Export or import your library and history as JSON</span
                                         >
                                     </div>
-                                    <div style="display: flex; gap: 0.5rem">
+                                    <div class="setting-control">
                                         <button id="export-library-btn" class="btn-secondary">Export</button>
                                         <button id="import-library-btn" class="btn-secondary">Import</button>
                                         <input
@@ -5894,10 +5368,10 @@
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
-                                        <span class="label">Export All Settings</span>
-                                        <span class="description">Export all app settings as JSON</span>
+                                        <span class="label">Settings Backup</span>
+                                        <span class="description">Export or import all app settings as JSON</span>
                                     </div>
-                                    <div style="display: flex; gap: 0.5rem">
+                                    <div class="setting-control">
                                         <button id="export-settings-btn" class="btn-secondary">Export</button>
                                         <button id="import-settings-btn" class="btn-secondary">Import</button>
                                         <input
@@ -5908,18 +5382,23 @@
                                         />
                                     </div>
                                 </div>
-                            </div>
-
-                            <div class="settings-group">
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Cache</span>
+                                        <span class="description" id="cache-info"
+                                            >Stores API responses to reduce requests</span
+                                        >
+                                    </div>
+                                    <button id="clear-cache-btn" class="btn-secondary">Clear Cache</button>
+                                </div>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Blocked Content</span>
                                         <span class="description"
-                                            >Manage artists, albums, and tracks you've blocked from
-                                            recommendations</span
+                                            >Artists, albums and tracks hidden from recommendations</span
                                         >
                                     </div>
-                                    <div style="display: flex; gap: 0.5rem">
+                                    <div class="setting-control">
                                         <button id="manage-blocked-btn" class="btn-secondary">Manage</button>
                                         <button
                                             id="clear-all-blocked-btn"
@@ -5981,6 +5460,30 @@
                                         </h4>
                                         <ul id="blocked-tracks-list" class="blocked-items-list"></ul>
                                     </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Danger Zone</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Reset Local Data</span>
+                                        <span class="description"
+                                            >Clear all local storage and cache (cloud sync is kept)</span
+                                        >
+                                    </div>
+                                    <button id="reset-local-data-btn" class="btn-secondary danger">Reset</button>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Clear Cloud Data</span>
+                                        <span class="description"
+                                            >Delete all your data from the cloud; cannot be undone</span
+                                        >
+                                    </div>
+                                    <button id="auth-clear-cloud-btn" class="btn-secondary danger">
+                                        Clear Cloud Data
+                                    </button>
                                 </div>
                             </div>
                             <p
@@ -6053,7 +5556,20 @@
                             </div>
                         </div>
                         <p style="text-align: center; color: grey">
-                            made with ‪‪❤︎‬ by
+                            made with
+                            <svg
+                                class="about-heart"
+                                width="13"
+                                height="13"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                aria-label="love"
+                            >
+                                <path
+                                    d="M12 21s-7.5-4.6-10-9.2C.4 8.6 2.2 4.5 6 4.5c2.2 0 3.6 1.2 4.5 2.5L12 8.6l1.5-1.6c.9-1.3 2.3-2.5 4.5-2.5 3.8 0 5.6 4.1 4 7.3C19.5 16.4 12 21 12 21z"
+                                />
+                            </svg>
+                            by
                             <a href="https://instagram.com/edideaur/" style="text-decoration: underline">Edideaur</a>.
                         </p>
                         <p style="text-align: center; color: grey">

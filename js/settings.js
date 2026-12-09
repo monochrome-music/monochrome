@@ -9,7 +9,6 @@ import {
     disableBlurEffectsSettings,
     dynamicColorSettings,
     cardSettings,
-    artistBannerSettings,
     waveformSettings,
     silenceRemovalSettings,
     crossfadeSettings,
@@ -37,14 +36,10 @@ import {
     pwaUpdateSettings,
     contentBlockingSettings,
     musicProviderSettings,
-    gaplessPlaybackSettings,
     analyticsSettings,
     modalSettings,
     binauralDspSettings,
     fullscreenCoverNoRoundSettings,
-    fullscreenCoverVanillaTiltSettings,
-    fullscreenCoverTiltDistanceSettings,
-    fullscreenCoverTiltSpeedSettings,
     devModeSettings,
     serverDisruptionSettings,
 } from './storage.js';
@@ -1271,14 +1266,6 @@ export async function initializeSettings(scrobbler, player, api, ui) {
         includeCoverToggle.checked = playlistSettings.shouldIncludeCover();
         includeCoverToggle.addEventListener('change', (e) => {
             playlistSettings.setIncludeCover(e.target.checked);
-        });
-    }
-
-    const gaplessPlaybackToggle = document.getElementById('gapless-playback-toggle');
-    if (gaplessPlaybackToggle) {
-        gaplessPlaybackToggle.checked = gaplessPlaybackSettings.isEnabled();
-        gaplessPlaybackToggle.addEventListener('change', (e) => {
-            gaplessPlaybackSettings.setEnabled(e.target.checked);
         });
     }
 
@@ -5844,15 +5831,6 @@ export async function initializeSettings(scrobbler, player, api, ui) {
         });
     }
 
-    // Artist Banners Toggle
-    const artistBannersToggle = document.getElementById('artist-banners-toggle');
-    if (artistBannersToggle) {
-        artistBannersToggle.checked = artistBannerSettings.isEnabled();
-        artistBannersToggle.addEventListener('change', (e) => {
-            artistBannerSettings.setEnabled(e.target.checked);
-        });
-    }
-
     // Compact Album Toggle
     const compactAlbumToggle = document.getElementById('compact-album-toggle');
     if (compactAlbumToggle) {
@@ -5927,36 +5905,6 @@ export async function initializeSettings(scrobbler, player, api, ui) {
         fullscreenCoverNoRoundToggle.checked = fullscreenCoverNoRoundSettings.isEnabled();
         fullscreenCoverNoRoundToggle.addEventListener('change', (e) => {
             fullscreenCoverNoRoundSettings.setEnabled(e.target.checked);
-            window.dispatchEvent(new CustomEvent('fullscreen-cover-settings-changed'));
-        });
-    }
-
-    // Fullscreen Cover Vanilla Tilt Toggle
-    const fullscreenCoverVanillaTiltToggle = document.getElementById('fullscreen-cover-vanilla-tilt-toggle');
-    if (fullscreenCoverVanillaTiltToggle) {
-        fullscreenCoverVanillaTiltToggle.checked = fullscreenCoverVanillaTiltSettings.isEnabled();
-        fullscreenCoverVanillaTiltToggle.addEventListener('change', (e) => {
-            fullscreenCoverVanillaTiltSettings.setEnabled(e.target.checked);
-            window.dispatchEvent(new CustomEvent('fullscreen-cover-settings-changed'));
-        });
-    }
-
-    // Fullscreen Cover Tilt Distance
-    const fullscreenCoverTiltDistanceSlider = document.getElementById('fullscreen-cover-tilt-distance');
-    if (fullscreenCoverTiltDistanceSlider) {
-        fullscreenCoverTiltDistanceSlider.value = fullscreenCoverTiltDistanceSettings.getValue();
-        fullscreenCoverTiltDistanceSlider.addEventListener('input', (e) => {
-            fullscreenCoverTiltDistanceSettings.setValue(parseInt(e.target.value));
-            window.dispatchEvent(new CustomEvent('fullscreen-cover-settings-changed'));
-        });
-    }
-
-    // Fullscreen Cover Tilt Speed
-    const fullscreenCoverTiltSpeedSlider = document.getElementById('fullscreen-cover-tilt-speed');
-    if (fullscreenCoverTiltSpeedSlider) {
-        fullscreenCoverTiltSpeedSlider.value = fullscreenCoverTiltSpeedSettings.getValue();
-        fullscreenCoverTiltSpeedSlider.addEventListener('input', (e) => {
-            fullscreenCoverTiltSpeedSettings.setValue(parseInt(e.target.value));
             window.dispatchEvent(new CustomEvent('fullscreen-cover-settings-changed'));
         });
     }
@@ -6060,6 +6008,7 @@ export async function initializeSettings(scrobbler, player, api, ui) {
     const visualizerModeSetting = document.getElementById('visualizer-mode-setting');
     const visualizerSmartIntensitySetting = document.getElementById('visualizer-smart-intensity-setting');
     const visualizerSensitivitySetting = document.getElementById('visualizer-sensitivity-setting');
+    const visualizerDimmingSetting = document.getElementById('visualizer-dimming-setting');
     const visualizerPresetSetting = document.getElementById('visualizer-preset-setting');
     const visualizerPresetSelect = document.getElementById('visualizer-preset-select');
 
@@ -6129,6 +6078,7 @@ export async function initializeSettings(scrobbler, player, api, ui) {
         if (visualizerModeSetting) visualizerModeSetting.style.display = display;
         if (visualizerSmartIntensitySetting) visualizerSmartIntensitySetting.style.display = display;
         if (visualizerSensitivitySetting) visualizerSensitivitySetting.style.display = display;
+        if (visualizerDimmingSetting) visualizerDimmingSetting.style.display = display;
         if (visualizerPresetSetting) visualizerPresetSetting.style.display = display;
 
         // Also update Butterchurn specific visibility

@@ -22,7 +22,7 @@ import {
     SVG_HEART_FILLED,
     SVG_SQUARE_PEN,
     SVG_TRASH,
-    SVG_EQUAL,
+    SVG_GRIP,
 } from './icons.js';
 import { hapticSuccess } from './haptics.js';
 import { getLocalFilesSupportInfo } from './platform-detection.js';
@@ -290,7 +290,7 @@ export function initializeUIInteractions(player, api, ui) {
         return `
         <div class="queue-track-item ${isPlaying ? 'playing' : ''} ${isBlocked ? 'blocked' : ''}" data-queue-index="${index}" data-track-id="${track.id}" ${blockedTitle}>
             <div class="drag-handle">
-                ${SVG_EQUAL(16)}
+                ${SVG_GRIP(16)}
             </div>
             <div class="track-item-info">
                 <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}"

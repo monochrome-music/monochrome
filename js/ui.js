@@ -1434,12 +1434,24 @@ export class UIRenderer {
         const canRenderLyrics = Boolean(
             lyricsManager && activeElement && lyricsPane && lyricsContent && track.type !== 'video'
         );
+        const lyricsToken = (this.fullscreenLyricsToken = {});
         if (canRenderLyrics) {
-            if (lyricsToggleBtn) lyricsToggleBtn.style.removeProperty('display');
-            overlay.classList.remove('lyrics-unavailable');
             clearFullscreenLyricsSync(lyricsContent);
-            await renderLyricsInFullscreen(track, activeElement, lyricsManager, lyricsContent);
+            void new Promise((resolve) => setTimeout(resolve, isAlreadyOpen ? 0 : 460))
+                .then(() =>
+                    this.fullscreenLyricsToken === lyricsToken
+                        ? renderLyricsInFullscreen(track, activeElement, lyricsManager, lyricsContent)
+                        : undefined
+                )
+                .then((amLyrics) => {
+                    if (this.fullscreenLyricsToken !== lyricsToken) return;
+                    this.watchFullscreenLyricsAvailability(amLyrics, overlay);
+                    if (!amLyrics) overlay.classList.add('lyrics-unavailable');
+                    this.updateFullscreenLyricsVisibility(overlay);
+                })
+                .catch(() => {});
         } else {
+            this.watchFullscreenLyricsAvailability(null, overlay);
             if (lyricsToggleBtn) lyricsToggleBtn.style.display = 'none';
             overlay.classList.add('lyrics-unavailable');
             if (lyricsContent) {
@@ -1488,6 +1500,40 @@ export class UIRenderer {
         this.setupFullscreenDismissHandle(overlay);
         this.setupFullscreenLyricsToggle(overlay);
         await this.refreshFullscreenVisualizerState(activeElement);
+    }
+
+    watchFullscreenLyricsAvailability(amLyrics, overlay) {
+        this.fullscreenLyricsObserver?.disconnect();
+        this.fullscreenLyricsObserver = null;
+        clearTimeout(this.fullscreenLyricsEmptyTimer);
+        if (!amLyrics || !overlay) return;
+
+        const setUnavailable = (unavailable) => {
+            if (overlay.classList.contains('lyrics-unavailable') === unavailable) return;
+            overlay.classList.toggle('lyrics-unavailable', unavailable);
+            this.updateFullscreenLyricsVisibility(overlay);
+        };
+
+        const check = () => {
+            if (!amLyrics.isConnected) {
+                this.fullscreenLyricsObserver?.disconnect();
+                clearTimeout(this.fullscreenLyricsEmptyTimer);
+                return;
+            }
+            const empty = !amLyrics.isLoading && !(amLyrics.lyrics?.length > 0);
+            clearTimeout(this.fullscreenLyricsEmptyTimer);
+            if (empty) {
+                this.fullscreenLyricsEmptyTimer = setTimeout(() => setUnavailable(true), 450);
+            } else if (!amLyrics.isLoading) {
+                setUnavailable(false);
+            }
+        };
+
+        if (amLyrics.shadowRoot) {
+            this.fullscreenLyricsObserver = new MutationObserver(check);
+            this.fullscreenLyricsObserver.observe(amLyrics.shadowRoot, { childList: true, subtree: true });
+        }
+        Promise.resolve(amLyrics.updateComplete).then(check, check);
     }
 
     updateFullscreenLyricsVisibility(overlay = document.getElementById('fullscreen-cover-overlay')) {
@@ -1549,7 +1595,11 @@ export class UIRenderer {
 
         if (animate) {
             await new Promise((resolve) => {
+                let done = false;
                 const finish = () => {
+                    if (done) return;
+                    done = true;
+                    overlay.removeEventListener('animationend', handleTransitionEnd);
                     overlay.removeEventListener('transitionend', handleTransitionEnd);
                     overlay.classList.remove('fullscreen-dragging', 'fullscreen-dismissing');
                     overlay.style.removeProperty('--fullscreen-drag-offset');
@@ -1558,13 +1608,14 @@ export class UIRenderer {
                 };
 
                 const handleTransitionEnd = (event) => {
-                    if (event.target !== overlay.querySelector('.fullscreen-cover-content')) return;
+                    if (event.target !== overlay) return;
                     finish();
                 };
 
+                overlay.addEventListener('animationend', handleTransitionEnd);
                 overlay.addEventListener('transitionend', handleTransitionEnd);
                 overlay.classList.add('fullscreen-dismissing');
-                window.setTimeout(finish, 280);
+                window.setTimeout(finish, 360);
             });
         }
 
@@ -1579,6 +1630,7 @@ export class UIRenderer {
         const overlay = document.getElementById('fullscreen-cover-overlay');
         const coverImage = document.getElementById('fullscreen-cover-image');
         const lyricsContent = document.getElementById('fullscreen-lyrics-content');
+        this.fullscreenLyricsToken = null;
         if (coverImage && coverImage.vanillaTilt) {
             coverImage.vanillaTilt.destroy();
         }

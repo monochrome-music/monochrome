@@ -535,6 +535,7 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
     };
 
     const failStream = (element, reason) => {
+        if (player.recoverMidPlay(element, reason)) return;
         const failed = player.currentStreamInfo;
         const key = failed?.pickId || element.currentSrc || element.src || player.currentTrack?.id;
         if (failStream.lastKey === key) return;
@@ -549,8 +550,6 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
     const STALL_TIMEOUT_MS = 12000;
 
     const setupMediaListeners = (element) => {
-        // Browsers often just sit in "loading" forever when a stream connection dies, without
-        // ever firing 'error'. If playback makes no progress for a while, treat it as failed.
         let stallTimer = null;
         const clearStall = () => {
             clearTimeout(stallTimer);
@@ -777,8 +776,6 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
             player.isLoadingTrack = false;
             playPauseBtn.innerHTML = SVG_PLAY(20);
 
-            // A dropped stream (network error) or a broken response (format error) leaves the
-            // player stuck at 0:00. Re-request the track, resuming where it was.
             if (player.currentTrack && error && (error.code === 2 || error.code === 4)) {
                 retryStream(element, 'Stream failed');
             }
@@ -1366,12 +1363,11 @@ export async function showAddToPlaylistModal(track) {
             const coverUrlInput = document.getElementById('playlist-cover-input');
             const coverToggleUrlBtn = document.getElementById('playlist-cover-toggle-url-btn');
             if (coverUploadBtn) {
-                coverUploadBtn.style.flex = '1';
                 coverUploadBtn.style.display = 'flex';
             }
             if (coverUrlInput) coverUrlInput.style.display = 'none';
             if (coverToggleUrlBtn) {
-                coverToggleUrlBtn.textContent = 'or URL';
+                coverToggleUrlBtn.textContent = 'Paste URL';
                 coverToggleUrlBtn.title = 'Switch to URL input';
             }
 
@@ -1874,12 +1870,11 @@ export async function handleTrackAction(
                 const coverUrlInput = document.getElementById('playlist-cover-input');
                 const coverToggleUrlBtn = document.getElementById('playlist-cover-toggle-url-btn');
                 if (coverUploadBtn) {
-                    coverUploadBtn.style.flex = '1';
                     coverUploadBtn.style.display = 'flex';
                 }
                 if (coverUrlInput) coverUrlInput.style.display = 'none';
                 if (coverToggleUrlBtn) {
-                    coverToggleUrlBtn.textContent = 'or URL';
+                    coverToggleUrlBtn.textContent = 'Paste URL';
                     coverToggleUrlBtn.title = 'Switch to URL input';
                 }
 

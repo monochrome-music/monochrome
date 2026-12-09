@@ -1416,9 +1416,36 @@ export class Player {
             .forEach((el) => el.classList.toggle('is-loading', isLoading));
     }
 
-    // Tell the user why a track won't play, naming the source when one was picked.
+    recoverMidPlay(element, reason) {
+        const track = this.currentTrack;
+        if (!track || track.isLocal) return false;
+        const pos = element?.currentTime || 0;
+        let rec = this.midPlayRecovery;
+        if (!rec || rec.id !== track.id || Date.now() - rec.at > 60000) {
+            if (pos < 1) return false;
+            rec = this.midPlayRecovery = { id: track.id, count: 0, pos, at: Date.now() };
+        }
+        if (rec.count >= 3) {
+            this.midPlayRecovery = null;
+            return false;
+        }
+        rec.count++;
+        rec.at = Date.now();
+        if (pos >= 1) rec.pos = pos;
+        console.warn(`${reason}, retrying (${rec.count}/3)`);
+        this.isBuffering = false;
+        this.setBuffering(true);
+        const delay = 750 * 2 ** (rec.count - 1);
+        setTimeout(() => {
+            if (this.currentTrack?.id !== track.id || this.midPlayRecovery !== rec) return;
+            void this.playTrackFromQueue(rec.pos);
+        }, delay);
+        return true;
+    }
+
     reportUnavailable(track, error) {
         if (!track || track.isLocal) return;
+        if (this.midPlayRecovery?.id === track.id && this.recoverMidPlay(this.activeElement, 'Retry failed')) return;
         const now = Date.now();
         if (this.lastUnavailable?.id === track.id && now - this.lastUnavailable.at < 30000) return;
         this.lastUnavailable = { id: track.id, at: now };

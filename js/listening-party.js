@@ -150,7 +150,26 @@ export class ListeningPartyManager {
             await Modal.alert('Under Maintenance', this.maintenanceMessage);
             return;
         }
+        if (this.isCreating) return;
+        const btn = document.getElementById('create-party-btn');
+        const nameField = document.getElementById('party-name-input');
+        this.isCreating = true;
+        btn?.classList.add('is-loading');
+        btn?.setAttribute('aria-busy', 'true');
+        if (btn) btn.disabled = true;
+        if (nameField) nameField.disabled = true;
+        try {
+            await this._createParty();
+        } finally {
+            this.isCreating = false;
+            btn?.classList.remove('is-loading');
+            btn?.removeAttribute('aria-busy');
+            if (btn) btn.disabled = false;
+            if (nameField) nameField.disabled = false;
+        }
+    }
 
+    async _createParty() {
         const nameInput = document.getElementById('party-name-input');
         const user = authManager.user;
 
@@ -622,63 +641,68 @@ export class ListeningPartyManager {
         }
     }
 
+    _hostName() {
+        const hostMember = (this.members || []).find((m) => m.is_host);
+        const hostRecord = this.currentParty?.expand?.host;
+        return (
+            hostMember?.name?.trim() || hostRecord?.display_name?.trim() || hostRecord?.username?.trim() || 'Unknown'
+        );
+    }
+
     updatePartyHeader() {
         const titleEl = document.getElementById('party-title');
         const countEl = document.getElementById('party-member-count');
         const metaEl = document.getElementById('party-meta');
+        const count = (this.members || []).length;
 
         if (titleEl) titleEl.textContent = this.currentParty.name;
-        if (countEl) countEl.textContent = this.members.length;
-
+        if (countEl) countEl.textContent = count;
         if (metaEl) {
-            const hostMember = (this.members || []).find((m) => m.is_host);
-            const hostRecord = this.currentParty.expand?.host;
-            const hostName =
-                hostMember?.name?.trim() ||
-                hostRecord?.display_name?.trim() ||
-                hostRecord?.username?.trim() ||
-                'Unknown';
-            metaEl.textContent = `Host: ${hostName}`;
+            metaEl.textContent = `Hosted by ${this._hostName()} · ${count} listening`;
         }
 
         const track = this.currentParty.current_track;
         const display = document.getElementById('party-current-track-display');
-        if (display) {
-            if (track) {
-                const api = Player.instance.api;
-                const coverUrl = api.getCoverUrl(track.artwork || track.cover || track.album?.cover);
-                display.innerHTML = `
-                    <div class="party-now-playing">
-                        <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}" class="party-now-playing-cover" alt="">
-                        <div class="party-now-playing-info">
-                            <div class="party-now-playing-title">${escapeHtml(track.title || '')}</div>
-                            <div class="party-now-playing-artist">${escapeHtml(getTrackArtists(track) || '')}</div>
-                        </div>
-                        ${
-                            !this.currentParty.is_playing
-                                ? `<div class="party-now-playing-paused">${SVG_PAUSE(20)} Paused</div>`
-                                : ''
-                        }
-                    </div>
-                `;
-            } else {
-                display.innerHTML = `
-                    <div class="party-now-playing-empty">
-                        <div>Waiting for host to play music...</div>
-                    </div>
-                `;
-            }
+        const hero = document.getElementById('party-hero');
+        if (!display) return;
+        if (!track) {
+            hero?.style.removeProperty('--party-cover');
+            hero?.classList.remove('has-cover');
+            display.innerHTML = `<div class="party-np party-np-empty"><div class="party-np-cover"></div><div class="party-np-info"><div class="party-np-title">Nothing playing</div><div class="party-np-artist">${this.isHost ? 'Play something to start the party' : 'Waiting for the host to play something'}</div></div></div>`;
+            return;
         }
+        const coverUrl = Player.instance.api.getCoverUrl(track.artwork || track.cover || track.album?.cover);
+        if (hero) {
+            hero.style.setProperty('--party-cover', `url("${String(coverUrl).replace(/["\\\n]/g, '')}")`);
+            hero.classList.add('has-cover');
+        }
+        const playing = Boolean(this.currentParty.is_playing);
+        display.innerHTML = `
+            <div class="party-np${playing ? ' is-playing' : ''}">
+                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${escapeHtml(coverUrl)}" class="party-np-cover" alt="">
+                <div class="party-np-info">
+                    <div class="party-np-label">${playing ? '<span class="party-eq" aria-hidden="true"><i></i><i></i><i></i></span>Now playing' : `${SVG_PAUSE(12)} Paused`}</div>
+                    <div class="party-np-title">${escapeHtml(track.title || '')}</div>
+                    <div class="party-np-artist">${escapeHtml(getTrackArtists(track) || '')}</div>
+                </div>
+            </div>
+        `;
     }
 
     renderMembers() {
         const list = document.getElementById('party-members-list');
         if (!list) return;
-        list.innerHTML = this.members
-            .map(
-                (m) =>
-                    `<div class="member-item" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: var(--background-secondary); border-radius: var(--radius); border: 1px solid var(--border)"><img crossorigin="anonymous" referrerpolicy="no-referrer" src="${m.avatar_url}" style="width: 40px; height: 40px; border-radius: 50%; background: var(--background-modifier-accent)"><div style="flex: 1; overflow: hidden"><div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">${m.name}</div>${m.is_host ? '<div style="color: var(--primary); font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">Host</div>' : '<div style="color: var(--muted-foreground); font-size: 0.7rem">Listening</div>'}</div></div>`
-            )
+        const members = [...(this.members || [])].sort((a, b) => Number(!!b.is_host) - Number(!!a.is_host));
+        list.innerHTML = members
+            .map((m) => {
+                const name = escapeHtml(m.name || 'Guest');
+                const tag = m.is_host
+                    ? '<span class="party-tag">Host</span>'
+                    : m.id === this.memberId
+                      ? '<span class="party-tag muted">You</span>'
+                      : '';
+                return `<div class="party-member"><img crossorigin="anonymous" referrerpolicy="no-referrer" src="${escapeHtml(m.avatar_url || '')}" alt="" class="party-avatar"><span class="party-member-name">${name}</span>${tag}</div>`;
+            })
             .join('');
     }
 
@@ -686,23 +710,25 @@ export class ListeningPartyManager {
         const list = document.getElementById('party-requests-list');
         if (!list) return;
         if (this.requests.length === 0) {
-            list.innerHTML = `<div style="padding: 2rem; text-align: center; color: var(--muted-foreground); font-size: 0.9rem">No requests yet. Right-click a song to request!</div>`;
+            list.innerHTML = `<div class="party-empty">No requests yet. Right-click a song and choose Request.</div>`;
             return;
         }
 
+        const api = Player.instance.api;
         list.innerHTML = this.requests
             .map((r) => {
                 try {
-                    const api = Player.instance.api;
-                    const artists = getTrackArtists(r.track);
-                    const coverUrl = api.getCoverUrl(r.track.artwork || r.track.cover || r.track.album?.cover);
-                    return `<div class="track-item" style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; border-bottom: 1px solid var(--border)">
-                    <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}" style="width: 48px; height: 48px; border-radius: 4px; object-fit: cover; flex-shrink: 0;">
-                    <div class="track-info" style="flex: 1; min-width: 0;">
-                        <div class="track-title" style="font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${r.track.title || 'Unknown Title'}</div>
-                        <div class="track-artist" style="font-size: 0.8rem; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${artists} • Requested By ${r.requested_by || 'Member'}</div>
+                    const artists = escapeHtml(getTrackArtists(r.track) || '');
+                    const coverUrl = escapeHtml(
+                        api.getCoverUrl(r.track.artwork || r.track.cover || r.track.album?.cover)
+                    );
+                    return `<div class="party-request">
+                    <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}" alt="" class="party-request-cover">
+                    <div class="party-request-info">
+                        <div class="party-request-title">${escapeHtml(r.track.title || 'Unknown title')}</div>
+                        <div class="party-request-sub">${artists} · ${escapeHtml(r.requested_by || 'Member')}</div>
                     </div>
-                    ${this.isHost ? `<button class="btn-primary btn-sm add-request-btn" data-req-id="${r.id}" style="padding: 0.4rem 1rem; font-size: 0.8rem; flex-shrink: 0; white-space: nowrap;">Add to Queue</button>` : ''}
+                    ${this.isHost ? `<button class="party-action add-request-btn" data-req-id="${escapeHtml(String(r.id))}">Queue</button>` : ''}
                 </div>`;
                 } catch (_e) {
                     return '';
@@ -714,7 +740,7 @@ export class ListeningPartyManager {
             list.querySelectorAll('.add-request-btn').forEach((btn) =>
                 btn.addEventListener('click', async (e) => {
                     const reqId = e.currentTarget.dataset.reqId;
-                    const req = this.requests.find((r) => r.id === reqId);
+                    const req = this.requests.find((r) => String(r.id) === reqId);
                     if (req) {
                         Player.instance.addToQueue(req.track);
                         showNotification(`Added "${req.track.title}" to queue`);
@@ -753,14 +779,21 @@ export class ListeningPartyManager {
             return `<a href="${url}" target="_blank" class="chat-link" style="color: var(--primary); text-decoration: underline;">${url}</a>`;
         });
 
-        div.innerHTML = `
-            <div style="font-weight: 600; font-size: 0.75rem; color: var(--primary); margin-bottom: 2px">${escapeHtml(msg.sender_name)}</div>
-            <div style="background: var(--background-modifier-accent); padding: 0.6rem 0.8rem; border-radius: 0.75rem; display: inline-block; max-width: 100%; word-break: break-word; font-size: 0.9rem; line-height: 1.4">
-                ${content}
-            </div>
-        `;
+        const senderKey = msg.member_id ?? msg.sender_id ?? msg.sender_name;
+        const me = (this.members || []).find((m) => m.id === this.memberId);
+        const mine =
+            (msg.member_id ?? msg.sender_id) != null
+                ? (msg.member_id ?? msg.sender_id) === this.memberId
+                : Boolean(me?.name) && msg.sender_name === me.name;
+        const last = container.lastElementChild;
+        const grouped = last?.dataset.sender === String(senderKey);
+        div.dataset.sender = String(senderKey);
+        div.classList.toggle('mine', mine);
+        div.classList.toggle('grouped', grouped);
+        div.innerHTML = `${grouped || mine ? '' : `<div class="chat-msg-name">${escapeHtml(msg.sender_name || 'Guest')}</div>`}<div class="chat-msg-bubble">${content}</div>`;
+        const nearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 80;
         container.appendChild(div);
-        container.scrollTop = container.scrollHeight;
+        if (nearBottom || mine) container.scrollTop = container.scrollHeight;
     }
 
     async sendChatMessage() {

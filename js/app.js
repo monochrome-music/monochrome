@@ -12,6 +12,7 @@ import {
     fullscreenCoverClickSettings,
     downloadQualitySettings,
     sidebarSettings,
+    sidebarSectionSettings,
     pwaUpdateSettings,
     modalSettings,
     keyboardShortcuts,
@@ -147,7 +148,7 @@ async function fetchcontributors() {
         data.forEach((user) => {
             const userDIV = document.createElement('div');
             userDIV.innerHTML = `
-            <a href="${user.html_url}" target="_blank">
+            <a href="https://github.com/${encodeURIComponent(user.login)}" target="_blank" rel="noopener">
             <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${user.avatar_url}&s=50" alt="${user.login}" width="50" height="50" style="border-radius: 50%;" loading="lazy">
             <span>${user.login}</span>
             <span class="contrib">Contributions: ${user.contributions}</span>
@@ -275,7 +276,7 @@ function initializeKeyboardShortcuts(player, _audioPlayer) {
 
 async function closeFullscreenOverlay() {
     if (UIRenderer.instance?.dismissFullscreenCover) {
-        await UIRenderer.instance.dismissFullscreenCover({ animate: false });
+        await UIRenderer.instance.dismissFullscreenCover();
         return;
     }
 
@@ -535,6 +536,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const scrobbler = new MultiScrobbler();
     window.monochromeScrobbler = scrobbler;
 
+    try {
+        sidebarSectionSettings.applySidebarVisibility();
+    } catch {}
     const lyricsManager = await LyricsManager.initialize(MusicAPI.instance);
     UIRenderer.instance.lyricsManager = lyricsManager;
 
@@ -719,10 +723,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Update tab styles
             document.querySelectorAll('.import-tab').forEach((t) => {
                 t.classList.remove('active');
-                t.style.opacity = '0.7';
             });
             tab.classList.add('active');
-            tab.style.opacity = '1';
 
             // Show/hide panels
             document.getElementById('csv-import-panel').style.display = importType === 'csv' ? 'block' : 'none';
@@ -750,11 +752,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         spotifyBtn.addEventListener('click', () => {
             spotifyBtn.classList.remove('btn-secondary');
             spotifyBtn.classList.add('btn-primary');
-            spotifyBtn.style.opacity = '1';
 
             appleBtn.classList.remove('btn-primary');
             appleBtn.classList.add('btn-secondary');
-            appleBtn.style.opacity = '0.7';
 
             spotifyGuide.style.display = 'block';
             appleGuide.style.display = 'none';
@@ -764,11 +764,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         appleBtn.addEventListener('click', () => {
             appleBtn.classList.remove('btn-secondary');
             appleBtn.classList.add('btn-primary');
-            appleBtn.style.opacity = '1';
 
             spotifyBtn.classList.remove('btn-primary');
             spotifyBtn.classList.add('btn-secondary');
-            spotifyBtn.style.opacity = '0.7';
 
             appleGuide.style.display = 'block';
             spotifyGuide.style.display = 'none';
@@ -784,10 +782,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     const coverUploadStatus = document.getElementById('playlist-cover-upload-status');
     const coverUploadText = document.getElementById('playlist-cover-upload-text');
 
-    let useUrlInput = false;
+    const coverPreview = document.getElementById('playlist-cover-preview');
+    const refreshCoverPreview = () => {
+        if (!coverPreview || !coverUrlInput) return;
+        const url = coverUrlInput.value.trim();
+        if (url) {
+            coverPreview.src = url;
+        } else {
+            coverPreview.removeAttribute('src');
+        }
+        coverUploadBtn?.classList.toggle('has-cover', !!url);
+    };
+    coverPreview?.addEventListener('error', () => {
+        coverPreview.removeAttribute('src');
+        coverUploadBtn?.classList.remove('has-cover');
+    });
+    coverUrlInput?.addEventListener('input', refreshCoverPreview);
+    const playlistModalEl = document.getElementById('playlist-modal');
+    if (playlistModalEl) {
+        new MutationObserver(() => {
+            if (playlistModalEl.classList.contains('active')) refreshCoverPreview();
+        }).observe(playlistModalEl, { attributes: true, attributeFilter: ['class'] });
+    }
 
     coverUploadBtn?.addEventListener('click', () => {
-        if (useUrlInput) return;
         coverFileInput?.click();
     });
 
@@ -809,6 +827,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         try {
             const publicUrl = await uploadCoverImage(file);
             coverUrlInput.value = publicUrl;
+            refreshCoverPreview();
             coverUploadText.textContent = 'Done!';
             coverUploadText.style.color = 'var(--success)';
 
@@ -825,20 +844,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     coverToggleUrlBtn?.addEventListener('click', () => {
-        useUrlInput = !useUrlInput;
-        if (useUrlInput) {
-            coverUploadBtn.style.flex = '0 0 auto';
-            coverUploadBtn.style.display = 'none';
-            coverUrlInput.style.display = 'block';
-            coverToggleUrlBtn.textContent = 'Upload';
-            coverToggleUrlBtn.title = 'Switch to file upload';
-        } else {
-            coverUploadBtn.style.flex = '1';
-            coverUploadBtn.style.display = 'flex';
-            coverUrlInput.style.display = 'none';
-            coverToggleUrlBtn.textContent = 'or URL';
-            coverToggleUrlBtn.title = 'Switch to URL input';
-        }
+        const show = coverUrlInput.style.display === 'none';
+        coverUrlInput.style.display = show ? 'block' : 'none';
+        coverToggleUrlBtn.textContent = show ? 'Hide URL' : 'Paste URL';
+        coverToggleUrlBtn.title = show ? 'Hide URL input' : 'Use an image URL';
+        if (show) coverUrlInput.focus();
     });
 
     document.getElementById('nav-back')?.addEventListener('click', () => {
@@ -1164,13 +1174,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             const coverUploadStatus = document.getElementById('playlist-cover-upload-status');
             const coverToggleUrlBtn = document.getElementById('playlist-cover-toggle-url-btn');
             if (coverUploadBtn) {
-                coverUploadBtn.style.flex = '1';
                 coverUploadBtn.style.display = 'flex';
             }
             if (coverUrlInput) coverUrlInput.style.display = 'none';
             if (coverUploadStatus) coverUploadStatus.style.display = 'none';
             if (coverToggleUrlBtn) {
-                coverToggleUrlBtn.textContent = 'or URL';
+                coverToggleUrlBtn.textContent = 'Paste URL';
                 coverToggleUrlBtn.title = 'Switch to URL input';
             }
 
@@ -1729,20 +1738,19 @@ document.addEventListener('DOMContentLoaded', async () => {
                     const coverUrlInput = document.getElementById('playlist-cover-input');
                     const coverToggleUrlBtn = document.getElementById('playlist-cover-toggle-url-btn');
                     if (playlist.cover) {
-                        if (coverUploadBtn) coverUploadBtn.style.display = 'none';
+                        if (coverUploadBtn) coverUploadBtn.style.display = 'flex';
                         if (coverUrlInput) coverUrlInput.style.display = 'block';
                         if (coverToggleUrlBtn) {
-                            coverToggleUrlBtn.textContent = 'Upload';
+                            coverToggleUrlBtn.textContent = 'Hide URL';
                             coverToggleUrlBtn.title = 'Switch to file upload';
                         }
                     } else {
                         if (coverUploadBtn) {
-                            coverUploadBtn.style.flex = '1';
                             coverUploadBtn.style.display = 'flex';
                         }
                         if (coverUrlInput) coverUrlInput.style.display = 'none';
                         if (coverToggleUrlBtn) {
-                            coverToggleUrlBtn.textContent = 'or URL';
+                            coverToggleUrlBtn.textContent = 'Paste URL';
                             coverToggleUrlBtn.title = 'Switch to URL input';
                         }
                     }
@@ -1808,20 +1816,19 @@ document.addEventListener('DOMContentLoaded', async () => {
                         const coverUrlInput = document.getElementById('playlist-cover-input');
                         const coverToggleUrlBtn = document.getElementById('playlist-cover-toggle-url-btn');
                         if (playlist.cover) {
-                            if (coverUploadBtn) coverUploadBtn.style.display = 'none';
+                            if (coverUploadBtn) coverUploadBtn.style.display = 'flex';
                             if (coverUrlInput) coverUrlInput.style.display = 'block';
                             if (coverToggleUrlBtn) {
-                                coverToggleUrlBtn.textContent = 'Upload';
+                                coverToggleUrlBtn.textContent = 'Hide URL';
                                 coverToggleUrlBtn.title = 'Switch to file upload';
                             }
                         } else {
                             if (coverUploadBtn) {
-                                coverUploadBtn.style.flex = '1';
                                 coverUploadBtn.style.display = 'flex';
                             }
                             if (coverUrlInput) coverUrlInput.style.display = 'none';
                             if (coverToggleUrlBtn) {
-                                coverToggleUrlBtn.textContent = 'or URL';
+                                coverToggleUrlBtn.textContent = 'Paste URL';
                                 coverToggleUrlBtn.title = 'Switch to URL input';
                             }
                         }
@@ -2409,7 +2416,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const isFullscreenOpen = overlay && getComputedStyle(overlay).display === 'flex';
 
         if (isFullscreenOpen && window.location.hash !== '#fullscreen') {
-            UIRenderer.instance.closeFullscreenCover();
+            void UIRenderer.instance.dismissFullscreenCover();
         }
 
         if (event && event.state && event.state.exitTrap) {

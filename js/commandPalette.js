@@ -628,7 +628,7 @@ class CommandPalette {
                 icon: 'upload',
                 label: 'Export Data',
                 keywords: ['export', 'backup', 'data', 'save'],
-                action: () => this.navigateToSetting({ tab: 'system', id: 'export-data-btn' }),
+                action: () => this.navigateToSetting({ tab: 'system', id: 'export-library-btn' }),
             },
             {
                 id: 'sys-search-setting',
