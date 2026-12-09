@@ -1782,7 +1782,7 @@ export class LosslessAPI {
         const metadataTrack = id ? await this.getTrackMetadata(id).catch(() => null) : null;
         const track = metadataTrack
             ? this.prepareTrack({ ...(inputTrack || {}), ...metadataTrack })
-            : inputTrack?.isrc
+            : inputTrack?.isrc || inputTrack?.title
               ? inputTrack
               : await this.getTrackMetadata(id);
         const isVideo = track?.type?.toLowerCase().includes('video');
