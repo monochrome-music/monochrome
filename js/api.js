@@ -1,5 +1,5 @@
 //js/api.js
-import { pickStream, resolveCatalogId } from './source-picker.js';
+import { pickStream, reportPlayback, resolveCatalogId } from './source-picker.js';
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 import {
     RATE_LIMIT_ERROR_MESSAGE,
@@ -1852,15 +1852,25 @@ export class LosslessAPI {
         let externalMimeType = null;
         let externalMediaMimeType = null;
         let externalSourceUrl = null;
+        let pick = null;
 
         if (isVideo) {
             lookup = await this.getVideo(id);
         } else {
             let streamResult = null;
             try {
-                streamResult = await tracksStreamerAPI.resolveTrackStream(id, cleanQuality, { track });
+                const cid = await resolveCatalogId(id, track, tracksStreamerAPI, cleanQuality);
+                if (cid) streamResult = await pickStream(cid, cleanQuality, { track });
             } catch (error) {
-                console.debug('tracks.monochrome.st lookup failed during download enrichment:', error);
+                console.debug('source picker failed during download enrichment:', error);
+            }
+
+            if (!streamResult?.url) {
+                try {
+                    streamResult = await tracksStreamerAPI.resolveTrackStream(id, cleanQuality, { track });
+                } catch (error) {
+                    console.debug('tracks.monochrome.st lookup failed during download enrichment:', error);
+                }
             }
 
             if (!streamResult?.url) {
@@ -1869,6 +1879,7 @@ export class LosslessAPI {
             }
 
             if (streamResult?.url) {
+                if (streamResult.pickId) pick = streamResult;
                 externalStreamUrl = streamResult.url;
                 externalRgInfo = streamResult.rgInfo;
                 externalStreamType = streamResult.playbackType || 'direct';
@@ -1944,6 +1955,7 @@ export class LosslessAPI {
 
         const finalEnriched = new EnrichedTrack(enrichedTrack);
         const result = { lookup, enrichedTrack: finalEnriched, isVideo, downloadQuality: cleanQuality };
+        if (pick) result.pick = pick;
         if (externalStreamUrl) {
             result.externalStreamUrl = externalStreamUrl;
             result.externalStreamType = externalStreamType;
@@ -2071,14 +2083,28 @@ export class LosslessAPI {
                     }
                 }
 
-                const response = await fetch(getProxyUrl(streamUrl), {
-                    cache: 'no-store',
-                    signal: options.signal,
-                });
-
-                if (!response.ok) {
-                    throw new Error(`Fetch failed: ${response.status}`);
+                let pick = enriched.pick || null;
+                let response;
+                for (let attempt = 0; ; attempt++) {
+                    try {
+                        response = await fetch(getProxyUrl(streamUrl), {
+                            cache: 'no-store',
+                            signal: options.signal,
+                        });
+                        if (response.ok) break;
+                        if (!pick || attempt >= 2) throw new Error(`Fetch failed: ${response.status}`);
+                    } catch (err) {
+                        if (err?.name === 'AbortError' || !pick || attempt >= 2) throw err;
+                    }
+                    reportPlayback(pick, false);
+                    pick = await pickStream(pick.pickId, downloadQuality, {
+                        track: enrichedTrack,
+                        exclude: [...pick.excluded, pick.source],
+                    });
+                    if (!pick?.url) throw new Error('No source has this track');
+                    streamUrl = pick.url;
                 }
+                if (pick) reportPlayback(pick, true);
 
                 const contentLengthHeader = response.headers.get('Content-Length');
                 const totalBytes = resolveDownloadTotalBytes(contentLengthHeader, headContentLength);
