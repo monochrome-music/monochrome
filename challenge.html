@@ -19,7 +19,14 @@
             const PARENTS = ['tauri://localhost', 'http://tauri.localhost', 'https://tauri.localhost'];
             const send = (msg) => {
                 if (window.parent === window) return;
-                for (const o of PARENTS) window.parent.postMessage({ type: 'monochrome-challenge', ...msg }, o);
+                const data = { type: 'monochrome-challenge', ...msg };
+                const embedder = location.ancestorOrigins?.[0];
+                if (embedder && PARENTS.includes(embedder)) return window.parent.postMessage(data, '*');
+                for (const o of PARENTS) {
+                    try {
+                        window.parent.postMessage(data, o);
+                    } catch {}
+                }
             };
             window.onTurnstile = () => {
                 const id = turnstile.render('#w', {
