@@ -1737,95 +1737,73 @@
                         <div id="home-content" style="display: none">
                             <section class="content-section">
                                 <div class="section-header-row">
-                                    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
-                                        <h2 class="section-title">Recommended Songs</h2>
+                                    <h2 class="section-title">Recommended Songs</h2>
+                                    <div class="section-actions">
                                         <button
-                                            class="btn-primary"
+                                            class="btn-secondary section-action-btn"
                                             id="home-start-infinite-radio-btn"
                                             title="Start Infinite Radio"
-                                            style="
-                                                display: flex;
-                                                align-items: center;
-                                                gap: 8px;
-                                                padding: 6px 12px;
-                                                font-size: 0.85rem;
-                                            "
                                         >
                                             <use svg="!lucide/radio.svg" size="16" />
-                                            Start Infinite Radio
+                                            <span>Infinite Radio</span>
+                                        </button>
+                                        <button
+                                            class="btn-secondary icon-btn"
+                                            id="refresh-songs-btn"
+                                            title="Refresh"
+                                            aria-label="Refresh"
+                                        >
+                                            <use svg="!lucide/rotate-cw.svg" size="16" />
                                         </button>
                                     </div>
-                                    <button
-                                        class="btn-secondary"
-                                        id="refresh-songs-btn"
-                                        title="Refresh"
-                                        style="padding: 4px 8px"
-                                    >
-                                        <use svg="!lucide/rotate-cw.svg" size="16" />
-                                    </button>
                                 </div>
                                 <div class="track-list" id="home-recommended-songs"></div>
                             </section>
                             <section class="content-section">
-                                <div
-                                    style="
-                                        display: flex;
-                                        align-items: center;
-                                        justify-content: space-between;
-                                        margin-bottom: 1rem;
-                                    "
-                                >
-                                    <h2 class="section-title" style="margin-bottom: 0">Recommended Albums</h2>
-                                    <button
-                                        class="btn-secondary"
-                                        id="refresh-albums-btn"
-                                        title="Refresh"
-                                        style="padding: 4px 8px"
-                                    >
-                                        <use svg="!lucide/rotate-cw.svg" size="16" />
-                                    </button>
+                                <div class="section-header-row">
+                                    <h2 class="section-title">Recommended Albums</h2>
+                                    <div class="section-actions">
+                                        <button
+                                            class="btn-secondary icon-btn"
+                                            id="refresh-albums-btn"
+                                            title="Refresh"
+                                            aria-label="Refresh"
+                                        >
+                                            <use svg="!lucide/rotate-cw.svg" size="16" />
+                                        </button>
+                                    </div>
                                 </div>
                                 <div class="card-grid" id="home-recommended-albums"></div>
                             </section>
                             <section class="content-section">
-                                <div
-                                    style="
-                                        display: flex;
-                                        align-items: center;
-                                        justify-content: space-between;
-                                        margin-bottom: 1rem;
-                                    "
-                                >
-                                    <h2 class="section-title" style="margin-bottom: 0">Recommended Artists</h2>
-                                    <button
-                                        class="btn-secondary"
-                                        id="refresh-artists-btn"
-                                        title="Refresh"
-                                        style="padding: 4px 8px"
-                                    >
-                                        <use svg="!lucide/rotate-cw.svg" size="16" />
-                                    </button>
+                                <div class="section-header-row">
+                                    <h2 class="section-title">Recommended Artists</h2>
+                                    <div class="section-actions">
+                                        <button
+                                            class="btn-secondary icon-btn"
+                                            id="refresh-artists-btn"
+                                            title="Refresh"
+                                            aria-label="Refresh"
+                                        >
+                                            <use svg="!lucide/rotate-cw.svg" size="16" />
+                                        </button>
+                                    </div>
                                 </div>
                                 <div class="card-grid" id="home-recommended-artists"></div>
                             </section>
                             <section class="content-section">
-                                <div
-                                    style="
-                                        display: flex;
-                                        align-items: center;
-                                        justify-content: space-between;
-                                        margin-bottom: 1rem;
-                                    "
-                                >
-                                    <h2 class="section-title" style="margin-bottom: 0">Jump Back In</h2>
-                                    <button
-                                        class="btn-secondary"
-                                        id="clear-recent-btn"
-                                        title="Clear History"
-                                        style="padding: 4px 8px"
-                                    >
-                                        <use svg="!lucide/trash.svg" size="16" />
-                                    </button>
+                                <div class="section-header-row">
+                                    <h2 class="section-title">Jump Back In</h2>
+                                    <div class="section-actions">
+                                        <button
+                                            class="btn-secondary icon-btn"
+                                            id="clear-recent-btn"
+                                            title="Clear History"
+                                            aria-label="Clear History"
+                                        >
+                                            <use svg="!lucide/trash.svg" size="16" />
+                                        </button>
+                                    </div>
                                 </div>
                                 <div class="card-grid" id="home-recent-mixed"></div>
                             </section>
@@ -2424,10 +2402,10 @@
                             </div>
                             <button
                                 id="refresh-recommended-songs-btn"
-                                class="btn-secondary"
+                                class="btn-secondary icon-btn"
                                 title="Refresh Recommendations"
                             >
-                                <use svg="!lucide/rotate-cw.svg" size="18" />
+                                <use svg="!lucide/rotate-cw.svg" size="16" />
                             </button>
                         </div>
                         <div class="track-list" id="playlist-detail-recommended"></div>
