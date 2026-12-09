@@ -372,7 +372,10 @@ export class Player {
                     const coverUrl = this.api.getCoverUrl(coverId);
                     const coverSrcset = this.api.getCoverSrcset(coverId);
                     const setImgSrcset = (img) => {
-                        if (img.getAttribute('src') !== coverUrl) img.src = coverUrl;
+                        if (img.getAttribute('src') !== coverUrl) {
+                            img.crossOrigin = 'anonymous';
+                            img.src = coverUrl;
+                        }
                         if (coverSrcset) {
                             img.setAttribute('srcset', coverSrcset);
                             img.setAttribute('sizes', '(max-width: 640px) 160px, (max-width: 1024px) 320px, 640px');
@@ -514,7 +517,7 @@ export class Player {
         const apply = async () => {
             const cover = await lookup();
             const url = cover && this.api.getCoverUrl(cover);
-            if (!url || url === fallback || this.currentTrack?.id !== track.id) return;
+            if (!url || url === fallback || this._failedCovers?.has(url) || this.currentTrack?.id !== track.id) return;
             track.album = { ...(track.album || {}), cover };
             const current = document.querySelector('.now-playing-bar .cover');
             if (current?.tagName === 'IMG') {
@@ -529,12 +532,23 @@ export class Player {
             void apply();
             return;
         }
+        const failed = (this._failedCovers ??= new Set());
+        const giveUp = () => {
+            if (imgEl.getAttribute('src') !== src) return;
+            imgEl.removeAttribute('srcset');
+            imgEl.src = fallback;
+            failed.add(src);
+            void apply();
+        };
         imgEl.addEventListener(
             'error',
             () => {
+                if (imgEl.getAttribute('src') !== src) return;
+                if (!imgEl.hasAttribute('crossorigin')) return giveUp();
+                imgEl.removeAttribute('crossorigin');
                 imgEl.removeAttribute('srcset');
-                imgEl.src = fallback;
-                void apply();
+                imgEl.addEventListener('error', giveUp, { once: true });
+                imgEl.src = src;
             },
             { once: true }
         );
@@ -1115,6 +1129,7 @@ export class Player {
                 }
 
                 if (imgEl.getAttribute('src') !== coverUrl) {
+                    imgEl.crossOrigin = 'anonymous';
                     imgEl.src = coverUrl;
                     if (coverSrcset) {
                         imgEl.setAttribute('srcset', coverSrcset);

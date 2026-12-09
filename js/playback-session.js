@@ -39,8 +39,13 @@ function loadTurnstile() {
     });
 }
 
-async function solveChallenge() {
-    const turnstile = await loadTurnstile();
+const CHALLENGE_ORIGIN = 'https://monochrome.st';
+
+function needsFramedChallenge() {
+    return !/^https?:$/.test(location.protocol) || location.hostname === 'tauri.localhost';
+}
+
+function challengeBox() {
     const box = document.createElement('div');
     box.className = 'playback-session-challenge';
     box.style.cssText =
@@ -49,6 +54,43 @@ async function solveChallenge() {
         'box-shadow:0 8px 30px rgba(0,0,0,.5);text-align:center;font-size:.85rem;color:var(--foreground,#fff)';
     box.innerHTML = '<div style="margin-bottom:8px">Quick check before playback</div><div></div>';
     document.body.appendChild(box);
+    return box;
+}
+
+async function solveFramedChallenge() {
+    const box = challengeBox();
+    const frame = document.createElement('iframe');
+    frame.src = `${CHALLENGE_ORIGIN}/challenge.html`;
+    frame.title = 'Playback check';
+    frame.style.cssText = 'display:block;width:300px;height:65px;border:0;background:transparent';
+    box.lastElementChild.appendChild(frame);
+    let onMessage;
+    let timer;
+    try {
+        return await new Promise((resolve, reject) => {
+            timer = setTimeout(() => reject(new Error('challenge timed out')), 45000);
+            onMessage = (e) => {
+                if (e.origin !== CHALLENGE_ORIGIN || e.source !== frame.contentWindow) return;
+                const d = e.data;
+                if (!d || d.type !== 'monochrome-challenge') return;
+                if (d.state === 'interactive') box.style.display = 'block';
+                else if (d.state === 'idle') box.style.display = 'none';
+                else if (d.state === 'done' && typeof d.token === 'string') resolve(d.token);
+                else if (d.state === 'error') reject(new Error('challenge error'));
+            };
+            window.addEventListener('message', onMessage);
+        });
+    } finally {
+        clearTimeout(timer);
+        window.removeEventListener('message', onMessage);
+        box.remove();
+    }
+}
+
+async function solveChallenge() {
+    if (needsFramedChallenge()) return solveFramedChallenge();
+    const turnstile = await loadTurnstile();
+    const box = challengeBox();
 
     let widgetId;
     let timer;

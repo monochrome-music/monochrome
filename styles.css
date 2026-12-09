@@ -12151,7 +12151,8 @@ body:has(#side-panel.active) #close-fullscreen-cover-btn {
 img.cd {
     border-radius: 50% !important;
     box-shadow: none;
-    clip-path: url('#cd-hole-clip');
+    -webkit-mask-image: radial-gradient(circle closest-side, transparent 13.8%, #000 calc(13.8% + 1px));
+    mask-image: radial-gradient(circle closest-side, transparent 13.8%, #000 calc(13.8% + 1px));
 }
 
 .fullscreen-artwork-card.cd {
