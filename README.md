@@ -1,282 +1,192 @@
- <p align="center">
-  <a href="https://monochrome.st">
-    <img src="https://github.com/monochrome-music/monochrome/blob/main/public/assets/512.png?raw=true" alt="Monochrome Logo" width="150px">
-  </a>
-</p>
+# Monochrome
 
-<h1 align="center">Monochrome</h1>
+An open-source, privacy-respecting, ad-free web music player built as a client-rendered Progressive Web App for high-resolution lossless streaming, local library playback, synchronized listening parties, lyrics, audio DSP, and community themes.
 
-<p align="center">
-  <strong>An open-source, privacy-respecting, ad-free music app.</strong>
-</p>
+## Table of Contents
 
-<p align="center">
-  <a href="https://monochrome.st">Website</a> -
-  <a href="https://ko-fi.com/monochrometf">Donate</a> -
-  <a href="#features">Features</a> -
-  <a href="#usage">Usage</a> -
-  <a href="#self-hosting">Self-Hosting</a> -
-  <a href="CONTRIBUTING.md">Contributing</a>
-</p>
+- [Screenshots](#screenshots)
+- [Quick Start](#quick-start)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Structure](#structure)
+- [Environment Variables](#environment-variables)
+- [API](#api)
+- [Scripts](#scripts)
+- [Testing](#testing)
+- [Build and Deployment](#build-and-deployment)
+- [Troubleshooting](#troubleshooting)
+- [Known Limitations](#known-limitations)
+- [Licence](#licence)
+- [Documentation](#documentation)
 
-<p align="center">
-  <a href="https://github.com/monochrome-music/monochrome/stargazers">
-    <img src="https://img.shields.io/github/stars/monochrome-music/monochrome?style=for-the-badge&color=ffffff&labelColor=000000" alt="GitHub stars">
-  </a>
-  <a href="https://github.com/monochrome-music/monochrome/forks">
-    <img src="https://img.shields.io/github/forks/monochrome-music/monochrome?style=for-the-badge&color=ffffff&labelColor=000000" alt="GitHub forks">
-  </a>
-  <a href="https://github.com/monochrome-music/monochrome/issues">
-    <img src="https://img.shields.io/github/issues/monochrome-music/monochrome?style=for-the-badge&color=ffffff&labelColor=000000" alt="GitHub issues">
-  </a>
-</p>
+## Screenshots
 
----
-
-## What is Monochrome?
-
-**Monochrome** is an open-source, privacy-respecting, ad-free web music player. It provides a beautiful, minimalist interface for streaming high-quality music without the clutter of traditional streaming platforms.
-
-## Features
-
-### Audio Quality
-
-- High-quality High-Res/lossless audio streaming
-- Support for local music files
-- API caching for improved performance
-
-### Interface
-
-- Dark, minimalist interface optimized for focus
-- Animated Album Covers For Supported Albums
-- Customizable themes & Community Theme Store
-- Accurate and unique audio visualizer
-- Offline-capable Progressive Web App (PWA)
-- Media Session API integration for system controls
-
-### Library & Organization
-
-- Recently Played tracking for easy history access
-- Comprehensive Personal Library for favorites
-- Queue management with shuffle and repeat modes
-- Native Podcast support & organization
-- Playlist import from other platforms
-- Public playlists for social sharing
-- Smart recommendations for new songs, albums & artists
-- Infinite Recommendation Radio
-- Explore Page (Hot & New) for discovering newly added music and whats trending overall or within each genre
-
-### Lyrics & Metadata
-
-- Lyrics support with karaoke mode
-- Genius integration for lyrics
-- Track downloads with automatic metadata embedding
-
-### Integrations
-
-- Account system for cross-device syncing
-- Customizable & Public Profiles
-- Real-time Listening Parties for synced playback with friends
-- Last.fm and ListenBrainz integration for scrobbling
-- OAuth support (Google, Discord, GitHub, Spotify)
-- Unreleased music from [ArtistGrid](https://artistgrid.cx)
-- Dynamic Discord Embeds
-- Artist Biography + Social Links for learning more about your favorite artists
-- Multiple API instance support with failover
-
-### Power User Features
-
-- Keyboard shortcuts & Command Palette (CTRL+K) for power users
-
----
+| Screen | 375px | 768px | 1440px |
+| --- | --- | --- | --- |
+| Home, light | ![Home, light, 375px](docs/screenshots/home-375px-light.png) | ![Home, light, 768px](docs/screenshots/home-768px-light.png) | ![Home, light, 1440px](docs/screenshots/home-1440px-light.png) |
+| Home, dark | ![Home, dark, 375px](docs/screenshots/home-375px-dark.png) | ![Home, dark, 768px](docs/screenshots/home-768px-dark.png) | ![Home, dark, 1440px](docs/screenshots/home-1440px-dark.png) |
+| Library, light | ![Library, light, 375px](docs/screenshots/library-375px-light.png) | ![Library, light, 768px](docs/screenshots/library-768px-light.png) | ![Library, light, 1440px](docs/screenshots/library-1440px-light.png) |
+| Library, dark | ![Library, dark, 375px](docs/screenshots/library-375px-dark.png) | ![Library, dark, 768px](docs/screenshots/library-768px-dark.png) | ![Library, dark, 1440px](docs/screenshots/library-1440px-dark.png) |
+| Settings, light | ![Settings, light, 375px](docs/screenshots/settings-375px-light.png) | ![Settings, light, 768px](docs/screenshots/settings-768px-light.png) | ![Settings, light, 1440px](docs/screenshots/settings-1440px-light.png) |
+| Settings, dark | ![Settings, dark, 375px](docs/screenshots/settings-375px-dark.png) | ![Settings, dark, 768px](docs/screenshots/settings-768px-dark.png) | ![Settings, dark, 1440px](docs/screenshots/settings-1440px-dark.png) |
+| Parties, light | ![Parties, light, 375px](docs/screenshots/parties-375px-light.png) | ![Parties, light, 768px](docs/screenshots/parties-768px-light.png) | ![Parties, light, 1440px](docs/screenshots/parties-1440px-light.png) |
+| Parties, dark | ![Parties, dark, 375px](docs/screenshots/parties-375px-dark.png) | ![Parties, dark, 768px](docs/screenshots/parties-768px-dark.png) | ![Parties, dark, 1440px](docs/screenshots/parties-1440px-dark.png) |
 
 ## Quick Start
 
-### Live Instance
+Live hosted instance: [monochrome.st](https://monochrome.st) (see [INSTANCES.md](INSTANCES.md) for deployment status).
 
-Our Recommended way to use monochrome is through our official instance:
+Prerequisites: [Node.js](https://nodejs.org/) 22+ (or [Bun](https://bun.sh/)), and [Git](https://git-scm.com/).
 
-**[monochrome.st](https://monochrome.st)**
-
-For alternative instances, check [INSTANCES.md](INSTANCES.md).
-
----
-
-## Self-Hosting
-
-NOTE: Accounts will not work on self-hosted instances. Our Appwrite authentication system only allows authorized domains.
-
-We had to heavily customize the authentication system and write several custom scripts to support features like SMTP and Google OAuth (which are currently bugged in Appwrite). Because of this, we can no longer provide a self-hostable accounts system.
-
-> [!WARNING]
-> You will not be able to stream music after self-hosting and placing the website on a domain. Our API is configured to only accept official instances of Monochrome so you can only stream music on localhost after self-hosting. However, if you have a working and paid HiFi API endpoint then Settings > Instances > Turn on Dev Mode > Place your endpoint there.
-
-### Option 1: Docker (Recommended)
+Run all commands from the repository root:
 
 ```bash
-git clone https://github.com/monochrome-music/monochrome.git
-cd monochrome/docker
-docker compose up -d
+npm install
+cp .env.example .env
+npm run dev
 ```
 
-Visit `http://localhost:3000`
+- `npm install`: installs app and Playwright test dependencies cleanly inside `node_modules/`. Expect a zero exit code. If `playwright` browser binaries are missing for tests, run `npm run install:playwright`.
+- `npm run dev`: launches the Vite dev server on `http://127.0.0.1:5173/` (configured via `scripts/dev.mjs`) with local CORS proxying for PocketBase and auth endpoints. Expect an HTTP 200 HTML shell at `/`. If port 5173 is busy, set `PORT=4190` in `.env` or environment variables.
+- Docker quick start: see [DOCKER.md](DOCKER.md) for container profiles (`monochrome`, `pocketbase`, `dev`).
 
-### Tailscale Access
+## Features
 
-Visit `http://<tailscale_server_hostname_or_ip>:3000`
+- **Lossless and Local Audio**: lossless/Hi-Res stream resolution with API instance failover, offline IndexedDB library cache, ReplayGain normalisation, parametric AutoEQ, stereo width/HRTF processing, and local file folder playback.
+- **Interface and Visuals**: 12 built-in themes plus a Community Theme Store (`js/themeStore.js`), animated HLS album art, synced word/karaoke lyrics (`am-lyrics`), Butterchurn/spectrum visualisers, custom keyboard shortcuts, and Command Palette (`Ctrl+K`).
+- **Downloads and Metadata**: single and bulk ZIP/folder downloads (`client-zip`, `@ffmpeg/ffmpeg`, `@dantheman827/taglib-ts`) embedding ID3/FLAC/MP4 cover art and lyrics.
+- **Sync and Social**: optional cross-device sync via PocketBase (`database/pb_schema.json`), public user profiles, real-time listening parties, and scrobbling to Last.fm, Libre.fm, ListenBrainz, Maloja, and Sonosphere.
 
-By default, the app uses Vite preview, which restricts access to localhost.  
-To allow access over Tailscale:
+## Tech Stack
 
-1. Open `vite.config.js`
+| Tool / Library | Version | Purpose | Where Used |
+| --- | --- | --- | --- |
+| Vite | `^7.3.1` | Dev server, bundler, middleware plugins | `vite.config.ts`, `vite-plugin-*.js` |
+| TypeScript / ES Modules | `^5.9.3` | Browser UI modules and custom accessible components | `js/`, `js/ui/components/` |
+| PocketBase SDK | `^0.26.8` | Account data, profiles, playlists, community themes | `js/accounts/pocketbase.js` |
+| Better Auth / Jose | `^1.6.26` / `^6.2.0` | OAuth/email session client and token handling | `js/accounts/`, `functions/auth/` |
+| FFmpeg.wasm & TagLib.wasm | `^0.12.15` / `^0.1.5` | In-browser audio transcoding and metadata tagging | `js/downloads.js`, `js/metadata.js`, `js/taglib.ts` |
+| hls.js & Butterchurn | `^1.6.15` / `^2.6.7` | Animated covers and MilkDrop WebGL visualiser | `js/player.js`, `js/visualizers/` |
+| Vitest & Playwright | `^4.1.2` / `^1.58.2` | Headless Chromium integration suite and screenshots | `js/tests/`, `scripts/` |
+| ESLint, Stylelint, HTMLHint | `^9.39.3` / `^17.6.0` / `^1.9.2` | Code, CSS cascade, HTML, and boundary linting | `eslint.config.js`, `.stylelintrc.json`, `scripts/check_architecture.mjs` |
 
-2. Uncomment and configure the `preview` section:
+## Structure
 
-```js
-preview: {
-    host: true,
-    allowedHosts: ['<your_tailscale_hostname>'], // e.g. pi5.tailf5f622.ts.net
-},
+```text
+.
+|-- assets/               Static icon assets for packaging and Capacitor
+|-- database/             PocketBase JSON schema definition
+|-- docker/               Dockerfile, dev Dockerfile, and Compose stack
+|-- docs/                 Captured responsive viewport screenshots
+|-- functions/            Cloudflare Pages Functions for edge previews and auth proxy
+|-- images/               Inline SVG icons compiled by vite-plugin-svg-use
+|-- js/                   Client modules, UI primitives, settings panels, tests
+|-- public/               Static web manifest, service worker helpers, datasets
+|-- scripts/              Cross-platform dev, test, lint, security, screenshot scripts
+|-- styles/               Ordered CSS partials imported by styles.css
+|-- tests/                Node HTTP middleware security tests
+`-- workers/              Cloudflare Worker for trending / Explore KV caching
 ```
 
-3. Restart with a fresh container (if already running):
+See [ARCHITECTURE.md](ARCHITECTURE.md) for module responsibilities and dependency rules.
+
+## Environment Variables
+
+Copy `.env.example` to `.env` for local overrides or configure secrets inside Cloudflare Pages / Docker environment settings. Never commit `.env` or real secrets.
+
+| Variable | Requirement | Purpose | Format | Safe Example | Default | Security Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `HOST`, `PORT` | Optional | Local Vite dev bind address and port | IP string, port integer | `127.0.0.1`, `5173` | `127.0.0.1`, `5173` | Bind `127.0.0.1` for local dev |
+| `AUTH_ENABLED` | Optional | Enable signed preview session gate | Boolean string | `false` | `false` | Requires `AUTH_SECRET` when `true` |
+| `AUTH_SECRET` | Conditional | Cookie session HMAC signing key | Random hex/base64 string | `<32-char-secret>` | None | Required at runtime when `AUTH_ENABLED=true`, never bake into Docker layers |
+| `AUTH_GATE_TOKEN` | Optional | Static shared verification token for preview gate | Random opaque string | `<token>` | None | Compared via SHA-256 constant-time equality when upstream verifier is unset |
+| `COOKIE_SECURE` | Optional | Set `Secure` attribute on `mono_session` cookie | Boolean string | `true` | `false` | Set `true` behind TLS |
+| `POCKETBASE_URL`, `AUTH_URL`, `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID` | Optional | Backend identity & sync endpoints | HTTPS URL / project ID | `https://api.example.com` | Unset | Injected into runtime config without secrets |
+| `TIDAL_CLIENT_ID`, `TIDAL_CLIENT_SECRET` | Edge optional | Tidal OAuth credentials for Pages bot previews | Client ID and secret | `<client-id>` | Unset | Configure only in `.dev.vars` / Cloudflare dashboard |
+| `PODCASTINDEX_API_KEY`, `PODCASTINDEX_API_SECRET` | Edge optional | PodcastIndex SHA-1 auth for bot previews | API key and secret | `<api-key>` | Unset | Configure only in Cloudflare bindings |
+| `MONOCHROME_API_INSTANCES` | Edge optional | Comma-separated upstream HiFi instance URLs | Comma-separated URLs | `https://eu-central.monochrome.tf` | Built-in list | Public upstream base URLs only |
+| `MEDIA_UPLOAD_API_KEY`, `VITE_MEDIA_UPLOAD_URL`, `VITE_MEDIA_UPLOAD_API_KEY` | Optional | Optional upload endpoint override and shared key | HTTPS URL, API key | `/upload` | `/upload` | Avoid shipping privileged static `VITE_*` keys to public browsers |
+| `PB_ADMIN_EMAIL`, `PB_ADMIN_PASSWORD` | Docker profile | Initial PocketBase admin bootstrap in Compose | Email, password | `admin@example.com` | Unset (required if PocketBase runs) | Compose fails if omitted |
+
+## API
+
+When preview auth gating or local upload plugins run in `vite.config.ts` (`configurePreviewServer` / `configureServer`):
+
+| Method | Route | Purpose | Auth | Request Body / Params | Responses |
+| --- | --- | --- | --- | --- | --- |
+| `GET` | `/health` | Container and server health check | None | None | `200 OK` (`text/plain`: `OK`) |
+| `POST` | `/api/auth/login` | Verify user token with configured provider and mint `mono_session` cookie | Same-origin + valid token | JSON `{"userId":"u1","token":"..."}` (max 64 KB) | `200 {"ok":true}`, `400`/`401`, `403`, `413` |
+| `POST` | `/api/auth/logout` | Clear session cookie and send `Clear-Site-Data` | Same-origin | Empty | `200 {"ok":true}`, `403` |
+| `POST` | `/upload` | Upload cover or avatar raster image (max 10 MB) | Same-origin, API key or session when enabled | `multipart/form-data` field `file` | `200 {"success":true,"url":"..."}`, `400`, `401`, `403`, `413`, `415`, `500` |
+
+Example login request and response:
 
 ```bash
-docker compose down
-docker compose up -d
+curl -X POST http://127.0.0.1:4173/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"userId":"user123","token":"<verified-token>"}'
 ```
 
-For development mode and advanced setups, see [DOCKER.md](DOCKER.md).
-
-### Option 2: Manual Installation
-
-#### Prerequisites
-
-- [Bun](https://bun.sh/) (Preferred) or [Node.js](https://nodejs.org/) (Version 20+ or 22+ recommended)
-- [Git](https://git-scm.com/)
-
-#### Apple Music Search
-
-Monochrome requests an Apple Music developer token from `https://am-mint.binimum.org/token` in the browser and caches
-it locally until the JWT expires. Apple Music supplies catalog ordering and autocomplete suggestions; when token minting,
-Apple's API, or CORS is unavailable, Monochrome automatically uses its existing search ordering.
-
-When Apple exposes editorial motion artwork for a matched album, Monochrome also uses its square HLS video cover on
-album and now-playing surfaces, with the static cover retained as the fallback.
-
-#### PocketBase Schema
-
-The current PocketBase collection schema is stored in [`database/pb_schema.json`](database/pb_schema.json). Import this schema into a fresh PocketBase instance when setting up account data storage.
-
-#### Local Development
-
-1. **Clone the repository:**
-
-    ```bash
-    git clone https://github.com/monochrome-music/monochrome.git
-    cd monochrome
-    ```
-
-2. **Install dependencies:**
-
-    ```bash
-    bun install
-    # or
-    npm install # NPM is included with Node.js
-    ```
-
-3. **Start the development server:**
-
-    ```bash
-    bun run dev
-    # or
-    npm run dev
-    ```
-
-4. **Open your browser:**
-   Navigate to `http://localhost:5173/`
-
-#### Building for Production
-
-```bash
-bun run build
-# or
-npm run build
+```json
+{
+  "ok": true
+}
 ```
 
----
+Cloudflare Pages Functions under `functions/` intercept crawler `User-Agent` headers to return escaped OpenGraph HTML previews for tracks, albums, artists, playlists, podcasts, user profiles, and unreleased projects while passing regular browsers to the SPA `dist/` bundle.
 
-## Usage
+## Scripts
 
-### Basic Usage
+| Command | Action |
+| --- | --- |
+| `npm run dev` | Starts Vite dev server cleanly across platforms via `scripts/dev.mjs` |
+| `npm run build` | Builds production bundle into `dist/` and copies `extensions/` via `scripts/postbuild.mjs` |
+| `npm run preview` | Serves production `dist/` build with optional auth gate and `/health` |
+| `npm run lint` | Runs `eslint`, `stylelint`, `htmlhint`, and `scripts/check_architecture.mjs` |
+| `npm run format` | Formats source files with Prettier |
+| `npm run test:headless` | Runs Playwright-backed Vitest suites under `js/` headlessly |
+| `npm run test:security` | Runs Node middleware security regression tests (`tests/security-server.test.mjs`) |
+| `npm audit --omit=dev --audit-level=high` | Verifies zero high/critical production runtime dependency advisories |
 
-1. Visit the [Website](https://monochrome.st) or your local development server
-2. Search for your favorite artists, albums, or tracks
-3. Click play to start streaming
-4. Use the media controls to manage playback, queue, and volume
+## Testing
 
-### Keyboard Shortcuts
+- **Browser suite (`npm run test:headless`)**: executes 12 test files (`119` tests across storage, FFmpeg helper, ReplayGain, lyrics TTML, content filtering, streaming failover, security sanitisers, and listening-party XSS prevention) in headless Chromium.
+- **Server security suite (`npm run test:security`)**: runs `tests/security-server.test.mjs` via `node --test` against `vite-plugin-auth-gate.js` and `vite-plugin-upload.js`.
 
-| Shortcut      | Action                       |
-| ------------- | ---------------------------- |
-| `Space`       | Play / Pause                 |
-| `→`           | Seek forward 10s             |
-| `←`           | Seek backward 10s            |
-| `Shift` + `→` | Next track                   |
-| `Shift` + `←` | Previous track               |
-| `↑`           | Volume up                    |
-| `↓`           | Volume down                  |
-| `M`           | Mute / Unmute                |
-| `S`           | Toggle shuffle               |
-| `R`           | Toggle repeat                |
-| `Q`           | Open queue                   |
-| `L`           | Toggle lyrics                |
-| `/`           | Focus search                 |
-| `Esc`         | Close modals                 |
-| `[`           | Previous visualizer preset   |
-| `]`           | Next visualizer preset       |
-| `\`           | Toggle visualizer auto-cycle |
-| `Ctrl` + `K`  | Command Palette              |
+## Build and Deployment
 
-### Account Features
+- **Cloudflare Pages**: deploys static assets from `dist/` paired with edge routes in `functions/` (`npx wrangler pages dev dist` for local preview).
+- **Docker**: builds `dist/` with Bun and serves it from unprivileged Nginx (`USER nginx` on port `4173`) with hardened HTTP security headers in `nginx.conf` and `/health` probes. See [DOCKER.md](DOCKER.md).
 
-To sync your library, history, and playlists across devices:
+## Troubleshooting
 
-1. Click the "Accounts" Section
-2. Sign in with Google or Email
-3. Your data will automatically sync across all devices
+| Problem | Likely Cause | Diagnostic Command | Resolution |
+| --- | --- | --- | --- |
+| Chromium browser binary missing during tests | Playwright browsers not yet downloaded inside `.cache/` | `npm run install:playwright` | Re-run Playwright install then `npm run test:headless` |
+| Port `5173` already in use on `npm run dev` | Previous dev server or conflicting service holding port | `PORT=4191 npm run dev` | Stop conflicting process or pass a free `PORT` |
+| Self-hosted streaming returns API error | Public HiFi instances restrict unofficial third-party origins | Check Settings > Instances | Configure your own endpoint under Settings > Instances > Dev Mode |
+| Pre-commit hook blocks commit | Staged diff matches a forbidden key/token pattern | `node scripts/check_secrets.mjs` | Unstage and remove secret material before committing |
 
----
+## Known Limitations
 
-## Contributing
+- Official Appwrite authentication and hosted streaming endpoints reject unverified third-party domains on public deployments (`INSTANCES.md`).
+- Community YouTube links embedded in listening party chat render inside third-party YouTube iframes and follow YouTube embed privacy policies.
 
-We welcome contributions from the community! Please see our [Contributing Guide](CONTRIBUTING.md) for:
+## Licence
 
-- Setting up your development environment
-- Code style and linting
-- Project structure
-- Before You Contribute
-- Commit message conventions
-- Deployment information
+Licensed under the [Apache License 2.0](license).
 
----
+## Documentation
 
-<p align="center">
-  <a href="https://fmhy.net/audio#streaming-sites">
-    <img src="https://raw.githubusercontent.com/monochrome-music/monochrome/refs/heads/main/public/assets/asseenonfmhy880x310.png" alt="As seen on FMHY" height="50">
-  </a>
-</p>
-
-<p align="center">
-  Made with ❤️ by the Monochrome team
-</p>
-
-## Star History
-
-<a href="https://star-history.dera.page/#monochrome-music/monochrome&type=date&logscale&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=monochrome-music/monochrome&type=date&theme=dark&logscale&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=monochrome-music/monochrome&type=date&logscale&legend=top-left" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=monochrome-music/monochrome&type=date&logscale&legend=top-left" />
- </picture>
-</a>
+| Document | Question It Answers |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Everyday build/test commands, naming table, architecture boundaries, and project gotchas |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Module responsibilities, allowed dependencies, and cycle/chunk rules |
+| [DATABASE.md](DATABASE.md) | IndexedDB `MonochromeDB` stores, PocketBase schema, sync invariants, and migrations |
+| [DESIGN.md](DESIGN.md) | Theme tokens, typography scale, accessible UI components, and responsive behaviour |
+| [SECURITY.md](SECURITY.md) | Threat model, security controls, verified findings, and credential rotation notes |
+| [RESEARCH.md](RESEARCH.md) | Evidence and rationale behind stack, UI primitive, and sanitiser choices |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Contributor setup, branch workflow, and commit formatting rules |
+| [DOCKER.md](DOCKER.md) | Docker Compose profiles (`monochrome`, `pocketbase`, `dev`) and reverse-proxy overrides |
+| [INSTANCES.md](INSTANCES.md) | Official vs unofficial hosted Monochrome instances |
+| [THEME_GUIDE.md](THEME_GUIDE.md) | Reference CSS custom properties for community theme authors |
