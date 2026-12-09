@@ -11873,68 +11873,6 @@ body.sidebar-collapsed #sidebar-nav-donate {
     font-size: 0.7rem;
 }
 
-#source-btn.active {
-    color: var(--primary);
-}
-
-.source-menu {
-    position: fixed;
-    z-index: 10000;
-    min-width: 220px;
-    padding: 0.35rem;
-    background: var(--card);
-    color: var(--card-foreground);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-lg);
-}
-
-.source-menu-title {
-    padding: 0.35rem 0.6rem 0.45rem;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--muted-foreground);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-.source-menu button {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-    padding: 0.45rem 0.6rem;
-    border: 0;
-    border-radius: var(--radius-sm, 6px);
-    background: transparent;
-    color: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.source-menu button:hover,
-.source-menu button.active {
-    background: var(--secondary);
-}
-
-.source-menu-name {
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-.source-menu-name em {
-    margin-left: 0.35rem;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 0.68rem;
-    color: var(--primary);
-}
-
-.source-menu-detail {
-    font-size: 0.72rem;
-    color: var(--muted-foreground);
-}
-
 /* Disable Blur Effects preference */
 :root.disable-blur-effects,
 :root.disable-blur-effects *,

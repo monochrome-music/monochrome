@@ -13,7 +13,6 @@ vi.mock('../utils.js', () => ({
 }));
 
 vi.mock('../storage.js', () => ({
-    playbackSourceSettings: { get: vi.fn(() => 'auto') },
     trackDateSettings: { useAlbumYear: vi.fn(() => false) },
     devModeSettings: { isEnabled: vi.fn(() => false), getUrl: vi.fn(() => '') },
 }));
@@ -62,9 +61,10 @@ vi.mock('../container-classes.js', () => ({
     PreparedTrack: class {},
 }));
 
-const { resolveTrackStreamMock, directStreamMock } = vi.hoisted(() => ({
+const { resolveTrackStreamMock, directStreamMock, pickStreamMock } = vi.hoisted(() => ({
     resolveTrackStreamMock: vi.fn(),
     directStreamMock: vi.fn(),
+    pickStreamMock: vi.fn(),
 }));
 
 vi.mock('../tracks-api.js', () => ({
@@ -74,59 +74,75 @@ vi.mock('../tracks-api.js', () => ({
     },
 }));
 
+vi.mock('../source-picker.js', async (importOriginal) => ({
+    ...(await importOriginal()),
+    pickStream: pickStreamMock,
+}));
+
 const { LosslessAPI } = await import('../api.js');
 
-describe('LosslessAPI stream resolution', () => {
+const ID = '158277974031556608';
+
+describe('LosslessAPI stream resolution (backend source picker)', () => {
     let api;
 
     beforeEach(() => {
         api = new LosslessAPI({ getInstances: vi.fn(async () => []) });
-        vi.spyOn(api, 'getTrackMetadata').mockResolvedValue({ id: '158277974031556608', isrc: 'TESTISRC123' });
+        vi.spyOn(api, 'getTrackMetadata').mockResolvedValue({ id: ID, isrc: 'TESTISRC123' });
         resolveTrackStreamMock.mockReset();
         directStreamMock.mockReset();
+        pickStreamMock.mockReset();
     });
 
-    test('returns the catalog stream resolved from track metadata', async () => {
-        resolveTrackStreamMock.mockResolvedValue({
-            url: 'https://tracks.monochrome.st/track/158277974031556608',
-            provider: 'monochrome',
+    test('returns the stream the backend picked', async () => {
+        pickStreamMock.mockResolvedValue({
+            url: `https://search-api.monochrome.st/default/track/${ID}`,
+            source: 'default',
         });
 
-        const result = await api.getStreamUrl('158277974031556608', 'LOSSLESS');
+        const result = await api.getStreamUrl(ID, 'LOSSLESS');
 
-        expect(result.url).toBe('https://tracks.monochrome.st/track/158277974031556608');
-        expect(resolveTrackStreamMock).toHaveBeenCalledWith(
-            '158277974031556608',
+        expect(result.source).toBe('default');
+        expect(pickStreamMock).toHaveBeenCalledWith(ID, 'LOSSLESS', expect.objectContaining({ exclude: [] }));
+    });
+
+    test('passes failed sources to the picker and skips the cache', async () => {
+        pickStreamMock.mockResolvedValueOnce({ url: 'a', source: 'default' });
+        pickStreamMock.mockResolvedValueOnce({ url: 'b', source: 'pooh' });
+
+        await api.getStreamUrl(ID, 'LOSSLESS');
+        const retry = await api.getStreamUrl(ID, 'LOSSLESS', { exclude: ['default'] });
+
+        expect(retry.source).toBe('pooh');
+        expect(pickStreamMock).toHaveBeenLastCalledWith(
+            ID,
             'LOSSLESS',
-            expect.objectContaining({ track: expect.objectContaining({ id: '158277974031556608' }) })
+            expect.objectContaining({ exclude: ['default'] })
         );
     });
 
-    test('falls back to the direct catalog URL when metadata resolution fails', async () => {
-        resolveTrackStreamMock.mockRejectedValue(new Error('not found'));
-        directStreamMock.mockReturnValue({ url: 'https://tracks.monochrome.st/track/123' });
+    test('plays the default source directly when the picker is unreachable', async () => {
+        pickStreamMock.mockRejectedValue(new Error('network'));
+        directStreamMock.mockReturnValue({ url: `https://tracks.monochrome.st/track/${ID}` });
 
-        const result = await api.getStreamUrl('123', 'LOSSLESS');
+        const result = await api.getStreamUrl(ID, 'LOSSLESS');
 
-        expect(result.url).toBe('https://tracks.monochrome.st/track/123');
-        expect(directStreamMock).toHaveBeenCalledWith('123', 'LOSSLESS', expect.any(Object));
+        expect(result.url).toBe(`https://tracks.monochrome.st/track/${ID}`);
+        expect(result.source).toBe('default');
     });
 
-    test('rejects when the catalog cannot produce a stream URL', async () => {
-        resolveTrackStreamMock.mockResolvedValue(null);
-        directStreamMock.mockReturnValue(null);
+    test('rejects with NO_SOURCE when no source has the track', async () => {
+        pickStreamMock.mockResolvedValue(null);
 
-        await expect(api.getStreamUrl('123', 'LOSSLESS')).rejects.toThrow(
-            'Could not resolve stream URL for track ID: 123'
-        );
+        await expect(api.getStreamUrl(ID, 'LOSSLESS')).rejects.toMatchObject({ code: 'NO_SOURCE' });
     });
 
-    test('caches resolved stream URLs per track and quality', async () => {
-        resolveTrackStreamMock.mockResolvedValue({ url: 'https://tracks.monochrome.st/track/123' });
+    test('caches picked streams per track and quality', async () => {
+        pickStreamMock.mockResolvedValue({ url: 'a', source: 'default' });
 
-        await api.getStreamUrl('123', 'LOSSLESS');
-        await api.getStreamUrl('123', 'LOSSLESS');
+        await api.getStreamUrl(ID, 'LOSSLESS');
+        await api.getStreamUrl(ID, 'LOSSLESS');
 
-        expect(resolveTrackStreamMock).toHaveBeenCalledTimes(1);
+        expect(pickStreamMock).toHaveBeenCalledTimes(1);
     });
 });

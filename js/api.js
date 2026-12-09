@@ -1,5 +1,5 @@
 //js/api.js
-import { resolveAltStream, resolvePoohStream, sourceKeyForProvider } from './alt-source.js';
+import { pickStream, resolveCatalogId } from './source-picker.js';
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 import {
     RATE_LIMIT_ERROR_MESSAGE,
@@ -12,7 +12,7 @@ import {
     getTrackCoverId,
     getCoverBlob,
 } from './utils.js';
-import { trackDateSettings, devModeSettings, playbackSourceSettings } from './storage.js';
+import { trackDateSettings, devModeSettings } from './storage.js';
 import { APICache } from './cache.js';
 import { getProxyUrl } from './proxy-utils.js';
 import { loadFfmpeg, FfmpegError, ffmpeg } from './ffmpeg.js';
@@ -1718,22 +1718,14 @@ export class LosslessAPI {
             .replace(/'/g, '&apos;');
     }
 
-    isStreamInfoForCurrentSource(info) {
-        const source = playbackSourceSettings.get();
-        if (source === 'auto') return true;
-        return sourceKeyForProvider(info?.provider) === source;
-    }
-
     async getStreamUrl(id, quality = 'LOSSLESS', options = {}) {
         const cacheKey = `stream_info_${id}_${quality}`;
-        // options.source forces one source (auto-mode failover); otherwise use the setting.
-        const source = options?.source || (options?.alt ? 'backup' : playbackSourceSettings.get());
-        const useBackup = source === 'backup';
-        const usePooh = source === 'pooh';
+        // The backend picks the source; `options.exclude` lists sources that already failed here.
+        const exclude = options?.exclude || [];
 
         if (!devModeSettings.isEnabled()) await ensurePlaybackSession();
 
-        if (!useBackup && !usePooh && this.streamCache.has(cacheKey)) {
+        if (!exclude.length && this.streamCache.has(cacheKey)) {
             const cached = this.streamCache.get(cacheKey);
             return cached?.url ? { ...cached, url: withPlaybackSession(cached.url) } : cached;
         }
@@ -1764,46 +1756,26 @@ export class LosslessAPI {
             return result;
         }
 
-        const inputTrack = options?.track || null;
-        const track = inputTrack || (id ? await this.getTrackMetadata(id).catch(() => null) : null);
+        const track = options?.track || (id ? await this.getTrackMetadata(id).catch(() => null) : null);
+        const cid = await resolveCatalogId(id, track, tracksStreamerAPI, quality);
+        if (!cid) throw new Error(`Could not resolve stream URL for track ID: ${id}`);
 
-        if (useBackup) {
-            const altResult = await resolveAltStream(track, quality);
-            if (altResult?.url) return altResult;
-            throw new Error(`No backup stream for track ID: ${id}`);
-        }
-
-        if (usePooh) {
-            const poohResult = await resolvePoohStream(track, quality);
-            if (poohResult?.url) return poohResult;
-            throw new Error(`No pooh stream for track ID: ${id}`);
-        }
-
-        let streamResult = null;
         try {
-            streamResult = await tracksStreamerAPI.resolveTrackStream(id, quality, { track });
+            const picked = await pickStream(cid, quality, { track, exclude });
+            if (picked) {
+                if (!exclude.length) this.streamCache.set(cacheKey, picked);
+                return picked;
+            }
         } catch (err) {
-            console.debug('tracks.monochrome.st stream lookup failed in LosslessAPI:', err);
+            console.warn('[source-picker] unavailable, using default source:', err);
+            if (!exclude.length && /^\d{17,20}$/.test(cid)) {
+                const direct = tracksStreamerAPI.getStreamUrl(cid, quality, { track });
+                if (direct?.url) return { ...direct, provider: 'default', source: 'default' };
+            }
         }
-
-        if (!streamResult?.url) {
-            const cleanId = String(id).replace(/^(?:tracks|mono):(?:track:)?/, '');
-            streamResult = tracksStreamerAPI.getStreamUrl(cleanId, quality, { track });
-        }
-
-        if (streamResult?.url) {
-            this.streamCache.set(cacheKey, streamResult);
-            return streamResult;
-        }
-
-        if (source === 'auto') {
-            const poohResult = await resolvePoohStream(track, quality).catch(() => null);
-            if (poohResult?.url) return poohResult;
-            const altResult = await resolveAltStream(track, quality).catch(() => null);
-            if (altResult?.url) return altResult;
-        }
-
-        throw new Error(`Could not resolve stream URL for track ID: ${id}`);
+        const error = new Error(`No source has track ID: ${id}`);
+        error.code = 'NO_SOURCE';
+        throw error;
     }
 
     async getVideoStreamUrl(id) {

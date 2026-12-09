@@ -1,8 +1,10 @@
 // Shows what the listener is actually being served: the format is sniffed from
-// the first bytes of the stream rather than taken from catalog metadata.
+// the first bytes of the stream rather than taken from catalog metadata. The
+// source is the codename the backend's picker chose.
 
-import { PLAYBACK_SOURCES, sourceKeyForProvider } from './alt-source.js';
 import { escapeHtml } from './utils.js';
+
+const sourceName = (info) => info?.source || info?.provider || 'unknown';
 
 const probeCache = new Map();
 
@@ -61,8 +63,7 @@ export function servedLabel(info) {
 }
 
 export function servedDetails(info) {
-    const source = PLAYBACK_SOURCES[sourceKeyForProvider(info?.provider)];
-    const rows = [['Source', source ? source.name : 'unknown']];
+    const rows = [['Source', sourceName(info)]];
     const codec = String(info?.codec || '').toLowerCase();
     if (codec === 'flac' || info?.lossless) {
         rows.push(['Format', 'FLAC (lossless)']);
@@ -74,7 +75,7 @@ export function servedDetails(info) {
     }
     if (info?.channels)
         rows.push(['Channels', info.channels === 2 ? 'Stereo' : info.channels === 1 ? 'Mono' : String(info.channels)]);
-    if (info?.fellBack) rows.push(['Note', 'Switched here after the preferred source failed']);
+    if (info?.excluded?.length) rows.push(['Note', `Switched here after ${info.excluded.join(', ')} failed`]);
     return rows;
 }
 
@@ -87,6 +88,6 @@ export function servedBadgeHTML(info) {
         )
         .join('');
     return `<span class="quality-badge quality-hires served-quality-badge" tabindex="0" role="button" aria-label="${escapeHtml(
-        `Playing ${label} from ${PLAYBACK_SOURCES[sourceKeyForProvider(info.provider)]?.name || 'unknown'}`
+        `Playing ${label} from ${sourceName(info)}`
     )}" data-stream-info="${escapeHtml(tooltip)}">${escapeHtml(label)}</span>`;
 }

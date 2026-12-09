@@ -10,7 +10,7 @@ import {
     normalizeQualityToken,
 } from './utils.js';
 import { probeStream, servedBadgeHTML } from './stream-badge.js';
-import { PLAYBACK_SOURCES, sourceKeyForProvider } from './alt-source.js';
+import { reportPlayback } from './source-picker.js';
 import {
     queueManager,
     replayGainSettings,
@@ -20,7 +20,6 @@ import {
     radioSettings,
     autoplaySettings,
     contentBlockingSettings,
-    playbackSourceSettings,
 } from './storage.js';
 import { audioContextManager } from './audio-context.js';
 import { isIos, isSafari } from './platform-detection.js';
@@ -1167,21 +1166,19 @@ export class Player {
                 }
 
                 // Manifest ReplayGain: prefer it, supplement with track info if needed
-                // In Auto mode, events.js moves a repeatedly failing track to the next source.
-                const sourceOverride = this.sourceOverride?.id === track.id ? this.sourceOverride.source : null;
-                if (!sourceOverride) this.sourceOverride = null;
+                // events.js adds a source here when it keeps failing for this track; the backend skips it.
+                if (this.sourceRetry && this.sourceRetry.id !== track.id) this.sourceRetry = null;
+                const exclude = this.sourceRetry?.exclude || [];
                 const cachedPreload = this.preloadCache.get(track.id);
                 const cachedStreamInfo =
-                    preparedPlayback ||
-                    sourceOverride ||
-                    (cachedPreload && !this.api.isStreamInfoForCurrentSource?.(cachedPreload))
+                    preparedPlayback || (cachedPreload && exclude.includes(cachedPreload.source))
                         ? null
                         : cachedPreload;
                 const streamInfoPromise = preparedPlayback?.streamInfo
                     ? Promise.resolve(preparedPlayback.streamInfo)
                     : cachedStreamInfo
                       ? Promise.resolve({ ...cachedStreamInfo, url: withPlaybackSession(cachedStreamInfo.url) })
-                      : this.api.getStreamUrl(track.id, this.quality, { track, source: sourceOverride });
+                      : this.api.getStreamUrl(track.id, this.quality, { track, exclude });
 
                 // We only need the legacy track info if we missed getting ReplayGain from the manifest endpoint
                 let resolvedStreamInfo = await streamInfoPromise;
@@ -1307,13 +1304,9 @@ export class Player {
     reportUnavailable(track, error) {
         if (!track || track.isLocal) return;
         const title = track.title ? `"${track.title}"` : 'This track';
-        const setting = playbackSourceSettings.get();
-        const source = PLAYBACK_SOURCES[setting]?.name;
-        const message = source
-            ? `${title} isn't available from ${source}. Pick another source with the server button.`
-            : `${title} isn't available from any source right now.`;
+        const message = `${title} isn't available from any source right now.`;
         import('./downloads.js')
-            .then(({ showNotification }) => showNotification(message, { type: 'error', reportIssue: !source, error }))
+            .then(({ showNotification }) => showNotification(message, { type: 'error', reportIssue: true, error }))
             .catch(() => {});
     }
 
@@ -2457,21 +2450,33 @@ export class Player {
         titleEl.innerHTML = `${escapeHtml(getTrackTitle(track))} ${served || createQualityBadgeHTML(track)}`;
     }
 
-    // Reads the real format of the stream being played and updates the badge.
+    // Reads the real format of the stream being played, updates the badge, and
+    // tells the backend's source picker how its choice played.
     refreshServedQuality(track, streamInfo) {
         if (!streamInfo || track.isLocal) return;
-        streamInfo.fellBack =
-            playbackSourceSettings.get() === 'auto' && sourceKeyForProvider(streamInfo.provider) !== 'primary';
         this.updateNowPlayingTitle(track);
         if (streamInfo.playbackType !== 'direct' && streamInfo.playbackType) return;
-        void probeStream(streamInfo.url, streamInfo.sourceUrl || streamInfo.url).then((probe) => {
-            if (!probe || this.currentStreamInfo !== streamInfo) return;
+        const probed = probeStream(streamInfo.url, streamInfo.sourceUrl || streamInfo.url).then((probe) => {
+            if (!probe || this.currentStreamInfo !== streamInfo) return probe;
             Object.assign(streamInfo, probe, {
                 bitrateKbps: probe.bitrateKbps || (probe.lossless ? null : streamInfo.bitrateKbps),
             });
             if (track.playbackQualityInfo) Object.assign(track.playbackQualityInfo, probe);
             this.updateNowPlayingTitle(track);
+            return probe;
         });
+        const el = this.activeElement;
+        if (!el || !streamInfo.pickId || streamInfo.reported) return;
+        const startedAt = performance.now();
+        const onPlaying = () => {
+            el.removeEventListener('playing', onPlaying);
+            if (this.currentStreamInfo !== streamInfo) return;
+            const ms = Math.round(performance.now() - startedAt);
+            void probed.then((probe) =>
+                reportPlayback(streamInfo, true, { ms, lossless: probe ? probe.lossless : undefined })
+            );
+        };
+        el.addEventListener('playing', onPlaying);
     }
 
     updateMediaSession(track) {

@@ -2,8 +2,8 @@
 
 import { LosslessAPI } from './api.js';
 import { PodcastsAPI } from './podcasts-api.js';
-import { musicProviderSettings, contentBlockingSettings, playbackSourceSettings } from './storage.js';
-import { resolveAltStream, resolvePoohStream } from './alt-source.js';
+import { musicProviderSettings, contentBlockingSettings } from './storage.js';
+import { pickStream, resolveCatalogId } from './source-picker.js';
 import { TRACKS_API_BASE_URL, tracksStreamerAPI, extractTracksSuggestions } from './tracks-api.js';
 import { DeezerRecommendations } from './deezer-recs.js';
 
@@ -415,30 +415,24 @@ export class MusicAPI {
             throw error;
         }
 
-        // pooh/senl (chosen in settings or the player-bar menu, or forced by failover).
-        const source = options?.source || playbackSourceSettings.get();
-        if (source === 'backup' || source === 'pooh') {
-            return this.catalogAPI.getStreamUrl(id, quality, { ...options, track, source });
-        }
-
+        // The backend picks the source; `options.exclude` lists sources that already failed here.
+        const cid = await resolveCatalogId(id, track, this.tracksStreamerAPI, quality);
+        if (!cid) throw new Error(`Could not resolve stream URL for track ID: ${id}`);
+        const exclude = options?.exclude || [];
         try {
-            const stream = await this.tracksStreamerAPI.resolveTrackStream(id, quality, {
-                ...options,
-                track,
-            });
-            if (stream?.url) return stream;
-            const fallback = this.tracksStreamerAPI.getStreamUrl(this.getTracksId(id), quality, { track });
-            if (fallback?.url) return fallback;
+            const picked = await pickStream(cid, quality, { track, exclude });
+            if (picked) return picked;
         } catch (error) {
-            if (source !== 'auto') throw error;
+            // Picker unreachable: play from the default source directly rather than not at all.
+            console.warn('[source-picker] unavailable, using default source:', error);
+            if (!exclude.length && /^\d{17,20}$/.test(cid)) {
+                const direct = this.tracksStreamerAPI.getStreamUrl(cid, quality, { track });
+                if (direct?.url) return { ...direct, provider: 'default', source: 'default' };
+            }
         }
-        if (source === 'auto') {
-            const poohResult = await resolvePoohStream(track, quality).catch(() => null);
-            if (poohResult?.url) return poohResult;
-            const altResult = await resolveAltStream(track, quality).catch(() => null);
-            if (altResult?.url) return altResult;
-        }
-        throw new Error(`Could not resolve stream URL for track ID: ${id}`);
+        const error = new Error(`No source has track ID: ${id}`);
+        error.code = 'NO_SOURCE';
+        throw error;
     }
 
     usesSingleUsePlaybackUrls() {

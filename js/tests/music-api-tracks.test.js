@@ -27,6 +27,12 @@ if (typeof globalThis.localStorage === 'undefined') {
     };
 }
 
+const { pickStreamMock } = vi.hoisted(() => ({ pickStreamMock: vi.fn() }));
+vi.mock('../source-picker.js', async (importOriginal) => ({
+    ...(await importOriginal()),
+    pickStream: pickStreamMock,
+}));
+
 import { MusicAPI } from '../music-api.js';
 
 describe('MusicAPI primary search and streaming integration', () => {
@@ -86,28 +92,17 @@ describe('MusicAPI primary search and streaming integration', () => {
         expect(results.tracks.items[0].title).toBe('Catalog Song');
     });
 
-    it('uses tracksStreamerAPI as primary streaming for any track', async () => {
-        const resolveSpy = vi.spyOn(api.tracksStreamerAPI, 'resolveTrackStream').mockResolvedValueOnce({
-            url: 'https://tracks.monochrome.st/track/101',
-            sourceUrl: 'https://tracks.monochrome.st/track/101',
-            provider: 'monochrome',
-            quality: 'LOSSLESS',
-            qualityDisplay: 'FLAC',
-            playbackType: 'direct',
-            mediaMimeType: 'audio/flac',
-            lossless: true,
-        });
-
+    it('streams whatever source the backend picks', async () => {
+        pickStreamMock.mockResolvedValueOnce({ url: 'https://search-api.monochrome.st/stream/pooh:1', source: 'pooh' });
         const catalogStreamSpy = vi.spyOn(api.catalogAPI, 'getStreamUrl');
 
-        const streamInfo = await api.getStreamUrl('101', 'LOSSLESS', {
+        const streamInfo = await api.getStreamUrl('158277974031556608', 'LOSSLESS', {
             track: { title: 'Some Song', artist: { name: 'Some Artist' } },
         });
 
-        expect(resolveSpy).toHaveBeenCalled();
+        expect(pickStreamMock).toHaveBeenCalledWith('158277974031556608', 'LOSSLESS', expect.any(Object));
         expect(catalogStreamSpy).not.toHaveBeenCalled();
-        expect(streamInfo.url).toBe('https://tracks.monochrome.st/track/101');
-        expect(streamInfo.provider).toBe('monochrome');
+        expect(streamInfo.source).toBe('pooh');
     });
 
     it('fetches albums via tracksStreamerAPI when id has tracks prefix or provider', async () => {
@@ -172,13 +167,12 @@ describe('MusicAPI primary search and streaming integration', () => {
             copyright: '2020 bedroom collective',
             album: { label: 'bedroom collective', copyright: '2020 bedroom collective' },
         };
-        const resolveSpy = vi
-            .spyOn(api.tracksStreamerAPI, 'resolveTrackStream')
-            .mockResolvedValueOnce({ url: 'https://tracks.monochrome.st/track/158277974031556608' });
+        pickStreamMock.mockResolvedValueOnce({
+            url: 'https://search-api.monochrome.st/default/track/158277974031556608',
+        });
 
         const stream = await api.getStreamUrl('158277974031556608', 'LOSSLESS', { track: allowedTrack });
 
-        expect(stream.url).toBe('https://tracks.monochrome.st/track/158277974031556608');
-        expect(resolveSpy).toHaveBeenCalled();
+        expect(stream.url).toBe('https://search-api.monochrome.st/default/track/158277974031556608');
     });
 });

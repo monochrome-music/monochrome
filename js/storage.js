@@ -3154,27 +3154,6 @@ export const musicProviderSettings = {
     },
 };
 
-export const playbackSourceSettings = {
-    KEY: 'playback-source',
-    // primary = default (FLAC), pooh = pooh (FLAC), backup = senl (AAC 320).
-    VALUES: ['auto', 'primary', 'pooh', 'backup'],
-
-    get() {
-        try {
-            const v = localStorage.getItem(this.KEY);
-            return this.VALUES.includes(v) ? v : 'auto';
-        } catch {
-            return 'auto';
-        }
-    },
-
-    set(value) {
-        const v = this.VALUES.includes(value) ? value : 'auto';
-        localStorage.setItem(this.KEY, v);
-        window.dispatchEvent(new CustomEvent('playback-source-changed', { detail: v }));
-    },
-};
-
 export const modalSettings = {
     STORAGE_KEY: 'close-modals-on-navigation',
     INTERCEPT_BACK_KEY: 'intercept-back-to-close-modals',

@@ -20,8 +20,8 @@ import {
     keyboardShortcuts,
 } from './storage.js';
 import { showNotification, downloadTrackWithMetadata, downloadAlbum, downloadPlaylist } from './downloads.js';
-import { downloadQualitySettings, playbackSourceSettings } from './storage.js';
-import { sourceKeyForProvider } from './alt-source.js';
+import { downloadQualitySettings } from './storage.js';
+import { reportPlayback } from './source-picker.js';
 import { clearPlaybackSession, isPlaybackSessionRejected } from './playback-session.js';
 import { updateTabTitle, navigate } from './router.js';
 import { db } from './db.js';
@@ -545,17 +545,18 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
         }
         player.streamRetry.at = now;
         if (player.streamRetry.n >= 2) {
-            // Current source keeps failing: move this track to the next source (Auto mode only).
+            // This source keeps failing: tell the picker and ask it for the next best one.
             const giveUp = () => {
                 player.setLoadingState(false);
                 player.reportUnavailable(player.currentTrack, new Error(reason));
             };
-            if (playbackSourceSettings.get() !== 'auto') return giveUp();
-            const chain = ['primary', 'pooh', 'backup'];
-            const current = sourceKeyForProvider(player.currentStreamProvider);
-            const next = chain[chain.indexOf(current) + 1];
-            if (!next) return giveUp();
-            player.sourceOverride = { id: trackId, source: next };
+            const failed = player.currentStreamInfo;
+            reportPlayback(failed, false);
+            const tried = player.sourceRetry?.id === trackId ? player.sourceRetry.exclude : [];
+            const source = failed?.source;
+            if (!source || tried.includes(source) || tried.length >= 2) return giveUp();
+            player.sourceRetry = { id: trackId, exclude: [...tried, source] };
+            player.preloadCache?.delete?.(trackId);
             player.streamRetry = { id: trackId, n: 0, at: now };
             const resumeAt = element.currentTime || 0;
             const queueIndex = player.currentQueueIndex;

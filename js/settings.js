@@ -1,5 +1,4 @@
 //js/settings
-import { applySourceChange } from './source-menu.js';
 import {
     themeManager,
     lastFMStorage,
@@ -38,7 +37,6 @@ import {
     pwaUpdateSettings,
     contentBlockingSettings,
     musicProviderSettings,
-    playbackSourceSettings,
     gaplessPlaybackSettings,
     analyticsSettings,
     modalSettings,
@@ -954,19 +952,6 @@ export async function initializeSettings(scrobbler, player, api, ui) {
             musicProviderSettings.setProvider(e.target.value);
             // Reload page to apply changes
             window.location.reload();
-        });
-    }
-
-    // Playback source setting
-    const playbackSourceSelect = document.getElementById('playback-source-setting');
-    if (playbackSourceSelect) {
-        playbackSourceSelect.value = playbackSourceSettings.get();
-        playbackSourceSelect.addEventListener('change', (e) => {
-            playbackSourceSettings.set(e.target.value);
-            applySourceChange(player, api);
-        });
-        window.addEventListener('playback-source-changed', (e) => {
-            if (playbackSourceSelect.value !== e.detail) playbackSourceSelect.value = e.detail;
         });
     }
 
