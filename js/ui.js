@@ -16,7 +16,6 @@ import {
     formatDuration,
     escapeHtml,
     getShareUrl,
-    createModal,
 } from './utils.js';
 import { openLyricsPanel, renderLyricsInFullscreen, clearFullscreenLyricsSync } from './lyrics.js';
 import {
@@ -160,7 +159,7 @@ export class UIRenderer {
         this.searchAbortController = null;
         this.vibrantColorCache = new Map();
         this.visualizer = null;
-        this.renderLock = false;
+        this.renderLock = 0;
         this.lastRecommendedTracks = [];
         this.currentArtistId = null;
         try {
@@ -209,8 +208,6 @@ export class UIRenderer {
                 await this.renderHomeEditorsPicks(true, 'home-editors-picks');
             }
         });
-
-        void this.loadDonateGoal();
     }
 
     static async initialize(api, player) {
@@ -2514,7 +2511,7 @@ export class UIRenderer {
         }
 
         if (pageId === 'donate') {
-            void this.loadDonateGoal();
+            this.setupCryptoCopy();
         }
     }
 
@@ -2522,17 +2519,6 @@ export class UIRenderer {
         const list = document.getElementById('donate-crypto-list');
         if (!list || list.dataset.copyBound === 'true') return;
         list.dataset.copyBound = 'true';
-
-        const kofiBtn = document.querySelector('.donate-kofi-btn');
-        if (kofiBtn) {
-            kofiBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                createModal({
-                    title: 'Ko-fi unavailable',
-                    content: '<p>Donations on Ko-fi are temporarily unavailable. We are working to restore them.</p>',
-                });
-            });
-        }
 
         const revealBtn = document.getElementById('donate-crypto-btn');
         const actions = document.getElementById('donate-actions');
@@ -2556,40 +2542,6 @@ export class UIRenderer {
                 showNotification('Failed to copy address');
             }
         });
-    }
-
-    async loadDonateGoal() {
-        this.setupCryptoCopy();
-
-        const goalPercent = document.getElementById('donate-goal-percent');
-        const goalProgress = document.getElementById('donate-goal-progress');
-        const donateBtn = document.querySelector('#page-donate a.btn-primary');
-
-        const sidebarProgress = document.getElementById('sidebar-donate-goal-progress');
-        const sidebarText = document.getElementById('sidebar-donate-goal-text');
-
-        try {
-            const response = await fetch('https://search-api.monochrome.st/default/goal');
-            const data = await response.json();
-            let percentage = 0;
-
-            if (data && data.percentage) {
-                // New format: {"percentage":"76%"}
-                percentage = parseFloat(data.percentage.replace('%', ''));
-            }
-
-            if (goalPercent) goalPercent.textContent = `${percentage.toFixed(1)}%`;
-            if (goalProgress) goalProgress.style.width = `${percentage}%`;
-
-            if (sidebarText) {
-                sidebarText.textContent = `${percentage.toFixed(0)}%`;
-            }
-            if (sidebarProgress) {
-                sidebarProgress.style.width = `${percentage}%`;
-            }
-        } catch (error) {
-            // lowk wrapping it in the try-catch for the larp
-        }
     }
 
     async renderPartiesPage() {
@@ -2914,11 +2866,11 @@ export class UIRenderer {
     }
 
     async renderHomePage() {
-        if (this.renderLock) return;
-        this.renderLock = true;
+        await this.showPage('home');
+        if (this.renderLock && Date.now() - this.renderLock < 20000) return;
+        const lock = (this.renderLock = Date.now());
 
         try {
-            await this.showPage('home');
             await this.setupHomeTabs();
 
             const welcomeEl = document.getElementById('home-welcome');
@@ -2970,7 +2922,7 @@ export class UIRenderer {
                 this.renderHomeArtists(false, seeds),
             ]);
         } finally {
-            this.renderLock = false;
+            if (this.renderLock === lock) this.renderLock = 0;
         }
     }
 

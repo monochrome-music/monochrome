@@ -1602,12 +1602,6 @@
                                     <use svg="!lucide/hand-heart.svg" size="24" />
                                     <span>Donate</span>
                                 </a>
-                                <div id="sidebar-donate-goal-container" class="sidebar-donate-goal">
-                                    <div class="sidebar-donate-goal-track">
-                                        <div id="sidebar-donate-goal-progress" class="sidebar-donate-goal-fill"></div>
-                                    </div>
-                                    <span id="sidebar-donate-goal-text">0%</span>
-                                </div>
                             </li>
                             <li class="nav-item" id="sidebar-nav-settings">
                                 <a href="/settings">
@@ -5663,27 +5657,15 @@
                             If Monochrome has been useful to you and you're able to, consider making a donation. It
                             helps pay for the server and domain, and you get to support us :)
                         </p>
-                        <div class="donate-goal-card">
-                            <div class="donate-goal-card-header">
-                                <span class="donate-goal-card-label">Donation Goal</span>
-                                <span id="donate-goal-percent" class="donate-goal-card-percent">0%</span>
-                            </div>
-                            <div class="donate-goal-track">
-                                <div id="donate-goal-progress" class="donate-goal-fill"></div>
-                            </div>
-                            <div class="donate-goal-card-footer">
-                                <span>of $1,000.00 goal</span>
-                            </div>
-                        </div>
                         <div class="donate-actions" id="donate-actions">
-                            <a
-                                href="https://ko-fi.com/monochrometf"
-                                target="_blank"
-                                rel="noopener noreferrer"
+                            <button
+                                type="button"
                                 class="btn-primary donate-kofi-btn"
+                                disabled
+                                title="Ko-fi is temporarily unavailable"
                             >
-                                Donate on Ko-fi
-                            </a>
+                                Ko-fi (unavailable)
+                            </button>
                             <button type="button" class="btn-primary donate-crypto-btn" id="donate-crypto-btn">
                                 Donate with crypto
                             </button>
