@@ -3,6 +3,9 @@ import PocketBase from 'pocketbase';
 import { db } from '../db.js';
 import { authManager } from './auth.js';
 import { authApi, dataApi } from './authApi.js';
+import { showToast } from '../ui/components/index.js';
+import { minifyLibraryItem } from './syncUtils.js';
+import { parseRelaxedContainerLiteral } from '../security.js';
 
 const DEFAULT_POCKETBASE_URL = 'https://api.monochrome.st';
 const POCKETBASE_URL =
@@ -151,23 +154,9 @@ const syncManager = {
                 return JSON.parse(recovered);
             } catch {
                 try {
-                    // Python-style fallback (Single quotes, True/False, None)
-                    // This handles data that was incorrectly serialized as Python repr string
-                    if (str.includes("'") || str.includes('True') || str.includes('False')) {
-                        const jsFriendly = str
-                            .replace(/\bTrue\b/g, 'true')
-                            .replace(/\bFalse\b/g, 'false')
-                            .replace(/\bNone\b/g, 'null');
-
-                        // Basic safety check: ensure it looks like a structure and doesn't contain obvious code vectors
-                        if (
-                            (jsFriendly.trim().startsWith('[') || jsFriendly.trim().startsWith('{')) &&
-                            !jsFriendly.match(/function|=>|window|document|alert|eval/)
-                        ) {
-                            // TODO: maybe this could be parsed as json5?
-                            // eslint-disable-next-line @typescript-eslint/no-implied-eval
-                            return new Function('return ' + jsFriendly)();
-                        }
+                    const parsedFallback = parseRelaxedContainerLiteral(str);
+                    if (parsedFallback !== undefined) {
+                        return parsedFallback;
                     }
                 } catch (error) {
                     console.log(error); // Ignore fallback error
@@ -265,106 +254,7 @@ const syncManager = {
     },
 
     _minifyItem(type, item) {
-        if (!item) return item;
-
-        const base = {
-            id: item.id,
-            addedAt: item.addedAt || Date.now(),
-        };
-
-        if (type === 'track') {
-            return {
-                ...base,
-                title: item.title || null,
-                duration: item.duration || null,
-                explicit: item.explicit || false,
-                artist: item.artist || (item.artists && item.artists.length > 0 ? item.artists[0] : null) || null,
-                artists: item.artists?.map((a) => ({ id: a.id, name: a.name || null })) || [],
-                album: item.album
-                    ? {
-                          id: item.album.id,
-                          title: item.album.title || null,
-                          cover: item.album.cover || null,
-                          releaseDate: item.album.releaseDate || null,
-                          vibrantColor: item.album.vibrantColor || null,
-                          artist: item.album.artist || null,
-                          numberOfTracks: item.album.numberOfTracks || null,
-                      }
-                    : null,
-                copyright: item.copyright || null,
-                isrc: item.isrc || null,
-                trackNumber: item.trackNumber || null,
-                streamStartDate: item.streamStartDate || null,
-                version: item.version || null,
-                mixes: item.mixes || null,
-                isPodcast: item.isPodcast || (item.id && String(item.id).startsWith('podcast_')) || null,
-                enclosureUrl: item.enclosureUrl || null,
-                enclosureType: item.enclosureType || null,
-                enclosureLength: item.enclosureLength || null,
-            };
-        }
-
-        if (type === 'video') {
-            return {
-                ...base,
-                type: 'video',
-                title: item.title || null,
-                duration: item.duration || null,
-                image: item.image || item.cover || null,
-                artist: item.artist || (item.artists && item.artists.length > 0 ? item.artists[0] : null) || null,
-                artists: item.artists?.map((a) => ({ id: a.id, name: a.name || null })) || [],
-                album: item.album || { title: 'Video', cover: item.image || item.cover },
-            };
-        }
-
-        if (type === 'album') {
-            return {
-                ...base,
-                title: item.title || null,
-                cover: item.cover || null,
-                releaseDate: item.releaseDate || null,
-                explicit: item.explicit || false,
-                artist: item.artist
-                    ? { name: item.artist.name || null, id: item.artist.id }
-                    : item.artists?.[0]
-                      ? { name: item.artists[0].name || null, id: item.artists[0].id }
-                      : null,
-                type: item.type || null,
-                numberOfTracks: item.numberOfTracks || null,
-            };
-        }
-
-        if (type === 'artist') {
-            return {
-                ...base,
-                name: item.name || null,
-                picture: item.picture || item.image || null,
-            };
-        }
-
-        if (type === 'playlist') {
-            return {
-                uuid: item.uuid || item.id,
-                addedAt: item.addedAt || Date.now(),
-                title: item.title || item.name || null,
-                image: item.image || item.squareImage || item.cover || null,
-                numberOfTracks: item.numberOfTracks || (item.tracks ? item.tracks.length : 0),
-                user: item.user ? { name: item.user.name || null } : null,
-            };
-        }
-
-        if (type === 'mix') {
-            return {
-                id: item.id,
-                addedAt: item.addedAt || Date.now(),
-                title: item.title,
-                subTitle: item.subTitle,
-                mixType: item.mixType,
-                cover: item.cover,
-            };
-        }
-
-        return item;
+        return minifyLibraryItem(type, item, { defaultAddedAtNow: true });
     },
 
     async syncHistoryItem(historyEntry) {
@@ -586,10 +476,10 @@ const syncManager = {
                 }),
             });
             this._userRecordCache = null;
-            alert('Cloud data cleared successfully.');
+            showToast('Cloud data cleared', 'success');
         } catch (error) {
-            console.error('Failed to clear cloud data!', error);
-            alert('Failed to clear cloud data! :( Check console for details.');
+            console.error('Failed to clear cloud data', error);
+            showToast('Failed to clear cloud data. Check the console for details.', 'error');
         }
     },
 

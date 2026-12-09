@@ -1,10 +1,13 @@
 import { syncManager } from './accounts/pocketbase.js';
 import { authManager } from './accounts/auth.js';
-import { navigate } from './router.js';
+import { navigate } from './navigation.js';
 import { MusicAPI } from './music-api.js';
 import { apiSettings } from './storage.js';
 import { debounce, escapeHtml } from './utils.js';
+import { uploadMediaImage } from './mediaUpload.js';
+import { sanitizeHttpUrl } from './security.js';
 import { Player } from './player.js';
+import { showAlertDialog, showToast } from './ui/components/index.js';
 
 // objects execution february 29th 2027
 
@@ -37,28 +40,29 @@ const usernameError = document.getElementById('username-error');
 let currentFavoriteAlbums = [];
 const api = new MusicAPI(apiSettings);
 
-async function uploadImage(file) {
-    try {
-        const fileNameWithoutSpace = file.name.replace(/\s/g, '_');
-        const response = await fetch(`https://worker.uploads.monochrome.qzz.io/${fileNameWithoutSpace}`, {
-            method: 'PUT',
-            headers: {
-                'x-api-key': 'if_youre_reading_this_fuck_off',
-                'Content-Type': file.type || 'application/octet-stream',
-            },
-            body: file,
-        });
-
-        if (!response.ok) {
-            if (response.status === 413) throw new Error('File exceeds 10MB');
-            throw new Error(`Upload failed: ${response.status}`);
-        }
-
-        return `https://images.monochrome.qzz.io/${await response.text()}`;
-    } catch (error) {
-        console.error('Upload error:', error);
-        throw error;
+const sanitizeCoverUrl = (url) => {
+    if (typeof url === 'string' && url.startsWith('/') && !url.startsWith('//')) {
+        return url;
     }
+    return sanitizeHttpUrl(url) || '/assets/appicon.png';
+};
+
+const attachFallbackImageHandlers = (container) => {
+    container?.querySelectorAll('img[data-fallback-src]').forEach((img) => {
+        img.addEventListener(
+            'error',
+            () => {
+                if (img.dataset.fallbackSrc && img.getAttribute('src') !== img.dataset.fallbackSrc) {
+                    img.setAttribute('src', img.dataset.fallbackSrc);
+                }
+            },
+            { once: true }
+        );
+    });
+};
+
+async function uploadImage(file) {
+    return uploadMediaImage(file, { normalizeSpaces: true });
 }
 
 function setupImageUploadControl(idPrefix) {
@@ -96,19 +100,19 @@ function setupImageUploadControl(idPrefix) {
         if (!file) return;
 
         if (!file.type.startsWith('image/')) {
-            alert('Please select an image file');
+            await showAlertDialog({ title: 'Invalid file', message: 'Please select an image file.' });
             return;
         }
 
         statusEl.style.display = 'block';
-        statusEl.textContent = 'Uploading...';
+        statusEl.textContent = 'Uploading…';
         statusEl.style.color = 'var(--muted-foreground)';
         uploadBtn.disabled = true;
 
         try {
             const url = await uploadImage(file);
             urlInput.value = url;
-            statusEl.textContent = 'Done!';
+            statusEl.textContent = 'Done';
             statusEl.style.color = '#10b981';
             setTimeout(() => {
                 statusEl.style.display = 'none';
@@ -226,9 +230,13 @@ export async function loadProfile(username) {
     }
 
     if (profile.website) {
-        const webEl = document.getElementById('profile-website');
-        webEl.href = profile.website;
-        webEl.style.display = 'inline-block';
+        const safeWebsite = sanitizeHttpUrl(profile.website);
+        if (safeWebsite) {
+            const webEl = document.getElementById('profile-website');
+            webEl.href = safeWebsite;
+            webEl.rel = 'noopener noreferrer';
+            webEl.style.display = 'inline-block';
+        }
     }
 
     if (profile.favorite_albums && profile.favorite_albums.length > 0) {
@@ -236,12 +244,12 @@ export async function loadProfile(username) {
             favAlbumsSection.style.display = 'block';
             favAlbumsContainer.innerHTML = profile.favorite_albums
                 .map((album) => {
-                    const image = api.getCoverUrl(album.cover);
+                    const image = sanitizeCoverUrl(api.getCoverUrl(album.cover));
                     return `
                     <div class="favorite-album-item" style="display: flex; gap: 1rem; margin-bottom: 1rem; background: var(--card); padding: 1rem; border-radius: var(--radius); border: 1px solid var(--border);">
-                        <div class="card" style="width: 120px; flex-shrink: 0; padding: 0; border: none; background: transparent; cursor: pointer;" onclick="window.location.hash='/album/${album.id}'">
+                        <div class="card favorite-album-card" data-album-id="${escapeHtml(String(album.id))}" style="width: 120px; flex-shrink: 0; padding: 0; border: none; background: transparent; cursor: pointer;">
                             <div class="card-image-wrapper" style="margin-bottom: 0.5rem;">
-                                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${image}" class="card-image" loading="lazy" style="border-radius: var(--radius);">
+                                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${escapeHtml(image)}" class="card-image" loading="lazy" style="border-radius: var(--radius);">
                             </div>
                             <div class="card-info">
                                 <div class="card-title" style="font-size: 0.9rem;">${escapeHtml(album.title)}</div>
@@ -256,12 +264,20 @@ export async function loadProfile(username) {
                 `;
                 })
                 .join('');
+
+            favAlbumsContainer.querySelectorAll('.favorite-album-card').forEach((card) => {
+                card.addEventListener('click', () => {
+                    const albumId = card.dataset.albumId;
+                    if (albumId) navigate(`/album/${encodeURIComponent(albumId)}`);
+                });
+            });
         }
     }
 
     if (profile.lastfm_username && profile.privacy?.lastfm !== 'private') {
         const lfmEl = document.getElementById('profile-lastfm');
-        lfmEl.href = `https://last.fm/user/${profile.lastfm_username}`;
+        lfmEl.href = `https://last.fm/user/${encodeURIComponent(profile.lastfm_username)}`;
+        lfmEl.rel = 'noopener noreferrer';
         lfmEl.style.display = 'inline-block';
     }
 
@@ -290,21 +306,28 @@ export async function loadProfile(username) {
                                     date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                             }
 
+                            const safeTrackName = escapeHtml(String(track.name || ''));
+                            const rawArtistName =
+                                track.artist?.['#text'] || track.artist?.name || track.artist || 'Unknown Artist';
+                            const safeArtistName = escapeHtml(String(rawArtistName));
+                            const safeImage = escapeHtml(sanitizeCoverUrl(image));
+
                             return `
-                        <div class="track-item lastfm-track" data-title="${escapeHtml(track.name)}" data-artist="${escapeHtml(track.artist?.['#text'] || track.artist?.name || '')}" style="grid-template-columns: 40px 1fr auto; cursor: pointer;">
-                            <img crossorigin="anonymous" referrerpolicy="no-referrer" id="${track._imgId}" src="${image}" class="track-item-cover" style="width: 40px; height: 40px; border-radius: 4px;" loading="lazy" onerror="this.src='/assets/appicon.png'">
+                        <div class="track-item lastfm-track" data-title="${safeTrackName}" data-artist="${escapeHtml(String(track.artist?.['#text'] || track.artist?.name || ''))}" style="grid-template-columns: 40px 1fr auto; cursor: pointer;">
+                            <img crossorigin="anonymous" referrerpolicy="no-referrer" id="${track._imgId}" src="${safeImage}" data-fallback-src="/assets/appicon.png" class="track-item-cover" style="width: 40px; height: 40px; border-radius: 4px;" loading="lazy">
                             <div class="track-item-info">
                                 <div class="track-item-details">
-                                    <div class="title">${track.name}</div>
-                                    <div class="artist">${track.artist?.['#text'] || track.artist?.name || track.artist || 'Unknown Artist'}</div>
+                                    <div class="title">${safeTrackName}</div>
+                                    <div class="artist">${safeArtistName}</div>
                                 </div>
                             </div>
-                            <div class="track-item-duration" style="font-size: 0.8rem; min-width: auto;">${dateDisplay}</div>
+                            <div class="track-item-duration" style="font-size: 0.8rem; min-width: auto;">${escapeHtml(dateDisplay)}</div>
                         </div>
                     `;
                         })
                         .join('');
 
+                    attachFallbackImageHandlers(recentContainer);
                     recentContainer.querySelectorAll('.track-item').forEach((item) => {
                         item.addEventListener('click', () => handleTrackClick(item.dataset.title, item.dataset.artist));
                         item.addEventListener('contextmenu', (e) => {
@@ -340,20 +363,25 @@ export async function loadProfile(username) {
                             artist._imgId = imgId;
                             artist._needsCover = !hasImage;
 
+                            const safeArtistName = escapeHtml(String(artist.name || ''));
+                            const safeImage = escapeHtml(sanitizeCoverUrl(image));
+                            const playCount = parseInt(artist.playcount || '0', 10) || 0;
+
                             return `
-                        <div class="card artist lastfm-card" data-name="${escapeHtml(artist.name)}" style="cursor: pointer;">
+                        <div class="card artist lastfm-card" data-name="${safeArtistName}" style="cursor: pointer;">
                             <div class="card-image-wrapper">
-                                <img crossorigin="anonymous" referrerpolicy="no-referrer" id="${imgId}" src="${image}" class="card-image" loading="lazy" onerror="this.src='/assets/appicon.png'">
+                                <img crossorigin="anonymous" referrerpolicy="no-referrer" id="${imgId}" src="${safeImage}" data-fallback-src="/assets/appicon.png" class="card-image" loading="lazy">
                             </div>
                             <div class="card-info">
-                                <div class="card-title">${artist.name}</div>
-                                <div class="card-subtitle">${parseInt(artist.playcount).toLocaleString()} plays</div>
+                                <div class="card-title">${safeArtistName}</div>
+                                <div class="card-subtitle">${escapeHtml(playCount.toLocaleString())} plays</div>
                             </div>
                         </div>
                     `;
                         })
                         .join('');
 
+                    attachFallbackImageHandlers(topArtistsContainer);
                     topArtistsContainer.querySelectorAll('.card').forEach((card) => {
                         card.addEventListener('click', () => handleArtistClick(card.dataset.name));
                         card.addEventListener('contextmenu', (e) => {
@@ -391,20 +419,25 @@ export async function loadProfile(username) {
                                 (typeof album.artist === 'string' ? album.artist : 'Unknown Artist');
                             album._artistName = artistName;
 
+                            const safeAlbumName = escapeHtml(String(album.name || ''));
+                            const safeArtistName = escapeHtml(String(artistName));
+                            const safeImage = escapeHtml(sanitizeCoverUrl(image));
+
                             return `
-                        <div class="card lastfm-card" data-name="${escapeHtml(album.name)}" data-artist="${escapeHtml(artistName)}" style="cursor: pointer;">
+                        <div class="card lastfm-card" data-name="${safeAlbumName}" data-artist="${safeArtistName}" style="cursor: pointer;">
                             <div class="card-image-wrapper">
-                                <img crossorigin="anonymous" referrerpolicy="no-referrer" id="${imgId}" src="${image}" class="card-image" loading="lazy" onerror="this.src='/assets/appicon.png'">
+                                <img crossorigin="anonymous" referrerpolicy="no-referrer" id="${imgId}" src="${safeImage}" data-fallback-src="/assets/appicon.png" class="card-image" loading="lazy">
                             </div>
                             <div class="card-info">
-                                <div class="card-title">${album.name}</div>
-                                <div class="card-subtitle">${artistName}</div>
+                                <div class="card-title">${safeAlbumName}</div>
+                                <div class="card-subtitle">${safeArtistName}</div>
                             </div>
                         </div>
                     `;
                         })
                         .join('');
 
+                    attachFallbackImageHandlers(topAlbumsContainer);
                     topAlbumsContainer.querySelectorAll('.card').forEach((card) => {
                         card.addEventListener('click', () => handleAlbumClick(card.dataset.name, card.dataset.artist));
                         card.addEventListener('contextmenu', (e) => {
@@ -442,21 +475,27 @@ export async function loadProfile(username) {
                                 (typeof track.artist === 'string' ? track.artist : 'Unknown Artist');
                             track._artistName = artistName;
 
+                            const safeTrackName = escapeHtml(String(track.name || ''));
+                            const safeArtistName = escapeHtml(String(artistName));
+                            const safeImage = escapeHtml(sanitizeCoverUrl(image));
+                            const playCount = parseInt(track.playcount || '0', 10) || 0;
+
                             return `
-                        <div class="track-item lastfm-track" data-title="${escapeHtml(track.name)}" data-artist="${escapeHtml(artistName)}" style="grid-template-columns: 40px 1fr auto; cursor: pointer;">
-                            <img crossorigin="anonymous" referrerpolicy="no-referrer" id="${imgId}" src="${image}" class="track-item-cover" style="width: 40px; height: 40px; border-radius: 4px;" loading="lazy" onerror="this.src='/assets/appicon.png'">
+                        <div class="track-item lastfm-track" data-title="${safeTrackName}" data-artist="${safeArtistName}" style="grid-template-columns: 40px 1fr auto; cursor: pointer;">
+                            <img crossorigin="anonymous" referrerpolicy="no-referrer" id="${imgId}" src="${safeImage}" data-fallback-src="/assets/appicon.png" class="track-item-cover" style="width: 40px; height: 40px; border-radius: 4px;" loading="lazy">
                             <div class="track-item-info">
                                 <div class="track-item-details">
-                                    <div class="title">${track.name}</div>
-                                    <div class="artist">${artistName}</div>
+                                    <div class="title">${safeTrackName}</div>
+                                    <div class="artist">${safeArtistName}</div>
                                 </div>
                             </div>
-                            <div class="track-item-duration" style="font-size: 0.8rem; min-width: auto;">${parseInt(track.playcount).toLocaleString()} plays</div>
+                            <div class="track-item-duration" style="font-size: 0.8rem; min-width: auto;">${escapeHtml(playCount.toLocaleString())} plays</div>
                         </div>
                     `;
                         })
                         .join('');
 
+                    attachFallbackImageHandlers(topTracksContainer);
                     topTracksContainer.querySelectorAll('.track-item').forEach((item) => {
                         item.addEventListener('click', () => handleTrackClick(item.dataset.title, item.dataset.artist));
                         item.addEventListener('contextmenu', (e) => {
@@ -607,7 +646,7 @@ async function saveProfile() {
             window.history.replaceState(null, '', `/user/@${newUsername}`);
         }
     } catch (e) {
-        alert('Failed to save profile. See console.');
+        showToast('Failed to save profile. Check the console for details.', 'error');
         console.error(e);
     } finally {
         saveProfileBtn.disabled = false;
@@ -669,16 +708,16 @@ const performStatusSearch = debounce(async (query) => {
         const createItem = (item, type) => {
             const div = document.createElement('div');
             div.className = 'search-result-item';
-            const title = item.title;
+            const title = String(item.title || '');
             const subtitle =
                 type === 'track' ? item.artist?.name || 'Unknown Artist' : item.artist?.name || 'Unknown Artist';
-            const image = api.getCoverUrl(item.album?.cover || item.cover);
+            const image = sanitizeCoverUrl(api.getCoverUrl(item.album?.cover || item.cover));
 
             div.innerHTML = `
-                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${image}">
+                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${escapeHtml(image)}">
                 <div class="search-result-info">
-                    <div class="search-result-title">${title}</div>
-                    <div class="search-result-subtitle">${type === 'track' ? 'Song' : 'Album'} • ${subtitle}</div>
+                    <div class="search-result-title">${escapeHtml(title)}</div>
+                    <div class="search-result-subtitle">${type === 'track' ? 'Song' : 'Album'} • ${escapeHtml(String(subtitle))}</div>
                 </div>
             `;
 
@@ -836,7 +875,7 @@ async function handleArtistClick(name) {
         if (results.items.length > 0) {
             navigate(`/artist/${results.items[0].id}`);
         } else {
-            alert('Artist not found in library');
+            showToast('Artist not found in library', 'info');
         }
     } catch (e) {
         console.error(e);
@@ -850,7 +889,7 @@ async function handleAlbumClick(name, artist) {
         if (results.items.length > 0) {
             navigate(`/album/${results.items[0].id}`);
         } else {
-            alert('Album not found in library');
+            showToast('Album not found in library', 'info');
         }
     } catch (e) {
         console.error(e);
@@ -868,7 +907,7 @@ async function handleTrackClick(title, artist) {
                 Player.instance.playTrackFromQueue();
             }
         } else {
-            alert('Track not found');
+            showToast('Track not found', 'info');
         }
     } catch (e) {
         console.error(e);

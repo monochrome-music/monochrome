@@ -72,7 +72,7 @@ export const getTrackYearDisplay = (track) => {
 };
 
 export const createPlaceholder = (text, isLoading = false) => {
-    return `<div class="placeholder-text ${isLoading ? 'loading' : ''}">${text}</div>`;
+    return `<div class="placeholder-text ${isLoading ? 'loading' : ''}">${escapeHtml(String(text ?? ''))}</div>`;
 };
 
 export const trackDataStore = new WeakMap();
@@ -309,7 +309,7 @@ export const createQualityBadgeHTML = (track) => {
     if (hasDetailedLosslessInfo) {
         const badgeText = formatQualityBadgeText(playbackInfo, null, derivedQuality);
         if (badgeText) {
-            return `<span class="quality-badge quality-hires" title="${escapeHtml(badgeText)}">${escapeHtml(badgeText)}</span>`;
+            return `<span class="quality-badge quality-hires" data-tooltip="${escapeHtml(badgeText)}">${escapeHtml(badgeText)}</span>`;
         }
     }
 
@@ -319,11 +319,11 @@ export const createQualityBadgeHTML = (track) => {
         track?.mediaMetadata?.tags?.includes('LOSSLESS') ||
         track?.album?.mediaMetadata?.tags?.includes('LOSSLESS')
     ) {
-        return '<span class="quality-badge quality-hires" title="FLAC">FLAC</span>';
+        return '<span class="quality-badge quality-hires" data-tooltip="FLAC">FLAC</span>';
     }
 
     if (derivedQuality === 'HIGH' || derivedQuality === 'LOW') {
-        return '<span class="quality-badge quality-hires" title="AAC">AAC</span>';
+        return '<span class="quality-badge quality-hires" data-tooltip="AAC">AAC</span>';
     }
 
     return '';
@@ -538,9 +538,11 @@ export const escapeHtml = (unsafe) => {
 
 export const decodeHtml = (html) => {
     if (!html) return '';
-    const div = document.createElement('div');
-    div.innerHTML = html;
-    return div.textContent;
+    if (typeof DOMParser !== 'undefined') {
+        const doc = new DOMParser().parseFromString(String(html), 'text/html');
+        return doc.body?.textContent || '';
+    }
+    return String(html);
 };
 
 export const getTrackTitle = (track, { fallback = 'Unknown Title' } = {}) => {

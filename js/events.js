@@ -8,6 +8,7 @@ import {
     getShareUrl,
     escapeHtml,
 } from './utils.js';
+import { sanitizeHttpUrl } from './security.js';
 import {
     lastFMStorage,
     libreFmSettings,
@@ -18,10 +19,13 @@ import {
     crossfadeSettings,
     donationPromptSettings,
     keyboardShortcuts,
+    contentBlockingSettings,
+    autoplaySettings,
+    downloadQualitySettings,
 } from './storage.js';
-import { showNotification, downloadTrackWithMetadata, downloadAlbum, downloadPlaylist } from './downloads.js';
+import { showNotification } from './notifications.js';
+import { downloadTrackWithMetadata, downloadAlbum, downloadPlaylist } from './downloads.js';
 import { removeModal } from './modal.js';
-import { downloadQualitySettings } from './storage.js';
 import { reportPlayback } from './source-picker.js';
 import { clearPlaybackSession, isPlaybackSessionRejected } from './playback-session.js';
 import { updateTabTitle, navigate } from './router.js';
@@ -33,6 +37,7 @@ import { hapticLongPress, hapticMedium, hapticLight } from './haptics.js';
 import { SVG_BIN, SVG_MUTE, SVG_VOLUME, SVG_CHECKBOX, SVG_CHECKBOX_CHECKED } from './icons.js';
 import { partyManager } from './listening-party.js';
 import { MusicAPI } from './music-api.js';
+import { showConfirmDialog, showPromptDialog, showToast } from './ui/components/index.js';
 import { LyricsManager } from './lyrics.js';
 import { Player } from './player.js';
 import { UIRenderer } from './ui.js';
@@ -290,7 +295,7 @@ document.addEventListener('keydown', async (e) => {
                     detail: { playlist },
                 })
             );
-            alert('tracks pasted. refresh page to see changes');
+            showToast('Tracks pasted into playlist', 'success');
         } catch (error) {
             console.error(error);
         }
@@ -357,7 +362,12 @@ async function showMultiSelectPlaylistModal(tracks) {
     });
 
     modal.querySelector('.create-new-playlist').addEventListener('click', async () => {
-        const name = prompt('Playlist name:');
+        const name = await showPromptDialog({
+            title: 'Create playlist',
+            label: 'Playlist name',
+            placeholder: 'My playlist',
+            confirmLabel: 'Create',
+        });
         if (name) {
             await db.createPlaylist(name, tracks).then((_playlist) => {
                 showNotification(`Created playlist "${name}" with ${tracks.length} tracks`);
@@ -815,8 +825,9 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
         const mode = await player.toggleRepeat();
         repeatBtn.classList.toggle('active', mode !== REPEAT_MODE.OFF);
         repeatBtn.classList.toggle('repeat-one', mode === REPEAT_MODE.ONE);
-        repeatBtn.title =
-            mode === REPEAT_MODE.OFF ? 'Repeat' : mode === REPEAT_MODE.ALL ? 'Repeat Queue' : 'Repeat One';
+        const repeatLabel = mode === REPEAT_MODE.OFF ? 'Repeat' : mode === REPEAT_MODE.ALL ? 'Repeat queue' : 'Repeat one';
+        repeatBtn.dataset.tooltip = repeatLabel;
+        repeatBtn.setAttribute('aria-label', repeatLabel);
     });
 
     window.addEventListener('radio-state-changed', (e) => {
@@ -1319,7 +1330,7 @@ export async function showAddToPlaylistModal(track) {
                     <span>${p.name}</span>
                     ${
                         alreadyContains
-                            ? `<button class="remove-from-playlist-btn-modal" title="Remove from playlist" style="background: transparent; border: none; color: inherit; cursor: pointer; padding: 4px; display: flex; align-items: center;">${SVG_BIN(20)}</button>`
+                            ? `<button class="remove-from-playlist-btn-modal" aria-label="Remove from playlist" data-tooltip="Remove from playlist" style="background: transparent; border: none; color: inherit; cursor: pointer; padding: 4px; display: flex; align-items: center;">${SVG_BIN(20)}</button>`
                             : ''
                     }
                 </div>
@@ -1363,7 +1374,7 @@ export async function showAddToPlaylistModal(track) {
             if (coverUrlInput) coverUrlInput.style.display = 'none';
             if (coverToggleUrlBtn) {
                 coverToggleUrlBtn.textContent = 'Paste URL';
-                coverToggleUrlBtn.title = 'Switch to URL input';
+                coverToggleUrlBtn.dataset.tooltip = 'Switch to URL input';
             }
 
             // Pass track
@@ -1485,7 +1496,6 @@ export async function handleTrackAction(
     if (isCollection && collectionActions.includes(action)) {
         try {
             // Check if album/artist is blocked
-            const { contentBlockingSettings } = await import('./storage.js');
             if (type === 'album' && contentBlockingSettings.shouldHideAlbum(item)) {
                 showNotification('This album is blocked');
                 return;
@@ -1613,7 +1623,6 @@ export async function handleTrackAction(
 
     // Individual Track Actions
     // Check if track/artist is blocked
-    const { contentBlockingSettings } = await import('./storage.js');
     const BLOCKED_PLAY_ACTIONS = new Set(['play-card', 'add-to-queue', 'play-next', 'start-mix']);
     if (type === 'track' && BLOCKED_PLAY_ACTIONS.has(action) && contentBlockingSettings.shouldHideTrack(item)) {
         showNotification('This track is blocked');
@@ -1693,7 +1702,9 @@ export async function handleTrackAction(
                 }
             }
             btn.classList.toggle('active', added);
-            btn.title = added ? 'Remove from Favorites' : 'Add to Favorites';
+            const likeLabel = added ? 'Remove from favorites' : 'Add to favorites';
+            btn.dataset.tooltip = likeLabel;
+            btn.setAttribute('aria-label', likeLabel);
         });
 
         // Handle Library Page Update
@@ -1826,7 +1837,7 @@ export async function handleTrackAction(
                         <span>${p.name}</span>
                         ${
                             alreadyContains
-                                ? `<button class="remove-from-playlist-btn-modal" title="Remove from playlist" style="background: transparent; border: none; color: inherit; cursor: pointer; padding: 4px; display: flex; align-items: center;">${SVG_BIN(20)}</button>`
+                                ? `<button class="remove-from-playlist-btn-modal" aria-label="Remove from playlist" data-tooltip="Remove from playlist" style="background: transparent; border: none; color: inherit; cursor: pointer; padding: 4px; display: flex; align-items: center;">${SVG_BIN(20)}</button>`
                                 : ''
                         }
                     </div>
@@ -1870,7 +1881,7 @@ export async function handleTrackAction(
                 if (coverUrlInput) coverUrlInput.style.display = 'none';
                 if (coverToggleUrlBtn) {
                     coverToggleUrlBtn.textContent = 'Paste URL';
-                    coverToggleUrlBtn.title = 'Switch to URL input';
+                    coverToggleUrlBtn.dataset.tooltip = 'Switch to URL input';
                 }
 
                 // Pass track
@@ -1945,12 +1956,14 @@ export async function handleTrackAction(
         const url = storedHref
             ? `${window.location.origin}${storedHref}`
             : `${window.location.origin}/${type}/${item.id || item.uuid}`;
-
-        window.open(url, '_blank');
+        const safeUrl = sanitizeHttpUrl(url);
+        if (safeUrl) {
+            window.open(safeUrl, '_blank', 'noopener,noreferrer');
+        }
     } else if (action === 'open-in-harmony') {
         const gtin = item.upc || item.gtin || '';
         const harmonyUrl = `https://harmony.pulsewidth.org.uk/release?url=&gtin=${encodeURIComponent(gtin)}&region=&musicbrainz=&deezer=&itunes=&spotify=&beatport=`;
-        window.open(harmonyUrl, '_blank');
+        window.open(harmonyUrl, '_blank', 'noopener,noreferrer');
     } else if (action === 'track-info') {
         // Show detailed track info modal
         const isTracker = item.isTracker;
@@ -2112,13 +2125,13 @@ export async function handleTrackAction(
             url = item.remoteUrl;
         }
 
-        if (url) {
-            window.open(url, '_blank');
+        const safeUrl = url ? sanitizeHttpUrl(url) : '';
+        if (safeUrl) {
+            window.open(safeUrl, '_blank', 'noopener,noreferrer');
         } else {
             showNotification('No original URL available for this track.');
         }
     } else if (action === 'block-track') {
-        const { contentBlockingSettings } = await import('./storage.js');
         if (contentBlockingSettings.isTrackBlocked(item.id)) {
             contentBlockingSettings.unblockTrack(item.id);
             showNotification(`Unblocked track: ${item.title}`);
@@ -2127,7 +2140,6 @@ export async function handleTrackAction(
             showNotification(`Blocked track: ${item.title}`);
         }
     } else if (action === 'block-album') {
-        const { contentBlockingSettings } = await import('./storage.js');
         const albumId = type === 'album' ? item.id : item.album?.id;
         const albumTitle = type === 'album' ? item.title || item.name : item.album?.title || item.album?.name;
         const albumArtist =
@@ -2148,7 +2160,6 @@ export async function handleTrackAction(
             showNotification(`Blocked album: ${albumTitle || 'Unknown Album'}`);
         }
     } else if (action === 'block-artist') {
-        const { contentBlockingSettings } = await import('./storage.js');
         const artistId = item.artist?.id || item.artists?.[0]?.id;
         const artistName = item.artist?.name || item.artists?.[0]?.name || item.name;
 
@@ -2169,7 +2180,14 @@ export async function handleTrackAction(
     } else if (action === 'delete-user-playlist') {
         const contextMenu = document.getElementById('context-menu');
         const playlistId = item.id || item.uuid;
-        if (confirm('Are you sure you want to delete this playlist?')) {
+        if (
+            await showConfirmDialog({
+                title: 'Delete playlist',
+                message: 'Are you sure you want to delete this playlist?',
+                confirmLabel: 'Delete',
+                isDanger: true,
+            })
+        ) {
             await db.deletePlaylist(playlistId);
             await syncManager.syncUserPlaylist({ id: playlistId }, 'delete');
             try {
@@ -2214,8 +2232,6 @@ async function updateContextMenuLikeState(contextMenu, contextTrack) {
     }
 
     // Update block/unblock labels
-    const { contentBlockingSettings } = await import('./storage.js');
-
     const blockTrackItem = contextMenu.querySelector('li[data-action="block-track"]');
     if (blockTrackItem) {
         const isBlocked = contentBlockingSettings.isTrackBlocked(contextTrack.id);
@@ -2478,7 +2494,6 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
                         document.getElementById('shuffle-btn').classList.remove('active');
                         player.playTrackFromQueue();
 
-                        const { autoplaySettings } = await import('./storage.js');
                         const fetchRecs = autoplaySettings.isSmartRecsEnabled()
                             ? (async () => {
                                   const { smartRecommendations } = await import('./smart-recommendations.js');

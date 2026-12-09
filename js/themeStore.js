@@ -3,6 +3,14 @@ import { authManager } from './accounts/auth.js';
 import { authApi } from './accounts/authApi.js';
 import { navigate } from './router.js';
 import { SVG_BIN, SVG_SQUARE_PEN } from './icons.js';
+import { showAlertDialog, showConfirmDialog, showToast } from './ui/components/index.js';
+import {
+    sanitizeCssDeclarationValue,
+    sanitizeFontFamily,
+    sanitizeFontStylesheetUrl,
+    sanitizeHttpUrl,
+    sanitizeThemeCss,
+} from './security.js';
 
 const THEMES_PER_PAGE = 50;
 
@@ -202,17 +210,20 @@ export class ThemeStore {
             isInternalProfile = true;
             authorHtml = `<span class="author-link" style="cursor: pointer; text-decoration: underline;">${this.escapeHtml(authorName)}</span>`;
         } else if (theme.authorUrl) {
-            authorHtml = `<a href="${this.escapeHtml(theme.authorUrl)}" target="_blank" style="color: inherit; text-decoration: underline;" onclick="event.stopPropagation();">${this.escapeHtml(authorName)}</a>`;
+            const safeAuthorUrl = sanitizeHttpUrl(theme.authorUrl);
+            if (safeAuthorUrl) {
+                authorHtml = `<a class="theme-author-link" href="${this.escapeHtml(safeAuthorUrl)}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">${this.escapeHtml(authorName)}</a>`;
+            }
         }
 
         let actionBtnsHtml = '';
         if (currentUserId && theme.author === currentUserId) {
             actionBtnsHtml = `
                 <div style="position: absolute; top: 0.5rem; right: 0.5rem; display: flex; gap: 0.25rem; z-index: 10;">
-                    <button class="btn-icon edit-theme-btn" title="Edit Theme" style="background: rgba(0,0,0,0.6); color: white; border-radius: 50%; padding: 0.25rem; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer;">
+                    <button class="btn-icon edit-theme-btn" aria-label="Edit theme" data-tooltip="Edit theme" style="background: rgba(0,0,0,0.6); color: white; border-radius: 50%; padding: 0.25rem; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer;">
                         ${SVG_SQUARE_PEN(14)}
                     </button>
-                    <button class="btn-icon delete-theme-btn" title="Delete Theme" style="background: rgba(0,0,0,0.6); color: white; border-radius: 50%; padding: 0.25rem; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer;">
+                    <button class="btn-icon delete-theme-btn" aria-label="Delete theme" data-tooltip="Delete theme" style="background: rgba(0,0,0,0.6); color: white; border-radius: 50%; padding: 0.25rem; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer;">
                         ${SVG_BIN(20)}
                     </button>
                 </div>
@@ -265,24 +276,38 @@ export class ThemeStore {
                 this.modal.classList.remove('active');
                 navigate(`/user/@${theme.expand.author.username}`);
             });
+        } else {
+            const externalAuthorLink = div.querySelector('.theme-author-link');
+            externalAuthorLink?.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
         }
 
         return div;
     }
 
     async deleteTheme(themeId) {
-        if (!confirm('Are you sure you want to delete this theme?')) return;
+        if (
+            !(await showConfirmDialog({
+                title: 'Delete theme',
+                message: 'Are you sure you want to delete this theme?',
+                confirmLabel: 'Delete',
+                isDanger: true,
+            }))
+        ) {
+            return;
+        }
 
         try {
             const fbUser = authManager.user;
             if (!fbUser) throw new Error('Not authenticated');
 
             await authApi(`/api/themes/${encodeURIComponent(themeId)}`, { method: 'DELETE' });
-            alert('Theme deleted successfully.');
+            showToast('Theme deleted', 'success');
             await this.loadThemes();
         } catch (err) {
             console.error('Failed to delete theme:', err);
-            alert('Failed to delete theme. You might not have permission.');
+            showToast('Failed to delete theme. You might not have permission.', 'error');
         }
     }
 
@@ -334,7 +359,7 @@ export class ThemeStore {
         this.detailsPreviewShadow.appendChild(link);
 
         const styleTag = document.createElement('style');
-        styleTag.textContent = theme.css.replace(/:root/g, ':host');
+        styleTag.textContent = sanitizeThemeCss(theme.css).replace(/:root/g, ':host');
         this.detailsPreviewShadow.appendChild(styleTag);
 
         const wrapper = document.createElement('div');
@@ -372,13 +397,17 @@ export class ThemeStore {
     }
 
     extractPreviewStyles(css) {
+        const safeCss = sanitizeThemeCss(css);
         const vars = ['--background', '--foreground', '--primary', '--card', '--border', '--muted-foreground'];
         let style = '';
         vars.forEach((v) => {
-            const regex = new RegExp(`${v}\\s*:\\s*([^;]+)`);
-            const match = css.match(regex);
+            const regex = new RegExp(`${v}\\s*:\\s*([^;\\n{}]+)`);
+            const match = safeCss.match(regex);
             if (match) {
-                style += `${v}: ${match[1]}; `;
+                const safeValue = sanitizeCssDeclarationValue(match[1]);
+                if (safeValue) {
+                    style += `${v}: ${this.escapeHtml(safeValue)}; `;
+                }
             }
         });
         return style;
@@ -390,6 +419,7 @@ export class ThemeStore {
             css = theme;
             theme = { name: 'Custom Theme', authorName: 'Unknown' };
         }
+        css = sanitizeThemeCss(css);
 
         localStorage.setItem('custom_theme_css', css);
         localStorage.setItem('monochrome-theme', 'custom');
@@ -413,38 +443,39 @@ export class ThemeStore {
         const urlMatch = css.match(/--font-url:\s*([^;}]+)/);
 
         if (fontMatch && fontMatch[1]) {
-            const fontFamilyValue = fontMatch[1].trim();
-            const mainFont = fontFamilyValue.split(',')[0].trim().replace(/['"]/g, '');
+            const rawFont = fontMatch[1].split(',')[0].trim();
+            const mainFont = sanitizeFontFamily(rawFont).replace(/['"]/g, '');
 
-            const isPresetOrGeneric = GENERIC_FONT_FAMILIES.some((generic) => mainFont.toLowerCase() === generic);
+            const isPresetOrGeneric =
+                !mainFont || GENERIC_FONT_FAMILIES.some((generic) => mainFont.toLowerCase() === generic);
 
             if (!isPresetOrGeneric) {
                 const FONT_LINK_ID = 'monochrome-dynamic-font';
                 let link = document.getElementById(FONT_LINK_ID);
 
                 if (urlMatch && urlMatch[1]) {
-                    const customUrl = urlMatch[1].trim().replace(/['"]/g, '');
-                    console.log(`Applying custom font URL: ${customUrl}`);
-
-                    let isGoogleFontsHost = false;
-                    try {
-                        const parsedUrl = new URL(customUrl, window.location.href);
-                        isGoogleFontsHost = parsedUrl.hostname === 'fonts.googleapis.com';
-                    } catch (_e) {
-                        isGoogleFontsHost = false;
-                    }
-
-                    if (customUrl.match(/\.(css)$/i) || isGoogleFontsHost) {
-                        if (!link) {
-                            link = document.createElement('link');
-                            link.id = FONT_LINK_ID;
-                            link.rel = 'stylesheet';
-                            document.head.appendChild(link);
+                    const customUrl = sanitizeFontStylesheetUrl(urlMatch[1].trim().replace(/['"]/g, ''));
+                    if (customUrl) {
+                        let isGoogleFontsHost = false;
+                        try {
+                            const parsedUrl = new URL(customUrl);
+                            isGoogleFontsHost = parsedUrl.hostname === 'fonts.googleapis.com';
+                        } catch {
+                            isGoogleFontsHost = false;
                         }
-                        link.href = customUrl;
-                    } else {
-                        if (link) link.remove();
-                        const fontFace = `
+
+                        if (/\.css$/i.test(new URL(customUrl).pathname) || isGoogleFontsHost) {
+                            if (!link) {
+                                link = document.createElement('link');
+                                link.id = FONT_LINK_ID;
+                                link.rel = 'stylesheet';
+                                link.crossOrigin = 'anonymous';
+                                document.head.appendChild(link);
+                            }
+                            link.href = customUrl;
+                        } else {
+                            if (link) link.remove();
+                            const fontFace = `
 @font-face {
     font-family: '${mainFont}';
     src: url('${customUrl}');
@@ -452,10 +483,10 @@ export class ThemeStore {
     font-display: swap;
 }
 `;
-                        css = fontFace + css;
+                            css = fontFace + css;
+                        }
                     }
                 } else {
-                    console.log(`Applying custom font from theme (Google Fonts): ${mainFont}`);
                     const encodedFamily = encodeURIComponent(mainFont);
                     const url = `https://fonts.googleapis.com/css2?family=${encodedFamily}:wght@100;200;300;400;500;600;700;800;900&display=swap`;
 
@@ -463,6 +494,7 @@ export class ThemeStore {
                         link = document.createElement('link');
                         link.id = FONT_LINK_ID;
                         link.rel = 'stylesheet';
+                        link.crossOrigin = 'anonymous';
                         document.head.appendChild(link);
                     }
                     link.href = url;
@@ -480,8 +512,15 @@ export class ThemeStore {
         );
         root.setAttribute('data-theme', 'custom');
 
-        document.querySelectorAll('.theme-option').forEach((el) => el.classList.remove('active'));
-        document.querySelector('[data-theme="custom"]')?.classList.add('active');
+        document.querySelectorAll('.theme-option').forEach((el) => {
+            el.classList.remove('active');
+            el.setAttribute('aria-pressed', 'false');
+        });
+        const customBtn = document.querySelector('[data-theme="custom"]');
+        if (customBtn) {
+            customBtn.classList.add('active');
+            customBtn.setAttribute('aria-pressed', 'true');
+        }
 
         // Force reflow to ensure theme changes are applied immediately
         document.documentElement.style.display = 'none';
@@ -535,7 +574,7 @@ export class ThemeStore {
 
         const fbUser = authManager?.user;
         if (!fbUser) {
-            alert('You must be logged in to upload themes.');
+            await showAlertDialog({ title: 'Sign in required', message: 'You must be signed in to upload themes.' });
             return;
         }
 
@@ -570,13 +609,13 @@ export class ThemeStore {
                     method: 'PATCH',
                     body: JSON.stringify(formData),
                 });
-                alert('Theme updated successfully!');
+                showToast('Theme updated', 'success');
             } else {
                 await authApi('/api/themes', {
                     method: 'POST',
                     body: JSON.stringify(formData),
                 });
-                alert('Theme uploaded successfully!');
+                showToast('Theme uploaded', 'success');
             }
 
             this.resetEditState();
@@ -600,14 +639,14 @@ export class ThemeStore {
             if (Object.keys(responseData).length > 0) {
                 let msg = 'Failed to upload theme:\n';
                 for (const [key, value] of Object.entries(responseData)) {
-                    msg += `• ${key}: ${value.message}\n`;
+                    msg += `- ${key}: ${value.message}\n`;
                 }
-                alert(msg);
+                await showAlertDialog({ title: 'Upload failed', message: msg });
             } else {
                 const message = err.message || err.data?.message || 'Unknown error';
                 const debugInfo = `User ID: ${userId} (${userId?.length} chars) | Status: ${err.status}`;
                 console.error('Upload failed (debug info):', debugInfo);
-                alert(`Failed to upload theme: ${message}`);
+                await showAlertDialog({ title: 'Upload failed', message: `Failed to upload theme: ${message}` });
             }
         }
     }
@@ -695,8 +734,18 @@ export class ThemeStore {
             this.updatePreview();
         });
 
-        insertTemplateBtn?.addEventListener('click', () => {
-            if (cssInput.value.trim() && !confirm('Overwrite current CSS with template?')) return;
+        insertTemplateBtn?.addEventListener('click', async () => {
+            if (
+                cssInput.value.trim() &&
+                !(await showConfirmDialog({
+                    title: 'Overwrite CSS',
+                    message: 'Overwrite the current CSS with the starter template?',
+                    confirmLabel: 'Overwrite',
+                    isDanger: true,
+                }))
+            ) {
+                return;
+            }
             cssInput.value = `:root {
     /* Base Colors */
     --background: #0a0a0a;

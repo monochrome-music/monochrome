@@ -2,10 +2,11 @@ import { syncManager } from './accounts/pocketbase.js';
 import { removeModal } from './modal.js';
 import { authManager } from './accounts/auth.js';
 import { Player } from './player.js';
-import { navigate } from './router.js';
+import { navigate } from './navigation.js';
 import { getTrackArtists, escapeHtml } from './utils.js';
+import { sanitizeHttpUrl } from './security.js';
 import { audioContextManager } from './audio-context.js';
-import { showNotification } from './downloads.js';
+import { showNotification } from './notifications.js';
 import { SVG_PAUSE } from './icons.js';
 import { PartySocketClient } from './party-socket.js';
 
@@ -548,7 +549,7 @@ export class ListeningPartyManager {
             : { name: 'Guest', avatar_url: 'https://api.dicebear.com/9.x/identicon/svg?seed=Guest' };
     }
 
-    setupSubscriptions(partyId) {
+    setupSubscriptions(_partyId) {
         this.unsubscribeFunctions.forEach((unsub) => unsub());
         this.unsubscribeFunctions = [];
         this._connectSocket();
@@ -757,27 +758,77 @@ export class ListeningPartyManager {
         const div = document.createElement('div');
         div.className = 'chat-msg';
 
-        const urlRegex = /(https?:\/\/[^\s]+)/g;
-        let content = escapeHtml(msg.content);
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-msg-bubble';
 
-        content = content.replace(urlRegex, (url) => {
-            if (url.match(/\.(jpeg|jpg|gif|png|webp|svg)(\?.*)?$/i)) {
-                return `<a href="${url}" target="_blank" class="chat-link">${url}</a><img crossorigin="anonymous" referrerpolicy="no-referrer" src="${url}" style="max-width: 100%; border-radius: 8px; margin-top: 8px; display: block; cursor: pointer" onclick="window.open('${url}')">`;
+        const rawContent = String(msg?.content ?? '');
+        const urlRegex = /(https?:\/\/[^\s]+)/g;
+        let lastIndex = 0;
+        let match;
+
+        while ((match = urlRegex.exec(rawContent)) !== null) {
+            if (match.index > lastIndex) {
+                bubble.appendChild(document.createTextNode(rawContent.slice(lastIndex, match.index)));
             }
-            const ytMatch = url.match(
+            const candidateUrl = match[0];
+            const safeUrl = sanitizeHttpUrl(candidateUrl);
+            if (!safeUrl) {
+                bubble.appendChild(document.createTextNode(candidateUrl));
+                lastIndex = urlRegex.lastIndex;
+                continue;
+            }
+
+            const link = document.createElement('a');
+            link.href = safeUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'chat-link';
+            link.textContent = candidateUrl;
+
+            const ytMatch = safeUrl.match(
                 /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/i
             );
-            if (ytMatch) {
-                return `<a href="${url}" target="_blank" class="chat-link">${url}</a><iframe style="width: 100%; aspect-ratio: 16/9; border-radius: 8px; margin-top: 8px; border: none" src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe>`;
+
+            if (/\.(jpeg|jpg|gif|png|webp|avif)(\?.*)?$/i.test(safeUrl)) {
+                bubble.appendChild(link);
+                const img = document.createElement('img');
+                img.crossOrigin = 'anonymous';
+                img.referrerPolicy = 'no-referrer';
+                img.src = safeUrl;
+                img.alt = 'Shared chat image';
+                img.style.cssText = 'max-width: 100%; border-radius: 8px; margin-top: 8px; display: block; cursor: pointer';
+                img.addEventListener('click', () => window.open(safeUrl, '_blank', 'noopener,noreferrer'));
+                bubble.appendChild(img);
+            } else if (ytMatch) {
+                bubble.appendChild(link);
+                const iframe = document.createElement('iframe');
+                iframe.style.cssText =
+                    'width: 100%; aspect-ratio: 16/9; border-radius: 8px; margin-top: 8px; border: none';
+                iframe.src = `https://www.youtube.com/embed/${ytMatch[1]}`;
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+                bubble.appendChild(iframe);
+            } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(safeUrl)) {
+                bubble.appendChild(link);
+                const video = document.createElement('video');
+                video.controls = true;
+                video.style.cssText = 'max-width: 100%; border-radius: 8px; margin-top: 8px; display: block';
+                const sourceEl = document.createElement('source');
+                sourceEl.src = safeUrl;
+                video.appendChild(sourceEl);
+                bubble.appendChild(video);
+            } else {
+                link.style.color = 'var(--primary)';
+                link.style.textDecoration = 'underline';
+                bubble.appendChild(link);
             }
-            if (url.match(/\.(mp4|webm|ogg)(\?.*)?$/i)) {
-                return `<a href="${url}" target="_blank" class="chat-link">${url}</a><video controls style="max-width: 100%; border-radius: 8px; margin-top: 8px; display: block"><source src="${url}"></video>`;
-            }
-            if (url.includes('tenor.com/view/')) {
-                return `<a href="${url}" target="_blank" class="chat-link">${url}</a><div class="tenor-embed" data-postid="${url.split('-').pop()}" data-share-method="host" data-aspect-ratio="1" data-width="100%"><script type="text/javascript" async src="https://tenor.com/embed.js"></script></div>`;
-            }
-            return `<a href="${url}" target="_blank" class="chat-link" style="color: var(--primary); text-decoration: underline;">${url}</a>`;
-        });
+
+            lastIndex = urlRegex.lastIndex;
+        }
+
+        if (lastIndex < rawContent.length) {
+            bubble.appendChild(document.createTextNode(rawContent.slice(lastIndex)));
+        }
 
         const senderKey = msg.member_id ?? msg.sender_id ?? msg.sender_name;
         const me = (this.members || []).find((m) => m.id === this.memberId);
@@ -790,7 +841,15 @@ export class ListeningPartyManager {
         div.dataset.sender = String(senderKey);
         div.classList.toggle('mine', mine);
         div.classList.toggle('grouped', grouped);
-        div.innerHTML = `${grouped || mine ? '' : `<div class="chat-msg-name">${escapeHtml(msg.sender_name || 'Guest')}</div>`}<div class="chat-msg-bubble">${content}</div>`;
+
+        if (!grouped && !mine) {
+            const nameEl = document.createElement('div');
+            nameEl.className = 'chat-msg-name';
+            nameEl.textContent = msg.sender_name || 'Guest';
+            div.appendChild(nameEl);
+        }
+        div.appendChild(bubble);
+
         const nearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 80;
         container.appendChild(div);
         if (nearBottom || mine) container.scrollTop = container.scrollHeight;
@@ -1048,7 +1107,7 @@ export class ListeningPartyManager {
         const name = this.currentParty.name || 'Listening Party';
         const count = this.members.length;
         const tooltip = `${name} (${count} listener${count === 1 ? '' : 's'})`;
-        btn.title = tooltip;
+        btn.dataset.tooltip = tooltip;
         btn.setAttribute('aria-label', `Open listening party: ${tooltip}`);
         if (!btn.dataset.partyHandlerBound) {
             btn.addEventListener('click', () => {
@@ -1062,7 +1121,7 @@ export class ListeningPartyManager {
         const btn = document.getElementById('now-playing-party-btn');
         if (!btn) return;
         btn.style.display = 'none';
-        btn.removeAttribute('title');
+        btn.removeAttribute('data-tooltip');
         btn.setAttribute('aria-label', 'Open listening party');
     }
 }

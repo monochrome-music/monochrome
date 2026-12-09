@@ -6,7 +6,6 @@ services:
             dockerfile: docker/Dockerfile
             args:
                 - AUTH_ENABLED=${AUTH_ENABLED}
-                - AUTH_SECRET=${AUTH_SECRET}
                 - AUTH_URL=${AUTH_URL}
                 - APPWRITE_ENDPOINT=${APPWRITE_ENDPOINT}
                 - APPWRITE_PROJECT_ID=${APPWRITE_PROJECT_ID}
@@ -33,8 +32,8 @@ services:
             - pocketbase
         restart: unless-stopped
         environment:
-            PB_ADMIN_EMAIL: ${PB_ADMIN_EMAIL:-admin@example.com}
-            PB_ADMIN_PASSWORD: ${PB_ADMIN_PASSWORD:-changeme}
+            PB_ADMIN_EMAIL: ${PB_ADMIN_EMAIL:?Set PB_ADMIN_EMAIL in .env}
+            PB_ADMIN_PASSWORD: ${PB_ADMIN_PASSWORD:?Set PB_ADMIN_PASSWORD in .env}
             TZ: ${TZ:-UTC}
         ports:
             - '${POCKETBASE_PORT:-8090}:8090'

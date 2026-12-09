@@ -297,11 +297,12 @@ export default {
             }
             return json(rec.out, 200, rec.out.complete ? 600 : 30);
         } catch (err) {
-            return json({ error: String(err?.stack || err) }, 500, 0);
+            console.error('hot-new-worker error:', err);
+            return json({ error: 'Internal server error' }, 500, 0);
         }
     },
 
-    async scheduled(event, env, ctx) {
+    async scheduled(_event, env, ctx) {
         if (!env.EXPLORE) return;
         const rec = await env.EXPLORE.get('g:0', 'json');
         if (needsWork(rec)) ctx.waitUntil(runOnce(env, 0, rec));

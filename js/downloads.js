@@ -10,7 +10,6 @@ import {
     getExtensionFromBlob,
     escapeHtml,
     getTrackDiscNumber,
-    buildErrorReportUrl,
 } from './utils.js';
 import { lyricsSettings, playlistSettings } from './storage.js';
 import { generateM3U, generateM3U8, generateCUE, generateNFO, generateJSON } from './playlist-generator.js';
@@ -22,11 +21,14 @@ import { BulkDownloadMethod, modernSettings } from './ModernSettings.js';
 import { SVG_CLOSE } from './icons.ts';
 import { MusicAPI } from './music-api.js';
 import { LyricsManager } from './lyrics.js';
+import { showToast } from './ui/components/index.js';
+import { ensureNotificationContainer, cleanupNotificationContainerIfEmpty, showNotification } from './notifications.js';
+
+export { showNotification };
 
 const downloadTasks = new Map();
 const bulkDownloadTasks = new Map();
 const ongoingDownloads = new Set();
-let downloadNotificationContainer = null;
 
 /** Wraps a single {@link WriterEntry}-like object as an AsyncIterable for use with IBulkDownloadWriter.write(). */
 async function* singleWriterEntry(entry) {
@@ -38,34 +40,11 @@ async function createDiscLayoutContext(tracks, api) {
         return { separateByDisc: false, resolveDiscNumber: () => 1 };
     }
 
-    const explicitDiscNumbers = tracks.map((track) => getTrackDiscNumber(track));
-    const explicitDistinct = new Set(explicitDiscNumbers.filter(Boolean));
-
-    if (explicitDistinct.size > 1) {
+    const { totalDiscs, resolvedDiscNumbers } = await computeDiscInfo(tracks, api);
+    if (totalDiscs > 1 || new Set(resolvedDiscNumbers.filter(Boolean)).size > 1) {
         return {
             separateByDisc: true,
-            resolveDiscNumber: (index) => explicitDiscNumbers[index] || 1,
-        };
-    }
-
-    // Some providers omit disc fields in album payload but include them in full track metadata.
-    const hydratedDiscNumbers = await Promise.all(
-        tracks.map(async (track, index) => {
-            if (explicitDiscNumbers[index]) return explicitDiscNumbers[index];
-            try {
-                const fullTrack = await api.getTrackMetadata(track.id);
-                return getTrackDiscNumber(fullTrack);
-            } catch {
-                return null;
-            }
-        })
-    );
-
-    const hydratedDistinct = new Set(hydratedDiscNumbers.filter(Boolean));
-    if (hydratedDistinct.size > 1) {
-        return {
-            separateByDisc: true,
-            resolveDiscNumber: (index) => hydratedDiscNumbers[index] || explicitDiscNumbers[index] || 1,
+            resolveDiscNumber: (index) => resolvedDiscNumbers[index] || 1,
         };
     }
 
@@ -138,15 +117,6 @@ function buildZipTrackPath(rootFolder, filename, separateByDisc, discNumber = 1)
     return `${rootFolder}/${getDiscFolderName(discNumber)}/${filename}`;
 }
 
-function createDownloadNotification() {
-    if (!downloadNotificationContainer) {
-        downloadNotificationContainer = document.createElement('div');
-        downloadNotificationContainer.id = 'download-notifications';
-        document.body.appendChild(downloadNotificationContainer);
-    }
-    return downloadNotificationContainer;
-}
-
 function friendlyEnrichError(error) {
     const msg = String(error?.message || error || '');
     if (msg.includes('Could not resolve audio stream')) return 'no audio stream is available for this track';
@@ -155,70 +125,18 @@ function friendlyEnrichError(error) {
     return msg || 'the track could not be prepared for download';
 }
 
-// Transient playback/download failures that are not actionable bugs.
-// Never offer a GitHub "Report this issue" link for these — they flood the tracker.
-const NO_ISSUE_REPORT_PATTERN =
-    /could not find audio source|failed to play album|couldn'?t download|failed to download/i;
-
-export function showNotification(message, options = {}) {
-    if (typeof options === 'string') options = { type: options };
-    const container = createDownloadNotification();
-
-    const notifEl = document.createElement('div');
-    notifEl.className = 'download-task';
-
-    const innerDiv = document.createElement('div');
-    innerDiv.className = 'notification-message';
-    innerDiv.textContent = message;
-    notifEl.appendChild(innerDiv);
-
-    const isError =
-        options.type === 'error' ||
-        /\b(error|failed|failure|could not|couldn't|cannot|unable|unavailable|not found)\b/i.test(String(message));
-    if (isError && options.reportIssue !== false && !NO_ISSUE_REPORT_PATTERN.test(String(message))) {
-        const reportLink = document.createElement('a');
-        reportLink.className = 'error-report-link';
-        reportLink.href = buildErrorReportUrl(message, options.details || options.error || null);
-        reportLink.target = '_blank';
-        reportLink.rel = 'noopener noreferrer';
-        reportLink.textContent = 'Report this issue';
-        notifEl.appendChild(reportLink);
-    }
-
-    let dismissed = false;
-    const dismiss = () => {
-        if (dismissed) return;
-        dismissed = true;
-        notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
-        setTimeout(() => notifEl.remove(), 300);
-    };
-
-    const closeBtn = document.createElement('button');
-    closeBtn.type = 'button';
-    closeBtn.className = 'notification-close';
-    closeBtn.setAttribute('aria-label', 'Dismiss');
-    closeBtn.innerHTML = SVG_CLOSE(16);
-    closeBtn.addEventListener('click', dismiss);
-    notifEl.classList.add('dismissible');
-    notifEl.appendChild(closeBtn);
-
-    container.appendChild(notifEl);
-
-    // Auto remove
-    setTimeout(dismiss, isError ? 10000 : 1500);
-}
-
 export function addDownloadTask(trackId, track, _filename, api, abortController) {
-    const container = createDownloadNotification();
+    const container = ensureNotificationContainer();
 
     const taskEl = document.createElement('div');
     taskEl.className = 'download-task';
     taskEl.dataset.trackId = trackId;
-    const trackTitle = getTrackTitle(track);
-    const trackArtists = getTrackArtists(track);
+    const trackTitle = escapeHtml(getTrackTitle(track));
+    const trackArtists = escapeHtml(getTrackArtists(track));
+    const coverUrl = escapeHtml(api.getCoverUrl(track.album?.cover));
     taskEl.innerHTML = `
         <div style="display: flex; align-items: start; gap: 0.75rem;">
-            <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${api.getCoverUrl(track.album?.cover)}"
+            <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}"
                  style="width: 40px; height: 40px; border-radius: 4px; flex-shrink: 0;">
             <div style="flex: 1; min-width: 0;">
                 <div style="font-weight: 500; font-size: 0.9rem; margin-bottom: 0.25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${trackTitle}</div>
@@ -330,11 +248,7 @@ function removeDownloadTask(trackId) {
     setTimeout(() => {
         taskEl.remove();
         downloadTasks.delete(trackId);
-
-        if (downloadNotificationContainer && downloadNotificationContainer.children.length === 0) {
-            downloadNotificationContainer.remove();
-            downloadNotificationContainer = null;
-        }
+        cleanupNotificationContainerIfEmpty();
     }, 300);
 }
 
@@ -347,11 +261,7 @@ function removeBulkDownloadTask(notifEl) {
     setTimeout(() => {
         notifEl.remove();
         bulkDownloadTasks.delete(notifEl);
-
-        if (downloadNotificationContainer && downloadNotificationContainer.children.length === 0) {
-            downloadNotificationContainer.remove();
-            downloadNotificationContainer = null;
-        }
+        cleanupNotificationContainerIfEmpty();
     }, 300);
 }
 
@@ -999,7 +909,7 @@ export async function downloadDiscography(artist, selectedReleases, api, quality
 }
 
 function createBulkDownloadNotification(type, name, _totalItems) {
-    const container = createDownloadNotification();
+    const container = ensureNotificationContainer();
 
     const notifEl = document.createElement('div');
     notifEl.className = 'download-task bulk-download';
@@ -1165,7 +1075,7 @@ export async function downloadTrackWithMetadata(
     abortController = null
 ) {
     if (!track) {
-        alert('No track is currently playing');
+        showToast('No track is currently playing', 'info');
         return;
     }
 

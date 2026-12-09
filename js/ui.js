@@ -1,6 +1,7 @@
 //js/ui.js
-import { showNotification } from './downloads.js';
+import { showNotification } from './notifications.js';
 import { removeModal } from './modal.js';
+import { registerPlayerPresenter } from './playerPresenter.js';
 import { renderSocialLinksHTML } from './social-links.js';
 import {
     formatTime,
@@ -27,20 +28,27 @@ import {
     homePageSettings,
     fontSettings,
     contentBlockingSettings,
+    autoplaySettings,
     settingsUiState,
     fullscreenCoverNoRoundSettings,
     artistBannerSettings,
 } from './storage.js';
 import { db } from './db.js';
 import { getVibrantColorFromImage } from './vibrant-color.js';
+import { showConfirmDialog, showToast } from './ui/components/index.js';
 import { syncManager } from './accounts/pocketbase.js';
 import { authManager } from './accounts/auth.js';
 import { AUTH_BASE_URL } from './accounts/config.js';
 import { areListeningPartiesDisabled, partyManager } from './listening-party.js';
 import { Visualizer } from './visualizer.js';
 import { audioContextManager } from './audio-context.js';
-import { navigate } from './router.js';
+import { navigate } from './navigation.js';
 import { sidePanelManager } from './side-panel.js';
+import { podcastsAPI } from './podcasts-api.js';
+import {
+    isBlockedTrackerProject as _isBlockedTrackerProject,
+    isBlockedTrackerTrack as _isBlockedTrackerTrack,
+} from './content-filter.ts';
 import {
     renderUnreleasedPage as renderUnreleasedTrackerPage,
     renderTrackerArtistPage as renderTrackerArtistContent,
@@ -51,15 +59,6 @@ import {
     createProjectCardHTML,
     createTrackFromSong,
 } from './tracker.js';
-
-let _isBlockedTrackerProject = (_s, _p) => false;
-let _isBlockedTrackerTrack = (_t) => false;
-import('./content-filter.ts')
-    .then((m) => {
-        _isBlockedTrackerProject = m.isBlockedTrackerProject;
-        _isBlockedTrackerTrack = m.isBlockedTrackerTrack;
-    })
-    .catch(() => {});
 
 fontSettings.applyFont().catch(console.error);
 fontSettings.applyFontSize();
@@ -214,7 +213,10 @@ export class UIRenderer {
         if (UIRenderer.#instance) {
             throw new Error('UIRenderer is already initialized');
         }
-        return (UIRenderer.#instance = new UIRenderer(api, player));
+        const instance = new UIRenderer(api, player);
+        UIRenderer.#instance = instance;
+        registerPlayerPresenter(instance);
+        return instance;
     }
 
     // Helper for Heart Icon
@@ -280,7 +282,9 @@ export class UIRenderer {
         if (btn) {
             btn.innerHTML = this.createHeartIcon(isLiked);
             btn.classList.toggle('active', isLiked);
-            btn.title = isLiked ? 'Remove from Liked' : 'Add to Liked';
+            const label = isLiked ? 'Remove from liked' : 'Add to liked';
+            btn.dataset.tooltip = label;
+            btn.setAttribute('aria-label', label);
         }
     }
 
@@ -416,7 +420,7 @@ export class UIRenderer {
     }
 
     createExplicitBadge() {
-        return '<span class="explicit-badge" title="Explicit">E</span>';
+        return '<span class="explicit-badge" data-tooltip="Explicit" aria-label="Explicit">E</span>';
     }
 
     adjustTitleFontSize(element, text) {
@@ -479,7 +483,7 @@ export class UIRenderer {
         }
 
         const videoIcon = isVideo
-            ? `<span class="video-item-icon" title="Music Video" style="display: inline-flex; align-items: center; margin-right: 4px; color: var(--muted-foreground);">${SVG_VIDEO(14)}</span>`
+            ? `<span class="video-item-icon" data-tooltip="Music video" style="display: inline-flex; align-items: center; margin-right: 4px; color: var(--muted-foreground);">${SVG_VIDEO(14)}</span>`
             : '';
         const trackNumberHTML = `<div class="track-number">${showCover ? trackImageHTML : displayIndex}</div>`;
         const checkboxHTML = `<div class="track-checkbox" data-action="toggle-select">${SVG_CHECKBOX(18)}</div>`;
@@ -500,20 +504,20 @@ export class UIRenderer {
         const actionsHTML = isUnavailable
             ? ''
             : `
-            <button class="track-menu-btn" type="button" title="More options" ${track.isLocal ? 'style="display:none"' : ''}>
+            <button class="track-menu-btn" type="button" aria-label="More options" data-tooltip="More options" ${track.isLocal ? 'style="display:none"' : ''}>
                 ${SVG_MENU(20)}
             </button>
         `;
 
         const blockedTitle = isBlocked
-            ? `title="Blocked: ${contentBlockingSettings.isTrackBlocked(track.id) ? 'Track blocked' : contentBlockingSettings.isArtistBlocked(track.artist?.id) ? 'Artist blocked' : 'Album blocked'}"`
+            ? `data-tooltip="Blocked: ${contentBlockingSettings.isTrackBlocked(track.id) ? 'Track blocked' : contentBlockingSettings.isArtistBlocked(track.artist?.id) ? 'Artist blocked' : 'Album blocked'}"`
             : '';
 
         const likeType = isVideo ? 'video' : 'track';
         const showRowLike = inlineLike && !isUnavailable && !isBlocked;
         const inlineLikeHTML = showRowLike
             ? `<div class="track-item-inline-like">
-                <button type="button" class="like-btn track-row-like-btn" data-action="toggle-like" data-type="${likeType}" title="Add to Liked">
+                <button type="button" class="like-btn track-row-like-btn" data-action="toggle-like" data-type="${likeType}" aria-label="Add to liked" data-tooltip="Add to liked">
                     ${this.createHeartIcon(false)}
                 </button>
             </div>`
@@ -537,7 +541,7 @@ export class UIRenderer {
                  data-track-index="${index}"
                  ${isVideo ? 'data-type="video"' : 'data-type="track"'}
                  ${track.isLocal ? 'data-is-local="true"' : ''}
-                 ${isUnavailable ? 'title="This track is currently unavailable"' : ''}
+                 ${isUnavailable ? 'data-tooltip="This track is currently unavailable"' : ''}
                  ${blockedTitle}>
                 ${checkboxHTML}
                 ${trackNumberHTML}
@@ -613,10 +617,10 @@ export class UIRenderer {
         const playBtnHTML =
             type !== 'artist'
                 ? `
-            <button class="play-btn card-play-btn" data-action="play-card" data-type="${type}" data-id="${id}" title="Play">
+            <button class="play-btn card-play-btn" data-action="play-card" data-type="${type}" data-id="${id}" aria-label="Play" data-tooltip="Play">
                 ${SVG_PLAY(20)}
             </button>
-            <button class="card-menu-btn" data-action="card-menu" data-type="${type}" data-id="${id}" title="Menu">
+            <button class="card-menu-btn" data-action="card-menu" data-type="${type}" data-id="${id}" aria-label="Menu" data-tooltip="Menu">
                 ${SVG_MENU(20)}
             </button>
         `
@@ -657,7 +661,7 @@ export class UIRenderer {
             subtitle: `${playlist.numberOfTracks || 0} tracks`,
             imageHTML: `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${this.api.getCoverUrl(imageId)}" alt="${playlist.title}" class="card-image" loading="lazy">`,
             actionButtonsHTML: `
-                <button class="like-btn card-like-btn" data-action="toggle-like" data-type="playlist" title="Add to Liked">
+                <button class="like-btn card-like-btn" data-action="toggle-like" data-type="playlist" aria-label="Add to liked" data-tooltip="Add to liked">
                     ${this.createHeartIcon(false)}
                 </button>
             `,
@@ -694,7 +698,7 @@ export class UIRenderer {
             subtitle: description,
             imageHTML: `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${imageSrc}" alt="${mix.title}" class="card-image" loading="lazy">`,
             actionButtonsHTML: `
-                <button class="like-btn card-like-btn" data-action="toggle-like" data-type="mix" title="Add to Liked">
+                <button class="like-btn card-like-btn" data-action="toggle-like" data-type="mix" aria-label="Add to liked" data-tooltip="Add to liked">
                     ${this.createHeartIcon(false)}
                 </button>
             `,
@@ -759,13 +763,13 @@ export class UIRenderer {
             subtitle,
             imageHTML: imageHTML,
             actionButtonsHTML: `
-                <button class="edit-playlist-btn" data-action="edit-playlist" title="Edit Playlist">
+                <button class="edit-playlist-btn" data-action="edit-playlist" aria-label="Edit playlist" data-tooltip="Edit playlist">
                     ${SVG_SQUARE_PEN(20)}
                 </button>
-                <button class="export-playlist-btn" data-action="export-playlist" title="Export Playlist">
+                <button class="export-playlist-btn" data-action="export-playlist" aria-label="Export playlist" data-tooltip="Export playlist">
                     ${SVG_UPLOAD(20)}
                 </button>
-                <button class="delete-playlist-btn" data-action="delete-playlist" title="Delete Playlist">
+                <button class="delete-playlist-btn" data-action="delete-playlist" aria-label="Delete playlist" data-tooltip="Delete playlist">
                     ${SVG_BIN(20)}
                 </button>
             `,
@@ -814,14 +818,14 @@ export class UIRenderer {
                 'album'
             ),
             actionButtonsHTML: `
-                <button class="like-btn card-like-btn" data-action="toggle-like" data-type="album" title="Add to Liked">
+                <button class="like-btn card-like-btn" data-action="toggle-like" data-type="album" aria-label="Add to liked" data-tooltip="Add to liked">
                     ${this.createHeartIcon(false)}
                 </button>
             `,
             isCompact,
             extraClasses: isBlocked ? 'blocked' : '',
             extraAttributes: isBlocked
-                ? `title="Blocked: ${contentBlockingSettings.isAlbumBlocked(album.id) ? 'Album blocked' : 'Artist blocked'}"`
+                ? `data-tooltip="Blocked: ${contentBlockingSettings.isAlbumBlocked(album.id) ? 'Album blocked' : 'Artist blocked'}"`
                 : '',
         });
     }
@@ -855,17 +859,17 @@ export class UIRenderer {
                 <div class="card-image-container">
                     ${imageHTML}
                     <div class="card-overlay">
-                        <button class="card-play-btn" title="Play video">
+                        <button class="card-play-btn" aria-label="Play video" data-tooltip="Play video">
                             ${SVG_PLAY(24)}
                         </button>
                     </div>
-                    <button class="like-btn card-like-btn" data-action="toggle-like" data-type="video" title="Add to Liked">
+                    <button class="like-btn card-like-btn" data-action="toggle-like" data-type="video" aria-label="Add to liked" data-tooltip="Add to liked">
                         ${this.createHeartIcon(false)}
                     </button>
                     <div class="video-duration-badge" style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.7); color: white; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 500;">${duration}</div>
                 </div>
                 <div class="card-info">
-                    <div class="card-title" title="${escapeHtml(video.title)}">${escapeHtml(video.title)}</div>
+                    <div class="card-title" data-tooltip="${escapeHtml(video.title)}">${escapeHtml(video.title)}</div>
                     <div class="card-subtitle">${escapeHtml(artistName)}</div>
                 </div>
             </div>
@@ -893,13 +897,13 @@ export class UIRenderer {
                 'artist'
             ),
             actionButtonsHTML: `
-                <button class="like-btn card-like-btn" data-action="toggle-like" data-type="artist" title="Add to Liked">
+                <button class="like-btn card-like-btn" data-action="toggle-like" data-type="artist" aria-label="Add to liked" data-tooltip="Add to liked">
                     ${this.createHeartIcon(false)}
                 </button>
             `,
             isCompact,
             extraClasses: `artist${isBlocked ? ' blocked' : ''}`,
-            extraAttributes: isBlocked ? 'title="Blocked: Artist blocked"' : '',
+            extraAttributes: isBlocked ? 'data-tooltip="Blocked: Artist blocked"' : '',
         });
     }
 
@@ -1547,7 +1551,9 @@ export class UIRenderer {
 
         lyricsToggleButtons.forEach((lyricsToggleBtn) => {
             lyricsToggleBtn.classList.toggle('active', shouldShowLyrics);
-            lyricsToggleBtn.title = shouldShowLyrics ? 'Hide Lyrics' : 'Show Lyrics';
+            const lyricsLabel = shouldShowLyrics ? 'Hide lyrics' : 'Show lyrics';
+            lyricsToggleBtn.dataset.tooltip = lyricsLabel;
+            lyricsToggleBtn.setAttribute('aria-label', lyricsLabel);
             lyricsToggleBtn.setAttribute('aria-pressed', shouldShowLyrics ? 'true' : 'false');
             if (lyricsUnavailable) {
                 lyricsToggleBtn.style.display = 'none';
@@ -1817,7 +1823,9 @@ export class UIRenderer {
         if (visualizerBtn) {
             visualizerBtn.style.display = isVideoTrack ? 'none' : 'flex';
             visualizerBtn.classList.toggle('active', enabled);
-            visualizerBtn.title = enabled ? 'Disable Visualizer' : 'Use Visualizer';
+            const visLabel = enabled ? 'Disable visualizer' : 'Use visualizer';
+            visualizerBtn.dataset.tooltip = visLabel;
+            visualizerBtn.setAttribute('aria-label', visLabel);
         }
 
         if (!enabled) {
@@ -1828,7 +1836,8 @@ export class UIRenderer {
             }
             if (toggleBtn) {
                 toggleBtn.classList.remove('active', 'visible');
-                toggleBtn.title = 'Hide UI';
+                toggleBtn.dataset.tooltip = 'Hide UI';
+                toggleBtn.setAttribute('aria-label', 'Hide UI');
                 setFullscreenUIToggleIcon(toggleBtn, false);
             }
             return;
@@ -1845,7 +1854,8 @@ export class UIRenderer {
             }
             if (visualizerBtn) {
                 visualizerBtn.classList.remove('active');
-                visualizerBtn.title = 'Use Visualizer';
+                visualizerBtn.dataset.tooltip = 'Use visualizer';
+                visualizerBtn.setAttribute('aria-label', 'Use visualizer');
             }
         }
     }
@@ -1862,7 +1872,9 @@ export class UIRenderer {
 
         let isUIHidden = overlay.classList.contains('ui-hidden');
         toggleBtn.classList.toggle('active', isUIHidden);
-        toggleBtn.title = isUIHidden ? 'Show UI' : 'Hide UI';
+        const initialUiLabel = isUIHidden ? 'Show UI' : 'Hide UI';
+        toggleBtn.dataset.tooltip = initialUiLabel;
+        toggleBtn.setAttribute('aria-label', initialUiLabel);
         updateToggleButtonIcon();
 
         // Show button
@@ -1890,7 +1902,8 @@ export class UIRenderer {
                     overlay.classList.remove('ui-hidden');
                     isUIHidden = false;
                     toggleBtn.classList.remove('active');
-                    toggleBtn.title = 'Hide UI';
+                    toggleBtn.dataset.tooltip = 'Hide UI';
+                    toggleBtn.setAttribute('aria-label', 'Hide UI');
                     updateToggleButtonIcon();
                     showButton();
                     return;
@@ -1903,7 +1916,8 @@ export class UIRenderer {
                     overlay.classList.remove('ui-hidden');
                     isUIHidden = false;
                     toggleBtn.classList.remove('active');
-                    toggleBtn.title = 'Hide UI';
+                    toggleBtn.dataset.tooltip = 'Hide UI';
+                    toggleBtn.setAttribute('aria-label', 'Hide UI');
                     updateToggleButtonIcon();
                     showButton();
                     return;
@@ -1912,7 +1926,9 @@ export class UIRenderer {
             isUIHidden = !isUIHidden;
             overlay.classList.toggle('ui-hidden', isUIHidden);
             toggleBtn.classList.toggle('active', isUIHidden);
-            toggleBtn.title = isUIHidden ? 'Show UI' : 'Hide UI';
+            const uiLabel = isUIHidden ? 'Show UI' : 'Hide UI';
+            toggleBtn.dataset.tooltip = uiLabel;
+            toggleBtn.setAttribute('aria-label', uiLabel);
             updateToggleButtonIcon();
 
             if (isUIHidden) {
@@ -2451,10 +2467,13 @@ export class UIRenderer {
         });
 
         document.querySelectorAll('.sidebar-nav a').forEach((link) => {
-            link.classList.toggle(
-                'active',
-                link.pathname === `/${pageId}` || (pageId === 'home' && link.pathname === '/')
-            );
+            const isActive = link.pathname === `/${pageId}` || (pageId === 'home' && link.pathname === '/');
+            link.classList.toggle('active', isActive);
+            if (isActive) {
+                link.setAttribute('aria-current', 'page');
+            } else {
+                link.removeAttribute('aria-current');
+            }
         });
 
         const mainContent = document.querySelector('.main-content');
@@ -2907,7 +2926,14 @@ export class UIRenderer {
             if (refreshArtistsBtn) refreshArtistsBtn.onclick = () => this.renderHomeArtists(true);
             if (clearRecentBtn)
                 clearRecentBtn.onclick = async () => {
-                    if (confirm('Clear recent activity?')) {
+                    if (
+                        await showConfirmDialog({
+                            title: 'Clear recent activity',
+                            message: 'Are you sure you want to clear your recent activity?',
+                            confirmLabel: 'Clear',
+                            isDanger: true,
+                        })
+                    ) {
                         recentActivityManager.clear();
                         await this.renderHomeRecent();
                     }
@@ -3114,7 +3140,6 @@ export class UIRenderer {
     async getSeeds() {
         try {
             const { smartRecommendations } = await import('./smart-recommendations.js');
-            const { autoplaySettings } = await import('./storage.js');
             if (autoplaySettings.isSmartRecsEnabled()) {
                 const smartSeeds = await smartRecommendations.getSmartSeeds(50);
                 if (smartSeeds.length > 0) return smartSeeds;
@@ -3185,7 +3210,6 @@ export class UIRenderer {
 
                 try {
                     const { smartRecommendations } = await import('./smart-recommendations.js');
-                    const { autoplaySettings } = await import('./storage.js');
                     if (autoplaySettings.isSmartRecsEnabled()) {
                         recommendedTracks = smartRecommendations.filterRecommendations(recommendedTracks);
                         recommendedTracks = smartRecommendations.rankRecommendations(recommendedTracks);
@@ -3289,7 +3313,7 @@ export class UIRenderer {
                 track.videoUrl || track.album?.videoCoverUrl
             ),
             actionButtonsHTML: `
-                <button class="like-btn card-like-btn" data-action="toggle-like" data-type="${likeType}" title="Add to Liked">
+                <button class="like-btn card-like-btn" data-action="toggle-like" data-type="${likeType}" aria-label="Add to liked" data-tooltip="Add to liked">
                     ${this.createHeartIcon(false)}
                 </button>
             `,
@@ -3318,7 +3342,6 @@ export class UIRenderer {
                 }
 
                 // Filter out blocked content
-                const { contentBlockingSettings } = await import('./storage.js');
                 items = items.filter((item) => {
                     if (item.type === 'track') {
                         return !contentBlockingSettings.shouldHideTrack(item);
@@ -3610,9 +3633,6 @@ export class UIRenderer {
 
     async filterUserContent(items, type) {
         if (!items || items.length === 0) return [];
-
-        // Import blocking settings
-        const { contentBlockingSettings } = await import('./storage.js');
 
         // First filter out blocked content
         if (type === 'track') {
@@ -4071,9 +4091,9 @@ export class UIRenderer {
             <div class="search-history-item" data-query="${escapeHtml(query)}">
                 ${SVG_CLOCK(16)}
                 <span class="query-text">${escapeHtml(query)}</span>
-                <span class="delete-history-btn" title="Remove from history">
+                <button type="button" class="delete-history-btn" aria-label="Remove from history" data-tooltip="Remove from history">
                     ${SVG_CLOSE(14)}
-                </span>
+                </button>
             </div>
         `
                 )
@@ -4429,7 +4449,6 @@ export class UIRenderer {
                     .getSimilarArtists(album.artist.id)
                     .then(async (similar) => {
                         // Filter out blocked artists
-                        const { contentBlockingSettings } = await import('./storage.js');
                         const filteredSimilar = contentBlockingSettings.filterArtists(similar || []);
 
                         if (filteredSimilar.length > 0 && similarArtistsContainer && similarArtistsSection) {
@@ -4454,7 +4473,6 @@ export class UIRenderer {
                     .getSimilarAlbums(albumId)
                     .then(async (similar) => {
                         // Filter out blocked albums
-                        const { contentBlockingSettings } = await import('./storage.js');
                         const filteredSimilar = contentBlockingSettings.filterAlbums(similar || []);
 
                         if (filteredSimilar.length > 0 && similarAlbumsContainer && similarAlbumsSection) {
@@ -4478,7 +4496,9 @@ export class UIRenderer {
             }
         } catch (error) {
             console.error('Failed to load album:', error);
-            tracklistContainer.innerHTML = createPlaceholder(`Could not load album details. ${error.message}`);
+            tracklistContainer.innerHTML = createPlaceholder(
+                `Could not load album details. ${escapeHtml(String(error.message || ''))}`
+            );
         }
     }
 
@@ -4501,7 +4521,6 @@ export class UIRenderer {
             });
 
             // Filter out blocked tracks
-            const { contentBlockingSettings } = await import('./storage.js');
             recommendedTracks = contentBlockingSettings.filterTracks(recommendedTracks);
 
             if (recommendedTracks.length > 0) {
@@ -4513,7 +4532,8 @@ export class UIRenderer {
                     if (actionsDiv) {
                         const addToPlaylistBtn = document.createElement('button');
                         addToPlaylistBtn.className = 'track-action-btn add-to-playlist-btn';
-                        addToPlaylistBtn.title = 'Add to this playlist';
+                        addToPlaylistBtn.dataset.tooltip = 'Add to this playlist';
+                        addToPlaylistBtn.setAttribute('aria-label', 'Add to this playlist');
                         addToPlaylistBtn.innerHTML = SVG_MINUS(20);
                         addToPlaylistBtn.onclick = async (e) => {
                             e.stopPropagation();
@@ -4715,7 +4735,8 @@ export class UIRenderer {
                             const actionsDiv = item.querySelector('.track-item-actions');
                             const removeBtn = document.createElement('button');
                             removeBtn.className = 'track-action-btn remove-from-playlist-btn';
-                            removeBtn.title = 'Remove from playlist';
+                            removeBtn.dataset.tooltip = 'Remove from playlist';
+                            removeBtn.setAttribute('aria-label', 'Remove from playlist');
                             removeBtn.innerHTML = SVG_BIN(20);
                             removeBtn.dataset.trackId = track.id;
                             removeBtn.dataset.type = track.type || 'track';
@@ -4907,7 +4928,9 @@ export class UIRenderer {
             this.setupTracklistSearch();
         } catch (error) {
             console.error('Failed to load playlist:', error);
-            tracklistContainer.innerHTML = createPlaceholder(`Could not load playlist details. ${error.message}`);
+            tracklistContainer.innerHTML = createPlaceholder(
+                `Could not load playlist details. ${escapeHtml(String(error.message || ''))}`
+            );
         }
     }
 
@@ -5045,7 +5068,7 @@ export class UIRenderer {
 
             const totalDuration = calculateTotalDuration(tracks);
             metaEl.textContent = `${tracks.length} tracks • ${formatDuration(totalDuration)}`;
-            descEl.innerHTML = `${mix.subTitle}`;
+            descEl.textContent = mix.subTitle || '';
 
             tracklistContainer.innerHTML = TRACKLIST_HEADER_WITH_LIKE_COL_HTML;
 
@@ -5071,7 +5094,9 @@ export class UIRenderer {
             document.title = displayTitle;
         } catch (error) {
             console.error('Failed to load mix:', error);
-            tracklistContainer.innerHTML = createPlaceholder(`Could not load mix details. ${error.message}`);
+            tracklistContainer.innerHTML = createPlaceholder(
+                `Could not load mix details. ${escapeHtml(String(error.message || ''))}`
+            );
         }
     }
 
@@ -5173,7 +5198,7 @@ export class UIRenderer {
         } catch (error) {
             console.error('Failed to load artist:', error);
             tracksContainer.innerHTML = albumsContainer.innerHTML = createPlaceholder(
-                `Could not load artist details. ${error.message}`
+                `Could not load artist details. ${escapeHtml(String(error.message || ''))}`
             );
             return;
         }
@@ -5353,7 +5378,6 @@ export class UIRenderer {
                     .getSimilarArtists(artistId)
                     .then(async (similar) => {
                         // Filter out blocked artists
-                        const { contentBlockingSettings } = await import('./storage.js');
                         const filteredSimilar = contentBlockingSettings.filterArtists(similar || []);
 
                         if (filteredSimilar.length > 0) {
@@ -5394,11 +5418,11 @@ export class UIRenderer {
             this.adjustTitleFontSize(nameEl, artist.name);
 
             metaEl.innerHTML = `
-                <span>${artist.popularity}% Popularity</span>
+                <span>${escapeHtml(String(artist.popularity ?? 0))}% Popularity</span>
                 <div class="artist-tags">
                     ${(artist.artistRoles || [])
                         .filter((role) => role.category)
-                        .map((role) => `<span class="artist-tag">${role.category}</span>`)
+                        .map((role) => `<span class="artist-tag">${escapeHtml(role.category)}</span>`)
                         .join('')}
                 </div>
             `;
@@ -5877,15 +5901,22 @@ export class UIRenderer {
             // Setup clear button handler
             if (clearBtn) {
                 clearBtn.onclick = async () => {
-                    if (confirm('Clear all recently played tracks? This cannot be undone.')) {
+                    if (
+                        await showConfirmDialog({
+                            title: 'Clear listening history',
+                            message: 'Clear all recently played tracks? This cannot be undone.',
+                            confirmLabel: 'Clear history',
+                            isDanger: true,
+                        })
+                    ) {
                         try {
                             await db.clearHistory();
                             await syncManager.clearHistory();
-                            container.innerHTML = createPlaceholder("You haven't played any tracks yet.");
+                            container.innerHTML = createPlaceholder('You have not played any tracks yet.');
                             clearBtn.style.display = 'none';
                         } catch (err) {
                             console.error('Failed to clear history:', err);
-                            alert('Failed to clear history');
+                            showToast('Failed to clear history', 'error');
                         }
                     }
                 };
@@ -6035,7 +6066,7 @@ export class UIRenderer {
             const exportBtn = document.createElement('button');
             exportBtn.id = 'export-playlist-btn';
             exportBtn.className = 'btn-secondary';
-            exportBtn.title = 'Export playlist as CSV or JSON';
+            exportBtn.dataset.tooltip = 'Export playlist as CSV or JSON';
             exportBtn.dataset.userPlaylistId = playlist.id || playlist.uuid || '';
             exportBtn.innerHTML = `${SVG_UPLOAD(20)}<span>Export</span>`;
             fragment.appendChild(exportBtn);
@@ -6058,7 +6089,7 @@ export class UIRenderer {
                 const url = getShareUrl(`/userplaylist/${playlist.id || playlist.uuid}`);
                 navigator.clipboard
                     .writeText(url)
-                    .then(() => alert('Link copied to clipboard!'))
+                    .then(() => showToast('Link copied to clipboard', 'success'))
                     .catch(console.error);
             };
             fragment.appendChild(shareBtn);
@@ -6293,7 +6324,7 @@ export class UIRenderer {
                                 ${
                                     isUser
                                         ? `
-                                <button class="delete-instance" title="Delete Instance">
+                                <button class="delete-instance" aria-label="Delete instance" data-tooltip="Delete instance">
                                     ${SVG_TRASH(16)}
                                 </button>`
                                         : ''
@@ -6307,7 +6338,7 @@ export class UIRenderer {
                     return `
                     <li class="group-header" style="display: flex; justify-content: space-between; align-items: center; font-weight: bold; padding: 1rem 0 0.5rem; background: transparent; border: none;">
                         <span>${groupLabels[type] || type + ' Instances'}</span>
-                        <button class="add-instance" data-type="${type}" title="Add Custom Instance" style="background: var(--primary); color: var(--primary-foreground); border: none; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; cursor: pointer; pointer-events: auto;">
+                        <button class="add-instance" data-type="${type}" data-tooltip="Add custom instance" style="background: var(--primary); color: var(--primary-foreground); border: none; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; cursor: pointer; pointer-events: auto;">
                             Add
                         </button>
                     </li>
@@ -6521,7 +6552,6 @@ export class UIRenderer {
         recentContainer.innerHTML = this.createSkeletonCards(12, true);
 
         try {
-            const { podcastsAPI } = await import('./podcasts-api.js');
             const trendingResult = await podcastsAPI.getTrendingPodcasts({ max: 24 });
             if (trendingResult.items.length > 0) {
                 trendingContainer.innerHTML = trendingResult.items
@@ -6565,7 +6595,6 @@ export class UIRenderer {
         episodesContainer.innerHTML = this.createSkeletonTracks(8, true);
 
         try {
-            const { podcastsAPI } = await import('./podcasts-api.js');
             const podcastResult = await podcastsAPI.getPodcastById(podcastId);
 
             if (podcastResult) {
@@ -6599,7 +6628,6 @@ export class UIRenderer {
         episodesContainer.innerHTML = this.createSkeletonTracks(8, true);
 
         try {
-            const { podcastsAPI } = await import('./podcasts-api.js');
             const result = await podcastsAPI.getPodcastEpisodes(this.podcastState.id, {
                 max: 10000,
             });
@@ -6636,7 +6664,6 @@ export class UIRenderer {
         podcastsContainer.innerHTML = this.createSkeletonCards(12, true);
 
         try {
-            const { podcastsAPI } = await import('./podcasts-api.js');
             const result = await podcastsAPI.searchPodcasts(query, { max: 20 });
 
             if (result.items.length > 0) {
