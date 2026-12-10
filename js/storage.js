@@ -82,7 +82,7 @@ export const apiSettings = {
             if (!data) {
                 if (urls.length) console.error('Failed to load instances from all uptime APIs:', fetchError);
                 this.defaultInstances = {
-                    api: [{ url: 'https://tracks.monochrome.st', version: '2.10' }],
+                    api: [{ url: 'https://apiv2.monochrome.st', version: '2.10' }],
                     streaming: [],
                 };
                 this.instancesLoaded = true;
@@ -108,7 +108,7 @@ export const apiSettings = {
             }
 
             if (groupedInstances.api.length === 0) {
-                groupedInstances.api = [{ url: 'https://tracks.monochrome.st', version: '2.10' }];
+                groupedInstances.api = [{ url: 'https://apiv2.monochrome.st', version: '2.10' }];
             }
 
             this.defaultInstances = groupedInstances;

@@ -137,7 +137,7 @@ async function fetchcontributors() {
     if (contributorsLoaded) return;
     contributorsLoaded = true;
     try {
-        const response = await fetch('https://search-api.monochrome.st/default/contributors');
+        const response = await fetch('https://apiv2.monochrome.st/default/contributors');
         if (!response.ok) {
             contributorsLoaded = false;
             return;

@@ -93,7 +93,7 @@ describe('MusicAPI primary search and streaming integration', () => {
     });
 
     it('streams whatever source the backend picks', async () => {
-        pickStreamMock.mockResolvedValueOnce({ url: 'https://search-api.monochrome.st/stream/pooh:1', source: 'pooh' });
+        pickStreamMock.mockResolvedValueOnce({ url: 'https://apiv2.monochrome.st/stream/pooh:1', source: 'pooh' });
         const catalogStreamSpy = vi.spyOn(api.catalogAPI, 'getStreamUrl');
 
         const streamInfo = await api.getStreamUrl('158277974031556608', 'LOSSLESS', {
@@ -168,11 +168,11 @@ describe('MusicAPI primary search and streaming integration', () => {
             album: { label: 'bedroom collective', copyright: '2020 bedroom collective' },
         };
         pickStreamMock.mockResolvedValueOnce({
-            url: 'https://search-api.monochrome.st/default/track/158277974031556608',
+            url: 'https://apiv2.monochrome.st/default/track/158277974031556608',
         });
 
         const stream = await api.getStreamUrl('158277974031556608', 'LOSSLESS', { track: allowedTrack });
 
-        expect(stream.url).toBe('https://search-api.monochrome.st/default/track/158277974031556608');
+        expect(stream.url).toBe('https://apiv2.monochrome.st/default/track/158277974031556608');
     });
 });

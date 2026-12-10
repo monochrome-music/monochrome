@@ -1,6 +1,6 @@
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 
-export const API_ROOT = 'https://search-api.monochrome.st';
+export const API_ROOT = 'https://apiv2.monochrome.st';
 
 const CODEC = {
     flac: { codec: 'flac', mimeType: 'audio/flac' },

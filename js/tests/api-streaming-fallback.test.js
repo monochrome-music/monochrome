@@ -97,7 +97,7 @@ describe('LosslessAPI stream resolution (backend source picker)', () => {
 
     test('returns the stream the backend picked', async () => {
         pickStreamMock.mockResolvedValue({
-            url: `https://search-api.monochrome.st/default/track/${ID}`,
+            url: `https://apiv2.monochrome.st/default/track/${ID}`,
             source: 'default',
         });
 
@@ -124,11 +124,11 @@ describe('LosslessAPI stream resolution (backend source picker)', () => {
 
     test('plays the default source directly when the picker is unreachable', async () => {
         pickStreamMock.mockRejectedValue(new Error('network'));
-        directStreamMock.mockReturnValue({ url: `https://tracks.monochrome.st/track/${ID}` });
+        directStreamMock.mockReturnValue({ url: `https://apiv2.monochrome.st/track/${ID}` });
 
         const result = await api.getStreamUrl(ID, 'LOSSLESS');
 
-        expect(result.url).toBe(`https://tracks.monochrome.st/track/${ID}`);
+        expect(result.url).toBe(`https://apiv2.monochrome.st/track/${ID}`);
         expect(result.source).toBe('default');
     });
 

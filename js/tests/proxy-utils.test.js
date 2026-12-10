@@ -8,7 +8,7 @@ describe('proxy-utils', () => {
     });
 
     test('returns external and catalog URLs unchanged', () => {
-        expect(getProxyUrl('https://tracks.monochrome.st/track/1')).toBe('https://tracks.monochrome.st/track/1');
+        expect(getProxyUrl('https://apiv2.monochrome.st/track/1')).toBe('https://apiv2.monochrome.st/track/1');
         expect(getProxyUrl('https://cdn.example.com/audio/1.mp4')).toBe('https://cdn.example.com/audio/1.mp4');
     });
 });
