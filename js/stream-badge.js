@@ -1,6 +1,6 @@
 import { escapeHtml } from './utils.js';
 
-const sourceName = (info) => (info?.source || info?.provider ? 'Auto' : 'unknown');
+const sourceName = (info) => info?.sourceName || (info?.source || info?.provider ? 'Auto' : 'unknown');
 
 const probeCache = new Map();
 

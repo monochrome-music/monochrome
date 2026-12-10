@@ -41,6 +41,7 @@ export default defineConfig(({ mode }) => {
 
     return {
         test: {
+            exclude: ['**/node_modules/**', '**/dist/**', '.claude/**'],
             // https://vitest.dev/guide/browser/
             browser: {
                 enabled: true,

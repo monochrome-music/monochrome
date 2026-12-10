@@ -15,6 +15,7 @@ vi.mock('../utils.js', () => ({
 vi.mock('../storage.js', () => ({
     trackDateSettings: { useAlbumYear: vi.fn(() => false) },
     devModeSettings: { isEnabled: vi.fn(() => false), getUrl: vi.fn(() => '') },
+    sourceLockSettings: { get: vi.fn(() => '') },
 }));
 
 vi.mock('../cache.js', () => ({
@@ -68,6 +69,7 @@ const { resolveTrackStreamMock, directStreamMock, pickStreamMock } = vi.hoisted(
 }));
 
 vi.mock('../tracks-api.js', () => ({
+    TRACKS_API_BASE_URL: 'https://api.test',
     isSourceId: (id) => /^(?:newapi|fallback2?|x):[\w-]+$/.test(String(id || '')),
     tracksStreamerAPI: {
         resolveTrackStream: resolveTrackStreamMock,

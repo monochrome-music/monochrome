@@ -3228,7 +3228,7 @@ export const modalSettings = {
 
 export const sourceLockSettings = {
     KEY: 'source-lock',
-    VALUES: ['newapi', 'fallback', 'fallback2'],
+    VALUES: ['newapi', 'fallback', 'fallback2', 'index'],
 
     get() {
         try {

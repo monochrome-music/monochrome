@@ -1723,7 +1723,7 @@ export class LosslessAPI {
             console.warn('[source-picker] unavailable, using default source:', err);
             if (!locked && !exclude.length && /^\d{17,20}$/.test(cid)) {
                 const direct = tracksStreamerAPI.getStreamUrl(cid, quality, { track });
-                if (direct?.url) return { ...direct, provider: 'default', source: 'default' };
+                if (direct?.url) return { ...direct, provider: 'default', source: 'default', sourceName: 'newapi' };
             }
         }
         const error = new Error(`No source has track ID: ${id}`);

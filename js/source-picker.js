@@ -61,6 +61,7 @@ export async function pickStream(id, quality, { track = null, exclude = [] } = {
         sourceUrl,
         provider: pick.source,
         source: pick.source,
+        sourceName: pick.name,
         pickId: id,
         excluded: [...exclude],
         requestedAt,
