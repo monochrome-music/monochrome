@@ -14,20 +14,21 @@ function applyBlurEffectsPreferenceToLyrics() {
 
 window.addEventListener('disable-blur-effects-changed', applyBlurEffectsPreferenceToLyrics);
 
+let amLyricsRequested = false;
 const loadAmLyrics = () => {
-    const images = Array.from(document.images).filter((img) => !img.complete);
-    if (images.length === 0) {
-        import('@uimaxbai/am-lyrics/am-lyrics.js').catch(console.error);
-    } else {
-        Promise.all(
-            images.map(
-                (img) =>
-                    new Promise((res) => {
-                        img.onload = img.onerror = res;
-                    })
-            )
-        ).then(() => import('@uimaxbai/am-lyrics/am-lyrics.js').catch(console.error));
-    }
+    if (amLyricsRequested) return;
+    amLyricsRequested = true;
+    const pending = Array.from(document.images).filter((img) => !img.complete && img.loading !== 'lazy');
+    const settled = pending.map(
+        (img) =>
+            new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+            })
+    );
+    void Promise.race([Promise.all(settled), new Promise((res) => setTimeout(res, 2500))]).then(() =>
+        import('@uimaxbai/am-lyrics/am-lyrics.js').catch(console.error)
+    );
 };
 
 if (document.readyState === 'complete') {
@@ -331,6 +332,7 @@ export class LyricsManager {
 
     async ensureComponentLoaded() {
         if (this.componentLoaded) return;
+        import('@uimaxbai/am-lyrics/am-lyrics.js').catch(console.error);
 
         if (typeof customElements !== 'undefined') {
             await customElements.whenDefined('am-lyrics');

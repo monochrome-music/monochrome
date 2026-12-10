@@ -161,7 +161,6 @@ function onCoverError(e) {
     if (!img.dataset.coverQ && !COVER_CLASS.test(img.className) && !img.id.includes('cover')) return;
     const src = img.getAttribute('src') || '';
     if (!src || src.endsWith(COVER_PLACEHOLDER)) return;
-    e.stopImmediatePropagation();
     img.onerror = null;
     const stage = img.dataset.coverStage || '';
     if (!stage && img.hasAttribute('crossorigin') && !src.startsWith('blob:')) {
