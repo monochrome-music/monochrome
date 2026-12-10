@@ -51,20 +51,9 @@ import {
     SVG_CLOSE,
     SVG_RESET,
 } from './icons.js';
+import { installCoverRecovery } from './covers.js';
 
-// Any cover image that fails to load falls back to the logo once (covers set from JS have no inline onerror).
-document.addEventListener(
-    'error',
-    (e) => {
-        const img = e.target;
-        if (!(img instanceof HTMLImageElement) || img.dataset.coverFallback) return;
-        if (!/cover|card-image|artwork/i.test(img.className)) return;
-        img.dataset.coverFallback = '1';
-        img.removeAttribute('srcset');
-        img.src = '/images/monochrome_logo.svg';
-    },
-    true
-);
+installCoverRecovery();
 
 document.addEventListener(
     'animationstart',

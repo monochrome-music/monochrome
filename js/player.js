@@ -32,6 +32,7 @@ import { SVG_CLOCK, SVG_PLAY, SVG_PAUSE, SVG_PLAY_LARGE, SVG_PAUSE_LARGE } from 
 import { UIRenderer } from './ui.js';
 import { MediaSession } from '@capgo/capacitor-media-session';
 import { withPlaybackSession } from './playback-session.js';
+import { COVER_PLACEHOLDER, coverQuery, findCover } from './covers.js';
 
 const PLAYBACK_POSITION_KEY = 'monochrome-playback-position';
 
@@ -494,69 +495,34 @@ export class Player {
 
     ensureNowPlayingCover(track, imgEl = document.querySelector('.now-playing-bar .cover')) {
         if (!track || !imgEl || imgEl.tagName !== 'IMG' || track.isLocal || track.type === 'video') return;
-        const fallback = '/images/monochrome_logo.svg';
-        const lookup = async () => {
-            const key = `${track.id}:${track.album?.id ?? ''}`;
-            this._coverLookups ??= new Map();
-            if (this._coverLookups.has(key)) return this._coverLookups.get(key);
-            const pending = (async () => {
-                let cover = null;
-                if (track.album?.id) {
-                    cover = (await this.api.getAlbum(track.album.id).catch(() => null))?.album?.cover || null;
-                }
-                if (
-                    !cover &&
-                    track.id &&
-                    !track.isPodcast &&
-                    !track.isTracker &&
-                    !/^(podcast_|tracker-)/.test(String(track.id))
-                ) {
-                    const meta = await this.api.getTrackMetadata(track.id).catch(() => null);
-                    cover = meta?.album?.cover || meta?.image || meta?.cover || null;
-                }
-                return cover;
-            })();
-            this._coverLookups.set(key, pending);
-            return pending;
-        };
-        const apply = async () => {
-            const cover = await lookup();
-            const url = cover && this.api.getCoverUrl(cover);
-            if (!url || url === fallback || this._failedCovers?.has(url) || this.currentTrack?.id !== track.id) return;
-            track.album = { ...(track.album || {}), cover };
-            const current = document.querySelector('.now-playing-bar .cover');
-            if (current?.tagName === 'IMG') {
-                current.removeAttribute('srcset');
-                current.src = url;
-            }
+        const query = coverQuery(track);
+        if (query) imgEl.dataset.coverQ = query;
+        else delete imgEl.dataset.coverQ;
+        delete imgEl.dataset.coverStage;
+        const adopt = (url) => {
+            if (!url || this.currentTrack?.id !== track.id) return;
+            track.album = { ...(track.album || {}), cover: url };
             this.updateMediaSession(track);
             void this.saveQueueState().catch(() => {});
         };
+        if (imgEl._onCoverHealed) imgEl.removeEventListener('cover-healed', imgEl._onCoverHealed);
+        imgEl._onCoverHealed = (e) => adopt(e.detail?.url);
+        imgEl.addEventListener('cover-healed', imgEl._onCoverHealed);
         const src = imgEl.getAttribute('src') || '';
-        if (!src || src.endsWith(fallback)) {
-            void apply();
-            return;
-        }
-        const failed = (this._failedCovers ??= new Set());
-        const giveUp = () => {
-            if (imgEl.getAttribute('src') !== src) return;
-            imgEl.removeAttribute('srcset');
-            imgEl.src = fallback;
-            failed.add(src);
-            void apply();
+        if (src && !src.endsWith(COVER_PLACEHOLDER)) return;
+        const lookup = async () => {
+            if (track.album?.id && !/^(podcast_|tracker-)/.test(String(track.id))) {
+                const cover = (await this.api.getAlbum(track.album.id).catch(() => null))?.album?.cover;
+                if (cover && /^https?:/.test(cover)) return cover;
+            }
+            return findCover(query);
         };
-        imgEl.addEventListener(
-            'error',
-            () => {
-                if (imgEl.getAttribute('src') !== src) return;
-                if (!imgEl.hasAttribute('crossorigin')) return giveUp();
-                imgEl.removeAttribute('crossorigin');
-                imgEl.removeAttribute('srcset');
-                imgEl.addEventListener('error', giveUp, { once: true });
-                imgEl.src = src;
-            },
-            { once: true }
-        );
+        void lookup().then((url) => {
+            if (!url || imgEl.getAttribute('src') !== src || this.currentTrack?.id !== track.id) return;
+            imgEl.removeAttribute('srcset');
+            imgEl.src = url;
+            adopt(url);
+        });
     }
 
     async saveQueueState() {

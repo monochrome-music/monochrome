@@ -21,6 +21,7 @@ import { DownloadProgress } from './progressEvents.js';
 import { resolveDownloadTotalBytes } from './downloadProgressUtils.js';
 import { readableStreamIterator } from './readableStreamIterator.js';
 import { isSourceId, tracksStreamerAPI } from './tracks-api.js';
+import { COVER_PLACEHOLDER, isLegacyCover, legacyCoverUrl } from './covers.js';
 import {
     TrackAlbum,
     EnrichedAlbum,
@@ -2108,15 +2109,10 @@ export class LosslessAPI {
     }
 
     getCoverUrl(id, size = '320') {
-        if (!id) {
-            return '/images/monochrome_logo.svg';
-        }
-
         if (typeof id === 'string' && (id.startsWith('http') || id.startsWith('blob:') || id.startsWith('assets/'))) {
             return id;
         }
-
-        return '/images/monochrome_logo.svg';
+        return isLegacyCover(id) ? legacyCoverUrl(id, size) : COVER_PLACEHOLDER;
     }
 
     getCoverSrcset(id) {
@@ -2131,15 +2127,10 @@ export class LosslessAPI {
     }
 
     getArtistPictureUrl(id, size = '320') {
-        if (!id) {
-            return '/images/monochrome_logo.svg';
-        }
-
         if (typeof id === 'string' && (id.startsWith('http') || id.startsWith('blob:') || id.startsWith('assets/'))) {
             return id;
         }
-
-        return '/images/monochrome_logo.svg';
+        return isLegacyCover(id) ? legacyCoverUrl(id, size) : COVER_PLACEHOLDER;
     }
 
     getArtistPictureSrcset(id) {

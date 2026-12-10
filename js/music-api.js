@@ -4,6 +4,7 @@ import { musicProviderSettings, contentBlockingSettings, sourceLockSettings } fr
 import { pickStream, resolveCatalogId } from './source-picker.js';
 import { TRACKS_API_BASE_URL, tracksStreamerAPI, extractTracksSuggestions, isSourceId } from './tracks-api.js';
 import { offlineStreamInfo, offlineCoverUrl } from './offline.js';
+import { COVER_PLACEHOLDER } from './covers.js';
 import { DeezerRecommendations } from './deezer-recs.js';
 
 export class MusicAPI {
@@ -419,7 +420,7 @@ export class MusicAPI {
 
     getRemoteCoverUrl(id, size = '320') {
         if (!id) {
-            return '/images/monochrome_logo.svg';
+            return COVER_PLACEHOLDER;
         }
         if (typeof id === 'string' && /^(?:https?:|blob:|data:|assets\/)/.test(id)) {
             return id;
@@ -446,7 +447,7 @@ export class MusicAPI {
 
     getArtistPictureUrl(id, size = '320') {
         if (!id) {
-            return '/images/monochrome_logo.svg';
+            return COVER_PLACEHOLDER;
         }
         if (typeof id === 'string' && /^(?:https?:|blob:|data:|assets\/)/.test(id)) return id;
         return this.catalogAPI.getArtistPictureUrl(this.stripProviderPrefix(id), size);
