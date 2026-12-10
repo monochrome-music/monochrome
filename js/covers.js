@@ -158,7 +158,13 @@ function placeholder(img) {
 function onCoverError(e) {
     const img = e.target;
     if (!(img instanceof HTMLImageElement)) return;
-    if (!img.dataset.coverQ && !COVER_CLASS.test(img.className) && !img.id.includes('cover')) return;
+    if (
+        !img.dataset.coverQ &&
+        !COVER_CLASS.test(img.className) &&
+        !img.id.includes('cover') &&
+        img.referrerPolicy !== 'no-referrer'
+    )
+        return;
     const src = img.getAttribute('src') || '';
     if (!src || src.endsWith(COVER_PLACEHOLDER)) return;
     img.onerror = null;

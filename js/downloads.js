@@ -26,6 +26,7 @@ import { DownloadProgress, ProgressMessage, SegmentedDownloadProgress } from './
 import { db } from './db.js';
 import { BulkDownloadMethod, modernSettings } from './ModernSettings.js';
 import { SVG_CLOSE } from './icons.ts';
+import { COVER_PLACEHOLDER, coverQuery, coverQueryAttr, knownCover } from './covers.js';
 import { MusicAPI } from './music-api.js';
 import { LyricsManager } from './lyrics.js';
 
@@ -204,6 +205,11 @@ export function showNotification(message, options = {}) {
     setTimeout(dismiss, isError ? 10000 : 1500);
 }
 
+function downloadCoverUrl(api, track) {
+    const url = api.getCoverUrl(track.album?.cover);
+    return (url === COVER_PLACEHOLDER && knownCover(coverQuery(track))) || url;
+}
+
 export function addDownloadTask(trackId, track, _filename, api, abortController) {
     const container = createDownloadNotification();
 
@@ -214,7 +220,7 @@ export function addDownloadTask(trackId, track, _filename, api, abortController)
     const trackArtists = getTrackArtists(track);
     taskEl.innerHTML = `
         <div style="display: flex; align-items: start; gap: 0.75rem;">
-            <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${api.getCoverUrl(track.album?.cover)}"
+            <img crossorigin="anonymous" referrerpolicy="no-referrer" class="download-task-cover" src="${downloadCoverUrl(api, track)}"${coverQueryAttr(track)}
                  style="width: 40px; height: 40px; border-radius: 4px; flex-shrink: 0;">
             <div style="flex: 1; min-width: 0;">
                 <div style="font-weight: 500; font-size: 0.9rem; margin-bottom: 0.25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${trackTitle}</div>

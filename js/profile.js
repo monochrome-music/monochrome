@@ -2,6 +2,7 @@ import { syncManager } from './accounts/pocketbase.js';
 import { authManager } from './accounts/auth.js';
 import { navigate } from './router.js';
 import { MusicAPI } from './music-api.js';
+import { coverQueryAttr } from './covers.js';
 import { apiSettings } from './storage.js';
 import { debounce, escapeHtml } from './utils.js';
 import { Player } from './player.js';
@@ -721,7 +722,7 @@ function renderEditFavoriteAlbums() {
             (album, index) => `
         <div class="edit-favorite-album-item" style="background: var(--secondary); padding: 0.5rem; border-radius: var(--radius); border: 1px solid var(--border);">
             <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
-                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${api.getCoverUrl(album.cover)}" style="width: 40px; height: 40px; border-radius: 4px; object-fit: cover;">
+                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${api.getCoverUrl(album.cover)}"${coverQueryAttr(album)} style="width: 40px; height: 40px; border-radius: 4px; object-fit: cover;">
                 <div style="flex: 1; min-width: 0;">
                     <div style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(album.title)}</div>
                     <div style="font-size: 0.8rem; color: var(--muted-foreground);">${escapeHtml(album.artist)}</div>
