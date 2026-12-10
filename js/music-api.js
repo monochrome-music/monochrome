@@ -3,7 +3,7 @@ import { PodcastsAPI } from './podcasts-api.js';
 import { musicProviderSettings, contentBlockingSettings, sourceLockSettings } from './storage.js';
 import { pickStream, resolveCatalogId } from './source-picker.js';
 import { TRACKS_API_BASE_URL, tracksStreamerAPI, extractTracksSuggestions, isSourceId } from './tracks-api.js';
-import { offlineStreamInfo } from './offline.js';
+import { offlineStreamInfo, offlineCoverUrl } from './offline.js';
 import { DeezerRecommendations } from './deezer-recs.js';
 
 export class MusicAPI {
@@ -414,6 +414,10 @@ export class MusicAPI {
     }
 
     getCoverUrl(id, size = '320') {
+        return offlineCoverUrl(id) || this.getRemoteCoverUrl(id, size);
+    }
+
+    getRemoteCoverUrl(id, size = '320') {
         if (!id) {
             return '/images/monochrome_logo.svg';
         }
@@ -424,7 +428,7 @@ export class MusicAPI {
     }
 
     getCoverSrcset(id) {
-        if (typeof id === 'string' && id.startsWith('blob:')) {
+        if (offlineCoverUrl(id) || (typeof id === 'string' && id.startsWith('blob:'))) {
             return '';
         }
         return this.catalogAPI.getCoverSrcset(this.stripProviderPrefix(id));

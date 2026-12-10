@@ -2679,7 +2679,11 @@ export class Player {
                     artwork: coverId
                         ? [
                               {
-                                  src: this.api.getCoverUrl(coverId, '1280'),
+                                  src: (this.api.getRemoteCoverUrl || this.api.getCoverUrl).call(
+                                      this.api,
+                                      coverId,
+                                      '1280'
+                                  ),
                                   sizes: '1280x1280',
                                   type: 'image/jpeg',
                               },

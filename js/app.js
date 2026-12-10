@@ -41,7 +41,7 @@ import { initAnalytics } from './analytics.js';
 import { parseJSPF, parseXSPF, parseXML, parseM3U, parseDynamicCSV, importToLibrary } from './playlist-importer.js';
 import { generateFullCSV, generateFullJSON } from './playlist-generator.js';
 import { modernSettings } from './ModernSettings.js';
-import { initOffline } from './offline.js';
+import { initOffline, offlineSupported, canSaveOffline, isOffline, isOfflinePending } from './offline.js';
 import {
     SVG_OFFLINE,
     SVG_RIGHT_ARROW,
@@ -936,18 +936,29 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    document.getElementById('download-current-btn')?.addEventListener('click', async () => {
-        if (Player.instance.currentTrack) {
-            await handleTrackAction(
-                'download',
-                Player.instance.currentTrack,
-                Player.instance,
-                MusicAPI.instance,
-                lyricsManager,
-                'track',
-                UIRenderer.instance
-            );
+    const runCurrentTrackAction = (action, track) =>
+        handleTrackAction(
+            action,
+            track,
+            Player.instance,
+            MusicAPI.instance,
+            lyricsManager,
+            'track',
+            UIRenderer.instance
+        );
+
+    document.getElementById('download-current-btn')?.addEventListener('click', async (e) => {
+        const track = Player.instance.currentTrack;
+        if (!track) return;
+        const menu = document.getElementById('download-choice-menu');
+        if (!offlineSupported || !menu || !canSaveOffline(track)) {
+            await runCurrentTrackAction('download', track);
+            return;
         }
+        e.stopPropagation();
+        const fsBtn = document.getElementById('fs-download-btn');
+        const anchor = e.currentTarget.offsetParent ? e.currentTarget : fsBtn?.offsetParent ? fsBtn : e.currentTarget;
+        showDownloadChoiceMenu(menu, anchor, track, runCurrentTrackAction);
     });
 
     // Auto-update lyrics when track changes
@@ -2889,6 +2900,41 @@ async function exportUserPlaylist(playlistId, format) {
     link.click();
     document.body.removeChild(link);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function showDownloadChoiceMenu(menu, anchorEl, track, run) {
+    const offlineLi = menu.querySelector('[data-choice="offline"]');
+    if (offlineLi) {
+        offlineLi.textContent = isOffline(track)
+            ? 'Remove download'
+            : isOfflinePending(track)
+              ? 'Downloading for offline...'
+              : 'Download for offline';
+    }
+    menu.style.visibility = 'hidden';
+    menu.style.display = 'block';
+    const rect = anchorEl.getBoundingClientRect();
+    const top = rect.top - menu.offsetHeight - 6;
+    menu.style.top = `${top > 8 ? top : rect.bottom + 6}px`;
+    menu.style.left = `${Math.max(8, Math.min(rect.right - menu.offsetWidth, window.innerWidth - menu.offsetWidth - 8))}px`;
+    menu.style.visibility = '';
+
+    const closeMenu = () => {
+        menu.style.display = 'none';
+        menu.onclick = null;
+        document.removeEventListener('click', closeMenu);
+    };
+
+    menu.onclick = async (ev) => {
+        const li = ev.target.closest('li[data-choice]');
+        if (!li) return;
+        ev.stopPropagation();
+        closeMenu();
+        if (li.dataset.choice === 'offline' && isOfflinePending(track)) return;
+        await run(li.dataset.choice === 'offline' ? 'toggle-offline' : 'download', track);
+    };
+
+    setTimeout(() => document.addEventListener('click', closeMenu), 0);
 }
 
 function showExportPlaylistMenu(anchorEl, playlistId) {

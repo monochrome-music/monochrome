@@ -14,6 +14,7 @@ let active = 0;
 let dir = null;
 let ready = null;
 let writing = Promise.resolve();
+const coverFiles = new Map();
 
 const keyOf = (t) => String(t && typeof t === 'object' ? t.id : t);
 
@@ -63,6 +64,46 @@ function persist() {
     return writing;
 }
 
+const coverFileOf = (cover) => `cover-${hash(String(cover))}.img`;
+
+function indexCovers() {
+    coverFiles.clear();
+    for (const e of entries.values()) if (e.cover && e.coverFile) coverFiles.set(e.cover, e.coverFile);
+}
+
+export function offlineCoverUrl(cover) {
+    if (!offlineSupported || !dir || !cover) return null;
+    const file = coverFiles.get(cover);
+    return file ? T.convertFileSrc(pathOf(file), 'asset') : null;
+}
+
+async function saveCover(track, api) {
+    const cover = track?.album?.cover;
+    if (!cover || typeof cover !== 'string') return {};
+    const coverFile = coverFileOf(cover);
+    if (coverFiles.get(cover) === coverFile) return { cover, coverFile };
+    try {
+        const url = api.getRemoteCoverUrl?.(cover, '640') || cover;
+        if (!/^https?:/i.test(url)) return {};
+        const res = await fetch(url);
+        if (!res.ok) return {};
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        if (!bytes.length) return {};
+        await invoke('offline_save', bytes, { headers: { 'x-name': coverFile } });
+        coverFiles.set(cover, coverFile);
+        return { cover, coverFile };
+    } catch {
+        return {};
+    }
+}
+
+async function pruneCovers() {
+    const used = new Set([...entries.values()].map((e) => e.coverFile).filter(Boolean));
+    const stale = [...new Set(coverFiles.values())].filter((f) => !used.has(f));
+    indexCovers();
+    if (stale.length) await invoke('offline_delete', { names: stale }).catch(() => {});
+}
+
 export function initOffline() {
     if (!offlineSupported) return Promise.resolve();
     ready ??= (async () => {
@@ -77,7 +118,9 @@ export function initOffline() {
         for (const [k, keys] of Object.entries(index?.collections || {})) {
             if (Array.isArray(keys)) collections.set(k, keys.map(String));
         }
-        const known = new Set([...entries.values()].map((e) => e.file));
+        for (const e of entries.values()) if (e.coverFile && !sizes.has(e.coverFile)) delete e.coverFile;
+        indexCovers();
+        const known = new Set([...entries.values()].flatMap((e) => [e.file, e.coverFile].filter(Boolean)));
         const orphans = [...sizes.keys()].filter((n) => !known.has(n));
         if (orphans.length) await invoke('offline_delete', { names: orphans }).catch(() => {});
         if (dirty) await persist();
@@ -132,15 +175,39 @@ export function canSaveOffline(track) {
 }
 
 async function download(track, api, quality) {
+    const ui = await import('./downloads.js').catch(() => null);
+    const taskId = `offline:${keyOf(track)}`;
+    const abort = new AbortController();
+    ui?.addDownloadTask(taskId, track, null, api, abort);
+    try {
+        await store(track, api, quality, (p) => ui?.updateDownloadProgress(taskId, p), abort.signal);
+        ui?.completeDownloadTask(taskId, true);
+        setTimeout(() => ui?.removeDownloadTask?.(taskId), 2500);
+    } catch (e) {
+        if (e?.name === 'AbortError') throw e;
+        ui?.completeDownloadTask(taskId, false, 'Offline download failed');
+        throw e;
+    }
+}
+
+async function store(track, api, quality, onProgress, signal) {
     const key = keyOf(track);
-    const blob = await api.downloadTrack(track.id, quality, undefined, { track, triggerDownload: false });
+    const blob = await api.downloadTrack(track.id, quality, undefined, {
+        track,
+        triggerDownload: false,
+        onProgress,
+        signal,
+    });
+    if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
     if (!(blob instanceof Blob) || !blob.size) throw new Error('Download returned no audio');
     const ext = ((await getExtensionFromBlob(blob)) || 'flac').replace(/[^a-z0-9]/gi, '').toLowerCase() || 'flac';
     const file = `${fileBase(key)}.${ext}`;
     const bytes = new Uint8Array(await blob.arrayBuffer());
     const size = await invoke('offline_save', bytes, { headers: { 'x-name': file } });
+    onProgress?.({ stage: 'processing', message: 'Saving cover...' });
+    const art = await saveCover(track, api);
     const old = entries.get(key);
-    entries.set(key, { key, file, size, ext, quality, addedAt: Date.now(), track: slim(track) });
+    entries.set(key, { key, file, size, ext, quality, addedAt: Date.now(), track: slim(track), ...art });
     if (old && old.file !== file) await invoke('offline_delete', { names: [old.file] }).catch(() => {});
     await persist();
 }
@@ -218,6 +285,7 @@ export async function removeOffline(tracks) {
     emit();
     await persist();
     await invoke('offline_delete', { names }).catch((e) => console.warn('[offline] delete failed', e));
+    await pruneCovers();
     return names.length;
 }
 
@@ -226,6 +294,7 @@ export async function clearOffline() {
     await initOffline();
     entries.clear();
     collections.clear();
+    coverFiles.clear();
     for (const job of queue.splice(0)) {
         pending.delete(keyOf(job.track));
         job.reject(new Error('Offline downloads cleared'));

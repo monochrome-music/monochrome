@@ -312,7 +312,7 @@ export function completeDownloadTask(trackId, success = true, message = null) {
     }
 }
 
-function removeDownloadTask(trackId) {
+export function removeDownloadTask(trackId) {
     const task = downloadTasks.get(trackId);
     if (!task) return;
 
