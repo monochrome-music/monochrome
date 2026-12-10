@@ -211,6 +211,14 @@
                 <li data-action="track-info" data-type-filter="track,video">Track info</li>
                 <li data-action="open-original-url" data-type-filter="track,video">Open original URL</li>
                 <li data-action="download">Download</li>
+                <li
+                    data-action="toggle-offline"
+                    data-type-filter="track,album,playlist,user-playlist,mix"
+                    data-desktop-only
+                    style="display: none"
+                >
+                    Download for offline
+                </li>
                 <li class="separator" data-type-filter="track,album,artist,user-playlist" data-action="horizantal-rule">
                     <!-- IDK why adding a `data-action` is necessary, but without it
                       the `data-type-filter` gets ignored; So I've added it -->
@@ -2008,6 +2016,7 @@
                             <button class="search-tab" data-tab="artists">Artists</button>
                             <button class="search-tab" data-tab="playlists">Playlists and Mixes</button>
                             <button class="search-tab" data-tab="local">Local Files</button>
+                            <button class="search-tab" data-tab="offline" style="display: none">Downloaded</button>
                         </div>
                         <div class="search-tab-content active" id="library-tab-tracks">
                             <div
@@ -2095,6 +2104,51 @@
                         </div>
                         <div class="search-tab-content" id="library-tab-playlists">
                             <div class="card-grid" id="library-playlists-container"></div>
+                        </div>
+                        <div class="search-tab-content" id="library-tab-offline">
+                            <div
+                                id="library-offline-toolbar"
+                                class="library-liked-tracks-toolbar"
+                                style="display: none; justify-content: space-between; align-items: center"
+                            >
+                                <span
+                                    id="library-offline-usage"
+                                    style="color: var(--muted-foreground); font-size: 0.9rem"
+                                ></span>
+                                <div class="library-liked-tracks-toolbar-actions">
+                                    <button
+                                        id="shuffle-offline-tracks-btn"
+                                        class="btn-secondary"
+                                        style="
+                                            width: 32px;
+                                            height: 32px;
+                                            padding: 0;
+                                            align-items: center;
+                                            justify-content: center;
+                                            border-radius: 50%;
+                                        "
+                                        title="Shuffle Downloads"
+                                    >
+                                        <use svg="!lucide/shuffle.svg" size="16" />
+                                    </button>
+                                    <button
+                                        id="remove-offline-tracks-btn"
+                                        class="btn-secondary"
+                                        style="
+                                            width: 32px;
+                                            height: 32px;
+                                            padding: 0;
+                                            align-items: center;
+                                            justify-content: center;
+                                            border-radius: 50%;
+                                        "
+                                        title="Remove All Downloads"
+                                    >
+                                        <use svg="!lucide/trash-2.svg" size="16" />
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="track-list" id="library-offline-container"></div>
                         </div>
                         <div class="search-tab-content" id="library-tab-local">
                             <div class="track-list" id="library-local-container">

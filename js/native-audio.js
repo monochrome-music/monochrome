@@ -69,6 +69,16 @@ function absUrl(src) {
     }
 }
 
+function localPath(src) {
+    const m = /^(?:asset:\/\/localhost|https?:\/\/asset\.localhost)\/(.+)$/.exec(String(src || ''));
+    if (!m) return null;
+    try {
+        return decodeURIComponent(m[1].split(/[?#]/)[0]);
+    } catch {
+        return null;
+    }
+}
+
 function isHttp(src) {
     try {
         const u = new URL(src, document.baseURI);
@@ -260,10 +270,12 @@ function startNative(S, tok) {
             .catch(() => {})
             .then(() => gen);
     };
-    if (isHttp(url)) {
+    const local = localPath(url);
+    if (local || isHttp(url)) {
         flushOps();
         S.phase = 'sent';
-        enqueue(() => invoke('audio_load', { deck, url: absUrl(url), start: S.startAt }).then(afterLoad)).catch((e) =>
+        const target = local ? `file://${local}` : absUrl(url);
+        enqueue(() => invoke('audio_load', { deck, url: target, start: S.startAt }).then(afterLoad)).catch((e) =>
             loadFailed(S, tok, e, 2)
         );
         return;
@@ -1393,8 +1405,9 @@ export function makeNativeManager(Base) {
 
 export async function nativePeaks(url) {
     let buf;
-    if (isHttp(url)) {
-        buf = await invoke('audio_peaks', { url: absUrl(url) });
+    const local = localPath(url);
+    if (local || isHttp(url)) {
+        buf = await invoke('audio_peaks', { url: local ? `file://${local}` : absUrl(url) });
     } else {
         const { bytes, type } = await fetchBytes(url);
         buf = await invoke('audio_peaks_bytes', bytes, { headers: { 'x-type': type } });

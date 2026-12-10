@@ -1,6 +1,7 @@
 //js/ui.js
 import { showNotification } from './downloads.js';
-import { removeModal } from './modal.js';
+import { removeModal, createModal } from './modal.js';
+import { offlineSupported, offlineTracks, offlineUsage, removeOffline, initOffline, formatBytes } from './offline.js';
 import { renderSocialLinksHTML } from './social-links.js';
 import {
     formatTime,
@@ -2681,8 +2682,65 @@ export class UIRenderer {
         await partyManager.joinParty(id);
     }
 
+    async renderOfflineTab() {
+        if (!offlineSupported) return;
+        const tab = document.querySelector('#page-library .search-tab[data-tab="offline"]');
+        const container = document.getElementById('library-offline-container');
+        const toolbar = document.getElementById('library-offline-toolbar');
+        if (!tab || !container) return;
+        tab.style.display = '';
+        if (!this._offlineBound) {
+            this._offlineBound = true;
+            window.addEventListener('offline-changed', () => {
+                clearTimeout(this._offlineRenderTimer);
+                this._offlineRenderTimer = setTimeout(() => {
+                    if (document.getElementById('page-library')?.classList.contains('active')) void this.renderOfflineTab();
+                }, 150);
+            });
+            document.getElementById('shuffle-offline-tracks-btn')?.addEventListener('click', async () => {
+                const tracks = offlineTracks();
+                if (!tracks.length) return;
+                for (let i = tracks.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [tracks[i], tracks[j]] = [tracks[j], tracks[i]];
+                }
+                this.player.setQueue(tracks, 0);
+                document.getElementById('shuffle-btn')?.classList.remove('active');
+                await this.player.playTrackFromQueue();
+            });
+            document.getElementById('remove-offline-tracks-btn')?.addEventListener('click', () => {
+                const tracks = offlineTracks();
+                if (!tracks.length) return;
+                createModal({
+                    title: 'Remove Downloads',
+                    content: `<p>Remove all ${tracks.length} downloaded tracks (${formatBytes(offlineUsage())}) from this device?</p>`,
+                    size: 'sm',
+                    actions: [
+                        { label: 'Cancel' },
+                        { label: 'Remove', variant: 'danger', onClick: () => removeOffline(tracks) },
+                    ],
+                });
+            });
+        }
+        await initOffline();
+        const tracks = offlineTracks();
+        if (toolbar) toolbar.style.display = tracks.length ? 'flex' : 'none';
+        const usage = document.getElementById('library-offline-usage');
+        if (usage)
+            usage.textContent = `${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'} · ${formatBytes(offlineUsage())}`;
+        if (!tracks.length) {
+            container.innerHTML = createPlaceholder(
+                'No downloads yet. Right-click a track, album or playlist and choose Download for offline.'
+            );
+            return;
+        }
+        container.innerHTML = '';
+        await this.renderListWithTracks(container, tracks, true, false, false, true);
+    }
+
     async renderLibraryPage() {
         await this.showPage('library');
+        void this.renderOfflineTab();
 
         const tracksContainer = document.getElementById('library-tracks-container');
         const albumsContainer = document.getElementById('library-albums-container');

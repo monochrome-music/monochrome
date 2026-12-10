@@ -3,6 +3,7 @@ import { PodcastsAPI } from './podcasts-api.js';
 import { musicProviderSettings, contentBlockingSettings } from './storage.js';
 import { pickStream, resolveCatalogId } from './source-picker.js';
 import { TRACKS_API_BASE_URL, tracksStreamerAPI, extractTracksSuggestions, isSourceId } from './tracks-api.js';
+import { offlineStreamInfo } from './offline.js';
 import { DeezerRecommendations } from './deezer-recs.js';
 
 export class MusicAPI {
@@ -358,6 +359,8 @@ export class MusicAPI {
     }
 
     async getStreamUrl(id, quality, options = {}) {
+        const local = offlineStreamInfo(id) || offlineStreamInfo(options?.track?.id);
+        if (local) return local;
         let track = options?.track || this.getCachedTracksTrack(id);
 
         if (!track && (this.isTracksId(id) || /^\d{17,20}$/.test(String(id)))) {

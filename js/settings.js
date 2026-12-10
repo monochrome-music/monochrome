@@ -53,6 +53,7 @@ import { syncManager } from './accounts/pocketbase.js';
 import { containerFormats, customFormats } from './ffmpegFormats.ts';
 import { BulkDownloadMethod, modernSettings } from './ModernSettings.js';
 import { createModal } from './modal.js';
+import { offlineSupported, clearOffline } from './offline.js';
 
 async function getButterchurnPresets(...args) {
     const butterchurnModule = await import('./visualizers/butterchurn.js');
@@ -6890,16 +6891,16 @@ export async function initializeSettings(scrobbler, player, api, ui) {
             createModal({
                 title: 'Reset Local Data',
                 description: 'Cloud-synced data will not be affected.',
-                content:
-                    '<p>This will clear all local data including settings, cache, and library.</p><p>Are you sure you want to continue?</p>',
+                content: `<p>This will clear all local data including settings, cache, ${offlineSupported ? 'library and offline downloads' : 'and library'}.</p><p>Are you sure you want to continue?</p>`,
                 size: 'sm',
                 actions: [
                     { label: 'Cancel' },
                     {
                         label: 'Reset',
                         variant: 'danger',
-                        onClick: ({ body }) => {
+                        onClick: async ({ body }) => {
                             try {
+                                await clearOffline().catch((e) => console.warn('[offline] clear failed', e));
                                 localStorage.setItem('monochrome-reset-pending', '1');
                                 window.location.reload();
                             } catch (error) {

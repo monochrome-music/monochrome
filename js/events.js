@@ -34,6 +34,16 @@ import { hapticLongPress, hapticMedium, hapticLight } from './haptics.js';
 import { SVG_BIN, SVG_MUTE, SVG_VOLUME, SVG_CHECKBOX, SVG_CHECKBOX_CHECKED } from './icons.js';
 import { partyManager } from './listening-party.js';
 import { MusicAPI } from './music-api.js';
+import {
+    offlineSupported,
+    isOffline,
+    canSaveOffline,
+    saveOffline,
+    removeOffline,
+    collectionKey,
+    isCollectionOffline,
+    removeOfflineCollection,
+} from './offline.js';
 import { LyricsManager } from './lyrics.js';
 import { Player } from './player.js';
 import { UIRenderer } from './ui.js';
@@ -1481,7 +1491,15 @@ export async function handleTrackAction(
 
     // Collection Actions (Album, Playlist, Mix)
     const isCollection = ['album', 'playlist', 'user-playlist', 'mix'].includes(type);
-    const collectionActions = ['play-card', 'shuffle-play-card', 'add-to-queue', 'play-next', 'download', 'start-mix'];
+    const collectionActions = [
+        'play-card',
+        'shuffle-play-card',
+        'add-to-queue',
+        'play-next',
+        'download',
+        'start-mix',
+        'toggle-offline',
+    ];
 
     if (isCollection && collectionActions.includes(action)) {
         try {
@@ -1548,6 +1566,17 @@ export async function handleTrackAction(
 
             // Filter blocked tracks from collections
             tracks = contentBlockingSettings.filterTracks(tracks);
+
+            if (action === 'toggle-offline') {
+                await toggleOffline(
+                    tracks,
+                    collectionItem.title || collectionItem.name,
+                    player,
+                    api,
+                    collectionKey(type, item)
+                );
+                return;
+            }
 
             if (action === 'add-to-queue') {
                 player.addToQueue(tracks);
@@ -1641,6 +1670,8 @@ export async function handleTrackAction(
         }
     } else if (action === 'download') {
         await downloadTrackWithMetadata(item, downloadQualitySettings.getQuality(), api, lyricsManager);
+    } else if (action === 'toggle-offline') {
+        await toggleOffline([item], item.title, player, api);
     } else if (action === 'toggle-like') {
         const added = await db.toggleFavorite(type, item);
         await syncManager.syncLibraryItem(type, item, added);
@@ -2178,6 +2209,43 @@ export async function handleTrackAction(
     }
 }
 
+async function toggleOffline(tracks, label, player, api, collection = null) {
+    const eligible = tracks.filter(canSaveOffline);
+    const name = label || 'Track';
+    if (collection && isCollectionOffline(collection)) {
+        const n = await removeOfflineCollection(collection);
+        showNotification(`Removed ${n} downloads from ${name}`);
+        return;
+    }
+    if (!eligible.length) {
+        showNotification('Nothing here can be downloaded for offline listening');
+        return;
+    }
+    if (!collection && eligible.every(isOffline)) {
+        const n = await removeOffline(eligible);
+        showNotification(n === 1 && eligible.length === 1 ? `Removed download: ${name}` : `Removed ${n} downloads`);
+        return;
+    }
+    const missing = eligible.filter((t) => !isOffline(t)).length;
+    if (missing) {
+        showNotification(
+            missing === 1 && !collection
+                ? `Downloading ${name} for offline`
+                : `Downloading ${missing} tracks for offline`
+        );
+    }
+    const r = await saveOffline(eligible, { api, quality: player?.quality || 'LOSSLESS', collection });
+    if (r.failed) {
+        showNotification(`${r.failed} of ${r.failed + r.saved} offline downloads failed`, { type: 'error' });
+    } else if (r.saved || collection) {
+        showNotification(
+            eligible.length === 1
+                ? `${name} is available offline`
+                : `${name} is available offline (${eligible.length} tracks)`
+        );
+    }
+}
+
 async function updateContextMenuLikeState(contextMenu, contextTrack) {
     if (!contextMenu || !contextTrack) return;
 
@@ -2262,6 +2330,17 @@ async function updateContextMenuLikeState(contextMenu, contextTrack) {
             item.textContent = label;
         }
     });
+
+    const offlineItem = contextMenu.querySelector('li[data-action="toggle-offline"]');
+    if (offlineItem) {
+        if (!offlineSupported || (type === 'track' && !canSaveOffline(contextTrack))) {
+            offlineItem.style.display = 'none';
+        } else if (offlineItem.style.display !== 'none') {
+            const saved =
+                type === 'track' ? isOffline(contextTrack) : isCollectionOffline(collectionKey(type, contextTrack));
+            offlineItem.textContent = saved ? 'Remove download' : 'Download for offline';
+        }
+    }
 
     // Handle multiple artists for "Go to artist"
     const artistItem = contextMenu.querySelector('li[data-action="go-to-artist"]');
@@ -2788,6 +2867,10 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
                     case 'add-to-playlist':
                         await showMultiSelectPlaylistModal(selectedTracks);
                         clearSelection();
+                        break;
+                    case 'toggle-offline':
+                        clearSelection();
+                        await toggleOffline(selectedTracks, null, player, api);
                         break;
                     case 'download':
                         showNotification(`Downloading ${selectedTracks.length} tracks`);
