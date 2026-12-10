@@ -11,7 +11,7 @@ import {
     getTrackCoverId,
     getCoverBlob,
 } from './utils.js';
-import { trackDateSettings, devModeSettings } from './storage.js';
+import { trackDateSettings, devModeSettings, sourceLockSettings } from './storage.js';
 import { APICache } from './cache.js';
 import { getProxyUrl } from './proxy-utils.js';
 import { loadFfmpeg, FfmpegError, ffmpeg } from './ffmpeg.js';
@@ -1673,10 +1673,11 @@ export class LosslessAPI {
     async getStreamUrl(id, quality = 'LOSSLESS', options = {}) {
         const cacheKey = `stream_info_${id}_${quality}`;
         const exclude = options?.exclude || [];
+        const locked = sourceLockSettings.get();
 
         if (!devModeSettings.isEnabled()) await ensurePlaybackSession();
 
-        if (!exclude.length && this.streamCache.has(cacheKey)) {
+        if (!locked && !exclude.length && this.streamCache.has(cacheKey)) {
             const cached = this.streamCache.get(cacheKey);
             return cached?.url ? { ...cached, url: withPlaybackSession(cached.url) } : cached;
         }
@@ -1714,12 +1715,12 @@ export class LosslessAPI {
         try {
             const picked = await pickStream(cid, quality, { track, exclude });
             if (picked) {
-                if (!exclude.length) this.streamCache.set(cacheKey, picked);
+                if (!locked && !exclude.length) this.streamCache.set(cacheKey, picked);
                 return picked;
             }
         } catch (err) {
             console.warn('[source-picker] unavailable, using default source:', err);
-            if (!exclude.length && /^\d{17,20}$/.test(cid)) {
+            if (!locked && !exclude.length && /^\d{17,20}$/.test(cid)) {
                 const direct = tracksStreamerAPI.getStreamUrl(cid, quality, { track });
                 if (direct?.url) return { ...direct, provider: 'default', source: 'default' };
             }

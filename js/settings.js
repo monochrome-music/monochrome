@@ -42,6 +42,7 @@ import {
     fullscreenCoverNoRoundSettings,
     devModeSettings,
     serverDisruptionSettings,
+    sourceLockSettings,
 } from './storage.js';
 import { audioContextManager, getPresetsForBandCount } from './audio-context.js';
 import { calculateBiquadResponse, interpolate, getNormalizationOffset, runAutoEqAlgorithm } from './autoeq-engine.js';
@@ -82,6 +83,16 @@ export async function initializeSettings(scrobbler, player, api, ui) {
     // ========================================
     // Dev Mode
     // ========================================
+    const sourceLockSelect = document.getElementById('source-lock-setting');
+    if (sourceLockSelect) {
+        sourceLockSelect.value = sourceLockSettings.get();
+        sourceLockSelect.addEventListener('change', (e) => {
+            sourceLockSettings.set(e.target.value);
+            api.getAPI?.().streamCache?.clear?.();
+            player.preloadCache?.clear?.();
+        });
+    }
+
     const devModeToggle = document.getElementById('dev-mode-toggle');
     const devModeUrlSetting = document.getElementById('dev-mode-url-setting');
     const devModeUrlInput = document.getElementById('dev-mode-url-input');

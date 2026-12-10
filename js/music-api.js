@@ -1,6 +1,6 @@
 import { LosslessAPI } from './api.js';
 import { PodcastsAPI } from './podcasts-api.js';
-import { musicProviderSettings, contentBlockingSettings } from './storage.js';
+import { musicProviderSettings, contentBlockingSettings, sourceLockSettings } from './storage.js';
 import { pickStream, resolveCatalogId } from './source-picker.js';
 import { TRACKS_API_BASE_URL, tracksStreamerAPI, extractTracksSuggestions, isSourceId } from './tracks-api.js';
 import { offlineStreamInfo } from './offline.js';
@@ -387,17 +387,20 @@ export class MusicAPI {
         const cid = await resolveCatalogId(id, track, this.tracksStreamerAPI, quality);
         if (!cid) throw new Error(`Could not resolve stream URL for track ID: ${id}`);
         const exclude = options?.exclude || [];
+        const locked = sourceLockSettings.get();
         try {
             const picked = await pickStream(cid, quality, { track, exclude });
             if (picked) return picked;
         } catch (error) {
             console.warn('[source-picker] unavailable, using default source:', error);
-            if (!exclude.length && /^\d{17,20}$/.test(cid)) {
+            if (!locked && !exclude.length && /^\d{17,20}$/.test(cid)) {
                 const direct = this.tracksStreamerAPI.getStreamUrl(cid, quality, { track });
                 if (direct?.url) return { ...direct, provider: 'default', source: 'default' };
             }
         }
-        const error = new Error(`No source has track ID: ${id}`);
+        const error = new Error(
+            locked ? `Locked source ${locked} doesn't have this track` : `No source has track ID: ${id}`
+        );
         error.code = 'NO_SOURCE';
         throw error;
     }

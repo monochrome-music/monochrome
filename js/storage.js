@@ -3226,6 +3226,25 @@ export const modalSettings = {
     },
 };
 
+export const sourceLockSettings = {
+    KEY: 'source-lock',
+    VALUES: ['newapi', 'fallback', 'fallback2'],
+
+    get() {
+        try {
+            const v = localStorage.getItem(this.KEY);
+            return this.VALUES.includes(v) ? v : '';
+        } catch {
+            return '';
+        }
+    },
+
+    set(value) {
+        if (this.VALUES.includes(value)) localStorage.setItem(this.KEY, value);
+        else localStorage.removeItem(this.KEY);
+    },
+};
+
 export const devModeSettings = {
     STORAGE_KEY: 'dev-mode-enabled',
     URL_KEY: 'dev-mode-url',

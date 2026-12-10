@@ -1,4 +1,5 @@
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
+import { sourceLockSettings } from './storage.js';
 
 export const API_ROOT = 'https://apiv2.monochrome.st';
 
@@ -41,6 +42,8 @@ export async function pickStream(id, quality, { track = null, exclude = [] } = {
     await ensurePlaybackSession();
     const params = new URLSearchParams({ q: qualityParam(quality) });
     if (exclude.length) params.set('exclude', [...new Set(exclude)].join(','));
+    const only = sourceLockSettings.get();
+    if (only) params.set('only', only);
     const requestedAt = performance.now();
     const res = await fetch(withPlaybackSession(`${API_ROOT}/play/${encodeURIComponent(id)}?${params}`));
     if (res.status === 404) return null;
