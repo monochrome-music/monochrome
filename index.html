@@ -171,7 +171,7 @@
                 }
             })();
         </script>
-      <script type="module" crossorigin src="./assets/index-BbzjrBS8.js"></script>
+      <script type="module" crossorigin src="./assets/index-D4rJHRP-.js"></script>
       <link rel="stylesheet" crossorigin href="./assets/index-Cs8Zc9un.css">
     </head>
 
@@ -211,6 +211,14 @@
                 <li data-action="track-info" data-type-filter="track,video">Track info</li>
                 <li data-action="open-original-url" data-type-filter="track,video">Open original URL</li>
                 <li data-action="download">Download</li>
+                <li
+                    data-action="toggle-offline"
+                    data-type-filter="track,album,playlist,user-playlist,mix"
+                    data-desktop-only
+                    style="display: none"
+                >
+                    Download for offline
+                </li>
                 <li class="separator" data-type-filter="track,album,artist,user-playlist" data-action="horizantal-rule">
                     <!-- IDK why adding a `data-action` is necessary, but without it
                       the `data-type-filter` gets ignored; So I've added it -->
@@ -2008,6 +2016,7 @@
                             <button class="search-tab" data-tab="artists">Artists</button>
                             <button class="search-tab" data-tab="playlists">Playlists and Mixes</button>
                             <button class="search-tab" data-tab="local">Local Files</button>
+                            <button class="search-tab" data-tab="offline" style="display: none">Downloaded</button>
                         </div>
                         <div class="search-tab-content active" id="library-tab-tracks">
                             <div
@@ -2095,6 +2104,51 @@
                         </div>
                         <div class="search-tab-content" id="library-tab-playlists">
                             <div class="card-grid" id="library-playlists-container"></div>
+                        </div>
+                        <div class="search-tab-content" id="library-tab-offline">
+                            <div
+                                id="library-offline-toolbar"
+                                class="library-liked-tracks-toolbar"
+                                style="display: none; justify-content: space-between; align-items: center"
+                            >
+                                <span
+                                    id="library-offline-usage"
+                                    style="color: var(--muted-foreground); font-size: 0.9rem"
+                                ></span>
+                                <div class="library-liked-tracks-toolbar-actions">
+                                    <button
+                                        id="shuffle-offline-tracks-btn"
+                                        class="btn-secondary"
+                                        style="
+                                            width: 32px;
+                                            height: 32px;
+                                            padding: 0;
+                                            align-items: center;
+                                            justify-content: center;
+                                            border-radius: 50%;
+                                        "
+                                        title="Shuffle Downloads"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4M18 2l4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.972a4 4 0 0 1 3.6 2.2M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
+                                    </button>
+                                    <button
+                                        id="remove-offline-tracks-btn"
+                                        class="btn-secondary"
+                                        style="
+                                            width: 32px;
+                                            height: 32px;
+                                            padding: 0;
+                                            align-items: center;
+                                            justify-content: center;
+                                            border-radius: 50%;
+                                        "
+                                        title="Remove All Downloads"
+                                    >
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-trash-2" viewBox="0 0 24 24"><path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="track-list" id="library-offline-container"></div>
                         </div>
                         <div class="search-tab-content" id="library-tab-local">
                             <div class="track-list" id="library-local-container">
