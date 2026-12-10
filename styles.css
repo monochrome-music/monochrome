@@ -12414,6 +12414,97 @@ img.cd {
     text-align: center;
 }
 
+.donate-card-page {
+    text-align: left;
+}
+
+.donate-card-back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.donate-card-back:hover {
+    color: var(--foreground);
+}
+
+.donate-card-page .donate-card-steps {
+    gap: 1.5rem;
+    font-size: 1rem;
+}
+
+.donate-card-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.donate-card-tabs {
+    display: flex;
+    gap: 1.5rem;
+    margin: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.donate-card-tab {
+    background: transparent;
+    border: none;
+    color: var(--muted-foreground);
+    padding: 0.75rem 0.5rem;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition:
+        color var(--transition),
+        border-color var(--transition);
+}
+
+.donate-card-tab:hover,
+.donate-card-tab.active {
+    color: var(--foreground);
+}
+
+.donate-card-tab.active {
+    border-bottom-color: var(--highlight);
+}
+
+.donate-card-panel {
+    display: none;
+}
+
+.donate-card-panel.active {
+    display: block;
+    animation: fade-in 0.18s var(--ease-out);
+}
+
+.donate-card-steps {
+    margin: 0 0 1.25rem;
+    padding-left: 1.5rem;
+    list-style: decimal;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--foreground);
+    line-height: 1.5;
+}
+
+.donate-card-steps li {
+    list-style: decimal;
+}
+
+.donate-card-steps a {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
 .donate-crypto-list {
     display: flex;
     flex-direction: column;
@@ -13767,4 +13858,17 @@ img.cd {
 
 #page-settings .trimmed {
     display: none !important;
+}
+
+.donate-card-submit {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.donate-card-alt {
+    margin: 1.25rem 0 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.9rem;
 }

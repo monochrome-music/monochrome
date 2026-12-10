@@ -5642,14 +5642,9 @@
                             helps pay for the server and domain, and you get to support us :)
                         </p>
                         <div class="donate-actions" id="donate-actions">
-                            <button
-                                type="button"
-                                class="btn-primary donate-kofi-btn"
-                                disabled
-                                title="Ko-fi is temporarily unavailable"
+                            <a class="btn-primary donate-card-btn" id="donate-card-btn" href="/donate/card"
+                                >Donate with card</a
                             >
-                                Ko-fi (unavailable)
-                            </button>
                             <button type="button" class="btn-primary donate-crypto-btn" id="donate-crypto-btn">
                                 Donate with crypto
                             </button>
@@ -5917,6 +5912,109 @@
                                     <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
                                 </button>
                             </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="page-donate-card" class="page">
+                    <div class="donate-page-wrapper donate-card-page">
+                        <a class="donate-card-back" href="/donate">&larr; Back</a>
+                        <h2 class="section-title donate-page-title">Donate with card</h2>
+                        <p class="donate-page-desc">
+                            Support Monochrome by donating via gift card. You may send us any sort of common gift card;
+                            however, we prefer Razer and Apple gift cards as they are easiest for us to use.
+                        </p>
+
+                        <div class="donate-card-tabs" role="tablist">
+                            <button type="button" class="donate-card-tab active" data-tab="razer" role="tab">
+                                Razer gift card
+                            </button>
+                            <button type="button" class="donate-card-tab" data-tab="apple" role="tab">
+                                Apple gift card
+                            </button>
+                        </div>
+                        <div class="donate-card-panel active" data-panel="razer">
+                            <ol class="donate-card-steps">
+                                <li>
+                                    Go to
+                                    <a href="https://www.razer.com/gift-cards" target="_blank" rel="noopener noreferrer"
+                                        >razer.com/gift-cards</a
+                                    >, scroll down to <strong>Razer Gift Card (eGift)</strong>, pick an amount and click
+                                    <strong>Add to cart</strong>. Amounts are $10, $20, $50, $100, $200 or $500. For
+                                    anything in between, add several smaller cards (e.g. 3 &times; $10 for $30).
+                                    <img
+                                        class="donate-card-shot"
+                                        src="/images/donate/razer-1.webp"
+                                        alt="Razer Gift Card (eGift) section with amount picker and Add to cart button"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </li>
+                                <li>
+                                    Click <strong>Checkout</strong> and pay with your card.
+                                    <img
+                                        class="donate-card-shot"
+                                        src="/images/donate/razer-2.webp"
+                                        alt="Razer cart with Checkout button highlighted"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </li>
+                                <li>Submit the gift card code(s) using the form below.</li>
+                            </ol>
+                        </div>
+                        <div class="donate-card-panel" data-panel="apple">
+                            <ol class="donate-card-steps">
+                                <li>
+                                    Open the
+                                    <a
+                                        href="https://www.amazon.com/Apple-Gift-Card-accessories-Delivery/dp/B08F3C99KN/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        >Apple Gift Card on Amazon</a
+                                    >
+                                    and pick an amount.
+                                </li>
+                                <li>
+                                    Under <strong>Delivery</strong>, make sure to select
+                                    <strong>Shareable link</strong>. Leave the gift message empty and put any name you
+                                    like in <strong>Your name</strong>. We won't read either.
+                                    <img
+                                        class="donate-card-shot"
+                                        src="/images/donate/apple-1.webp"
+                                        alt="Amazon delivery options with Shareable link selected"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </li>
+                                <li>
+                                    Check out with your card. The link shows up in your Amazon Order Details within a
+                                    few minutes.
+                                </li>
+                                <li>Submit the link using the form below.</li>
+                            </ol>
+                        </div>
+
+                        <a
+                            class="btn-primary donate-card-submit"
+                            href="https://cryptpad.disroot.org/form/#/2/form/view/n9jhTU0PlDwn9cK9Gz64YOmoTtdSoOMqM85BECSPOp8"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >Submit gift card</a
+                        >
+                        <p class="donate-card-alt">Or email it to us instead:</p>
+                        <div class="donate-crypto-list" id="donate-card-list">
+                            <button
+                                type="button"
+                                class="crypto-wallet"
+                                data-label="Email"
+                                data-address="waves@disroot.org"
+                            >
+                                <span class="crypto-wallet-meta">
+                                    <span class="crypto-wallet-name">Email</span>
+                                    <span class="crypto-wallet-addr">waves@disroot.org</span>
+                                </span>
+                                <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
+                            </button>
                         </div>
                     </div>
                 </div>

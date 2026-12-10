@@ -2453,7 +2453,8 @@ export class UIRenderer {
         document.querySelectorAll('.sidebar-nav a').forEach((link) => {
             link.classList.toggle(
                 'active',
-                link.pathname === `/${pageId}` || (pageId === 'home' && link.pathname === '/')
+                link.pathname === `/${pageId === 'donate-card' ? 'donate' : pageId}` ||
+                    (pageId === 'home' && link.pathname === '/')
             );
         });
 
@@ -2510,7 +2511,7 @@ export class UIRenderer {
             document.querySelectorAll('.settings-tab-content').forEach((c) => c.classList.remove('active'));
         }
 
-        if (pageId === 'donate') {
+        if (pageId === 'donate' || pageId === 'donate-card') {
             this.setupCryptoCopy();
         }
     }
@@ -2520,8 +2521,8 @@ export class UIRenderer {
         if (!list || list.dataset.copyBound === 'true') return;
         list.dataset.copyBound = 'true';
 
-        const revealBtn = document.getElementById('donate-crypto-btn');
         const actions = document.getElementById('donate-actions');
+        const revealBtn = document.getElementById('donate-crypto-btn');
         const section = document.getElementById('donate-crypto-section');
         if (revealBtn && actions && section) {
             revealBtn.addEventListener('click', () => {
@@ -2530,7 +2531,17 @@ export class UIRenderer {
             });
         }
 
-        list.addEventListener('click', async (e) => {
+        const cardPage = document.getElementById('page-donate-card');
+        cardPage?.querySelector('.donate-card-tabs')?.addEventListener('click', (e) => {
+            const tab = e.target.closest('.donate-card-tab');
+            if (!tab) return;
+            cardPage.querySelectorAll('.donate-card-tab').forEach((t) => t.classList.toggle('active', t === tab));
+            cardPage
+                .querySelectorAll('.donate-card-panel')
+                .forEach((p) => p.classList.toggle('active', p.dataset.panel === tab.dataset.tab));
+        });
+
+        const onCopy = async (e) => {
             const wallet = e.target.closest('.crypto-wallet');
             if (!wallet) return;
             const address = wallet.dataset.address;
@@ -2541,7 +2552,9 @@ export class UIRenderer {
             } catch (error) {
                 showNotification('Failed to copy address');
             }
-        });
+        };
+        list.addEventListener('click', onCopy);
+        document.getElementById('donate-card-list')?.addEventListener('click', onCopy);
     }
 
     async renderPartiesPage() {
