@@ -2694,7 +2694,8 @@ export class UIRenderer {
             window.addEventListener('offline-changed', () => {
                 clearTimeout(this._offlineRenderTimer);
                 this._offlineRenderTimer = setTimeout(() => {
-                    if (document.getElementById('page-library')?.classList.contains('active')) void this.renderOfflineTab();
+                    if (document.getElementById('page-library')?.classList.contains('active'))
+                        void this.renderOfflineTab();
                 }, 150);
             });
             document.getElementById('shuffle-offline-tracks-btn')?.addEventListener('click', async () => {
