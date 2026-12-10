@@ -52,6 +52,7 @@ import { authManager } from './accounts/auth.js';
 import { syncManager } from './accounts/pocketbase.js';
 import { containerFormats, customFormats } from './ffmpegFormats.ts';
 import { BulkDownloadMethod, modernSettings } from './ModernSettings.js';
+import { createModal } from './modal.js';
 
 async function getButterchurnPresets(...args) {
     const butterchurnModule = await import('./visualizers/butterchurn.js');
@@ -6885,20 +6886,31 @@ export async function initializeSettings(scrobbler, player, api, ui) {
     // Reset Local Data Button
     const resetLocalDataBtn = document.getElementById('reset-local-data-btn');
     if (resetLocalDataBtn) {
-        resetLocalDataBtn.addEventListener('click', async () => {
-            if (
-                confirm(
-                    'WARNING: This will clear all local data including settings, cache, and library.\n\nAre you sure you want to continue?\n\n(Cloud-synced data will not be affected)'
-                )
-            ) {
-                try {
-                    localStorage.setItem('monochrome-reset-pending', '1');
-                    window.location.reload();
-                } catch (error) {
-                    console.error('Failed to reset local data:', error);
-                    alert('Failed to reset local data: ' + error.message);
-                }
-            }
+        resetLocalDataBtn.addEventListener('click', () => {
+            createModal({
+                title: 'Reset Local Data',
+                description: 'Cloud-synced data will not be affected.',
+                content:
+                    '<p>This will clear all local data including settings, cache, and library.</p><p>Are you sure you want to continue?</p>',
+                size: 'sm',
+                actions: [
+                    { label: 'Cancel' },
+                    {
+                        label: 'Reset',
+                        variant: 'danger',
+                        onClick: ({ body }) => {
+                            try {
+                                localStorage.setItem('monochrome-reset-pending', '1');
+                                window.location.reload();
+                            } catch (error) {
+                                console.error('Failed to reset local data:', error);
+                                body.textContent = 'Failed to reset local data: ' + error.message;
+                                return false;
+                            }
+                        },
+                    },
+                ],
+            });
         });
     }
 

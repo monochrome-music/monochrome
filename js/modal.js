@@ -198,7 +198,7 @@ export function createModal({ title, content, description, size = 'md', actions 
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className =
-            a.variant === 'primary' ? 'btn-primary' : a.variant === 'danger' ? 'btn-danger' : 'btn-secondary';
+            a.variant === 'primary' ? 'btn-primary' : a.variant === 'danger' ? 'btn-secondary danger' : 'btn-secondary';
         btn.textContent = a.label;
         btn.addEventListener('click', async () => {
             const keepOpen = (await a.onClick?.({ close, modal, body })) === false;
