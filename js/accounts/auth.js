@@ -31,6 +31,10 @@ function isCapacitorNative() {
     return !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() !== 'web');
 }
 
+function tauriInvoke() {
+    return window.__TAURI_INTERNALS__?.invoke;
+}
+
 function getCapacitorPlugin(name) {
     return window.Capacitor?.Plugins?.[name];
 }
@@ -296,7 +300,8 @@ export class AuthManager {
 
     async _signInSocial(provider) {
         try {
-            const isNative = isCapacitorNative();
+            const invoke = tauriInvoke();
+            const isNative = isCapacitorNative() || !!invoke;
             const callbackURL = isNative ? getNativeOAuthCallbackURL() : window.location.origin + '/index.html';
             const errorCallbackURL = callbackURL;
 
@@ -309,6 +314,11 @@ export class AuthManager {
                 });
                 const data = await readAuthResponse(res);
                 const oauthUrl = findOAuthUrl(data, res);
+                if (oauthUrl && invoke) {
+                    const result = await invoke('oauth_open', { url: oauthUrl });
+                    if (result) await this.handleNativeOAuthCallback(result);
+                    return;
+                }
                 if (oauthUrl) {
                     await openNativeOAuthUrl(oauthUrl);
                     return;

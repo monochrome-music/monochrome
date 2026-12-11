@@ -2189,10 +2189,19 @@ export class UIRenderer {
         let wasFsPlaying = false;
         let lastFsSeekPosition = 0;
 
+        const placeFsTooltip = (position, duration) => {
+            if (!seekTooltip || !(duration > 0)) return;
+            const width = progressBar.getBoundingClientRect().width;
+            const half = seekTooltip.offsetWidth / 2;
+            seekTooltip.textContent = formatTime(position * duration);
+            seekTooltip.style.left = `${Math.max(half, Math.min(width - half, position * width))}px`;
+        };
+
         const updateFsSeekUI = (position) => {
             const activeEl = this.player.activeElement;
             if (!isNaN(activeEl.duration)) {
                 progressFill.style.width = `${position * 100}%`;
+                placeFsTooltip(position, activeEl.duration);
                 if (currentTimeEl) {
                     currentTimeEl.textContent = formatTime(position * activeEl.duration);
                 }
@@ -2202,6 +2211,7 @@ export class UIRenderer {
         progressBar.addEventListener('mousedown', (e) => {
             const activeEl = this.player.activeElement;
             isFsSeeking = true;
+            progressBar.classList.add('is-scrubbing');
             wasFsPlaying = !activeEl.paused;
             if (wasFsPlaying) activeEl.pause();
 
@@ -2217,6 +2227,7 @@ export class UIRenderer {
                 const activeEl = this.player.activeElement;
                 e.preventDefault();
                 isFsSeeking = true;
+                progressBar.classList.add('is-scrubbing');
                 wasFsPlaying = !activeEl.paused;
                 if (wasFsPlaying) activeEl.pause();
 
@@ -2230,21 +2241,10 @@ export class UIRenderer {
         );
 
         progressBar.addEventListener('mousemove', (e) => {
-            if (isFsSeeking) return; // drag already shows seek time, no need for tooltip
-
-            const activeEl = this.player.activeElement;
-            const duration = activeEl.duration;
-
             const rect = progressBar.getBoundingClientRect();
             const pos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-
-            seekTooltip.textContent = formatTime(pos * duration);
-            seekTooltip.style.left = `${e.clientX - rect.left}px`;
-            seekTooltip.style.opacity = `1`;
-        });
-
-        progressBar.addEventListener('mouseleave', () => {
-            seekTooltip.style.opacity = `0`;
+            progressBar.style.setProperty('--hover', `${pos * 100}%`);
+            if (!isFsSeeking) placeFsTooltip(pos, this.player.activeElement.duration);
         });
 
         document.addEventListener('mousemove', (e) => {
@@ -2277,6 +2277,7 @@ export class UIRenderer {
                     void this.player.seekTo(lastFsSeekPosition * activeEl.duration, { resume: wasFsPlaying });
                 }
                 isFsSeeking = false;
+                progressBar.classList.remove('is-scrubbing');
             }
         });
 
@@ -2287,6 +2288,7 @@ export class UIRenderer {
                     void this.player.seekTo(lastFsSeekPosition * activeEl.duration, { resume: wasFsPlaying });
                 }
                 isFsSeeking = false;
+                progressBar.classList.remove('is-scrubbing');
             }
         });
 

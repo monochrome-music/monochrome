@@ -1031,10 +1031,21 @@ function initializeSmoothSliders(player) {
         setter(position);
     };
 
+    const seekTooltip = document.getElementById('seek-tooltip');
+
+    const placeTooltip = (position, duration) => {
+        if (!seekTooltip || !(duration > 0)) return;
+        const width = progressBar.getBoundingClientRect().width;
+        const half = seekTooltip.offsetWidth / 2;
+        seekTooltip.textContent = formatTime(position * duration);
+        seekTooltip.style.left = `${Math.max(half, Math.min(width - half, position * width))}px`;
+    };
+
     const updateSeekUI = (position) => {
         const activeEl = player.activeElement;
         if (!isNaN(activeEl.duration)) {
             progressFill.style.width = `${position * 100}%`;
+            placeTooltip(position, activeEl.duration);
             if (currentTimeEl) {
                 currentTimeEl.textContent = formatTime(position * activeEl.duration);
             }
@@ -1045,6 +1056,7 @@ function initializeSmoothSliders(player) {
     progressBar.addEventListener('mousedown', (e) => {
         const activeEl = player.activeElement;
         isSeeking = true;
+        progressBar.classList.add('is-scrubbing');
         wasPlaying = !activeEl.paused;
         if (wasPlaying) activeEl.pause();
 
@@ -1059,6 +1071,7 @@ function initializeSmoothSliders(player) {
         const activeEl = player.activeElement;
         e.preventDefault();
         isSeeking = true;
+        progressBar.classList.add('is-scrubbing');
         wasPlaying = !activeEl.paused;
         if (wasPlaying) activeEl.pause();
 
@@ -1070,24 +1083,11 @@ function initializeSmoothSliders(player) {
         updateSeekUI(position);
     });
 
-    // Hover tooltip showing seek target time
-    const seekTooltip = document.getElementById('seek-tooltip');
-
     progressBar.addEventListener('mousemove', (e) => {
-        if (isSeeking) return; // drag already shows seek time, no need for tooltip
-
-        const activeEl = player.activeElement;
-        const duration = activeEl.duration;
-
         seek(progressBar, e, (position) => {
-            seekTooltip.textContent = formatTime(position * duration);
-            seekTooltip.style.left = `${e.clientX - progressBar.getBoundingClientRect().left}px`;
-            seekTooltip.style.opacity = `1`;
+            progressBar.style.setProperty('--hover', `${position * 100}%`);
+            if (!isSeeking) placeTooltip(position, player.activeElement.duration);
         });
-    });
-
-    progressBar.addEventListener('mouseleave', () => {
-        seekTooltip.style.opacity = `0`;
     });
 
     document.addEventListener('mousemove', (e) => {
@@ -1151,6 +1151,7 @@ function initializeSmoothSliders(player) {
                 void player.seekTo(lastSeekPosition * activeEl.duration, { resume: wasPlaying });
             }
             isSeeking = false;
+            progressBar.classList.remove('is-scrubbing');
             suppressNextSeekClick = true;
         }
 
@@ -1166,6 +1167,7 @@ function initializeSmoothSliders(player) {
                 void player.seekTo(lastSeekPosition * activeEl.duration, { resume: wasPlaying });
             }
             isSeeking = false;
+            progressBar.classList.remove('is-scrubbing');
             suppressNextSeekClick = true;
         }
 
