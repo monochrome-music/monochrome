@@ -1,4 +1,4 @@
-import { pickStream, reportPlayback, resolveCatalogId } from './source-picker.js';
+import { listenStream, fetchListen, resolveCatalogId } from './source-picker.js';
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 import {
     RATE_LIMIT_ERROR_MESSAGE,
@@ -11,7 +11,7 @@ import {
     getTrackCoverId,
     getCoverBlob,
 } from './utils.js';
-import { trackDateSettings, devModeSettings, sourceLockSettings } from './storage.js';
+import { trackDateSettings, devModeSettings } from './storage.js';
 import { APICache } from './cache.js';
 import { getProxyUrl } from './proxy-utils.js';
 import { loadFfmpeg, FfmpegError, ffmpeg } from './ffmpeg.js';
@@ -1673,12 +1673,9 @@ export class LosslessAPI {
 
     async getStreamUrl(id, quality = 'LOSSLESS', options = {}) {
         const cacheKey = `stream_info_${id}_${quality}`;
-        const exclude = options?.exclude || [];
-        const locked = sourceLockSettings.get();
-
         if (!devModeSettings.isEnabled()) await ensurePlaybackSession();
 
-        if (!locked && !exclude.length && this.streamCache.has(cacheKey)) {
+        if (!options?.attempt && this.streamCache.has(cacheKey)) {
             const cached = this.streamCache.get(cacheKey);
             return cached?.url ? { ...cached, url: withPlaybackSession(cached.url) } : cached;
         }
@@ -1712,23 +1709,7 @@ export class LosslessAPI {
         const track = options?.track || (id ? await this.getTrackMetadata(id).catch(() => null) : null);
         const cid = await resolveCatalogId(id, track, tracksStreamerAPI, quality);
         if (!cid) throw new Error(`Could not resolve stream URL for track ID: ${id}`);
-
-        try {
-            const picked = await pickStream(cid, quality, { track, exclude });
-            if (picked) {
-                if (!locked && !exclude.length) this.streamCache.set(cacheKey, picked);
-                return picked;
-            }
-        } catch (err) {
-            console.warn('[source-picker] unavailable, using default source:', err);
-            if (!locked && !exclude.length && /^\d{17,20}$/.test(cid)) {
-                const direct = tracksStreamerAPI.getStreamUrl(cid, quality, { track });
-                if (direct?.url) return { ...direct, provider: 'default', source: 'default', sourceName: 'newapi' };
-            }
-        }
-        const error = new Error(`No source has track ID: ${id}`);
-        error.code = 'NO_SOURCE';
-        throw error;
+        return listenStream(cid, quality, { track, attempt: options?.attempt || 0 });
     }
 
     async getVideoStreamUrl(id) {
@@ -1806,7 +1787,7 @@ export class LosslessAPI {
             let streamResult = null;
             try {
                 const cid = await resolveCatalogId(id, track, tracksStreamerAPI, cleanQuality);
-                if (cid) streamResult = await pickStream(cid, cleanQuality, { track });
+                if (cid) streamResult = listenStream(cid, cleanQuality, { track });
             } catch (error) {
                 console.debug('source picker failed during download enrichment:', error);
             }
@@ -1825,7 +1806,7 @@ export class LosslessAPI {
             }
 
             if (streamResult?.url) {
-                if (streamResult.pickId) pick = streamResult;
+                if (streamResult.listenId) pick = streamResult;
                 externalStreamUrl = streamResult.url;
                 externalRgInfo = streamResult.rgInfo;
                 externalStreamType = streamResult.playbackType || 'direct';
@@ -1997,28 +1978,19 @@ export class LosslessAPI {
                     } catch (_) {}
                 }
 
-                let pick = enriched.pick || null;
+                const pick = enriched.pick || null;
                 let response;
-                for (let attempt = 0; ; attempt++) {
-                    try {
-                        response = await fetch(getProxyUrl(streamUrl), {
-                            cache: 'no-store',
+                if (pick) {
+                    response = (
+                        await fetchListen(pick.listenId, downloadQuality, {
+                            track: enrichedTrack,
                             signal: options.signal,
-                        });
-                        if (response.ok) break;
-                        if (!pick || attempt >= 2) throw new Error(`Fetch failed: ${response.status}`);
-                    } catch (err) {
-                        if (err?.name === 'AbortError' || !pick || attempt >= 2) throw err;
-                    }
-                    reportPlayback(pick, false);
-                    pick = await pickStream(pick.pickId, downloadQuality, {
-                        track: enrichedTrack,
-                        exclude: [...pick.excluded, pick.source],
-                    });
-                    if (!pick?.url) throw new Error('No source has this track');
-                    streamUrl = pick.url;
+                        })
+                    ).response;
+                } else {
+                    response = await fetch(getProxyUrl(streamUrl), { cache: 'no-store', signal: options.signal });
+                    if (!response.ok) throw new Error(`Fetch failed: ${response.status}`);
                 }
-                if (pick) reportPlayback(pick, true);
 
                 const contentLengthHeader = response.headers.get('Content-Length');
                 const totalBytes = resolveDownloadTotalBytes(contentLengthHeader, headContentLength);

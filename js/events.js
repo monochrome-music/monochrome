@@ -23,7 +23,6 @@ import {
 import { showNotification, downloadTrackWithMetadata, downloadAlbum, downloadPlaylist } from './downloads.js';
 import { removeModal } from './modal.js';
 import { downloadQualitySettings } from './storage.js';
-import { reportPlayback } from './source-picker.js';
 import { clearPlaybackSession, isPlaybackSessionRejected } from './playback-session.js';
 import { updateTabTitle, navigate } from './router.js';
 import { db } from './db.js';
@@ -549,11 +548,10 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
         if (player.recoverMidPlay(element, reason)) return;
         if (player.failover(element, reason)) return;
         const failed = player.currentStreamInfo;
-        const key = failed?.pickId || element.currentSrc || element.src || player.currentTrack?.id;
+        const key = failed?.listenId || element.currentSrc || element.src || player.currentTrack?.id;
         if (failStream.lastKey === key) return;
         failStream.lastKey = key;
         console.warn(`${reason}, giving up`);
-        reportPlayback(failed, false);
         element.pause();
         player.setLoadingState(false);
         player.reportUnavailable(player.currentTrack, new Error(reason));

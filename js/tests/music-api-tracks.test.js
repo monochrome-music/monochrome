@@ -27,12 +27,6 @@ if (typeof globalThis.localStorage === 'undefined') {
     };
 }
 
-const { pickStreamMock } = vi.hoisted(() => ({ pickStreamMock: vi.fn() }));
-vi.mock('../source-picker.js', async (importOriginal) => ({
-    ...(await importOriginal()),
-    pickStream: pickStreamMock,
-}));
-
 import { MusicAPI } from '../music-api.js';
 
 describe('MusicAPI primary search and streaming integration', () => {
@@ -75,34 +69,25 @@ describe('MusicAPI primary search and streaming integration', () => {
         expect(results.tracks.items[0].title).toBe('Song From Tracks Streamer');
     });
 
-    it('falls back to the catalog search when tracksStreamerAPI search fails', async () => {
+    it('never queries legacy search when the backend search fails', async () => {
         vi.spyOn(api.tracksStreamerAPI, 'search').mockRejectedValueOnce(new Error('Network error'));
-        const catalogSpy = vi
-            .spyOn(api.catalogAPI, 'searchTracks')
-            .mockResolvedValueOnce({ items: [{ id: '1', title: 'Catalog Song' }] });
-        for (const m of ['searchArtists', 'searchAlbums'])
-            vi.spyOn(api.catalogAPI, m).mockResolvedValueOnce({ items: [] });
-        if (api.catalogAPI.searchVideos) vi.spyOn(api.catalogAPI, 'searchVideos').mockResolvedValueOnce({ items: [] });
-        if (api.catalogAPI.searchPlaylists)
-            vi.spyOn(api.catalogAPI, 'searchPlaylists').mockResolvedValueOnce({ items: [] });
+        const catalogSpy = vi.spyOn(api.catalogAPI, 'searchTracks');
 
         const results = await api.search('Catalog Song');
 
-        expect(catalogSpy).toHaveBeenCalled();
-        expect(results.tracks.items[0].title).toBe('Catalog Song');
+        expect(catalogSpy).not.toHaveBeenCalled();
+        expect(results.tracks.items).toEqual([]);
     });
 
-    it('streams whatever source the backend picks', async () => {
-        pickStreamMock.mockResolvedValueOnce({ url: 'https://apiv2.monochrome.st/stream/pooh:1', source: 'pooh' });
+    it('streams through the backend listen endpoint', async () => {
         const catalogStreamSpy = vi.spyOn(api.catalogAPI, 'getStreamUrl');
 
         const streamInfo = await api.getStreamUrl('158277974031556608', 'LOSSLESS', {
             track: { title: 'Some Song', artist: { name: 'Some Artist' } },
         });
 
-        expect(pickStreamMock).toHaveBeenCalledWith('158277974031556608', 'LOSSLESS', expect.any(Object));
         expect(catalogStreamSpy).not.toHaveBeenCalled();
-        expect(streamInfo.source).toBe('pooh');
+        expect(streamInfo.sourceUrl).toBe('https://apiv2.monochrome.st/listen/158277974031556608?q=lossless');
     });
 
     it('fetches albums via tracksStreamerAPI when id has tracks prefix or provider', async () => {
@@ -167,12 +152,8 @@ describe('MusicAPI primary search and streaming integration', () => {
             copyright: '2020 bedroom collective',
             album: { label: 'bedroom collective', copyright: '2020 bedroom collective' },
         };
-        pickStreamMock.mockResolvedValueOnce({
-            url: 'https://apiv2.monochrome.st/default/track/158277974031556608',
-        });
-
         const stream = await api.getStreamUrl('158277974031556608', 'LOSSLESS', { track: allowedTrack });
 
-        expect(stream.url).toBe('https://apiv2.monochrome.st/default/track/158277974031556608');
+        expect(stream.sourceUrl).toBe('https://apiv2.monochrome.st/listen/158277974031556608?q=lossless');
     });
 });

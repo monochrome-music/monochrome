@@ -3,13 +3,6 @@ import { sourceLockSettings } from './storage.js';
 
 export const API_ROOT = 'https://apiv2.monochrome.st';
 
-const CODEC = {
-    flac: { codec: 'flac', mimeType: 'audio/flac' },
-    mp3: { codec: 'mp3', mimeType: 'audio/mpeg' },
-    m4a: { codec: 'AAC', mimeType: 'audio/mp4' },
-    ogg: { codec: 'ogg', mimeType: 'audio/ogg' },
-};
-
 const qualityParam = (quality) => {
     const q = String(quality || '').toUpperCase();
     if (q === 'LOW') return 'low';
@@ -38,56 +31,41 @@ export async function resolveCatalogId(id, track, tracksStreamerAPI, quality) {
     return match ? match[1] : null;
 }
 
-export async function pickStream(id, quality, { track = null, exclude = [] } = {}) {
-    await ensurePlaybackSession();
-    const params = new URLSearchParams({ q: qualityParam(quality) });
-    if (exclude.length) params.set('exclude', [...new Set(exclude)].join(','));
+export function listenStream(id, quality, { track = null, attempt = 0 } = {}) {
+    const q = qualityParam(quality);
+    const params = new URLSearchParams({ q });
+    if (attempt) params.set('n', String(attempt));
     const only = sourceLockSettings.get();
     if (only) params.set('only', only);
-    const requestedAt = performance.now();
-    const res = await fetch(withPlaybackSession(`${API_ROOT}/play/${encodeURIComponent(id)}?${params}`));
-    if (res.status === 404) return null;
-    if (!res.ok) {
-        const err = new Error(`source picker returned ${res.status}`);
-        err.status = res.status;
-        throw err;
-    }
-    const pick = await res.json();
-    const base = /^https:\/\/[a-z0-9-]+\.monochrome\.st$/.test(pick.host || '') ? pick.host : API_ROOT;
-    const sourceUrl = `${base}${pick.url}`;
-    const format = CODEC[pick.format] || {};
-    const lossless = pick.lossless ?? qualityParam(quality) === 'lossless';
+    const sourceUrl = `${API_ROOT}/listen/${encodeURIComponent(id)}?${params}`;
+    const lossless = q === 'lossless';
     return {
         url: withPlaybackSession(sourceUrl),
         sourceUrl,
-        provider: pick.source,
-        source: pick.source,
-        sourceName: pick.name,
-        pickId: id,
-        excluded: [...exclude],
-        requestedAt,
+        listenId: id,
+        attempt,
         qualityRequested: quality,
         playbackType: 'direct',
-        codec: format.codec || (lossless ? 'flac' : undefined),
-        mimeType: format.mimeType || (lossless ? 'audio/flac' : undefined),
         quality: lossless ? 'LOSSLESS' : 'HIGH',
-        lossless,
-        bitrateKbps: lossless ? null : pick.bitrate || null,
         rgInfo: track?.rgInfo || null,
         waveform: null,
     };
 }
 
-export function reportPlayback(streamInfo, ok, extra = {}) {
-    if (!streamInfo?.pickId || !streamInfo.source) return;
-    if (ok && streamInfo.reported) return;
-    if (ok) streamInfo.reported = true;
-    const body = JSON.stringify({
-        source: streamInfo.source,
-        ok,
-        q: qualityParam(streamInfo.qualityRequested),
-        ...extra,
-    });
-    const url = withPlaybackSession(`${API_ROOT}/play/${encodeURIComponent(streamInfo.pickId)}/report`);
-    fetch(url, { method: 'POST', body, headers: { 'Content-Type': 'text/plain' }, keepalive: true }).catch(() => {});
+export async function fetchListen(id, quality, { track = null, signal } = {}) {
+    await ensurePlaybackSession();
+    let last = null;
+    for (let attempt = 0; attempt < 4; attempt++) {
+        const info = listenStream(id, quality, { track, attempt });
+        try {
+            const res = await fetch(info.url, { cache: 'no-store', signal });
+            if (res.ok) return { response: res, info: { ...info, source: res.headers.get('X-Source') || null } };
+            if (res.status === 404) break;
+            last = new Error(`Fetch failed: ${res.status}`);
+        } catch (err) {
+            if (err?.name === 'AbortError') throw err;
+            last = err;
+        }
+    }
+    throw last || Object.assign(new Error('This track is unavailable'), { code: 'NO_SOURCE' });
 }

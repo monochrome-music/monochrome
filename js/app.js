@@ -2342,7 +2342,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         } catch (error) {
             if (error.name !== 'AbortError') console.warn('Search suggestions failed:', error);
         }
-    }, 200);
+    }, 350);
 
     const handleExternalLink = (query) => {
         const isExternalLink = query.includes('monochrome.tf/') || query.includes('monochrome.samidy.com/');
