@@ -539,14 +539,19 @@ export class TracksStreamerAPI {
             return this.searchCache.get(cacheKey);
         }
 
-        if (this.pendingRequests.has(cacheKey)) {
-            return this.pendingRequests.get(cacheKey);
+        const hint = options.hint === true;
+        const pendingKey = hint ? `${cacheKey}:hint` : cacheKey;
+        if (this.pendingRequests.has(pendingKey)) {
+            return this.pendingRequests.get(pendingKey);
         }
 
         const request = (async () => {
-            const response = await this.fetchCatalog(`/search?q=${encodeURIComponent(cleanQuery)}`, {
-                signal: options.signal,
-            });
+            const response = await this.fetchCatalog(
+                `/search?q=${encodeURIComponent(cleanQuery)}${hint ? '&hint=1' : ''}`,
+                {
+                    signal: options.signal,
+                }
+            );
             if (!response.ok) {
                 throw new Error(`Search request failed with status: ${response.status}`);
             }
@@ -565,6 +570,7 @@ export class TracksStreamerAPI {
                 this.artistCache.set(String(artist.tracksArtistId), artist);
             }
 
+            if (hint && !normalized.tracks.items.length) return normalized;
             this.searchCache.set(cacheKey, normalized);
             if (this.searchCache.size > 100) {
                 this.searchCache.delete(this.searchCache.keys().next().value);
@@ -572,11 +578,11 @@ export class TracksStreamerAPI {
             return normalized;
         })();
 
-        this.pendingRequests.set(cacheKey, request);
+        this.pendingRequests.set(pendingKey, request);
         try {
             return await request;
         } finally {
-            this.pendingRequests.delete(cacheKey);
+            this.pendingRequests.delete(pendingKey);
         }
     }
 

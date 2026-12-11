@@ -141,8 +141,10 @@ export class MusicAPI {
 
     async searchSuggestions(query, options = {}) {
         try {
-            const results = await this.searchTracks(query, { ...options, limit: options.limit || 8 });
-            const items = contentBlockingSettings.filterTracks(results?.items || []);
+            const results = await this.tracksStreamerAPI.search(query, { signal: options.signal, hint: true });
+            const items = contentBlockingSettings.filterTracks(
+                (results?.tracks?.items || []).slice(0, options.limit || 8)
+            );
             const suggestions = extractTracksSuggestions(items, query);
             if (suggestions && suggestions.length > 0) return suggestions;
         } catch (error) {
