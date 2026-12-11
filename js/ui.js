@@ -38,7 +38,7 @@ import { getVibrantColorFromImage } from './vibrant-color.js';
 import { syncManager } from './accounts/pocketbase.js';
 import { authManager } from './accounts/auth.js';
 import { AUTH_BASE_URL } from './accounts/config.js';
-import { loadDonateGoal, openCryptoDonate, setupDonatePage } from './donations.js';
+import { loadDonateGoal, setupDonatePage } from './donations.js';
 import { areListeningPartiesDisabled, partyManager } from './listening-party.js';
 import { Visualizer } from './visualizer.js';
 import { audioContextManager } from './audio-context.js';
@@ -2464,8 +2464,7 @@ export class UIRenderer {
         document.querySelectorAll('.sidebar-nav a').forEach((link) => {
             link.classList.toggle(
                 'active',
-                link.pathname === `/${pageId === 'donate-card' ? 'donate' : pageId}` ||
-                    (pageId === 'home' && link.pathname === '/')
+                link.pathname === `/${pageId}` || (pageId === 'home' && link.pathname === '/')
             );
         });
 
@@ -2522,47 +2521,7 @@ export class UIRenderer {
             document.querySelectorAll('.settings-tab-content').forEach((c) => c.classList.remove('active'));
         }
 
-        if (pageId === 'donate' || pageId === 'donate-card') {
-            this.setupCryptoCopy();
-        }
         if (pageId === 'donate') setupDonatePage();
-    }
-
-    setupCryptoCopy() {
-        const page = document.getElementById('page-donate');
-        if (!page || page.dataset.copyBound === 'true') return;
-        page.dataset.copyBound = 'true';
-
-        const actions = document.getElementById('donate-actions');
-        const revealBtn = document.getElementById('donate-crypto-btn');
-        const section = document.getElementById('donate-crypto-section');
-        if (revealBtn && actions && section) {
-            revealBtn.addEventListener('click', openCryptoDonate);
-        }
-
-        const cardPage = document.getElementById('page-donate-card');
-        cardPage?.querySelector('.donate-card-tabs')?.addEventListener('click', (e) => {
-            const tab = e.target.closest('.donate-card-tab');
-            if (!tab) return;
-            cardPage.querySelectorAll('.donate-card-tab').forEach((t) => t.classList.toggle('active', t === tab));
-            cardPage
-                .querySelectorAll('.donate-card-panel')
-                .forEach((p) => p.classList.toggle('active', p.dataset.panel === tab.dataset.tab));
-        });
-
-        const onCopy = async (e) => {
-            const wallet = e.target.closest('.crypto-wallet');
-            if (!wallet) return;
-            const address = wallet.dataset.address;
-            if (!address) return;
-            try {
-                await navigator.clipboard.writeText(address);
-                showNotification(`${wallet.dataset.label || 'Address'} copied to clipboard!`);
-            } catch (error) {
-                showNotification('Failed to copy address');
-            }
-        };
-        document.getElementById('donate-card-list')?.addEventListener('click', onCopy);
     }
 
     async renderPartiesPage() {

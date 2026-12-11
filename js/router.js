@@ -124,7 +124,7 @@ export function createRouter(ui) {
                 await ui.renderResetPasswordPage();
                 break;
             case 'donate':
-                ui.showPage(param === 'card' ? 'donate-card' : 'donate');
+                ui.showPage('donate');
                 break;
             case 'user':
                 if (param && param.startsWith('@') && !param.includes('/')) {

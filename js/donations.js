@@ -7,19 +7,21 @@ const PENDING_KEY = 'monochrome-pending-donation';
 const HISTORY_KEY = 'monochrome-donations';
 const DONE = ['confirmed', 'sending', 'finished', 'partially_paid'];
 const DEAD = ['failed', 'refunded', 'expired'];
+const STEPS = ['Details', 'Send', 'Confirming', 'Received'];
 
 let coins = null;
 let pollTimer = null;
 let bound = false;
+const cache = new Map();
 
 const $ = (id) => document.getElementById(id);
 
-const fmt = (n) => {
-    const s = Number(n).toFixed(8);
-    return s.replace(/\.?0+$/, '');
-};
+const fmt = (n) =>
+    Number(n)
+        .toFixed(8)
+        .replace(/\.?0+$/, '');
 
-const usd = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const usd = (n) => Number(n).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 
 async function api(path = '', init) {
     const res = await fetch(`${API}${path}`, init);
@@ -29,44 +31,57 @@ async function api(path = '', init) {
 }
 
 export async function loadDonateGoal() {
+    let g;
     try {
-        const g = await api('/goal');
-        const pct = Math.max(0, Math.min(100, Number(g.percent) || 0));
-        const set = (id, fn) => {
-            const el = $(id);
-            if (el) fn(el);
-        };
-        set('donate-goal-percent', (el) => (el.textContent = `${pct.toFixed(1)}%`));
-        set('donate-goal-progress', (el) => (el.style.width = `${pct}%`));
-        set('donate-goal-raised', (el) => (el.textContent = `${usd(g.raised)} raised`));
-        set('donate-goal-target', (el) => (el.textContent = `of ${usd(g.goal)} goal`));
-        set('sidebar-donate-goal-text', (el) => (el.textContent = `${pct.toFixed(0)}%`));
-        set('sidebar-donate-goal-progress', (el) => (el.style.width = `${pct}%`));
-        set('donate-supporters', (el) => {
-            const seen = new Set();
-            const people = (g.supporters || []).filter((s) => {
-                const key = s.id || s.name;
-                if (seen.has(key)) return false;
-                seen.add(key);
-                return true;
-            });
-            el.hidden = !people.length;
-            el.innerHTML = people.length
-                ? `<span class="donate-supporters-label">Thanks to</span> ${people
-                      .map(
-                          (p) =>
-                              `<span class="donate-supporter">${
-                                  p.avatar
-                                      ? `<img class="donate-supporter-avatar" src="${escapeHtml(p.avatar)}" alt="" loading="lazy" />`
-                                      : ''
-                              }${escapeHtml(p.name)}</span>`
-                      )
-                      .join('')}`
-                : '';
-        });
+        g = await api('/goal');
     } catch {
         return;
     }
+    const pct = Math.max(0, Math.min(100, Number(g.percent) || 0));
+    const set = (id, fn) => {
+        const el = $(id);
+        if (el) fn(el);
+    };
+    set('donate-goal-percent', (el) => (el.textContent = `${pct.toFixed(pct < 10 ? 1 : 0)}%`));
+    set('donate-goal-progress', (el) => (el.style.width = `${pct}%`));
+    set('donate-goal-raised', (el) => (el.textContent = usd(g.raised)));
+    set('donate-goal-target', (el) => {
+        const n = Number(g.count) || 0;
+        el.textContent = `raised of ${usd(g.goal)} goal${n ? ` · ${n} donation${n === 1 ? '' : 's'}` : ''}`;
+    });
+    set('sidebar-donate-goal-text', (el) => (el.textContent = `${pct.toFixed(0)}%`));
+    set('sidebar-donate-goal-progress', (el) => (el.style.width = `${pct}%`));
+    set('donate-supporters', (el) => {
+        const seen = new Set();
+        const people = (g.supporters || []).filter((s) => {
+            const key = s.id || s.name;
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        });
+        el.hidden = !people.length;
+        el.innerHTML = people.length
+            ? `<span class="dn-supporters-label">Thanks to</span>${people
+                  .map(
+                      (p) =>
+                          `<span class="dn-supporter">${
+                              p.avatar
+                                  ? `<img src="${escapeHtml(p.avatar)}" alt="" loading="lazy" />`
+                                  : `<span class="dn-supporter-initial">${escapeHtml((p.name || '?')[0].toUpperCase())}</span>`
+                          }${escapeHtml(p.name)}</span>`
+                  )
+                  .join('')}`
+            : '';
+    });
+}
+
+function renderSteps(at, failed = false) {
+    const el = $('donate-steps');
+    if (!el) return;
+    el.innerHTML = STEPS.map((s, i) => {
+        const cls = failed && i === at ? 'failed' : i < at || at === STEPS.length ? 'done' : i === at ? 'active' : '';
+        return `<li class="${cls}"><span class="dn-step-dot"></span>${s}</li>`;
+    }).join('');
 }
 
 function selected() {
@@ -78,59 +93,57 @@ function renderMin() {
     const hint = $('donate-min');
     if (!c || !hint) return;
     hint.innerHTML = `Minimum <b>${fmt(c.min)} ${escapeHtml(c.code.toUpperCase())}</b>${
-        c.minUsd ? ` <span class="donate-min-usd">≈ ${usd(c.minUsd)}</span>` : ''
-    }. Send this or more; less can't be received.`;
+        c.minUsd ? ` ≈ ${usd(c.minUsd)}` : ''
+    }. Send this or more. Anything above it counts too.`;
 }
 
 async function loadCoins() {
     const sel = $('donate-coin');
-    const form = $('donate-form');
     if (!sel || coins) return;
     sel.disabled = true;
     sel.innerHTML = '<option>Loading coins…</option>';
     try {
         coins = (await api('/coins')).coins;
         sel.innerHTML = coins
-            .map((c) => `<option value="${c.code}">${escapeHtml(c.name)} (${c.code.toUpperCase()})</option>`)
+            .map((c) => `<option value="${c.code}">${escapeHtml(c.name)} · ${c.code.toUpperCase()}</option>`)
             .join('');
         sel.disabled = false;
         renderMin();
     } catch (e) {
+        coins = null;
         sel.innerHTML = '<option>Unavailable</option>';
-        form.querySelector('.donate-form-error').textContent = e.message;
+        $('donate-form').querySelector('.dn-error').textContent = e.message;
     }
 }
 
-function copyRow(label, value) {
-    return `<button type="button" class="donate-pay-row" data-copy="${escapeHtml(String(value))}" data-label="${escapeHtml(label)}">
-        <span class="donate-pay-row-label">${escapeHtml(label)}</span>
-        <span class="donate-pay-row-value">${escapeHtml(String(value))}</span>
-        <span class="donate-pay-row-copy">Copy</span>
+function copyRow(label, value, extra = '') {
+    const v = escapeHtml(String(value));
+    return `<button type="button" class="dn-row ${extra}" data-copy="${v}" data-label="${escapeHtml(label)}">
+        <span class="dn-row-label">${escapeHtml(label)}</span>
+        <span class="dn-row-value">${v}</span>
+        <span class="dn-row-copy">Copy</span>
     </button>`;
 }
 
-const STEPS = ['Waiting for payment', 'Seen on the network', 'Confirmed'];
-
 function stage(d) {
-    if (DONE.includes(d.status)) return 3;
-    if (d.status === 'confirming' || d.actuallyPaid > 0) return 1;
-    return 0;
+    if (DONE.includes(d.status)) return 4;
+    if (d.status === 'confirming' || d.actuallyPaid > 0) return 2;
+    return 1;
 }
 
 function headline(d) {
     const code = d.coin.toUpperCase();
     const got = d.actuallyPaid > 0 ? `${fmt(d.actuallyPaid)} ${code}` : '';
-    if (DONE.includes(d.status)) return ['done', got ? `Received ${got}, thank you! 💖` : 'Completed, thank you! 💖'];
-    if (d.status === 'expired') return ['dead', 'This payment expired before anything arrived.'];
-    if (DEAD.includes(d.status)) return ['dead', `Payment ${d.status}.`];
-    if (stage(d) === 1)
+    if (DONE.includes(d.status)) return ['done', got ? `Received ${got}` : 'Donation received', 'Thank you! 💖'];
+    if (d.status === 'expired') return ['dead', 'Payment expired', 'Nothing arrived before the deadline.'];
+    if (DEAD.includes(d.status)) return ['dead', `Payment ${d.status}`, 'Start a new donation to try again.'];
+    if (stage(d) === 2)
         return [
             'progress',
-            got
-                ? `Got it! ${got} is on its way, waiting for confirmations…`
-                : 'Payment seen, waiting for confirmations…',
+            got ? `${got} detected` : 'Payment detected',
+            'Waiting for network confirmations. You can close this page and check back any time.',
         ];
-    return ['waiting', 'Waiting for your payment…'];
+    return ['waiting', 'Waiting for your payment', 'This updates the moment your transaction appears.'];
 }
 
 function readHistory() {
@@ -148,18 +161,16 @@ function remember(d) {
     localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 10)));
 }
 
-const cache = new Map();
-
 function pill(d) {
     const [kind] = headline(d);
     const label = DONE.includes(d.status)
-        ? 'Completed'
+        ? 'Received'
         : kind === 'dead'
           ? d.status[0].toUpperCase() + d.status.slice(1)
-          : stage(d) === 1
+          : stage(d) === 2
             ? 'Confirming'
             : 'Waiting';
-    return `<span class="donate-pill ${kind}">${label}</span>`;
+    return `<span class="dn-pill ${kind}">${label}</span>`;
 }
 
 function renderHistory() {
@@ -169,8 +180,9 @@ function renderHistory() {
         .map((x) => cache.get(x.id))
         .filter(Boolean);
     box.hidden = !rows.length;
+    const open = localStorage.getItem(PENDING_KEY);
     box.innerHTML = rows.length
-        ? `<h4>Your donations</h4>${rows
+        ? `<h3 class="dn-section-title">Your donations</h3>${rows
               .map((d) => {
                   const code = d.coin.toUpperCase();
                   const amt = d.actuallyPaid > 0 ? fmt(d.actuallyPaid) : `≥ ${fmt(d.payAmount)}`;
@@ -180,13 +192,13 @@ function renderHistory() {
                       hour: 'numeric',
                       minute: '2-digit',
                   });
-                  return `<button type="button" class="donate-history-row" data-open="${escapeHtml(d.id)}">
-                    <span class="donate-history-main">${escapeHtml(amt)} ${escapeHtml(code)}</span>
-                    <span class="donate-history-when">${escapeHtml(when)}</span>
+                  return `<button type="button" class="dn-history-row${d.id === open ? ' current' : ''}" data-open="${escapeHtml(d.id)}">
+                    <span class="dn-history-amt">${escapeHtml(amt)} ${escapeHtml(code)}</span>
+                    <span class="dn-history-when">${escapeHtml(when)}</span>
                     ${pill(d)}
                 </button>`;
               })
-              .join('')}`
+              .join('')}<p class="dn-note dn-note-sm">Saved in this browser only.</p>`
         : '';
 }
 
@@ -215,38 +227,38 @@ function renderPayment(d) {
     form.hidden = true;
     box.hidden = false;
     const code = d.coin.toUpperCase();
-    const [kind, text] = headline(d);
-    const step = stage(d);
+    const [kind, title, sub] = headline(d);
+    renderSteps(kind === 'dead' ? 1 : stage(d), kind === 'dead');
     const min = fmt(d.payAmount);
     const live = kind === 'waiting' || kind === 'progress';
+    const expires = d.expires ? new Date(d.expires).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
     box.innerHTML = `
-        <div class="donate-pay-status ${kind}">${escapeHtml(text)}</div>
-        ${
-            kind === 'dead'
-                ? ''
-                : `<ol class="donate-steps">${STEPS.map(
-                      (s, i) =>
-                          `<li class="${i < step ? 'done' : i === step ? 'active' : ''}"><span class="donate-step-dot"></span>${s}</li>`
-                  ).join('')}</ol>`
-        }
+        <div class="dn-status ${kind}">
+            <span class="dn-status-icon"></span>
+            <div>
+                <div class="dn-status-title">${escapeHtml(title)}</div>
+                <div class="dn-status-sub">${escapeHtml(sub)}</div>
+            </div>
+        </div>
         ${
             kind === 'waiting'
-                ? `<p class="donate-pay-hint">Send <b>${min} ${escapeHtml(code)} or more</b> to the address below${
-                      d.extraId ? ' and include the memo' : ''
-                  }. Whatever you send is counted as your donation, and this page updates the moment it shows up.</p>
-                   ${copyRow(`${d.coinName || code} address`, d.payAddress)}
+                ? `<p class="dn-note">Send <b>${min} ${escapeHtml(code)} or more</b> to this ${escapeHtml(
+                      d.coinName || code
+                  )} address${d.extraId ? ' and include the memo' : ''}. Whatever you send is your donation.</p>
+                   ${copyRow('Address', d.payAddress, 'dn-row-strong')}
                    ${d.extraId ? copyRow('Memo / tag (required)', d.extraId) : ''}
-                   ${copyRow('Minimum', min)}
-                   ${d.walletUri ? `<a class="btn-secondary donate-pay-wallet" href="${escapeHtml(d.walletUri)}">Open in wallet</a>` : ''}
-                   ${d.expires ? `<p class="donate-pay-expiry">Send before ${new Date(d.expires).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.</p>` : ''}`
-                : kind === 'progress'
-                  ? `<p class="donate-pay-hint">You can close this page. Your donation is saved in this browser, so come back any time to check on it.</p>`
-                  : ''
-        }
-        <button type="button" class="btn-secondary donate-pay-new" id="donate-pay-new">${
-            live ? 'Back' : 'Donate again'
-        }</button>`;
-    $('donate-pay-new').onclick = reset;
+                   ${copyRow(`Minimum (${code})`, min)}
+                   <div class="dn-pay-actions">
+                       ${d.walletUri ? `<a class="btn-secondary" href="${escapeHtml(d.walletUri)}">Open in wallet</a>` : ''}
+                       <button type="button" class="btn-secondary" data-act="back">Cancel</button>
+                   </div>
+                   ${expires ? `<p class="dn-note dn-note-sm">Send before ${escapeHtml(expires)}.</p>` : ''}`
+                : `<div class="dn-pay-actions">
+                       <button type="button" class="${live ? 'btn-secondary' : 'btn-primary'}" data-act="back">${
+                           live ? 'New donation' : 'Donate again'
+                       }</button>
+                   </div>`
+        }`;
     if (kind === 'done') void loadDonateGoal();
 }
 
@@ -255,6 +267,7 @@ function reset() {
     localStorage.removeItem(PENDING_KEY);
     $('donate-pay').hidden = true;
     $('donate-form').hidden = false;
+    renderSteps(0);
     renderHistory();
 }
 
@@ -271,21 +284,23 @@ async function poll(id) {
         if (e.data?.code === 'NOT_FOUND') return reset();
     }
     if ($('page-donate')?.classList.contains('active')) {
-        pollTimer = setTimeout(() => poll(id), d && stage(d) === 1 ? 8000 : 5000);
+        pollTimer = setTimeout(() => poll(id), d && stage(d) === 2 ? 8000 : 5000);
     }
 }
 
-function open(id) {
+function openPayment(id) {
+    selectMethod('crypto');
     localStorage.setItem(PENDING_KEY, id);
     const d = cache.get(id);
     if (d) renderPayment(d);
     void poll(id);
+    $('donate-pay')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 async function submit(e) {
     e.preventDefault();
     const c = selected();
-    const err = $('donate-form').querySelector('.donate-form-error');
+    const err = $('donate-form').querySelector('.dn-error');
     const btn = $('donate-submit');
     err.textContent = '';
     if (!c) return;
@@ -317,33 +332,61 @@ async function submit(e) {
     }
 }
 
-export function openCryptoDonate() {
-    $('donate-crypto-section').hidden = false;
-    void loadCoins();
-    void loadHistory();
-    const pending = localStorage.getItem(PENDING_KEY);
-    if (pending) void poll(pending);
+export function selectMethod(method) {
+    const page = $('page-donate');
+    if (!page) return;
+    page.querySelectorAll('.dn-method').forEach((b) => {
+        const on = b.dataset.method === method;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+    });
+    page.querySelectorAll('.dn-panel').forEach((p) => p.classList.toggle('active', p.dataset.panel === method));
+    const path = method === 'card' ? '/donate/card' : '/donate';
+    if (location.pathname.startsWith('/donate') && location.pathname !== path) {
+        history.replaceState(history.state, '', path);
+    }
 }
 
-export function setupDonatePage() {
-    void loadDonateGoal();
-    if (localStorage.getItem(PENDING_KEY) || readHistory().length) openCryptoDonate();
-    if (bound) return;
+function bind() {
+    const page = $('page-donate');
+    if (bound || !page) return;
     bound = true;
     $('donate-form')?.addEventListener('submit', submit);
     $('donate-coin')?.addEventListener('change', renderMin);
-    $('donate-history')?.addEventListener('click', (e) => {
-        const row = e.target.closest('[data-open]');
-        if (row) open(row.dataset.open);
-    });
-    $('donate-pay')?.addEventListener('click', async (e) => {
+    page.addEventListener('click', async (e) => {
+        const method = e.target.closest('.dn-method');
+        if (method) return selectMethod(method.dataset.method);
+        const gift = e.target.closest('[data-gift]');
+        if (gift) {
+            page.querySelectorAll('[data-gift]').forEach((b) => b.classList.toggle('active', b === gift));
+            page.querySelectorAll('[data-guide]').forEach((g) =>
+                g.classList.toggle('active', g.dataset.guide === gift.dataset.gift)
+            );
+            return;
+        }
+        const hist = e.target.closest('[data-open]');
+        if (hist) return openPayment(hist.dataset.open);
+        if (e.target.closest('[data-act="back"]')) return reset();
         const row = e.target.closest('[data-copy]');
         if (!row) return;
         try {
             await navigator.clipboard.writeText(row.dataset.copy);
+            row.classList.add('copied');
+            setTimeout(() => row.classList.remove('copied'), 1200);
             showNotification(`${row.dataset.label} copied`);
         } catch {
             showNotification('Failed to copy');
         }
     });
+}
+
+export function setupDonatePage(method) {
+    bind();
+    void loadDonateGoal();
+    void loadCoins();
+    void loadHistory();
+    const pending = localStorage.getItem(PENDING_KEY);
+    selectMethod(method || (location.pathname === '/donate/card' ? 'card' : 'crypto'));
+    if (pending) void poll(pending);
+    else if ($('donate-pay')?.hidden !== false) renderSteps(0);
 }
