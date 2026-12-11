@@ -1366,6 +1366,114 @@ ul {
     }
 }
 
+#header-account-dropdown:has(.account-menu-head) {
+    min-width: 248px;
+    padding: 6px;
+    gap: 2px;
+    border-radius: 14px;
+}
+
+.account-menu-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 10px;
+    min-width: 0;
+}
+
+.account-menu-avatar {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: var(--secondary);
+    color: var(--foreground);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.account-menu-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.account-menu-id {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.account-menu-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.account-menu-sub {
+    font-size: 0.78rem;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.account-menu-sep {
+    height: 1px;
+    margin: 4px 2px;
+    background: var(--border);
+}
+
+.dropdown-menu .account-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--foreground);
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--transition-fast, 0.15s);
+}
+
+.account-menu-item svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    opacity: 0.75;
+}
+
+.account-menu-item:hover,
+.account-menu-item:focus-visible {
+    background: var(--secondary);
+    outline: none;
+}
+
+.account-menu-item.danger {
+    color: #f87171;
+}
+
+.account-menu-item.danger svg {
+    opacity: 1;
+}
+
+.account-menu-item.danger:hover,
+.account-menu-item.danger:focus-visible {
+    background: rgb(248, 113, 113, 0.12);
+}
+
 #header-account-btn {
     display: flex;
     align-items: center;

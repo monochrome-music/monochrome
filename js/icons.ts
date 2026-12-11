@@ -71,6 +71,7 @@ export { default as SVG_TRIANGLE_ALERT } from '!lucide/triangle-alert.svg?svg&ic
 export { default as SVG_TWITTER } from '../images/twitter.svg?svg&icon';
 export { default as SVG_UPLOAD } from '!lucide/upload.svg?svg&icon';
 export { default as SVG_USER } from '!lucide/user.svg?svg&icon';
+export { default as SVG_USER_PLUS } from '!lucide/user-plus.svg?svg&icon';
 export { default as SVG_VIDEO } from '!lucide/video.svg?svg&icon';
 export { default as SVG_VOLUME } from '!lucide/volume-2.svg?svg&icon';
 export { default as SVG_VOLUME_1 } from '!lucide/volume-1.svg?svg&icon';

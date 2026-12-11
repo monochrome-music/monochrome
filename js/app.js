@@ -50,6 +50,10 @@ import {
     SVG_PLAY,
     SVG_CLOSE,
     SVG_RESET,
+    SVG_USER,
+    SVG_USER_PLUS,
+    SVG_SETTINGS,
+    SVG_LOG_OUT,
 } from './icons.js';
 import { installCoverRecovery } from './covers.js';
 
@@ -2720,27 +2724,56 @@ document.addEventListener('DOMContentLoaded', async () => {
                 };
             } else {
                 const data = await syncManager.getUserData();
-                const hasProfile = data && data.profile && data.profile.username;
+                const profile = data?.profile || {};
+                const hasProfile = !!profile.username;
+                const name = profile.display_name || profile.username || user.name || user.email || 'Account';
+                const sub = hasProfile ? `@${profile.username}` : user.email || '';
+                const avatarUrl = profile.avatar_url || user.image || '';
 
-                if (hasProfile) {
-                    headerAccountDropdown.innerHTML = `
-                        <button class="btn-secondary" id="header-view-profile">My Profile</button>
-                        <button class="btn-secondary danger" id="header-sign-out">Sign Out</button>
-                    `;
-                    document.getElementById('header-view-profile').onclick = () => {
-                        navigate(`/user/@${data.profile.username}`);
-                        headerAccountDropdown.classList.remove('active');
+                headerAccountDropdown.innerHTML = `
+                    <div class="account-menu-head">
+                        <div class="account-menu-avatar"></div>
+                        <div class="account-menu-id">
+                            <div class="account-menu-name"></div>
+                            <div class="account-menu-sub"></div>
+                        </div>
+                    </div>
+                    <div class="account-menu-sep"></div>
+                    <button class="account-menu-item" id="header-profile-action">
+                        ${hasProfile ? SVG_USER(16) : SVG_USER_PLUS(16)}<span>${hasProfile ? 'My profile' : 'Create profile'}</span>
+                    </button>
+                    <button class="account-menu-item" id="header-settings">${SVG_SETTINGS(16)}<span>Settings</span></button>
+                    <div class="account-menu-sep"></div>
+                    <button class="account-menu-item danger" id="header-sign-out">${SVG_LOG_OUT(16)}<span>Sign out</span></button>
+                `;
+
+                headerAccountDropdown.querySelector('.account-menu-name').textContent = name;
+                const subEl = headerAccountDropdown.querySelector('.account-menu-sub');
+                if (sub) subEl.textContent = sub;
+                else subEl.remove();
+                const avatarEl = headerAccountDropdown.querySelector('.account-menu-avatar');
+                if (avatarUrl) {
+                    const img = document.createElement('img');
+                    img.alt = '';
+                    img.src = profile.avatar_url ? `${profile.avatar_url}?s=100` : avatarUrl;
+                    img.onerror = () => {
+                        img.remove();
+                        avatarEl.textContent = name.trim().charAt(0).toUpperCase();
                     };
+                    avatarEl.append(img);
                 } else {
-                    headerAccountDropdown.innerHTML = `
-                        <button class="btn-primary" id="header-create-profile">Create Profile</button>
-                        <button class="btn-secondary danger" id="header-sign-out">Sign Out</button>
-                    `;
-                    document.getElementById('header-create-profile').onclick = async () => {
-                        openEditProfile().catch(console.error);
-                        headerAccountDropdown.classList.remove('active');
-                    };
+                    avatarEl.textContent = name.trim().charAt(0).toUpperCase();
                 }
+
+                document.getElementById('header-profile-action').onclick = () => {
+                    headerAccountDropdown.classList.remove('active');
+                    if (hasProfile) navigate(`/user/@${profile.username}`);
+                    else openEditProfile().catch(console.error);
+                };
+                document.getElementById('header-settings').onclick = () => {
+                    headerAccountDropdown.classList.remove('active');
+                    navigate('/settings');
+                };
 
                 document.getElementById('header-sign-out').onclick = () => authManager.signOut();
             }
