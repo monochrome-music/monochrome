@@ -547,6 +547,7 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
 
     const failStream = (element, reason) => {
         if (player.recoverMidPlay(element, reason)) return;
+        if (player.failover(element, reason)) return;
         const failed = player.currentStreamInfo;
         const key = failed?.pickId || element.currentSrc || element.src || player.currentTrack?.id;
         if (failStream.lastKey === key) return;

@@ -1288,13 +1288,16 @@ export class Player {
                 }
 
                 // Manifest ReplayGain: prefer it, supplement with track info if needed
-                const cachedPreload = this.preloadCache.get(track.id);
+                const cachedPreload = this.failoverExclude?.id === track.id ? null : this.preloadCache.get(track.id);
                 const cachedStreamInfo = preparedPlayback ? null : cachedPreload;
                 const streamInfoPromise = preparedPlayback?.streamInfo
                     ? Promise.resolve(preparedPlayback.streamInfo)
                     : cachedStreamInfo
                       ? Promise.resolve({ ...cachedStreamInfo, url: withPlaybackSession(cachedStreamInfo.url) })
-                      : this.api.getStreamUrl(track.id, this.quality, { track });
+                      : this.api.getStreamUrl(track.id, this.quality, {
+                            track,
+                            exclude: this.failoverExclude?.id === track.id ? this.failoverExclude.exclude : [],
+                        });
 
                 // We only need the legacy track info if we missed getting ReplayGain from the manifest endpoint
                 let resolvedStreamInfo = await streamInfoPromise;
@@ -1456,6 +1459,26 @@ export class Player {
             if (this.currentTrack?.id !== track.id || this.midPlayRecovery !== rec) return;
             void this.playTrackFromQueue(rec.pos);
         }, delay);
+        return true;
+    }
+
+    failover(element, reason) {
+        const track = this.currentTrack;
+        const failed = this.currentStreamInfo;
+        if (!track || track.isLocal || !failed?.pickId || !failed.source) return false;
+        const exclude = [...new Set([...(failed.excluded || []), failed.source])];
+        if (exclude.length > 3) return false;
+        reportPlayback(failed, false);
+        this.failoverExclude = { id: track.id, exclude };
+        this.preloadCache.delete(track.id);
+        for (const c of [this.api, this.api?.tracksStreamerAPI]) {
+            for (const k of [...(c?.streamCache?.keys?.() || [])]) {
+                if (String(k).includes(String(track.id))) c.streamCache.delete(k);
+            }
+        }
+        console.warn(`${reason}, trying another source`);
+        this.setBuffering(true);
+        void this.playTrackFromQueue(element?.currentTime || 0, 0, false, { preserveGestureToken: true });
         return true;
     }
 
