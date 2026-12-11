@@ -5751,14 +5751,14 @@
                                 <use svg="!lucide/bitcoin.svg" size="20" class="dn-method-icon" />
                                 <span class="dn-method-text">
                                     <span class="dn-method-name">Crypto</span>
-                                    <span class="dn-method-sub">19 coins, tracked live</span>
+                                    <span class="dn-method-sub">Preferred</span>
                                 </span>
                             </button>
                             <button type="button" class="dn-method" role="tab" data-method="card" aria-selected="false">
                                 <use svg="!lucide/gift.svg" size="20" class="dn-method-icon" />
                                 <span class="dn-method-text">
                                     <span class="dn-method-name">Card</span>
-                                    <span class="dn-method-sub">Via Razer or Apple gift card</span>
+                                    <span class="dn-method-sub">Pay via a credit or debit card</span>
                                 </span>
                             </button>
                         </div>
@@ -5766,20 +5766,33 @@
                         <section class="dn-card dn-panel active" data-panel="crypto" role="tabpanel">
                             <ol class="dn-steps" id="donate-steps"></ol>
                             <form class="dn-form" id="donate-form" novalidate>
-                                <label class="dn-field">
-                                    <span class="dn-label">Coin</span>
-                                    <select id="donate-coin" class="dn-input"></select>
-                                </label>
+                                <div class="dn-field">
+                                    <span class="dn-label" id="donate-coin-label">Coin</span>
+                                    <select id="donate-coin" hidden></select>
+                                    <div class="dn-coin" id="donate-coin-picker">
+                                        <button
+                                            type="button"
+                                            class="dn-input dn-coin-btn"
+                                            aria-haspopup="listbox"
+                                            aria-expanded="false"
+                                            aria-labelledby="donate-coin-label"
+                                            disabled
+                                        >
+                                            <span class="dn-coin-current">Loading coins…</span>
+                                            <use svg="!lucide/chevron-down.svg" size="16" class="dn-coin-chevron" />
+                                        </button>
+                                        <ul
+                                            class="dn-coin-list"
+                                            role="listbox"
+                                            aria-labelledby="donate-coin-label"
+                                            hidden
+                                        ></ul>
+                                    </div>
+                                </div>
                                 <p class="dn-min" id="donate-min"></p>
                                 <label class="dn-field">
                                     <span class="dn-label">Message <em>optional</em></span>
-                                    <textarea
-                                        id="donate-message"
-                                        class="dn-input"
-                                        maxlength="500"
-                                        rows="2"
-                                        placeholder="Say hi"
-                                    ></textarea>
+                                    <textarea id="donate-message" class="dn-input" maxlength="500" rows="2"></textarea>
                                 </label>
                                 <label class="dn-field">
                                     <span class="dn-label">Discord username or ID <em>optional</em></span>
@@ -5789,7 +5802,7 @@
                                         type="text"
                                         maxlength="64"
                                         autocomplete="off"
-                                        placeholder="Get credited and the Donor role"
+                                        placeholder="You will receive the donor role and be credited"
                                     />
                                 </label>
                                 <p class="dn-error" role="alert"></p>
@@ -5799,14 +5812,11 @@
                         </section>
 
                         <section class="dn-card dn-panel" data-panel="card" role="tabpanel">
-                            <ol class="dn-steps">
-                                <li class="active"><span class="dn-step-dot"></span>Buy a gift card</li>
-                                <li><span class="dn-step-dot"></span>Send it to us</li>
-                                <li><span class="dn-step-dot"></span>We add it to the goal</li>
-                            </ol>
-                            <p class="dn-note">
-                                Pay with any card by buying a digital gift card. Razer and Apple are easiest for us to
-                                use, but any common gift card works.
+                            <p class="dn-intro">
+                                You can support Monochrome through traditional payment methods (credit/debit card) by
+                                purchasing a gift card and sending it to us. We accept any sort of mainstream gift card;
+                                however, Apple and Razer gift cards have the lowest processing fees. We are able to use
+                                these gift cards to pay for servers through our partners.
                             </p>
                             <div class="dn-seg" role="tablist" aria-label="Gift card type">
                                 <button type="button" class="dn-seg-btn active" data-gift="razer" role="tab">

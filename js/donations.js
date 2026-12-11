@@ -11,6 +11,7 @@ const STEPS = ['Details', 'Send', 'Confirming', 'Received'];
 
 let coins = null;
 let pollTimer = null;
+let tickTimer = null;
 let bound = false;
 const cache = new Map();
 
@@ -92,26 +93,77 @@ function renderMin() {
     const c = selected();
     const hint = $('donate-min');
     if (!c || !hint) return;
-    hint.innerHTML = `Minimum <b>${fmt(c.min)} ${escapeHtml(c.code.toUpperCase())}</b>${
-        c.minUsd ? ` ≈ ${usd(c.minUsd)}` : ''
-    }. Send this or more. Anything above it counts too.`;
+    hint.innerHTML = `Send at least <b>${fmt(c.min)} ${escapeHtml(c.code.toUpperCase())}</b>${
+        c.minUsd ? ` (≈ ${usd(c.minUsd)})` : ''
+    }`;
+}
+
+const ICONS = { usdttrc20: 'usdt', usdterc20: 'usdt', usdtsol: 'usdt', usdcsol: 'usdc', bnbbsc: 'bnb' };
+const NETWORKS = { usdttrc20: 'trx', usdterc20: 'eth', usdtsol: 'sol', usdcsol: 'sol', usdc: 'eth' };
+
+function coinIcon(code) {
+    const net = NETWORKS[code];
+    return `<span class="dn-coin-icon"><img src="/images/crypto/${ICONS[code] || code}.svg" alt="" />${
+        net ? `<img class="dn-coin-net" src="/images/crypto/${net}.svg" alt="" />` : ''
+    }</span>`;
+}
+
+function coinLabel(c) {
+    return `${coinIcon(c.code)}<span class="dn-coin-name">${escapeHtml(c.name)}</span><span class="dn-coin-code">${escapeHtml(
+        c.code.replace(/(trc20|erc20|sol|bsc)$/, '').toUpperCase() || c.code.toUpperCase()
+    )}</span>`;
+}
+
+function renderPicker() {
+    const picker = $('donate-coin-picker');
+    const c = selected();
+    if (!picker || !c) return;
+    picker.querySelector('.dn-coin-current').innerHTML = coinLabel(c);
+    picker
+        .querySelectorAll('[data-coin]')
+        .forEach((li) => li.setAttribute('aria-selected', String(li.dataset.coin === c.code)));
+}
+
+function togglePicker(open) {
+    const picker = $('donate-coin-picker');
+    if (!picker) return;
+    const btn = picker.querySelector('.dn-coin-btn');
+    const list = picker.querySelector('.dn-coin-list');
+    const show = open ?? list.hidden;
+    list.hidden = !show;
+    btn.setAttribute('aria-expanded', String(show));
+    if (show) list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+}
+
+function pickCoin(code) {
+    const sel = $('donate-coin');
+    sel.value = code;
+    sel.dispatchEvent(new Event('change'));
+    togglePicker(false);
+    $('donate-coin-picker').querySelector('.dn-coin-btn').focus();
 }
 
 async function loadCoins() {
     const sel = $('donate-coin');
+    const picker = $('donate-coin-picker');
     if (!sel || coins) return;
-    sel.disabled = true;
-    sel.innerHTML = '<option>Loading coins…</option>';
+    const btn = picker.querySelector('.dn-coin-btn');
+    btn.disabled = true;
     try {
         coins = (await api('/coins')).coins;
-        sel.innerHTML = coins
-            .map((c) => `<option value="${c.code}">${escapeHtml(c.name)} · ${c.code.toUpperCase()}</option>`)
+        sel.innerHTML = coins.map((c) => `<option value="${c.code}">${escapeHtml(c.name)}</option>`).join('');
+        picker.querySelector('.dn-coin-list').innerHTML = coins
+            .map(
+                (c) =>
+                    `<li role="option" tabindex="-1" class="dn-coin-opt" data-coin="${escapeHtml(c.code)}">${coinLabel(c)}</li>`
+            )
             .join('');
-        sel.disabled = false;
+        btn.disabled = false;
+        renderPicker();
         renderMin();
     } catch (e) {
         coins = null;
-        sel.innerHTML = '<option>Unavailable</option>';
+        picker.querySelector('.dn-coin-current').textContent = 'Unavailable';
         $('donate-form').querySelector('.dn-error').textContent = e.message;
     }
 }
@@ -143,7 +195,11 @@ function headline(d) {
             got ? `${got} detected` : 'Payment detected',
             'Waiting for network confirmations. You can close this page and check back any time.',
         ];
-    return ['waiting', 'Waiting for your payment', 'This updates the moment your transaction appears.'];
+    return [
+        'waiting',
+        'Waiting for your payment',
+        'This page will automatically update when we detect your donation. This may take a few moments, please be patient.',
+    ];
 }
 
 function readHistory() {
@@ -185,7 +241,7 @@ function renderHistory() {
         ? `<h3 class="dn-section-title">Your donations</h3>${rows
               .map((d) => {
                   const code = d.coin.toUpperCase();
-                  const amt = d.actuallyPaid > 0 ? fmt(d.actuallyPaid) : `≥ ${fmt(d.payAmount)}`;
+                  const amt = d.actuallyPaid > 0 ? fmt(d.actuallyPaid) : fmt(d.payAmount);
                   const when = new Date(d.created).toLocaleString([], {
                       month: 'short',
                       day: 'numeric',
@@ -193,12 +249,12 @@ function renderHistory() {
                       minute: '2-digit',
                   });
                   return `<button type="button" class="dn-history-row${d.id === open ? ' current' : ''}" data-open="${escapeHtml(d.id)}">
-                    <span class="dn-history-amt">${escapeHtml(amt)} ${escapeHtml(code)}</span>
+                    ${coinIcon(d.coin)}<span class="dn-history-amt">${escapeHtml(amt)} ${escapeHtml(code)}</span>
                     <span class="dn-history-when">${escapeHtml(when)}</span>
                     ${pill(d)}
                 </button>`;
               })
-              .join('')}<p class="dn-note dn-note-sm">Saved in this browser only.</p>`
+              .join('')}`
         : '';
 }
 
@@ -231,7 +287,7 @@ function renderPayment(d) {
     renderSteps(kind === 'dead' ? 1 : stage(d), kind === 'dead');
     const min = fmt(d.payAmount);
     const live = kind === 'waiting' || kind === 'progress';
-    const expires = d.expires ? new Date(d.expires).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+    const ends = kind === 'waiting' && d.expires ? new Date(d.expires).getTime() : 0;
     box.innerHTML = `
         <div class="dn-status ${kind}">
             <span class="dn-status-icon"></span>
@@ -239,12 +295,13 @@ function renderPayment(d) {
                 <div class="dn-status-title">${escapeHtml(title)}</div>
                 <div class="dn-status-sub">${escapeHtml(sub)}</div>
             </div>
+            ${ends ? '<span class="dn-countdown" title="Time left to send"></span>' : ''}
         </div>
         ${
             kind === 'waiting'
-                ? `<p class="dn-note">Send <b>${min} ${escapeHtml(code)} or more</b> to this ${escapeHtml(
+                ? `<p class="dn-note">Please send at least <b>${min} ${escapeHtml(code)}</b> to this ${escapeHtml(
                       d.coinName || code
-                  )} address${d.extraId ? ' and include the memo' : ''}. Whatever you send is your donation.</p>
+                  )} address${d.extraId ? ' and include the memo' : ''}. Transactions under this minimum limit cannot be processed.</p>
                    ${copyRow('Address', d.payAddress, 'dn-row-strong')}
                    ${d.extraId ? copyRow('Memo / tag (required)', d.extraId) : ''}
                    ${copyRow(`Minimum (${code})`, min)}
@@ -252,18 +309,33 @@ function renderPayment(d) {
                        ${d.walletUri ? `<a class="btn-secondary" href="${escapeHtml(d.walletUri)}">Open in wallet</a>` : ''}
                        <button type="button" class="btn-secondary" data-act="back">Cancel</button>
                    </div>
-                   ${expires ? `<p class="dn-note dn-note-sm">Send before ${escapeHtml(expires)}.</p>` : ''}`
+`
                 : `<div class="dn-pay-actions">
                        <button type="button" class="${live ? 'btn-secondary' : 'btn-primary'}" data-act="back">${
                            live ? 'New donation' : 'Donate again'
                        }</button>
                    </div>`
         }`;
+    clearInterval(tickTimer);
+    if (ends) {
+        const el = box.querySelector('.dn-countdown');
+        const tick = () => {
+            const left = Math.max(0, Math.floor((ends - Date.now()) / 1000));
+            const h = Math.floor(left / 3600);
+            const m = Math.floor((left % 3600) / 60);
+            const sec = String(left % 60).padStart(2, '0');
+            el.textContent = h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+            if (!left || !el.isConnected) clearInterval(tickTimer);
+        };
+        tick();
+        tickTimer = setInterval(tick, 1000);
+    }
     if (kind === 'done') void loadDonateGoal();
 }
 
 function reset() {
     clearTimeout(pollTimer);
+    clearInterval(tickTimer);
     localStorage.removeItem(PENDING_KEY);
     $('donate-pay').hidden = true;
     $('donate-form').hidden = false;
@@ -352,8 +424,32 @@ function bind() {
     if (bound || !page) return;
     bound = true;
     $('donate-form')?.addEventListener('submit', submit);
-    $('donate-coin')?.addEventListener('change', renderMin);
+    $('donate-coin')?.addEventListener('change', () => {
+        renderPicker();
+        renderMin();
+    });
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('#donate-coin-picker')) togglePicker(false);
+    });
+    $('donate-coin-picker')?.addEventListener('keydown', (e) => {
+        const opts = [...e.currentTarget.querySelectorAll('[data-coin]')];
+        const list = e.currentTarget.querySelector('.dn-coin-list');
+        if (e.key === 'Escape') return togglePicker(false);
+        if (!['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) return;
+        e.preventDefault();
+        if (list.hidden) {
+            togglePicker(true);
+            opts.find((o) => o.getAttribute('aria-selected') === 'true')?.focus();
+            return;
+        }
+        const at = opts.indexOf(document.activeElement);
+        if (e.key === 'Enter' || e.key === ' ') return at >= 0 && pickCoin(opts[at].dataset.coin);
+        opts[Math.max(0, Math.min(opts.length - 1, at + (e.key === 'ArrowDown' ? 1 : -1)))]?.focus();
+    });
     page.addEventListener('click', async (e) => {
+        if (e.target.closest('.dn-coin-btn')) return togglePicker();
+        const opt = e.target.closest('[data-coin]');
+        if (opt) return pickCoin(opt.dataset.coin);
         const method = e.target.closest('.dn-method');
         if (method) return selectMethod(method.dataset.method);
         const gift = e.target.closest('[data-gift]');
