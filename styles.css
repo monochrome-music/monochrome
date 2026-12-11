@@ -4203,6 +4203,7 @@ input:checked + .slider::before {
 .progress-bar {
     --bar-h: 5px;
     --bar-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
     flex-grow: 1;
     height: var(--bar-h);
     background-color: color-mix(in srgb, var(--foreground) 13%, transparent);
@@ -11740,6 +11741,7 @@ body:has(#side-panel.active) #close-fullscreen-cover-btn {
 
 #fullscreen-cover-overlay .fullscreen-progress-container .progress-bar {
     --bar-h: 5px;
+
     background: rgb(255 255 255 / 0.2);
 }
 
