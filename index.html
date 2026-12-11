@@ -171,8 +171,8 @@
                 }
             })();
         </script>
-      <script type="module" crossorigin src="./assets/index-DrybP9rH.js"></script>
-      <link rel="stylesheet" crossorigin href="./assets/index-CIzCj_uw.css">
+      <script type="module" crossorigin src="./assets/index-DBBm9na_.js"></script>
+      <link rel="stylesheet" crossorigin href="./assets/index-1yxQwVQu.css">
     </head>
 
     <body>
@@ -5746,28 +5746,15 @@
                         <div class="donate-crypto-section" id="donate-crypto-section" hidden>
                             <h3 class="donate-crypto-title">Pay with crypto</h3>
                             <p class="donate-crypto-subtitle">
-                                Send any amount in the coin you like. Tracked donations count toward the goal.
+                                Send any amount at or above the coin's minimum. Whatever you send counts toward the
+                                goal.
                             </p>
                             <form class="donate-form" id="donate-form" novalidate>
                                 <label class="donate-field">
                                     <span>Coin</span>
                                     <select id="donate-coin"></select>
                                 </label>
-                                <label class="donate-field">
-                                    <span>Amount</span>
-                                    <div class="donate-amount-wrap">
-                                        <input
-                                            id="donate-amount"
-                                            type="text"
-                                            inputmode="decimal"
-                                            autocomplete="off"
-                                            placeholder="0.00"
-                                        />
-                                        <span class="donate-amount-usd" id="donate-amount-usd"></span>
-                                        <span class="donate-amount-unit" id="donate-amount-unit"></span>
-                                    </div>
-                                    <small class="donate-min" id="donate-min"></small>
-                                </label>
+                                <p class="donate-min" id="donate-min"></p>
                                 <label class="donate-field">
                                     <span>Message <em>(optional)</em></span>
                                     <textarea id="donate-message" maxlength="500" rows="3"></textarea>
@@ -5780,270 +5767,7 @@
                                 <button type="submit" class="btn-primary" id="donate-submit">Continue</button>
                             </form>
                             <div class="donate-pay" id="donate-pay" hidden></div>
-                            <details class="donate-direct">
-                                <summary>Send directly to a wallet instead (not tracked)</summary>
-                                <p class="donate-crypto-subtitle">Tap any address to copy it to your clipboard.</p>
-                                <div class="donate-crypto-list" id="donate-crypto-list">
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Monero (XMR)"
-                                        data-address="84QSJs6sq1GSS6f3HFL1Yc6QK3f73867aQduTnaxGdcvXTkpnduaU16f98akdwRo6HdPYfoNwn1GJijc3iLfGXhd5MLcfsk"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Monero (XMR)</span>
-                                            <span class="crypto-wallet-addr"
-                                                >84QSJs6sq1GSS6f3HFL1Yc6QK3f73867aQduTnaxGdcvXTkpnduaU16f98akdwRo6HdPYfoNwn1GJijc3iLfGXhd5MLcfsk</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Bitcoin (Active)"
-                                        data-address="bc1qzl0kznz3xxdpmz2m77qe3mx8ds06tcvm7pk2t4"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Bitcoin · Active</span>
-                                            <span class="crypto-wallet-addr"
-                                                >bc1qzl0kznz3xxdpmz2m77qe3mx8ds06tcvm7pk2t4</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Bitcoin (P2WPKH)"
-                                        data-address="bc1qf7elcxp394a7ly5pgqg0wsetzkkqn2xrlzpeh2"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Bitcoin · P2WPKH</span>
-                                            <span class="crypto-wallet-addr"
-                                                >bc1qf7elcxp394a7ly5pgqg0wsetzkkqn2xrlzpeh2</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Bitcoin (P2PKH)"
-                                        data-address="1NnLbNBH8RcTfbfEpZyf1iW1ezXv3XBAQR"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Bitcoin · P2PKH</span>
-                                            <span class="crypto-wallet-addr">1NnLbNBH8RcTfbfEpZyf1iW1ezXv3XBAQR</span>
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Bitcoin (P2SH)"
-                                        data-address="3J3YpbRZtX7exyt962s5zbC9PMGQhZ4B7j"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Bitcoin · P2SH</span>
-                                            <span class="crypto-wallet-addr">3J3YpbRZtX7exyt962s5zbC9PMGQhZ4B7j</span>
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Bitcoin (P2TR)"
-                                        data-address="bc1p87xf6f8tnsnlt0tjkj9suysyq72kxz4a8fprgynggxk6p9mcr3wq5rhd43"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Bitcoin · P2TR (Taproot)</span>
-                                            <span class="crypto-wallet-addr"
-                                                >bc1p87xf6f8tnsnlt0tjkj9suysyq72kxz4a8fprgynggxk6p9mcr3wq5rhd43</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Bitcoin (P2WSH)"
-                                        data-address="bc1q6luyymmww83d260925g6cvy8qjy4y4djg40cgqjcqszs9upes3xsy9nt6m"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Bitcoin · P2WSH</span>
-                                            <span class="crypto-wallet-addr"
-                                                >bc1q6luyymmww83d260925g6cvy8qjy4y4djg40cgqjcqszs9upes3xsy9nt6m</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Bitcoin (Silent Payments)"
-                                        data-address="sp1qq0wnt8ehzg9hes4kyc23s5h4mc0gcr69fp6clm4m5yjuc78v0as4xq5j3wz03v9jw4yslcmue7xy7ek80sm3lnw8eq7ce9tkjfs3d0rj3yhj6lw6"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Bitcoin · Silent Payments</span>
-                                            <span class="crypto-wallet-addr"
-                                                >sp1qq0wnt8ehzg9hes4kyc23s5h4mc0gcr69fp6clm4m5yjuc78v0as4xq5j3wz03v9jw4yslcmue7xy7ek80sm3lnw8eq7ce9tkjfs3d0rj3yhj6lw6</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Bitcoin Lightning"
-                                        data-address="oblongbalinese7350@cake.cash"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Bitcoin · Lightning</span>
-                                            <span class="crypto-wallet-addr">oblongbalinese7350@cake.cash</span>
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Litecoin (Active)"
-                                        data-address="ltc1qt9jspfdwcgas9q4sf5q9ajn7x9ka8mfywsehrr"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Litecoin · Active</span>
-                                            <span class="crypto-wallet-addr"
-                                                >ltc1qt9jspfdwcgas9q4sf5q9ajn7x9ka8mfywsehrr</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Litecoin (P2WPKH)"
-                                        data-address="ltc1qqtsdhlae2rm67avrw7eal57j77845lz5kvz6qj"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Litecoin · P2WPKH</span>
-                                            <span class="crypto-wallet-addr"
-                                                >ltc1qqtsdhlae2rm67avrw7eal57j77845lz5kvz6qj</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Litecoin (MWEB)"
-                                        data-address="ltcmweb1qq06pgdyw2xlwy64vhz3l903kmp84j0qgx9nu7er8ckr6tp2289r9sqe9ntqyzyd2usf298ln5cvpfc7wccsys320ajr5sx8hfy43eut74c2jae4c"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Litecoin · MWEB</span>
-                                            <span class="crypto-wallet-addr"
-                                                >ltcmweb1qq06pgdyw2xlwy64vhz3l903kmp84j0qgx9nu7er8ckr6tp2289r9sqe9ntqyzyd2usf298ln5cvpfc7wccsys320ajr5sx8hfy43eut74c2jae4c</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="EVM address"
-                                        data-address="0x078A47E9bbe2e0D7aEb2B2B09302ceB2af964593"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name"
-                                                >Ethereum / EVM · ETH · BNB · Polygon · Base · Arbitrum</span
-                                            >
-                                            <span class="crypto-wallet-addr"
-                                                >0x078A47E9bbe2e0D7aEb2B2B09302ceB2af964593</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Solana (SOL)"
-                                        data-address="2zdNcs4Uu2377Nzjc8P91qH7hHiyQs8E1f27A6icUSKx"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Solana (SOL)</span>
-                                            <span class="crypto-wallet-addr"
-                                                >2zdNcs4Uu2377Nzjc8P91qH7hHiyQs8E1f27A6icUSKx</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Zcash (ZEC)"
-                                        data-address="u120zcwxlt9azs36d07uafdnj7fzsa62stwuk4f2eruk272e8he0czxvyjquakhp968mvm0tuzmqx6ln7c5k3qdw2qem2ypk4p6s3hgczx"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Zcash (ZEC)</span>
-                                            <span class="crypto-wallet-addr"
-                                                >u120zcwxlt9azs36d07uafdnj7fzsa62stwuk4f2eruk272e8he0czxvyjquakhp968mvm0tuzmqx6ln7c5k3qdw2qem2ypk4p6s3hgczx</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Tron (TRX)"
-                                        data-address="TQU2kovh58VnnPr1PUjZUhNY2a3UfM4ERh"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Tron (TRX)</span>
-                                            <span class="crypto-wallet-addr">TQU2kovh58VnnPr1PUjZUhNY2a3UfM4ERh</span>
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Dogecoin (DOGE)"
-                                        data-address="DNpErVMo3yPM6UFAStSfWuBbHPvUwx95D9"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Dogecoin (DOGE)</span>
-                                            <span class="crypto-wallet-addr">DNpErVMo3yPM6UFAStSfWuBbHPvUwx95D9</span>
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Bitcoin Cash (BCH)"
-                                        data-address="bitcoincash:qzg8j4ddjew3ptcr9g503qk0345kdr332s5jmrzeym"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Bitcoin Cash (BCH)</span>
-                                            <span class="crypto-wallet-addr"
-                                                >bitcoincash:qzg8j4ddjew3ptcr9g503qk0345kdr332s5jmrzeym</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="crypto-wallet"
-                                        data-label="Nano (XNO)"
-                                        data-address="nano_1qfmbi1b9tzocx9socbffy7z6te6r7z75byc7ofpfpqjpbfb1i3eaqe3etjz"
-                                    >
-                                        <span class="crypto-wallet-meta">
-                                            <span class="crypto-wallet-name">Nano (XNO)</span>
-                                            <span class="crypto-wallet-addr"
-                                                >nano_1qfmbi1b9tzocx9socbffy7z6te6r7z75byc7ofpfpqjpbfb1i3eaqe3etjz</span
-                                            >
-                                        </span>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-copy crypto-wallet-copy-icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                                    </button>
-                                </div>
-                            </details>
+                            <div class="donate-history" id="donate-history" hidden></div>
                         </div>
                     </div>
                 </div>
