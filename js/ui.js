@@ -2529,9 +2529,9 @@ export class UIRenderer {
     }
 
     setupCryptoCopy() {
-        const list = document.getElementById('donate-crypto-list');
-        if (!list || list.dataset.copyBound === 'true') return;
-        list.dataset.copyBound = 'true';
+        const page = document.getElementById('page-donate');
+        if (!page || page.dataset.copyBound === 'true') return;
+        page.dataset.copyBound = 'true';
 
         const actions = document.getElementById('donate-actions');
         const revealBtn = document.getElementById('donate-crypto-btn');
@@ -2562,7 +2562,6 @@ export class UIRenderer {
                 showNotification('Failed to copy address');
             }
         };
-        list.addEventListener('click', onCopy);
         document.getElementById('donate-card-list')?.addEventListener('click', onCopy);
     }
 

@@ -12650,60 +12650,16 @@ body.sidebar-collapsed #sidebar-nav-donate a {
     border-color: var(--primary);
 }
 
-.donate-amount-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.donate-amount-wrap input {
-    padding-right: 9rem;
-    font-variant-numeric: tabular-nums;
-}
-
-.donate-amount-wrap input.invalid {
-    border-color: #ef4444;
-}
-
-.donate-amount-unit,
-.donate-amount-usd {
-    position: absolute;
-    right: 0.8rem;
-    font-weight: 600;
-    color: var(--muted-foreground);
-    pointer-events: none;
-}
-
-.donate-amount-usd {
-    right: 4.6rem;
-    font-weight: 400;
-    font-size: 0.8rem;
-}
-
 .donate-min {
-    font-weight: 400;
-    font-size: 0.8rem;
+    margin: -0.25rem 0 0;
+    font-size: 0.85rem;
     color: var(--muted-foreground);
+    text-align: left;
 }
 
-.donate-min.warn {
-    color: #ef4444;
-}
-
-.donate-min-use {
-    padding: 0.05rem 0.4rem;
-    border: 1px solid var(--border);
-    border-radius: 0.4rem;
-    background: var(--secondary);
+.donate-min b {
     color: var(--foreground);
-    font: inherit;
-    font-weight: 600;
     font-variant-numeric: tabular-nums;
-    cursor: pointer;
-}
-
-.donate-min-use:hover {
-    border-color: var(--primary);
 }
 
 .donate-form-error {
@@ -12811,17 +12767,121 @@ body.sidebar-collapsed #sidebar-nav-donate a {
     text-decoration: none;
 }
 
-.donate-direct {
+.donate-steps {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0.25rem 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+}
+
+.donate-steps li {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    text-align: center;
+}
+
+.donate-step-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+}
+
+.donate-steps li.done {
+    color: var(--foreground);
+}
+
+.donate-steps li.done .donate-step-dot {
+    background: #22c55e;
+    border-color: #22c55e;
+}
+
+.donate-steps li.active {
+    color: var(--foreground);
+    font-weight: 600;
+}
+
+.donate-steps li.active .donate-step-dot {
+    border-color: var(--foreground);
+    animation: donate-pulse 1.4s ease-in-out infinite;
+}
+
+.donate-history {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
     margin-top: 2rem;
     text-align: left;
 }
 
-.donate-direct summary {
-    cursor: pointer;
+.donate-history[hidden] {
+    display: none;
+}
+
+.donate-history h4 {
+    margin-bottom: 0.25rem;
     font-size: 0.85rem;
+    font-weight: 600;
     color: var(--muted-foreground);
-    margin-bottom: 1rem;
-    text-align: center;
+}
+
+.donate-history-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.6rem 0.875rem;
+    background: rgb(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    color: var(--foreground);
+    font: inherit;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.donate-history-row:hover {
+    background: var(--secondary);
+}
+
+.donate-history-main {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.donate-history-when {
+    flex: 1;
+    color: var(--muted-foreground);
+}
+
+.donate-pill {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.donate-pill.done {
+    border-color: #22c55e;
+    color: #22c55e;
+}
+
+.donate-pill.progress {
+    border-color: #eab308;
+    color: #eab308;
+}
+
+.donate-pill.dead {
+    color: var(--muted-foreground);
 }
 
 /* creator of CSS gotta be a nazi icl css can SUCK MY ASS */
