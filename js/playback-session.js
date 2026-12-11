@@ -5,6 +5,7 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAGmew3RJQYpSCpQZ';
 const SESSION_ENDPOINT = 'https://apiv2.monochrome.st/session';
 const PROTECTED_HOSTS = new Set([
     'apiv2.monochrome.st',
+    'apiv2n2.monochrome.st',
     'search-api.monochrome.st',
     'tracks.monochrome.st',
     'senl.monochrome.st',

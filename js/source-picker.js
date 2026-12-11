@@ -53,7 +53,8 @@ export async function pickStream(id, quality, { track = null, exclude = [] } = {
         throw err;
     }
     const pick = await res.json();
-    const sourceUrl = `${API_ROOT}${pick.url}`;
+    const base = /^https:\/\/[a-z0-9-]+\.monochrome\.st$/.test(pick.host || '') ? pick.host : API_ROOT;
+    const sourceUrl = `${base}${pick.url}`;
     const format = CODEC[pick.format] || {};
     const lossless = pick.lossless ?? qualityParam(quality) === 'lossless';
     return {
