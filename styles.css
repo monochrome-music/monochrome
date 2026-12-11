@@ -12487,6 +12487,343 @@ img.cd {
     border: 0.125vw solid #ccc;
 }
 
+.donate-goal-card {
+    background: rgb(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    text-align: left;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(8px);
+}
+
+.donate-goal-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.donate-goal-card-label {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--foreground);
+}
+
+.donate-goal-card-percent {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.donate-goal-track {
+    width: 100%;
+    height: 8px;
+    background: var(--muted);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+}
+
+.donate-goal-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 999px;
+}
+
+.donate-goal-card-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+}
+
+.sidebar-donate-goal {
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+    padding: 0 var(--nav-pad-x) 0.55rem calc(var(--nav-pad-x) + var(--nav-icon) + var(--nav-gap));
+}
+
+.sidebar-donate-goal-track {
+    flex: 1;
+    max-width: 72px;
+    height: 3px;
+    background: rgb(128, 128, 128, 0.3);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.sidebar-donate-goal-fill {
+    width: 0%;
+    height: 100%;
+    background: currentcolor;
+    border-radius: 99px;
+}
+
+body.sidebar-collapsed .sidebar-donate-goal {
+    display: none;
+}
+
+body.sidebar-collapsed #sidebar-nav-donate a {
+    padding-bottom: 0.6rem;
+}
+
+.donate-goal-card-footer #donate-goal-raised {
+    color: var(--foreground);
+    font-weight: 600;
+}
+
+.donate-supporters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+    margin-top: 0.85rem;
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+}
+
+.donate-supporters[hidden] {
+    display: none;
+}
+
+.donate-supporter {
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--secondary);
+    color: var(--foreground);
+}
+
+.donate-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: left;
+}
+
+.donate-form[hidden],
+.donate-pay[hidden] {
+    display: none;
+}
+
+.donate-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.donate-field em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--muted-foreground);
+}
+
+.donate-field select,
+.donate-field input,
+.donate-field textarea {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    background: var(--input, var(--secondary));
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    color: var(--foreground);
+    font: inherit;
+    font-weight: 400;
+    resize: vertical;
+}
+
+.donate-field select:focus,
+.donate-field input:focus,
+.donate-field textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.donate-amount-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.donate-amount-wrap input {
+    padding-right: 9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.donate-amount-wrap input.invalid {
+    border-color: #ef4444;
+}
+
+.donate-amount-unit,
+.donate-amount-usd {
+    position: absolute;
+    right: 0.8rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    pointer-events: none;
+}
+
+.donate-amount-usd {
+    right: 4.6rem;
+    font-weight: 400;
+    font-size: 0.8rem;
+}
+
+.donate-min {
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+}
+
+.donate-min.warn {
+    color: #ef4444;
+}
+
+.donate-min-use {
+    padding: 0.05rem 0.4rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    background: var(--secondary);
+    color: var(--foreground);
+    font: inherit;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.donate-min-use:hover {
+    border-color: var(--primary);
+}
+
+.donate-form-error {
+    min-height: 1em;
+    margin: -0.25rem 0;
+    font-size: 0.85rem;
+    color: #ef4444;
+}
+
+.donate-form-error:empty {
+    display: none;
+}
+
+.donate-pay {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    text-align: left;
+}
+
+.donate-pay-status {
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+    font-weight: 600;
+    text-align: center;
+}
+
+.donate-pay-status.waiting,
+.donate-pay-status.progress {
+    animation: donate-pulse 2s ease-in-out infinite;
+}
+
+.donate-pay-status.done {
+    border-color: #22c55e;
+    background: rgb(34, 197, 94, 0.12);
+    color: #22c55e;
+}
+
+.donate-pay-status.dead {
+    color: var(--muted-foreground);
+}
+
+@keyframes donate-pulse {
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.donate-pay-hint,
+.donate-pay-expiry {
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+    line-height: 1.5;
+}
+
+.donate-pay-hint b {
+    color: var(--foreground);
+}
+
+.donate-pay-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 0.75rem;
+    width: 100%;
+    padding: 0.65rem 0.875rem;
+    background: rgb(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    color: var(--foreground);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.donate-pay-row:hover {
+    background: var(--secondary);
+    border-color: var(--primary);
+}
+
+.donate-pay-row-label {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+}
+
+.donate-pay-row-value {
+    grid-column: 1;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.85rem;
+    word-break: break-all;
+}
+
+.donate-pay-row-copy {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+}
+
+.donate-pay-wallet,
+.donate-pay-new {
+    text-align: center;
+    text-decoration: none;
+}
+
+.donate-direct {
+    margin-top: 2rem;
+    text-align: left;
+}
+
+.donate-direct summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
 /* creator of CSS gotta be a nazi icl css can SUCK MY ASS */
 
 .donate-page-wrapper {
@@ -12732,6 +13069,7 @@ img.cd {
     background-color: transparent !important;
     color: inherit;
     border-radius: 0;
+    padding-bottom: 0.15rem;
 }
 
 #sidebar-nav-donate a:hover {

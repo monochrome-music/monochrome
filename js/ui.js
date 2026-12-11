@@ -38,6 +38,7 @@ import { getVibrantColorFromImage } from './vibrant-color.js';
 import { syncManager } from './accounts/pocketbase.js';
 import { authManager } from './accounts/auth.js';
 import { AUTH_BASE_URL } from './accounts/config.js';
+import { loadDonateGoal, openCryptoDonate, setupDonatePage } from './donations.js';
 import { areListeningPartiesDisabled, partyManager } from './listening-party.js';
 import { Visualizer } from './visualizer.js';
 import { audioContextManager } from './audio-context.js';
@@ -210,6 +211,8 @@ export class UIRenderer {
                 await this.renderHomeEditorsPicks(true, 'home-editors-picks');
             }
         });
+
+        void loadDonateGoal();
     }
 
     static async initialize(api, player) {
@@ -2522,6 +2525,7 @@ export class UIRenderer {
         if (pageId === 'donate' || pageId === 'donate-card') {
             this.setupCryptoCopy();
         }
+        if (pageId === 'donate') setupDonatePage();
     }
 
     setupCryptoCopy() {
@@ -2533,10 +2537,7 @@ export class UIRenderer {
         const revealBtn = document.getElementById('donate-crypto-btn');
         const section = document.getElementById('donate-crypto-section');
         if (revealBtn && actions && section) {
-            revealBtn.addEventListener('click', () => {
-                actions.hidden = true;
-                section.hidden = false;
-            });
+            revealBtn.addEventListener('click', openCryptoDonate);
         }
 
         const cardPage = document.getElementById('page-donate-card');
