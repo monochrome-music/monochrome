@@ -220,6 +220,20 @@ describe('tracks-api module', () => {
             expect(score).toBeGreaterThanOrEqual(150);
         });
 
+        it('rejects a live recording for a studio track', () => {
+            const target = { title: 'Forever Young', artist: { name: 'Alphaville' }, duration: 227 };
+            const live = { title: 'Forever Young (Live)', artistNames: ['Alphaville'], duration: 343933 };
+            const untagged = { title: 'Forever Young', artistNames: ['Alphaville'], duration: 343933 };
+            const studio = { title: 'Forever Young', artistNames: ['Alphaville'], duration: 226706 };
+            expect(scoreTrackCandidate(live, target)).toBe(0);
+            expect(scoreTrackCandidate(untagged, target)).toBe(0);
+            expect(scoreTrackCandidate(studio, target)).toBeGreaterThanOrEqual(150);
+            expect(scoreTrackCandidate({ ...live, duration: 227000 }, target)).toBe(0);
+            expect(
+                scoreTrackCandidate(live, { ...target, title: 'Forever Young (Live)', duration: 344 })
+            ).toBeGreaterThanOrEqual(150);
+        });
+
         it('gives low score on completely mismatched tracks', () => {
             const target = { title: 'Bohemian Rhapsody', artist: { name: 'Queen' }, duration: 354 };
             const candidate = { title: 'Karma Police', artistNames: ['Radiohead'], duration: 264000 };
