@@ -43,11 +43,24 @@ export async function loadDonateGoal() {
         set('sidebar-donate-goal-text', (el) => (el.textContent = `${pct.toFixed(0)}%`));
         set('sidebar-donate-goal-progress', (el) => (el.style.width = `${pct}%`));
         set('donate-supporters', (el) => {
-            const names = [...new Set((g.supporters || []).map((s) => s.name))];
-            el.hidden = !names.length;
-            el.innerHTML = names.length
-                ? `<span class="donate-supporters-label">Thanks to</span> ${names
-                      .map((n) => `<span class="donate-supporter">${escapeHtml(n)}</span>`)
+            const seen = new Set();
+            const people = (g.supporters || []).filter((s) => {
+                const key = s.id || s.name;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+            el.hidden = !people.length;
+            el.innerHTML = people.length
+                ? `<span class="donate-supporters-label">Thanks to</span> ${people
+                      .map(
+                          (p) =>
+                              `<span class="donate-supporter">${
+                                  p.avatar
+                                      ? `<img class="donate-supporter-avatar" src="${escapeHtml(p.avatar)}" alt="" loading="lazy" />`
+                                      : ''
+                              }${escapeHtml(p.name)}</span>`
+                      )
                       .join('')}`
                 : '';
         });
@@ -305,7 +318,6 @@ async function submit(e) {
 }
 
 export function openCryptoDonate() {
-    $('donate-actions').hidden = true;
     $('donate-crypto-section').hidden = false;
     void loadCoins();
     void loadHistory();
