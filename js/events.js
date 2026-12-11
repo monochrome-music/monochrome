@@ -1034,7 +1034,9 @@ function initializeSmoothSliders(player) {
     const seekTooltip = document.getElementById('seek-tooltip');
 
     const placeTooltip = (position, duration) => {
-        if (!seekTooltip || !(duration > 0)) return;
+        const known = Number.isFinite(duration) && duration > 0;
+        progressBar.classList.toggle('no-time', !known);
+        if (!seekTooltip || !known) return;
         const width = progressBar.getBoundingClientRect().width;
         const half = seekTooltip.offsetWidth / 2;
         seekTooltip.textContent = formatTime(position * duration);

@@ -4271,6 +4271,11 @@ input:checked + .slider::before {
     z-index: 2;
 }
 
+.progress-bar.no-time .seek-tooltip,
+.seek-tooltip:empty {
+    display: none;
+}
+
 .progress-bar:hover .seek-tooltip,
 .progress-bar.is-scrubbing .seek-tooltip {
     opacity: 1;
@@ -4288,8 +4293,7 @@ input:checked + .slider::before {
     border-radius: inherit;
     transition:
         width 0.25s linear,
-        background-color 0.25s ease,
-        box-shadow 0.3s ease;
+        background-color 0.25s ease;
     position: relative;
     pointer-events: none;
 }
@@ -4300,10 +4304,7 @@ input:checked + .slider::before {
 }
 
 .progress-bar.is-scrubbing .progress-fill {
-    transition:
-        background-color 0.25s ease,
-        box-shadow 0.3s ease;
-    box-shadow: 0 0 16px color-mix(in srgb, var(--highlight) 55%, transparent);
+    transition: background-color 0.25s ease;
 }
 
 .progress-container:has(.progress-bar.is-scrubbing) #current-time {
