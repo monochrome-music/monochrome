@@ -149,6 +149,41 @@ async function readAuthResponse(response) {
         return text;
     }
 }
+function showDesktopSignIn(code, { reopen, cancel }) {
+    const overlay = document.createElement('div');
+    overlay.style.cssText =
+        'position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)';
+    const card = document.createElement('div');
+    card.style.cssText =
+        'max-width:340px;padding:28px;border-radius:16px;background:var(--card,#111);color:var(--foreground,#fff);border:1px solid var(--border,#333);text-align:center;font-family:inherit';
+    const title = document.createElement('h3');
+    title.textContent = 'Continue in your browser';
+    title.style.cssText = 'margin:0 0 8px;font-size:18px';
+    const hint = document.createElement('p');
+    hint.textContent = 'Finish signing in on the page that opened. Check that it shows this code:';
+    hint.style.cssText = 'margin:0;color:var(--muted-foreground,#aaa);font-size:14px';
+    const codeEl = document.createElement('div');
+    codeEl.textContent = code;
+    codeEl.style.cssText = 'margin:18px 0;font:600 26px ui-monospace,monospace;letter-spacing:4px';
+    const actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:8px;justify-content:center';
+    const again = document.createElement('button');
+    again.type = 'button';
+    again.className = 'btn-secondary';
+    again.textContent = 'Open again';
+    again.onclick = reopen;
+    const stop = document.createElement('button');
+    stop.type = 'button';
+    stop.className = 'btn-secondary';
+    stop.textContent = 'Cancel';
+    stop.onclick = cancel;
+    actions.append(again, stop);
+    card.append(title, hint, codeEl, actions);
+    overlay.append(card);
+    document.body.append(overlay);
+    return overlay;
+}
+
 async function openNativeOAuthUrl(url) {
     const Browser = await getBrowserPlugin();
     if (Browser?.open) {
@@ -298,12 +333,74 @@ export class AuthManager {
         }
     }
 
+    async _signInDesktop(provider, invoke) {
+        this._desktopSignIn?.cancel();
+        const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        const handoff = Array.from(crypto.getRandomValues(new Uint8Array(40)), (b) => alphabet[b % 36]).join('');
+        const code = `${handoff.slice(0, 3)}-${handoff.slice(3, 6)}`.toUpperCase();
+        const url = `${AUTH_BASE_URL}/api/desktop/login?provider=${encodeURIComponent(provider)}&h=${handoff}`;
+
+        let cancelled = false;
+        const overlay = showDesktopSignIn(code, {
+            reopen: () => invoke('open_external', { url }).catch(() => {}),
+            cancel: () => session.cancel(),
+        });
+        const session = {
+            cancel: () => {
+                cancelled = true;
+                overlay.remove();
+                if (this._desktopSignIn === session) this._desktopSignIn = null;
+            },
+        };
+        this._desktopSignIn = session;
+
+        try {
+            await invoke('open_external', { url });
+            const deadline = Date.now() + 10 * 60 * 1000;
+            while (!cancelled && Date.now() < deadline) {
+                await new Promise((r) => setTimeout(r, 1500));
+                if (cancelled) return;
+                let res;
+                try {
+                    res = await fetch(`${AUTH_BASE_URL}/api/desktop/poll?h=${handoff}`, { cache: 'no-store' });
+                } catch {
+                    continue;
+                }
+                if (res.status === 202) continue;
+                const data = await res.json().catch(() => null);
+                if (!res.ok || !data) continue;
+                session.cancel();
+                const params = new URLSearchParams();
+                for (const key of ['secret', 'userId', 'error', 'error_description']) {
+                    if (data[key]) params.set(key, data[key]);
+                }
+                const ok = params.has('secret') && !params.has('error');
+                this.applyOAuthParams(params);
+                if (ok) window.location.reload();
+                else await this.refreshAuthState();
+                return;
+            }
+            if (!cancelled) {
+                session.cancel();
+                alert('Login timed out. Please try again.');
+            }
+        } catch (error) {
+            session.cancel();
+            throw error;
+        }
+    }
+
     async _signInSocial(provider) {
         try {
             const invoke = tauriInvoke();
             const isNative = isCapacitorNative() || !!invoke;
             const callbackURL = isNative ? getNativeOAuthCallbackURL() : window.location.origin + '/index.html';
             const errorCallbackURL = callbackURL;
+
+            if (invoke) {
+                await this._signInDesktop(provider, invoke);
+                return;
+            }
 
             if (isNative) {
                 const res = await fetch(`${AUTH_BASE_URL}/api/auth/sign-in/social`, {
@@ -314,11 +411,6 @@ export class AuthManager {
                 });
                 const data = await readAuthResponse(res);
                 const oauthUrl = findOAuthUrl(data, res);
-                if (oauthUrl && invoke) {
-                    const result = await invoke('oauth_open', { url: oauthUrl });
-                    if (result) await this.handleNativeOAuthCallback(result);
-                    return;
-                }
                 if (oauthUrl) {
                     await openNativeOAuthUrl(oauthUrl);
                     return;
