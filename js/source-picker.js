@@ -1,4 +1,4 @@
-import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
+import { clearPlaybackSession, ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 import { sourceLockSettings } from './storage.js';
 
 export const API_ROOT = 'https://apiv2.monochrome.st';
@@ -78,24 +78,40 @@ export async function fetchListen(id, quality, { track = null, signal, from = 0,
     await ensurePlaybackSession();
     let last = null;
     let waits = 0;
+    let renewed = false;
     for (let attempt = from; attempt < from + 4; attempt++) {
+        if (attempt > from && last) await sleep(Math.min(4000, 750 * (attempt - from)), signal);
         const info = listenStream(id, quality, { track, attempt });
-        const timeout = timeoutMs ? AbortSignal.timeout(timeoutMs) : null;
-        const attemptSignal = timeout ? (signal ? AbortSignal.any([signal, timeout]) : timeout) : signal;
+        const timer = timeoutMs ? new AbortController() : null;
+        const timeoutId = timer
+            ? setTimeout(() => timer.abort(new DOMException('Timed out', 'TimeoutError')), timeoutMs)
+            : 0;
+        const attemptSignal = timer ? (signal ? AbortSignal.any([signal, timer.signal]) : timer.signal) : signal;
         try {
             const res = await fetch(info.url, { cache: 'no-store', signal: attemptSignal });
+            clearTimeout(timeoutId);
             if (res.ok) return { response: res, info: { ...info, source: res.headers.get('X-Source') || null } };
             if (res.status === 404) break;
             if (res.status === 429 && waits < RATE_LIMIT_WAITS) {
                 waits += 1;
+                last = null;
                 await sleep(retryAfterMs(res), signal);
+                attempt -= 1;
+                continue;
+            }
+            if (res.status === 401 && !renewed) {
+                renewed = true;
+                if (withPlaybackSession(info.url) === info.url) clearPlaybackSession();
+                await ensurePlaybackSession();
+                last = null;
                 attempt -= 1;
                 continue;
             }
             last = new Error(`Fetch failed: ${res.status}`);
         } catch (err) {
+            clearTimeout(timeoutId);
             if (signal?.aborted) throw err;
-            if (err?.name === 'AbortError' && !timeout?.aborted) throw err;
+            if (err?.name === 'AbortError' && !timer?.signal.aborted) throw err;
             last = err;
         }
     }
