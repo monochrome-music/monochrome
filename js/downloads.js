@@ -366,7 +366,14 @@ async function downloadTrackBlob(track, quality, api, signal = null, onProgress 
     return { blob, extension };
 }
 
-const BULK_CONCURRENCY = 3;
+const BULK_CONCURRENCY = 6;
+const SPEED_WINDOW_MS = 3000;
+const bulkSpeeds = new WeakMap();
+
+function formatSpeed(bytesPerSec) {
+    if (bytesPerSec >= 1024 ** 2) return `${(bytesPerSec / 1024 ** 2).toFixed(1)} MB/s`;
+    return `${Math.max(0, Math.round(bytesPerSec / 1024))} KB/s`;
+}
 
 function recordTrackFailure(stats, track, err) {
     stats.failed += 1;
@@ -381,12 +388,25 @@ export async function* downloadTracksInOrder(tracks, { api, quality, signal, not
     let running = 0;
     let consumed = 0;
     let finished = 0;
+    let bytes = 0;
+    const received = new Map();
+    const samples = [];
+
+    const speed = () => {
+        const now = performance.now();
+        samples.push([now, bytes]);
+        while (samples.length > 2 && now - samples[0][0] > SPEED_WINDOW_MS) samples.shift();
+        const [t0, b0] = samples[0];
+        return now - t0 > 250 ? ((bytes - b0) * 1000) / (now - t0) : 0;
+    };
 
     const report = () => {
         let partial = 0;
         for (const f of fractions.values()) partial += f;
+        bulkSpeeds.set(notification, running ? speed() : 0);
         onProgress?.(finished + partial);
     };
+    const ticker = setInterval(report, 1000);
 
     const run = (i) => {
         const track = tracks[i];
@@ -394,6 +414,11 @@ export async function* downloadTracksInOrder(tracks, { api, quality, signal, not
         fractions.set(i, 0);
         running += 1;
         return downloadTrackBlob(track, quality, api, signal, (p) => {
+            if (p instanceof DownloadProgress && typeof p.receivedBytes === 'number') {
+                const prev = received.get(i) || 0;
+                if (p.receivedBytes > prev) bytes += p.receivedBytes - prev;
+                received.set(i, p.receivedBytes);
+            }
             const fraction = trackProgressFraction(p, fractions.get(i));
             fractions.set(i, fraction);
             setTrackProgressRow(row, fraction, p);
@@ -407,6 +432,7 @@ export async function* downloadTracksInOrder(tracks, { api, quality, signal, not
                 running -= 1;
                 finished += 1;
                 fractions.delete(i);
+                received.delete(i);
                 row.remove();
                 report();
                 pump();
@@ -437,6 +463,8 @@ export async function* downloadTracksInOrder(tracks, { api, quality, signal, not
             yield { index: i, track: tracks[i], ...result };
         }
     } finally {
+        clearInterval(ticker);
+        bulkSpeeds.delete(notification);
         notification.querySelectorAll('.download-track').forEach((row) => row.remove());
     }
 }
@@ -1093,7 +1121,8 @@ function updateBulkDownloadProgress(notifEl, current, total, failed = 0, unit = 
     const percent = total > 0 ? Math.min(100, (current / total) * 100) : 0;
     progressFill.style.width = `${percent}%`;
     progressFill.style.background = 'var(--highlight)';
-    statusEl.textContent = `${Math.min(total, Math.floor(current))}/${total} ${unit}${failed ? ` · ${failed} failed` : ''}`;
+    const rate = bulkSpeeds.get(notifEl);
+    statusEl.textContent = `${Math.min(total, Math.floor(current))}/${total} ${unit}${failed ? ` · ${failed} failed` : ''}${rate ? ` · ${formatSpeed(rate)}` : ''}`;
     statusEl.style.color = failed ? '#f59e0b' : '';
 }
 

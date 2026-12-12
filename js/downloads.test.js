@@ -24,7 +24,7 @@ const notification = () => {
 
 describe('downloadTracksInOrder', () => {
     it('downloads in parallel but yields in track order', async () => {
-        const delays = [60, 10, 30, 5, 20];
+        const delays = [60, 10, 30, 5, 20, 15, 25, 8, 40];
         const api = fakeApi(delays);
         const tracks = delays.map((_, id) => ({ id, title: `t${id}` }));
         const el = notification();
@@ -38,7 +38,7 @@ describe('downloadTracksInOrder', () => {
             seen.push([r.index, r.ok]);
         }
         expect(seen).toEqual(delays.map((_, i) => [i, true]));
-        expect(api.state.peak).toBe(3);
+        expect(api.state.peak).toBe(6);
         expect(el.querySelectorAll('.download-track').length).toBe(0);
     });
 
