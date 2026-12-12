@@ -5,6 +5,8 @@ const STORE = 'cover-heal-v1';
 const MISS_TTL = 6 * 3600 * 1000;
 const MAX_ENTRIES = 3000;
 const COVER_CLASS = /cover|card-image|artwork/i;
+const RETRY_DELAYS = [1000, 4000];
+const WAKE_GAP_MS = 20000;
 
 export const COVER_PLACEHOLDER = '/images/cover-placeholder.svg';
 
@@ -148,8 +150,10 @@ export function coverQueryAttr(item) {
     return q ? ` data-cover-q="${q.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}"` : '';
 }
 
-function placeholder(img) {
+function placeholder(img, original) {
     delete img.dataset.coverStage;
+    delete img.dataset.coverRetry;
+    if (original && !original.endsWith(COVER_PLACEHOLDER)) img.dataset.coverSrc = original;
     img.removeAttribute('srcset');
     img.classList.add('cover-missing');
     img.src = COVER_PLACEHOLDER;
@@ -169,11 +173,28 @@ function onCoverError(e) {
     if (!src || src.endsWith(COVER_PLACEHOLDER)) return;
     img.onerror = null;
     const stage = img.dataset.coverStage || '';
+    const original = img.dataset.coverSrc || src;
+    if (stage === 'wake') {
+        placeholder(img, original);
+        return;
+    }
     if (!stage && img.hasAttribute('crossorigin') && !src.startsWith('blob:')) {
         img.dataset.coverStage = 'cors';
         img.removeAttribute('crossorigin');
         img.removeAttribute('srcset');
         img.src = src;
+        return;
+    }
+    const tries = Number(img.dataset.coverRetry || 0);
+    if ((!stage || stage === 'cors' || stage === 'retry') && tries < RETRY_DELAYS.length && /^https?:/.test(src)) {
+        img.dataset.coverStage = 'retry';
+        img.dataset.coverRetry = String(tries + 1);
+        img.dataset.coverSrc = original;
+        setTimeout(() => {
+            if (img.getAttribute('src') !== src || !img.isConnected) return;
+            img.removeAttribute('src');
+            img.src = src;
+        }, RETRY_DELAYS[tries]);
         return;
     }
     const query = img.dataset.coverQ || img.closest('[data-cover-q]')?.dataset.coverQ;
@@ -185,11 +206,24 @@ function onCoverError(e) {
             if (url && url !== src) {
                 img.src = url;
                 img.dispatchEvent(new CustomEvent('cover-healed', { bubbles: true, detail: { url } }));
-            } else placeholder(img);
+            } else placeholder(img, original);
         });
         return;
     }
-    placeholder(img);
+    placeholder(img, original);
+}
+
+let lastWake = 0;
+function retryMissing() {
+    if (document.visibilityState === 'hidden' || !navigator.onLine) return;
+    const now = Date.now();
+    if (now - lastWake < WAKE_GAP_MS) return;
+    lastWake = now;
+    for (const img of document.querySelectorAll('img.cover-missing[data-cover-src]')) {
+        if (!img.isConnected) continue;
+        img.dataset.coverStage = 'wake';
+        img.src = img.dataset.coverSrc;
+    }
 }
 
 let installed = false;
@@ -205,6 +239,8 @@ export function installCoverRecovery() {
             const src = img.getAttribute('src') || '';
             if (!src.endsWith(COVER_PLACEHOLDER)) {
                 if (img.dataset.coverStage) delete img.dataset.coverStage;
+                delete img.dataset.coverRetry;
+                delete img.dataset.coverSrc;
                 img.classList.remove('cover-missing');
                 return;
             }
@@ -220,4 +256,7 @@ export function installCoverRecovery() {
         },
         true
     );
+    window.addEventListener('online', retryMissing);
+    window.addEventListener('pageshow', retryMissing);
+    document.addEventListener('visibilitychange', retryMissing);
 }
