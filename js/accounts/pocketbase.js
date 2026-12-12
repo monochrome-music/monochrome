@@ -1,6 +1,7 @@
 //js/accounts/pocketbase.js
 import PocketBase from 'pocketbase';
 import { db } from '../db.js';
+import { toSeconds } from '../duration.js';
 import { authManager } from './auth.js';
 import { authApi, dataApi } from './authApi.js';
 
@@ -276,7 +277,7 @@ const syncManager = {
             return {
                 ...base,
                 title: item.title || null,
-                duration: item.duration || null,
+                duration: toSeconds(item.duration) || null,
                 explicit: item.explicit || false,
                 artist: item.artist || (item.artists && item.artists.length > 0 ? item.artists[0] : null) || null,
                 artists: item.artists?.map((a) => ({ id: a.id, name: a.name || null })) || [],
@@ -309,7 +310,7 @@ const syncManager = {
                 ...base,
                 type: 'video',
                 title: item.title || null,
-                duration: item.duration || null,
+                duration: toSeconds(item.duration) || null,
                 image: item.image || item.cover || null,
                 artist: item.artist || (item.artists && item.artists.length > 0 ? item.artists[0] : null) || null,
                 artists: item.artists?.map((a) => ({ id: a.id, name: a.name || null })) || [],
@@ -452,6 +453,7 @@ const syncManager = {
                 ...(track.metadata || {}),
                 id: track.item_id,
                 type: track.item_type,
+                duration: toSeconds(track.metadata?.duration) || null,
             }));
             const finalCover = record.cover_url || '';
             let images = [];

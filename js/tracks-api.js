@@ -1053,49 +1053,36 @@ export class TracksStreamerAPI {
             }
         }
 
+        const match = await this.findTrackMatch(inputTrack);
+        const resolvedTrackId = match ? match.tracksTrackId || match.trackId : null;
+        this.resolutionCache.set(resKey, resolvedTrackId);
+        if (!resolvedTrackId) return null;
+        if (inputTrack) inputTrack.tracksTrackId = resolvedTrackId;
+        return this.getStreamUrl(resolvedTrackId, quality, { track: inputTrack || match });
+    }
+
+    async findTrackMatch(inputTrack) {
         const title = inputTrack?.title;
         const artist =
             inputTrack?.artist?.name ||
             inputTrack?.artists?.[0]?.name ||
             (typeof inputTrack?.artist === 'string' ? inputTrack.artist : '');
-
         if (!title) return null;
-
         const searchQuery = `${artist} ${title}`.trim();
-        if (!searchQuery) return null;
-
         try {
             const searchResult = await this.searchTracks(searchQuery, { limit: 6 });
-            const candidates = searchResult.items || [];
-            if (candidates.length === 0) {
-                this.resolutionCache.set(resKey, null);
-                return null;
-            }
-
             let bestCandidate = null;
             let bestScore = 0;
-
-            for (const candidate of candidates) {
+            for (const candidate of searchResult.items || []) {
                 const score = scoreTrackCandidate(candidate, inputTrack);
                 if (score > bestScore) {
                     bestScore = score;
                     bestCandidate = candidate;
                 }
             }
-
-            if (bestCandidate && bestScore >= 85) {
-                const resolvedTrackId = bestCandidate.tracksTrackId || bestCandidate.trackId;
-                this.resolutionCache.set(resKey, resolvedTrackId);
-                if (inputTrack) {
-                    inputTrack.tracksTrackId = resolvedTrackId;
-                }
-                return this.getStreamUrl(resolvedTrackId, quality, { track: inputTrack || bestCandidate });
-            }
-
-            this.resolutionCache.set(resKey, null);
-            return null;
+            return bestCandidate && bestScore >= 85 ? bestCandidate : null;
         } catch (error) {
-            console.warn('[TracksStreamerAPI] Failed to resolve track stream:', error);
+            console.warn('[TracksStreamerAPI] Failed to resolve track:', error);
             return null;
         }
     }

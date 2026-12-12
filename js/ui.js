@@ -2,7 +2,17 @@
 import { COVER_PLACEHOLDER, coverQuery, coverQueryAttr, knownCover } from './covers.js';
 import { showNotification } from './downloads.js';
 import { removeModal, createModal } from './modal.js';
-import { offlineSupported, offlineTracks, offlineUsage, removeOffline, initOffline, formatBytes } from './offline.js';
+import {
+    offlineSupported,
+    offlineTracks,
+    offlineUsage,
+    removeOffline,
+    initOffline,
+    formatBytes,
+    isOffline,
+    isCollectionOffline,
+    collectionKey,
+} from './offline.js';
 import { renderSocialLinksHTML } from './social-links.js';
 import {
     formatTime,
@@ -18,6 +28,7 @@ import {
     formatDuration,
     escapeHtml,
     getShareUrl,
+    copyText,
 } from './utils.js';
 import { openLyricsPanel, renderLyricsInFullscreen, clearFullscreenLyricsSync } from './lyrics.js';
 import {
@@ -87,7 +98,7 @@ import {
     SVG_MINUS,
     SVG_SQUARE_PEN,
     SVG_SHARE,
-    SVG_UPLOAD,
+    SVG_FILE_EXPORT,
     SVG_SHUFFLE,
     SVG_VIDEO,
     SVG_LEFT_ARROW,
@@ -95,6 +106,7 @@ import {
     SVG_CLOCK,
     SVG_SEARCH,
     SVG_CHECKBOX,
+    SVG_DOWNLOADED,
 } from './icons.js';
 
 const setFullscreenUIToggleIcon = (button, visualizerOnlyMode) => {
@@ -434,6 +446,35 @@ export class UIRenderer {
         }
     }
 
+    updatePlaylistDownloadButton() {
+        if (!offlineSupported) return;
+        const btn = document.getElementById('download-playlist-btn');
+        const [, page, id] = window.location.pathname.split('/');
+        if (!btn || btn.disabled || !id || (page !== 'playlist' && page !== 'userplaylist')) return;
+        const type = page === 'userplaylist' ? 'user-playlist' : 'playlist';
+        const done = isCollectionOffline(collectionKey(type, { id }));
+        btn.classList.toggle('is-offline', done);
+        btn.innerHTML = done
+            ? `${SVG_DOWNLOADED(20)}<span>Downloaded</span>`
+            : `${SVG_DOWNLOAD(20)}<span>Download</span>`;
+    }
+
+    createOfflineBadge() {
+        return `<span class="offline-badge" title="Downloaded">${SVG_DOWNLOADED(14)}</span>`;
+    }
+
+    syncOfflineBadges(root = document) {
+        if (!offlineSupported) return;
+        root.querySelectorAll('.track-item[data-track-id]').forEach((row) => {
+            const title = row.querySelector('.track-item-details .title');
+            if (!title) return;
+            const has = isOffline(row.dataset.trackId);
+            const badge = title.querySelector('.offline-badge');
+            if (has && !badge) title.insertAdjacentHTML('beforeend', this.createOfflineBadge());
+            else if (!has && badge) badge.remove();
+        });
+    }
+
     createTrackItemHTML(
         track,
         index,
@@ -493,6 +534,7 @@ export class UIRenderer {
         const trackNumberHTML = `<div class="track-number">${showCover ? trackImageHTML : displayIndex}</div>`;
         const checkboxHTML = `<div class="track-checkbox" data-action="toggle-select">${SVG_CHECKBOX(18)}</div>`;
         const explicitBadge = hasExplicitContent(track) ? this.createExplicitBadge() : '';
+        const offlineBadge = offlineSupported && isOffline(track) ? this.createOfflineBadge() : '';
         const qualityBadge = createQualityBadgeHTML(track);
         const trackTitle = getTrackTitle(track);
         const isCurrentTrack = this.player?.currentTrack?.id === track.id;
@@ -557,6 +599,7 @@ export class UIRenderer {
                             ${escapeHtml(trackTitle)}
                             ${explicitBadge}
                             ${qualityBadge}
+                            ${offlineBadge}
                         </div>
                         <div class="artist">${getTrackArtistsHTML(track)}${yearDisplay}</div>
                         ${lyricSnippetHTML}
@@ -769,7 +812,7 @@ export class UIRenderer {
                     ${SVG_SQUARE_PEN(20)}
                 </button>
                 <button class="export-playlist-btn" data-action="export-playlist" title="Export Playlist">
-                    ${SVG_UPLOAD(20)}
+                    ${SVG_FILE_EXPORT(20)}
                 </button>
                 <button class="delete-playlist-btn" data-action="delete-playlist" title="Delete Playlist">
                     ${SVG_BIN(20)}
@@ -2145,10 +2188,11 @@ export class UIRenderer {
 
         if (albumEl) {
             albumEl.style.cursor = 'pointer';
-            albumEl.onclick = () => {
-                if (this.player.currentTrack && this.player.currentTrack.album) {
+            albumEl.onclick = async () => {
+                const current = this.player.currentTrack;
+                if (current?.album) {
                     this.closeFullscreenCover();
-                    navigate(`/album/${this.player.currentTrack.album.id}`);
+                    navigate(`/album/${await this.api.catalogEntityId(current, 'album', current.album.id)}`);
                 }
             };
         }
@@ -4643,6 +4687,7 @@ export class UIRenderer {
         if (playBtn) playBtn.innerHTML = `${SVG_PLAY(20)}<span>Play</span>`;
         const dlBtn = document.getElementById('download-playlist-btn');
         if (dlBtn) dlBtn.innerHTML = `${SVG_DOWNLOAD(20)}<span>Download</span>`;
+        this.updatePlaylistDownloadButton();
         const addPlaylistBtn = document.getElementById('add-playlist-to-playlist-btn');
 
         imageEl.src = '';
@@ -6078,7 +6123,7 @@ export class UIRenderer {
             exportBtn.className = 'btn-secondary';
             exportBtn.title = 'Export playlist as CSV or JSON';
             exportBtn.dataset.userPlaylistId = playlist.id || playlist.uuid || '';
-            exportBtn.innerHTML = `${SVG_UPLOAD(20)}<span>Export</span>`;
+            exportBtn.innerHTML = `${SVG_FILE_EXPORT(20)}<span>Export</span>`;
             fragment.appendChild(exportBtn);
 
             const deleteBtn = document.createElement('button');
@@ -6095,12 +6140,13 @@ export class UIRenderer {
             shareBtn.className = 'btn-secondary';
             shareBtn.innerHTML = `${SVG_SHARE(20)}<span>Share</span>`;
 
-            shareBtn.onclick = () => {
+            shareBtn.onclick = async () => {
+                if (isOwned && !authManager.user) {
+                    showNotification('Sign in to share playlists. Public links only work for synced playlists.');
+                    return;
+                }
                 const url = getShareUrl(`/userplaylist/${playlist.id || playlist.uuid}`);
-                navigator.clipboard
-                    .writeText(url)
-                    .then(() => alert('Link copied to clipboard!'))
-                    .catch(console.error);
+                showNotification((await copyText(url)) ? 'Link copied to clipboard!' : url);
             };
             fragment.appendChild(shareBtn);
         }
@@ -6496,6 +6542,10 @@ export class UIRenderer {
 
             if (track.album) {
                 albumEl.innerHTML = `<a href="/album/${track.album.id}">${escapeHtml(track.album.title)}</a>`;
+                const link = albumEl.querySelector('a');
+                void this.api.catalogEntityId(track, 'album', track.album.id).then((id) => {
+                    if (link && id) link.href = `/album/${id}`;
+                });
             }
 
             if (track.album?.releaseDate) {

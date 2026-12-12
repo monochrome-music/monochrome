@@ -2283,6 +2283,19 @@ svg.animate-spin {
     line-height: 1;
 }
 
+.offline-badge {
+    display: inline-flex;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+    color: var(--highlight, var(--primary));
+    line-height: 1;
+}
+
+.offline-badge svg {
+    width: 14px;
+    height: 14px;
+}
+
 .quality-hires {
     border: 1px solid var(--secondary);
     color: var(--muted-foreground);

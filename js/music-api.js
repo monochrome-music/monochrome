@@ -427,6 +427,33 @@ export class MusicAPI {
         return id;
     }
 
+    async catalogEntityId(track, kind, id) {
+        if (id == null || !/^\d{1,12}$/.test(String(id)) || !track?.title) return id;
+        const match = await this.tracksStreamerAPI.findTrackMatch(track).catch(() => null);
+        if (!match) return kind === 'album' ? ((await this.findAlbumByTitle(track)) ?? id) : id;
+        if (kind === 'album') return match.album?.id || id;
+        const artists = [match.artist, ...(match.artists || [])].filter((a) => a?.id);
+        const wanted = [track.artist, ...(track.artists || [])].find((a) => String(a?.id) === String(id))?.name;
+        const hit = wanted && artists.find((a) => a.name?.toLowerCase() === wanted.toLowerCase());
+        return (hit || artists[0])?.id || id;
+    }
+
+    async findAlbumByTitle(track) {
+        const title = track.album?.title;
+        if (!title) return null;
+        const artist = (track.artist?.name || track.artists?.[0]?.name || '').toLowerCase();
+        const norm = (v) =>
+            String(v || '')
+                .toLowerCase()
+                .replace(/\s+/g, ' ')
+                .trim();
+        const res = await this.searchAlbums(`${artist} ${title}`.trim()).catch(() => null);
+        const hit = (res?.items || []).find(
+            (a) => norm(a.title) === norm(title) && (!artist || norm(a.artist?.name || a.artists?.[0]?.name) === artist)
+        );
+        return hit?.id ?? null;
+    }
+
     isTracksId(id, type = null, provider = null) {
         if (provider === 'tracks' || provider === 'monochrome') return true;
         if (typeof id !== 'string') return false;

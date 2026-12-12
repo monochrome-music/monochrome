@@ -1954,11 +1954,11 @@ export async function handleTrackAction(
         if (trackerSheetId) {
             navigate(`/unreleased/${trackerSheetId}`);
         } else if (artistId) {
-            navigate(`/artist/${artistId}`);
+            navigate(`/artist/${(await api.catalogEntityId?.(item, 'artist', artistId)) ?? artistId}`);
         }
     } else if (action === 'go-to-album') {
         if (item.album?.id) {
-            navigate(`/album/${item.album.id}`);
+            navigate(`/album/${(await api.catalogEntityId?.(item, 'album', item.album.id)) ?? item.album.id}`);
         }
     } else if (action === 'copy-link' || action === 'share') {
         // Use stored href from card if available, otherwise construct URL
@@ -2212,7 +2212,7 @@ export async function handleTrackAction(
     }
 }
 
-async function toggleOffline(tracks, label, player, api, collection = null) {
+export async function toggleOffline(tracks, label, player, api, collection = null) {
     const eligible = tracks.filter(canSaveOffline);
     const name = label || 'Track';
     if (collection && isCollectionOffline(collection)) {
@@ -2907,17 +2907,17 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
     });
 
     // Now playing bar interactions
-    document.querySelector('.now-playing-bar .title')?.addEventListener('click', () => {
+    document.querySelector('.now-playing-bar .title')?.addEventListener('click', async () => {
         const track = player.currentTrack;
         if (track?.album?.id) {
-            navigate(`/album/${track.album.id}`);
+            navigate(`/album/${await api.catalogEntityId(track, 'album', track.album.id)}`);
         }
     });
 
-    document.querySelector('.now-playing-bar .album')?.addEventListener('click', () => {
+    document.querySelector('.now-playing-bar .album')?.addEventListener('click', async () => {
         const track = player.currentTrack;
         if (track?.album?.id) {
-            navigate(`/album/${track.album.id}`);
+            navigate(`/album/${await api.catalogEntityId(track, 'album', track.album.id)}`);
         }
     });
 

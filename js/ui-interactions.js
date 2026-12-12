@@ -1,4 +1,5 @@
 //js/ui-interactions.js
+import { toSeconds } from './duration.js';
 import {
     formatTime,
     getTrackTitle,
@@ -301,7 +302,7 @@ export function initializeUIInteractions(player, api, ui) {
                     <div class="artist">${escapeHtml(trackArtists)}</div>
                 </div>
             </div>
-            <div class="track-item-duration">${isBlocked ? '--:--' : formatTime(track.duration)}</div>
+            <div class="track-item-duration">${isBlocked || !toSeconds(track.duration) ? '--:--' : formatTime(track.duration)}</div>
             <button class="queue-like-btn" data-action="toggle-like" title="Add to Liked">
                 ${SVG_HEART(20)}
             </button>

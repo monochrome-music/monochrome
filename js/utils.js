@@ -1,5 +1,6 @@
 //js/utils.js
 import { modernSettings } from './ModernSettings.js';
+import { toSeconds } from './duration.js';
 import { qualityBadgeSettings, coverArtSizeSettings, trackDateSettings } from './storage.js';
 
 export const QUALITY = 'LOSSLESS';
@@ -51,6 +52,7 @@ export const QUALITY_TOKENS = {
 export const RATE_LIMIT_ERROR_MESSAGE = 'Too Many Requests. Please wait a moment and try again.';
 
 export const formatTime = (seconds) => {
+    if (typeof seconds === 'string') seconds = toSeconds(seconds);
     if (isNaN(seconds)) return '0:00';
     const h = Math.floor(seconds / 3600);
     const m = Math.floor((seconds % 3600) / 60);
@@ -592,7 +594,7 @@ export const formatTemplate = (template, data) =>
 
 export const calculateTotalDuration = (tracks) => {
     if (!Array.isArray(tracks) || tracks.length === 0) return 0;
-    return tracks.reduce((total, track) => total + (track.duration || 0), 0);
+    return tracks.reduce((total, track) => total + toSeconds(track?.duration), 0);
 };
 
 export const formatDuration = (seconds) => {

@@ -1,3 +1,4 @@
+import { toSeconds, normalizeTrackDurations } from './duration.js';
 // A value IndexedDB can use as a record key for a keyPath store.
 function isValidIDBKey(value) {
     if (value === null || value === undefined) return false;
@@ -293,7 +294,7 @@ export class MusicDatabase {
             return {
                 ...base,
                 title: item.title || null,
-                duration: item.duration || null,
+                duration: toSeconds(item.duration) || null,
                 explicit: item.explicit || false,
                 // Keep minimal artist info
                 artist: item.artist || (item.artists && item.artists.length > 0 ? item.artists[0] : null) || null,
@@ -338,7 +339,7 @@ export class MusicDatabase {
                 ...base,
                 type: 'video',
                 title: item.title || null,
-                duration: item.duration || null,
+                duration: toSeconds(item.duration) || null,
                 image: item.image || item.cover || null,
                 artist: item.artist || (item.artists && item.artists.length > 0 ? item.artists[0] : null) || null,
                 artists: item.artists?.map((a) => ({ id: a.id, name: a.name || null })) || [],
@@ -755,7 +756,13 @@ export class MusicDatabase {
     }
 
     async getPlaylist(playlistId) {
-        return await this.performTransaction('user_playlists', 'readonly', (store) => store.get(playlistId));
+        const playlist = await this.performTransaction('user_playlists', 'readonly', (store) => store.get(playlistId));
+        if (playlist && normalizeTrackDurations(playlist.tracks)) {
+            await this.performTransaction('user_playlists', 'readwrite', (store) => store.put(playlist)).catch(
+                () => {}
+            );
+        }
+        return playlist;
     }
 
     async updatePlaylist(playlist) {
@@ -841,6 +848,8 @@ export class MusicDatabase {
                             this._updatePlaylistMetadata(playlist);
                             needsUpdate = true;
                         }
+
+                        if (normalizeTrackDurations(playlist.tracks)) needsUpdate = true;
 
                         if (needsUpdate) {
                             // We are in a readwrite transaction, so we can put back

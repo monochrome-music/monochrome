@@ -17,15 +17,16 @@ import {
     pwaUpdateSettings,
     modalSettings,
     keyboardShortcuts,
+    contentBlockingSettings,
 } from './storage.js';
 import { UIRenderer } from './ui.js';
 import { Player } from './player.js';
 import { MultiScrobbler } from './multi-scrobbler.js';
 import { LyricsManager, openLyricsPanel, clearLyricsPanelSync } from './lyrics.js';
 import { createRouter, updateTabTitle, navigate } from './router.js';
-import { initializePlayerEvents, initializeTrackInteractions, handleTrackAction } from './events.js';
+import { initializePlayerEvents, initializeTrackInteractions, handleTrackAction, toggleOffline } from './events.js';
 import { initializeUIInteractions, updateLocalFilesSupportUI } from './ui-interactions.js';
-import { debounce, getShareUrl, normalizeQualityToken, sanitizeForFilename } from './utils.js';
+import { debounce, getShareUrl, normalizeQualityToken, sanitizeForFilename, copyText } from './utils.js';
 import { sidePanelManager } from './side-panel.js';
 import { db } from './db.js';
 import { showNotification } from './downloads.js';
@@ -41,7 +42,15 @@ import { initAnalytics } from './analytics.js';
 import { parseJSPF, parseXSPF, parseXML, parseM3U, parseDynamicCSV, importToLibrary } from './playlist-importer.js';
 import { generateFullCSV, generateFullJSON } from './playlist-generator.js';
 import { modernSettings } from './ModernSettings.js';
-import { initOffline, offlineSupported, canSaveOffline, isOffline, isOfflinePending } from './offline.js';
+import {
+    initOffline,
+    offlineSupported,
+    canSaveOffline,
+    isOffline,
+    isOfflinePending,
+    collectionKey,
+    isCollectionOffline,
+} from './offline.js';
 import {
     SVG_OFFLINE,
     SVG_RIGHT_ARROW,
@@ -379,6 +388,20 @@ async function uploadCoverImage(file) {
 document.addEventListener('DOMContentLoaded', async () => {
     initModals();
     void initOffline();
+    if (offlineSupported) {
+        let offlineTimer = null;
+        window.addEventListener('offline-changed', () => {
+            clearTimeout(offlineTimer);
+            offlineTimer = setTimeout(() => {
+                try {
+                    UIRenderer.instance.syncOfflineBadges();
+                    UIRenderer.instance.updatePlaylistDownloadButton();
+                } catch {
+                    return;
+                }
+            }, 100);
+        });
+    }
     await modernSettings.waitPending();
 
     // Request persistent storage to reduce risk of browser wiping data on updates or cleanup
@@ -645,16 +668,39 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         } else {
             // Default to 'album' mode - navigate to album
-            if (Player.instance.currentTrack.album?.id) {
-                navigate(`/album/${Player.instance.currentTrack.album.id}`);
+            const current = Player.instance.currentTrack;
+            if (current.album?.id) {
+                navigate(`/album/${await MusicAPI.instance.catalogEntityId(current, 'album', current.album.id)}`);
             }
         }
     });
 
     // Toggle Share Button visibility on switch change
+    const playlistModal = document.getElementById('playlist-modal');
+    if (playlistModal) {
+        const applyPublicAuth = () => {
+            if (!playlistModal.classList.contains('active')) return;
+            const toggle = document.getElementById('playlist-public-toggle');
+            const desc = document.getElementById('playlist-public-desc');
+            const signedIn = !!authManager.user;
+            if (toggle) {
+                toggle.disabled = !signedIn;
+                if (!signedIn) toggle.checked = false;
+            }
+            if (desc)
+                desc.textContent = signedIn
+                    ? 'Anyone with the link can view it.'
+                    : 'Sign in to make playlists public and share them.';
+            const shareBtn = document.getElementById('playlist-share-btn');
+            if (shareBtn && !signedIn) shareBtn.style.display = 'none';
+        };
+        new MutationObserver(applyPublicAuth).observe(playlistModal, { attributes: true, attributeFilter: ['class'] });
+    }
+
     document.getElementById('playlist-public-toggle')?.addEventListener('change', (e) => {
         const shareBtn = document.getElementById('playlist-share-btn');
-        if (shareBtn) shareBtn.style.display = e.target.checked ? 'flex' : 'none';
+        const editing = document.getElementById('playlist-modal')?.dataset.editingId;
+        if (shareBtn) shareBtn.style.display = e.target.checked && editing ? 'flex' : 'none';
     });
 
     document.getElementById('close-fullscreen-cover-btn')?.addEventListener('click', async () => {
@@ -1159,14 +1205,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             const playlistId = window.location.pathname.split('/')[2];
             if (!playlistId) return;
 
-            btn.disabled = true;
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = `${SVG_ANIMATE_SPIN(20)}<span>Downloading...</span>`;
-
-            try {
-                let playlist, tracks;
+            const loadPlaylist = async () => {
                 let userPlaylist = await db.getPlaylist(playlistId);
-
                 if (!userPlaylist) {
                     try {
                         userPlaylist = await syncManager.getPublicPlaylist(playlistId);
@@ -1174,31 +1214,74 @@ document.addEventListener('DOMContentLoaded', async () => {
                         // Not a public playlist
                     }
                 }
-
                 if (userPlaylist) {
-                    playlist = { ...userPlaylist, title: userPlaylist.name || userPlaylist.title };
-                    tracks = userPlaylist.tracks || [];
-                } else {
-                    const data = await MusicAPI.instance.getPlaylist(playlistId);
-                    playlist = data.playlist;
-                    tracks = data.tracks;
+                    return {
+                        playlist: { ...userPlaylist, title: userPlaylist.name || userPlaylist.title },
+                        tracks: userPlaylist.tracks || [],
+                    };
                 }
+                const data = await MusicAPI.instance.getPlaylist(playlistId);
+                return { playlist: data.playlist, tracks: data.tracks };
+            };
 
-                const { downloadPlaylist } = await loadDownloadsModule();
-                await downloadPlaylist(
-                    playlist,
-                    tracks,
-                    MusicAPI.instance,
-                    downloadQualitySettings.getQuality(),
-                    lyricsManager
-                );
-            } catch (error) {
-                console.error('Playlist download failed:', error);
-                alert('Failed to download playlist: ' + error.message);
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
+            const downloadFiles = async () => {
+                btn.disabled = true;
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = `${SVG_ANIMATE_SPIN(20)}<span>Downloading...</span>`;
+                try {
+                    const { playlist, tracks } = await loadPlaylist();
+                    const { downloadPlaylist } = await loadDownloadsModule();
+                    await downloadPlaylist(
+                        playlist,
+                        tracks,
+                        MusicAPI.instance,
+                        downloadQualitySettings.getQuality(),
+                        lyricsManager
+                    );
+                } catch (error) {
+                    console.error('Playlist download failed:', error);
+                    alert('Failed to download playlist: ' + error.message);
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHTML;
+                    UIRenderer.instance.updatePlaylistDownloadButton();
+                }
+            };
+
+            const menu = document.getElementById('download-choice-menu');
+            if (!offlineSupported || !menu) {
+                await downloadFiles();
+                return;
             }
+            e.stopPropagation();
+            const pageType = window.location.pathname.split('/')[1] === 'userplaylist' ? 'user-playlist' : 'playlist';
+            const key = collectionKey(pageType, { id: playlistId });
+            showDownloadChoiceMenu(
+                menu,
+                btn,
+                null,
+                async (action) => {
+                    if (action === 'download') return downloadFiles();
+                    try {
+                        const { playlist, tracks } = await loadPlaylist();
+                        await toggleOffline(
+                            contentBlockingSettings.filterTracks(tracks),
+                            playlist.title || playlist.name,
+                            Player.instance,
+                            MusicAPI.instance,
+                            key
+                        );
+                    } catch (error) {
+                        console.error('Playlist offline download failed:', error);
+                        showNotification('Failed to download playlist for offline', { type: 'error' });
+                    }
+                },
+                {
+                    file: 'Download files',
+                    offline: isCollectionOffline(key) ? 'Remove download' : 'Download for offline',
+                }
+            );
+            return;
         }
 
         if (e.target.closest('#create-playlist-btn') || e.target.closest('#library-create-playlist-card')) {
@@ -1230,7 +1313,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             const publicToggle = document.getElementById('playlist-public-toggle');
             const shareBtn = document.getElementById('playlist-share-btn');
             if (publicToggle) publicToggle.checked = false;
-            if (shareBtn) shareBtn.style.display = 'none';
+            if (shareBtn) {
+                shareBtn.style.display = 'none';
+                shareBtn.onclick = null;
+            }
 
             // Reset cover upload state
             const coverUploadBtn = document.getElementById('playlist-cover-upload-btn');
@@ -1312,12 +1398,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 const handlePublicStatus = async (playlist) => {
                     playlist.isPublic = isPublic;
-                    if (isPublic) {
+                    if (isPublic && !authManager.user) {
+                        showNotification(SIGN_IN_TO_SHARE);
+                    } else if (isPublic) {
                         try {
                             await syncManager.publishPlaylist(playlist);
                         } catch (e) {
                             console.error('Failed to publish playlist:', e);
-                            alert('Failed to publish playlist. Please ensure you are logged in.');
+                            showNotification('Failed to publish playlist.');
                         }
                     } else {
                         try {
@@ -1788,12 +1876,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                     if (shareBtn) {
                         shareBtn.style.display = playlist.isPublic ? 'flex' : 'none';
-                        shareBtn.onclick = () => {
-                            const url = getShareUrl(`/userplaylist/${playlist.id}`);
-                            navigator.clipboard
-                                .writeText(url)
-                                .then(() => alert('Link copied to clipboard!'))
-                                .catch(console.error);
+                        shareBtn.onclick = (ev) => {
+                            ev.preventDefault();
+                            void sharePlaylistLink(playlist.id);
                         };
                     }
 
@@ -1866,12 +1951,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                         if (publicToggle) publicToggle.checked = !!playlist.isPublic;
                         if (shareBtn) {
                             shareBtn.style.display = playlist.isPublic ? 'flex' : 'none';
-                            shareBtn.onclick = async () => {
-                                const url = getShareUrl(`/userplaylist/${playlist.id}`);
-                                await navigator.clipboard
-                                    .writeText(url)
-                                    .then(() => alert('Link copied to clipboard!'))
-                                    .catch(console.error);
+                            shareBtn.onclick = (ev) => {
+                                ev.preventDefault();
+                                void sharePlaylistLink(playlist.id);
                             };
                         }
 
@@ -2924,14 +3006,30 @@ async function exportUserPlaylist(playlistId, format) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function showDownloadChoiceMenu(menu, anchorEl, track, run) {
+const SIGN_IN_TO_SHARE = 'Sign in to share playlists. Public links only work for synced playlists.';
+
+async function sharePlaylistLink(id) {
+    if (!authManager.user) {
+        showNotification(SIGN_IN_TO_SHARE);
+        return;
+    }
+    const url = getShareUrl(`/userplaylist/${id}`);
+    if (await copyText(url)) showNotification('Link copied to clipboard!');
+    else showNotification(url);
+}
+
+function showDownloadChoiceMenu(menu, anchorEl, track, run, labels = null) {
+    const fileLi = menu.querySelector('[data-choice="file"]');
     const offlineLi = menu.querySelector('[data-choice="offline"]');
+    if (fileLi) fileLi.textContent = labels?.file || 'Download file';
     if (offlineLi) {
-        offlineLi.textContent = isOffline(track)
-            ? 'Remove download'
-            : isOfflinePending(track)
-              ? 'Downloading for offline...'
-              : 'Download for offline';
+        offlineLi.textContent =
+            labels?.offline ||
+            (isOffline(track)
+                ? 'Remove download'
+                : isOfflinePending(track)
+                  ? 'Downloading for offline...'
+                  : 'Download for offline');
     }
     menu.style.visibility = 'hidden';
     menu.style.display = 'block';
@@ -2952,7 +3050,7 @@ function showDownloadChoiceMenu(menu, anchorEl, track, run) {
         if (!li) return;
         ev.stopPropagation();
         closeMenu();
-        if (li.dataset.choice === 'offline' && isOfflinePending(track)) return;
+        if (track && li.dataset.choice === 'offline' && isOfflinePending(track)) return;
         await run(li.dataset.choice === 'offline' ? 'toggle-offline' : 'download', track);
     };
 

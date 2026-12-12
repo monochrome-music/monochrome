@@ -271,7 +271,7 @@ function createTrackerTrackItemHTML(track, index) {
                     <div class="artist">${escapeHtml(track.artist.name)}</div>
                 </div>
             </div>
-            <div class="track-item-duration">${isUnavailable ? '--:--' : formatTime(track.duration)}</div>
+            <div class="track-item-duration">${isUnavailable || !track.duration ? '--:--' : formatTime(track.duration)}</div>
             <div class="track-item-actions">
                 ${actionsHTML}
             </div>
