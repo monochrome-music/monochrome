@@ -200,6 +200,34 @@ export class WaveformGenerator {
         };
     }
 
+    async generateWaveformData(url, trackId, durationHint = null) {
+        if (!url) return null;
+        const key = `gen:${trackId}`;
+        if (this.sampleCache.has(key)) return this.sampleCache.get(key);
+        const wf = await this.getWaveform(url, key);
+        if (!wf?.peaks?.length) return null;
+        const bars = document.createElement('canvas');
+        bars.width = 1000;
+        bars.height = 56;
+        this.drawWaveform(bars, wf.peaks);
+        const canvas = document.createElement('canvas');
+        canvas.width = bars.width;
+        canvas.height = bars.height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#f2f2f2';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.drawImage(bars, 0, 0);
+        const result = {
+            pngUrl: canvas.toDataURL('image/png'),
+            jsonUrl: null,
+            samples: Array.from(wf.peaks, (p) => Math.round(p * 255)),
+            durationSeconds: wf.duration || durationHint || null,
+        };
+        this.sampleCache.set(key, result);
+        return result;
+    }
+
     async getWaveform(url, trackId) {
         if (this.cache.has(trackId)) {
             return this.cache.get(trackId);
@@ -216,8 +244,9 @@ export class WaveformGenerator {
         }
 
         try {
-            const audioContext = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100);
+            const audioContext = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 8000);
             const response = await fetch(url);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             const arrayBuffer = await response.arrayBuffer();
             const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
 
