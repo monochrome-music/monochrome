@@ -12968,6 +12968,48 @@ body.sidebar-collapsed #sidebar-nav-donate a {
     width: 100%;
 }
 
+.dn-check {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+}
+
+.dn-check input {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: var(--foreground);
+    cursor: pointer;
+}
+
+.dn-check-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.dn-check-title {
+    font-weight: 600;
+}
+
+.dn-check-sub {
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+}
+
+.dn-ok {
+    margin: 0;
+    color: #22c55e;
+    font-size: 0.85rem;
+}
+
+.dn-ok[hidden],
+.dn-form[hidden] {
+    display: none;
+}
+
 .dn-pay {
     display: flex;
     flex-direction: column;

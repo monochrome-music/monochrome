@@ -404,6 +404,66 @@ async function submit(e) {
     }
 }
 
+const REMIND_KEY = 'monochrome-donate-reminder';
+
+function remindMethod(method) {
+    document.querySelectorAll('[data-remind]').forEach((b) => {
+        const on = b.dataset.remind === method;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-checked', String(on));
+    });
+}
+
+function toggleRemind(on) {
+    const form = $('donate-remind-form');
+    if (!form) return;
+    form.hidden = !on;
+    if (!on) return;
+    const active = document.querySelector('.dn-method.active')?.dataset.method;
+    if (active) remindMethod(active);
+    const contact = $('donate-remind-contact');
+    if (!contact.value) contact.value = localStorage.getItem(REMIND_KEY) || $('donate-discord')?.value || '';
+    contact.focus();
+}
+
+async function submitRemind(e) {
+    e.preventDefault();
+    const form = $('donate-remind-form');
+    const err = form.querySelector('.dn-error');
+    const ok = $('donate-remind-ok');
+    const btn = $('donate-remind-submit');
+    const contact = $('donate-remind-contact').value.trim();
+    err.textContent = '';
+    ok.hidden = true;
+    if (!contact) {
+        err.textContent = 'Enter your Discord username, user ID, or email.';
+        return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Setting reminder…';
+    try {
+        const d = await api('/remind', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+                contact,
+                method: document.querySelector('[data-remind].active')?.dataset.remind || 'crypto',
+            }),
+        });
+        localStorage.setItem(REMIND_KEY, contact);
+        ok.textContent =
+            d.channel === 'discord'
+                ? `Reminder set. We sent ${d.name} a DM, use its Unsubscribe button to stop anytime.`
+                : `Reminder set for ${d.name}. Every email has an unsubscribe link.`;
+        ok.hidden = false;
+    } catch (e2) {
+        err.textContent = e2.message;
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Set reminder';
+    }
+}
+
 export function selectMethod(method) {
     const page = $('page-donate');
     if (!page) return;
@@ -424,6 +484,9 @@ function bind() {
     if (bound || !page) return;
     bound = true;
     $('donate-form')?.addEventListener('submit', submit);
+    $('donate-remind-form')?.addEventListener('submit', submitRemind);
+    $('donate-remind')?.addEventListener('change', (e) => toggleRemind(e.target.checked));
+    if ($('donate-remind')?.checked) $('donate-remind-form').hidden = false;
     $('donate-coin')?.addEventListener('change', () => {
         renderPicker();
         renderMin();
@@ -452,6 +515,8 @@ function bind() {
         if (opt) return pickCoin(opt.dataset.coin);
         const method = e.target.closest('.dn-method');
         if (method) return selectMethod(method.dataset.method);
+        const remind = e.target.closest('[data-remind]');
+        if (remind) return remindMethod(remind.dataset.remind);
         const gift = e.target.closest('[data-gift]');
         if (gift) {
             page.querySelectorAll('[data-gift]').forEach((b) => b.classList.toggle('active', b === gift));

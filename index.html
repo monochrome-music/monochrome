@@ -5898,6 +5898,57 @@
                             </div>
                         </section>
 
+                        <section class="dn-card dn-remind" aria-label="Monthly reminder">
+                            <label class="dn-check">
+                                <input type="checkbox" id="donate-remind" />
+                                <span class="dn-check-text">
+                                    <span class="dn-check-title">Remind me monthly</span>
+                                    <span class="dn-check-sub">Get a nudge once a month to donate again</span>
+                                </span>
+                            </label>
+                            <form class="dn-form" id="donate-remind-form" hidden novalidate>
+                                <div class="dn-field">
+                                    <span class="dn-label">Pay with</span>
+                                    <div class="dn-seg" role="radiogroup" aria-label="Reminder payment method">
+                                        <button
+                                            type="button"
+                                            class="dn-seg-btn active"
+                                            data-remind="crypto"
+                                            role="radio"
+                                            aria-checked="true"
+                                        >
+                                            Crypto
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="dn-seg-btn"
+                                            data-remind="card"
+                                            role="radio"
+                                            aria-checked="false"
+                                        >
+                                            Card
+                                        </button>
+                                    </div>
+                                </div>
+                                <label class="dn-field">
+                                    <span class="dn-label">Discord username, user ID, or email</span>
+                                    <input
+                                        id="donate-remind-contact"
+                                        class="dn-input"
+                                        type="text"
+                                        maxlength="254"
+                                        autocomplete="off"
+                                        placeholder="Discord reminders come as a DM from the Monochrome bot"
+                                    />
+                                </label>
+                                <p class="dn-error" role="alert"></p>
+                                <p class="dn-ok" id="donate-remind-ok" role="status" hidden></p>
+                                <button type="submit" class="btn-primary dn-submit" id="donate-remind-submit">
+                                    Set reminder
+                                </button>
+                            </form>
+                        </section>
+
                         <section class="dn-card dn-history" id="donate-history" hidden></section>
                     </div>
                 </div>
