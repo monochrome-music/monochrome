@@ -52,18 +52,21 @@ export function listenStream(id, quality, { track = null, attempt = 0 } = {}) {
     };
 }
 
-export async function fetchListen(id, quality, { track = null, signal } = {}) {
+export async function fetchListen(id, quality, { track = null, signal, from = 0, timeoutMs = 0 } = {}) {
     await ensurePlaybackSession();
     let last = null;
-    for (let attempt = 0; attempt < 4; attempt++) {
+    for (let attempt = from; attempt < from + 4; attempt++) {
         const info = listenStream(id, quality, { track, attempt });
+        const timeout = timeoutMs ? AbortSignal.timeout(timeoutMs) : null;
+        const attemptSignal = timeout ? (signal ? AbortSignal.any([signal, timeout]) : timeout) : signal;
         try {
-            const res = await fetch(info.url, { cache: 'no-store', signal });
+            const res = await fetch(info.url, { cache: 'no-store', signal: attemptSignal });
             if (res.ok) return { response: res, info: { ...info, source: res.headers.get('X-Source') || null } };
             if (res.status === 404) break;
             last = new Error(`Fetch failed: ${res.status}`);
         } catch (err) {
-            if (err?.name === 'AbortError') throw err;
+            if (signal?.aborted) throw err;
+            if (err?.name === 'AbortError' && !timeout?.aborted) throw err;
             last = err;
         }
     }
