@@ -1,4 +1,5 @@
-import { listenStream, fetchListen, resolveCatalogId } from './source-picker.js';
+import { listenStream, fetchListen, fetchAlternate, resolveCatalogId } from './source-picker.js';
+import { readHedged } from './download-hedge.js';
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 import {
     RATE_LIMIT_ERROR_MESSAGE,
@@ -1985,24 +1986,33 @@ export class LosslessAPI {
 
                 const pick = enriched.pick || null;
                 const defaultMime = isVideo ? 'video/mp4' : 'audio/flac';
-                const read = async (response) => {
+                const read = async (response, info = null) => {
                     const totalBytes = resolveDownloadTotalBytes(
                         response.headers.get('Content-Length'),
                         headContentLength
                     );
-                    const type = response.headers.get('Content-Type') || defaultMime;
                     if (!response.body) {
                         onProgress?.(new DownloadProgress(0, undefined));
                         const whole = await response.blob();
                         onProgress?.(new DownloadProgress(whole.size, whole.size));
                         return whole;
                     }
+                    if (info) {
+                        const won = await readHedged(response, {
+                            signal: options.signal,
+                            totalBytes,
+                            onProgress,
+                            openAlternate: (signal) => fetchAlternate(info, { signal }),
+                        });
+                        if (won.response !== response) console.log('[download] switched to a faster source');
+                        return new Blob(won.chunks, { type: won.response.headers.get('Content-Type') || defaultMime });
+                    }
                     const chunks = await readBodyWithWatchdog(response.body, {
                         signal: options.signal,
                         totalBytes,
                         onProgress,
                     });
-                    return new Blob(chunks, { type });
+                    return new Blob(chunks, { type: response.headers.get('Content-Type') || defaultMime });
                 };
 
                 if (pick) {
@@ -2023,7 +2033,7 @@ export class LosslessAPI {
                             throw lastError || err;
                         }
                         try {
-                            blob = await read(response);
+                            blob = await read(response, info);
                         } catch (err) {
                             if (options.signal?.aborted) throw err;
                             console.warn(`[download] ${info.source || 'source'} failed mid-stream, trying next`, err);

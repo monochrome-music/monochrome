@@ -117,3 +117,20 @@ export async function fetchListen(id, quality, { track = null, signal, from = 0,
     }
     throw last || Object.assign(new Error('This track is unavailable'), { code: 'NO_SOURCE' });
 }
+
+export async function fetchAlternate(info, { signal, timeoutMs = 15000 } = {}) {
+    const url = new URL(withPlaybackSession(info.sourceUrl));
+    url.searchParams.set('alt', '1');
+    if (info.attempt) url.searchParams.set('n', String(info.attempt));
+    const timer = new AbortController();
+    const timeoutId = setTimeout(() => timer.abort(new DOMException('Timed out', 'TimeoutError')), timeoutMs);
+    try {
+        const res = await fetch(url, {
+            cache: 'no-store',
+            signal: signal ? AbortSignal.any([signal, timer.signal]) : timer.signal,
+        });
+        return res.ok ? res : null;
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
