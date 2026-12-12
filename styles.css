@@ -6009,6 +6009,51 @@ body.queue-drag-active * {
     vertical-align: -1px;
 }
 
+.download-tracks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.download-tracks:not(:empty) {
+    margin-top: 0.625rem;
+}
+
+.download-track-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+}
+
+.download-track-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.download-track-pct {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.download-track-bar {
+    height: 2px;
+    overflow: hidden;
+    border-radius: 1px;
+    background: var(--secondary);
+}
+
+.download-track-fill {
+    width: 0;
+    height: 100%;
+    background: var(--muted-foreground);
+    transition: width 0.2s;
+}
+
 #download-notifications,
 #support-notifications {
     position: fixed;

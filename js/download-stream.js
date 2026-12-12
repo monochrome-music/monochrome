@@ -1,5 +1,5 @@
 import { DownloadProgress } from './progressEvents.js';
-const DOWNLOAD_STALL_MS = 30000;
+const DOWNLOAD_STALL_MS = 45000;
 
 export async function readBodyWithWatchdog(body, { signal, totalBytes, onProgress, stallMs = DOWNLOAD_STALL_MS }) {
     const reader = body.getReader();

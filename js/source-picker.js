@@ -52,9 +52,32 @@ export function listenStream(id, quality, { track = null, attempt = 0 } = {}) {
     };
 }
 
+const RATE_LIMIT_WAITS = 6;
+
+function retryAfterMs(res) {
+    const seconds = Number(res.headers.get('Retry-After'));
+    return Math.min(Number.isFinite(seconds) && seconds > 0 ? seconds : 5, 60) * 1000;
+}
+
+function sleep(ms, signal) {
+    return new Promise((resolve, reject) => {
+        if (signal?.aborted) return reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
+        const timer = setTimeout(resolve, ms);
+        signal?.addEventListener(
+            'abort',
+            () => {
+                clearTimeout(timer);
+                reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
+            },
+            { once: true }
+        );
+    });
+}
+
 export async function fetchListen(id, quality, { track = null, signal, from = 0, timeoutMs = 0 } = {}) {
     await ensurePlaybackSession();
     let last = null;
+    let waits = 0;
     for (let attempt = from; attempt < from + 4; attempt++) {
         const info = listenStream(id, quality, { track, attempt });
         const timeout = timeoutMs ? AbortSignal.timeout(timeoutMs) : null;
@@ -63,6 +86,12 @@ export async function fetchListen(id, quality, { track = null, signal, from = 0,
             const res = await fetch(info.url, { cache: 'no-store', signal: attemptSignal });
             if (res.ok) return { response: res, info: { ...info, source: res.headers.get('X-Source') || null } };
             if (res.status === 404) break;
+            if (res.status === 429 && waits < RATE_LIMIT_WAITS) {
+                waits += 1;
+                await sleep(retryAfterMs(res), signal);
+                attempt -= 1;
+                continue;
+            }
             last = new Error(`Fetch failed: ${res.status}`);
         } catch (err) {
             if (signal?.aborted) throw err;
