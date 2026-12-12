@@ -857,6 +857,47 @@
             </div>
         </div>
 
+        <div id="donate-remind-modal" class="modal">
+            <div class="modal-overlay"></div>
+            <div
+                class="modal-content dn-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="donate-remind-modal-title"
+            >
+                <h3 class="modal-title" id="donate-remind-modal-title">Thank you for donating</h3>
+                <p class="dn-modal-sub">
+                    Want a reminder to donate again next month? It's one message a month, and you can unsubscribe at any
+                    time.
+                </p>
+                <form class="dn-form dn-remind-form" novalidate>
+                    <div class="dn-seg" role="radiogroup" aria-label="Reminder payment method">
+                        <button
+                            type="button"
+                            class="dn-seg-btn active"
+                            data-remind="crypto"
+                            role="radio"
+                            aria-checked="true"
+                        >
+                            Crypto
+                        </button>
+                        <button type="button" class="dn-seg-btn" data-remind="card" role="radio" aria-checked="false">
+                            Gift card
+                        </button>
+                    </div>
+                    <label class="dn-field">
+                        <span class="dn-label">Discord username, user ID, or email</span>
+                        <input class="dn-input dn-remind-contact" type="text" maxlength="254" autocomplete="off" />
+                    </label>
+                    <p class="dn-error" role="alert"></p>
+                    <p class="dn-ok" role="status" hidden></p>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" data-remind-close>Not now</button>
+                        <button type="submit" class="btn-primary dn-remind-submit">Set reminder</button>
+                    </div>
+                </form>
+            </div>
+        </div>
         <div id="folder-modal" class="modal">
             <div class="modal-overlay"></div>
             <div class="modal-content">
@@ -5721,235 +5762,259 @@
                 </div>
                 <div id="page-donate" class="page">
                     <div class="dn">
-                        <header class="dn-hero">
+                        <aside class="dn-side">
                             <h2 class="dn-title">Support Monochrome</h2>
                             <p class="dn-lede">
-                                Monochrome is free and ad-free. Donations keep the servers and domain running.
+                                Monochrome is and always will be free with no ads. Please consider donating to help
+                                cover our servers and infrastructure.
                             </p>
-                        </header>
 
-                        <section class="dn-card dn-goal" aria-label="Donation goal">
-                            <div class="dn-goal-top">
-                                <div>
-                                    <div class="dn-goal-raised" id="donate-goal-raised">$0.00</div>
-                                    <div class="dn-goal-target" id="donate-goal-target">raised of $1,000.00 goal</div>
-                                </div>
-                                <div class="dn-goal-pct" id="donate-goal-percent">0%</div>
-                            </div>
-                            <div class="dn-goal-track"><div class="dn-goal-fill" id="donate-goal-progress"></div></div>
-                            <div class="dn-supporters" id="donate-supporters" hidden></div>
-                        </section>
-
-                        <div class="dn-methods" role="tablist" aria-label="Payment method">
-                            <button
-                                type="button"
-                                class="dn-method active"
-                                role="tab"
-                                data-method="crypto"
-                                aria-selected="true"
-                            >
-                                <use svg="!lucide/bitcoin.svg" size="20" class="dn-method-icon" />
-                                <span class="dn-method-text">
-                                    <span class="dn-method-name">Crypto</span>
-                                    <span class="dn-method-sub">Preferred</span>
-                                </span>
-                            </button>
-                            <button type="button" class="dn-method" role="tab" data-method="card" aria-selected="false">
-                                <use svg="!lucide/gift.svg" size="20" class="dn-method-icon" />
-                                <span class="dn-method-text">
-                                    <span class="dn-method-name">Card</span>
-                                    <span class="dn-method-sub">Pay via a credit or debit card</span>
-                                </span>
-                            </button>
-                        </div>
-
-                        <section class="dn-card dn-panel active" data-panel="crypto" role="tabpanel">
-                            <ol class="dn-steps" id="donate-steps"></ol>
-                            <form class="dn-form" id="donate-form" novalidate>
-                                <div class="dn-field">
-                                    <span class="dn-label" id="donate-coin-label">Coin</span>
-                                    <select id="donate-coin" hidden></select>
-                                    <div class="dn-coin" id="donate-coin-picker">
-                                        <button
-                                            type="button"
-                                            class="dn-input dn-coin-btn"
-                                            aria-haspopup="listbox"
-                                            aria-expanded="false"
-                                            aria-labelledby="donate-coin-label"
-                                            disabled
-                                        >
-                                            <span class="dn-coin-current">Loading coins…</span>
-                                            <use svg="!lucide/chevron-down.svg" size="16" class="dn-coin-chevron" />
-                                        </button>
-                                        <ul
-                                            class="dn-coin-list"
-                                            role="listbox"
-                                            aria-labelledby="donate-coin-label"
-                                            hidden
-                                        ></ul>
+                            <section class="dn-goal" aria-label="Donation goal">
+                                <p class="dn-goal-raised" id="donate-goal-raised">$0.00</p>
+                                <p class="dn-goal-target" id="donate-goal-target">raised of $1,000.00 goal</p>
+                                <div class="dn-goal-bar">
+                                    <div class="dn-goal-track">
+                                        <div class="dn-goal-fill" id="donate-goal-progress"></div>
                                     </div>
+                                    <span class="dn-goal-pct" id="donate-goal-percent">0%</span>
                                 </div>
-                                <p class="dn-min" id="donate-min"></p>
-                                <label class="dn-field">
-                                    <span class="dn-label">Message <em>optional</em></span>
-                                    <textarea id="donate-message" class="dn-input" maxlength="500" rows="2"></textarea>
-                                </label>
-                                <label class="dn-field">
-                                    <span class="dn-label">Discord username or ID <em>optional</em></span>
-                                    <input
-                                        id="donate-discord"
-                                        class="dn-input"
-                                        type="text"
-                                        maxlength="64"
-                                        autocomplete="off"
-                                        placeholder="You will receive the donor role and be credited"
-                                    />
-                                </label>
-                                <p class="dn-error" role="alert"></p>
-                                <button type="submit" class="btn-primary dn-submit" id="donate-submit">Continue</button>
-                            </form>
-                            <div class="dn-pay" id="donate-pay" hidden></div>
-                        </section>
+                                <div class="dn-supporters" id="donate-supporters" hidden></div>
+                            </section>
+                        </aside>
 
-                        <section class="dn-card dn-panel" data-panel="card" role="tabpanel">
-                            <p class="dn-intro">
-                                You can support Monochrome through traditional payment methods (credit/debit card) by
-                                purchasing a gift card and sending it to us. We accept any sort of mainstream gift card;
-                                however, Apple and Razer gift cards have the lowest processing fees. We are able to use
-                                these gift cards to pay for servers through our partners.
-                            </p>
-                            <div class="dn-seg" role="tablist" aria-label="Gift card type">
-                                <button type="button" class="dn-seg-btn active" data-gift="razer" role="tab">
-                                    Razer
+                        <div class="dn-main">
+                            <div class="dn-methods" role="tablist" aria-label="Payment method">
+                                <button
+                                    type="button"
+                                    class="dn-method active"
+                                    role="tab"
+                                    data-method="crypto"
+                                    aria-selected="true"
+                                >
+                                    Crypto
                                 </button>
-                                <button type="button" class="dn-seg-btn" data-gift="apple" role="tab">Apple</button>
+                                <button
+                                    type="button"
+                                    class="dn-method"
+                                    role="tab"
+                                    data-method="card"
+                                    aria-selected="false"
+                                >
+                                    Gift card
+                                </button>
                             </div>
-                            <ol class="dn-guide active" data-guide="razer">
-                                <li>
-                                    Open
-                                    <a href="https://www.razer.com/gift-cards" target="_blank" rel="noopener noreferrer"
-                                        >razer.com/gift-cards</a
-                                    >, find <strong>Razer Gift Card (eGift)</strong>, pick an amount and click
-                                    <strong>Add to cart</strong>. Cards come in $10, $20, $50, $100, $200 and $500;
-                                    combine smaller ones for other amounts.
-                                    <img
-                                        class="dn-shot"
-                                        src="/images/donate/razer-1.webp"
-                                        alt="Razer Gift Card (eGift) section with amount picker and Add to cart button"
-                                        loading="lazy"
-                                        decoding="async"
-                                    />
-                                </li>
-                                <li>
-                                    Click <strong>Checkout</strong> and pay with your card.
-                                    <img
-                                        class="dn-shot"
-                                        src="/images/donate/razer-2.webp"
-                                        alt="Razer cart with Checkout button highlighted"
-                                        loading="lazy"
-                                        decoding="async"
-                                    />
-                                </li>
-                                <li>Send us the code(s) below.</li>
-                            </ol>
-                            <ol class="dn-guide" data-guide="apple">
-                                <li>
-                                    Open the
+
+                            <section class="dn-panel active" data-panel="crypto" role="tabpanel">
+                                <ol class="dn-steps" id="donate-steps"></ol>
+                                <form class="dn-form" id="donate-form" novalidate>
+                                    <div class="dn-field">
+                                        <span class="dn-label" id="donate-coin-label">Coin</span>
+                                        <select id="donate-coin" hidden></select>
+                                        <div class="dn-coin" id="donate-coin-picker">
+                                            <button
+                                                type="button"
+                                                class="dn-input dn-coin-btn"
+                                                aria-haspopup="listbox"
+                                                aria-expanded="false"
+                                                aria-labelledby="donate-coin-label"
+                                                disabled
+                                            >
+                                                <span class="dn-coin-current">Loading coins…</span>
+                                                <use svg="!lucide/chevron-down.svg" size="16" class="dn-coin-chevron" />
+                                            </button>
+                                            <ul
+                                                class="dn-coin-list"
+                                                role="listbox"
+                                                aria-labelledby="donate-coin-label"
+                                                hidden
+                                            ></ul>
+                                        </div>
+                                        <p class="dn-min" id="donate-min"></p>
+                                    </div>
+                                    <label class="dn-field">
+                                        <span class="dn-label">Message <em>optional</em></span>
+                                        <textarea
+                                            id="donate-message"
+                                            class="dn-input"
+                                            maxlength="500"
+                                            rows="2"
+                                        ></textarea>
+                                    </label>
+                                    <label class="dn-field">
+                                        <span class="dn-label">Discord username or ID <em>optional</em></span>
+                                        <input
+                                            id="donate-discord"
+                                            class="dn-input"
+                                            type="text"
+                                            maxlength="64"
+                                            autocomplete="off"
+                                        />
+                                        <span class="dn-hint"
+                                            >Adds you to the supporters list and gives you the Donor role.</span
+                                        >
+                                    </label>
+                                    <p class="dn-error" role="alert"></p>
+                                    <button type="submit" class="btn-primary dn-submit" id="donate-submit">
+                                        Continue
+                                    </button>
+                                </form>
+                                <div class="dn-pay" id="donate-pay" hidden></div>
+                            </section>
+
+                            <section class="dn-panel" data-panel="card" role="tabpanel">
+                                <p class="dn-intro">
+                                    Pay with a credit or debit card by buying a gift card and sending us the code. Razer
+                                    and Apple cards have the lowest fees; other mainstream gift cards also work.
+                                </p>
+                                <div class="dn-seg" role="tablist" aria-label="Gift card type">
+                                    <button type="button" class="dn-seg-btn active" data-gift="razer" role="tab">
+                                        Razer
+                                    </button>
+                                    <button type="button" class="dn-seg-btn" data-gift="apple" role="tab">Apple</button>
+                                </div>
+                                <ol class="dn-guide active" data-guide="razer">
+                                    <li>
+                                        Open
+                                        <a
+                                            href="https://www.razer.com/gift-cards"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            >razer.com/gift-cards</a
+                                        >, find <strong>Razer Gift Card (eGift)</strong>, pick an amount and click
+                                        <strong>Add to cart</strong>. Cards come in $10, $20, $50, $100, $200 and $500;
+                                        combine smaller ones for other amounts.
+                                        <img
+                                            class="dn-shot"
+                                            src="/images/donate/razer-1.webp"
+                                            alt="Razer Gift Card (eGift) section with amount picker and Add to cart button"
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    </li>
+                                    <li>
+                                        Click <strong>Checkout</strong> and pay with your card.
+                                        <img
+                                            class="dn-shot"
+                                            src="/images/donate/razer-2.webp"
+                                            alt="Razer cart with Checkout button highlighted"
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    </li>
+                                    <li>Send us the code(s) below.</li>
+                                </ol>
+                                <ol class="dn-guide" data-guide="apple">
+                                    <li>
+                                        Open the
+                                        <a
+                                            href="https://www.amazon.com/Apple-Gift-Card-accessories-Delivery/dp/B08F3C99KN/"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            >Apple Gift Card on Amazon</a
+                                        >
+                                        and pick an amount.
+                                    </li>
+                                    <li>
+                                        Under <strong>Delivery</strong>, choose <strong>Shareable link</strong>. Leave
+                                        the gift message empty and use any name; we won't read either.
+                                        <img
+                                            class="dn-shot"
+                                            src="/images/donate/apple-1.webp"
+                                            alt="Amazon delivery options with Shareable link selected"
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    </li>
+                                    <li>
+                                        Check out. The link shows up in your Amazon order details within a few minutes.
+                                    </li>
+                                    <li>Send us the link below.</li>
+                                </ol>
+                                <div class="dn-send">
                                     <a
-                                        href="https://www.amazon.com/Apple-Gift-Card-accessories-Delivery/dp/B08F3C99KN/"
+                                        class="btn-primary dn-submit"
+                                        href="https://cryptpad.disroot.org/form/#/2/form/view/n9jhTU0PlDwn9cK9Gz64YOmoTtdSoOMqM85BECSPOp8"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        >Apple Gift Card on Amazon</a
                                     >
-                                    and pick an amount.
-                                </li>
-                                <li>
-                                    Under <strong>Delivery</strong>, choose <strong>Shareable link</strong>. Leave the
-                                    gift message empty and use any name; we won't read either.
-                                    <img
-                                        class="dn-shot"
-                                        src="/images/donate/apple-1.webp"
-                                        alt="Amazon delivery options with Shareable link selected"
-                                        loading="lazy"
-                                        decoding="async"
-                                    />
-                                </li>
-                                <li>Check out. The link shows up in your Amazon order details within a few minutes.</li>
-                                <li>Send us the link below.</li>
-                            </ol>
-                            <div class="dn-send">
-                                <a
-                                    class="btn-primary dn-submit"
-                                    href="https://cryptpad.disroot.org/form/#/2/form/view/n9jhTU0PlDwn9cK9Gz64YOmoTtdSoOMqM85BECSPOp8"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    Submit gift card
-                                    <use svg="!lucide/external-link.svg" size="16" />
-                                </a>
-                                <button type="button" class="dn-row" data-copy="waves@disroot.org" data-label="Email">
-                                    <span class="dn-row-label">Or email it to</span>
-                                    <span class="dn-row-value">waves@disroot.org</span>
-                                    <use svg="!lucide/copy.svg" size="16" class="dn-row-icon" />
-                                </button>
-                                <p class="dn-note dn-note-sm">
-                                    Include your Discord username to be credited and get the Donor role.
-                                </p>
-                            </div>
-                        </section>
+                                        Submit gift card
+                                        <use svg="!lucide/external-link.svg" size="16" />
+                                    </a>
+                                    <button
+                                        type="button"
+                                        class="dn-row"
+                                        data-copy="waves@disroot.org"
+                                        data-label="Email"
+                                    >
+                                        <span class="dn-row-label">Or email</span>
+                                        <span class="dn-row-value">waves@disroot.org</span>
+                                        <span class="dn-row-copy">Copy</span>
+                                    </button>
+                                    <p class="dn-hint">
+                                        Include your Discord username to be credited and get the Donor role.
+                                    </p>
+                                </div>
+                                <div class="dn-after" data-remind-prompt>
+                                    <p>Sent a gift card? We can remind you next month.</p>
+                                    <button type="button" class="btn-secondary" data-remind-open="card">
+                                        Remind me
+                                    </button>
+                                </div>
+                            </section>
 
-                        <section class="dn-card dn-remind" aria-label="Monthly reminder">
+                            <section class="dn-history" id="donate-history" hidden></section>
+                        </div>
+
+                        <section class="dn-remind" aria-label="Monthly reminder">
                             <label class="dn-check">
                                 <input type="checkbox" id="donate-remind" />
                                 <span class="dn-check-text">
-                                    <span class="dn-check-title">Remind me monthly</span>
-                                    <span class="dn-check-sub">Get a nudge once a month to donate again</span>
+                                    <span class="dn-check-title">Receive monthly reminders</span>
+                                    <span class="dn-check-sub">May we remind you once a month to donate?</span>
                                 </span>
                             </label>
-                            <form class="dn-form" id="donate-remind-form" hidden novalidate>
-                                <div class="dn-field">
-                                    <span class="dn-label">Pay with</span>
-                                    <div class="dn-seg" role="radiogroup" aria-label="Reminder payment method">
-                                        <button
-                                            type="button"
-                                            class="dn-seg-btn active"
-                                            data-remind="crypto"
-                                            role="radio"
-                                            aria-checked="true"
-                                        >
-                                            Crypto
-                                        </button>
-                                        <button
-                                            type="button"
-                                            class="dn-seg-btn"
-                                            data-remind="card"
-                                            role="radio"
-                                            aria-checked="false"
-                                        >
-                                            Card
-                                        </button>
-                                    </div>
+                            <form class="dn-form dn-remind-form" id="donate-remind-form" hidden novalidate>
+                                <div class="dn-seg" role="radiogroup" aria-label="Reminder payment method">
+                                    <button
+                                        type="button"
+                                        class="dn-seg-btn active"
+                                        data-remind="crypto"
+                                        role="radio"
+                                        aria-checked="true"
+                                    >
+                                        Crypto
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="dn-seg-btn"
+                                        data-remind="card"
+                                        role="radio"
+                                        aria-checked="false"
+                                    >
+                                        Gift card
+                                    </button>
                                 </div>
                                 <label class="dn-field">
                                     <span class="dn-label">Discord username, user ID, or email</span>
                                     <input
                                         id="donate-remind-contact"
-                                        class="dn-input"
+                                        class="dn-input dn-remind-contact"
                                         type="text"
                                         maxlength="254"
                                         autocomplete="off"
-                                        placeholder="Discord reminders come as a DM from the Monochrome bot"
                                     />
                                 </label>
                                 <p class="dn-error" role="alert"></p>
                                 <p class="dn-ok" id="donate-remind-ok" role="status" hidden></p>
-                                <button type="submit" class="btn-primary dn-submit" id="donate-remind-submit">
+                                <button
+                                    type="submit"
+                                    class="btn-secondary dn-submit dn-remind-submit"
+                                    id="donate-remind-submit"
+                                >
                                     Set reminder
                                 </button>
                             </form>
                         </section>
-
-                        <section class="dn-card dn-history" id="donate-history" hidden></section>
                     </div>
                 </div>
                 <div id="page-reset-password" class="page">

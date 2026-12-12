@@ -794,16 +794,14 @@ export const waveformSettings = {
 
     isEnabled() {
         try {
-            if (localStorage.getItem('waveform-seekbar-migrated-v2') !== 'true') {
-                localStorage.setItem('waveform-seekbar-migrated-v2', 'true');
-                const defaultEnabled = window.innerWidth > 768;
-                localStorage.setItem(this.STORAGE_KEY, defaultEnabled ? 'true' : 'false');
-                return true;
+            if (localStorage.getItem('waveform-seekbar-migrated-v3') !== 'true') {
+                localStorage.setItem('waveform-seekbar-migrated-v3', 'true');
+                localStorage.setItem(this.STORAGE_KEY, 'false');
+                return false;
             }
-            const val = localStorage.getItem(this.STORAGE_KEY);
-            return val === null ? window.innerWidth > 768 : val === 'true';
+            return localStorage.getItem(this.STORAGE_KEY) === 'true';
         } catch {
-            return true;
+            return false;
         }
     },
 

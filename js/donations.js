@@ -186,7 +186,8 @@ function stage(d) {
 function headline(d) {
     const code = d.coin.toUpperCase();
     const got = d.actuallyPaid > 0 ? `${fmt(d.actuallyPaid)} ${code}` : '';
-    if (DONE.includes(d.status)) return ['done', got ? `Received ${got}` : 'Donation received', 'Thank you! 💖'];
+    if (DONE.includes(d.status))
+        return ['done', got ? `Received ${got}` : 'Donation received', 'Thank you for supporting Monochrome.'];
     if (d.status === 'expired') return ['dead', 'Payment expired', 'Nothing arrived before the deadline.'];
     if (DEAD.includes(d.status)) return ['dead', `Payment ${d.status}`, 'Start a new donation to try again.'];
     if (stage(d) === 2)
@@ -198,7 +199,7 @@ function headline(d) {
     return [
         'waiting',
         'Waiting for your payment',
-        'This page will automatically update when we detect your donation. This may take a few moments, please be patient.',
+        'This page updates by itself once the payment is seen on the network.',
     ];
 }
 
@@ -299,9 +300,9 @@ function renderPayment(d) {
         </div>
         ${
             kind === 'waiting'
-                ? `<p class="dn-note">Please send at least <b>${min} ${escapeHtml(code)}</b> to this ${escapeHtml(
+                ? `<p class="dn-note">Send at least <b>${min} ${escapeHtml(code)}</b> to this ${escapeHtml(
                       d.coinName || code
-                  )} address${d.extraId ? ' and include the memo' : ''}. Transactions under this minimum limit cannot be processed.</p>
+                  )} address${d.extraId ? ' and include the memo' : ''}. Smaller amounts can't be processed.</p>
                    ${copyRow('Address', d.payAddress, 'dn-row-strong')}
                    ${d.extraId ? copyRow('Memo / tag (required)', d.extraId) : ''}
                    ${copyRow(`Minimum (${code})`, min)}
@@ -310,7 +311,14 @@ function renderPayment(d) {
                        <button type="button" class="btn-secondary" data-act="back">Cancel</button>
                    </div>
 `
-                : `<div class="dn-pay-actions">
+                : `${
+                      kind === 'done'
+                          ? `<div class="dn-after" data-remind-prompt${localStorage.getItem(REMIND_KEY) ? ' hidden' : ''}>
+                       <p>Want a reminder to donate again next month?</p>
+                       <button type="button" class="btn-secondary" data-remind-open="crypto">Remind me</button>
+                   </div>`
+                          : ''
+                  }<div class="dn-pay-actions">
                        <button type="button" class="${live ? 'btn-secondary' : 'btn-primary'}" data-act="back">${
                            live ? 'New donation' : 'Donate again'
                        }</button>
@@ -330,7 +338,10 @@ function renderPayment(d) {
         tick();
         tickTimer = setInterval(tick, 1000);
     }
-    if (kind === 'done') void loadDonateGoal();
+    if (kind === 'done') {
+        void loadDonateGoal();
+        promptRemindOnce(d.id);
+    }
 }
 
 function reset() {
@@ -405,9 +416,10 @@ async function submit(e) {
 }
 
 const REMIND_KEY = 'monochrome-donate-reminder';
+const REMIND_PROMPTED_KEY = 'monochrome-donate-reminder-prompted';
 
-function remindMethod(method) {
-    document.querySelectorAll('[data-remind]').forEach((b) => {
+function remindMethod(method, root = $('donate-remind-form')) {
+    root?.querySelectorAll('[data-remind]').forEach((b) => {
         const on = b.dataset.remind === method;
         b.classList.toggle('active', on);
         b.setAttribute('aria-checked', String(on));
@@ -420,19 +432,51 @@ function toggleRemind(on) {
     form.hidden = !on;
     if (!on) return;
     const active = document.querySelector('.dn-method.active')?.dataset.method;
-    if (active) remindMethod(active);
-    const contact = $('donate-remind-contact');
+    if (active) remindMethod(active, form);
+    prefill(form);
+}
+
+function prefill(form) {
+    const contact = form.querySelector('.dn-remind-contact');
     if (!contact.value) contact.value = localStorage.getItem(REMIND_KEY) || $('donate-discord')?.value || '';
     contact.focus();
 }
 
+function openRemindModal(method) {
+    const modal = $('donate-remind-modal');
+    if (!modal) return;
+    const form = modal.querySelector('form');
+    form.querySelector('.dn-error').textContent = '';
+    form.querySelector('.dn-ok').hidden = true;
+    remindMethod(method, form);
+    modal.classList.add('active');
+    prefill(form);
+}
+
+function closeRemindModal() {
+    $('donate-remind-modal')?.classList.remove('active');
+}
+
+function promptRemindOnce(id) {
+    if (localStorage.getItem(REMIND_KEY)) return;
+    const seen = JSON.parse(localStorage.getItem(REMIND_PROMPTED_KEY) || '[]');
+    if (seen.includes(id)) return;
+    localStorage.setItem(REMIND_PROMPTED_KEY, JSON.stringify([...seen, id].slice(-50)));
+    openRemindModal('crypto');
+}
+
+function syncRemindPrompts() {
+    const done = !!localStorage.getItem(REMIND_KEY);
+    document.querySelectorAll('[data-remind-prompt]').forEach((el) => (el.hidden = done));
+}
+
 async function submitRemind(e) {
     e.preventDefault();
-    const form = $('donate-remind-form');
+    const form = e.currentTarget;
     const err = form.querySelector('.dn-error');
-    const ok = $('donate-remind-ok');
-    const btn = $('donate-remind-submit');
-    const contact = $('donate-remind-contact').value.trim();
+    const ok = form.querySelector('.dn-ok');
+    const btn = form.querySelector('.dn-remind-submit');
+    const contact = form.querySelector('.dn-remind-contact').value.trim();
     err.textContent = '';
     ok.hidden = true;
     if (!contact) {
@@ -447,7 +491,7 @@ async function submitRemind(e) {
             headers: { 'content-type': 'application/json' },
             body: JSON.stringify({
                 contact,
-                method: document.querySelector('[data-remind].active')?.dataset.remind || 'crypto',
+                method: form.querySelector('[data-remind].active')?.dataset.remind || 'crypto',
             }),
         });
         localStorage.setItem(REMIND_KEY, contact);
@@ -456,6 +500,8 @@ async function submitRemind(e) {
                 ? `Reminder set. We sent ${d.name} a DM, use its Unsubscribe button to stop anytime.`
                 : `Reminder set for ${d.name}. Every email has an unsubscribe link.`;
         ok.hidden = false;
+        syncRemindPrompts();
+        if (form.closest('#donate-remind-modal')) setTimeout(closeRemindModal, 2500);
     } catch (e2) {
         err.textContent = e2.message;
     } finally {
@@ -484,7 +530,16 @@ function bind() {
     if (bound || !page) return;
     bound = true;
     $('donate-form')?.addEventListener('submit', submit);
-    $('donate-remind-form')?.addEventListener('submit', submitRemind);
+    document.querySelectorAll('.dn-remind-form').forEach((f) => f.addEventListener('submit', submitRemind));
+    const modal = $('donate-remind-modal');
+    modal?.addEventListener('click', (e) => {
+        const seg = e.target.closest('[data-remind]');
+        if (seg) return remindMethod(seg.dataset.remind, modal);
+        if (e.target.closest('[data-remind-close]') || e.target.classList.contains('modal-overlay')) closeRemindModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal?.classList.contains('active')) closeRemindModal();
+    });
     $('donate-remind')?.addEventListener('change', (e) => toggleRemind(e.target.checked));
     if ($('donate-remind')?.checked) $('donate-remind-form').hidden = false;
     $('donate-coin')?.addEventListener('change', () => {
@@ -517,6 +572,8 @@ function bind() {
         if (method) return selectMethod(method.dataset.method);
         const remind = e.target.closest('[data-remind]');
         if (remind) return remindMethod(remind.dataset.remind);
+        const prompt = e.target.closest('[data-remind-open]');
+        if (prompt) return openRemindModal(prompt.dataset.remindOpen);
         const gift = e.target.closest('[data-gift]');
         if (gift) {
             page.querySelectorAll('[data-gift]').forEach((b) => b.classList.toggle('active', b === gift));
@@ -543,6 +600,7 @@ function bind() {
 
 export function setupDonatePage(method) {
     bind();
+    syncRemindPrompts();
     void loadDonateGoal();
     void loadCoins();
     void loadHistory();
