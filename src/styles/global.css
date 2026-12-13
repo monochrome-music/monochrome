@@ -138,3 +138,7 @@ kbd {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
 }
+
+am-lyrics {
+    font-family: var(--font-family);
+}
