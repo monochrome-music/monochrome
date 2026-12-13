@@ -6,13 +6,7 @@ import { loadEnv } from 'vite';
 import { isSameOriginRequest, safeTokenEquals } from './vite-plugin-auth-gate.js';
 
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
-const ALLOWED_IMAGE_MIME_TYPES = new Set([
-    'image/jpeg',
-    'image/png',
-    'image/webp',
-    'image/gif',
-    'image/avif',
-]);
+const ALLOWED_IMAGE_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']);
 
 function sendJson(res, statusCode, payload) {
     res.statusCode = statusCode;
@@ -81,10 +75,6 @@ export function createUploadMiddleware(getEnv, fetchFn = globalThis.fetch) {
             }
 
             const fileData = fs.readFileSync(uploadedFile.filepath);
-            const useR2 = env.R2_ENABLED === 'true';
-            if (useR2) {
-                console.log('R2 upload flag set, using fallback upstream host.');
-            }
 
             const formData = new FormData();
             formData.append('reqtype', 'fileupload');
