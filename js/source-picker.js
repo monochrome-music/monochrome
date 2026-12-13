@@ -31,10 +31,11 @@ export async function resolveCatalogId(id, track, tracksStreamerAPI, quality) {
     return match ? match[1] : null;
 }
 
-export function listenStream(id, quality, { track = null, attempt = 0 } = {}) {
+export function listenStream(id, quality, { track = null, attempt = 0, failed = null } = {}) {
     const q = qualityParam(quality);
     const params = new URLSearchParams({ q });
     if (attempt) params.set('n', String(attempt));
+    if (failed) params.set('failed', failed);
     const only = sourceLockSettings.get();
     if (only) params.set('only', only);
     const sourceUrl = `${API_ROOT}/listen/${encodeURIComponent(id)}?${params}`;
@@ -74,14 +75,14 @@ function sleep(ms, signal) {
     });
 }
 
-export async function fetchListen(id, quality, { track = null, signal, from = 0, timeoutMs = 0 } = {}) {
+export async function fetchListen(id, quality, { track = null, signal, from = 0, timeoutMs = 0, failed = null } = {}) {
     await ensurePlaybackSession();
     let last = null;
     let waits = 0;
     let renewed = false;
     for (let attempt = from; attempt < from + 4; attempt++) {
         if (attempt > from && last) await sleep(Math.min(4000, 750 * (attempt - from)), signal);
-        const info = listenStream(id, quality, { track, attempt });
+        const info = listenStream(id, quality, { track, attempt, failed });
         const timer = timeoutMs ? new AbortController() : null;
         const timeoutId = timer
             ? setTimeout(() => timer.abort(new DOMException('Timed out', 'TimeoutError')), timeoutMs)

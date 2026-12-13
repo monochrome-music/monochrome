@@ -2017,6 +2017,7 @@ export class LosslessAPI {
 
                 if (pick) {
                     let from = 0;
+                    let failed = null;
                     let lastError = null;
                     for (let round = 0; round < DOWNLOAD_SOURCE_ROUNDS && !blob; round++) {
                         let response;
@@ -2026,6 +2027,7 @@ export class LosslessAPI {
                                 track: enrichedTrack,
                                 signal: options.signal,
                                 from,
+                                failed,
                                 timeoutMs: DOWNLOAD_HEADERS_TIMEOUT_MS,
                             }));
                         } catch (err) {
@@ -2038,7 +2040,9 @@ export class LosslessAPI {
                             if (options.signal?.aborted) throw err;
                             console.warn(`[download] ${info.source || 'source'} failed mid-stream, trying next`, err);
                             lastError = err;
-                            if (err?.failedLane !== 'alternate') from = info.attempt + 1;
+                            const alternateFailed = err?.failedLane === 'alternate';
+                            failed = (alternateFailed ? err.alternateSource : info.source) || null;
+                            if (!alternateFailed) from = info.attempt + 1;
                         }
                     }
                     if (!blob) throw lastError || new Error('Download failed');
