@@ -1,0 +1,23 @@
+.box {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--player-height) + var(--space-5));
+    transform: translateX(-50%);
+    z-index: var(--z-toast);
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--color-fg);
+}
+
+.box[hidden] {
+    display: none;
+}
+
+.label {
+    margin-bottom: var(--space-2);
+}

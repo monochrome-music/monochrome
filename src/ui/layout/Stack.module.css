@@ -1,0 +1,21 @@
+.stack {
+    display: flex;
+    flex-direction: column;
+    align-items: var(--stack-align, stretch);
+    justify-content: var(--stack-justify, flex-start);
+    gap: var(--stack-gap);
+    min-width: 0;
+}
+
+.row {
+    flex-direction: row;
+    align-items: var(--stack-align, center);
+}
+
+.wrap {
+    flex-wrap: wrap;
+}
+
+.spacer {
+    flex: 1;
+}

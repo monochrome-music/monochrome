@@ -1,0 +1,17 @@
+.link {
+    transition: color var(--duration-fast) var(--ease-out);
+}
+
+.link:hover {
+    color: var(--color-fg);
+    text-decoration: underline;
+    text-underline-offset: var(--focus-offset);
+}
+
+.default {
+    color: var(--color-fg);
+}
+
+.muted {
+    color: var(--color-muted);
+}

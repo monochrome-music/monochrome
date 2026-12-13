@@ -1,0 +1,30 @@
+.spinner {
+    display: inline-block;
+    flex-shrink: 0;
+    border: var(--border-thick) solid var(--color-track);
+    border-top-color: currentcolor;
+    border-radius: var(--radius-full);
+    animation: spin var(--duration-spin) linear infinite;
+}
+
+.sm {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+.md {
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+}
+
+.lg {
+    width: var(--size-md);
+    height: var(--size-md);
+    border-width: calc(var(--border-thick) * 1.5);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

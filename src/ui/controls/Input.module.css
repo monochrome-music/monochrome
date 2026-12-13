@@ -1,0 +1,134 @@
+.wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.input,
+.textarea,
+.select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+    transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+    color: var(--color-muted);
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+    outline: none;
+    border-color: var(--field-focus-border);
+}
+
+.input:disabled,
+.textarea:disabled,
+.select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.input[aria-invalid],
+.textarea[aria-invalid] {
+    border-color: var(--color-danger);
+}
+
+.input {
+    height: var(--size-md);
+    padding: 0 var(--space-3);
+    font-size: var(--text-sm);
+}
+
+.lg .input {
+    height: var(--header-height);
+    padding: 0 var(--space-4);
+    font-size: var(--text-base);
+}
+
+.input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.withIcon {
+    padding-left: var(--space-8);
+}
+
+.lg .withIcon {
+    padding-left: calc(var(--space-8) + var(--space-2));
+}
+
+.withEnd {
+    padding-right: var(--space-8);
+}
+
+.lg .withEnd {
+    padding-right: var(--size-md);
+}
+
+.icon {
+    position: absolute;
+    left: var(--space-3);
+    display: flex;
+    color: var(--color-muted);
+    pointer-events: none;
+}
+
+.icon svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+.lg .icon svg {
+    width: var(--icon-md);
+    height: var(--icon-md);
+}
+
+.end {
+    position: absolute;
+    right: var(--space-1);
+    display: flex;
+    align-items: center;
+}
+
+.textarea {
+    display: block;
+    min-height: calc(var(--size-xl) + var(--size-sm));
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    resize: vertical;
+}
+
+.select {
+    height: var(--size-md);
+    padding: 0 var(--space-8) 0 var(--space-3);
+    font-size: var(--text-sm);
+    appearance: none;
+    cursor: pointer;
+}
+
+.select option {
+    background: var(--color-surface);
+    color: var(--color-fg);
+}
+
+.chevron {
+    position: absolute;
+    right: var(--space-3);
+    display: flex;
+    color: var(--color-muted);
+    pointer-events: none;
+}
+
+.chevron svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}

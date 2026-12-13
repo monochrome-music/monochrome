@@ -1,0 +1,47 @@
+.switch {
+    --track-w: var(--size-md);
+    --track-h: var(--size-xs);
+    --thumb: var(--size-2xs);
+    --pad: calc((var(--track-h) - var(--thumb)) / 2);
+
+    position: relative;
+    flex-shrink: 0;
+    width: var(--track-w);
+    height: var(--track-h);
+    border-radius: var(--radius-full);
+    background: var(--color-surface-3);
+    transition: background-color var(--duration-normal) var(--ease-out);
+}
+
+.sm {
+    --track-w: var(--size-sm);
+    --track-h: calc(var(--size-2xs) + var(--space-1));
+    --thumb: calc(var(--size-2xs) - var(--space-1));
+}
+
+.thumb {
+    position: absolute;
+    top: var(--pad);
+    left: var(--pad);
+    width: var(--thumb);
+    height: var(--thumb);
+    border-radius: var(--radius-full);
+    background: var(--color-fg);
+    box-shadow: var(--shadow-sm);
+    transition:
+        transform var(--duration-slow) var(--ease-spring),
+        background-color var(--duration-normal) var(--ease-out);
+}
+
+.switch[aria-checked='true'] {
+    background: var(--color-primary);
+}
+
+.switch[aria-checked='true'] .thumb {
+    transform: translateX(calc(var(--track-w) - var(--thumb) - var(--pad) * 2));
+    background: var(--color-on-primary);
+}
+
+.switch:disabled {
+    opacity: 0.5;
+}

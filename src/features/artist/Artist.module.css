@@ -1,0 +1,50 @@
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero[data-banner]::before {
+    position: absolute;
+    inset: calc(var(--content-padding) * -1) calc(var(--content-padding) * -1) calc(var(--space-8) * -1);
+    z-index: -1;
+    background-image: var(--banner);
+    background-position: center 30%;
+    background-size: cover;
+    content: '';
+    filter: brightness(0.45);
+    mask-image: linear-gradient(to bottom, black 40%, transparent);
+    pointer-events: none;
+}
+
+.hero[data-banner] {
+    padding-top: var(--space-16);
+}
+
+.bio {
+    max-width: var(--readable-width);
+    color: var(--color-muted);
+    line-height: var(--leading-normal);
+}
+
+.readMore {
+    margin-left: var(--space-2);
+    color: var(--color-fg);
+    font-weight: var(--weight-semibold);
+}
+
+.readMore:hover {
+    text-decoration: underline;
+}
+
+.bioFull {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-height: 70vh;
+    overflow-y: auto;
+    line-height: var(--leading-normal);
+}
+
+.loadUnreleased {
+    margin: var(--space-6) 0;
+}

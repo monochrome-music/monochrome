@@ -1,0 +1,58 @@
+.root {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    font-size: var(--text-sm);
+}
+
+.input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--size-2xs);
+    height: var(--size-2xs);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-on-primary);
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out);
+}
+
+.box svg {
+    width: var(--space-3);
+    height: var(--space-3);
+    stroke-width: 3;
+}
+
+.root:hover .box {
+    border-color: var(--color-muted);
+}
+
+.input:checked + .box,
+.input[aria-checked='mixed'] + .box {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.input:focus-visible + .box {
+    outline: var(--focus-width) solid var(--color-fg);
+    outline-offset: var(--focus-offset);
+}
+
+.input:disabled + .box,
+.input:disabled ~ .label {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

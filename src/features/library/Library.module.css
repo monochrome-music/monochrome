@@ -1,0 +1,134 @@
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin: var(--space-8) 0 var(--space-6);
+}
+
+.filter {
+    flex: 1 1 14rem;
+    min-width: 0;
+    max-width: calc(var(--readable-width) / 2);
+}
+
+.listActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.count {
+    margin-left: auto;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+}
+
+.draggable {
+    min-width: 0;
+}
+
+.dropTarget {
+    min-width: 0;
+    border-radius: var(--radius-md);
+    transition: box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.dropping {
+    box-shadow: var(--shadow-ring);
+}
+
+.folderArt {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    color: var(--color-muted);
+    aspect-ratio: 1;
+}
+
+.folderHero {
+    width: var(--hero-cover);
+    box-shadow: var(--shadow-lg);
+}
+
+.folderArt svg {
+    width: 40%;
+    height: 40%;
+}
+
+.createCard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-fg);
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-normal) var(--ease-out),
+        border-color var(--duration-normal) var(--ease-out);
+}
+
+.createCard:hover,
+.createCard:focus-visible {
+    border-color: var(--color-border);
+    background: var(--color-surface-2);
+}
+
+.createArt {
+    display: grid;
+    place-items: center;
+    border: var(--border-thick) dashed var(--color-border-strong);
+    border-radius: var(--radius-md);
+    color: var(--color-muted);
+    aspect-ratio: 1;
+    transition:
+        border-color var(--duration-normal) var(--ease-out),
+        color var(--duration-normal) var(--ease-out);
+}
+
+.createCard:hover .createArt {
+    border-color: var(--color-fg);
+    color: var(--color-fg);
+}
+
+.createArt svg {
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+}
+
+.createTitle {
+    overflow: hidden;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.toolbar > [role='tablist'] {
+    flex-shrink: 0;
+    max-width: 100%;
+}
+
+.localCount {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-left: auto;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+}
+
+.viewToggle {
+    display: flex;
+    gap: var(--space-1);
+}

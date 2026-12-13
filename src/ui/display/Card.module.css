@@ -1,0 +1,30 @@
+.card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.none {
+    padding: 0;
+}
+
+.sm {
+    padding: var(--space-3);
+}
+
+.md {
+    padding: var(--space-4);
+}
+
+.lg {
+    padding: var(--space-6);
+}
+
+.interactive {
+    cursor: pointer;
+    transition: background-color var(--duration-normal) var(--ease-out);
+}
+
+.interactive:hover {
+    background: var(--color-surface-2);
+}

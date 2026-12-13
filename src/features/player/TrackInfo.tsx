@@ -1,0 +1,45 @@
+import { useLayout } from '@/app/layoutStore';
+import type { Track } from '@/engine/types';
+import { coverSrc, TrackAlbumLink, TrackArtistLinks, trackLinkPath, trackTitle } from '@/features/shared';
+import { useCatalogNavigate } from '@/features/shared/catalogLinks';
+import { useSetting } from '@/stores/settings';
+import { Cover, TextLink } from '@/ui';
+import { useNowPlaying } from './nowPlayingStore';
+import { PlayingQualityBadge } from './TrackBadges';
+import styles from './TrackInfo.module.css';
+
+const coverLabel = (mode: string) =>
+    mode === 'lyrics' ? 'Toggle lyrics' : mode === 'cover' ? 'Open now playing' : 'Go to album';
+
+export function TrackInfo({ track }: { track: Track }) {
+    const mode = useSetting('nowPlayingMode');
+    const openCatalog = useCatalogNavigate();
+    const onCoverClick = () => {
+        if (mode === 'lyrics') return useLayout.getState().toggleSidePanel('lyrics');
+        if (mode === 'cover') return useNowPlaying.getState().setOpen(true);
+        if (track.album?.id) openCatalog(track, 'album', track.album.id);
+    };
+    const title = trackTitle(track);
+    const href = trackLinkPath(track);
+    return (
+        <div className={styles.info}>
+            <button type="button" className={styles.cover} aria-label={coverLabel(mode)} onClick={onCoverClick}>
+                <Cover src={coverSrc(track.album?.cover, 160)} size="fill" eager />
+            </button>
+            <div className={styles.text}>
+                <div className={styles.titleLine}>
+                    {href ? (
+                        <TextLink href={href} className={styles.title}>
+                            {title}
+                        </TextLink>
+                    ) : (
+                        <span className={styles.title}>{title}</span>
+                    )}
+                    <PlayingQualityBadge track={track} />
+                </div>
+                <TrackAlbumLink track={track} className={styles.album} />
+                <TrackArtistLinks track={track} className={styles.artists} />
+            </div>
+        </div>
+    );
+}

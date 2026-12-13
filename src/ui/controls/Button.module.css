@@ -1,0 +1,112 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-weight: var(--weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        opacity var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+}
+
+.button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.button:disabled {
+    opacity: 0.5;
+}
+
+.button svg {
+    flex-shrink: 0;
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+.label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sm {
+    height: var(--size-sm);
+    padding: 0 var(--space-3);
+    font-size: var(--text-sm);
+}
+
+.md {
+    height: var(--size-md);
+    padding: 0 var(--space-4);
+    font-size: var(--text-sm);
+}
+
+.lg {
+    height: var(--size-lg);
+    padding: 0 var(--space-6);
+    font-size: var(--text-base);
+}
+
+.lg svg {
+    width: var(--icon-md);
+    height: var(--icon-md);
+}
+
+.pill {
+    border-radius: var(--radius-full);
+}
+
+.fullWidth {
+    width: 100%;
+}
+
+.primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.primary:hover:not(:disabled) {
+    opacity: 0.88;
+}
+
+.primary:disabled {
+    background: var(--color-surface-2);
+    color: var(--color-muted);
+    opacity: 1;
+}
+
+.secondary {
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+}
+
+.secondary:hover:not(:disabled) {
+    background: var(--color-surface-3);
+}
+
+.ghost {
+    background: transparent;
+    color: var(--color-muted);
+}
+
+.ghost:hover:not(:disabled) {
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+}
+
+.danger {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+}
+
+.danger:hover:not(:disabled) {
+    background: var(--color-danger-strong);
+    color: var(--color-fg);
+}

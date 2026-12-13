@@ -1,0 +1,56 @@
+import { useEffect, useEffectEvent, useRef } from 'react';
+import { getPlayer } from '@/engine/playback/player';
+import type { Track } from '@/engine/types';
+import { useSetting } from '@/stores/settings';
+import { createAmLyrics, loadAmLyrics } from './amLyrics';
+import { attachLyricsClock } from './clock';
+import { watchLyricsAvailability } from './lyricsAvailability';
+import { useRomajiMode } from './useLyrics';
+import styles from './LyricsView.module.css';
+
+const seekTo = (event: Event) => {
+    const { timestamp } = (event as CustomEvent<{ timestamp?: number }>).detail;
+    if (timestamp === undefined) return;
+    getPlayer().seek(timestamp / 1000, { resume: true });
+};
+
+interface LyricsViewProps {
+    track: Track;
+    large?: boolean;
+    onAvailability?: (available: boolean) => void;
+}
+
+export function LyricsView({ track, large = false, onAvailability }: LyricsViewProps) {
+    const host = useRef<HTMLDivElement>(null);
+    const reportAvailability = useEffectEvent((available: boolean) => onAvailability?.(available));
+    const noBlur = useSetting('disableBlur');
+    const romaji = useRomajiMode();
+
+    useEffect(() => {
+        const container = host.current;
+        if (!container) return;
+        let dispose: (() => void) | null = null;
+        let cancelled = false;
+        void loadAmLyrics().then(() => {
+            if (cancelled) return;
+            const lyrics = createAmLyrics(track, { large, noBlur, romaji });
+            container.replaceChildren(lyrics.element);
+            lyrics.element.addEventListener('line-click', seekTo);
+            const detachClock = attachLyricsClock(lyrics.element);
+            const stopWatching = watchLyricsAvailability(lyrics.element, reportAvailability);
+            dispose = () => {
+                stopWatching();
+                detachClock();
+                lyrics.dispose();
+                lyrics.element.removeEventListener('line-click', seekTo);
+                container.replaceChildren();
+            };
+        });
+        return () => {
+            cancelled = true;
+            dispose?.();
+        };
+    }, [track, large, noBlur, romaji]);
+
+    return <div ref={host} className={styles.host} />;
+}

@@ -1,0 +1,31 @@
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.labelRow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+}
+
+.hint,
+.error {
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+}
+
+.hint {
+    color: var(--color-muted);
+}
+
+.error {
+    color: var(--color-danger);
+}

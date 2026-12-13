@@ -1,0 +1,40 @@
+.bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: calc(var(--space-1) / 2);
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+    color: var(--color-fg);
+}
+
+.bars span {
+    flex: 1;
+    height: 100%;
+    border-radius: 1px;
+    background: currentcolor;
+    transform-origin: bottom;
+    animation: bounce var(--duration-pulse) var(--ease-in-out) infinite;
+}
+
+.bars span:nth-child(2) {
+    animation-delay: calc(var(--duration-pulse) / -3);
+}
+
+.bars span:nth-child(3) {
+    animation-delay: calc(var(--duration-pulse) / -1.5);
+}
+
+.paused span {
+    animation-play-state: paused;
+}
+
+@keyframes bounce {
+    0%,
+    100% {
+        transform: scaleY(0.3);
+    }
+
+    50% {
+        transform: scaleY(1);
+    }
+}

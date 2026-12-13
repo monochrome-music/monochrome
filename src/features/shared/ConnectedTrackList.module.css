@@ -1,0 +1,91 @@
+.wrapper {
+    min-width: 0;
+}
+
+.list[role='list'] {
+    --track-cols: var(--size-md) minmax(0, 1fr) 4rem calc(var(--size-sm) * 2 + var(--space-1));
+}
+
+.list[role='list'].withAlbum {
+    --track-cols: var(--size-md) minmax(0, 4fr) minmax(0, 3fr) 4rem calc(var(--size-sm) * 2 + var(--space-1));
+}
+
+.list[role='list'].withAside {
+    --track-cols: var(--size-md) minmax(0, 1fr) auto 4rem calc(var(--size-sm) * 2 + var(--space-1));
+}
+
+.reorderable.list[role='list'] {
+    --track-cols: var(--size-md) minmax(0, 1fr) 4rem calc(var(--size-sm) * 3 + var(--space-2));
+}
+
+.reorderable.list[role='list'].withAlbum {
+    --track-cols: var(--size-md) minmax(0, 4fr) minmax(0, 3fr) 4rem calc(var(--size-sm) * 3 + var(--space-2));
+}
+
+.item[data-dragging] > * {
+    background: var(--color-surface-3);
+    box-shadow: var(--shadow-lg);
+    cursor: grabbing;
+}
+
+.sorting {
+    cursor: grabbing;
+    user-select: none;
+}
+
+.like,
+.grip {
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.like[data-active],
+[role='listitem']:hover .like,
+[role='listitem']:focus-within .like,
+[role='listitem']:hover .grip,
+[role='listitem']:focus-within .grip {
+    opacity: 1;
+}
+
+.grip {
+    display: grid;
+    place-items: center;
+    width: var(--size-sm);
+    height: var(--size-sm);
+    border-radius: var(--radius-full);
+    color: var(--color-muted);
+    cursor: grab;
+    touch-action: none;
+}
+
+.grip svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+.grip:hover {
+    color: var(--color-fg);
+}
+
+@media (max-width: 768px) {
+    .list[role='list'],
+    .list[role='list'].withAside,
+    .list[role='list'].withAlbum {
+        --track-cols: var(--size-md) minmax(0, 1fr) var(--size-sm);
+    }
+
+    .reorderable.list[role='list'],
+    .reorderable.list[role='list'].withAlbum {
+        --track-cols: var(--size-md) minmax(0, 1fr) calc(var(--size-sm) * 2 + var(--space-1));
+    }
+
+    .like {
+        display: none;
+    }
+}
+
+@media (hover: none) {
+    .grip {
+        opacity: 1;
+    }
+}

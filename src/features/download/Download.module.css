@@ -1,0 +1,118 @@
+.page {
+    max-width: calc(var(--readable-width) * 1.6);
+    margin: 0 auto;
+    padding: var(--space-8) 0;
+}
+
+.heading {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-tight);
+}
+
+.intro {
+    max-width: var(--readable-width);
+    margin-bottom: var(--space-8);
+    color: var(--color-muted);
+    line-height: var(--leading-normal);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--card-min) * 1.3), 1fr));
+    gap: var(--space-4);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.recommended {
+    border-color: var(--color-fg);
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.icon {
+    flex-shrink: 0;
+    width: var(--size-sm);
+    height: var(--size-sm);
+    color: var(--color-fg);
+}
+
+.title {
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+}
+
+.version {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+}
+
+.badge {
+    margin-left: auto;
+}
+
+.note {
+    flex: 1;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+
+.primary {
+    flex-basis: 100%;
+    justify-content: center;
+}
+
+.size {
+    margin-left: var(--space-2);
+    font-weight: var(--weight-regular);
+    opacity: 0.65;
+}
+
+.loading {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+}
+
+.sources {
+    display: flex;
+    flex-basis: 100%;
+    gap: var(--space-4);
+    padding-top: var(--space-1);
+}
+
+.source {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    text-decoration: underline;
+}
+
+.source:hover {
+    color: var(--color-fg);
+}
+
+.footer {
+    margin-top: var(--space-8);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+}

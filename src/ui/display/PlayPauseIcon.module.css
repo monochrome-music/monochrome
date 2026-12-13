@@ -1,0 +1,78 @@
+.root {
+    --swap: 320ms cubic-bezier(0.23, 1, 0.32, 1);
+
+    display: inline-grid;
+    place-items: center;
+}
+
+.root > svg {
+    grid-area: 1 / 1;
+    transition:
+        opacity var(--swap),
+        scale var(--swap),
+        filter var(--swap);
+}
+
+.shape {
+    fill: currentcolor;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    transition: d 340ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.left {
+    d: path('M6 3 L13 7.5 L13 16.5 L6 21 Z');
+}
+
+.right {
+    d: path('M13 7.5 L20 12 L20 12 L13 16.5 Z');
+}
+
+.root[data-playing] .left {
+    d: path('M6 4 L10 4 L10 20 L6 20 Z');
+}
+
+.root[data-playing] .right {
+    d: path('M14 4 L18 4 L18 20 L14 20 Z');
+}
+
+.spinner,
+.root[data-loading] .glyph {
+    opacity: 0;
+    scale: 0.25;
+    filter: blur(4px);
+}
+
+.root[data-loading] .spinner {
+    opacity: 1;
+    scale: 1;
+    filter: blur(0);
+}
+
+.arc {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-dasharray: 30 100;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.root[data-loading] .arc {
+    animation: arc-spin 900ms linear infinite;
+}
+
+@keyframes arc-spin {
+    to {
+        rotate: 360deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .root > svg,
+    .shape {
+        transition: none;
+    }
+}

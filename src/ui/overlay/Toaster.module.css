@@ -1,0 +1,116 @@
+.region {
+    position: fixed;
+    right: var(--space-5);
+    bottom: calc(var(--player-height) + var(--player-inset) * 2);
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-2);
+    width: min(var(--toast-width), calc(100vw - var(--space-8)));
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+    pointer-events: auto;
+    animation: toast-in var(--duration-normal) var(--ease-spring);
+}
+
+.icon {
+    display: flex;
+    flex-shrink: 0;
+    padding-top: 1px;
+}
+
+.icon svg {
+    width: var(--icon-md);
+    height: var(--icon-md);
+}
+
+.success .icon {
+    color: var(--color-success);
+}
+
+.error .icon {
+    color: var(--color-danger);
+}
+
+.warning .icon {
+    color: var(--color-warning);
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    padding-top: 1px;
+}
+
+.title {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+    overflow-wrap: anywhere;
+}
+
+.description {
+    margin-top: var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+}
+
+.action {
+    flex-shrink: 0;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+}
+
+.action:hover {
+    background: var(--color-surface-2);
+}
+
+.close {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: var(--size-xs);
+    height: var(--size-xs);
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+}
+
+.close:hover {
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+}
+
+.close svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-2));
+    }
+}
+
+@media (max-width: 768px) {
+    .region {
+        right: var(--space-4);
+        left: var(--space-4);
+        width: auto;
+    }
+}

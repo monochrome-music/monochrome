@@ -1,0 +1,123 @@
+.menu {
+    position: fixed;
+    top: var(--y, 0);
+    left: var(--x, 0);
+    z-index: var(--z-popover);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: var(--menu-min-width);
+    max-width: min(var(--tooltip-max-width), calc(100vw - var(--space-4)));
+    max-height: var(--max-h, 80vh);
+    padding: calc(var(--space-1) * 1.5);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+    visibility: hidden;
+}
+
+.menu[data-positioned] {
+    visibility: visible;
+    animation: menu-in var(--duration-fast) var(--ease-out);
+}
+
+.menu:focus-visible {
+    outline: none;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: var(--size-sm);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--color-fg);
+    font-size: var(--text-sm);
+    text-align: left;
+    transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.item:hover,
+.item:focus-visible {
+    outline: none;
+    background: var(--color-surface-2);
+}
+
+.item[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.item[aria-disabled='true']:hover {
+    background: transparent;
+}
+
+.icon {
+    display: flex;
+    flex-shrink: 0;
+    opacity: 0.75;
+}
+
+.icon svg,
+.check {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+.text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hint {
+    flex-shrink: 0;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+}
+
+.check {
+    flex-shrink: 0;
+}
+
+.danger {
+    color: var(--color-danger);
+}
+
+.danger .icon {
+    opacity: 1;
+}
+
+.danger:hover,
+.danger:focus-visible {
+    background: var(--color-danger-soft);
+}
+
+.separator {
+    height: 1px;
+    margin: var(--space-1) calc(var(--space-1) / 2);
+    background: var(--color-border);
+}
+
+.label {
+    padding: var(--space-2) var(--space-3) var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+}
+
+@keyframes menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(calc(var(--space-1) * -1)) scale(0.96);
+    }
+}

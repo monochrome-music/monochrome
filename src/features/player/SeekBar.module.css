@@ -1,0 +1,24 @@
+.seek {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+}
+
+.slider {
+    flex: 1;
+    min-width: 0;
+}
+
+.withWaveform {
+    height: var(--size-sm);
+}
+
+.time {
+    flex-shrink: 0;
+    min-width: 2.5rem;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}

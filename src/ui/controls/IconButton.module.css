@@ -1,0 +1,114 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--color-muted);
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+}
+
+.button:active:not(:disabled) {
+    transform: scale(0.92);
+}
+
+.button:disabled {
+    opacity: 0.5;
+}
+
+.button[data-active] {
+    color: var(--color-fg);
+}
+
+.xs {
+    width: var(--size-xs);
+    height: var(--size-xs);
+}
+
+.xs svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+.sm {
+    width: var(--size-sm);
+    height: var(--size-sm);
+}
+
+.sm svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+.md {
+    width: var(--size-md);
+    height: var(--size-md);
+}
+
+.md svg {
+    width: var(--icon-md);
+    height: var(--icon-md);
+}
+
+.lg {
+    width: var(--size-lg);
+    height: var(--size-lg);
+}
+
+.lg svg {
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+}
+
+.round {
+    border-radius: var(--radius-full);
+}
+
+.ghost:hover:not(:disabled) {
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+}
+
+.secondary {
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+}
+
+.secondary:hover:not(:disabled) {
+    background: var(--color-surface-3);
+}
+
+.primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.primary:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+.outline {
+    border-color: var(--color-border);
+    color: var(--color-fg);
+}
+
+.outline:hover:not(:disabled) {
+    background: var(--color-surface-2);
+}
+
+.glass {
+    background: var(--color-glass);
+    border-color: var(--color-glass-border);
+    color: var(--color-fg);
+    backdrop-filter: blur(var(--blur-md));
+}
+
+.glass:hover:not(:disabled) {
+    background: var(--color-glass-strong);
+}

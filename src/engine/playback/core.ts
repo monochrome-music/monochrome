@@ -1,0 +1,261 @@
+import { ContentBlockedError } from '@/engine/api/errors';
+import { probeStream } from '@/engine/api/probe';
+import { audioGraph } from '@/engine/audio/graph';
+import { isSafari } from '@/engine/audio/platform';
+import { getReplayGainScale, type ReplayGainValues } from '@/engine/audio/replay-gain';
+import { shouldHideTrack } from '@/engine/storage/content-blocking';
+import { getSetting, setSetting } from '@/engine/storage/settings';
+import { SETTINGS } from '@/engine/storage/settings-schema';
+import type { Quality, Track } from '@/engine/types';
+import { volumeCurve } from '@/lib/volume';
+import { createEmitter } from './emitter';
+import { isDuplicateUnavailable, type MidPlayRecovery } from './failover';
+import { setMediaMetadata, setMediaPlaybackState, setMediaPosition } from './media-session';
+import { loadPosition, saveQueue } from './persistence';
+import { Preloader } from './preload';
+import { QueueModel } from './queue-model';
+import { RecentlyPlayed } from './recommendations';
+import { SilenceTracker } from './silence';
+import { SleepTimer } from './sleep-timer';
+import { loadElement, refreshSession, resetElement, resolveStream, waitForCanPlay, type StreamInfo } from './stream';
+import type { PlayerEvents } from './types';
+
+interface PreparedPlayback {
+    element: HTMLAudioElement;
+    stream: StreamInfo;
+    output: { disconnect(): void };
+}
+
+interface PlayerHooks {
+    playNext(): Promise<void>;
+    recover(): boolean;
+    extendQueue(): void;
+}
+
+interface PlayOptions {
+    gesture?: boolean;
+    prepared?: PreparedPlayback;
+}
+
+const createAudio = (): HTMLAudioElement => {
+    const element = document.createElement('audio');
+    element.crossOrigin = 'anonymous';
+    element.preload = 'auto';
+    element.hidden = true;
+    document.body.appendChild(element);
+    return element;
+};
+
+const isAutoplayRejection = (error: unknown): boolean =>
+    error instanceof Error && (error.name === 'NotAllowedError' || error.name === 'AbortError');
+
+export class PlayerCore {
+    readonly events = createEmitter<PlayerEvents>();
+    readonly elements: [HTMLAudioElement, HTMLAudioElement] = [createAudio(), createAudio()];
+    readonly queue = new QueueModel();
+    readonly recent = new RecentlyPlayed();
+    readonly preloader = new Preloader(this);
+    readonly silence = new SilenceTracker();
+    readonly sleep = new SleepTimer({
+        onFade: () => this.applyVolume(),
+        onExpire: () => this.active.pause(),
+        onChange: () => this.notify(),
+    });
+    active: HTMLAudioElement = this.elements[0];
+    track: Track | null = null;
+    stream: StreamInfo | null = null;
+    rgValues: ReplayGainValues | null = null;
+    sequence = 0;
+    loading = false;
+    buffering = false;
+    error: string | null = null;
+    resumePosition = 0;
+    autoplayBlocked = false;
+    crossfading = false;
+    crossfadeUnavailable = false;
+    listenRetry: { id: string; attempt: number } | null = null;
+    midPlayRecovery: MidPlayRecovery | null = null;
+    lastUnavailable: { id: string; at: number } | null = null;
+    userVolume = getSetting(SETTINGS.volume);
+    quality: Quality = getSetting(SETTINGS.playbackQuality);
+    hooks: PlayerHooks = { playNext: async () => undefined, recover: () => false, extendQueue: () => undefined };
+    playGate: () => boolean = () => true;
+    private notifyQueued = false;
+
+    get inactive(): HTMLAudioElement {
+        return this.elements[0] === this.active ? this.elements[1] : this.elements[0];
+    }
+
+    notify(): void {
+        if (this.notifyQueued) return;
+        this.notifyQueued = true;
+        queueMicrotask(() => {
+            this.notifyQueued = false;
+            this.events.emit('change');
+        });
+    }
+
+    persistQueue(): void {
+        saveQueue(this.queue.snapshot());
+        this.notify();
+    }
+
+    setLoading(loading: boolean): void {
+        this.loading = loading;
+        if (!loading) this.buffering = false;
+        this.notify();
+    }
+
+    setBuffering(buffering: boolean): void {
+        if (this.buffering === buffering) return;
+        this.buffering = buffering;
+        this.notify();
+    }
+
+    effectiveVolume(values: ReplayGainValues | null = this.rgValues): number {
+        const mode = getSetting(SETTINGS.replayGainMode);
+        const scale = getReplayGainScale(values, {
+            mode: mode === 'off' || mode === 'album' ? mode : 'track',
+            preampDb: getSetting(SETTINGS.replayGainPreamp),
+        });
+        const curved = volumeCurve(this.userVolume, getSetting(SETTINGS.exponentialVolume));
+        return Math.max(0, Math.min(1, curved * scale * this.sleep.fadeLevel));
+    }
+
+    applyVolume(): void {
+        const volume = this.effectiveVolume();
+        if (audioGraph.isReady() && !isSafari) {
+            this.active.volume = 1;
+            audioGraph.setVolume(volume);
+        } else {
+            audioGraph.setVolume(1);
+            this.active.volume = volume;
+        }
+    }
+
+    applyEffects(element: HTMLMediaElement = this.active): void {
+        const speed = Math.max(0.0625, Math.min(16, getSetting(SETTINGS.playbackSpeed)));
+        if (element.playbackRate !== speed) {
+            try {
+                element.playbackRate = speed;
+            } catch {
+                element.playbackRate = 1;
+            }
+        }
+        element.preservesPitch = getSetting(SETTINGS.preservePitch);
+    }
+
+    setMuted(muted: boolean): void {
+        setSetting(SETTINGS.muted, muted);
+        for (const element of this.elements) element.muted = muted;
+        this.notify();
+    }
+
+    async safePlay(element: HTMLMediaElement = this.active): Promise<boolean> {
+        if (!this.playGate()) return false;
+        try {
+            await element.play();
+            this.autoplayBlocked = false;
+            return true;
+        } catch (error) {
+            if (!isAutoplayRejection(error)) throw error;
+            this.autoplayBlocked = true;
+            return false;
+        }
+    }
+
+    isPlayable(track: Track | undefined): boolean {
+        return !!track && !track.unavailable && !shouldHideTrack(track);
+    }
+
+    restoreTrack(): void {
+        this.track = this.queue.current?.track ?? null;
+        this.resumePosition = this.track ? loadPosition(this.track.id) : 0;
+        setMediaMetadata(this.track);
+    }
+
+    refreshServedQuality(stream: StreamInfo): void {
+        if (!stream.listenId) return;
+        void probeStream(stream.url, stream.sourceUrl).then((probe) => {
+            if (!probe || this.stream !== stream) return;
+            stream.probe = probe;
+            if (probe.channels) audioGraph.setChannelCount(probe.channels);
+            this.notify();
+        });
+    }
+
+    reportUnavailable(track: Track | null, cause?: unknown): void {
+        if (!track) return;
+        if (this.midPlayRecovery?.id === track.id && this.hooks.recover()) return;
+        const now = Date.now();
+        if (isDuplicateUnavailable(this.lastUnavailable, track.id, now)) return;
+        this.lastUnavailable = { id: track.id, at: now };
+        this.error = `${track.title ? `"${track.title}"` : 'This track'} isn't available from any source right now.`;
+        this.notify();
+        this.events.emit('unavailable', track, this.error, cause);
+    }
+
+    async playFromQueue(startTime = 0, { gesture = false, prepared }: PlayOptions = {}): Promise<void> {
+        this.resumePosition = 0;
+        const sequence = ++this.sequence;
+        const track = this.queue.current?.track;
+        if (!track) return;
+        if (!this.isPlayable(track)) return this.hooks.playNext();
+        this.error = null;
+        this.setLoading(true);
+        this.hooks.extendQueue();
+        this.persistQueue();
+        this.track = track;
+        this.silence.load(track);
+        this.recent.add(track.id);
+        if (prepared) this.active = prepared.element;
+        else resetElement(this.active);
+        if (audioGraph.isReady()) audioGraph.changeSource(this.active);
+        prepared?.output.disconnect();
+        setMediaMetadata(track);
+        setMediaPlaybackState(!this.active.paused);
+        const current = () => this.sequence === sequence;
+        try {
+            if (!prepared && gesture && this.preloader.startImmediately(track, startTime, sequence)) return;
+            const retry = this.listenRetry?.id === track.id ? this.listenRetry.attempt : 0;
+            const cached = retry || prepared ? null : this.preloader.get(track.id);
+            const stream =
+                prepared?.stream ??
+                (cached ? refreshSession(cached) : await resolveStream(track, this.quality, { attempt: retry }));
+            if (!current()) return;
+            this.stream = stream;
+            this.crossfading = false;
+            this.crossfadeUnavailable = false;
+            this.refreshServedQuality(stream);
+            this.rgValues = null;
+            this.applyVolume();
+            if (prepared) {
+                this.applyEffects();
+                if (this.active.paused && !(await this.safePlay())) return;
+                this.notify();
+            } else {
+                loadElement(this.active, stream.url);
+                this.applyEffects();
+                if (!stream.listenId && !(await waitForCanPlay(this.active))) return;
+                if (!current()) return;
+                if (startTime > 0) this.active.currentTime = startTime;
+                if (!(await this.safePlay())) return;
+            }
+            this.preloader.request();
+        } catch (error) {
+            if (!current()) return;
+            if (isAutoplayRejection(error)) {
+                this.autoplayBlocked = true;
+                return;
+            }
+            if (error instanceof ContentBlockedError) return this.hooks.playNext();
+            this.reportUnavailable(track, error);
+        } finally {
+            if (current()) this.setLoading(false);
+        }
+    }
+
+    updatePosition(): void {
+        setMediaPosition(this.active);
+    }
+}

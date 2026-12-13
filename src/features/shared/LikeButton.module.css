@@ -1,0 +1,7 @@
+.like.liked {
+    color: var(--color-like);
+}
+
+.filled {
+    fill: currentcolor;
+}

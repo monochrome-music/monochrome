@@ -1,0 +1,82 @@
+.bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+    height: 100%;
+    padding: var(--space-2) var(--space-4);
+}
+
+.info {
+    min-width: 0;
+}
+
+.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+}
+
+.seek {
+    max-width: calc(var(--readable-width) + var(--space-16) + var(--space-4));
+}
+
+.right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
+    min-width: 0;
+}
+
+.actions,
+.output,
+.mobileActions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.mobileActions {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .bar {
+        grid-template-areas:
+            'info actions'
+            'seek seek'
+            'controls controls';
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto auto;
+        gap: var(--space-1) var(--space-2);
+        padding: var(--space-2) var(--space-3);
+    }
+
+    .info {
+        grid-area: info;
+    }
+
+    .center {
+        display: contents;
+    }
+
+    .seek {
+        grid-area: seek;
+    }
+
+    .controls {
+        grid-area: controls;
+    }
+
+    .right {
+        display: none;
+    }
+
+    .mobileActions {
+        display: flex;
+        grid-area: actions;
+    }
+}

@@ -1,0 +1,90 @@
+import { Download, Radio, Shuffle } from 'lucide-react';
+import { useState, type CSSProperties } from 'react';
+import { discographyPlan } from '@/engine/downloads';
+import type { ArtistPage } from '@/engine/types';
+import { ArtistMenu, coverSrc, LikeButton, playCollection, type PlaySource, usePageAccent } from '@/features/shared';
+import { useDownloads } from '@/stores/downloads';
+import { usePlayer } from '@/stores/player';
+import { Button, IconButton, MoreMenu, PageHeader, toast } from '@/ui';
+import styles from './Artist.module.css';
+import { ArtistBio } from './ArtistBio';
+import { loadDiscographyTracks } from './discography';
+import { ArtistSocials } from './socials/ArtistSocials';
+
+type Busy = 'radio' | 'shuffle' | null;
+
+export function ArtistHero({ page }: { page: ArtistPage }) {
+    const { artist } = page;
+    const [busy, setBusy] = useState<Busy>(null);
+    const source: PlaySource = { key: `artist:${artist.id}`, artistId: artist.id };
+    const banner = coverSrc(artist.banner, 1280);
+    const bannerStyle = banner ? ({ '--banner': `url("${banner}")` } as CSSProperties) : undefined;
+    usePageAccent(coverSrc(artist.picture, 160));
+
+    const run = async (kind: Exclude<Busy, null>) => {
+        setBusy(kind);
+        try {
+            const tracks = await loadDiscographyTracks(page);
+            await playCollection(() => (tracks.length ? tracks : page.topTracks), source, true);
+            if (kind === 'radio' && tracks.length) await usePlayer.getState().enableRadio(tracks.slice(0, 5));
+        } finally {
+            setBusy(null);
+        }
+    };
+
+    const downloadDiscography = () => {
+        const releases = [...page.albums, ...page.eps, ...page.compilations];
+        if (!releases.length) {
+            toast.warning('No releases to download');
+            return;
+        }
+        void useDownloads.getState().downloadCollection(discographyPlan(artist, releases), { cover: artist.picture });
+    };
+
+    return (
+        <div className={styles.hero} data-banner={banner ? '' : undefined} style={bannerStyle}>
+            <PageHeader
+                title={artist.name}
+                type="Artist"
+                cover={coverSrc(artist.picture, 640)}
+                round
+                backdrop={banner ? undefined : coverSrc(artist.picture, 320)}
+                description={artist.biography && <ArtistBio name={artist.name} biography={artist.biography} />}
+                meta={artist.genres.slice(0, 3)}
+                actions={
+                    <>
+                        <Button
+                            variant="primary"
+                            pill
+                            icon={<Radio />}
+                            loading={busy === 'radio'}
+                            disabled={busy !== null}
+                            onClick={() => void run('radio')}
+                        >
+                            Radio
+                        </Button>
+                        <IconButton
+                            label="Shuffle"
+                            icon={<Shuffle />}
+                            variant="outline"
+                            disabled={busy !== null}
+                            onClick={() => void run('shuffle')}
+                        />
+                        <IconButton
+                            label="Download discography"
+                            icon={<Download />}
+                            variant="outline"
+                            onClick={downloadDiscography}
+                        />
+                        <LikeButton kind="artist" item={artist} size="md" variant="outline" />
+                        <MoreMenu label={`More options for ${artist.name}`}>
+                            <ArtistMenu artist={artist} />
+                        </MoreMenu>
+                    </>
+                }
+            >
+                <ArtistSocials name={artist.name} />
+            </PageHeader>
+        </div>
+    );
+}

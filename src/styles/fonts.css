@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@font-face {
+    font-family: 'SF Pro Display';
+    src: url('/fonts/apple/SFPRODISPLAYREGULAR.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SF Pro Display';
+    src: url('/fonts/apple/SFPRODISPLAYMEDIUM.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SF Pro Display';
+    src: url('/fonts/apple/SFPRODISPLAYBOLD.woff2') format('woff2');
+    font-weight: 600 800;
+    font-display: swap;
+}

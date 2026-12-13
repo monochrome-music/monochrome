@@ -1,0 +1,82 @@
+.block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-4);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: var(--space-3);
+}
+
+.option {
+    min-height: 3.5rem;
+    padding: var(--space-3) var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-fg);
+    font-size: var(--text-md);
+    font-weight: var(--weight-medium);
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+}
+
+.option:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-2);
+}
+
+.option:active {
+    transform: scale(0.97);
+}
+
+.option[aria-checked='true'] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.editor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.color {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-surface-2);
+    font-size: var(--text-sm);
+    cursor: pointer;
+}
+
+.color input {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-full);
+    background: none;
+    cursor: pointer;
+}
+
+.color input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.color input::-webkit-color-swatch {
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+}

@@ -1,0 +1,34 @@
+.badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding: 0 calc(var(--space-1) + 1px);
+    border-radius: var(--radius-sm);
+    background: rgb(var(--fg-rgb) / 0.08);
+    color: rgb(var(--fg-rgb) / 0.6);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-caps);
+    line-height: var(--leading-normal);
+    white-space: nowrap;
+}
+
+.details {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.row dt {
+    color: var(--color-muted);
+}
+
+.row dd {
+    margin: 0;
+}

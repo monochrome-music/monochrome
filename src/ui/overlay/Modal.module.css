@@ -1,0 +1,122 @@
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    background: var(--color-scrim);
+    backdrop-filter: blur(var(--blur-md));
+    animation: fade-in var(--duration-fast) var(--ease-out);
+}
+
+.dialog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: 90vh;
+    padding: var(--space-6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-xl);
+    animation: dialog-in var(--duration-normal) var(--ease-spring);
+}
+
+.dialog:focus-visible {
+    outline: none;
+}
+
+.sm {
+    max-width: var(--modal-sm);
+}
+
+.md {
+    max-width: var(--modal-md);
+}
+
+.lg {
+    max-width: var(--modal-lg);
+}
+
+.xl {
+    max-width: var(--modal-xl);
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.heading {
+    min-width: 0;
+}
+
+.title {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-snug);
+}
+
+.description {
+    margin-top: var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+}
+
+.close {
+    margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
+}
+
+.body {
+    line-height: var(--leading-normal);
+}
+
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+}
+
+.footer > :global(*) {
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-2)) scale(0.97);
+    }
+}
+
+@media (max-width: 768px) {
+    .backdrop {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .dialog {
+        max-width: none;
+        max-height: 92vh;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+    }
+}

@@ -1,0 +1,26 @@
+.waveform {
+    position: absolute;
+    inset: 0;
+}
+
+.base,
+.played {
+    position: absolute;
+    inset: 0;
+    mask: var(--waveform) center / 100% 100% no-repeat;
+}
+
+.base {
+    background: var(--color-track);
+}
+
+.played {
+    background: var(--color-muted);
+    clip-path: inset(0 calc(100% - var(--value)) 0 0);
+    transition: background-color var(--duration-normal) var(--ease-out);
+}
+
+[role='slider']:hover .played,
+[role='slider'][data-scrubbing] .played {
+    background: var(--color-fg);
+}

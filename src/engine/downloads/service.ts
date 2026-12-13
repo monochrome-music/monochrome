@@ -1,0 +1,90 @@
+import { imageUrl } from '@/engine/api/images';
+import { getSetting } from '@/engine/storage/settings';
+import { SETTINGS } from '@/engine/storage/settings-schema';
+import type { Track } from '@/engine/types';
+import { getTrackArtists, getTrackTitle } from '@/lib/track';
+import { runBulk, type BulkPlan, type BulkProgress } from './bulk';
+import { prepareBulkWriter, prepareSingleWriter } from './destination';
+import { toDownloadQuality, type DownloadQuality } from './formats';
+import { DownloadManager, type JobProgress } from './manager';
+import { progressFraction, type TrackProgress } from './progress';
+import { loadDownloadSettings } from './settings';
+import { runSingleDownload } from './single';
+
+export const downloadManager = new DownloadManager();
+
+const currentDownloadQuality = (): DownloadQuality => toDownloadQuality(getSetting(SETTINGS.downloadQuality));
+
+const PHASE_LABELS: Record<TrackProgress['phase'], string> = {
+    resolving: 'Resolving',
+    downloading: 'Downloading',
+    converting: 'Converting',
+    tagging: 'Adding metadata',
+};
+
+export const trackReport = (progress: TrackProgress): Partial<JobProgress> => ({
+    fraction: progressFraction(progress),
+    label: PHASE_LABELS[progress.phase],
+});
+
+export const enqueueTrackDownload = async (
+    track: Track,
+    quality: DownloadQuality = currentDownloadQuality()
+): Promise<string | null> => {
+    const key = `track-${track.id}`;
+    if (downloadManager.isActive(key)) return null;
+    await loadDownloadSettings();
+    const writer = await prepareSingleWriter();
+    return downloadManager.enqueue({
+        key,
+        kind: 'track',
+        title: getTrackTitle(track),
+        subtitle: getTrackArtists(track),
+        cover: track.album?.cover ? imageUrl(track.album.cover, 160) : null,
+        total: 1,
+        run: async ({ signal, report }) => {
+            await runSingleDownload(track, quality, writer, {
+                signal,
+                onProgress: (progress) => report(trackReport(progress)),
+            });
+        },
+    });
+};
+
+const bulkReport = (plan: BulkPlan, progress: BulkProgress): Partial<JobProgress> => {
+    const sectionShare = progress.sectionTotal ? progress.done / progress.sectionTotal : 1;
+    const multi = plan.sectionCount > 1;
+    const total = multi ? plan.sectionCount : progress.sectionTotal || plan.trackCount;
+    const position = multi ? progress.sectionIndex + sectionShare : progress.done;
+    const current = Math.min(total, Math.floor(position));
+    return {
+        fraction: total ? Math.min(position / total, 1) : null,
+        label: `${current}/${total} ${multi ? 'releases' : 'tracks'}`,
+        current,
+        total,
+        failed: progress.failed,
+        tracks: progress.tracks,
+        bytesPerSecond: progress.bytesPerSecond,
+    };
+};
+
+export const enqueueBulkDownload = async (
+    plan: BulkPlan,
+    options: { quality?: DownloadQuality; cover?: string | null } = {}
+): Promise<string | null> => {
+    const key = `${plan.kind}-${plan.folder}`;
+    if (downloadManager.isActive(key)) return null;
+    await loadDownloadSettings();
+    const writer = await prepareBulkWriter(plan.folder);
+    const quality = options.quality ?? currentDownloadQuality();
+    return downloadManager.enqueue({
+        key,
+        kind: plan.kind,
+        title: plan.name,
+        subtitle: plan.sectionCount > 1 ? `${plan.sectionCount} releases` : `${plan.trackCount} tracks`,
+        cover: options.cover ?? null,
+        total: plan.sectionCount > 1 ? plan.sectionCount : plan.trackCount,
+        run: ({ signal, report }) =>
+            runBulk(plan, quality, writer, { signal, onProgress: (progress) => report(bulkReport(plan, progress)) }),
+    });
+};

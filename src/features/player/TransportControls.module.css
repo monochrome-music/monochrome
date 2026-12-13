@@ -1,0 +1,26 @@
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+.lg {
+    gap: var(--space-4);
+}
+
+.toggle {
+    position: relative;
+}
+
+.toggle[data-active]::after {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: var(--space-1);
+    height: var(--space-1);
+    border-radius: var(--radius-full);
+    background: currentcolor;
+    content: '';
+    translate: -50% 0;
+}

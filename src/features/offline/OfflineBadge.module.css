@@ -1,0 +1,10 @@
+.badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--color-primary);
+}
+
+.badge svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}

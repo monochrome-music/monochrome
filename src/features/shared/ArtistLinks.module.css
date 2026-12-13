@@ -1,0 +1,12 @@
+.links {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.inline {
+    display: inline;
+}

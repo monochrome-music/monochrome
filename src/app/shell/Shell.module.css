@@ -1,0 +1,112 @@
+.shell {
+    --sidebar-current: var(--sidebar-width);
+
+    display: grid;
+    grid-template-areas: 'sidebar main';
+    grid-template-columns: auto minmax(0, 1fr);
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.collapsed {
+    --sidebar-current: var(--sidebar-width-collapsed);
+}
+
+.main {
+    --main-top: var(--space-4);
+
+    grid-area: main;
+    min-width: 0;
+    padding: var(--main-top) var(--content-padding) var(--space-16);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+.shell:has(.player:not(:empty)) .main {
+    padding-bottom: calc(var(--player-height) + var(--player-inset) * 2 + var(--space-12));
+}
+
+.page {
+    min-width: 0;
+}
+
+.player {
+    position: fixed;
+    bottom: max(var(--player-inset), env(safe-area-inset-bottom));
+    left: calc(var(--sidebar-current) + 2%);
+    z-index: var(--z-player);
+    width: calc(96% - var(--sidebar-current));
+    height: var(--player-height);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-player);
+    box-shadow: var(--shadow-xl);
+    backdrop-filter: blur(var(--blur-lg)) saturate(1.4);
+    transition:
+        left var(--duration-normal) var(--ease-out),
+        width var(--duration-normal) var(--ease-out);
+}
+
+:global(:root:not([data-now-playing])) .player {
+    view-transition-name: np-sheet;
+}
+
+:global(:root[data-transition^='np-']) .player {
+    background: var(--color-surface);
+}
+
+:global(:root[data-now-playing]) .player {
+    visibility: hidden;
+}
+
+.player:empty {
+    display: none;
+}
+
+.panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-panel);
+    display: flex;
+    flex-direction: column;
+    width: min(var(--panel-width), 90vw);
+    border-left: 1px solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-xl);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition:
+        transform var(--duration-slow) var(--ease-drawer),
+        visibility 0s linear var(--duration-slow);
+}
+
+.panelOpen {
+    transform: none;
+    visibility: visible;
+    transition: transform var(--duration-slow) var(--ease-drawer);
+}
+
+@media (max-width: 768px) {
+    .shell {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'main';
+    }
+
+    .main {
+        --main-top: calc(var(--space-4) + env(safe-area-inset-top));
+    }
+
+    .player {
+        right: var(--space-2);
+        left: var(--space-2);
+        width: auto;
+    }
+
+    .panel {
+        width: 100vw;
+        border-left: 0;
+    }
+}

@@ -1,0 +1,16 @@
+.fallback {
+    display: grid;
+    place-items: center;
+    min-height: 40vh;
+}
+
+.homeLink {
+    display: inline-flex;
+    align-items: center;
+    height: var(--size-md);
+    padding: 0 var(--space-6);
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: var(--weight-semibold);
+}

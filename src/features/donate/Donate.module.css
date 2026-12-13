@@ -1,0 +1,136 @@
+.page {
+    container-type: inline-size;
+}
+
+.layout {
+    display: grid;
+    grid-template-areas:
+        'side main'
+        'remind main';
+    grid-template-columns: minmax(0, var(--drawer-width)) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-16);
+    width: 100%;
+    max-width: var(--modal-xl);
+    margin: 0 auto;
+    padding: var(--space-8) 0 var(--space-16);
+}
+
+.side {
+    display: flex;
+    flex-direction: column;
+    grid-area: side;
+}
+
+.title {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+}
+
+.lede {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--text-md);
+    line-height: var(--leading-normal);
+}
+
+.goal {
+    margin-top: var(--space-8);
+}
+
+.raised {
+    font-size: calc(var(--text-xl) * 1.75);
+    font-weight: var(--weight-bold);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+    font-variant-numeric: tabular-nums;
+}
+
+.target {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+.track {
+    flex: 1;
+}
+
+.percent {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.supporters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-6);
+    font-size: var(--text-sm);
+}
+
+.supportersLabel {
+    flex-basis: 100%;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+}
+
+.supporter {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    grid-area: main;
+    min-width: 0;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-top: var(--space-6);
+    animation: fade var(--duration-normal) var(--ease-out);
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@container (max-width: 820px) {
+    .layout {
+        grid-template-areas:
+            'side'
+            'main'
+            'remind';
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        gap: var(--space-8);
+        max-width: var(--readable-width);
+        padding-top: var(--space-5);
+    }
+
+    .goal {
+        margin-top: var(--space-6);
+    }
+
+    .raised {
+        font-size: calc(var(--text-xl) * 1.5);
+    }
+}

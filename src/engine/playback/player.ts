@@ -1,0 +1,198 @@
+import { isIos } from '@/engine/audio/platform';
+import { getSetting, setSetting } from '@/engine/storage/settings';
+import { SETTINGS } from '@/engine/storage/settings-schema';
+import type { Quality, Track } from '@/engine/types';
+import { PlayerCore } from './core';
+import { createCrossfader } from './crossfade-runner';
+import { QueueExtension } from './extension';
+import { attachListeners } from './listeners';
+import { registerMediaSessionHandlers } from './media-session';
+import { playNext, playPrevious, type Navigation } from './navigation';
+import { loadQueue } from './persistence';
+import * as edits from './queue-actions';
+import type { RepeatMode } from './queue-model';
+import { startRadio } from './radio';
+import { Recovery } from './recovery';
+import { Seeker } from './seeker';
+
+export interface PlayContext {
+    artistId?: string | null;
+}
+
+const SEEK_STEP_S = 10;
+
+export class Player {
+    readonly core = new PlayerCore();
+    private readonly recovery = new Recovery(this.core);
+    private readonly extension = new QueueExtension(this.core, (tracks) => this.addToQueue(tracks));
+    private readonly crossfade = createCrossfader(this.core);
+    private readonly seeker = new Seeker(this.core);
+    private readonly navigation: Navigation = {
+        core: this.core,
+        extension: this.extension,
+        addToQueue: (tracks) => this.addToQueue(tracks),
+    };
+
+    constructor() {
+        const core = this.core;
+        core.hooks = {
+            playNext: () => this.next(),
+            recover: () => this.recovery.recoverMidPlay(),
+            extendQueue: () => void this.extension.extendArtistIfNeeded(),
+        };
+        const muted = getSetting(SETTINGS.muted);
+        for (const element of core.elements) element.muted = muted;
+        const restored = loadQueue();
+        if (restored) {
+            core.queue.restore(restored);
+            core.restoreTrack();
+        }
+        attachListeners(core, {
+            playNext: () => void this.next(0, true),
+            crossfade: (fadeStart) => this.crossfade(fadeStart),
+            retryStream: () => void this.recovery.retryStream(),
+            registerMediaSession: () => registerMediaSessionHandlers(this),
+        });
+        if (!isIos) registerMediaSessionHandlers(this);
+        core.applyVolume();
+    }
+
+    setPlayGate(gate: () => boolean): void {
+        this.core.playGate = gate;
+    }
+
+    get radioEnabled(): boolean {
+        return this.extension.radioEnabled;
+    }
+
+    get radioLoading(): boolean {
+        return this.extension.radioLoading;
+    }
+
+    async playTracks(tracks: readonly Track[], startIndex = 0, context: PlayContext = {}): Promise<void> {
+        if (!tracks.length) return;
+        this.core.queue.set(tracks, Math.max(0, Math.min(startIndex, tracks.length - 1)));
+        this.extension.setArtistContext(context.artistId ?? null);
+        await this.core.playFromQueue(0);
+    }
+
+    async playAt(index: number): Promise<void> {
+        const queue = this.core.queue;
+        if (index < 0 || index >= queue.active.length) return;
+        queue.index = index;
+        await this.core.playFromQueue(0);
+    }
+
+    async togglePlay(): Promise<void> {
+        const core = this.core;
+        const element = core.active;
+        if (!(element.src || element.currentSrc) || element.error) {
+            if (!core.track) return;
+            const start = element.error ? 0 : core.resumePosition;
+            core.resumePosition = 0;
+            await core.playFromQueue(start);
+            return;
+        }
+        if (element.paused) {
+            await core.safePlay(element).catch(() => core.playFromQueue(0));
+            return;
+        }
+        this.pause();
+    }
+
+    pause(): void {
+        this.core.active.pause();
+        this.core.persistQueue();
+    }
+
+    async resume(): Promise<void> {
+        if (this.core.active.paused) await this.togglePlay();
+    }
+
+    seek(seconds: number, { resume = false } = {}): void {
+        this.seeker.seek(seconds, resume);
+    }
+
+    seekBy(seconds: number = SEEK_STEP_S): void {
+        this.seek((this.core.active.currentTime || 0) + seconds);
+    }
+
+    next(depth = 0, gesture = false): Promise<void> {
+        return playNext(this.navigation, depth, gesture);
+    }
+
+    prev(depth = 0): void {
+        playPrevious(this.core, depth);
+    }
+
+    setVolume(volume: number): void {
+        const value = Math.max(0, Math.min(1, volume));
+        this.core.userVolume = value;
+        setSetting(SETTINGS.volume, value);
+        this.core.applyVolume();
+        this.core.notify();
+    }
+
+    toggleMute(): void {
+        this.core.setMuted(!this.core.active.muted);
+    }
+
+    setQuality(quality: Quality): void {
+        this.core.quality = quality;
+        setSetting(SETTINGS.playbackQuality, quality);
+        this.core.notify();
+    }
+
+    cycleRepeat(): RepeatMode {
+        const mode = this.core.queue.cycleRepeat();
+        this.core.persistQueue();
+        return mode;
+    }
+
+    toggleShuffle(): void {
+        this.core.queue.toggleShuffle();
+        this.core.persistQueue();
+        this.core.preloader.request();
+    }
+
+    addToQueue(tracks: readonly Track[]): Promise<void> {
+        return edits.addToQueue(this.core, tracks);
+    }
+
+    addNext(tracks: readonly Track[]): void {
+        edits.addNext(this.core, tracks);
+    }
+
+    removeFromQueue(index: number): Promise<void> {
+        return edits.removeFromQueue(this.core, index);
+    }
+
+    moveInQueue(from: number, to: number): void {
+        edits.moveInQueue(this.core, from, to);
+    }
+
+    clearQueue(): void {
+        edits.clearQueue(this.core);
+    }
+
+    enableRadio(seeds: readonly Track[] = []): Promise<void> {
+        return startRadio(this.core, this.extension, seeds, (tracks) => this.playTracks(tracks, 0));
+    }
+
+    disableRadio(): void {
+        if (this.extension.radioEnabled) this.extension.disableRadio();
+    }
+
+    setSleepTimer(minutes: number | 'track' | null): void {
+        if (minutes === null) this.core.sleep.clear();
+        else this.core.sleep.set(minutes);
+    }
+
+    setArtistContext(artistId: string | null): void {
+        this.extension.setArtistContext(artistId);
+    }
+}
+
+let instance: Player | null = null;
+
+export const getPlayer = (): Player => (instance ??= new Player());

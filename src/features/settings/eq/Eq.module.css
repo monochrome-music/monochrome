@@ -1,0 +1,324 @@
+.studio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-4);
+}
+
+.panel,
+.search {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+.toolbar,
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-2);
+}
+
+.actions {
+    align-items: center;
+}
+
+.grow {
+    flex: 1;
+    min-width: 0;
+}
+
+.numberField {
+    width: calc(var(--size-xl) * 1.5);
+}
+
+.inline {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+}
+
+.meta {
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+}
+
+.bands {
+    display: flex;
+    gap: var(--space-1);
+    overflow-x: auto;
+    padding: var(--space-3) var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+}
+
+.band {
+    display: flex;
+    flex: 1 0 var(--size-sm);
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    font-variant-numeric: tabular-nums;
+}
+
+.bandInput {
+    height: calc(var(--size-xl) * 2.5);
+    margin: 0;
+    writing-mode: vertical-lr;
+    direction: rtl;
+    accent-color: var(--color-fg);
+    cursor: pointer;
+}
+
+.bandValue,
+.bandLabel {
+    font-size: var(--text-2xs);
+    color: var(--color-muted);
+    white-space: nowrap;
+}
+
+.preamp {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+}
+
+.preampLabel {
+    color: var(--color-muted);
+}
+
+.preampValue,
+.bandGainValue {
+    min-width: var(--size-xl);
+    text-align: right;
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+}
+
+.bandList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.bandRow {
+    display: grid;
+    grid-template-columns:
+        var(--size-2xs) calc(var(--size-xl) * 1.75) calc(var(--size-xl) * 1.5) 1fr auto calc(var(--size-xl) * 1.5)
+        calc(var(--size-xl) * 1.5) auto;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.bandIndex {
+    font-size: var(--text-xs);
+    color: var(--color-subtle);
+    text-align: center;
+}
+
+.bandType,
+.bandChannel,
+.bandGain {
+    min-width: 0;
+}
+
+.results {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(var(--size-xl) * 4);
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.result {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    background: none;
+    color: var(--color-fg);
+    font: inherit;
+    font-size: var(--text-sm);
+    text-align: left;
+}
+
+.results > li + li,
+.results > .result + .result {
+    border-top: 1px solid var(--color-border);
+}
+
+button.result {
+    cursor: pointer;
+}
+
+button.result:hover,
+.result[aria-pressed='true'],
+.result[aria-current='true'] {
+    background: var(--color-highlight-faint);
+}
+
+.graph {
+    margin: 0;
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+}
+
+.graph svg {
+    display: block;
+    width: 100%;
+    height: calc(var(--size-xl) * 2.5);
+}
+
+.graph path {
+    fill: none;
+    stroke-width: var(--border-thick);
+    vector-effect: non-scaling-stroke;
+}
+
+.gridLine {
+    stroke: var(--color-border);
+    vector-effect: non-scaling-stroke;
+}
+
+.limitLine {
+    stroke: var(--color-primary);
+    stroke-dasharray: 2 4;
+    vector-effect: non-scaling-stroke;
+}
+
+.curveOriginal {
+    stroke: var(--color-subtle);
+}
+
+.curveTarget {
+    stroke: var(--color-warning);
+    stroke-dasharray: 4 4;
+}
+
+.curveCorrected {
+    stroke: var(--color-success);
+}
+
+.legend {
+    display: flex;
+    gap: var(--space-4);
+    padding-top: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+}
+
+.legend > span::before {
+    content: '';
+    display: inline-block;
+    width: var(--space-3);
+    height: var(--border-thick);
+    margin-right: var(--space-1);
+    vertical-align: middle;
+}
+
+.legendOriginal::before {
+    background: var(--color-subtle);
+}
+
+.legendTarget::before {
+    background: var(--color-warning);
+}
+
+.legendCorrected::before {
+    background: var(--color-success);
+}
+
+@media (max-width: 768px) {
+    .bandRow {
+        grid-template-columns: var(--size-2xs) 1fr 1fr auto;
+        grid-template-areas:
+            'idx type freq remove'
+            'idx gain gain value'
+            'idx q channel channel';
+        padding-bottom: var(--space-2);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .bandRow .numberField {
+        width: 100%;
+    }
+
+    .bandRow > :nth-child(1) {
+        grid-area: idx;
+    }
+
+    .bandRow > :nth-child(2) {
+        grid-area: type;
+    }
+
+    .bandRow > :nth-child(3) {
+        grid-area: freq;
+    }
+
+    .bandRow > :nth-child(4) {
+        grid-area: gain;
+    }
+
+    .bandRow > :nth-child(5) {
+        grid-area: value;
+    }
+
+    .bandRow > :nth-child(6) {
+        grid-area: q;
+    }
+
+    .bandRow > :nth-child(7) {
+        grid-area: channel;
+    }
+
+    .bandRow > :nth-child(8) {
+        grid-area: remove;
+    }
+}
+
+.modeRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.howTo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    font-size: var(--text-sm);
+}
+
+.howToTitle {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+}
+
+.howToSteps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0;
+    padding-left: var(--space-5);
+    color: var(--color-muted);
+}

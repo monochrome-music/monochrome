@@ -1,0 +1,82 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    font-size: var(--text-sm);
+}
+
+.identity {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: var(--space-4);
+}
+
+.preview {
+    box-shadow: var(--shadow-md);
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.name {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+}
+
+.description {
+    flex: 1;
+    min-height: 0;
+    resize: none;
+}
+
+.optional {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+}
+
+.toggle {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    cursor: pointer;
+}
+
+.toggleText {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-1) / 2);
+    font-weight: var(--weight-medium);
+}
+
+.toggleHint {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-regular);
+}
+
+@media (max-width: 480px) {
+    .identity {
+        grid-template-columns: 6rem minmax(0, 1fr);
+    }
+}
+
+.coverRow {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.coverRow > :first-child {
+    flex: 1;
+    min-width: 0;
+}

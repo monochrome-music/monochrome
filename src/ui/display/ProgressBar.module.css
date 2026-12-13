@@ -1,0 +1,45 @@
+.track {
+    position: relative;
+    height: var(--space-1);
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background: var(--color-track);
+}
+
+.fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-fg);
+    transform: scaleX(var(--progress));
+    transform-origin: left;
+    transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.success .fill {
+    background: var(--color-success);
+}
+
+.warning .fill {
+    background: var(--color-warning);
+}
+
+.danger .fill {
+    background: var(--color-danger);
+}
+
+.indeterminate .fill {
+    width: 40%;
+    transform: none;
+    animation: indeterminate var(--duration-shimmer) var(--ease-in-out) infinite;
+}
+
+@keyframes indeterminate {
+    from {
+        translate: -100% 0;
+    }
+
+    to {
+        translate: 250% 0;
+    }
+}

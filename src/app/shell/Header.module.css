@@ -1,0 +1,81 @@
+.header {
+    position: relative;
+    z-index: var(--z-raised);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--header-height);
+    margin-bottom: var(--space-8);
+}
+
+.header .hamburger {
+    display: none;
+}
+
+.history {
+    display: flex;
+    gap: var(--space-2);
+    flex-shrink: 0;
+}
+
+.search {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.search input.searchOpen {
+    border-color: var(--color-fg);
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    box-shadow: none;
+}
+
+.accountHost {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.accountHost:empty {
+    display: none;
+}
+
+.accountFallback {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: calc(var(--size-sm) + var(--space-1));
+    height: calc(var(--size-sm) + var(--space-1));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-fg);
+    transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.accountFallback:hover {
+    background: var(--color-surface-2);
+}
+
+.accountFallback svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+.accountHost:not(:empty) + .accountFallback {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .header {
+        gap: var(--space-2);
+        margin-bottom: var(--space-6);
+    }
+
+    .header .hamburger {
+        display: inline-flex;
+    }
+
+    .history {
+        display: none;
+    }
+}

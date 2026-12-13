@@ -1,0 +1,155 @@
+.artwork {
+    position: relative;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+button.artwork {
+    cursor: pointer;
+}
+
+.artwork .image {
+    border-radius: inherit;
+}
+
+.artwork.square {
+    border-radius: 0;
+}
+
+.artwork.disc {
+    overflow: visible;
+    border: var(--border-thick) solid rgb(var(--fg-rgb) / 0.8);
+    border-radius: var(--radius-full);
+    box-shadow: none;
+    animation: disc-spin 200s linear infinite;
+}
+
+.artwork.discPaused {
+    animation-play-state: paused;
+}
+
+.artwork.disc .image {
+    border-radius: var(--radius-full);
+    mask-image: radial-gradient(circle closest-side, transparent 13.8%, black calc(13.8% + 1px));
+}
+
+.discRing {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 23.5%;
+    height: 23.5%;
+    border: var(--border-thick) solid rgb(var(--fg-rgb) / 0.8);
+    border-radius: var(--radius-full);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+@keyframes disc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .artwork.disc {
+        animation: none;
+    }
+}
+
+.fadeable {
+    transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.idle {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.idleCursor,
+.idleCursor * {
+    cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fadeable,
+    .uiToggle {
+        transition: none;
+    }
+}
+
+.uiToggle {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    z-index: var(--z-raised);
+    transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.uiToggle button {
+    border-color: transparent;
+    background: rgb(0 0 0 / 0.24);
+    color: rgb(var(--fg-rgb) / 0.75);
+}
+
+.uiToggleHidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.draggable {
+    transform: translateY(var(--np-drag-offset, 0));
+    opacity: calc(1 - (var(--np-drag-progress, 0) * 0.16));
+    transition:
+        transform var(--duration-normal) var(--ease-out),
+        opacity var(--duration-normal) var(--ease-out);
+}
+
+.draggable[data-dragging] {
+    transition: none;
+}
+
+.dragHandle {
+    position: absolute;
+    top: calc(var(--space-3) + env(safe-area-inset-top));
+    left: 50%;
+    z-index: var(--z-raised);
+    display: none;
+    width: calc(var(--space-12) + var(--space-1));
+    height: var(--space-4);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: grab;
+    transform: translateX(-50%);
+    touch-action: none;
+}
+
+.dragHandle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--space-12);
+    height: var(--space-1);
+    border-radius: var(--radius-full);
+    background: rgb(var(--fg-rgb) / 0.28);
+    transform: translate(-50%, -50%);
+}
+
+.lyricsUnavailable {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .dragHandle {
+        display: block;
+    }
+}

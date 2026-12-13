@@ -1,0 +1,151 @@
+.slider {
+    --bar-h: var(--space-1);
+    --bar-h-hover: var(--space-2);
+    --bar-h-active: var(--space-3);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: var(--size-xs);
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+}
+
+.sm {
+    --bar-h-hover: calc(var(--space-1) * 1.5);
+    --bar-h-active: calc(var(--space-1) * 1.5);
+}
+
+.slider[aria-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.slider:focus-visible {
+    outline: none;
+}
+
+.track {
+    position: relative;
+    width: 100%;
+    height: var(--bar-h);
+    border-radius: var(--radius-full);
+    background: var(--color-track);
+    transition: height var(--duration-slow) var(--ease-spring);
+}
+
+.slider:hover .track {
+    height: var(--bar-h-hover);
+}
+
+.slider[data-scrubbing] .track {
+    height: var(--bar-h-active);
+}
+
+.backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hover,
+.fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.hover {
+    width: var(--hover);
+    background: var(--color-track);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.slider:hover:not([data-scrubbing]) .hover {
+    opacity: 1;
+}
+
+.fill {
+    width: var(--value);
+    background: var(--color-muted);
+    transition: background-color var(--duration-normal) var(--ease-out);
+}
+
+.slider:hover .fill,
+.slider:focus-visible .fill,
+.slider[data-scrubbing] .fill {
+    background: var(--color-fg);
+}
+
+.thumb {
+    position: absolute;
+    top: 50%;
+    left: var(--value);
+    width: var(--space-3);
+    height: var(--space-3);
+    border-radius: var(--radius-full);
+    background: var(--color-fg);
+    box-shadow: var(--shadow-sm);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+    transition:
+        opacity var(--duration-fast) var(--ease-out),
+        transform var(--duration-normal) var(--ease-spring);
+    pointer-events: none;
+}
+
+.sm .thumb {
+    display: block;
+}
+
+.md .thumb {
+    display: none;
+}
+
+.sm:hover .thumb,
+.sm:focus-visible .thumb,
+.sm[data-scrubbing] .thumb {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.slider:focus-visible .track {
+    outline: var(--focus-width) solid var(--color-fg);
+    outline-offset: var(--space-1);
+}
+
+.tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: var(--hover);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--color-fg);
+    color: var(--color-bg);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: var(--shadow-md);
+    transform: translateX(-50%);
+    pointer-events: none;
+    animation: tip-in var(--duration-fast) var(--ease-out);
+}
+
+@keyframes tip-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, var(--space-1)) scale(0.85);
+    }
+}
+
+.slider[data-backdrop] .track,
+.slider[data-backdrop] .hover,
+.slider[data-backdrop] .fill {
+    background: transparent;
+}

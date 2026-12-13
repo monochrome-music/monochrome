@@ -1,0 +1,78 @@
+import { queuePlan } from '@/engine/downloads';
+import { SCROBBLERS } from '@/engine/scrobble/services';
+import { loveOnLike } from '@/engine/scrobble/session';
+import { setFavorite } from '@/engine/storage/favorites';
+import type { FavoriteItems, FavoriteKind, Track } from '@/engine/types';
+import { copyText, shareUrl } from '@/lib/url';
+import { useDownloads } from '@/stores/downloads';
+import { useLibrary } from '@/stores/library';
+import { usePlayer } from '@/stores/player';
+import { useQueue } from '@/stores/queue';
+import { useScrobble } from '@/stores/scrobble';
+import { toast } from '@/ui';
+import { playTracksFrom } from './playSource';
+
+const count = (tracks: readonly Track[]) => (tracks.length === 1 ? `"${tracks[0]?.title}"` : `${tracks.length} tracks`);
+
+export const playNext = (tracks: readonly Track[]): void => {
+    if (!tracks.length) return;
+    useQueue.getState().addNext(tracks);
+    toast(`Playing ${count(tracks)} next`);
+};
+
+export const addToQueue = async (tracks: readonly Track[]): Promise<void> => {
+    if (!tracks.length) return;
+    await useQueue.getState().addToQueue(tracks);
+    toast(`Added ${count(tracks)} to queue`);
+};
+
+export const startRadio = async (track: Track): Promise<void> => {
+    await playTracksFrom([track]);
+    await usePlayer.getState().enableRadio([track]);
+    toast('Infinite radio started', { description: `Based on ${track.title}` });
+};
+
+export const downloadTracks = async (tracks: readonly Track[]): Promise<void> => {
+    const { downloadTrack, downloadCollection } = useDownloads.getState();
+    const [first] = tracks;
+    if (!first) return;
+    await (tracks.length === 1 ? downloadTrack(first) : downloadCollection(queuePlan(tracks)));
+};
+
+export const copyLink = async (path: string): Promise<void> => {
+    const url = shareUrl(path);
+    if (await copyText(url)) toast.success('Link copied to clipboard!');
+    else toast(url);
+};
+
+export const shareLink = async (title: string, path: string): Promise<void> => {
+    const url = shareUrl(path);
+    if (!navigator.share) return copyLink(path);
+    try {
+        await navigator.share({ title, url });
+    } catch (error) {
+        if (error instanceof Error && error.name !== 'AbortError') await copyLink(path);
+    }
+};
+
+export const openInNewTab = (path: string): void => {
+    window.open(shareUrl(path), '_blank', 'noopener');
+};
+
+const reportScrobble = useScrobble.getState().reportError;
+
+export const toggleLike = async <K extends FavoriteKind>(kind: K, item: FavoriteItems[K]): Promise<boolean> => {
+    const liked = await useLibrary.getState().toggleFavorite(kind, item);
+    if (liked && kind === 'track') loveOnLike(item as Track, SCROBBLERS, reportScrobble);
+    return liked;
+};
+
+export const likeTracks = async (tracks: readonly Track[]): Promise<void> => {
+    const liked = useLibrary.getState().favoriteIds.track;
+    const fresh = tracks.filter((track) => !liked.has(track.id));
+    await Promise.all(fresh.map((track) => setFavorite('track', track, true)));
+    fresh.forEach((track) => loveOnLike(track, SCROBBLERS, reportScrobble));
+    toast.success(fresh.length ? `Liked ${count(fresh)}` : 'Already in Liked');
+};
+
+export const SIGN_IN_TO_SHARE = 'Sign in to share playlists. Public links only work for synced playlists.';

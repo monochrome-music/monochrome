@@ -1,0 +1,35 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: 100%;
+    max-width: var(--modal-xl);
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.content,
+.result {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.content {
+    padding-bottom: var(--space-8);
+}
+
+.tabTitle {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+}

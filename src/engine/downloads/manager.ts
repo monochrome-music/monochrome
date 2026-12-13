@@ -1,0 +1,213 @@
+import { isAbortError } from '@/lib/async';
+import { uuid } from '@/lib/id';
+import { describeDownloadError } from './errors';
+import type { JobTrack } from './progress';
+
+type JobStatus = 'queued' | 'running' | 'completed' | 'partial' | 'failed' | 'cancelled';
+
+export interface JobProgress {
+    fraction: number | null;
+    label: string;
+    current: number;
+    total: number;
+    failed: number;
+    tracks: readonly JobTrack[];
+    bytesPerSecond: number;
+}
+
+interface JobOutcome {
+    total: number;
+    failed: number;
+    firstError: string | null;
+    failedTitles?: readonly string[];
+}
+
+export const describeFailedTracks = (titles: readonly string[] | undefined, limit = 3): string => {
+    if (!titles?.length) return '';
+    const shown = titles.slice(0, limit).join(', ');
+    const rest = titles.length - limit;
+    return rest > 0 ? `${shown} and ${rest} more` : shown;
+};
+
+interface JobSpec {
+    key: string;
+    kind: string;
+    title: string;
+    subtitle: string;
+    cover: string | null;
+    total: number;
+    run(context: { signal: AbortSignal; report(progress: Partial<JobProgress>): void }): Promise<JobOutcome | void>;
+}
+
+export interface DownloadJob {
+    id: string;
+    key: string;
+    kind: string;
+    title: string;
+    subtitle: string;
+    cover: string | null;
+    status: JobStatus;
+    progress: JobProgress;
+    error: string | null;
+    outcome: JobOutcome | null;
+    createdAt: number;
+}
+
+type JobsListener = (jobs: readonly DownloadJob[]) => void;
+
+const IDLE = { tracks: [], bytesPerSecond: 0 } satisfies Pick<JobProgress, 'tracks' | 'bytesPerSecond'>;
+
+const ACTIVE: ReadonlySet<JobStatus> = new Set(['queued', 'running']);
+
+const outcomeStatus = (outcome: JobOutcome | null): JobStatus => {
+    if (!outcome?.failed) return 'completed';
+    return outcome.failed >= outcome.total ? 'failed' : 'partial';
+};
+
+export class DownloadManager {
+    private jobs: DownloadJob[] = [];
+    private readonly specs = new Map<string, JobSpec>();
+    private readonly controllers = new Map<string, AbortController>();
+    private readonly listeners = new Set<JobsListener>();
+
+    constructor(private concurrency = 2) {}
+
+    setConcurrency(value: number): void {
+        this.concurrency = Math.max(1, Math.floor(value));
+        this.pump();
+    }
+
+    snapshot(): readonly DownloadJob[] {
+        return this.jobs;
+    }
+
+    subscribe(listener: JobsListener): () => void {
+        this.listeners.add(listener);
+        return () => this.listeners.delete(listener);
+    }
+
+    isActive(key: string): boolean {
+        return this.jobs.some((job) => job.key === key && ACTIVE.has(job.status));
+    }
+
+    enqueue(spec: JobSpec): string | null {
+        if (this.isActive(spec.key)) return null;
+        const id = uuid();
+        this.specs.set(id, spec);
+        this.jobs = [
+            ...this.jobs,
+            {
+                id,
+                key: spec.key,
+                kind: spec.kind,
+                title: spec.title,
+                subtitle: spec.subtitle,
+                cover: spec.cover,
+                status: 'queued',
+                progress: {
+                    fraction: null,
+                    label: 'Queued',
+                    current: 0,
+                    total: spec.total,
+                    failed: 0,
+                    ...IDLE,
+                },
+                error: null,
+                outcome: null,
+                createdAt: Date.now(),
+            },
+        ];
+        this.emit();
+        this.pump();
+        return id;
+    }
+
+    cancel(id: string): void {
+        const job = this.find(id);
+        if (!job || !ACTIVE.has(job.status)) return;
+        this.controllers.get(id)?.abort();
+        this.update(id, {
+            status: 'cancelled',
+            progress: { ...job.progress, label: 'Cancelled', ...IDLE },
+        });
+        this.pump();
+    }
+
+    retry(id: string): void {
+        const job = this.find(id);
+        if (!job || ACTIVE.has(job.status) || this.isActive(job.key)) return;
+        this.update(id, {
+            status: 'queued',
+            error: null,
+            outcome: null,
+            progress: { ...job.progress, fraction: null, label: 'Queued', current: 0, failed: 0, ...IDLE },
+        });
+        this.pump();
+    }
+
+    remove(id: string): void {
+        this.cancel(id);
+        this.specs.delete(id);
+        this.jobs = this.jobs.filter((job) => job.id !== id);
+        this.emit();
+    }
+
+    clearFinished(): void {
+        for (const job of this.jobs) if (!ACTIVE.has(job.status)) this.specs.delete(job.id);
+        this.jobs = this.jobs.filter((job) => ACTIVE.has(job.status));
+        this.emit();
+    }
+
+    private find(id: string) {
+        return this.jobs.find((job) => job.id === id);
+    }
+
+    private update(id: string, patch: Partial<DownloadJob>) {
+        this.jobs = this.jobs.map((job) => (job.id === id ? { ...job, ...patch } : job));
+        this.emit();
+    }
+
+    private emit() {
+        for (const listener of this.listeners) listener(this.jobs);
+    }
+
+    private pump() {
+        const running = this.jobs.filter((job) => job.status === 'running').length;
+        const next = this.jobs.filter((job) => job.status === 'queued').slice(0, this.concurrency - running);
+        for (const job of next) void this.start(job.id);
+    }
+
+    private async start(id: string) {
+        const spec = this.specs.get(id);
+        if (!spec) return;
+        const controller = new AbortController();
+        this.controllers.set(id, controller);
+        const report = (progress: Partial<JobProgress>) => {
+            const job = this.find(id);
+            if (!controller.signal.aborted && job?.status === 'running') {
+                this.update(id, { progress: { ...job.progress, ...progress } });
+            }
+        };
+        this.update(id, { status: 'running' });
+        report({ label: 'Starting' });
+        try {
+            const outcome = (await spec.run({ signal: controller.signal, report })) ?? null;
+            if (controller.signal.aborted) return;
+            const progress = this.find(id)?.progress;
+            const status = outcomeStatus(outcome);
+            this.update(id, {
+                status,
+                outcome,
+                error: status === 'failed' ? (outcome?.firstError ?? null) : null,
+                ...(progress ? { progress: { ...progress, fraction: 1, label: 'Done', ...IDLE } } : {}),
+            });
+        } catch (error) {
+            if (controller.signal.aborted) return;
+            if (isAbortError(error)) this.update(id, { status: 'cancelled' });
+            else this.update(id, { status: 'failed', error: describeDownloadError(error) });
+        } finally {
+            if (this.controllers.get(id) === controller) this.controllers.delete(id);
+            this.pump();
+        }
+    }
+}

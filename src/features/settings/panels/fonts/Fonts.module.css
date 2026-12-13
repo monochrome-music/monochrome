@@ -1,0 +1,63 @@
+.form {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.nameInput {
+    width: calc(var(--size-xl) * 2);
+}
+
+.fonts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-4) var(--space-3);
+}
+
+.font {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    border-radius: var(--radius-md);
+    transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.font[data-active] {
+    background: var(--color-surface-3);
+}
+
+.use {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-2) var(--space-3);
+    overflow: hidden;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.use:hover,
+.use:focus-visible,
+.font[data-active] .use {
+    color: var(--color-fg);
+}
+
+@media (max-width: 768px) {
+    .form {
+        justify-content: flex-start;
+    }
+
+    .form > :not(button) {
+        flex: 1;
+        width: auto;
+    }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <script>
+            (() => {
+                try {
+                    if (localStorage.getItem('monochrome-reset-pending') !== '1') return;
+                    localStorage.clear();
+                    sessionStorage.clear();
+                    const known = ['MonochromeDB', 'monochrome-cache'];
+                    known.forEach((n) => indexedDB.deleteDatabase(n));
+                    indexedDB
+                        .databases?.()
+                        .then((dbs) =>
+                            dbs.forEach((d) => d.name && !known.includes(d.name) && indexedDB.deleteDatabase(d.name))
+                        )
+                        .catch(() => {});
+                    window.caches
+                        ?.keys()
+                        .then((keys) => keys.forEach((k) => caches.delete(k)))
+                        .catch(() => {});
+                } catch {}
+            })();
+        </script>
+        <meta name="referrer" content="no-referrer" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <title>Monochrome</title>
+        <link rel="canonical" href="https://monochrome.tf/" />
+        <link rel="alternate" hreflang="en" href="https://monochrome.tf/" />
+        <meta name="theme-color" content="#000000" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="Monochrome" />
+        <meta
+            name="description"
+            content="Stream and download millions of Hi-Res FLACs, unreleased songs and music videos, all for free on Monochrome."
+        />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:site_name" content="Monochrome" />
+        <meta property="og:title" content="Monochrome" />
+        <meta
+            property="og:description"
+            content="Stream and download millions of Hi-Res FLACs, unreleased songs and music videos, all for free on Monochrome."
+        />
+        <meta property="og:url" content="https://monochrome.tf/" />
+        <meta property="og:image" content="https://monochrome.tf/assets/banner.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:alt" content="Monochrome banner" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content="https://monochrome.tf/" />
+        <meta name="twitter:title" content="Monochrome" />
+        <meta
+            name="twitter:description"
+            content="Stream and download millions of Hi-Res FLACs, unreleased songs and music videos, all for free on Monochrome."
+        />
+        <meta name="twitter:image" content="https://monochrome.tf/assets/banner-twitter.jpg" />
+        <meta name="twitter:image:alt" content="Monochrome banner" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": "Monochrome",
+                "url": "https://monochrome.tf/",
+                "description": "Stream and download millions of Hi-Res FLACs, unreleased songs and music videos, all for free on Monochrome.",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": "https://monochrome.tf/search/{search_term_string}",
+                    "query-input": "required name=search_term_string"
+                }
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                "name": "Monochrome",
+                "url": "https://monochrome.tf/",
+                "applicationCategory": "MusicApplication",
+                "operatingSystem": "Web Browser",
+                "image": "https://monochrome.tf/images/monochrome_logo.svg",
+                "description": "Stream and download millions of Hi-Res FLACs, unreleased songs and music videos, all for free on Monochrome."
+            }
+        </script>
+        <meta
+            name="ahrefs-site-verification"
+            content="889c6a5c1584832256b87bb36beaa665b40bb6e201582d416f04d074794044ef"
+        />
+        <meta name="google-site-verification" content="ChAPlKFJ5Dk2YbWhiUfnH5sHgCC8SnNdCBtjVcahArY" />
+        <link rel="preconnect" href="https://apiv2.monochrome.st" crossorigin />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link rel="apple-touch-icon" href="/images/monochrome_logo.svg" />
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="icon" type="image/png" href="/assets/96.png" />
+        <script>
+            (() => {
+                const root = document.documentElement;
+                if (localStorage.getItem('disable-blur-effects') === 'true') root.classList.add('disable-blur-effects');
+                const stored = localStorage.getItem('monochrome-theme') || 'system';
+                const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+                const theme = stored === 'system' ? (dark ? 'monochrome' : 'white') : stored;
+                root.setAttribute('data-theme', theme);
+                if (theme !== 'custom') return;
+                try {
+                    const custom = JSON.parse(localStorage.getItem('monochrome-custom-theme') || '{}');
+                    if (custom.background) root.style.setProperty('--color-bg', custom.background);
+                } catch {}
+            })();
+        </script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>

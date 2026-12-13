@@ -1,0 +1,35 @@
+.skeleton {
+    display: block;
+    width: var(--w, 100%);
+    height: var(--h, 1em);
+    background: linear-gradient(
+        90deg,
+        var(--color-surface-2) 0%,
+        var(--color-surface-3) 50%,
+        var(--color-surface-2) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer var(--duration-shimmer) var(--ease-in-out) infinite;
+}
+
+.sm {
+    border-radius: var(--radius-sm);
+}
+
+.md {
+    border-radius: var(--radius-md);
+}
+
+.full {
+    border-radius: var(--radius-full);
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}

@@ -1,0 +1,44 @@
+import type { Episode, Track } from '@/engine/types';
+import { playTracksFrom, TrackMenu } from '@/features/shared';
+import { formatTime } from '@/lib/format';
+import { usePlayer } from '@/stores/player';
+import { TrackList, TrackRow } from '@/ui';
+import { episodeDate } from './podcastText';
+
+interface EpisodeListProps {
+    podcastId: string;
+    episodes: readonly Episode[];
+    tracks: readonly Track[];
+}
+
+export function EpisodeList({ podcastId, episodes, tracks }: EpisodeListProps) {
+    const currentId = usePlayer((state) => state.track?.id ?? null);
+    const playing = usePlayer((state) => state.status === 'playing' || state.status === 'loading');
+
+    const play = (index: number) => {
+        if (tracks[index]?.id === currentId) void usePlayer.getState().togglePlay();
+        else void playTracksFrom(tracks, index, { key: `podcast:${podcastId}` });
+    };
+
+    return (
+        <TrackList label="Episodes">
+            {tracks.map((track, index) => {
+                const active = track.id === currentId;
+                return (
+                    <TrackRow
+                        key={track.id}
+                        title={track.title}
+                        cover={track.album?.cover}
+                        explicit={track.explicit}
+                        artists={episodeDate(episodes[index]?.publishedAt ?? 0)}
+                        duration={track.duration ? formatTime(track.duration) : ''}
+                        active={active}
+                        playing={active && playing}
+                        onPlay={() => play(index)}
+                        renderMenu={() => <TrackMenu track={track} />}
+                    />
+                );
+            })}
+        </TrackList>
+    );
+}

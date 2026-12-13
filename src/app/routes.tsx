@@ -1,0 +1,95 @@
+import { Compass } from 'lucide-react';
+import { lazy, Suspense } from 'react';
+import { Link, Route, Switch } from 'wouter';
+import { EmptyState } from '@/ui/display/EmptyState';
+import { Spinner } from '@/ui/display/Spinner';
+import styles from './routes.module.css';
+
+const Home = lazy(() => import('@/features/home'));
+const Search = lazy(() => import('@/features/search'));
+const Album = lazy(() => import('@/features/album'));
+const Artist = lazy(() => import('@/features/artist'));
+const Playlist = lazy(() => import('@/features/playlist'));
+const UserPlaylist = lazy(() => import('@/features/userplaylist'));
+const Folder = lazy(() => import('@/features/folder'));
+const Mix = lazy(() => import('@/features/mix'));
+const Track = lazy(() => import('@/features/track'));
+const Library = lazy(() => import('@/features/library'));
+const Recent = lazy(() => import('@/features/recent'));
+const Unreleased = lazy(() => import('@/features/unreleased'));
+const Podcasts = lazy(() => import('@/features/podcasts'));
+const Parties = lazy(() => import('@/features/parties'));
+const Party = lazy(() => import('@/features/party'));
+const Donate = lazy(() => import('@/features/donate'));
+const Settings = lazy(() => import('@/features/settings'));
+const About = lazy(() => import('@/features/about'));
+const Download = lazy(() => import('@/features/download'));
+const Account = lazy(() => import('@/features/account'));
+const Profile = lazy(() => import('@/features/profile'));
+const ResetPassword = lazy(() => import('@/features/reset-password'));
+const Kitchen = import.meta.env.DEV ? lazy(() => import('./kitchen/Kitchen')) : null;
+
+function NotFound() {
+    return (
+        <EmptyState
+            icon={<Compass />}
+            title="Page not found"
+            description="This page doesn't exist or has moved."
+            action={
+                <Link href="/" className={styles.homeLink}>
+                    Go home
+                </Link>
+            }
+        />
+    );
+}
+
+function Fallback() {
+    return (
+        <div className={styles.fallback}>
+            <Spinner />
+        </div>
+    );
+}
+
+export function AppRoutes() {
+    return (
+        <Suspense fallback={<Fallback />}>
+            <Switch>
+                <Route path="/" component={Home} />
+                <Route path="/search/:query" component={Search} />
+                <Route path="/album/:id" component={Album} />
+                <Route path="/album/:provider/:id" component={Album} />
+                <Route path="/artist/:id" component={Artist} />
+                <Route path="/artist/:provider/:id" component={Artist} />
+                <Route path="/playlist/:id" component={Playlist} />
+                <Route path="/playlist/:provider/:id" component={Playlist} />
+                <Route path="/userplaylist/:id" component={UserPlaylist} />
+                <Route path="/folder/:id" component={Folder} />
+                <Route path="/mix/:id" component={Mix} />
+                <Route path="/mix/:provider/:id" component={Mix} />
+                <Route path="/track/:id" component={Track} />
+                <Route path="/track/:provider/:id" component={Track} />
+                <Route path="/library" component={Library} />
+                <Route path="/recent" component={Recent} />
+                <Route path="/unreleased" component={Unreleased} />
+                <Route path="/unreleased/:sheetId" component={Unreleased} />
+                <Route path="/unreleased/:sheetId/:project" component={Unreleased} />
+                <Route path="/podcasts" component={Podcasts} />
+                <Route path="/podcasts/:id" component={Podcasts} />
+                <Route path="/parties" component={Parties} />
+                <Route path="/party/:id" component={Party} />
+                <Route path="/donate" component={Donate} />
+                <Route path="/donate/card" component={Donate} />
+                <Route path="/settings" component={Settings} />
+                <Route path="/about" component={About} />
+                <Route path="/download" component={Download} />
+                <Route path="/account" component={Account} />
+                <Route path="/reset-password" component={ResetPassword} />
+                <Route path={/^\/user\/@(?<username>[^/]+)\/?$/} component={Profile} />
+                {Kitchen && <Route path="/__ui" component={Kitchen} />}
+                <Route component={NotFound} />
+            </Switch>
+        </Suspense>
+    );
+}

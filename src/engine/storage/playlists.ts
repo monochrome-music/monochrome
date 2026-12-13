@@ -1,0 +1,113 @@
+import { uuid } from '@/lib/id';
+import type { Id, Track, UserPlaylist } from '../types';
+import { emitLibraryChange } from './events';
+import { deleteOne, getAll, getOne, putOne } from './idb';
+import type { StoredUserPlaylist } from './stored';
+import { decodeUserPlaylist, encodeUserPlaylist } from './wire-playlists';
+
+const STORE = 'user_playlists';
+
+type PlaylistPatch = Partial<Pick<UserPlaylist, 'name' | 'description' | 'cover' | 'tracks' | 'isPublic'>>;
+
+interface CreatePlaylistOptions {
+    cover?: string | null;
+    description?: string;
+}
+
+export const collageImages = (tracks: readonly Track[]): string[] => {
+    const covers = new Set<string>();
+    for (const track of tracks) {
+        const cover = track.album?.cover;
+        if (cover) covers.add(cover);
+        if (covers.size >= 4) break;
+    }
+    return [...covers];
+};
+
+const withMetadata = (playlist: UserPlaylist): UserPlaylist => ({
+    ...playlist,
+    numberOfTracks: playlist.tracks.length,
+    images: playlist.cover ? [] : collageImages(playlist.tracks),
+});
+
+const save = async (playlist: UserPlaylist, action: 'create' | 'update'): Promise<UserPlaylist> => {
+    const next = withMetadata(playlist);
+    await putOne(STORE, encodeUserPlaylist(next));
+    emitLibraryChange({ type: 'playlist', action, playlist: next });
+    return next;
+};
+
+const requirePlaylist = async (id: Id): Promise<UserPlaylist> => {
+    const playlist = await getPlaylist(id);
+    if (!playlist) throw new Error('Playlist not found');
+    return playlist;
+};
+
+const uniqueTracks = (tracks: readonly Track[]): Track[] => {
+    const seen = new Set<string>();
+    return tracks.filter((track) => {
+        if (seen.has(track.id)) return false;
+        seen.add(track.id);
+        return true;
+    });
+};
+
+export const createPlaylist = (
+    name: string,
+    tracks: readonly Track[] = [],
+    { cover = null, description = '' }: CreatePlaylistOptions = {}
+): Promise<UserPlaylist> => {
+    const now = Date.now();
+    return save(
+        {
+            id: uuid(),
+            name,
+            description,
+            cover,
+            tracks: uniqueTracks(tracks),
+            createdAt: now,
+            updatedAt: now,
+            numberOfTracks: 0,
+            images: [],
+            isPublic: false,
+        },
+        'create'
+    );
+};
+
+export const getPlaylist = async (id: Id): Promise<UserPlaylist | undefined> => {
+    const raw = await getOne<StoredUserPlaylist>(STORE, id);
+    return raw ? decodeUserPlaylist(raw) : undefined;
+};
+
+export const getPlaylists = async ({ includeTracks = false } = {}): Promise<UserPlaylist[]> => {
+    const raw = await getAll<StoredUserPlaylist>(STORE);
+    return raw
+        .map(decodeUserPlaylist)
+        .map((p) => (p.cover || p.images.length ? p : { ...p, images: collageImages(p.tracks) }))
+        .map((p) => (includeTracks ? p : { ...p, tracks: [] }))
+        .sort((a, b) => b.createdAt - a.createdAt);
+};
+
+const savePlaylist = (playlist: UserPlaylist): Promise<UserPlaylist> =>
+    save({ ...playlist, updatedAt: Date.now() }, 'update');
+
+export const updatePlaylist = async (id: Id, patch: PlaylistPatch): Promise<UserPlaylist> =>
+    savePlaylist({ ...(await requirePlaylist(id)), ...patch });
+
+export const addTracksToPlaylist = async (id: Id, tracks: readonly Track[]): Promise<UserPlaylist> => {
+    const playlist = await requirePlaylist(id);
+    const merged = uniqueTracks([...playlist.tracks, ...tracks]);
+    return merged.length === playlist.tracks.length ? playlist : savePlaylist({ ...playlist, tracks: merged });
+};
+
+export const removeTrackFromPlaylist = async (id: Id, trackId: Id): Promise<UserPlaylist> => {
+    const playlist = await requirePlaylist(id);
+    return savePlaylist({ ...playlist, tracks: playlist.tracks.filter((t) => t.id !== trackId) });
+};
+
+export const deletePlaylist = async (id: Id): Promise<void> => {
+    const playlist = await getPlaylist(id);
+    await deleteOne(STORE, id);
+    if (playlist) emitLibraryChange({ type: 'playlist', action: 'delete', playlist });
+};

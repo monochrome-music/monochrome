@@ -1,0 +1,22 @@
+.goal {
+    display: flex;
+    flex-basis: 100%;
+    align-items: center;
+    gap: var(--space-2);
+    padding-left: calc(var(--icon-md) + var(--space-3));
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-regular);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.track {
+    flex: 1;
+    max-width: var(--size-xl);
+    background: color-mix(in srgb, currentcolor 25%, transparent);
+}
+
+.track > span {
+    background: currentcolor;
+}

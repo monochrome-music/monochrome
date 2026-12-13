@@ -1,0 +1,101 @@
+.scroll {
+    flex: 1;
+    min-height: 0;
+    padding: var(--space-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.list[role='list'] {
+    --track-cols: var(--size-xs) var(--size-md) minmax(0, 1fr) auto calc(var(--size-sm) * 2 + var(--space-1));
+
+    gap: var(--space-1);
+}
+
+.row {
+    gap: var(--space-3);
+    padding-inline: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+}
+
+.row[aria-current] {
+    background: rgb(var(--accent-rgb) / 0.14);
+}
+
+.row[aria-current]:hover {
+    background: rgb(var(--accent-rgb) / 0.2);
+}
+
+.item[data-dragging] > * {
+    background: var(--color-surface-3);
+    box-shadow: var(--shadow-lg);
+}
+
+.item[data-dragging] > [aria-current] {
+    background: color-mix(in srgb, rgb(var(--accent-rgb)) 18%, var(--color-surface-2));
+}
+
+.grip,
+.remove {
+    display: grid;
+    place-items: center;
+    height: var(--size-sm);
+    border-radius: var(--radius-full);
+    color: var(--color-subtle);
+    transition: color var(--duration-fast) var(--ease-out);
+}
+
+.grip {
+    width: var(--size-xs);
+    cursor: grab;
+    touch-action: none;
+}
+
+.item[data-dragging] .grip {
+    cursor: grabbing;
+    color: var(--color-fg);
+}
+
+.remove {
+    width: var(--size-sm);
+}
+
+.grip svg,
+.remove svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+.grip:hover,
+.remove:hover {
+    color: var(--color-fg);
+}
+
+.like:not([data-active]) {
+    color: var(--color-subtle);
+}
+
+@media (max-width: 768px) {
+    .list[role='list'] {
+        --track-cols: var(--size-xs) var(--size-md) minmax(0, 1fr) var(--size-sm);
+    }
+
+    .like {
+        display: none;
+    }
+}
+
+.sentinelBefore,
+.sentinelAfter {
+    --queue-row-estimate: calc(var(--size-md) + var(--space-4) + var(--space-1));
+
+    height: var(--space-5);
+}
+
+.sentinelBefore {
+    margin-top: calc(var(--queue-before) * var(--queue-row, var(--queue-row-estimate)));
+}
+
+.sentinelAfter {
+    margin-bottom: calc(var(--queue-after) * var(--queue-row, var(--queue-row-estimate)));
+}

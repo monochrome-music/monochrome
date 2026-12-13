@@ -1,0 +1,124 @@
+.section {
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+}
+
+.summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    list-style: none;
+}
+
+.summary::-webkit-details-marker {
+    display: none;
+}
+
+.summary svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+    flex-shrink: 0;
+}
+
+.chevron {
+    margin-left: auto;
+    color: var(--color-muted);
+    transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.section[open] .chevron {
+    transform: rotate(180deg);
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: 0 var(--space-4) var(--space-4);
+}
+
+.sources,
+.picker {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.fileName {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hint {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+}
+
+.warn {
+    margin: 0;
+    color: var(--color-warning);
+    font-size: var(--text-xs);
+}
+
+.toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    font-size: var(--text-sm);
+    cursor: pointer;
+}
+
+.toggleText {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--space-1) / 2);
+}
+
+.progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+}
+
+.progressHead {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+}
+
+.progressLabel {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.progressCount {
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.missingList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    max-height: 40vh;
+    margin: 0;
+    padding-left: var(--space-5);
+    overflow-y: auto;
+    font-size: var(--text-sm);
+}

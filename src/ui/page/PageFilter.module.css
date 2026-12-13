@@ -1,0 +1,4 @@
+.filter {
+    max-width: var(--readable-width);
+    margin-bottom: var(--space-6);
+}

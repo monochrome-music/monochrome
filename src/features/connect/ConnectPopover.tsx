@@ -1,0 +1,35 @@
+import { useState } from 'react';
+import { useConnect } from '@/stores/connect';
+import { Portal } from '@/ui/overlay/Portal';
+import { useAnchoredPosition } from '@/ui/overlay/useAnchoredPosition';
+import { useDismiss } from '@/ui/overlay/useDismiss';
+import { useLayer } from '@/ui/overlay/useLayer';
+import styles from './Connect.module.css';
+import { DeviceList } from './DeviceList';
+import { useConnectPopover } from './popoverStore';
+import { RemoteCard } from './RemoteCard';
+
+function PopoverSurface({ anchor }: { anchor: HTMLElement }) {
+    const [surface, setSurface] = useState<HTMLDivElement | null>(null);
+    const close = useConnectPopover((state) => state.close);
+    useAnchoredPosition(surface, anchor, 'top-end', 8);
+    useDismiss(surface, anchor, true, close);
+    useLayer(true, close);
+    return (
+        <Portal>
+            <div ref={setSurface} role="dialog" aria-label="Devices" className={styles.popover}>
+                <div className={styles.title}>Devices</div>
+                <RemoteCard />
+                <DeviceList />
+                <p className={styles.hint}>Turn off in Settings → Playback to play different songs on each device.</p>
+            </div>
+        </Portal>
+    );
+}
+
+export function ConnectPopover() {
+    const anchor = useConnectPopover((state) => state.anchor);
+    const connected = useConnect((state) => state.connected);
+    if (!anchor || !connected || !anchor.isConnected) return null;
+    return <PopoverSurface anchor={anchor} />;
+}

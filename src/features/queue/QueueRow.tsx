@@ -1,0 +1,79 @@
+import { GripVertical, Trash2 } from 'lucide-react';
+import { shouldHideTrack } from '@/engine/storage/content-blocking';
+import type { StreamProbe, Track } from '@/engine/types';
+import { coverSrc, LikeButton, QualityBadge, TrackArtistLinks, TrackMenu } from '@/features/shared';
+import { blockReason } from '@/features/shared/blocking';
+import { formatTime } from '@/lib/format';
+import { hapticSuccess } from '@/lib/haptics';
+import { usePlayer } from '@/stores/player';
+import { useQueue } from '@/stores/queue';
+import { TrackRow, type SortableHandleProps } from '@/ui';
+import styles from './QueuePanel.module.css';
+
+interface QueueRowProps {
+    track: Track;
+    index: number;
+    current: boolean;
+    playing: boolean;
+    served: StreamProbe | null;
+    handle: SortableHandleProps;
+}
+
+const remove = (index: number) => void useQueue.getState().removeFromQueue(index);
+
+const rowDuration = (track: Track, blocked: boolean): string => {
+    if (blocked) return '--:--';
+    return track.duration ? formatTime(track.duration) : '';
+};
+
+const play = (index: number, current: boolean) => {
+    if (current) void usePlayer.getState().togglePlay();
+    else void useQueue.getState().playAt(index);
+};
+
+export function QueueRow({ track, index, current, playing, served, handle }: QueueRowProps) {
+    const blocked = shouldHideTrack(track);
+    return (
+        <TrackRow
+            title={track.title}
+            cover={coverSrc(track.album?.cover, 160)}
+            explicit={track.explicit}
+            badges={
+                current && served ? <QualityBadge served={served} /> : <QualityBadge quality={track.audioQuality} />
+            }
+            artists={<TrackArtistLinks track={track} />}
+            duration={rowDuration(track, blocked)}
+            active={current}
+            playing={current && playing}
+            unavailable={track.unavailable || blocked}
+            tooltip={blocked ? `Blocked: ${blockReason(track)}` : undefined}
+            onPlay={() => play(index, current)}
+            className={styles.row}
+            leading={
+                <button
+                    type="button"
+                    className={styles.grip}
+                    aria-label={`Reorder ${track.title}. Alt plus arrow keys move it`}
+                    {...handle}
+                >
+                    <GripVertical />
+                </button>
+            }
+            actions={
+                <>
+                    <LikeButton kind="track" item={track} className={styles.like} onToggle={hapticSuccess} />
+                    <button
+                        type="button"
+                        className={styles.remove}
+                        aria-label={`Remove ${track.title} from queue`}
+                        onClick={() => remove(index)}
+                    >
+                        <Trash2 />
+                    </button>
+                </>
+            }
+            menuButton={false}
+            renderMenu={() => <TrackMenu track={track} onRemove={() => remove(index)} />}
+        />
+    );
+}

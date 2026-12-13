@@ -1,0 +1,107 @@
+import { prepareListen } from '@/engine/api/listen';
+import { NoSourceError } from '@/engine/api/errors';
+import { withPlaybackSession } from '@/engine/api/session';
+import { offlineStream } from '@/engine/offline/library';
+import type { Quality, StreamProbe, Track } from '@/engine/types';
+
+export interface StreamInfo {
+    url: string;
+    sourceUrl: string;
+    listenId: string | null;
+    attempt: number;
+    quality: Quality | null;
+    crossfadable: boolean;
+    probe: StreamProbe | null;
+    preloader: HTMLAudioElement | null;
+}
+
+const directInfo = (url: string): StreamInfo => ({
+    url,
+    sourceUrl: url,
+    listenId: null,
+    attempt: 0,
+    quality: null,
+    crossfadable: false,
+    probe: null,
+    preloader: null,
+});
+
+const fetchBlobUrl = async (url: string): Promise<string> => {
+    if (!/^https?:/.test(url)) return url;
+    try {
+        const response = await fetch(url);
+        return response.ok ? URL.createObjectURL(await response.blob()) : url;
+    } catch {
+        return url;
+    }
+};
+
+export const resolveStream = async (
+    track: Track,
+    quality: Quality,
+    { attempt = 0, signal }: { attempt?: number; signal?: AbortSignal } = {}
+): Promise<StreamInfo> => {
+    const source = track.source;
+    if (source.type === 'podcast' || source.type === 'local') return directInfo(source.audioUrl);
+    const offline = await offlineStream(track.id);
+    if (offline) return { ...directInfo(offline.url), quality: offline.quality };
+    if (source.type === 'tracker') {
+        if (!source.audioUrl) throw new NoSourceError();
+        return directInfo(await fetchBlobUrl(source.audioUrl));
+    }
+    const descriptor = await prepareListen(track, quality, { attempt, signal });
+    return {
+        url: descriptor.url,
+        sourceUrl: descriptor.sourceUrl,
+        listenId: descriptor.listenId,
+        attempt: descriptor.attempt,
+        quality: descriptor.quality,
+        crossfadable: true,
+        probe: null,
+        preloader: null,
+    };
+};
+
+export const refreshSession = (info: StreamInfo): StreamInfo =>
+    info.listenId ? { ...info, url: withPlaybackSession(info.url) } : info;
+
+export const isPreloadable = (track: Track): boolean => track.source.type === 'catalog';
+
+export const resetElement = (element: HTMLMediaElement): void => {
+    element.pause();
+    element.removeAttribute('src');
+    element.load();
+};
+
+export const loadElement = (element: HTMLMediaElement, url: string): void => {
+    resetElement(element);
+    element.preload = 'auto';
+    element.src = url;
+    element.load();
+};
+
+export const waitForCanPlay = (element: HTMLMediaElement, timeoutMs = 10_000): Promise<boolean> => {
+    if (element.readyState >= 2) return Promise.resolve(true);
+    return new Promise((resolve, reject) => {
+        const cleanup = () => {
+            clearTimeout(timer);
+            element.removeEventListener('canplay', onCanPlay);
+            element.removeEventListener('error', onError);
+        };
+        const onCanPlay = () => {
+            cleanup();
+            resolve(true);
+        };
+        const onError = () => {
+            cleanup();
+            reject(new Error('Media failed to load'));
+        };
+        const timer = setTimeout(() => {
+            cleanup();
+            if (document.visibilityState === 'hidden') resolve(false);
+            else reject(new Error('Timeout waiting for audio to load'));
+        }, timeoutMs);
+        element.addEventListener('canplay', onCanPlay);
+        element.addEventListener('error', onError);
+    });
+};
