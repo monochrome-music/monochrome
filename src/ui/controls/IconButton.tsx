@@ -1,3 +1,4 @@
+import { Button as BaseButton } from '@base-ui/react/button';
 import clsx from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import styles from './IconButton.module.css';
@@ -27,7 +28,7 @@ export function IconButton({
     ...rest
 }: IconButtonProps) {
     return (
-        <button
+        <BaseButton
             type={type}
             aria-label={label}
             title={title ?? label}
@@ -36,6 +37,6 @@ export function IconButton({
             {...rest}
         >
             {icon}
-        </button>
+        </BaseButton>
     );
 }

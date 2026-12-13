@@ -5,7 +5,8 @@
 
 .hero[data-banner]::before {
     position: absolute;
-    inset: calc(var(--content-padding) * -1) calc(var(--content-padding) * -1) calc(var(--space-8) * -1);
+    inset: calc((var(--main-top, 0px) + var(--header-height) + var(--space-8)) * -1) calc(var(--content-padding) * -1)
+        calc(var(--space-8) * -1);
     z-index: -1;
     background-image: var(--banner);
     background-position: center 30%;
@@ -17,7 +18,39 @@
 }
 
 .hero[data-banner] {
-    padding-top: var(--space-16);
+    padding-top: calc(var(--space-16) * 1.5);
+}
+
+@media (min-width: 769px) {
+    .hero > header {
+        --hero-cover: 8.5rem;
+
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: end;
+        gap: var(--space-2) var(--space-6);
+    }
+
+    .hero > header > :nth-child(1 of :not([aria-hidden])) {
+        grid-row: 1 / span 2;
+        align-self: end;
+    }
+
+    .hero > header > :nth-child(2 of :not([aria-hidden])) {
+        display: contents;
+    }
+
+    .hero > header > :nth-child(2 of :not([aria-hidden])) > * {
+        grid-column: 1 / -1;
+    }
+
+    .hero > header > :nth-child(2 of :not([aria-hidden])) > :is(span:first-child, h1) {
+        grid-column: 2;
+    }
+
+    .hero > header > :nth-child(2 of :not([aria-hidden])) > :not(span:first-child, h1) {
+        margin-top: var(--space-2);
+    }
 }
 
 .bio {

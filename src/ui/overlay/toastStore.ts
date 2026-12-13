@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { toast as sonner } from 'sonner';
 
 type ToastVariant = 'default' | 'success' | 'error' | 'warning';
 
@@ -10,48 +11,25 @@ interface ToastOptions {
     action?: { label: string; onClick: () => void };
 }
 
-export interface ToastItem extends Required<Pick<ToastOptions, 'id' | 'variant' | 'duration'>> {
-    title: ReactNode;
-    description?: ReactNode;
-    action?: ToastOptions['action'];
-}
+const SHOW = {
+    default: sonner,
+    success: sonner.success,
+    error: sonner.error,
+    warning: sonner.warning,
+};
 
-const MAX_TOASTS = 4;
-let toasts: ToastItem[] = [];
 let counter = 0;
-const listeners = new Set<() => void>();
-
-const emit = (next: ToastItem[]) => {
-    toasts = next;
-    listeners.forEach((listener) => listener());
-};
-
-export const toastStore = {
-    subscribe(listener: () => void) {
-        listeners.add(listener);
-        return () => listeners.delete(listener);
-    },
-    getSnapshot: () => toasts,
-};
-
-function dismiss(id: string) {
-    emit(toasts.filter((item) => item.id !== id));
-}
 
 function show(title: ReactNode, options: ToastOptions = {}) {
     const id = options.id ?? `toast-${++counter}`;
-    const item: ToastItem = {
+    const variant = options.variant ?? 'default';
+    const duration = options.duration ?? (variant === 'error' ? 6000 : 4000);
+    SHOW[variant](title, {
         id,
-        title,
         description: options.description,
         action: options.action,
-        variant: options.variant ?? 'default',
-        duration: options.duration ?? (options.variant === 'error' ? 6000 : 4000),
-    };
-    const exists = toasts.some((existing) => existing.id === id);
-    emit(
-        exists ? toasts.map((existing) => (existing.id === id ? item : existing)) : [...toasts, item].slice(-MAX_TOASTS)
-    );
+        duration: duration > 0 ? duration : Infinity,
+    });
     return id;
 }
 
@@ -64,5 +42,7 @@ export const toast = Object.assign(show, {
     success: withVariant('success'),
     error: withVariant('error'),
     warning: withVariant('warning'),
-    dismiss,
+    dismiss: (id: string) => {
+        sonner.dismiss(id);
+    },
 });

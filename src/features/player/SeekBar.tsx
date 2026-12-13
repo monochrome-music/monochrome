@@ -11,6 +11,7 @@ export function SeekBar({ className }: { className?: string }) {
     const { position, duration } = usePlaybackPosition();
     const seek = usePlayer((state) => state.seek);
     const track = usePlayer((state) => state.track);
+    const loading = usePlayer((state) => state.status === 'loading' || state.buffering);
     const mask = useWaveform(track, useSetting('waveformSeekbar'));
     return (
         <div className={clsx(styles.seek, className)}>
@@ -21,6 +22,7 @@ export function SeekBar({ className }: { className?: string }) {
                 label="Seek"
                 size="sm"
                 disabled={!duration}
+                loading={loading}
                 formatValue={formatTime}
                 onCommit={seek}
                 backdrop={mask && <Waveform mask={mask} />}

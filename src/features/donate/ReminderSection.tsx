@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import type { ReminderMethod } from '@/engine/donations/types';
 import { Switch } from '@/ui';
+import donate from './Donate.module.css';
 import styles from './Reminder.module.css';
 import { ReminderForm } from './ReminderForm';
 
@@ -9,14 +10,14 @@ export function ReminderSection({ method }: { method: ReminderMethod }) {
     const titleId = useId();
     const detailId = useId();
     return (
-        <section className={styles.section} aria-label="Monthly reminder">
+        <section className={donate.card} aria-label="Monthly reminder">
             <div className={styles.toggle}>
                 <span className={styles.toggleText}>
                     <span className={styles.toggleTitle} id={titleId}>
-                        Receive monthly reminders
+                        Monthly reminder
                     </span>
                     <span className={styles.toggleDetail} id={detailId}>
-                        May we remind you once a month to donate?
+                        One message a month, unsubscribe any time.
                     </span>
                 </span>
                 <Switch

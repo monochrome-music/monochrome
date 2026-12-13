@@ -1,19 +1,21 @@
+import { Popover } from '@base-ui/react/popover';
 import { AlarmClock } from 'lucide-react';
-import { useEffect, useId, useState, type FormEvent } from 'react';
+import { use, useEffect, useState, type FormEvent } from 'react';
 import { getPlayer } from '@/engine/playback/player';
 import { formatTime } from '@/lib/format';
 import { usePlayer } from '@/stores/player';
-import { Button, Field, IconButton, Input, Modal } from '@/ui';
+import { IconButton } from '@/ui';
+import { PortalContext } from '@/ui/overlay/portalContext';
 import { startSleepTimer, stopSleepTimer } from './sleep';
 import styles from './SleepTimer.module.css';
 
 const PRESETS = [
-    { minutes: 15, label: '15 min' },
-    { minutes: 30, label: '30 min' },
-    { minutes: 45, label: '45 min' },
-    { minutes: 60, label: '1 hour' },
-    { minutes: 90, label: '1.5 hours' },
-    { minutes: 120, label: '2 hours' },
+    { minutes: 15, label: '15m' },
+    { minutes: 30, label: '30m' },
+    { minutes: 45, label: '45m' },
+    { minutes: 60, label: '1h' },
+    { minutes: 90, label: '1.5h' },
+    { minutes: 120, label: '2h' },
 ];
 const MAX_MINUTES = 720;
 
@@ -34,31 +36,28 @@ function SleepTimerStatus() {
     const remaining = timer.endsAt ? Math.max(0, (timer.endsAt - now) / 1000) : 0;
     return (
         <div className={styles.status}>
-            <span>{timer.mode === 'track' ? 'Stopping after this track' : `Stopping in ${formatTime(remaining)}`}</span>
-            <div className={styles.statusActions}>
-                {timer.mode === 'countdown' && (
-                    <Button size="sm" onClick={() => getPlayer().core.sleep.extend(15)}>
-                        +15 min
-                    </Button>
-                )}
-                <Button size="sm" variant="danger" onClick={stopSleepTimer}>
-                    Turn off
-                </Button>
-            </div>
+            <span className={styles.remaining}>{timer.mode === 'track' ? 'End of track' : formatTime(remaining)}</span>
+            {timer.mode === 'countdown' && (
+                <button type="button" className={styles.chip} onClick={() => getPlayer().core.sleep.extend(15)}>
+                    +15m
+                </button>
+            )}
+            <button type="button" className={styles.chip} data-danger onClick={stopSleepTimer}>
+                Off
+            </button>
         </div>
     );
 }
 
-function SleepTimerModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+function SleepTimerPanel({ onDone }: { onDone: () => void }) {
     const [custom, setCustom] = useState('');
-    const inputId = useId();
     const minutes = Number(custom);
     const valid = Number.isInteger(minutes) && minutes >= 1 && minutes <= MAX_MINUTES;
 
     const start = (value: number | 'track') => {
         startSleepTimer(value);
         setCustom('');
-        onClose();
+        onDone();
     };
     const submit = (event: FormEvent) => {
         event.preventDefault();
@@ -66,54 +65,70 @@ function SleepTimerModal({ open, onClose }: { open: boolean; onClose: () => void
     };
 
     return (
-        <Modal open={open} onClose={onClose} title="Sleep timer" size="sm">
-            <div className={styles.body}>
-                <SleepTimerStatus />
-                <div className={styles.presets}>
-                    {PRESETS.map((preset) => (
-                        <Button key={preset.minutes} onClick={() => start(preset.minutes)}>
-                            {preset.label}
-                        </Button>
-                    ))}
-                </div>
-                <Button fullWidth onClick={() => start('track')}>
-                    End of current track
-                </Button>
-                <form className={styles.custom} onSubmit={submit}>
-                    <Field label="Custom (minutes)" htmlFor={inputId} className={styles.customField}>
-                        <Input
-                            id={inputId}
-                            type="number"
-                            min={1}
-                            max={MAX_MINUTES}
-                            value={custom}
-                            onChange={(event) => setCustom(event.target.value)}
-                            placeholder="1–720"
-                        />
-                    </Field>
-                    <Button type="submit" variant="primary" disabled={!valid}>
-                        Start
-                    </Button>
-                </form>
+        <div className={styles.panel}>
+            <div className={styles.header}>
+                <span className={styles.title}>Sleep timer</span>
             </div>
-        </Modal>
+            <SleepTimerStatus />
+            <div className={styles.presets}>
+                {PRESETS.map((preset) => (
+                    <button
+                        key={preset.minutes}
+                        type="button"
+                        className={styles.chip}
+                        onClick={() => start(preset.minutes)}
+                    >
+                        {preset.label}
+                    </button>
+                ))}
+            </div>
+            <button type="button" className={styles.chip} onClick={() => start('track')}>
+                End of track
+            </button>
+            <form className={styles.custom} onSubmit={submit}>
+                <input
+                    aria-label="Custom minutes"
+                    className={styles.input}
+                    type="number"
+                    inputMode="numeric"
+                    min={1}
+                    max={MAX_MINUTES}
+                    value={custom}
+                    onChange={(event) => setCustom(event.target.value)}
+                    placeholder="Custom min"
+                />
+                <button type="submit" className={styles.chip} data-primary disabled={!valid}>
+                    Start
+                </button>
+            </form>
+        </div>
     );
 }
 
 export function SleepTimerButton() {
     const [open, setOpen] = useState(false);
+    const root = use(PortalContext);
     const active = usePlayer((state) => state.sleepTimer.mode !== 'off');
     return (
-        <>
-            <IconButton
-                label={active ? 'Sleep timer (on)' : 'Sleep timer'}
-                icon={<AlarmClock />}
-                size="sm"
-                round
-                active={active}
-                onClick={() => setOpen(true)}
+        <Popover.Root open={open} onOpenChange={setOpen}>
+            <Popover.Trigger
+                render={
+                    <IconButton
+                        label={active ? 'Sleep timer (on)' : 'Sleep timer'}
+                        icon={<AlarmClock />}
+                        size="sm"
+                        round
+                        active={active || open}
+                    />
+                }
             />
-            <SleepTimerModal open={open} onClose={() => setOpen(false)} />
-        </>
+            <Popover.Portal container={root ?? undefined}>
+                <Popover.Positioner side="top" align="end" sideOffset={10} className={styles.positioner}>
+                    <Popover.Popup className={styles.popup} initialFocus={(type) => type === 'keyboard'}>
+                        <SleepTimerPanel onDone={() => setOpen(false)} />
+                    </Popover.Popup>
+                </Popover.Positioner>
+            </Popover.Portal>
+        </Popover.Root>
     );
 }

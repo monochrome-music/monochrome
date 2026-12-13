@@ -9,7 +9,7 @@ const MATCH_THRESHOLD = 140;
 const MATCH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const MATCH_MAX = 800;
 
-const matches = new PersistentCache<Track | Album | null>('dz-match-cache-v2', MATCH_TTL_MS, MATCH_MAX);
+const matches = new PersistentCache<Track | Album | null>('dz-match-cache-v3', MATCH_TTL_MS, MATCH_MAX);
 
 const searchMatchTrack = async (track: DzTrack): Promise<Track | null> => {
     const title = track.title_short || track.title;
@@ -21,7 +21,7 @@ const searchMatchTrack = async (track: DzTrack): Promise<Track | null> => {
     let bestScore = 0;
     for (const candidate of candidates) {
         if (candidate.unavailable) continue;
-        const score = scoreTrackCandidate(candidate, target);
+        const score = scoreTrackCandidate(candidate, target) + (candidate.album?.title ? 1 : 0);
         if (score > bestScore) {
             best = candidate;
             bestScore = score;

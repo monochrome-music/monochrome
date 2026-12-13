@@ -130,6 +130,19 @@
     white-space: nowrap;
 }
 
+.artists {
+    display: flex;
+    gap: 0.35em;
+}
+
+.artists > * {
+    flex-shrink: 1;
+}
+
+.artists > span:last-child:not(:first-child) {
+    flex-shrink: 0;
+}
+
 .artists :global(a),
 .album :global(a) {
     color: inherit;
@@ -233,4 +246,10 @@
 .checked,
 .checked:hover {
     color: var(--color-primary);
+}
+
+.virtualRow {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
 }

@@ -20,7 +20,7 @@
     transition: background-color var(--duration-normal) var(--ease-out);
 }
 
-[role='slider']:hover .played,
-[role='slider'][data-scrubbing] .played {
+[data-slider]:hover .played,
+[data-slider][data-scrubbing] .played {
     background: var(--color-fg);
 }

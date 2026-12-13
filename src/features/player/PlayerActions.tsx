@@ -3,17 +3,25 @@ import { useLayout } from '@/app/layoutStore';
 import { offlineSupported } from '@/engine/offline/files';
 import { canSaveOffline } from '@/engine/offline/model';
 import type { Track } from '@/engine/types';
+import { useLyricsAvailability } from '@/features/lyrics/lyricsAvailability';
 import { TrackOfflineItem } from '@/features/offline/OfflineMenuItems';
 import { downloadTracks, LikeButton } from '@/features/shared';
+import { usePlayer } from '@/stores/player';
 import { IconButton, Menu, MenuItem } from '@/ui';
 import { AddToPlaylistButton } from './TrackBadges';
 
 export function PanelToggle({ view }: { view: 'queue' | 'lyrics' }) {
     const open = useLayout((state) => state.sidePanel === view);
     const label = view === 'queue' ? 'Queue' : 'Lyrics';
+    const trackId = usePlayer((state) => state.track?.id);
+    const noLyrics = useLyricsAvailability(
+        (state) => view === 'lyrics' && trackId !== undefined && state.known.get(String(trackId)) === false
+    );
+    const disabled = noLyrics && !open;
     return (
         <IconButton
-            label={open ? `Hide ${label.toLowerCase()}` : label}
+            label={disabled ? 'No lyrics' : open ? `Hide ${label.toLowerCase()}` : label}
+            disabled={disabled}
             icon={view === 'queue' ? <ListMusic /> : <MicVocal />}
             size="sm"
             round

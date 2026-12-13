@@ -14,9 +14,21 @@ export interface MeterSnapshot {
     bytesPerSecond: number;
 }
 
+export class SpeedMeter {
+    private readonly samples: [number, number][] = [];
+
+    sample(bytes: number): number {
+        const now = performance.now();
+        this.samples.push([now, bytes]);
+        while (this.samples.length > 2 && now - (this.samples[0]?.[0] ?? now) > SPEED_WINDOW_MS) this.samples.shift();
+        const [startedAt, startBytes] = this.samples[0] ?? [now, bytes];
+        return now - startedAt > 250 ? ((bytes - startBytes) * 1000) / (now - startedAt) : 0;
+    }
+}
+
 export class BulkMeter {
     private readonly rows = new Map<number, MeterRow>();
-    private readonly samples: [number, number][] = [];
+    private readonly speedMeter = new SpeedMeter();
     private nextId = 0;
     private finished = 0;
     private bytes = 0;
@@ -61,15 +73,7 @@ export class BulkMeter {
         return {
             done: this.finished + partial,
             tracks: [...this.rows.values()].map(({ id, title, phase, fraction }) => ({ id, title, phase, fraction })),
-            bytesPerSecond: this.rows.size ? this.speed() : 0,
+            bytesPerSecond: this.rows.size ? this.speedMeter.sample(this.bytes) : 0,
         };
-    }
-
-    private speed(): number {
-        const now = performance.now();
-        this.samples.push([now, this.bytes]);
-        while (this.samples.length > 2 && now - (this.samples[0]?.[0] ?? now) > SPEED_WINDOW_MS) this.samples.shift();
-        const [startedAt, startBytes] = this.samples[0] ?? [now, this.bytes];
-        return now - startedAt > 250 ? ((this.bytes - startBytes) * 1000) / (now - startedAt) : 0;
     }
 }

@@ -36,22 +36,6 @@
     height: var(--icon-sm);
 }
 
-.count {
-    position: absolute;
-    top: 0;
-    right: 0;
-    min-width: 15px;
-    height: 15px;
-    padding: 0 3px;
-    border-radius: var(--radius-full);
-    background: var(--color-fg);
-    color: var(--color-bg);
-    font-size: var(--text-2xs);
-    font-weight: var(--weight-bold);
-    line-height: 15px;
-    text-align: center;
-}
-
 .letter {
     fill: var(--color-bg);
     font-family: var(--font-sans);

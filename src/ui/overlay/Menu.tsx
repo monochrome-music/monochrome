@@ -1,17 +1,12 @@
-import { useId, useState, type ReactNode } from 'react';
-import { MenuPopover } from './MenuPopover';
+import { Menu as BaseMenu } from '@base-ui/react/menu';
+import type { HTMLProps } from '@base-ui/react/types';
+import { useState, type ReactElement, type ReactNode } from 'react';
+import { MenuSurface } from './MenuSurface';
 import type { Placement } from './useAnchoredPosition';
-
-interface MenuTriggerProps {
-    ref: (element: HTMLElement | null) => void;
-    onClick: () => void;
-    'aria-haspopup': 'menu';
-    'aria-expanded': boolean;
-    'aria-controls': string | undefined;
-}
+import { useLayer } from './useLayer';
 
 interface MenuProps {
-    trigger: (props: MenuTriggerProps) => ReactNode;
+    trigger: (props: HTMLProps) => ReactElement;
     children: ReactNode;
     placement?: Placement;
     label?: string;
@@ -19,30 +14,15 @@ interface MenuProps {
 }
 
 export function Menu({ trigger, children, placement = 'bottom-start', label, className }: MenuProps) {
-    const [anchor, setAnchor] = useState<HTMLElement | null>(null);
     const [open, setOpen] = useState(false);
-    const id = useId();
+    useLayer(open, () => setOpen(false));
 
     return (
-        <>
-            {trigger({
-                ref: setAnchor,
-                onClick: () => setOpen((value) => !value),
-                'aria-haspopup': 'menu',
-                'aria-expanded': open,
-                'aria-controls': open ? id : undefined,
-            })}
-            <MenuPopover
-                id={id}
-                open={open}
-                anchor={anchor}
-                placement={placement}
-                label={label}
-                className={className}
-                onClose={() => setOpen(false)}
-            >
+        <BaseMenu.Root open={open} onOpenChange={setOpen} modal={false}>
+            <BaseMenu.Trigger render={(props) => trigger(props)} />
+            <MenuSurface placement={placement} label={label} className={className}>
                 {children}
-            </MenuPopover>
-        </>
+            </MenuSurface>
+        </BaseMenu.Root>
     );
 }

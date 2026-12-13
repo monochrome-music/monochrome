@@ -1,3 +1,4 @@
+import { Input as BaseInput } from '@base-ui/react/input';
 import clsx from 'clsx';
 import type { InputHTMLAttributes, ReactNode, Ref } from 'react';
 import styles from './Input.module.css';
@@ -15,7 +16,7 @@ export function Input({ icon, end, size = 'md', invalid, className, wrapperClass
     return (
         <div className={clsx(styles.wrapper, styles[size], wrapperClassName)}>
             {icon && <span className={styles.icon}>{icon}</span>}
-            <input
+            <BaseInput
                 className={clsx(
                     styles.input,
                     icon !== undefined && styles.withIcon,

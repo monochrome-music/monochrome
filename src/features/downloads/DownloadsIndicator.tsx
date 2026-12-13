@@ -1,15 +1,20 @@
+import { Popover } from '@base-ui/react/popover';
 import { Download } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { use, useEffect, useState } from 'react';
 import { useDownloads } from '@/stores/downloads';
 import { toast } from '@/ui';
+import { PortalContext } from '@/ui/overlay/portalContext';
 import styles from './Downloads.module.css';
-import { DownloadsDrawer } from './DownloadsDrawer';
+import { DownloadsPanel } from './DownloadsPanel';
+import { isActive, overallFraction } from './jobStatus';
+import { ProgressRing } from './ProgressRing';
 
 export function DownloadsIndicator() {
     const [open, setOpen] = useState(false);
+    const root = use(PortalContext);
     const jobs = useDownloads((state) => state.jobs);
     const lastError = useDownloads((state) => state.lastError);
-    const active = jobs.filter((job) => job.status === 'queued' || job.status === 'running').length;
+    const active = jobs.filter(isActive).length;
 
     useEffect(() => {
         if (!lastError) return;
@@ -19,18 +24,30 @@ export function DownloadsIndicator() {
 
     if (!jobs.length && !open) return null;
     return (
-        <>
-            <button
-                type="button"
+        <Popover.Root open={open} onOpenChange={setOpen}>
+            <Popover.Trigger
                 className={styles.indicator}
                 aria-label={active ? `Downloads, ${active} active` : 'Downloads'}
                 data-active={active > 0 || undefined}
-                onClick={() => setOpen(true)}
             >
-                <Download />
-                {active > 0 && <span className={styles.count}>{active}</span>}
-            </button>
-            <DownloadsDrawer open={open} onClose={() => setOpen(false)} />
-        </>
+                <ProgressRing value={overallFraction(jobs)}>
+                    <Download />
+                </ProgressRing>
+                {active > 1 && <span className={styles.count}>{active}</span>}
+            </Popover.Trigger>
+            <Popover.Portal container={root ?? undefined}>
+                <Popover.Positioner
+                    className={styles.positioner}
+                    side="bottom"
+                    align="end"
+                    sideOffset={8}
+                    collisionPadding={8}
+                >
+                    <Popover.Popup className={styles.popup}>
+                        <DownloadsPanel />
+                    </Popover.Popup>
+                </Popover.Positioner>
+            </Popover.Portal>
+        </Popover.Root>
     );
 }

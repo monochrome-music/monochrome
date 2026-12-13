@@ -1,0 +1,10 @@
+.overlay {
+    border-radius: var(--radius-md);
+    background: var(--color-surface-3);
+    box-shadow: var(--shadow-lg);
+    cursor: grabbing;
+}
+
+.placeholder {
+    opacity: 0.4;
+}

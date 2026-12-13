@@ -1,71 +1,48 @@
-import clsx from 'clsx';
 import { CircleAlert, CircleCheck, TriangleAlert, X } from 'lucide-react';
-import { useEffect, useState, useSyncExternalStore } from 'react';
-import { Portal } from './Portal';
+import { Toaster as Sonner } from 'sonner';
 import styles from './Toaster.module.css';
-import { toast, toastStore, type ToastItem } from './toastStore';
 
 const ICONS = {
-    default: null,
     success: <CircleCheck />,
     error: <CircleAlert />,
     warning: <TriangleAlert />,
+    close: <X />,
 };
 
-function Toast({ item }: { item: ToastItem }) {
-    const [paused, setPaused] = useState(false);
+const BOTTOM = 'calc(var(--player-height) + var(--player-inset) * 2)';
+const OFFSET = { bottom: BOTTOM, right: 'var(--space-5)' };
+const MOBILE_OFFSET = { bottom: BOTTOM, left: 'var(--space-4)', right: 'var(--space-4)' };
 
-    useEffect(() => {
-        if (paused || item.duration <= 0) return;
-        const timer = window.setTimeout(() => toast.dismiss(item.id), item.duration);
-        return () => window.clearTimeout(timer);
-    }, [item, paused]);
-
-    return (
-        <li
-            className={clsx(styles.toast, styles[item.variant])}
-            role={item.variant === 'error' ? 'alert' : 'status'}
-            onPointerEnter={() => setPaused(true)}
-            onPointerLeave={() => setPaused(false)}
-        >
-            {ICONS[item.variant] && <span className={styles.icon}>{ICONS[item.variant]}</span>}
-            <div className={styles.content}>
-                <p className={styles.title}>{item.title}</p>
-                {item.description && <p className={styles.description}>{item.description}</p>}
-            </div>
-            {item.action && (
-                <button
-                    type="button"
-                    className={styles.action}
-                    onClick={() => {
-                        item.action?.onClick();
-                        toast.dismiss(item.id);
-                    }}
-                >
-                    {item.action.label}
-                </button>
-            )}
-            <button
-                type="button"
-                className={styles.close}
-                aria-label="Dismiss notification"
-                onClick={() => toast.dismiss(item.id)}
-            >
-                <X />
-            </button>
-        </li>
-    );
-}
+const TOAST_OPTIONS = {
+    unstyled: true,
+    classNames: {
+        toast: styles.toast,
+        success: styles.success,
+        error: styles.error,
+        warning: styles.warning,
+        icon: styles.icon,
+        content: styles.content,
+        title: styles.title,
+        description: styles.description,
+        actionButton: styles.action,
+        closeButton: styles.close,
+    },
+};
 
 export function Toaster() {
-    const toasts = useSyncExternalStore(toastStore.subscribe, toastStore.getSnapshot);
     return (
-        <Portal>
-            <ol className={styles.region} aria-label="Notifications">
-                {toasts.map((item) => (
-                    <Toast key={item.id} item={item} />
-                ))}
-            </ol>
-        </Portal>
+        <Sonner
+            position="bottom-right"
+            expand
+            closeButton
+            visibleToasts={4}
+            gap={8}
+            offset={OFFSET}
+            mobileOffset={MOBILE_OFFSET}
+            icons={ICONS}
+            containerAriaLabel="Notifications"
+            className={styles.region}
+            toastOptions={TOAST_OPTIONS}
+        />
     );
 }

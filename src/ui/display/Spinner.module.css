@@ -4,7 +4,7 @@
     border: var(--border-thick) solid var(--color-track);
     border-top-color: currentcolor;
     border-radius: var(--radius-full);
-    animation: spin var(--duration-spin) linear infinite;
+    animation: spin 1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
 }
 
 .sm {

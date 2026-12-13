@@ -1,7 +1,3 @@
-.picker {
-    position: relative;
-}
-
 .pickerButton {
     display: flex;
     align-items: center;
@@ -14,22 +10,40 @@
     color: var(--color-fg);
     font-size: var(--text-sm);
     text-align: left;
-    transition: border-color var(--duration-fast) var(--ease-out);
+    transition:
+        border-color var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
 }
 
-.pickerButton:hover:not(:disabled) {
+.pickerButton:hover:not([data-disabled]) {
     border-color: var(--color-border-strong);
+    background: var(--color-highlight-faint);
 }
 
-.pickerButton[aria-expanded='true'] {
+.pickerButton:active:not([data-disabled]) {
+    transform: scale(0.99);
+}
+
+.pickerButton[data-popup-open] {
     border-color: var(--field-focus-border);
 }
 
-.pickerButton:disabled {
+.pickerButton[data-disabled] {
     color: var(--color-muted);
 }
 
 .pickerCurrent {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.pickerValue {
     display: flex;
     flex: 1;
     align-items: center;
@@ -38,30 +52,51 @@
 }
 
 .chevron {
-    width: var(--icon-sm);
-    height: var(--icon-sm);
+    display: grid;
     flex-shrink: 0;
     color: var(--color-muted);
-    transition: transform var(--duration-fast) var(--ease-out);
+    transition: transform var(--duration-normal) var(--ease-spring);
 }
 
-.pickerButton[aria-expanded='true'] .chevron {
+.chevron svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+.pickerButton[data-popup-open] .chevron {
     transform: rotate(180deg);
 }
 
-.coinList {
-    position: absolute;
-    top: calc(100% + var(--space-1));
-    right: 0;
-    left: 0;
+.positioner {
     z-index: var(--z-popover);
-    max-height: calc(var(--size-xl) * 4.5);
+    outline: none;
+}
+
+.coinList {
+    width: var(--anchor-width);
+    max-height: min(calc(var(--size-xl) * 4.5), var(--available-height));
     padding: var(--space-1);
     overflow-y: auto;
+    overscroll-behavior: contain;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    background: var(--color-bg);
+    background: var(--color-surface);
     box-shadow: var(--shadow-lg);
+    transform-origin: var(--transform-origin);
+    transition:
+        opacity 200ms var(--ease-out),
+        transform 260ms var(--ease-out);
+    outline: none;
+}
+
+.coinList[data-starting-style],
+.coinList[data-ending-style] {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+}
+
+.coinList[data-ending-style] {
+    transition-duration: var(--duration-fast);
 }
 
 .coinOption {
@@ -73,15 +108,72 @@
     font-size: var(--text-sm);
     cursor: pointer;
     outline: none;
+    user-select: none;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
 }
 
-.coinOption:hover,
-.coinOption:focus-visible {
+.coinList[data-open] .coinOption {
+    animation: optionIn 320ms var(--ease-out) both;
+    animation-delay: calc(var(--i) * 18ms);
+}
+
+@keyframes optionIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+.coinOption[data-highlighted] {
     background: var(--color-surface-2);
 }
 
-.coinOption[aria-selected='true'] {
+.coinOption:active {
+    transform: scale(0.98);
+}
+
+.coinOption[data-selected] {
     font-weight: var(--weight-semibold);
+}
+
+.itemText {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.check {
+    display: grid;
+    color: var(--color-fg);
+    animation: checkIn 260ms var(--ease-spring) both;
+}
+
+.check svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+}
+
+@keyframes checkIn {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .coinList[data-open] .coinOption,
+    .check {
+        animation: none;
+    }
+
+    .coinList[data-starting-style],
+    .coinList[data-ending-style] {
+        transform: none;
+    }
 }
 
 .coinIcon {

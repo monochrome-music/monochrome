@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { IconButton } from '../controls/IconButton';
+import { StaggerContext, useStaggerGroup } from '../motion/stagger';
 import { Section } from '../page/Section';
 import styles from './Shelf.module.css';
 
@@ -39,6 +40,7 @@ function ScrollButton({ row, direction, disabled }: ScrollButtonProps) {
 export function Shelf({ title, href, seeAllLabel, actions, id, itemWidth = 'md', className, children }: ShelfProps) {
     const [row, setRow] = useState<HTMLDivElement | null>(null);
     const [edges, setEdges] = useState({ start: true, end: true });
+    const stagger = useStaggerGroup();
 
     const measure = useCallback(() => {
         if (!row) return;
@@ -78,9 +80,11 @@ export function Shelf({ title, href, seeAllLabel, actions, id, itemWidth = 'md',
                 ) : undefined
             }
         >
-            <div ref={setRow} className={clsx(styles.row, styles[itemWidth])} onScroll={measure}>
-                {children}
-            </div>
+            <StaggerContext value={stagger}>
+                <div ref={setRow} className={clsx(styles.row, styles[itemWidth])} onScroll={measure}>
+                    {children}
+                </div>
+            </StaggerContext>
         </Section>
     );
 }

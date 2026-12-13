@@ -1,3 +1,4 @@
+import { Button as BaseButton } from '@base-ui/react/button';
 import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react';
 import { Spinner } from '../display/Spinner';
 import styles from './Button.module.css';
@@ -25,16 +26,17 @@ export function Button({
     ...rest
 }: ButtonProps) {
     return (
-        <button
+        <BaseButton
             type={type}
             className={buttonClass({ variant, size, pill, fullWidth, className })}
             disabled={disabled || loading}
+            focusableWhenDisabled={loading}
             aria-busy={loading || undefined}
             {...rest}
         >
             {loading ? <Spinner size="sm" label="" /> : icon}
             {children !== undefined && <span className={styles.label}>{children}</span>}
             {iconEnd}
-        </button>
+        </BaseButton>
     );
 }

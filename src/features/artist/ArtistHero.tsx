@@ -66,18 +66,20 @@ export function ArtistHero({ page }: { page: ArtistPage }) {
                         <IconButton
                             label="Shuffle"
                             icon={<Shuffle />}
-                            variant="outline"
+                            variant="ghost"
+                            round
                             disabled={busy !== null}
                             onClick={() => void run('shuffle')}
                         />
                         <IconButton
                             label="Download discography"
                             icon={<Download />}
-                            variant="outline"
+                            variant="ghost"
+                            round
                             onClick={downloadDiscography}
                         />
-                        <LikeButton kind="artist" item={artist} size="md" variant="outline" />
-                        <MoreMenu label={`More options for ${artist.name}`}>
+                        <LikeButton kind="artist" item={artist} size="md" variant="ghost" round />
+                        <MoreMenu label={`More options for ${artist.name}`} variant="ghost" round>
                             <ArtistMenu artist={artist} />
                         </MoreMenu>
                     </>

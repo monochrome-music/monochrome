@@ -37,6 +37,7 @@
 }
 
 .input[aria-invalid],
+.input[data-invalid],
 .textarea[aria-invalid] {
     border-color: var(--color-danger);
 }
@@ -113,11 +114,6 @@
     font-size: var(--text-sm);
     appearance: none;
     cursor: pointer;
-}
-
-.select option {
-    background: var(--color-surface);
-    color: var(--color-fg);
 }
 
 .chevron {

@@ -37,7 +37,7 @@ function SongsBody({ songs, contextKey }: { songs: QueryResult<Track[]>; context
                 tracks={songs.data}
                 context={{ key: contextKey }}
                 showCover
-                showAlbum
+                columns={2}
                 label="Recommended Songs"
             />
         );

@@ -1,11 +1,10 @@
-import { Link } from 'wouter';
+import type { CSSProperties } from 'react';
 import { albumPlan } from '@/engine/downloads';
 import type { AlbumPage } from '@/engine/types';
 import { formatDuration, totalDuration, yearOf } from '@/lib/format';
 import {
     AlbumMenu,
     ArtistLinks,
-    artistPath,
     CollectionActions,
     coverSrc,
     LikeButton,
@@ -36,57 +35,45 @@ function ReleaseDate({ date }: { date: string | null }) {
 export function AlbumHero({ page }: { page: AlbumPage }) {
     const { album, tracks } = page;
     const playback = usePlayCollection({ key: `album:${album.id}`, artistId: album.artist.id }, () => tracks);
-    const copyright = album.copyright || tracks.find((track) => track.album?.copyright)?.album?.copyright;
     const artists = album.artists.length ? album.artists : [album.artist];
     usePageAccent(coverSrc(album.cover, 80));
+    const banner = coverSrc(album.cover, 1280);
+    const bannerStyle = banner ? ({ '--banner': `url("${banner}")` } as CSSProperties) : undefined;
 
     return (
-        <PageHeader
-            title={album.title}
-            type={
-                <span className={styles.type}>
-                    {TYPE_LABELS[album.type] ?? album.type}
-                    {album.explicit && <ExplicitBadge />}
-                </span>
-            }
-            cover={coverSrc(album.cover, 640)}
-            backdrop={coverSrc(album.cover, 320)}
-            meta={[
-                <ArtistLinks key="artists" artists={artists} tone="default" />,
-                album.releaseDate && <ReleaseDate key="date" date={album.releaseDate} />,
-                `${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}`,
-                formatDuration(totalDuration(tracks)),
-            ]}
-            description={
-                <span className={styles.credits}>
-                    <span>
-                        By{' '}
-                        {album.artist.id ? (
-                            <Link href={artistPath(album.artist.id)}>{album.artist.name}</Link>
-                        ) : (
-                            album.artist.name
-                        )}
-                        {copyright && ` • ${copyright}`}
+        <div className={styles.hero} data-banner={banner ? '' : undefined} style={bannerStyle}>
+            <PageHeader
+                title={album.title}
+                type={
+                    <span className={styles.type}>
+                        {TYPE_LABELS[album.type] ?? album.type}
+                        {album.explicit && <ExplicitBadge />}
                     </span>
-                    {album.label && <span>{album.label}</span>}
-                </span>
-            }
-            actions={
-                <CollectionActions
-                    playback={playback}
-                    playLabel="Play Album"
-                    disabled={!tracks.length}
-                    onDownload={() =>
-                        void useDownloads.getState().downloadCollection(albumPlan(album, tracks), {
-                            cover: album.cover,
-                        })
-                    }
-                    onAddToPlaylist={() => openAddToPlaylist(tracks)}
-                    like={<LikeButton kind="album" item={album} size="md" variant="outline" />}
-                    menu={<AlbumMenu album={album} />}
-                    menuLabel={`More options for ${album.title}`}
-                />
-            }
-        />
+                }
+                cover={coverSrc(album.cover, 640)}
+                meta={[
+                    <ArtistLinks key="artists" artists={artists} tone="default" />,
+                    album.releaseDate && <ReleaseDate key="date" date={album.releaseDate} />,
+                    `${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}`,
+                    formatDuration(totalDuration(tracks)),
+                ]}
+                actions={
+                    <CollectionActions
+                        playback={playback}
+                        playLabel="Play Album"
+                        disabled={!tracks.length}
+                        onDownload={() =>
+                            void useDownloads.getState().downloadCollection(albumPlan(album, tracks), {
+                                cover: album.cover,
+                            })
+                        }
+                        onAddToPlaylist={() => openAddToPlaylist(tracks)}
+                        like={<LikeButton kind="album" item={album} size="md" variant="ghost" round />}
+                        menu={<AlbumMenu album={album} />}
+                        menuLabel={`More options for ${album.title}`}
+                    />
+                }
+            />
+        </div>
     );
 }

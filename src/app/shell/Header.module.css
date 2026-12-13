@@ -1,15 +1,65 @@
 .header {
-    position: relative;
-    z-index: var(--z-raised);
+    position: sticky;
+    top: calc(var(--main-top) * -1);
+    z-index: var(--z-sticky);
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    min-height: var(--header-height);
-    margin-bottom: var(--space-8);
+    min-height: calc(var(--header-height) + var(--main-top) + var(--space-3));
+    margin: calc(var(--main-top) * -1) calc(var(--content-padding) * -1) calc(var(--space-8) - var(--space-3));
+    padding: var(--main-top) var(--content-padding) var(--space-3);
+}
+
+.header::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: '';
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 360ms var(--ease-out);
+    bottom: calc(var(--space-6) * -1);
+    background: linear-gradient(
+        to bottom,
+        rgb(from var(--color-bg) r g b / 0.82) 0%,
+        rgb(from var(--color-bg) r g b / 0.66) 55%,
+        rgb(from var(--color-bg) r g b / 0) 100%
+    );
+    backdrop-filter: blur(var(--blur-lg)) saturate(1.8);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+}
+
+.header[data-scrolled]::before {
+    opacity: 1;
 }
 
 .header .hamburger {
     display: none;
+}
+
+.history > button,
+.accountHost > button,
+.accountFallback {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--color-fg) 9%, transparent);
+    backdrop-filter: blur(var(--blur-lg)) saturate(1.25);
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+}
+
+.history > button:hover:not(:disabled),
+.accountHost > button:hover,
+.accountHost > button[aria-expanded='true'],
+.accountHost > button[data-popup-open],
+.accountFallback:hover {
+    background: color-mix(in srgb, var(--color-fg) 16%, transparent);
+}
+
+.history > button:active,
+.accountHost > button:active,
+.accountFallback:active {
+    transform: scale(0.94);
 }
 
 .history {
@@ -46,14 +96,9 @@
     flex-shrink: 0;
     width: calc(var(--size-sm) + var(--space-1));
     height: calc(var(--size-sm) + var(--space-1));
-    border: 1px solid var(--color-border);
+    border: 1px solid transparent;
     border-radius: var(--radius-full);
     color: var(--color-fg);
-    transition: background-color var(--duration-fast) var(--ease-out);
-}
-
-.accountFallback:hover {
-    background: var(--color-surface-2);
 }
 
 .accountFallback svg {
@@ -68,7 +113,7 @@
 @media (max-width: 768px) {
     .header {
         gap: var(--space-2);
-        margin-bottom: var(--space-6);
+        margin-bottom: calc(var(--space-6) - var(--space-3));
     }
 
     .header .hamburger {

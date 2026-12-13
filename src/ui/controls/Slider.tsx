@@ -1,3 +1,4 @@
+import { Slider as BaseSlider } from '@base-ui/react/slider';
 import clsx from 'clsx';
 import type { CSSProperties, ReactNode } from 'react';
 import styles from './Slider.module.css';
@@ -16,6 +17,7 @@ interface SliderProps {
     size?: 'sm' | 'md';
     disabled?: boolean;
     backdrop?: ReactNode;
+    loading?: boolean;
     className?: string;
 }
 
@@ -32,14 +34,14 @@ export function Slider({
     size = 'md',
     disabled = false,
     backdrop,
+    loading = false,
     className,
 }: SliderProps) {
-    const { trackRef, range, shown, tipValue, scrubbing, handlers } = useSliderInput({
+    const { trackRef, range, shown, tipValue, scrubbing, rootProps, controlProps, thumbProps } = useSliderInput({
         value,
         min,
         max,
         step,
-        disabled,
         onChange,
         onCommit,
     });
@@ -49,32 +51,35 @@ export function Slider({
     } as CSSProperties;
 
     return (
-        <div
+        <BaseSlider.Root
+            {...rootProps}
+            disabled={disabled}
             className={clsx(styles.slider, styles[size], className)}
             style={style}
-            role="slider"
-            tabIndex={disabled ? -1 : 0}
-            aria-label={label}
-            aria-valuemin={min}
-            aria-valuemax={max}
-            aria-valuenow={shown}
-            aria-valuetext={formatValue?.(shown)}
-            aria-disabled={disabled || undefined}
+            data-slider=""
             data-scrubbing={scrubbing || undefined}
             data-backdrop={backdrop ? true : undefined}
-            {...handlers}
+            data-loading={loading || undefined}
         >
             {backdrop && <div className={styles.backdrop}>{backdrop}</div>}
-            <div ref={trackRef} className={styles.track}>
-                <div className={styles.hover} />
-                <div className={styles.fill} />
-                <div className={styles.thumb} />
-            </div>
+            <BaseSlider.Control className={styles.control} {...controlProps}>
+                <BaseSlider.Track ref={trackRef} className={styles.track}>
+                    <div className={styles.hover} />
+                    {loading && <div className={styles.loader} aria-hidden="true" />}
+                    <BaseSlider.Indicator className={styles.fill} />
+                    <BaseSlider.Thumb
+                        className={styles.thumb}
+                        aria-label={label}
+                        aria-valuetext={formatValue?.(shown)}
+                        {...thumbProps}
+                    />
+                </BaseSlider.Track>
+            </BaseSlider.Control>
             {showTooltip && formatValue && tipValue !== null && (
                 <div className={styles.tooltip} aria-hidden="true">
                     {formatValue(tipValue)}
                 </div>
             )}
-        </div>
+        </BaseSlider.Root>
     );
 }

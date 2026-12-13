@@ -5,3 +5,7 @@
 .filled {
     fill: currentcolor;
 }
+
+.icon {
+    display: inline-flex;
+}

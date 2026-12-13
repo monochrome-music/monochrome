@@ -1,14 +1,15 @@
-.menu {
-    position: fixed;
-    top: var(--y, 0);
-    left: var(--x, 0);
+.positioner {
     z-index: var(--z-popover);
+    outline: none;
+}
+
+.menu {
     display: flex;
     flex-direction: column;
     gap: 1px;
     min-width: var(--menu-min-width);
     max-width: min(var(--tooltip-max-width), calc(100vw - var(--space-4)));
-    max-height: var(--max-h, 80vh);
+    max-height: min(80vh, var(--available-height));
     padding: calc(var(--space-1) * 1.5);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -16,12 +17,20 @@
     border-radius: var(--radius-lg);
     background: var(--color-surface);
     box-shadow: var(--shadow-lg);
-    visibility: hidden;
+    transform-origin: var(--transform-origin);
+    transition:
+        opacity var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
 }
 
-.menu[data-positioned] {
-    visibility: visible;
-    animation: menu-in var(--duration-fast) var(--ease-out);
+.menu[data-starting-style],
+.menu[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+}
+
+.menu[data-instant] {
+    transition: none;
 }
 
 .menu:focus-visible {
@@ -39,21 +48,22 @@
     color: var(--color-fg);
     font-size: var(--text-sm);
     text-align: left;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
     transition: background-color var(--duration-fast) var(--ease-out);
 }
 
-.item:hover,
-.item:focus-visible {
-    outline: none;
+.item[data-highlighted] {
     background: var(--color-surface-2);
 }
 
-.item[aria-disabled='true'] {
+.item[data-disabled] {
     opacity: 0.45;
     cursor: not-allowed;
 }
 
-.item[aria-disabled='true']:hover {
+.item[data-disabled][data-highlighted] {
     background: transparent;
 }
 
@@ -95,8 +105,7 @@
     opacity: 1;
 }
 
-.danger:hover,
-.danger:focus-visible {
+.danger[data-highlighted] {
     background: var(--color-danger-soft);
 }
 
@@ -113,11 +122,4 @@
     font-weight: var(--weight-semibold);
     letter-spacing: var(--tracking-caps);
     text-transform: uppercase;
-}
-
-@keyframes menu-in {
-    from {
-        opacity: 0;
-        transform: translateY(calc(var(--space-1) * -1)) scale(0.96);
-    }
 }

@@ -3,7 +3,7 @@ import type { Artist, Track } from '@/engine/types';
 import { ConnectedTrackList } from '@/features/shared';
 import { Button, Section } from '@/ui';
 
-const PREVIEW_COUNT = 5;
+const PREVIEW_COUNT = 10;
 
 export function PopularTracks({ artist, tracks }: { artist: Artist; tracks: readonly Track[] }) {
     const [expanded, setExpanded] = useState(false);
@@ -25,7 +25,7 @@ export function PopularTracks({ artist, tracks }: { artist: Artist; tracks: read
                 tracks={visible}
                 context={{ key: `artist:${artist.id}:top`, artistId: artist.id }}
                 showCover
-                showAlbum
+                columns={2}
                 label={`Popular tracks by ${artist.name}`}
             />
         </Section>

@@ -1,3 +1,4 @@
+import { Field as BaseField } from '@base-ui/react/field';
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import styles from './Field.module.css';
@@ -14,21 +15,21 @@ interface FieldProps {
 
 export function Field({ label, htmlFor, hint, error, aside, className, children }: FieldProps) {
     return (
-        <div className={clsx(styles.field, className)}>
+        <BaseField.Root className={clsx(styles.field, className)} invalid={error ? true : undefined}>
             <div className={styles.labelRow}>
-                <label className={styles.label} htmlFor={htmlFor}>
+                <BaseField.Label className={styles.label} {...(htmlFor !== undefined && { htmlFor })}>
                     {label}
-                </label>
+                </BaseField.Label>
                 {aside}
             </div>
             {children}
             {error ? (
-                <p className={styles.error} role="alert">
+                <BaseField.Error className={styles.error} role="alert" match>
                     {error}
-                </p>
+                </BaseField.Error>
             ) : (
-                hint && <p className={styles.hint}>{hint}</p>
+                hint && <BaseField.Description className={styles.hint}>{hint}</BaseField.Description>
             )}
-        </div>
+        </BaseField.Root>
     );
 }

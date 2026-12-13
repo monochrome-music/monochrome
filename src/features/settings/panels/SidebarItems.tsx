@@ -1,7 +1,14 @@
 import { GripVertical } from 'lucide-react';
 import { SIDEBAR_VISIBILITY, type SidebarItemId, type SidebarShowSetting } from '@/app/shell/sidebarLayout';
 import { useSettingState } from '@/stores/settings';
-import { Switch, useSortable } from '@/ui';
+import {
+    moveItem,
+    type SortableHandleProps,
+    type SortableItemProps,
+    SortableList,
+    Switch,
+    useSortableItem,
+} from '@/ui';
 import styles from './Panels.module.css';
 
 const LABELS: Record<SidebarItemId, string> = {
@@ -24,15 +31,45 @@ function VisibilitySwitch({ label, setting }: { label: string; setting: SidebarS
     return <Switch size="sm" checked={shown} onCheckedChange={setShown} label={`Show ${label} in Sidebar`} />;
 }
 
+function SortableSidebarItem({ id }: { id: SidebarItemId }) {
+    const { itemProps, handleProps } = useSortableItem(id);
+    return <SidebarItemRow id={id} itemProps={itemProps} handleProps={handleProps} />;
+}
+
+function SidebarItemRow({
+    id,
+    itemProps,
+    handleProps,
+}: {
+    id: SidebarItemId;
+    itemProps?: SortableItemProps;
+    handleProps?: SortableHandleProps;
+}) {
+    const label = LABELS[id];
+    const setting = SIDEBAR_VISIBILITY[id];
+    return (
+        <li className={styles.sortItem} {...itemProps}>
+            <button
+                type="button"
+                className={styles.handle}
+                aria-label={`Move ${label} (Alt + arrow keys)`}
+                {...handleProps}
+            >
+                <GripVertical />
+            </button>
+            <span className={styles.grow}>{label}</span>
+            {setting ? (
+                <VisibilitySwitch label={label} setting={setting} />
+            ) : (
+                <Switch size="sm" checked disabled label={label} />
+            )}
+        </li>
+    );
+}
+
 export function SidebarItems() {
     const [order, setOrder] = useSettingState('sidebarOrder');
     const ids = order.filter(isItem);
-    const sortable = useSortable((from, to) => {
-        const next = [...ids];
-        const [moved] = next.splice(from, 1);
-        if (moved) next.splice(to, 0, moved);
-        setOrder(next);
-    });
 
     return (
         <div className={styles.stack}>
@@ -40,30 +77,27 @@ export function SidebarItems() {
                 <div className={styles.label}>Sidebar Items</div>
                 <div className={styles.hint}>Choose which links show in the sidebar and drag to reorder them</div>
             </div>
-            <ul className={styles.sortList}>
-                {ids.map((id, index) => {
-                    const label = LABELS[id];
-                    const setting = SIDEBAR_VISIBILITY[id];
+            <SortableList
+                items={ids}
+                onReorder={(from, to) => setOrder(moveItem(ids, from, to))}
+                renderOverlay={(index) => {
+                    const id = ids[index];
                     return (
-                        <li key={id} className={styles.sortItem} {...sortable.itemProps(index)}>
-                            <button
-                                type="button"
-                                className={styles.handle}
-                                aria-label={`Move ${label} (Alt + arrow keys)`}
-                                {...sortable.handleProps(index, ids.length)}
-                            >
-                                <GripVertical />
-                            </button>
-                            <span className={styles.grow}>{label}</span>
-                            {setting ? (
-                                <VisibilitySwitch label={label} setting={setting} />
-                            ) : (
-                                <Switch size="sm" checked disabled label={label} />
-                            )}
-                        </li>
+                        id && (
+                            <ul className={styles.sortList}>
+                                <SidebarItemRow id={id} />
+                            </ul>
+                        )
                     );
-                })}
-            </ul>
+                }}
+                overlayClassName={styles.sortOverlay}
+            >
+                <ul className={styles.sortList}>
+                    {ids.map((id) => (
+                        <SortableSidebarItem key={id} id={id} />
+                    ))}
+                </ul>
+            </SortableList>
         </div>
     );
 }

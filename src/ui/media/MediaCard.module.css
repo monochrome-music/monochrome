@@ -105,6 +105,11 @@
     transform: none;
 }
 
+.card .play:active {
+    transform: scale(0.92);
+    transition-duration: var(--duration-fast);
+}
+
 .info {
     display: flex;
     flex-direction: column;
@@ -211,6 +216,14 @@
     top: 50%;
     right: calc(var(--space-2) * 2 + var(--size-md) - var(--space-1));
     transform: translateY(-50%);
+}
+
+.compact .media:not(:has(.play)) .actions {
+    right: var(--space-2);
+}
+
+.compact:not(:has(.play)) .info {
+    padding-right: calc(var(--size-md) + var(--space-2));
 }
 
 .compact .play,

@@ -4,6 +4,7 @@ import { donationHeadline, donationLabel } from '@/engine/donations/status';
 import type { Donation } from '@/engine/donations/types';
 import { useDonations } from '@/stores/donations';
 import { CoinIcon } from './CoinIcon';
+import donate from './Donate.module.css';
 import styles from './Crypto.module.css';
 
 const WHEN: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' };
@@ -18,10 +19,12 @@ function HistoryRow({ donation, current, onOpen }: { donation: Donation; current
             onClick={onOpen}
         >
             <CoinIcon code={donation.coin} />
-            <span className={styles.historyAmount}>
-                {amount} {donation.coin.toUpperCase()}
+            <span className={styles.historyText}>
+                <span className={styles.historyAmount}>
+                    {amount} {donation.coin.toUpperCase()}
+                </span>
+                <span className={styles.historyWhen}>{new Date(donation.created).toLocaleString([], WHEN)}</span>
             </span>
-            <span className={styles.historyWhen}>{new Date(donation.created).toLocaleString([], WHEN)}</span>
             <span className={styles.pill} data-kind={donationHeadline(donation).kind}>
                 {donationLabel(donation)}
             </span>
@@ -37,8 +40,10 @@ export function DonationHistory({ onOpen }: { onOpen: () => void }) {
     const rows = history.flatMap((id) => donations[id] ?? []);
     if (!rows.length) return null;
     return (
-        <section className={styles.history}>
-            <h2 className={styles.sectionTitle}>Your donations</h2>
+        <section className={donate.card} aria-labelledby="donate-history">
+            <h2 className={donate.cardTitle} id="donate-history">
+                Your donations
+            </h2>
             {rows.map((donation) => (
                 <HistoryRow
                     key={donation.id}

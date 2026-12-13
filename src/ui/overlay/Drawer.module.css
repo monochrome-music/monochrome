@@ -3,7 +3,24 @@
     inset: 0;
     z-index: var(--z-modal);
     background: var(--color-scrim);
-    animation: fade-in var(--duration-normal) var(--ease-out);
+    opacity: calc(1 - var(--drawer-swipe-progress, 0));
+    transition: opacity var(--duration-slow) var(--ease-drawer);
+}
+
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+    opacity: 0;
+}
+
+.backdrop[data-swiping] {
+    transition-duration: 0ms;
+}
+
+.viewport {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    pointer-events: none;
 }
 
 .panel {
@@ -12,10 +29,21 @@
     flex-direction: column;
     background: var(--color-surface);
     box-shadow: var(--shadow-xl);
+    pointer-events: auto;
+    transition: transform var(--duration-slow) var(--ease-drawer);
 }
 
 .panel:focus-visible {
     outline: none;
+}
+
+.panel[data-ending-style] {
+    transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--duration-slow));
+}
+
+.panel[data-swiping] {
+    transition-duration: 0ms;
+    user-select: none;
 }
 
 .left,
@@ -23,18 +51,27 @@
     top: 0;
     bottom: 0;
     width: min(var(--drawer-width), 90vw);
+    transform: translateX(var(--drawer-swipe-movement-x, 0));
 }
 
 .left {
     left: 0;
     border-right: 1px solid var(--color-border);
-    animation: slide-left var(--duration-slow) var(--ease-drawer);
+}
+
+.left[data-starting-style],
+.left[data-ending-style] {
+    transform: translateX(-100%);
 }
 
 .right {
     right: 0;
     border-left: 1px solid var(--color-border);
-    animation: slide-right var(--duration-slow) var(--ease-drawer);
+}
+
+.right[data-starting-style],
+.right[data-ending-style] {
+    transform: translateX(100%);
 }
 
 .bottom {
@@ -45,7 +82,12 @@
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid var(--color-border);
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    animation: slide-up var(--duration-slow) var(--ease-drawer);
+    transform: translateY(var(--drawer-swipe-movement-y, 0));
+}
+
+.bottom[data-starting-style],
+.bottom[data-ending-style] {
+    transform: translateY(100%);
 }
 
 .body {
@@ -53,28 +95,4 @@
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-}
-
-@keyframes fade-in {
-    from {
-        opacity: 0;
-    }
-}
-
-@keyframes slide-left {
-    from {
-        transform: translateX(-100%);
-    }
-}
-
-@keyframes slide-right {
-    from {
-        transform: translateX(100%);
-    }
-}
-
-@keyframes slide-up {
-    from {
-        transform: translateY(100%);
-    }
 }

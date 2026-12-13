@@ -2,13 +2,13 @@ import { useEffect } from 'react';
 import { useLocation } from 'wouter';
 import type { ReminderMethod } from '@/engine/donations/types';
 import { useDonations } from '@/stores/donations';
-import { Tabs } from '@/ui';
 import { CardPanel } from './CardPanel';
 import { CryptoPanel } from './CryptoPanel';
 import styles from './Donate.module.css';
-import { DonateSide } from './DonateSide';
+import { DonateHero } from './DonateSide';
 import { DonationHistory } from './DonationHistory';
-import { METHODS } from './methods';
+import { MethodPicker } from './MethodPicker';
+import { OtherWays } from './OtherWays';
 import { ReminderModal } from './ReminderModal';
 import { ReminderSection } from './ReminderSection';
 
@@ -28,16 +28,23 @@ export default function DonatePage() {
 
     return (
         <div className={styles.page}>
+            <DonateHero />
             <div className={styles.layout}>
-                <DonateSide />
                 <div className={styles.main}>
-                    <Tabs items={METHODS} value={method} onChange={select} label="Payment method" />
-                    <section role="tabpanel" className={styles.panel}>
+                    <MethodPicker value={method} onChange={select} />
+                    <section
+                        key={method}
+                        className={styles.panel}
+                        aria-label={method === 'crypto' ? 'Crypto' : 'Gift card'}
+                    >
                         {method === 'crypto' ? <CryptoPanel /> : <CardPanel />}
                     </section>
-                    <DonationHistory onOpen={() => select('crypto')} />
                 </div>
-                <ReminderSection method={method} />
+                <aside className={styles.aside}>
+                    <DonationHistory onOpen={() => select('crypto')} />
+                    <ReminderSection method={method} />
+                    <OtherWays />
+                </aside>
             </div>
             <ReminderModal />
         </div>

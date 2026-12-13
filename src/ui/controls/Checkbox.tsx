@@ -1,29 +1,34 @@
+import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import clsx from 'clsx';
 import { Check, Minus } from 'lucide-react';
-import type { InputHTMLAttributes, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import styles from './Checkbox.module.css';
 
-interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'checked'> {
+interface CheckboxProps extends Omit<
+    BaseCheckbox.Root.Props,
+    'checked' | 'onCheckedChange' | 'indeterminate' | 'className' | 'render'
+> {
     checked: boolean;
     onCheckedChange: (checked: boolean) => void;
     indeterminate?: boolean;
     label?: ReactNode;
+    className?: string;
 }
 
 export function Checkbox({ checked, onCheckedChange, indeterminate, label, className, ...rest }: CheckboxProps) {
     return (
         <label className={clsx(styles.root, className)}>
-            <input
-                type="checkbox"
-                className={styles.input}
+            <BaseCheckbox.Root
+                className={styles.box}
                 checked={checked}
-                aria-checked={indeterminate ? 'mixed' : checked}
-                onChange={(event) => onCheckedChange(event.target.checked)}
+                indeterminate={indeterminate}
+                onCheckedChange={(next) => onCheckedChange(next)}
                 {...rest}
-            />
-            <span className={styles.box} aria-hidden="true">
-                {indeterminate ? <Minus /> : checked && <Check />}
-            </span>
+            >
+                <BaseCheckbox.Indicator className={styles.indicator}>
+                    {indeterminate ? <Minus /> : <Check />}
+                </BaseCheckbox.Indicator>
+            </BaseCheckbox.Root>
             {label && <span className={styles.label}>{label}</span>}
         </label>
     );

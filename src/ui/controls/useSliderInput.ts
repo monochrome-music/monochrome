@@ -1,3 +1,4 @@
+import type { Slider as BaseSlider } from '@base-ui/react/slider';
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 
 interface SliderInput {
@@ -5,14 +6,18 @@ interface SliderInput {
     min: number;
     max: number;
     step?: number;
-    disabled: boolean;
     onChange?: (value: number) => void;
     onCommit?: (value: number) => void;
 }
 
+const FINE_STEPS = 10_000;
+const KEY_STEPS = 100;
+const PAGE_STEPS = 10;
+const ARROWS: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 };
+
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-export function useSliderInput({ value, min, max, step, disabled, onChange, onCommit }: SliderInput) {
+export function useSliderInput({ value, min, max, step, onChange, onCommit }: SliderInput) {
     const trackRef = useRef<HTMLDivElement>(null);
     const [dragValue, setDragValue] = useState<number | null>(null);
     const [hoverValue, setHoverValue] = useState<number | null>(null);
@@ -30,51 +35,26 @@ export function useSliderInput({ value, min, max, step, disabled, onChange, onCo
         return snap(min + ((clientX - rect.left) / rect.width) * range);
     };
 
-    const set = (next: number, commit: boolean) => {
+    const onValueChange = (next: number | readonly number[], details: BaseSlider.Root.ChangeEventDetails) => {
+        if (typeof next !== 'number') return;
+        if (details.reason !== 'keyboard') setDragValue(next);
         onChange?.(next);
-        if (commit) onCommit?.(next);
     };
 
-    const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-        if (disabled || event.button !== 0) return;
-        event.currentTarget.setPointerCapture(event.pointerId);
-        const next = valueAt(event.clientX);
-        setDragValue(next);
-        set(next, false);
-    };
-
-    const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-        const next = valueAt(event.clientX);
-        setHoverValue(next);
-        if (dragValue === null) return;
-        setDragValue(next);
-        set(next, false);
-    };
-
-    const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
-        if (dragValue === null) return;
-        const next = valueAt(event.clientX);
+    const onValueCommitted = (next: number | readonly number[]) => {
+        if (typeof next !== 'number') return;
         setDragValue(null);
-        set(next, true);
+        onCommit?.(next);
     };
 
-    const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-        const unit = step ?? range / 100;
-        const deltas: Record<string, number> = {
-            ArrowRight: unit,
-            ArrowUp: unit,
-            ArrowLeft: -unit,
-            ArrowDown: -unit,
-            PageUp: range / 10,
-            PageDown: -range / 10,
-        };
-        let next: number | null = null;
-        if (event.key in deltas) next = snap(shown + (deltas[event.key] ?? 0));
-        if (event.key === 'Home') next = min;
-        if (event.key === 'End') next = max;
-        if (next === null) return;
+    const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+        const direction = ARROWS[event.key];
+        if (step !== undefined || direction === undefined || event.shiftKey) return;
         event.preventDefault();
-        set(next, true);
+        event.stopPropagation();
+        const next = clamp(shown + (direction * range) / KEY_STEPS, min, max);
+        onChange?.(next);
+        onCommit?.(next);
     };
 
     return {
@@ -83,13 +63,19 @@ export function useSliderInput({ value, min, max, step, disabled, onChange, onCo
         shown,
         tipValue: dragValue ?? hoverValue,
         scrubbing: dragValue !== null,
-        handlers: {
-            onPointerDown,
-            onPointerMove,
-            onPointerUp,
-            onPointerCancel: () => setDragValue(null),
-            onPointerLeave: () => setHoverValue(null),
-            onKeyDown,
+        rootProps: {
+            value: shown,
+            min,
+            max,
+            step: step ?? range / FINE_STEPS,
+            largeStep: range / PAGE_STEPS,
+            onValueChange,
+            onValueCommitted,
         },
+        controlProps: {
+            onPointerMove: (event: PointerEvent<HTMLDivElement>) => setHoverValue(valueAt(event.clientX)),
+            onPointerLeave: () => setHoverValue(null),
+        },
+        thumbProps: { onKeyDown },
     };
 }

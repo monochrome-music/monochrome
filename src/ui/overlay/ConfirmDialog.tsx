@@ -1,6 +1,8 @@
+import { AlertDialog } from '@base-ui/react/alert-dialog';
 import type { ReactNode } from 'react';
 import { Button } from '../controls/Button';
-import { Modal } from './Modal';
+import { DialogFrame } from './DialogFrame';
+import { useLayer } from './useLayer';
 
 interface ConfirmDialogProps {
     open: boolean;
@@ -25,30 +27,41 @@ export function ConfirmDialog({
     danger = false,
     loading = false,
 }: ConfirmDialogProps) {
+    const requestClose = () => {
+        if (!loading) onClose();
+    };
+
+    useLayer(open, requestClose);
+
     return (
-        <Modal
+        <AlertDialog.Root
             open={open}
-            onClose={onClose}
-            title={title}
-            description={description}
-            size="sm"
-            hideClose
-            dismissible={!loading}
-            footer={
-                <>
-                    <Button variant="ghost" onClick={onClose} disabled={loading}>
-                        {cancelLabel}
-                    </Button>
-                    <Button
-                        variant={danger ? 'danger' : 'primary'}
-                        onClick={onConfirm}
-                        loading={loading}
-                        data-autofocus
-                    >
-                        {confirmLabel}
-                    </Button>
-                </>
-            }
-        />
+            onOpenChange={(next) => {
+                if (!next) requestClose();
+            }}
+        >
+            <DialogFrame
+                title={title}
+                description={description}
+                size="sm"
+                hideClose
+                onClose={onClose}
+                footer={
+                    <>
+                        <Button variant="ghost" onClick={onClose} disabled={loading}>
+                            {cancelLabel}
+                        </Button>
+                        <Button
+                            variant={danger ? 'danger' : 'primary'}
+                            onClick={onConfirm}
+                            loading={loading}
+                            data-autofocus
+                        >
+                            {confirmLabel}
+                        </Button>
+                    </>
+                }
+            />
+        </AlertDialog.Root>
     );
 }

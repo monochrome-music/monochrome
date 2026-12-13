@@ -52,13 +52,7 @@ export function EmailAuthModal() {
     const copy = COPY[form.mode];
 
     return (
-        <Modal
-            open
-            onClose={closeEmailAuth}
-            size="sm"
-            title={copy.title}
-            description="Sync your library, playlists and settings across devices."
-        >
+        <Modal open onClose={closeEmailAuth} size="sm" title={copy.title}>
             <form className={styles.form} onSubmit={(event) => void form.submit(event)} noValidate>
                 <Field label="Email" htmlFor={emailId}>
                     <Input

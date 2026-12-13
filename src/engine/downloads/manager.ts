@@ -13,6 +13,8 @@ export interface JobProgress {
     failed: number;
     tracks: readonly JobTrack[];
     bytesPerSecond: number;
+    receivedBytes?: number;
+    totalBytes?: number | null;
 }
 
 interface JobOutcome {

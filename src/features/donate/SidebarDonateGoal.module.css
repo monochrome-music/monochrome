@@ -17,6 +17,6 @@
     background: color-mix(in srgb, currentcolor 25%, transparent);
 }
 
-.track > span {
+.track > div {
     background: currentcolor;
 }

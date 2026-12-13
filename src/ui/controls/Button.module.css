@@ -17,11 +17,12 @@
         transform var(--duration-fast) var(--ease-out);
 }
 
-.button:active:not(:disabled) {
+.button:active:not(:disabled, [data-disabled]) {
     transform: scale(0.97);
 }
 
-.button:disabled {
+.button:disabled,
+.button[data-disabled] {
     opacity: 0.5;
 }
 
@@ -72,11 +73,12 @@
     color: var(--color-on-primary);
 }
 
-.primary:hover:not(:disabled) {
+.primary:hover:not(:disabled, [data-disabled]) {
     opacity: 0.88;
 }
 
-.primary:disabled {
+.primary:disabled,
+.primary[data-disabled] {
     background: var(--color-surface-2);
     color: var(--color-muted);
     opacity: 1;
@@ -87,7 +89,7 @@
     color: var(--color-fg);
 }
 
-.secondary:hover:not(:disabled) {
+.secondary:hover:not(:disabled, [data-disabled]) {
     background: var(--color-surface-3);
 }
 
@@ -96,7 +98,7 @@
     color: var(--color-muted);
 }
 
-.ghost:hover:not(:disabled) {
+.ghost:hover:not(:disabled, [data-disabled]) {
     background: var(--color-surface-2);
     color: var(--color-fg);
 }
@@ -106,7 +108,7 @@
     color: var(--color-danger);
 }
 
-.danger:hover:not(:disabled) {
+.danger:hover:not(:disabled, [data-disabled]) {
     background: var(--color-danger-strong);
     color: var(--color-fg);
 }

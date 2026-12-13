@@ -1,4 +1,30 @@
+.backdrop,
+.dialog {
+    --modal-in: 380ms;
+    --modal-out: 220ms;
+    --modal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    background: var(--color-scrim);
+    backdrop-filter: blur(var(--blur-md));
+    transition: opacity var(--modal-in) var(--modal-ease);
+    will-change: opacity;
+}
+
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+    opacity: 0;
+}
+
+.backdrop[data-ending-style] {
+    transition-duration: var(--modal-out);
+}
+
+.viewport {
     position: fixed;
     inset: 0;
     z-index: var(--z-modal);
@@ -6,9 +32,6 @@
     align-items: center;
     justify-content: center;
     padding: var(--space-4);
-    background: var(--color-scrim);
-    backdrop-filter: blur(var(--blur-md));
-    animation: fade-in var(--duration-fast) var(--ease-out);
 }
 
 .dialog {
@@ -24,7 +47,23 @@
     border-radius: var(--radius-lg);
     background: var(--color-surface);
     box-shadow: var(--shadow-xl);
-    animation: dialog-in var(--duration-normal) var(--ease-spring);
+    transform-origin: 50% 60%;
+    transition:
+        opacity var(--modal-in) var(--modal-ease),
+        transform var(--modal-in) var(--modal-ease);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+.dialog[data-starting-style] {
+    opacity: 0;
+    transform: translate3d(0, var(--space-3), 0) scale(0.95);
+}
+
+.dialog[data-ending-style] {
+    opacity: 0;
+    transform: translate3d(0, var(--space-1), 0) scale(0.97);
+    transition-duration: var(--modal-out);
 }
 
 .dialog:focus-visible {
@@ -94,21 +133,8 @@
     min-width: 0;
 }
 
-@keyframes fade-in {
-    from {
-        opacity: 0;
-    }
-}
-
-@keyframes dialog-in {
-    from {
-        opacity: 0;
-        transform: translateY(var(--space-2)) scale(0.97);
-    }
-}
-
 @media (max-width: 768px) {
-    .backdrop {
+    .viewport {
         align-items: flex-end;
         padding: 0;
     }
@@ -118,5 +144,24 @@
         max-height: 92vh;
         border-radius: var(--radius-lg) var(--radius-lg) 0 0;
         padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+        transition-duration: 460ms;
+        transition-timing-function: var(--ease-drawer);
+    }
+
+    .dialog[data-starting-style],
+    .dialog[data-ending-style] {
+        opacity: 1;
+        transform: translate3d(0, 100%, 0);
+    }
+
+    .dialog[data-ending-style] {
+        transition-duration: 280ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dialog[data-starting-style],
+    .dialog[data-ending-style] {
+        transform: none;
     }
 }

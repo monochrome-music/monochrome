@@ -6,14 +6,6 @@
     font-size: var(--text-sm);
 }
 
-.input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-}
-
 .box {
     display: flex;
     align-items: center;
@@ -30,7 +22,20 @@
         border-color var(--duration-fast) var(--ease-out);
 }
 
-.box svg {
+.indicator {
+    display: flex;
+    transition:
+        opacity var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+}
+
+.indicator[data-starting-style],
+.indicator[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.6);
+}
+
+.indicator svg {
     width: var(--space-3);
     height: var(--space-3);
     stroke-width: 3;
@@ -40,19 +45,14 @@
     border-color: var(--color-muted);
 }
 
-.input:checked + .box,
-.input[aria-checked='mixed'] + .box {
+.box[data-checked],
+.box[data-indeterminate] {
     background: var(--color-primary);
     border-color: var(--color-primary);
 }
 
-.input:focus-visible + .box {
-    outline: var(--focus-width) solid var(--color-fg);
-    outline-offset: var(--focus-offset);
-}
-
-.input:disabled + .box,
-.input:disabled ~ .label {
+.box[data-disabled],
+.box[data-disabled] ~ .label {
     opacity: 0.5;
     cursor: not-allowed;
 }

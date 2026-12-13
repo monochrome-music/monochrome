@@ -1,4 +1,5 @@
 import { imageUrl } from '@/engine/api/images';
+import { SpeedMeter } from '@/engine/downloads/meter';
 import { downloadManager, trackReport } from '@/engine/downloads/service';
 import { downloadTrackBlob, type TrackDownloadOptions } from '@/engine/downloads/track';
 import type { Quality, Track } from '@/engine/types';
@@ -160,8 +161,10 @@ const download = (track: Track, quality: Quality): Promise<void> => {
         subtitle: getTrackArtists(track),
         cover: track.album?.cover ? imageUrl(track.album.cover, 160) : null,
         total: 1,
-        run: ({ signal, report }) =>
-            store(track, quality, { signal, onProgress: (progress) => report(trackReport(progress)) }),
+        run: ({ signal, report }) => {
+            const speed = new SpeedMeter();
+            return store(track, quality, { signal, onProgress: (progress) => report(trackReport(progress, speed)) });
+        },
     });
     return id ? awaitJob(id) : Promise.resolve();
 };

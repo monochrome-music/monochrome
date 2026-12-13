@@ -1,5 +1,6 @@
+import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import clsx from 'clsx';
-import { useRef, type KeyboardEvent, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import styles from './Tabs.module.css';
 
 export interface TabItem<T extends string> {
@@ -25,51 +26,21 @@ export function Tabs<T extends string>({
     variant = 'underline',
     className,
 }: TabsProps<T>) {
-    const listRef = useRef<HTMLDivElement>(null);
-
-    const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-        const enabled = items.filter((item) => !item.disabled);
-        const index = enabled.findIndex((item) => item.value === value);
-        const moves: Record<string, number> = {
-            ArrowRight: index + 1,
-            ArrowLeft: index - 1,
-            Home: 0,
-            End: enabled.length - 1,
-        };
-        if (!(event.key in moves)) return;
-        event.preventDefault();
-        const target = enabled[((moves[event.key] ?? 0) + enabled.length) % enabled.length];
-        if (!target) return;
-        onChange(target.value);
-        listRef.current?.querySelector<HTMLElement>(`[data-value="${CSS.escape(target.value)}"]`)?.focus();
+    const onValueChange = (next: unknown) => {
+        const item = items.find((candidate) => candidate.value === next);
+        if (item) onChange(item.value);
     };
 
     return (
-        <div
-            ref={listRef}
-            role="tablist"
-            aria-label={label}
-            className={clsx(styles.list, styles[variant], className)}
-            onKeyDown={onKeyDown}
-        >
-            {items.map((item) => {
-                const selected = item.value === value;
-                return (
-                    <button
-                        key={item.value}
-                        type="button"
-                        role="tab"
-                        data-value={item.value}
-                        aria-selected={selected}
-                        tabIndex={selected ? 0 : -1}
-                        disabled={item.disabled}
-                        className={styles.tab}
-                        onClick={() => onChange(item.value)}
-                    >
+        <BaseTabs.Root value={value} onValueChange={onValueChange} className={styles.root}>
+            <BaseTabs.List aria-label={label} activateOnFocus className={clsx(styles.list, styles[variant], className)}>
+                {items.map((item) => (
+                    <BaseTabs.Tab key={item.value} value={item.value} disabled={item.disabled} className={styles.tab}>
                         {item.label}
-                    </button>
-                );
-            })}
-        </div>
+                    </BaseTabs.Tab>
+                ))}
+                <BaseTabs.Indicator className={styles.indicator} />
+            </BaseTabs.List>
+        </BaseTabs.Root>
     );
 }

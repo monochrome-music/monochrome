@@ -8,9 +8,16 @@
     align-items: center;
     width: 100%;
     height: var(--size-xs);
-    cursor: pointer;
     touch-action: none;
     user-select: none;
+}
+
+.control {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
 }
 
 .sm {
@@ -18,13 +25,12 @@
     --bar-h-active: calc(var(--space-1) * 1.5);
 }
 
-.slider[aria-disabled] {
+.slider[data-disabled] {
     opacity: 0.5;
-    cursor: not-allowed;
 }
 
-.slider:focus-visible {
-    outline: none;
+.slider[data-disabled] .control {
+    cursor: not-allowed;
 }
 
 .track {
@@ -52,13 +58,13 @@
 
 .hover,
 .fill {
-    position: absolute;
-    inset: 0 auto 0 0;
     border-radius: inherit;
     pointer-events: none;
 }
 
 .hover {
+    position: absolute;
+    inset: 0 auto 0 0;
     width: var(--hover);
     background: var(--color-track);
     opacity: 0;
@@ -70,50 +76,38 @@
 }
 
 .fill {
-    width: var(--value);
     background: var(--color-muted);
     transition: background-color var(--duration-normal) var(--ease-out);
 }
 
 .slider:hover .fill,
-.slider:focus-visible .fill,
+.slider:has(:focus-visible) .fill,
 .slider[data-scrubbing] .fill {
     background: var(--color-fg);
 }
 
 .thumb {
-    position: absolute;
-    top: 50%;
-    left: var(--value);
     width: var(--space-3);
     height: var(--space-3);
     border-radius: var(--radius-full);
     background: var(--color-fg);
     box-shadow: var(--shadow-sm);
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.6);
+    transform: scale(0.6);
     transition:
         opacity var(--duration-fast) var(--ease-out),
         transform var(--duration-normal) var(--ease-spring);
     pointer-events: none;
 }
 
-.sm .thumb {
-    display: block;
-}
-
-.md .thumb {
-    display: none;
-}
-
 .sm:hover .thumb,
-.sm:focus-visible .thumb,
+.sm:has(:focus-visible) .thumb,
 .sm[data-scrubbing] .thumb {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: scale(1);
 }
 
-.slider:focus-visible .track {
+.slider:has(:focus-visible) .track {
     outline: var(--focus-width) solid var(--color-fg);
     outline-offset: var(--space-1);
 }
@@ -148,4 +142,58 @@
 .slider[data-backdrop] .hover,
 .slider[data-backdrop] .fill {
     background: transparent;
+}
+
+.loader {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.loader::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 40%;
+    content: '';
+    border-radius: inherit;
+    background: linear-gradient(
+        to right,
+        transparent,
+        color-mix(in srgb, var(--color-fg) 70%, transparent),
+        transparent
+    );
+    animation: slider-loading 1.1s var(--ease-in-out) infinite;
+}
+
+.slider[data-loading][data-disabled] {
+    opacity: 1;
+}
+
+@keyframes slider-loading {
+    from {
+        translate: -100% 0;
+    }
+
+    to {
+        translate: 250% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader::before {
+        width: 100%;
+        animation: slider-pulse 1.4s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes slider-pulse {
+    from {
+        opacity: 0.2;
+    }
+
+    to {
+        opacity: 0.6;
+    }
 }

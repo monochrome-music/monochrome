@@ -5,7 +5,7 @@ import { formatDuration, totalDuration } from '@/lib/format';
 import { getTrackArtists } from '@/lib/track';
 import { useDownloads } from '@/stores/downloads';
 import { useLibrary } from '@/stores/library';
-import { EmptyState, IconButton, TrackListSkeleton } from '@/ui';
+import { EmptyState, ToggleGroup, TrackListSkeleton } from '@/ui';
 import styles from './Library.module.css';
 import { LikedTrackGrid } from './LikedTrackGrid';
 import { useLikedView } from './likedView';
@@ -41,24 +41,17 @@ export function LikedTracksTab({ loaded, query }: { loaded: boolean; query: stri
                 <span className={styles.count}>
                     {tracks.length} {tracks.length === 1 ? 'track' : 'tracks'} · {formatDuration(totalDuration(tracks))}
                 </span>
-                <div role="group" aria-label="View" className={styles.viewToggle}>
-                    <IconButton
-                        label="List view"
-                        icon={<LayoutList />}
-                        size="sm"
-                        active={view === 'list'}
-                        aria-pressed={view === 'list'}
-                        onClick={() => setView('list')}
-                    />
-                    <IconButton
-                        label="Card view"
-                        icon={<LayoutGrid />}
-                        size="sm"
-                        active={view === 'grid'}
-                        aria-pressed={view === 'grid'}
-                        onClick={() => setView('grid')}
-                    />
-                </div>
+                <ToggleGroup
+                    label="View"
+                    size="sm"
+                    value={view}
+                    onChange={setView}
+                    className={styles.viewToggle}
+                    items={[
+                        { value: 'list', label: 'List view', icon: <LayoutList /> },
+                        { value: 'grid', label: 'Card view', icon: <LayoutGrid /> },
+                    ]}
+                />
             </div>
             {view === 'grid' ? (
                 <LikedTrackGrid tracks={tracks} source={SOURCE} />

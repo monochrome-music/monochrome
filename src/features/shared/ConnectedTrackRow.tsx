@@ -31,7 +31,7 @@ interface ConnectedTrackRowProps {
     onLongPress: (index: number) => void;
     onRemove?: (tracks: readonly Track[]) => void;
     sortItem?: SortableItemProps;
-    sortHandle?: SortableHandleProps;
+    sortHandle?: SortableHandleProps | null;
 }
 
 const rowTooltip = (track: Track, blocked: boolean) => {
@@ -39,10 +39,10 @@ const rowTooltip = (track: Track, blocked: boolean) => {
     return blocked ? `Blocked: ${blockReason(track)}` : undefined;
 };
 
-function RowActions({ track, sortHandle }: { track: Track; sortHandle?: SortableHandleProps }) {
+function RowActions({ track, sortHandle }: { track: Track; sortHandle?: SortableHandleProps | null }) {
     return (
         <>
-            {sortHandle && (
+            {sortHandle !== undefined && (
                 <button
                     type="button"
                     className={styles.grip}
@@ -102,7 +102,7 @@ export function ConnectedTrackRow({
                 artists={
                     <>
                         <TrackArtistLinks track={track} />
-                        {year && ` • ${year}`}
+                        {year && <span>• {year}</span>}
                     </>
                 }
                 album={aside ?? (showAlbum ? <TrackAlbumLink track={track} /> : undefined)}

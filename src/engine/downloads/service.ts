@@ -8,6 +8,7 @@ import { prepareBulkWriter, prepareSingleWriter } from './destination';
 import { toDownloadQuality, type DownloadQuality } from './formats';
 import { DownloadManager, type JobProgress } from './manager';
 import { progressFraction, type TrackProgress } from './progress';
+import { SpeedMeter } from './meter';
 import { loadDownloadSettings } from './settings';
 import { runSingleDownload } from './single';
 
@@ -22,10 +23,16 @@ const PHASE_LABELS: Record<TrackProgress['phase'], string> = {
     tagging: 'Adding metadata',
 };
 
-export const trackReport = (progress: TrackProgress): Partial<JobProgress> => ({
-    fraction: progressFraction(progress),
-    label: PHASE_LABELS[progress.phase],
-});
+export const trackReport = (progress: TrackProgress, speed?: SpeedMeter): Partial<JobProgress> => {
+    const report: Partial<JobProgress> = { fraction: progressFraction(progress), label: PHASE_LABELS[progress.phase] };
+    if (progress.phase !== 'downloading') return { ...report, bytesPerSecond: 0, receivedBytes: 0 };
+    return {
+        ...report,
+        receivedBytes: progress.receivedBytes,
+        totalBytes: progress.totalBytes,
+        bytesPerSecond: speed ? speed.sample(progress.receivedBytes) : 0,
+    };
+};
 
 export const enqueueTrackDownload = async (
     track: Track,
@@ -43,9 +50,10 @@ export const enqueueTrackDownload = async (
         cover: track.album?.cover ? imageUrl(track.album.cover, 160) : null,
         total: 1,
         run: async ({ signal, report }) => {
+            const speed = new SpeedMeter();
             await runSingleDownload(track, quality, writer, {
                 signal,
-                onProgress: (progress) => report(trackReport(progress)),
+                onProgress: (progress) => report(trackReport(progress, speed)),
             });
         },
     });

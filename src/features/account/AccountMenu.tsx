@@ -1,18 +1,19 @@
-import { LogIn, LogOut, Mail, Settings, User } from 'lucide-react';
+import { LogOut, Mail, Settings, User } from 'lucide-react';
+import { siDiscord, siGithub, siGoogle } from 'simple-icons';
 import { useLocation } from 'wouter';
 import type { AuthProvider } from '@/engine/accounts/auth';
 import { getMyProfile } from '@/engine/accounts/profile';
 import type { AuthUser } from '@/engine/types';
 import { useQuery } from '@/features/shared';
 import { useAuth } from '@/stores/auth';
-import { Avatar, Menu, MenuItem, MenuLabel, MenuSeparator, toast } from '@/ui';
+import { Avatar, BrandIcon, Menu, MenuItem, MenuLabel, MenuSeparator, toast } from '@/ui';
 import styles from './AccountMenu.module.css';
 import { openEmailAuth } from './emailAuthStore';
 
-const PROVIDERS: readonly { id: AuthProvider; label: string; available: boolean }[] = [
-    { id: 'discord', label: 'Discord', available: true },
-    { id: 'google', label: 'Google', available: false },
-    { id: 'github', label: 'GitHub', available: false },
+const PROVIDERS: readonly { id: AuthProvider; label: string; icon: typeof siDiscord; available: boolean }[] = [
+    { id: 'discord', label: 'Discord', icon: siDiscord, available: true },
+    { id: 'google', label: 'Google', icon: siGoogle, available: false },
+    { id: 'github', label: 'GitHub', icon: siGithub, available: false },
 ];
 
 const signIn = (provider: AuthProvider) =>
@@ -58,7 +59,7 @@ function SignedOutItems() {
             {PROVIDERS.map((provider) => (
                 <MenuItem
                     key={provider.id}
-                    icon={<LogIn />}
+                    icon={<BrandIcon icon={provider.icon} />}
                     disabled={!provider.available}
                     hint={provider.available ? undefined : 'Unavailable'}
                     onSelect={() => void signIn(provider.id)}

@@ -18,8 +18,8 @@ const RECS_TTL_MS = 6 * 60 * 60 * 1000;
 const RECS_MAX = 20;
 const COMPILATION_RE = /\b(best of|greatest hits|gold|essential|collection|anthology|hits|live|unplugged|b-sides)\b/i;
 
-const trackRecs = new PersistentCache<Track[]>('dz-recs-cache-v2', RECS_TTL_MS, RECS_MAX);
-const albumRecs = new PersistentCache<Album[]>('dz-album-recs-cache-v2', RECS_TTL_MS, RECS_MAX);
+const trackRecs = new PersistentCache<Track[]>('dz-recs-cache-v3', RECS_TTL_MS, RECS_MAX);
+const albumRecs = new PersistentCache<Album[]>('dz-album-recs-cache-v3', RECS_TTL_MS, RECS_MAX);
 
 type Seed = Pick<Track, 'title' | 'isrc' | 'artist' | 'artists'>;
 

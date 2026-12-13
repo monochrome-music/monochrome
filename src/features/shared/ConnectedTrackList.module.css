@@ -22,9 +22,9 @@
     --track-cols: var(--size-md) minmax(0, 4fr) minmax(0, 3fr) 4rem calc(var(--size-sm) * 3 + var(--space-2));
 }
 
-.item[data-dragging] > * {
-    background: var(--color-surface-3);
-    box-shadow: var(--shadow-lg);
+.overlay .grip {
+    opacity: 1;
+    color: var(--color-fg);
     cursor: grabbing;
 }
 
@@ -55,7 +55,7 @@
     border-radius: var(--radius-full);
     color: var(--color-muted);
     cursor: grab;
-    touch-action: none;
+    touch-action: manipulation;
 }
 
 .grip svg {
@@ -65,6 +65,23 @@
 
 .grip:hover {
     color: var(--color-fg);
+}
+
+@media (min-width: 1025px) {
+    .list[role='list'].twoColumns {
+        --track-cols: var(--size-md) minmax(0, 1fr) 4rem calc(var(--size-sm) * 2 + var(--space-1));
+
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(var(--column-rows), auto);
+        column-gap: var(--space-6);
+    }
+
+    .twoColumns [role='listitem'] {
+        min-height: 0;
+        padding-block: var(--space-1);
+    }
 }
 
 @media (max-width: 768px) {

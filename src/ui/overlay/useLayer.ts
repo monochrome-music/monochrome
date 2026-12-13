@@ -20,7 +20,7 @@ export function useLayer(active: boolean, onEscape: () => void) {
         const layer: Layer = { close: () => escape() };
         stack.push(layer);
         const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key !== 'Escape' || stack.at(-1) !== layer) return;
+            if (event.key !== 'Escape' || event.defaultPrevented || stack.at(-1) !== layer) return;
             event.preventDefault();
             event.stopPropagation();
             escape();

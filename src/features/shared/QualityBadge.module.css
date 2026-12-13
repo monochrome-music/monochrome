@@ -1,4 +1,6 @@
 .badge {
+    --tier-hires: var(--color-warning);
+
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
@@ -13,22 +15,119 @@
     white-space: nowrap;
 }
 
-.details {
+button.badge {
+    border: 0;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out);
+}
+
+button.badge:hover,
+button.badge[data-popup-open] {
+    background: rgb(var(--fg-rgb) / 0.16);
+    color: var(--color-fg);
+}
+
+button.badge[data-tier='hires'] {
+    background: color-mix(in srgb, var(--tier-hires) 18%, transparent);
+    color: var(--tier-hires);
+}
+
+.positioner {
+    z-index: var(--z-popover);
+}
+
+.popup {
+    --tier-hires: var(--color-warning);
+    --tier-color: var(--color-muted);
+
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    box-shadow: var(--shadow-lg);
+    color: var(--color-fg);
+    backdrop-filter: blur(var(--blur-lg)) saturate(1.4);
+    transform-origin: var(--transform-origin);
+    transition:
+        opacity 220ms var(--ease-out),
+        transform 280ms var(--ease-out);
+    outline: none;
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+}
+
+.popup[data-ending-style] {
+    transition-duration: var(--duration-fast);
+}
+
+.card {
     display: grid;
-    gap: var(--space-1);
-    margin: 0;
+    gap: 2px;
 }
 
-.row {
+.card[data-tier='hires'] {
+    --tier-color: var(--tier-hires);
+}
+
+.card[data-tier='lossless'] {
+    --tier-color: var(--color-fg);
+}
+
+.head {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: var(--space-3);
 }
 
-.row dt {
+.title {
+    color: var(--tier-color);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+}
+
+.card[data-tier='lossy'] .title {
+    color: var(--color-fg);
+}
+
+.meter {
+    display: flex;
+    gap: 2px;
+}
+
+.meter span {
+    width: 10px;
+    height: 3px;
+    border-radius: var(--radius-full);
+    background: rgb(var(--fg-rgb) / 0.12);
+}
+
+.meter span[data-on] {
+    background: var(--tier-color);
+}
+
+.specs {
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.foot {
     color: var(--color-muted);
+    font-size: var(--text-2xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
-.row dd {
-    margin: 0;
+@media (prefers-reduced-motion: reduce) {
+    .popup[data-starting-style],
+    .popup[data-ending-style] {
+        transform: none;
+    }
 }

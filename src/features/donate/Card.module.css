@@ -1,5 +1,6 @@
 .intro {
-    font-size: var(--text-md);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
     line-height: var(--leading-normal);
 }
 
@@ -7,15 +8,43 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
-    padding-left: var(--space-6);
     font-size: var(--text-sm);
     line-height: var(--leading-normal);
-    list-style: decimal;
+    counter-reset: guide;
 }
 
-.guide li::marker {
-    color: var(--color-muted);
+.guide > li {
+    position: relative;
+    padding-left: calc(28px + var(--space-4));
+    counter-increment: guide;
+}
+
+.guide > li::before {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid rgb(var(--fg-rgb) / 0.2);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    content: counter(guide);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
     font-variant-numeric: tabular-nums;
+}
+
+.guide > li:not(:last-child)::after {
+    position: absolute;
+    top: 30px;
+    bottom: calc(var(--space-6) * -1 - 2px);
+    left: 13px;
+    width: 2px;
+    border-radius: var(--radius-full);
+    background: rgb(var(--fg-rgb) / 0.1);
+    content: '';
 }
 
 .shot {
@@ -25,14 +54,16 @@
     margin-top: var(--space-3);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
 }
 
 .send {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--color-border);
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background: rgb(var(--fg-rgb) / 0.04);
 }
 
 .hint {

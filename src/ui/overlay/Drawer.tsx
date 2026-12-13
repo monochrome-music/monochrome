@@ -1,9 +1,8 @@
+import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
 import clsx from 'clsx';
-import { useId, useState, type MouseEvent, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import styles from './Drawer.module.css';
 import { PanelHeader } from './PanelHeader';
-import { Portal } from './Portal';
-import { useFocusTrap } from './useFocusTrap';
 import { useLayer } from './useLayer';
 
 interface DrawerProps {
@@ -17,44 +16,37 @@ interface DrawerProps {
     children: ReactNode;
 }
 
-function DrawerPanel({
-    onClose,
-    title,
-    label,
-    actions,
-    side = 'right',
-    className,
-    children,
-}: Omit<DrawerProps, 'open'>) {
-    const [panel, setPanel] = useState<HTMLDivElement | null>(null);
-    const titleId = useId();
-    useFocusTrap(panel, true);
-    useLayer(true, onClose);
+const SWIPE_DIRECTION = { left: 'left', right: 'right', bottom: 'down' } as const;
 
-    const onBackdrop = (event: MouseEvent<HTMLDivElement>) => {
-        if (event.target === event.currentTarget) onClose();
-    };
+export function Drawer({ open, onClose, title, label, actions, side = 'right', className, children }: DrawerProps) {
+    useLayer(open, onClose);
 
     return (
-        <Portal>
-            <div className={styles.backdrop} onMouseDown={onBackdrop}>
-                <div
-                    ref={setPanel}
-                    role="dialog"
-                    aria-modal="true"
-                    aria-labelledby={title ? titleId : undefined}
-                    aria-label={title ? undefined : label}
-                    tabIndex={-1}
-                    className={clsx(styles.panel, styles[side], className)}
-                >
-                    {title && <PanelHeader title={title} titleId={titleId} actions={actions} onClose={onClose} />}
-                    <div className={styles.body}>{children}</div>
-                </div>
-            </div>
-        </Portal>
+        <BaseDrawer.Root
+            open={open}
+            onOpenChange={(next) => {
+                if (!next) onClose();
+            }}
+            swipeDirection={SWIPE_DIRECTION[side]}
+        >
+            <BaseDrawer.Portal>
+                <BaseDrawer.Backdrop className={styles.backdrop} />
+                <BaseDrawer.Viewport className={styles.viewport}>
+                    <BaseDrawer.Popup
+                        aria-label={title ? undefined : label}
+                        className={clsx(styles.panel, styles[side], className)}
+                    >
+                        {title && (
+                            <PanelHeader
+                                title={<BaseDrawer.Title render={<span />}>{title}</BaseDrawer.Title>}
+                                actions={actions}
+                                onClose={onClose}
+                            />
+                        )}
+                        <BaseDrawer.Content className={styles.body}>{children}</BaseDrawer.Content>
+                    </BaseDrawer.Popup>
+                </BaseDrawer.Viewport>
+            </BaseDrawer.Portal>
+        </BaseDrawer.Root>
     );
-}
-
-export function Drawer({ open, ...rest }: DrawerProps) {
-    return open ? <DrawerPanel {...rest} /> : null;
 }

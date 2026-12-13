@@ -46,7 +46,7 @@ export function TransportControls({ size = 'md', className }: { size?: 'md' | 'l
             />
             <IconButton
                 label={playing ? 'Pause' : 'Play'}
-                icon={<PlayPauseIcon playing={playing} loading={loading && !playing} />}
+                icon={<PlayPauseIcon playing={playing} loading={loading} />}
                 variant="primary"
                 size={size}
                 round

@@ -26,12 +26,7 @@
     background: rgb(var(--accent-rgb) / 0.2);
 }
 
-.item[data-dragging] > * {
-    background: var(--color-surface-3);
-    box-shadow: var(--shadow-lg);
-}
-
-.item[data-dragging] > [aria-current] {
+.overlay [aria-current] {
     background: color-mix(in srgb, rgb(var(--accent-rgb)) 18%, var(--color-surface-2));
 }
 
@@ -48,10 +43,10 @@
 .grip {
     width: var(--size-xs);
     cursor: grab;
-    touch-action: none;
+    touch-action: manipulation;
 }
 
-.item[data-dragging] .grip {
+.overlay .grip {
     cursor: grabbing;
     color: var(--color-fg);
 }
@@ -83,19 +78,4 @@
     .like {
         display: none;
     }
-}
-
-.sentinelBefore,
-.sentinelAfter {
-    --queue-row-estimate: calc(var(--size-md) + var(--space-4) + var(--space-1));
-
-    height: var(--space-5);
-}
-
-.sentinelBefore {
-    margin-top: calc(var(--queue-before) * var(--queue-row, var(--queue-row-estimate)));
-}
-
-.sentinelAfter {
-    margin-bottom: calc(var(--queue-after) * var(--queue-row, var(--queue-row-estimate)));
 }

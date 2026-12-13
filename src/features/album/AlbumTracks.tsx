@@ -9,6 +9,18 @@ const groupByDisc = (tracks: readonly Track[]): [number, Track[]][] => {
     return [...discs];
 };
 
+export function AlbumCredits({ page }: { page: AlbumPage }) {
+    const { album, tracks } = page;
+    const copyright = album.copyright || tracks.find((track) => track.album?.copyright)?.album?.copyright;
+    if (!copyright && !album.label) return null;
+    return (
+        <footer className={styles.credits}>
+            {album.label && <p>{album.label}</p>}
+            {copyright && <p>{copyright}</p>}
+        </footer>
+    );
+}
+
 export function AlbumTracks({ page }: { page: AlbumPage }) {
     const { album, tracks } = page;
     const discs = groupByDisc(tracks);

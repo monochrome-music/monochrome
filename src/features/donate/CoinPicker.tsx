@@ -1,6 +1,9 @@
-import { ChevronDown } from 'lucide-react';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { Select } from '@base-ui/react/select';
+import { Check, ChevronDown } from 'lucide-react';
+import { AnimatePresence, m } from 'motion/react';
+import { use, type CSSProperties } from 'react';
 import type { Coin } from '@/engine/donations/types';
+import { PortalContext } from '@/ui/overlay/portalContext';
 import { CoinLabel } from './CoinLabel';
 import styles from './CoinPicker.module.css';
 
@@ -12,100 +15,68 @@ interface CoinPickerProps {
     onChange: (code: string) => void;
 }
 
-const MOVES: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 };
+const SWAP = { duration: 0.22, ease: [0.23, 1, 0.32, 1] } as const;
 
-interface CoinListProps {
-    coins: Coin[];
-    value: string | null;
-    labelId: string;
-    onPick: (code: string) => void;
-}
-
-function CoinList({ coins, value, labelId, onPick }: CoinListProps) {
+function Current({ coin, error }: { coin: Coin | undefined; error: string | null }) {
     return (
-        <ul className={styles.coinList} role="listbox" aria-labelledby={labelId}>
-            {coins.map((coin) => (
-                <li
-                    key={coin.code}
-                    role="option"
-                    tabIndex={-1}
-                    data-coin={coin.code}
-                    aria-selected={coin.code === value}
-                    className={styles.coinOption}
-                    onClick={() => onPick(coin.code)}
+        <span className={styles.pickerCurrent}>
+            <AnimatePresence mode="popLayout" initial={false}>
+                <m.span
+                    key={coin?.code ?? (error ? 'error' : 'loading')}
+                    className={styles.pickerValue}
+                    initial={{ opacity: 0, y: 10, filter: 'blur(2px)' }}
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    exit={{ opacity: 0, y: -10, filter: 'blur(2px)' }}
+                    transition={SWAP}
                 >
-                    <CoinLabel coin={coin} />
-                </li>
-            ))}
-        </ul>
+                    {coin ? <CoinLabel coin={coin} /> : error ? 'Unavailable' : 'Loading coins…'}
+                </m.span>
+            </AnimatePresence>
+        </span>
     );
 }
 
 export function CoinPicker({ coins, value, error, labelId, onChange }: CoinPickerProps) {
-    const [open, setOpen] = useState(false);
-    const root = useRef<HTMLDivElement>(null);
-    const button = useRef<HTMLButtonElement>(null);
+    const root = use(PortalContext);
     const selected = coins?.find((coin) => coin.code === value);
 
-    const options = () => [...(root.current?.querySelectorAll<HTMLElement>('[role="option"]') ?? [])];
-
-    useEffect(() => {
-        if (!open) return;
-        const current = root.current?.querySelector<HTMLElement>('[aria-selected="true"]');
-        current?.scrollIntoView({ block: 'nearest' });
-        current?.focus();
-        const close = (event: PointerEvent) => {
-            if (!root.current?.contains(event.target as Node)) setOpen(false);
-        };
-        document.addEventListener('pointerdown', close);
-        return () => document.removeEventListener('pointerdown', close);
-    }, [open]);
-
-    const pick = (code: string) => {
-        onChange(code);
-        setOpen(false);
-        button.current?.focus();
-    };
-
-    const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-        if (event.key === 'Escape' && open) {
-            event.stopPropagation();
-            setOpen(false);
-            button.current?.focus();
-            return;
-        }
-        if (!['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) return;
-        event.preventDefault();
-        if (!open) return setOpen(true);
-        const list = options();
-        const at = list.indexOf(document.activeElement as HTMLElement);
-        const move = MOVES[event.key];
-        if (move === undefined) {
-            const code = list[at]?.dataset.coin;
-            if (code) pick(code);
-            return;
-        }
-        list[Math.max(0, Math.min(list.length - 1, at + move))]?.focus();
-    };
-
     return (
-        <div ref={root} className={styles.picker} onKeyDown={onKeyDown}>
-            <button
-                ref={button}
-                type="button"
-                className={styles.pickerButton}
-                aria-haspopup="listbox"
-                aria-expanded={open}
-                aria-labelledby={labelId}
-                disabled={!selected}
-                onClick={() => setOpen(!open)}
-            >
-                <span className={styles.pickerCurrent}>
-                    {selected ? <CoinLabel coin={selected} /> : error ? 'Unavailable' : 'Loading coins…'}
-                </span>
-                <ChevronDown className={styles.chevron} aria-hidden="true" />
-            </button>
-            {open && coins && <CoinList coins={coins} value={value} labelId={labelId} onPick={pick} />}
-        </div>
+        <Select.Root
+            value={value}
+            onValueChange={(code) => {
+                if (code) onChange(code);
+            }}
+            disabled={!selected}
+        >
+            <Select.Trigger className={styles.pickerButton} aria-labelledby={labelId}>
+                <Current coin={selected} error={error} />
+                <Select.Icon className={styles.chevron}>
+                    <ChevronDown aria-hidden="true" />
+                </Select.Icon>
+            </Select.Trigger>
+            <Select.Portal container={root ?? undefined}>
+                <Select.Positioner className={styles.positioner} sideOffset={6} alignItemWithTrigger={false}>
+                    <Select.Popup className={styles.coinList} aria-labelledby={labelId}>
+                        <Select.List>
+                            {coins?.map((coin, index) => (
+                                <Select.Item
+                                    key={coin.code}
+                                    value={coin.code}
+                                    className={styles.coinOption}
+                                    style={{ '--i': Math.min(index, 12) } as CSSProperties}
+                                >
+                                    <Select.ItemText className={styles.itemText}>
+                                        <CoinLabel coin={coin} />
+                                    </Select.ItemText>
+                                    <Select.ItemIndicator className={styles.check}>
+                                        <Check aria-hidden="true" />
+                                    </Select.ItemIndicator>
+                                </Select.Item>
+                            ))}
+                        </Select.List>
+                    </Select.Popup>
+                </Select.Positioner>
+            </Select.Portal>
+        </Select.Root>
     );
 }

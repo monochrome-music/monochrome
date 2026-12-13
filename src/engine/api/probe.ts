@@ -88,3 +88,24 @@ export const servedDetails = (info: StreamProbe): [label: string, value: string]
     }
     return rows;
 };
+
+export type QualityTier = 'hires' | 'lossless' | 'lossy';
+
+export const qualityTier = (info: StreamProbe): QualityTier => {
+    if (!info.lossless) return 'lossy';
+    return (info.bitDepth ?? 16) > 16 || (info.sampleRateHz ?? 44100) > 48000 ? 'hires' : 'lossless';
+};
+
+export const channelLabel = (channels: number | null): string | null => {
+    if (!channels) return null;
+    if (channels === 1) return 'Mono';
+    if (channels === 2) return 'Stereo';
+    return `${channels} ch`;
+};
+
+export const pcmKbps = (info: StreamProbe): number | null =>
+    info.lossless && info.bitDepth && info.sampleRateHz && info.channels
+        ? Math.round((info.bitDepth * info.sampleRateHz * info.channels) / 1000)
+        : null;
+
+export const formatKhz = khz;

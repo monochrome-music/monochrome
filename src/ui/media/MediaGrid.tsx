@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
+import { StaggerContext, useStaggerGroup } from '../motion/stagger';
 import styles from './MediaGrid.module.css';
 
 interface MediaGridProps {
@@ -9,5 +10,10 @@ interface MediaGridProps {
 }
 
 export function MediaGrid({ children, dense = false, className }: MediaGridProps) {
-    return <div className={clsx(styles.grid, dense && styles.dense, className)}>{children}</div>;
+    const stagger = useStaggerGroup();
+    return (
+        <StaggerContext value={stagger}>
+            <div className={clsx(styles.grid, dense && styles.dense, className)}>{children}</div>
+        </StaggerContext>
+    );
 }

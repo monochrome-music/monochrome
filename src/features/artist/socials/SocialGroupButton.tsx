@@ -32,7 +32,6 @@ export function SocialGroupButton({ group }: { group: SocialGroup }) {
                     aria-label={`${group.label} (${group.links.length} links)`}
                 >
                     <SocialIcon service={group.key} />
-                    <span className={styles.count}>{group.links.length}</span>
                 </button>
             )}
         >

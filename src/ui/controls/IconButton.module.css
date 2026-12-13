@@ -14,15 +14,17 @@
         transform var(--duration-fast) var(--ease-out);
 }
 
-.button:active:not(:disabled) {
+.button:active:not(:disabled, [data-disabled]) {
     transform: scale(0.92);
 }
 
-.button:disabled {
+.button:disabled,
+.button[data-disabled] {
     opacity: 0.5;
 }
 
-.button[data-active] {
+.button[data-active],
+.button[data-pressed] {
     color: var(--color-fg);
 }
 
@@ -70,7 +72,7 @@
     border-radius: var(--radius-full);
 }
 
-.ghost:hover:not(:disabled) {
+.ghost:hover:not(:disabled, [data-disabled]) {
     background: var(--color-surface-2);
     color: var(--color-fg);
 }
@@ -80,7 +82,7 @@
     color: var(--color-fg);
 }
 
-.secondary:hover:not(:disabled) {
+.secondary:hover:not(:disabled, [data-disabled]) {
     background: var(--color-surface-3);
 }
 
@@ -89,8 +91,12 @@
     color: var(--color-on-primary);
 }
 
-.primary:hover:not(:disabled) {
+.primary:hover:not(:disabled, [data-disabled]) {
     transform: scale(1.05);
+}
+
+.primary:active:not(:disabled, [data-disabled]) {
+    transform: scale(0.92);
 }
 
 .outline {
@@ -98,7 +104,7 @@
     color: var(--color-fg);
 }
 
-.outline:hover:not(:disabled) {
+.outline:hover:not(:disabled, [data-disabled]) {
     background: var(--color-surface-2);
 }
 
@@ -109,6 +115,6 @@
     backdrop-filter: blur(var(--blur-md));
 }
 
-.glass:hover:not(:disabled) {
+.glass:hover:not(:disabled, [data-disabled]) {
     background: var(--color-glass-strong);
 }

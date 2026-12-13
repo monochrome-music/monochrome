@@ -58,7 +58,7 @@ export function TrackHero({ track }: { track: Track }) {
                     disabled={track.unavailable}
                     onDownload={() => void downloadTracks([track])}
                     onAddToPlaylist={() => openAddToPlaylist([track])}
-                    like={<LikeButton kind="track" item={track} size="md" variant="outline" />}
+                    like={<LikeButton kind="track" item={track} size="md" variant="ghost" round />}
                     menu={<TrackMenu track={track} />}
                     menuLabel={`More options for ${track.title}`}
                 >

@@ -9,7 +9,7 @@ import { useLibrary } from '@/stores/library';
 import { EmptyState, PageSkeleton } from '@/ui';
 import { AlbumHero } from './AlbumHero';
 import { AlbumShelves } from './AlbumShelves';
-import { AlbumTracks } from './AlbumTracks';
+import { AlbumCredits, AlbumTracks } from './AlbumTracks';
 
 const byPosition = (a: Track, b: Track) => a.discNumber - b.discNumber || a.trackNumber - b.trackNumber;
 
@@ -38,6 +38,7 @@ function AlbumView({ data }: { data: AlbumData }) {
             <title>{`${album.title} - ${album.artist.name}`}</title>
             <AlbumHero page={page} />
             <AlbumTracks page={page} />
+            <AlbumCredits page={page} />
             <AlbumShelves album={album} />
         </>
     );

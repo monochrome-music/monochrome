@@ -3,11 +3,11 @@ import { ConfirmDialog } from './ConfirmDialog';
 import { confirmStore } from './confirmStore';
 
 export function ConfirmHost() {
-    const request = useSyncExternalStore(confirmStore.subscribe, confirmStore.getSnapshot);
+    const { request, open } = useSyncExternalStore(confirmStore.subscribe, confirmStore.getSnapshot);
     if (!request) return null;
     return (
         <ConfirmDialog
-            open
+            open={open}
             title={request.title}
             description={request.description}
             confirmLabel={request.confirmLabel}

@@ -16,7 +16,7 @@ interface QueueRowProps {
     current: boolean;
     playing: boolean;
     served: StreamProbe | null;
-    handle: SortableHandleProps;
+    handle: SortableHandleProps | null;
 }
 
 const remove = (index: number) => void useQueue.getState().removeFromQueue(index);

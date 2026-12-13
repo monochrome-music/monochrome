@@ -12,11 +12,16 @@ interface ConfirmRequest extends ConfirmOptions {
     resolve: (confirmed: boolean) => void;
 }
 
-let current: ConfirmRequest | null = null;
+interface ConfirmState {
+    request: ConfirmRequest | null;
+    open: boolean;
+}
+
+let state: ConfirmState = { request: null, open: false };
 const listeners = new Set<() => void>();
 
-const emit = (next: ConfirmRequest | null) => {
-    current = next;
+const emit = (next: ConfirmState) => {
+    state = next;
     listeners.forEach((listener) => listener());
 };
 
@@ -25,14 +30,15 @@ export const confirmStore = {
         listeners.add(listener);
         return () => listeners.delete(listener);
     },
-    getSnapshot: () => current,
+    getSnapshot: () => state,
     settle(confirmed: boolean) {
-        current?.resolve(confirmed);
-        emit(null);
+        if (!state.open) return;
+        state.request?.resolve(confirmed);
+        emit({ request: state.request, open: false });
     },
 };
 
 export function confirm(options: ConfirmOptions) {
-    current?.resolve(false);
-    return new Promise<boolean>((resolve) => emit({ ...options, resolve }));
+    if (state.open) state.request?.resolve(false);
+    return new Promise<boolean>((resolve) => emit({ request: { ...options, resolve }, open: true }));
 }

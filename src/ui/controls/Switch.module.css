@@ -10,6 +10,7 @@
     height: var(--track-h);
     border-radius: var(--radius-full);
     background: var(--color-surface-3);
+    cursor: pointer;
     transition: background-color var(--duration-normal) var(--ease-out);
 }
 
@@ -33,15 +34,16 @@
         background-color var(--duration-normal) var(--ease-out);
 }
 
-.switch[aria-checked='true'] {
+.switch[data-checked] {
     background: var(--color-primary);
 }
 
-.switch[aria-checked='true'] .thumb {
+.thumb[data-checked] {
     transform: translateX(calc(var(--track-w) - var(--thumb) - var(--pad) * 2));
     background: var(--color-on-primary);
 }
 
-.switch:disabled {
+.switch[data-disabled] {
+    cursor: not-allowed;
     opacity: 0.5;
 }

@@ -61,12 +61,31 @@
 }
 
 .root[data-loading] .arc {
-    animation: arc-spin 900ms linear infinite;
+    animation:
+        arc-spin 1.6s linear infinite,
+        arc-dash 1.4s var(--ease-in-out) infinite;
 }
 
 @keyframes arc-spin {
     to {
         rotate: 360deg;
+    }
+}
+
+@keyframes arc-dash {
+    0% {
+        stroke-dasharray: 1 100;
+        stroke-dashoffset: 0;
+    }
+
+    50% {
+        stroke-dasharray: 65 100;
+        stroke-dashoffset: -15;
+    }
+
+    100% {
+        stroke-dasharray: 65 100;
+        stroke-dashoffset: -99;
     }
 }
 

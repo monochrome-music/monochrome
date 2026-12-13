@@ -1,7 +1,8 @@
 import clsx from 'clsx';
 import { ChevronDown, MicVocal } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
 import type { Track } from '@/engine/types';
+import { setLyricsAvailability, useLyricsAvailable } from '@/features/lyrics/lyricsAvailability';
 import { LyricsView } from '@/features/lyrics/LyricsView';
 import { coverSrc, LikeButton, TrackAlbumLink, TrackArtistLinks } from '@/features/shared';
 import { ensureVisualizerConsent } from '@/features/visualizer/controls';
@@ -112,8 +113,8 @@ function NowPlayingView({ track }: { track: Track }) {
     const layout = useRef<HTMLDivElement>(null);
     const wantsLyrics = useNowPlaying((state) => state.showLyrics);
     const uiHidden = useNowPlaying((state) => state.uiHidden);
-    const [lyricsState, setLyricsState] = useState({ id: track.id, available: true });
-    const lyricsAvailable = lyricsState.id !== track.id || lyricsState.available;
+    const lyricsKnown = useLyricsAvailable(track.id);
+    const lyricsAvailable = lyricsKnown === true;
     const showLyrics = wantsLyrics && lyricsAvailable;
     const visualizer = useSetting('visualizer');
     const cover = coverSrc(track.album?.cover, 1280);
@@ -157,7 +158,7 @@ function NowPlayingView({ track }: { track: Track }) {
                     idle={idle}
                     onExit={close}
                 />
-                {wantsLyrics && (
+                {wantsLyrics && lyricsKnown !== false && (
                     <section
                         className={clsx(styles.lyrics, fade, !lyricsAvailable && chrome.lyricsUnavailable)}
                         aria-label="Lyrics"
@@ -165,7 +166,7 @@ function NowPlayingView({ track }: { track: Track }) {
                         <LyricsView
                             track={track}
                             large
-                            onAvailability={(available) => setLyricsState({ id: track.id, available })}
+                            onAvailability={(available) => setLyricsAvailability(track.id, available)}
                         />
                     </section>
                 )}

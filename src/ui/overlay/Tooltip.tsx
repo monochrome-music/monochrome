@@ -1,8 +1,10 @@
+import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
 import clsx from 'clsx';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { Portal } from './Portal';
+import { use, type ReactNode } from 'react';
+import { placementProps } from './placement';
+import { PortalContext } from './portalContext';
 import styles from './Tooltip.module.css';
-import { useAnchoredPosition, type Placement } from './useAnchoredPosition';
+import type { Placement } from './useAnchoredPosition';
 
 interface TooltipProps {
     content: ReactNode;
@@ -13,58 +15,22 @@ interface TooltipProps {
 }
 
 export function Tooltip({ content, children, placement = 'top', delay = 400, className }: TooltipProps) {
-    const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null);
-    const [tip, setTip] = useState<HTMLDivElement | null>(null);
-    const [open, setOpen] = useState(false);
-    const [mounted, setMounted] = useState(false);
-    const timer = useRef<number | undefined>(undefined);
-    const id = useId();
-
-    useAnchoredPosition(mounted ? tip : null, anchor, placement, 8);
-    useEffect(() => () => window.clearTimeout(timer.current), []);
-
-    const show = () => {
-        window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => {
-            setMounted(true);
-            setOpen(true);
-        }, delay);
-    };
-    const hide = () => {
-        window.clearTimeout(timer.current);
-        setOpen(false);
-    };
-
+    const root = use(PortalContext);
     return (
-        <>
-            <span
-                ref={setAnchor}
-                className={clsx(styles.anchor, className)}
-                aria-describedby={open ? id : undefined}
-                onPointerEnter={show}
-                onPointerLeave={hide}
-                onPointerDown={hide}
-                onFocus={show}
-                onBlur={hide}
-                onKeyDown={(event) => event.key === 'Escape' && hide()}
-            >
+        <BaseTooltip.Root>
+            <BaseTooltip.Trigger delay={delay} render={<span className={clsx(styles.anchor, className)} />}>
                 {children}
-            </span>
-            {mounted && (
-                <Portal>
-                    <div
-                        ref={setTip}
-                        id={id}
-                        role="tooltip"
-                        className={styles.tooltip}
-                        data-state={open ? 'open' : 'closed'}
-                        data-placement={placement}
-                        onAnimationEnd={() => !open && setMounted(false)}
-                    >
-                        {content}
-                    </div>
-                </Portal>
-            )}
-        </>
+            </BaseTooltip.Trigger>
+            <BaseTooltip.Portal container={root ?? undefined}>
+                <BaseTooltip.Positioner
+                    className={styles.positioner}
+                    sideOffset={8}
+                    collisionPadding={8}
+                    {...placementProps(placement)}
+                >
+                    <BaseTooltip.Popup className={styles.tooltip}>{content}</BaseTooltip.Popup>
+                </BaseTooltip.Positioner>
+            </BaseTooltip.Portal>
+        </BaseTooltip.Root>
     );
 }

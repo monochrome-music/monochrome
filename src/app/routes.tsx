@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react';
 import { Link, Route, Switch } from 'wouter';
 import { EmptyState } from '@/ui/display/EmptyState';
 import { Spinner } from '@/ui/display/Spinner';
+import { PageTransition } from '@/ui/motion/PageTransition';
 import styles from './routes.module.css';
 
 const Home = lazy(() => import('@/features/home'));
@@ -55,41 +56,43 @@ function Fallback() {
 export function AppRoutes() {
     return (
         <Suspense fallback={<Fallback />}>
-            <Switch>
-                <Route path="/" component={Home} />
-                <Route path="/search/:query" component={Search} />
-                <Route path="/album/:id" component={Album} />
-                <Route path="/album/:provider/:id" component={Album} />
-                <Route path="/artist/:id" component={Artist} />
-                <Route path="/artist/:provider/:id" component={Artist} />
-                <Route path="/playlist/:id" component={Playlist} />
-                <Route path="/playlist/:provider/:id" component={Playlist} />
-                <Route path="/userplaylist/:id" component={UserPlaylist} />
-                <Route path="/folder/:id" component={Folder} />
-                <Route path="/mix/:id" component={Mix} />
-                <Route path="/mix/:provider/:id" component={Mix} />
-                <Route path="/track/:id" component={Track} />
-                <Route path="/track/:provider/:id" component={Track} />
-                <Route path="/library" component={Library} />
-                <Route path="/recent" component={Recent} />
-                <Route path="/unreleased" component={Unreleased} />
-                <Route path="/unreleased/:sheetId" component={Unreleased} />
-                <Route path="/unreleased/:sheetId/:project" component={Unreleased} />
-                <Route path="/podcasts" component={Podcasts} />
-                <Route path="/podcasts/:id" component={Podcasts} />
-                <Route path="/parties" component={Parties} />
-                <Route path="/party/:id" component={Party} />
-                <Route path="/donate" component={Donate} />
-                <Route path="/donate/card" component={Donate} />
-                <Route path="/settings" component={Settings} />
-                <Route path="/about" component={About} />
-                <Route path="/download" component={Download} />
-                <Route path="/account" component={Account} />
-                <Route path="/reset-password" component={ResetPassword} />
-                <Route path={/^\/user\/@(?<username>[^/]+)\/?$/} component={Profile} />
-                {Kitchen && <Route path="/__ui" component={Kitchen} />}
-                <Route component={NotFound} />
-            </Switch>
+            <PageTransition>
+                <Switch>
+                    <Route path="/" component={Home} />
+                    <Route path="/search/:query" component={Search} />
+                    <Route path="/album/:id" component={Album} />
+                    <Route path="/album/:provider/:id" component={Album} />
+                    <Route path="/artist/:id" component={Artist} />
+                    <Route path="/artist/:provider/:id" component={Artist} />
+                    <Route path="/playlist/:id" component={Playlist} />
+                    <Route path="/playlist/:provider/:id" component={Playlist} />
+                    <Route path="/userplaylist/:id" component={UserPlaylist} />
+                    <Route path="/folder/:id" component={Folder} />
+                    <Route path="/mix/:id" component={Mix} />
+                    <Route path="/mix/:provider/:id" component={Mix} />
+                    <Route path="/track/:id" component={Track} />
+                    <Route path="/track/:provider/:id" component={Track} />
+                    <Route path="/library" component={Library} />
+                    <Route path="/recent" component={Recent} />
+                    <Route path="/unreleased" component={Unreleased} />
+                    <Route path="/unreleased/:sheetId" component={Unreleased} />
+                    <Route path="/unreleased/:sheetId/:project" component={Unreleased} />
+                    <Route path="/podcasts" component={Podcasts} />
+                    <Route path="/podcasts/:id" component={Podcasts} />
+                    <Route path="/parties" component={Parties} />
+                    <Route path="/party/:id" component={Party} />
+                    <Route path="/donate" component={Donate} />
+                    <Route path="/donate/card" component={Donate} />
+                    <Route path="/settings" component={Settings} />
+                    <Route path="/about" component={About} />
+                    <Route path="/download" component={Download} />
+                    <Route path="/account" component={Account} />
+                    <Route path="/reset-password" component={ResetPassword} />
+                    <Route path={/^\/user\/@(?<username>[^/]+)\/?$/} component={Profile} />
+                    {Kitchen && <Route path="/__ui" component={Kitchen} />}
+                    <Route component={NotFound} />
+                </Switch>
+            </PageTransition>
         </Suspense>
     );
 }

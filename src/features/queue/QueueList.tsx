@@ -1,12 +1,39 @@
-import { type CSSProperties, useEffect, useRef } from 'react';
+import { useState } from 'react';
+import type { QueueEntry } from '@/engine/playback/queue-model';
 import { isHardcodedBlockedTrack } from '@/engine/storage/content-blocking';
+import type { StreamProbe } from '@/engine/types';
 import { useBlocklistVersion } from '@/features/shared/blocking';
 import { usePlayer } from '@/stores/player';
 import { useQueue } from '@/stores/queue';
-import { TrackList, useSortable } from '@/ui';
+import { SortableList, TrackList, useSortableItem } from '@/ui';
 import styles from './QueuePanel.module.css';
 import { QueueRow } from './QueueRow';
-import { useQueueWindow } from './useQueueWindow';
+
+interface ShownEntry extends QueueEntry {
+    index: number;
+}
+
+interface RowState {
+    current: number;
+    playing: boolean;
+    served: StreamProbe | null;
+}
+
+function SortableQueueRow({ entry, state }: { entry: ShownEntry; state: RowState }) {
+    const { itemProps, handleProps } = useSortableItem(entry.uid);
+    return (
+        <div role="none" {...itemProps}>
+            <QueueRow
+                track={entry.track}
+                index={entry.index}
+                current={entry.index === state.current}
+                playing={state.playing}
+                served={state.served}
+                handle={handleProps}
+            />
+        </div>
+    );
+}
 
 export function QueueList() {
     const items = useQueue((state) => state.items);
@@ -14,46 +41,61 @@ export function QueueList() {
     const playing = usePlayer((state) => state.status === 'playing');
     const served = usePlayer((state) => state.served);
     useBlocklistVersion();
-    const list = useRef<HTMLDivElement>(null);
-    const { view, virtual, pitch, topSentinel, bottomSentinel } = useQueueWindow(list, items.length, current);
-    const shown = items
-        .slice(view.start, view.end)
-        .map((entry, offset) => ({ ...entry, index: view.start + offset }))
+    const [dragging, setDragging] = useState<number | null>(null);
+    const shown: ShownEntry[] = items
+        .map((entry, index) => ({ ...entry, index }))
         .filter(({ track }) => !isHardcodedBlockedTrack(track));
-    const sortable = useSortable((from, to) => {
-        const source = shown[from]?.index;
-        const target = shown[to]?.index;
-        if (source !== undefined && target !== undefined) useQueue.getState().moveInQueue(source, target);
-    });
+    const ids = shown.map(({ uid }) => uid);
+    const position = shown.findIndex(({ index }) => index === current);
+    const state: RowState = { current, playing, served };
 
-    useEffect(() => {
-        list.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
-    }, [current, pitch]);
+    const renderRow = (at: number) => {
+        const entry = shown[at];
+        return entry && <SortableQueueRow entry={entry} state={state} />;
+    };
 
-    const spacers = {
-        '--queue-before': view.start,
-        '--queue-after': items.length - view.end,
-        ...(pitch > 0 && { '--queue-row': `${pitch}px` }),
-    } as CSSProperties;
+    const renderOverlay = (at: number) => {
+        const entry = shown[at];
+        return (
+            entry && (
+                <TrackList className={styles.list}>
+                    <QueueRow
+                        track={entry.track}
+                        index={entry.index}
+                        current={entry.index === current}
+                        playing={playing}
+                        served={served}
+                        handle={null}
+                    />
+                </TrackList>
+            )
+        );
+    };
 
     return (
-        <div ref={list} style={virtual ? spacers : undefined}>
-            {virtual && <div ref={topSentinel} className={styles.sentinelBefore} />}
-            <TrackList label="Queue" className={styles.list}>
-                {shown.map(({ uid, track, index }, position) => (
-                    <div key={uid} role="none" className={styles.item} {...sortable.itemProps(position)}>
-                        <QueueRow
-                            track={track}
-                            index={index}
-                            current={index === current}
-                            playing={playing}
-                            served={served}
-                            handle={sortable.handleProps(position, shown.length)}
-                        />
-                    </div>
-                ))}
-            </TrackList>
-            {virtual && <div ref={bottomSentinel} className={styles.sentinelAfter} />}
-        </div>
+        <SortableList
+            items={ids}
+            onReorder={(from, to) => {
+                const source = shown[from]?.index;
+                const target = shown[to]?.index;
+                if (source !== undefined && target !== undefined) useQueue.getState().moveInQueue(source, target);
+            }}
+            onActiveChange={setDragging}
+            renderOverlay={renderOverlay}
+            overlayClassName={styles.overlay}
+        >
+            <TrackList
+                label="Queue"
+                className={styles.list}
+                rows={{
+                    count: shown.length,
+                    render: renderRow,
+                    rowKey: (at) => shown[at]?.uid ?? at,
+                    pinned: [dragging],
+                    reveal: position < 0 ? null : position,
+                    estimate: 60,
+                }}
+            />
+        </SortableList>
     );
 }

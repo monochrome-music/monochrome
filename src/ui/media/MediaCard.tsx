@@ -1,8 +1,10 @@
 import clsx from 'clsx';
+import { m } from 'motion/react';
 import type { MouseEvent, ReactNode } from 'react';
 import { Link } from 'wouter';
 import { Cover } from '../display/Cover';
 import { PlayPauseIcon } from '../display/PlayPauseIcon';
+import { useStaggerIn } from '../motion/stagger';
 import styles from './MediaCard.module.css';
 
 export interface MediaCardProps {
@@ -60,8 +62,10 @@ export function MediaCard({
     onContextMenu,
     className,
 }: MediaCardProps) {
+    const enter = useStaggerIn();
     return (
-        <article
+        <m.article
+            {...enter}
             className={clsx(
                 styles.card,
                 round && styles.round,
@@ -92,6 +96,6 @@ export function MediaCard({
                 </h3>
                 {subtitle && <div className={styles.subtitle}>{subtitle}</div>}
             </div>
-        </article>
+        </m.article>
     );
 }

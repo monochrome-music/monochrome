@@ -2,11 +2,12 @@
     display: inline-flex;
 }
 
-.tooltip {
-    position: fixed;
-    top: var(--y, 0);
-    left: var(--x, 0);
+.positioner {
     z-index: var(--z-tooltip);
+    pointer-events: none;
+}
+
+.tooltip {
     max-width: var(--tooltip-max-width);
     padding: var(--space-1) var(--space-2);
     border: 1px solid var(--color-border);
@@ -16,39 +17,30 @@
     color: var(--color-fg);
     font-size: var(--text-xs);
     line-height: var(--leading-snug);
-    pointer-events: none;
-    visibility: hidden;
+    transform-origin: var(--transform-origin);
+    transition:
+        opacity var(--duration-normal) var(--ease-out),
+        transform var(--duration-normal) var(--ease-out);
 }
 
-.tooltip[data-positioned] {
-    visibility: visible;
-    transform-origin: var(--origin, center bottom);
-    animation: tooltip-in var(--duration-normal) var(--ease-out) both;
+.tooltip[data-starting-style],
+.tooltip[data-ending-style] {
+    opacity: 0;
+    transform: translateY(var(--shift, 0)) scale(0.96);
 }
 
-.tooltip[data-positioned][data-state='closed'] {
-    animation: tooltip-out var(--duration-fast) var(--ease-out) both;
+.tooltip[data-ending-style] {
+    transition-duration: var(--duration-fast);
 }
 
-.tooltip[data-placement^='bottom'] {
-    --origin: center top;
+.tooltip[data-instant] {
+    transition: none;
+}
+
+.tooltip[data-side='bottom'] {
     --shift: calc(var(--space-1) * -1);
 }
 
-.tooltip[data-placement^='top'] {
+.tooltip[data-side='top'] {
     --shift: var(--space-1);
-}
-
-@keyframes tooltip-in {
-    from {
-        opacity: 0;
-        transform: translateY(var(--shift, 0)) scale(0.96);
-    }
-}
-
-@keyframes tooltip-out {
-    to {
-        opacity: 0;
-        transform: translateY(var(--shift, 0)) scale(0.96);
-    }
 }
