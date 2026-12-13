@@ -146,6 +146,68 @@ export async function initializeSettings(scrobbler, player, api, ui) {
     const signUpBtn = document.getElementById('email-signup-btn');
     const resetPasswordBtn = document.getElementById('reset-password-btn');
 
+    const authForm = authModal?.querySelector('.email-auth-form:not(#email-verify-form)');
+    const verifyForm = document.getElementById('email-verify-form');
+    const verifyAddress = document.getElementById('email-verify-address');
+    const codeInput = document.getElementById('auth-code');
+    const verifyError = document.getElementById('email-verify-error');
+    const verifyBtn = document.getElementById('email-verify-btn');
+    const resendBtn = document.getElementById('email-verify-resend');
+    const authTitle = authModal?.querySelector('.modal-title');
+    const authDescription = authModal?.querySelector('.modal-description');
+    const authCopy = { title: authTitle?.textContent, description: authDescription?.textContent };
+    let pendingVerification = null;
+    let resendTimer = null;
+
+    const setVerifyError = (message) => {
+        if (!verifyError) return;
+        verifyError.textContent = message || '';
+        verifyError.hidden = !message;
+    };
+
+    const startResendCooldown = () => {
+        if (!resendBtn) return;
+        clearInterval(resendTimer);
+        let left = 60;
+        const tick = () => {
+            resendBtn.disabled = left > 0;
+            resendBtn.textContent = left > 0 ? `Send a new code (${left}s)` : 'Send a new code';
+            if (left-- <= 0) clearInterval(resendTimer);
+        };
+        tick();
+        resendTimer = setInterval(tick, 1000);
+    };
+
+    const showVerification = (email, password) => {
+        if (!authForm || !verifyForm) return;
+        pendingVerification = { email, password };
+        authForm.hidden = true;
+        verifyForm.hidden = false;
+        verifyAddress.textContent = email;
+        if (authTitle) authTitle.textContent = 'Check your email';
+        if (authDescription) authDescription.textContent = 'A one-time step to confirm this address is yours.';
+        codeInput.value = '';
+        setVerifyError('');
+        startResendCooldown();
+        codeInput.focus();
+    };
+
+    const resetAuthModal = () => {
+        pendingVerification = null;
+        clearInterval(resendTimer);
+        if (authForm) authForm.hidden = false;
+        if (verifyForm) verifyForm.hidden = true;
+        if (authTitle) authTitle.textContent = authCopy.title;
+        if (authDescription) authDescription.textContent = authCopy.description;
+    };
+
+    const finishEmailAuth = () => {
+        authModal.classList.remove('active');
+        emailInput.value = '';
+        passwordInput.value = '';
+        resetAuthModal();
+    };
+
     if (toggleEmailBtn && authModal) {
         toggleEmailBtn.addEventListener('click', () => {
             authModal.classList.add('active');
@@ -153,48 +215,82 @@ export async function initializeSettings(scrobbler, player, api, ui) {
     }
 
     if (authModal) {
-        const closeAuthModal = () => authModal.classList.remove('active');
+        const closeAuthModal = () => {
+            authModal.classList.remove('active');
+            resetAuthModal();
+        };
         authModalCloseBtn?.addEventListener('click', closeAuthModal);
         authModal.querySelector('.modal-overlay')?.addEventListener('click', closeAuthModal);
     }
 
-    if (signInBtn) {
-        signInBtn.addEventListener('click', async () => {
-            const email = emailInput.value;
-            const password = passwordInput.value;
-            if (!email || !password) {
-                alert('Please enter both email and password.');
-                return;
-            }
-            try {
-                await authManager.signInWithEmail(email, password);
-                authModal.classList.remove('active');
-                emailInput.value = '';
-                passwordInput.value = '';
-            } catch {
-                // Error handled in authManager
-            }
-        });
-    }
+    const emailAuth = (action) => async () => {
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        if (!email || !password) {
+            alert('Please enter both email and password.');
+            return;
+        }
+        try {
+            await action(email, password);
+            finishEmailAuth();
+        } catch (error) {
+            if (error?.code === 'EMAIL_NOT_VERIFIED') showVerification(email, password);
+        }
+    };
 
-    if (signUpBtn) {
-        signUpBtn.addEventListener('click', async () => {
-            const email = emailInput.value;
-            const password = passwordInput.value;
-            if (!email || !password) {
-                alert('Please enter both email and password.');
-                return;
+    signInBtn?.addEventListener(
+        'click',
+        emailAuth((email, password) => authManager.signInWithEmail(email, password))
+    );
+    signUpBtn?.addEventListener(
+        'click',
+        emailAuth((email, password) => authManager.signUpWithEmail(email, password))
+    );
+
+    const submitCode = async () => {
+        if (!pendingVerification || verifyBtn.disabled) return;
+        const code = codeInput.value.replace(/\D/g, '');
+        if (code.length !== 6) {
+            setVerifyError('Enter the 6-digit code.');
+            return;
+        }
+        setVerifyError('');
+        verifyBtn.disabled = true;
+        try {
+            await authManager.verifyEmailCode(pendingVerification.email, pendingVerification.password, code);
+            finishEmailAuth();
+        } catch (error) {
+            setVerifyError(error.message);
+            codeInput.select();
+        } finally {
+            verifyBtn.disabled = false;
+        }
+    };
+
+    verifyBtn?.addEventListener('click', submitCode);
+    codeInput?.addEventListener('input', () => {
+        const digits = codeInput.value.replace(/\D/g, '').slice(0, 6);
+        if (codeInput.value !== digits) codeInput.value = digits;
+        if (digits.length === 6) void submitCode();
+    });
+
+    resendBtn?.addEventListener('click', async () => {
+        if (!pendingVerification) return;
+        const { email, password } = pendingVerification;
+        try {
+            await authManager.signInWithEmail(email, password);
+            finishEmailAuth();
+        } catch (error) {
+            if (error?.code === 'EMAIL_NOT_VERIFIED') {
+                setVerifyError('');
+                startResendCooldown();
+            } else {
+                resetAuthModal();
             }
-            try {
-                await authManager.signUpWithEmail(email, password);
-                authModal.classList.remove('active');
-                emailInput.value = '';
-                passwordInput.value = '';
-            } catch {
-                // Error handled in authManager
-            }
-        });
-    }
+        }
+    });
+
+    document.getElementById('email-verify-back')?.addEventListener('click', resetAuthModal);
 
     if (resetPasswordBtn) {
         resetPasswordBtn.addEventListener('click', async () => {

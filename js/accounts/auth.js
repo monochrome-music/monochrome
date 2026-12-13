@@ -136,6 +136,12 @@ function findOAuthUrl(data, response) {
     return candidates.find((value) => typeof value === 'string' && /^https?:\/\//i.test(value));
 }
 
+function authError(error) {
+    const e = new Error(error?.message || 'Request failed');
+    e.code = error?.code;
+    return e;
+}
+
 async function readAuthResponse(response) {
     const contentType = response.headers.get('content-type') || '';
     if (contentType.includes('application/json')) return response.json();
@@ -445,7 +451,7 @@ export class AuthManager {
     async signInWithEmail(email, password) {
         try {
             const { data, error } = await authClient.signIn.email({ email, password });
-            if (error) throw new Error(error.message);
+            if (error) throw authError(error);
 
             storeAuthToken(data?.token);
             this.user = normalizeUser(data.user);
@@ -453,10 +459,28 @@ export class AuthManager {
             this.authListeners.forEach((listener) => listener(this.user));
             return this.user;
         } catch (error) {
-            console.error('Email Login failed:', error);
-            alert(`Login failed: ${error.message}`);
+            if (error.code !== 'EMAIL_NOT_VERIFIED') {
+                console.error('Email Login failed:', error);
+                alert(`Login failed: ${error.message}`);
+            }
             throw error;
         }
+    }
+
+    async verifyEmailCode(email, password, otp) {
+        const response = await fetch(`${AUTH_BASE_URL}/api/auth/email-otp/verify-email`, {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, otp }),
+        });
+        const data = await readAuthResponse(response);
+        if (!response.ok) throw authError({ ...data, message: getErrorMessage(data, 'Verification failed') });
+        storeAuthToken(data?.token);
+        this.user = normalizeUser(data.user);
+        this.updateUI(this.user);
+        this.authListeners.forEach((listener) => listener(this.user));
+        return this.user;
     }
 
     async signUpWithEmail(email, password) {
@@ -466,7 +490,7 @@ export class AuthManager {
                 password,
                 name: email.split('@')[0],
             });
-            if (error) throw new Error(error.message);
+            if (error) throw authError(error);
 
             storeAuthToken(data?.token);
             this.user = normalizeUser(data.user);
@@ -474,8 +498,10 @@ export class AuthManager {
             this.authListeners.forEach((listener) => listener(this.user));
             return this.user;
         } catch (error) {
-            console.error('Sign Up failed:', error);
-            alert(`Sign Up failed: ${error.message}`);
+            if (error.code !== 'EMAIL_NOT_VERIFIED') {
+                console.error('Sign Up failed:', error);
+                alert(`Sign Up failed: ${error.message}`);
+            }
             throw error;
         }
     }

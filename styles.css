@@ -7390,6 +7390,44 @@ html.modal-open body {
     font-weight: 600;
 }
 
+.email-auth-form[hidden],
+.email-verify-error[hidden] {
+    display: none;
+}
+
+.email-verify-text {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+}
+
+.email-verify-text strong {
+    color: var(--foreground);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.modal-input.email-verify-code {
+    font-family: ui-monospace, monospace;
+    font-size: 1.3rem;
+    letter-spacing: 0.4em;
+    text-align: center;
+}
+
+.email-verify-error {
+    margin: -0.25rem 0 0.5rem;
+    font-size: 0.85rem;
+    color: #ef4444;
+}
+
+.email-auth-alt .modal-link:disabled {
+    color: var(--muted-foreground);
+    font-weight: 500;
+    cursor: default;
+    text-decoration: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .modal,
     .modal-content,

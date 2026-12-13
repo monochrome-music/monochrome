@@ -964,6 +964,30 @@
                         No account? <button type="button" id="email-signup-btn" class="modal-link">Create one</button>
                     </p>
                 </form>
+                <form class="email-auth-form" id="email-verify-form" hidden onsubmit="return false;">
+                    <p class="email-verify-text">
+                        Enter the 6-digit code sent to <strong id="email-verify-address"></strong>.
+                    </p>
+                    <div class="modal-field">
+                        <label class="modal-label" for="auth-code">Code</label>
+                        <input
+                            type="text"
+                            id="auth-code"
+                            class="modal-input email-verify-code"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            maxlength="6"
+                            placeholder="000000"
+                        />
+                    </div>
+                    <p class="email-verify-error" id="email-verify-error" role="alert" hidden></p>
+                    <button type="submit" id="email-verify-btn" class="btn-primary modal-btn-block">Verify</button>
+                    <p class="email-auth-alt">
+                        <button type="button" id="email-verify-resend" class="modal-link">Send a new code</button>
+                        <span aria-hidden="true">·</span>
+                        <button type="button" id="email-verify-back" class="modal-link">Back</button>
+                    </p>
+                </form>
             </div>
         </div>
 
