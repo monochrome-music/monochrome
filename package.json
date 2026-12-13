@@ -20,6 +20,7 @@
         "lint:css": "stylelint \"**/*.css\"",
         "lint:html": "htmlhint \"**/*.html\" --ignore=\"dist/**,dev-dist/**,legacy/**,node_modules/**\"",
         "lint:arch": "node scripts/check_architecture.mjs",
+        "lint:clones": "npx --yes jscpd@4 js functions --min-tokens 60 --min-lines 6 --max-lines 6000 --ignore \"**/tests/**\" --threshold 0.5 --reporters console",
         "lint": "npm run lint:js && npm run lint:css && npm run lint:html && npm run lint:arch",
         "format": "prettier --write .",
         "lhci": "lhci",

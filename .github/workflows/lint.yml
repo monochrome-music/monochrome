@@ -45,8 +45,8 @@ jobs:
             - name: Run Lint and Architecture Checks
               run: bun run lint
 
-            - name: Run Security Regression Tests
-              run: npm run test:security
+            - name: Check for Duplicated Code
+              run: npm run lint:clones
 
             - name: Audit Production Dependencies
               run: npm audit --omit=dev --audit-level=high

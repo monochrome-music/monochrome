@@ -9,7 +9,12 @@ function getTrackTitle(track, { fallback = 'Unknown Title' } = {}) {
 
 function getTrackArtists(track = {}, { fallback = 'Unknown Artist' } = {}) {
     if (track?.artists?.length) {
-        return track.artists.map((artist) => artist?.name).filter(Boolean).join(', ') || fallback;
+        return (
+            track.artists
+                .map((artist) => artist?.name)
+                .filter(Boolean)
+                .join(', ') || fallback
+        );
     }
     return fallback;
 }

@@ -21,15 +21,25 @@ const PURE_LEAF_FILES = new Set([
     'js/notifications.js',
     'js/security.js',
     'js/mediaUpload.js',
+    'js/movedItems.js',
+    'js/databaseConnection.js',
+    'js/navigation.js',
+    'js/playerPresenter.js',
+    'js/accounts/syncUtils.js',
 ]);
 
-const FORBIDDEN_DOWNWARD_TARGETS = new Set([
-    'js/app.js',
-    'js/ui.js',
-    'js/settings.js',
-    'js/player.js',
-    'js/events.js',
-]);
+// Parts of a larger module. Only the entry module of each folder may compose them.
+const PART_FOLDERS = ['js/ui/', 'js/player/', 'js/api/', 'js/storage/', 'js/settings/equalizer/'];
+
+// The lowest layer: preferences know nothing about the interface that shows them
+const STORAGE_FOLDER = 'js/storage/';
+const STORAGE_MAY_IMPORT = new Set(['js/content-filter.ts']);
+
+// Data tables and generated content do not count as oversized modules
+const MAX_MODULE_LINES = 1500;
+const OVERSIZED_EXCEPTIONS = new Map([['js/autoeq-data.js', 'measurement data']]);
+
+const FORBIDDEN_DOWNWARD_TARGETS = new Set(['js/app.js', 'js/ui.js', 'js/settings.js', 'js/player.js', 'js/events.js']);
 
 function walk(dir, results = []) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -49,7 +59,7 @@ function walk(dir, results = []) {
 function resolveRelativeImport(fromFile, specifier) {
     if (!specifier.startsWith('.')) return null;
     const baseDir = path.dirname(fromFile);
-    const candidateBase = path.resolve(baseDir, specifier);
+    const candidateBase = path.resolve(baseDir, specifier.split('?')[0]);
     const candidates = [
         candidateBase,
         `${candidateBase}.js`,
@@ -116,12 +126,27 @@ function main() {
         while ((match = IMPORT_RE.exec(source)) !== null) {
             const spec = match[1] || match[2];
             const target = resolveRelativeImport(file, spec);
-            if (!target) continue;
+            if (!target) {
+                if (spec.startsWith('.')) boundaryViolations.push(`${rel} imports ${spec}, which does not exist`);
+                continue;
+            }
             deps.push(target);
 
-            if (PURE_LEAF_FILES.has(rel) && FORBIDDEN_DOWNWARD_TARGETS.has(target)) {
+            const leavesStorage = rel.startsWith(STORAGE_FOLDER) && !target.startsWith(STORAGE_FOLDER);
+            if (leavesStorage && !STORAGE_MAY_IMPORT.has(target)) {
+                boundaryViolations.push(`${rel} must not import ${target}. Storage is the lowest layer`);
+            }
+
+            const isPart = PURE_LEAF_FILES.has(rel) || PART_FOLDERS.some((folder) => rel.startsWith(folder));
+            if (isPart && FORBIDDEN_DOWNWARD_TARGETS.has(target)) {
                 boundaryViolations.push(`${rel} must not depend on orchestrator module ${target}`);
             }
+        }
+        const lines = source.split('\n').length;
+        if (lines > MAX_MODULE_LINES && !OVERSIZED_EXCEPTIONS.has(rel)) {
+            boundaryViolations.push(
+                `${rel} has ${lines} lines, more than ${MAX_MODULE_LINES}. Split it by responsibility`
+            );
         }
         graph.set(rel, deps);
     }
