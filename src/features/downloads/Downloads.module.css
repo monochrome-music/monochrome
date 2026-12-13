@@ -35,7 +35,7 @@
     height: 100%;
 }
 
-.ring > svg:first-child {
+.ringSvg {
     position: absolute;
     inset: -1px;
     width: calc(100% + 2px);
@@ -43,7 +43,7 @@
     transform: rotate(-90deg);
 }
 
-.ring > svg:not(:first-child) {
+.ring > svg:not(.ringSvg) {
     width: var(--icon-sm);
     height: var(--icon-sm);
 }
@@ -64,7 +64,7 @@
     transition: stroke-dashoffset 400ms var(--ease-out);
 }
 
-.ring[data-indeterminate] > svg:first-child {
+.ring[data-indeterminate] > .ringSvg {
     animation: spin 1.1s linear infinite;
 }
 

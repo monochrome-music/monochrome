@@ -1,0 +1,46 @@
+.ringWrap {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+}
+
+.ring {
+    position: absolute;
+    inset: -3px;
+    width: calc(100% + 6px);
+    height: calc(100% + 6px);
+    pointer-events: none;
+    transform: rotate(-90deg);
+}
+
+.track,
+.value {
+    fill: none;
+    stroke-width: 2;
+}
+
+.track {
+    stroke: rgb(var(--fg-rgb) / 0.15);
+}
+
+.value {
+    stroke: var(--color-fg);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 400ms var(--ease-out);
+}
+
+.ring[data-indeterminate] {
+    animation: ring-spin 1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+
+@keyframes ring-spin {
+    to {
+        transform: rotate(270deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ring[data-indeterminate] {
+        animation: none;
+    }
+}

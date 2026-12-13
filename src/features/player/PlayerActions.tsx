@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Download, ListMusic, MicVocal } from 'lucide-react';
 import { useLayout } from '@/app/layoutStore';
 import { offlineSupported } from '@/engine/offline/files';
@@ -6,8 +7,10 @@ import type { Track } from '@/engine/types';
 import { useLyricsAvailability } from '@/features/lyrics/lyricsAvailability';
 import { TrackOfflineItem } from '@/features/offline/OfflineMenuItems';
 import { downloadTracks, LikeButton } from '@/features/shared';
+import { useDownloads } from '@/stores/downloads';
 import { usePlayer } from '@/stores/player';
 import { IconButton, Menu, MenuItem } from '@/ui';
+import styles from './PlayerActions.module.css';
 import { AddToPlaylistButton } from './TrackBadges';
 
 export function PanelToggle({ view }: { view: 'queue' | 'lyrics' }) {
@@ -32,7 +35,49 @@ export function PanelToggle({ view }: { view: 'queue' | 'lyrics' }) {
     );
 }
 
+const RADIUS = 15;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
+function TrackDownloadRing({ trackId, children }: { trackId: Track['id']; children: ReactNode }) {
+    const fraction = useDownloads((state) => {
+        const job = state.jobs.find((item) => item.key === `track-${trackId}`);
+        if (!job || (job.status !== 'queued' && job.status !== 'running')) return null;
+        return job.status === 'running' ? (job.progress.fraction ?? 0) : 0;
+    });
+    return (
+        <span className={styles.ringWrap} data-busy={fraction !== null || undefined}>
+            {children}
+            {fraction !== null && (
+                <svg
+                    className={styles.ring}
+                    viewBox="0 0 36 36"
+                    aria-hidden="true"
+                    data-indeterminate={fraction === 0 || undefined}
+                >
+                    <circle className={styles.track} cx="18" cy="18" r={RADIUS} />
+                    <circle
+                        className={styles.value}
+                        cx="18"
+                        cy="18"
+                        r={RADIUS}
+                        strokeDasharray={CIRCUMFERENCE}
+                        strokeDashoffset={CIRCUMFERENCE * (1 - Math.max(fraction, 0.06))}
+                    />
+                </svg>
+            )}
+        </span>
+    );
+}
+
 function DownloadButton({ track }: { track: Track }) {
+    return (
+        <TrackDownloadRing trackId={track.id}>
+            <DownloadControl track={track} />
+        </TrackDownloadRing>
+    );
+}
+
+function DownloadControl({ track }: { track: Track }) {
     if (!offlineSupported || !canSaveOffline(track)) {
         return (
             <IconButton

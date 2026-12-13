@@ -8,7 +8,7 @@ export function ProgressRing({ value, children }: { value: number | null; childr
     return (
         <span className={styles.ring} data-indeterminate={value === 0 || undefined}>
             {value !== null && (
-                <svg viewBox="0 0 36 36" aria-hidden="true">
+                <svg className={styles.ringSvg} viewBox="0 0 36 36" aria-hidden="true">
                     <circle className={styles.ringTrack} cx="18" cy="18" r={RADIUS} />
                     <circle
                         className={styles.ringValue}

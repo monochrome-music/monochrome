@@ -43,7 +43,9 @@ export function DownloadsPanel() {
                         {active.length
                             ? `${active.length} in progress${speed ? ` · ${formatBytes(speed)}/s` : ''}`
                             : finished.length
-                              ? 'All done'
+                              ? finished.some((job) => job.status === 'completed' || job.status === 'partial')
+                                  ? 'All done'
+                                  : 'Nothing saved'
                               : 'Nothing yet'}
                     </p>
                 </div>
