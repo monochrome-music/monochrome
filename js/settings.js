@@ -45,6 +45,7 @@ import {
     sourceLockSettings,
 } from './storage.js';
 import { audioContextManager, getPresetsForBandCount } from './audio-context.js';
+import { deviceConnect, connectSettings, defaultDeviceName } from './device-connect.js';
 import { calculateBiquadResponse, interpolate, getNormalizationOffset, runAutoEqAlgorithm } from './autoeq-engine.js';
 import { parseRawData, TARGETS, SPEAKER_TARGETS } from './autoeq-data.js';
 import { fetchAutoEqIndex, fetchHeadphoneData, searchHeadphones, POPULAR_HEADPHONES } from './autoeq-importer.js';
@@ -5920,6 +5921,18 @@ export async function initializeSettings(scrobbler, player, api, ui) {
             fullscreenCoverNoRoundSettings.setEnabled(e.target.checked);
             window.dispatchEvent(new CustomEvent('fullscreen-cover-settings-changed'));
         });
+    }
+
+    const connectToggle = document.getElementById('connect-toggle');
+    if (connectToggle) {
+        connectToggle.checked = connectSettings.isEnabled();
+        connectToggle.addEventListener('change', (e) => deviceConnect.setEnabled(e.target.checked));
+    }
+    const connectName = document.getElementById('connect-device-name');
+    if (connectName) {
+        connectName.placeholder = defaultDeviceName();
+        connectName.value = localStorage.getItem('connect-device-name') || '';
+        connectName.addEventListener('change', (e) => deviceConnect.rename(e.target.value));
     }
 
     // Waveform Toggle

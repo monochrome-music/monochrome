@@ -14741,3 +14741,197 @@ body.sidebar-collapsed #sidebar-nav-donate a {
 #page-settings .trimmed {
     display: none !important;
 }
+
+.connect-btn.active {
+    color: #1ed760;
+}
+
+.connect-banner {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translate(-50%, -6px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 90%;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    background: #1ed760;
+    color: #0a0a0a;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.connect-banner[hidden] {
+    display: none;
+}
+
+.connect-banner svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.connect-banner span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.connect-popover {
+    position: fixed;
+    z-index: 3000;
+    padding: 12px;
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.connect-popover[hidden] {
+    display: none;
+}
+
+.connect-title {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.connect-remote {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.connect-remote img {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.connect-remote-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.connect-remote-title,
+.connect-remote-artist {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.connect-remote-title {
+    font-weight: 600;
+}
+
+.connect-remote-artist {
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+}
+
+.connect-remote-bar {
+    margin-top: 6px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--muted);
+    overflow: hidden;
+}
+
+.connect-remote-fill {
+    height: 100%;
+    width: 0;
+    background: #1ed760;
+    transition: width 1s linear;
+}
+
+.connect-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.connect-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: inherit;
+    border: none;
+    cursor: pointer;
+}
+
+.connect-controls button:hover {
+    background: var(--muted);
+}
+
+.connect-controls .connect-here {
+    margin-left: auto;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.connect-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.connect-device {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: inherit;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.connect-device:hover {
+    background: var(--muted);
+}
+
+.connect-device.current {
+    color: #1ed760;
+}
+
+.connect-device svg {
+    flex-shrink: 0;
+}
+
+.connect-device-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.connect-live {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.connect-hint {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+}

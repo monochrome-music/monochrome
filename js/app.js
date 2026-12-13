@@ -5,6 +5,7 @@ import googleSvg from '../images/google.svg?svg&size=22';
 import githubSvg from '../images/github.svg?svg&size=22';
 import { hapticLight } from './haptics.js';
 import { MusicAPI } from './music-api.js';
+import { deviceConnect } from './device-connect.js';
 import { initPrefetch } from './prefetch.js';
 import {
     apiSettings,
@@ -458,6 +459,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initTracker().catch(console.error);
 
     await UIRenderer.initialize(MusicAPI.instance, Player.instance);
+    deviceConnect.init();
     initPrefetch(MusicAPI.instance);
 
     /**
