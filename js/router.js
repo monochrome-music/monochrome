@@ -132,11 +132,15 @@ export function createRouter(ui) {
                 break;
             case 'user':
                 if (param && param.startsWith('@') && !param.includes('/')) {
+                    await ui.showPage('profile');
                     await loadProfile(decodeURIComponent(param.slice(1)));
+                } else {
+                    await ui.renderNotFoundPage();
                 }
                 break;
             default:
-                ui.showPage(page);
+                if (document.getElementById(`page-${page}`)) await ui.showPage(page);
+                else await ui.renderNotFoundPage();
                 break;
         }
     };

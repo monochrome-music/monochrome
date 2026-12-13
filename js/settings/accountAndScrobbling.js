@@ -1,4 +1,5 @@
 // js/settings/accountAndScrobbling.js
+import { showNotification } from '../notifications.js';
 import {
     lastFMStorage,
     listenBrainzSettings,
@@ -6,10 +7,9 @@ import {
     malojaSettings,
     libreFmSettings,
     devModeSettings,
-    serverDisruptionSettings,
 } from '../storage.js';
 import { authManager } from '../accounts/auth.js';
-import { showConfirmDialog, showToast } from '../ui/components/index.js';
+import { showConfirmDialog } from '../ui/components/index.js';
 import { sanitizeHttpUrl } from '../security.js';
 
 export function initializeAccountAndScrobblingSettings({ scrobbler }) {
@@ -47,20 +47,6 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
     // ========================================
     // Server Disruption Banner
     // ========================================
-    const disruptionBanner = document.getElementById('server-disruption-banner');
-    const dismissDisruptionBtn = document.getElementById('dismiss-disruption-btn');
-
-    if (disruptionBanner && !serverDisruptionSettings.isDismissed()) {
-        disruptionBanner.style.display = 'flex';
-    }
-
-    if (dismissDisruptionBtn) {
-        dismissDisruptionBtn.addEventListener('click', () => {
-            serverDisruptionSettings.dismiss();
-            if (disruptionBanner) disruptionBanner.style.display = 'none';
-        });
-    }
-
     // Email Auth UI Logic
     const toggleEmailBtn = document.getElementById('toggle-email-auth-btn');
     const authModalCloseBtn = document.getElementById('email-auth-modal-close');
@@ -88,7 +74,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
             const email = emailInput.value;
             const password = passwordInput.value;
             if (!email || !password) {
-                showToast('Please enter both email and password.', 'error');
+                showNotification('Enter Your Email and Password.', 'error');
                 return;
             }
             try {
@@ -107,7 +93,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
             const email = emailInput.value;
             const password = passwordInput.value;
             if (!email || !password) {
-                showToast('Please enter both email and password.', 'error');
+                showNotification('Enter Your Email and Password.', 'error');
                 return;
             }
             try {
@@ -125,7 +111,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
         resetPasswordBtn.addEventListener('click', async () => {
             const email = emailInput.value;
             if (!email) {
-                showToast('Please enter your email address to reset your password.', 'info');
+                showNotification('Enter Your Email First, Then Select Reset Password.', 'info');
                 return;
             }
             try {
@@ -170,7 +156,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
             updateCustomCredsUI();
             hideCredentialAuth();
         } else {
-            lastfmStatus.textContent = 'Connect your Last.fm account to scrobble tracks';
+            lastfmStatus.textContent = 'Connect Your Last.fm Account to Scrobble Tracks';
             lastfmConnectBtn.textContent = 'Connect Last.fm';
             lastfmConnectBtn.classList.remove('danger');
             lastfmToggleSetting.style.display = 'none';
@@ -216,7 +202,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
             if (
                 await showConfirmDialog({
                     title: 'Disconnect Last.fm',
-                    message: 'Disconnect your Last.fm account?',
+                    message: 'Disconnect Your Last.fm Account?',
                     confirmLabel: 'Disconnect',
                     isDanger: true,
                 })
@@ -241,13 +227,13 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                 authWindow.location.href = safeUrl;
             } else {
                 authWindow?.close();
-                showToast('Popup blocked. Please allow popups and try again.', 'error');
+                showNotification('The Sign-In Window Was Blocked. Allow Popups and Try Again.', 'error');
                 lastfmConnectBtn.textContent = 'Connect Last.fm';
                 lastfmConnectBtn.disabled = false;
                 return;
             }
 
-            lastfmConnectBtn.textContent = 'Waiting for authorization…';
+            lastfmConnectBtn.textContent = 'Waiting for Authorization…';
 
             let attempts = 0;
             const maxAttempts = 5;
@@ -263,9 +249,9 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                     // Ask user if they want to use credentials instead
                     if (
                         await showConfirmDialog({
-                            title: 'Authorization timed out',
-                            message: 'Would you like to sign in with your Last.fm username and password instead?',
-                            confirmLabel: 'Use credentials',
+                            title: 'Authorization Timed Out',
+                            message: 'Would You Like to Sign In With Your Last.fm Username and Password Instead?',
+                            confirmLabel: 'Use Credentials',
                         })
                     ) {
                         showCredentialAuth();
@@ -296,9 +282,9 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
             // Ask user if they want to use credentials instead
             if (
                 await showConfirmDialog({
-                    title: 'Connection failed',
-                    message: 'Failed to connect to Last.fm. Would you like to sign in with username and password instead?',
-                    confirmLabel: 'Use credentials',
+                    title: 'Connection Failed',
+                    message: 'Last.fm Did Not Respond. You Can Sign In With Your Username and Password Instead.',
+                    confirmLabel: 'Use Credentials',
                 })
             ) {
                 showCredentialAuth();
@@ -332,7 +318,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
             if (!e.target.checked && scrobbler.lastfm.isAuthenticated()) {
                 scrobbler.lastfm.disconnect();
                 updateLastFMUI();
-                showToast('Switched to default API credentials. Please reconnect to Last.fm.', 'info');
+                showNotification('Switched to the Default API Credentials. Reconnect to Last.fm.', 'info');
             }
         });
     }
@@ -344,7 +330,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
             const apiSecret = lastfmCustomApiSecret.value.trim();
 
             if (!apiKey || !apiSecret) {
-                showToast('Please enter both API key and API secret.', 'error');
+                showNotification('Enter Both the API Key and the API Secret.', 'error');
                 return;
             }
 
@@ -355,7 +341,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
             scrobbler.lastfm.reloadCredentials();
 
             updateCustomCredsUI();
-            showToast('Custom API credentials saved. Reconnect to Last.fm to apply them.', 'success');
+            showNotification('Custom API Credentials Saved. Reconnect to Last.fm to Apply Them.', 'success');
 
             // Disconnect current session if authenticated
             if (scrobbler.lastfm.isAuthenticated()) {
@@ -370,8 +356,8 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
         lastfmClearCustomCreds.addEventListener('click', async () => {
             if (
                 await showConfirmDialog({
-                    title: 'Clear custom credentials',
-                    message: 'Clear your custom Last.fm API credentials?',
+                    title: 'Clear Custom Credentials',
+                    message: 'Clear Your Custom Last.fm API Credentials?',
                     confirmLabel: 'Clear',
                     isDanger: true,
                 })
@@ -390,7 +376,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                 if (scrobbler.lastfm.isAuthenticated()) {
                     scrobbler.lastfm.disconnect();
                     updateLastFMUI();
-                    showToast('Custom credentials cleared. Switched to default API credentials.', 'info');
+                    showNotification('Custom Credentials Cleared. Switched to Default API Credentials.', 'info');
                 }
             }
         });
@@ -403,12 +389,12 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
             const password = lastfmPasswordInput?.value;
 
             if (!username || !password) {
-                showToast('Please enter both username and password.', 'error');
+                showNotification('Enter Your Username and Password.', 'error');
                 return;
             }
 
             lastfmLoginCredentialsBtn.disabled = true;
-            lastfmLoginCredentialsBtn.textContent = 'Signing in…';
+            lastfmLoginCredentialsBtn.textContent = 'Signing In…';
 
             try {
                 const result = await scrobbler.lastfm.authenticateWithCredentials(username, password);
@@ -421,10 +407,10 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                 }
             } catch (error) {
                 console.error('Last.fm credential login failed:', error);
-                showToast('Failed to sign in: ' + error.message, 'error');
+                showNotification(`Last.fm Rejected the Sign-In. ${error.message}`, 'error');
             } finally {
                 lastfmLoginCredentialsBtn.disabled = false;
-                lastfmLoginCredentialsBtn.textContent = 'Sign in';
+                lastfmLoginCredentialsBtn.textContent = 'Sign In';
             }
         });
     }
@@ -493,7 +479,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
             sonoToggle.checked = sonosphereSettings.isEnabled();
             sonoLoveToggle.checked = sonosphereSettings.shouldLoveOnLike();
         } else {
-            sonoStatus.textContent = 'Connect your Sonosphere account to scrobble tracks';
+            sonoStatus.textContent = 'Connect Your Sonosphere Account to Scrobble Tracks';
             sonoConnectBtn.textContent = 'Connect Sonosphere';
             sonoConnectBtn.classList.remove('danger');
             sonoToggleSetting.style.display = 'none';
@@ -511,7 +497,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                 if (
                     await showConfirmDialog({
                         title: 'Disconnect Sonosphere',
-                        message: 'Disconnect your Sonosphere account?',
+                        message: 'Disconnect Your Sonosphere Account?',
                         confirmLabel: 'Disconnect',
                         isDanger: true,
                     })
@@ -540,13 +526,13 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
 
                 if (!authWindow || !safeUrl) {
                     authWindow?.close();
-                    showToast('Popup blocked. Please allow popups and try again.', 'error');
+                    showNotification('The Sign-In Window Was Blocked. Allow Popups and Try Again.', 'error');
                     resetButton();
                     return;
                 }
                 authWindow.location.href = safeUrl;
 
-                sonoConnectBtn.textContent = 'Waiting for authorization…';
+                sonoConnectBtn.textContent = 'Waiting for Authorization…';
 
                 let attempts = 0;
                 const maxAttempts = 60; // 2 minutes
@@ -558,7 +544,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                         clearInterval(checkAuth);
                         resetButton();
                         if (!authWindow.closed) authWindow.close();
-                        showToast('Authorization timed out. Please try again.', 'error');
+                        showNotification('Authorization Timed Out. Try Again.', 'error');
                         return;
                     }
 
@@ -570,7 +556,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                             sonosphereSettings.setEnabled(true);
                             sonoConnectBtn.disabled = false;
                             updateSonosphereUI();
-                            showToast(`Connected to Sonosphere as ${result.username}`, 'success');
+                            showNotification(`Connected to Sonosphere as ${result.username}`, 'success');
                         }
                     } catch {
                         // Not authorized yet
@@ -578,7 +564,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                 }, 2000);
             } catch (error) {
                 console.error('Sonosphere connection failed:', error);
-                showToast('Failed to connect to Sonosphere: ' + error.message, 'error');
+                showNotification(`Sonosphere Did Not Connect. ${error.message}`, 'error');
                 resetButton();
                 if (authWindow && !authWindow.closed) authWindow.close();
             }
@@ -703,7 +689,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
             librefmToggle.checked = libreFmSettings.isEnabled();
             librefmLoveToggle.checked = libreFmSettings.shouldLoveOnLike();
         } else {
-            librefmStatus.textContent = 'Connect your Libre.fm account to scrobble tracks';
+            librefmStatus.textContent = 'Connect Your Libre.fm Account to Scrobble Tracks';
             librefmConnectBtn.textContent = 'Connect Libre.fm';
             librefmConnectBtn.classList.remove('danger');
             librefmToggleSetting.style.display = 'none';
@@ -719,7 +705,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                 if (
                     await showConfirmDialog({
                         title: 'Disconnect Libre.fm',
-                        message: 'Disconnect your Libre.fm account?',
+                        message: 'Disconnect Your Libre.fm Account?',
                         confirmLabel: 'Disconnect',
                         isDanger: true,
                     })
@@ -744,13 +730,13 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                     authWindow.location.href = safeUrl;
                 } else {
                     authWindow?.close();
-                    showToast('Popup blocked. Please allow popups and try again.', 'error');
+                    showNotification('The Sign-In Window Was Blocked. Allow Popups and Try Again.', 'error');
                     librefmConnectBtn.textContent = 'Connect Libre.fm';
                     librefmConnectBtn.disabled = false;
                     return;
                 }
 
-                librefmConnectBtn.textContent = 'Waiting for authorization…';
+                librefmConnectBtn.textContent = 'Waiting for Authorization…';
 
                 let attempts = 0;
                 const maxAttempts = 30;
@@ -763,7 +749,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                         librefmConnectBtn.textContent = 'Connect Libre.fm';
                         librefmConnectBtn.disabled = false;
                         if (authWindow && !authWindow.closed) authWindow.close();
-                        showToast('Authorization timed out. Please try again.', 'error');
+                        showNotification('Authorization Timed Out. Try Again.', 'error');
                         return;
                     }
 
@@ -777,7 +763,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                             librefmToggle.checked = true;
                             updateLibreFmUI();
                             librefmConnectBtn.disabled = false;
-                            showToast(`Connected to Libre.fm as ${result.username}`, 'success');
+                            showNotification(`Connected to Libre.fm as ${result.username}`, 'success');
                         }
                     } catch {
                         // Still waiting
@@ -785,7 +771,7 @@ export function initializeAccountAndScrobblingSettings({ scrobbler }) {
                 }, 2000);
             } catch (error) {
                 console.error('Libre.fm connection failed:', error);
-                showToast('Failed to connect to Libre.fm: ' + error.message, 'error');
+                showNotification(`Libre.fm Did Not Connect. ${error.message}`, 'error');
                 librefmConnectBtn.textContent = 'Connect Libre.fm';
                 librefmConnectBtn.disabled = false;
                 if (authWindow && !authWindow.closed) authWindow.close();

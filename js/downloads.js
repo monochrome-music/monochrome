@@ -21,7 +21,6 @@ import { BulkDownloadMethod, modernSettings } from './ModernSettings.js';
 import { SVG_CLOSE } from './icons.ts';
 import { MusicAPI } from './music-api.js';
 import { LyricsManager } from './lyrics.js';
-import { showToast } from './ui/components/index.js';
 import { ensureNotificationContainer, cleanupNotificationContainerIfEmpty, showNotification } from './notifications.js';
 
 export { showNotification };
@@ -30,9 +29,40 @@ const downloadTasks = new Map();
 const bulkDownloadTasks = new Map();
 const ongoingDownloads = new Set();
 
+/** Yields the LRC and TTML files of a track when lyric downloads are on. Missing lyrics never fail a download. */
+async function* lyricsEntries(track, filename, lyricsManager, toPath) {
+    if (!lyricsManager || !lyricsSettings.shouldDownloadLyrics()) return;
+    try {
+        const lyricsData = await lyricsManager.fetchLyrics(track.id, track);
+        if (!lyricsData) return;
+        const files = [
+            ['.lrc', lyricsManager.generateLRCContent(lyricsData, track)],
+            ['.ttml', lyricsManager.generateTTMLContent(lyricsData, track)],
+        ];
+        for (const [extension, input] of files) {
+            if (!input) continue;
+            yield { name: toPath(filename.replace(/\.[^.]+$/, extension)), lastModified: new Date(), input };
+        }
+    } catch (error) {
+        console.warn('Lyrics were left out of the download:', error);
+    }
+}
+
 /** Wraps a single {@link WriterEntry}-like object as an AsyncIterable for use with IBulkDownloadWriter.write(). */
 async function* singleWriterEntry(entry) {
     yield entry;
+}
+
+/** Counts a failed track of a bulk download and shows the count next to its progress. */
+function recordFailure(stats, notification, progressLabel, trackTitle, error) {
+    stats.failed += 1;
+    stats.firstError ||= error?.message || String(error);
+    console.error(`Failed to download track ${trackTitle}:`, error);
+    const statusEl = notification.querySelector('.download-status');
+    if (statusEl) {
+        statusEl.textContent = `${progressLabel} · ${stats.failed} Failed`;
+        statusEl.style.color = 'var(--color-warning)';
+    }
 }
 
 async function createDiscLayoutContext(tracks, api) {
@@ -119,13 +149,47 @@ function buildZipTrackPath(rootFolder, filename, separateByDisc, discNumber = 1)
 
 function friendlyEnrichError(error) {
     const msg = String(error?.message || error || '');
-    if (msg.includes('Could not resolve audio stream')) return 'no audio stream is available for this track';
-    if (msg.includes('status 404')) return 'this track was not found on the provider';
-    if (msg.includes('status 422')) return 'this track cannot be downloaded';
-    return msg || 'the track could not be prepared for download';
+    if (msg.includes('Could not resolve audio stream')) return 'No Audio Stream Is Available for This Track';
+    if (msg.includes('status 404')) return 'This Track Was Not Found';
+    if (msg.includes('status 422')) return 'This Track Cannot Be Downloaded';
+    return msg || 'The Track Could Not Be Prepared for Download';
 }
 
-export function addDownloadTask(trackId, track, _filename, api, abortController) {
+/** Builds the body shared by single and bulk download notices. */
+function downloadNoticeHTML({ title, subtitle, coverUrl = '' }) {
+    return `
+        <div class="media-row">
+            ${coverUrl ? `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}" class="media-row-image" alt="">` : ''}
+            <div class="media-row-text">
+                <div class="media-row-title">${title}</div>
+                <div class="media-row-subtitle">${subtitle}</div>
+            </div>
+            <button type="button" class="btn-icon download-cancel" aria-label="Cancel Download">${SVG_CLOSE(18)}</button>
+        </div>
+        <div class="download-progress-bar"><div class="download-progress-fill"></div></div>
+        <div class="download-status" role="status">Starting…</div>
+    `;
+}
+
+/** Colours a notice by outcome. `state` is `success`, `warning`, `error`, or empty while it runs. */
+function setDownloadState(noticeEl, state, message) {
+    noticeEl.dataset.state = state;
+    noticeEl.querySelector('.download-status').textContent = message;
+    if (state !== 'error') noticeEl.querySelector('.download-progress-fill').style.width = '100%';
+}
+
+function dismissDownloadNotice(noticeEl, delay, onRemoved) {
+    setTimeout(() => {
+        noticeEl.classList.add('is-leaving');
+        setTimeout(() => {
+            noticeEl.remove();
+            onRemoved?.();
+            cleanupNotificationContainerIfEmpty();
+        }, 300);
+    }, delay);
+}
+
+function addDownloadTask(trackId, track, _filename, api, abortController) {
     const container = ensureNotificationContainer();
 
     const taskEl = document.createElement('div');
@@ -134,23 +198,7 @@ export function addDownloadTask(trackId, track, _filename, api, abortController)
     const trackTitle = escapeHtml(getTrackTitle(track));
     const trackArtists = escapeHtml(getTrackArtists(track));
     const coverUrl = escapeHtml(api.getCoverUrl(track.album?.cover));
-    taskEl.innerHTML = `
-        <div style="display: flex; align-items: start; gap: 0.75rem;">
-            <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}"
-                 style="width: 40px; height: 40px; border-radius: 4px; flex-shrink: 0;">
-            <div style="flex: 1; min-width: 0;">
-                <div style="font-weight: 500; font-size: 0.9rem; margin-bottom: 0.25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${trackTitle}</div>
-                <div style="font-size: 0.8rem; color: var(--muted-foreground); margin-bottom: 0.5rem;">${trackArtists}</div>
-                <div class="download-progress-bar" style="height: 4px; background: var(--secondary); border-radius: 2px; overflow: hidden;">
-                    <div class="download-progress-fill" style="width: 0%; height: 100%; background: var(--highlight); transition: width 0.2s;"></div>
-                </div>
-                <div class="download-status" style="font-size: 0.75rem; color: var(--muted-foreground); margin-top: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Starting...</div>
-            </div>
-            <button class="download-cancel" style="background: transparent; border: none; color: var(--muted-foreground); cursor: pointer; padding: 4px; border-radius: 4px; transition: all 0.2s;">
-                ${SVG_CLOSE(20)}
-            </button>
-        </div>
-    `;
+    taskEl.innerHTML = downloadNoticeHTML({ title: trackTitle, subtitle: trackArtists, coverUrl });
 
     container.appendChild(taskEl);
 
@@ -164,7 +212,7 @@ export function addDownloadTask(trackId, track, _filename, api, abortController)
     return { taskEl, abortController };
 }
 
-export function updateDownloadProgress(trackId, progress) {
+function updateDownloadProgress(trackId, progress) {
     const task = downloadTasks.get(trackId);
     if (!task) return;
 
@@ -172,30 +220,21 @@ export function updateDownloadProgress(trackId, progress) {
     const progressFill = taskEl.querySelector('.download-progress-fill');
     const statusEl = taskEl.querySelector('.download-status');
 
+    const showBytes = (done, total) => {
+        const percent = Math.round((done / total) * 100);
+        const toMegabytes = (bytes) => (bytes / (1024 * 1024)).toFixed(1);
+        const size = progress.totalBytes ? ` of ${toMegabytes(progress.totalBytes)} MB` : '';
+        progressFill.style.width = `${percent}%`;
+        statusEl.textContent = `Downloading: ${toMegabytes(progress.receivedBytes || 0)} MB${size} (${percent}%)`;
+    };
+
     if (progress instanceof DownloadProgress && progress.receivedBytes && progress.totalBytes) {
-        const percent = progress.totalBytes ? Math.round((progress.receivedBytes / progress.totalBytes) * 100) : 0;
-
-        progressFill.style.width = `${percent}%`;
-        progressFill.style.background = 'var(--highlight)';
-
-        const receivedMB = (progress.receivedBytes / (1024 * 1024)).toFixed(1);
-        const totalMB = progress.totalBytes ? (progress.totalBytes / (1024 * 1024)).toFixed(1) : '?';
-
-        statusEl.textContent = `Downloading: ${receivedMB}MB / ${totalMB}MB (${percent}%)`;
+        showBytes(progress.receivedBytes, progress.totalBytes);
     } else if (progress instanceof SegmentedDownloadProgress && progress.currentSegment && progress.totalSegments) {
-        const percent = progress.totalBytes ? Math.round((progress.currentSegment / progress.totalSegments) * 100) : 0;
-
-        progressFill.style.width = `${percent}%`;
-        progressFill.style.background = 'var(--highlight)';
-
-        const receivedMB = (progress.receivedBytes / (1024 * 1024)).toFixed(1);
-        const totalMB = progress.totalBytes ? (progress.totalBytes / (1024 * 1024)).toFixed(1) : '?';
-
-        statusEl.textContent = `Downloading: ${receivedMB}MB / ${totalMB}MB (${percent}%)`;
+        showBytes(progress.currentSegment, progress.totalSegments);
     } else if (progress instanceof FfmpegProgress && progress.stage == 'encoding') {
         const percent = progress.progress ? Math.round(progress.progress) : 0;
         progressFill.style.width = `${percent}%`;
-        progressFill.style.background = '#3b82f6'; // Blue for encoding
         statusEl.textContent = `Converting: ${percent}%`;
     } else if (progress instanceof ProgressMessage || progress.message) {
         if (progress instanceof FfmpegProgress && (progress.stage == 'parsing' || progress.stage == 'stdout')) {
@@ -203,66 +242,31 @@ export function updateDownloadProgress(trackId, progress) {
         }
 
         progressFill.style.width = '100%';
-        progressFill.style.background = '#3b82f6';
         statusEl.textContent = progress.message;
     }
 }
 
-export function completeDownloadTask(trackId, success = true, message = null) {
+function completeDownloadTask(trackId, success = true, message = null) {
     const task = downloadTasks.get(trackId);
     if (!task) return;
 
-    const { taskEl } = task;
-    const progressFill = taskEl.querySelector('.download-progress-fill');
-    const statusEl = taskEl.querySelector('.download-status');
-    const cancelBtn = taskEl.querySelector('.download-cancel');
+    setDownloadState(
+        task.taskEl,
+        success ? 'success' : 'error',
+        success ? 'Downloaded' : message || 'Download Failed. Try Again.'
+    );
+    removeDownloadTask(trackId, success ? 3000 : 5000);
+}
 
-    if (success) {
-        progressFill.style.width = '100%';
-        progressFill.style.background = '#10b981';
-        statusEl.textContent = '✓ Downloaded';
-        statusEl.style.color = '#10b981';
-        cancelBtn.remove();
+function removeDownloadTask(trackId, delay = 0) {
+    const task = downloadTasks.get(trackId);
+    if (task) dismissDownloadNotice(task.taskEl, delay, () => downloadTasks.delete(trackId));
+}
 
-        setTimeout(() => removeDownloadTask(trackId), 3000);
-    } else {
-        progressFill.style.background = '#ef4444';
-        statusEl.textContent = message || '✗ Download failed';
-        statusEl.style.color = '#ef4444';
-        cancelBtn.innerHTML = `
-            ${SVG_CLOSE(20)}
-        `;
-        cancelBtn.onclick = () => removeDownloadTask(trackId);
-
-        setTimeout(() => removeDownloadTask(trackId), 5000);
+function removeBulkDownloadTask(notifEl, delay = 0) {
+    if (bulkDownloadTasks.has(notifEl)) {
+        dismissDownloadNotice(notifEl, delay, () => bulkDownloadTasks.delete(notifEl));
     }
-}
-
-function removeDownloadTask(trackId) {
-    const task = downloadTasks.get(trackId);
-    if (!task) return;
-
-    const { taskEl } = task;
-    taskEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
-
-    setTimeout(() => {
-        taskEl.remove();
-        downloadTasks.delete(trackId);
-        cleanupNotificationContainerIfEmpty();
-    }, 300);
-}
-
-function removeBulkDownloadTask(notifEl) {
-    const task = bulkDownloadTasks.get(notifEl);
-    if (!task) return;
-
-    notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
-
-    setTimeout(() => {
-        notifEl.remove();
-        bulkDownloadTasks.delete(notifEl);
-        cleanupNotificationContainerIfEmpty();
-    }, 300);
 }
 
 async function downloadTrackBlob(track, quality, api, signal = null, onProgress = null) {
@@ -341,43 +345,12 @@ async function bulkDownload({
                     input: blob,
                 };
 
-                if (lyricsManager && lyricsSettings.shouldDownloadLyrics()) {
-                    try {
-                        const lyricsData = await lyricsManager.fetchLyrics(track.id, track);
-                        if (lyricsData) {
-                            const lrcContent = lyricsManager.generateLRCContent(lyricsData, track);
-                            if (lrcContent) {
-                                const lrcFilename = filename.replace(/\.[^.]+$/, '.lrc');
-                                yield {
-                                    name: buildZipTrackPath(folderName, lrcFilename, separateByDisc, discNumber),
-                                    lastModified: new Date(),
-                                    input: lrcContent,
-                                };
-                            }
-                            const ttmlContent = lyricsManager.generateTTMLContent(lyricsData, track);
-                            if (ttmlContent) {
-                                const ttmlFilename = filename.replace(/\.[^.]+$/, '.ttml');
-                                yield {
-                                    name: buildZipTrackPath(folderName, ttmlFilename, separateByDisc, discNumber),
-                                    lastModified: new Date(),
-                                    input: ttmlContent,
-                                };
-                            }
-                        }
-                    } catch {
-                        /* ignore */
-                    }
-                }
+                yield* lyricsEntries(track, filename, lyricsManager, (name) =>
+                    buildZipTrackPath(folderName, name, separateByDisc, discNumber)
+                );
             } catch (err) {
                 if (err?.name === 'AbortError' || signal.aborted) throw err;
-                stats.failed += 1;
-                if (!stats.firstError) stats.firstError = err?.message || String(err);
-                console.error(`Failed to download track ${trackTitle}:`, err);
-                const statusEl = notification.querySelector('.download-status');
-                if (statusEl) {
-                    statusEl.textContent = `${Math.floor(i + 1)}/${tracks.length} · ${stats.failed} failed`;
-                    statusEl.style.color = '#f59e0b';
-                }
+                recordFailure(stats, notification, `${Math.floor(i + 1)}/${tracks.length}`, trackTitle, err);
                 trackPaths.push(null);
             }
         }
@@ -784,53 +757,12 @@ export async function downloadDiscography(artist, selectedReleases, api, quality
                             input: blob,
                         };
 
-                        if (lyricsManager && lyricsSettings.shouldDownloadLyrics()) {
-                            try {
-                                const lyricsData = await lyricsManager.fetchLyrics(track.id, track);
-                                if (lyricsData) {
-                                    const lrcContent = lyricsManager.generateLRCContent(lyricsData, track);
-                                    if (lrcContent) {
-                                        const lrcFilename = filename.replace(/\.[^.]+$/, '.lrc');
-                                        yield {
-                                            name: buildZipTrackPath(
-                                                fullFolderPath,
-                                                lrcFilename,
-                                                separateByDisc,
-                                                discNumber
-                                            ),
-                                            lastModified: new Date(),
-                                            input: lrcContent,
-                                        };
-                                    }
-                                    const ttmlContent = lyricsManager.generateTTMLContent(lyricsData, track);
-                                    if (ttmlContent) {
-                                        const ttmlFilename = filename.replace(/\.[^.]+$/, '.ttml');
-                                        yield {
-                                            name: buildZipTrackPath(
-                                                fullFolderPath,
-                                                ttmlFilename,
-                                                separateByDisc,
-                                                discNumber
-                                            ),
-                                            lastModified: new Date(),
-                                            input: ttmlContent,
-                                        };
-                                    }
-                                }
-                            } catch {
-                                /* ignore */
-                            }
-                        }
+                        yield* lyricsEntries(track, filename, lyricsManager, (name) =>
+                            buildZipTrackPath(fullFolderPath, name, separateByDisc, discNumber)
+                        );
                     } catch (err) {
                         if (err?.name === 'AbortError' || signal.aborted) throw err;
-                        stats.failed += 1;
-                        if (!stats.firstError) stats.firstError = err?.message || String(err);
-                        console.error(`Failed to download track ${track.title}:`, err);
-                        const statusEl = notification.querySelector('.download-status');
-                        if (statusEl) {
-                            statusEl.textContent = `${album.title} · ${stats.failed} failed`;
-                            statusEl.style.color = '#f59e0b';
-                        }
+                        recordFailure(stats, notification, `${album.title}`, track.title, err);
                         trackPaths.push(null);
                     }
                 }
@@ -923,7 +855,7 @@ function createBulkDownloadNotification(type, name, _totalItems) {
             case 'playlist':
                 return 'Playlist';
             case 'liked':
-                return 'Liked Tracks';
+                return 'Liked Songs';
             case 'queue':
                 return 'Queue';
             case 'discography':
@@ -933,23 +865,7 @@ function createBulkDownloadNotification(type, name, _totalItems) {
         }
     })();
 
-    notifEl.innerHTML = `
-        <div style="display: flex; align-items: start; gap: 0.75rem;">
-            <div style="flex: 1; min-width: 0;">
-                <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 0.25rem;">
-                    Downloading ${typeLabel}
-                </div>
-                <div style="font-size: 0.85rem; color: var(--muted-foreground); margin-bottom: 0.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(name)}</div>
-                <div class="download-progress-bar" style="height: 4px; background: var(--secondary); border-radius: 2px; overflow: hidden;">
-                    <div class="download-progress-fill" style="width: 0%; height: 100%; background: var(--highlight); transition: width 0.2s;"></div>
-                </div>
-                <div class="download-status" style="font-size: 0.75rem; color: var(--muted-foreground); margin-top: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Starting...</div>
-            </div>
-            <button class="download-cancel" style="background: transparent; border: none; color: var(--muted-foreground); cursor: pointer; padding: 4px; border-radius: 4px; transition: all 0.2s;">
-                ${SVG_CLOSE(20)}
-            </button>
-        </div>
-    `;
+    notifEl.innerHTML = downloadNoticeHTML({ title: `Downloading ${typeLabel}`, subtitle: escapeHtml(name) });
 
     container.appendChild(notifEl);
 
@@ -992,8 +908,7 @@ function updateBulkDownloadProgress(notifEl, current, total, currentItem, progre
 
         const percent = progress.progress || 0;
         progressFill.style.width = `${percent}%`;
-        progressFill.style.background = '#3b82f6'; // Blue for encoding
-        statusEl.textContent = `Converting ${Math.floor(current + 1)}/${total}: ${Math.round(percent)}%`;
+        statusEl.textContent = `Converting ${Math.floor(current + 1)} of ${total}: ${Math.round(percent)}%`;
         return;
     }
 
@@ -1003,46 +918,20 @@ function updateBulkDownloadProgress(notifEl, current, total, currentItem, progre
 
     const percent = total > 0 ? Math.round((current / total) * 100) : 0;
     progressFill.style.width = `${percent}%`;
-    progressFill.style.background = 'var(--highlight)';
-    statusEl.textContent = `${Math.floor(current + 1)}/${total} - ${currentItem}`;
+    statusEl.textContent = `${Math.floor(current + 1)} of ${total}: ${currentItem}`;
 }
 
 function completeBulkDownload(notifEl, success = true, message = null, { failedTracks = 0, totalTracks = 0 } = {}) {
-    const progressFill = notifEl.querySelector('.download-progress-fill');
-    const statusEl = notifEl.querySelector('.download-status');
-
-    const partial = success && failedTracks > 0;
-
-    if (partial) {
+    if (success && failedTracks > 0) {
         const succeeded = Math.max(0, totalTracks - failedTracks);
-        progressFill.style.width = '100%';
-        progressFill.style.background = '#f59e0b';
-        statusEl.textContent = `warning: ${succeeded}/${totalTracks} downloaded - ${failedTracks} failed`;
-        statusEl.style.color = '#f59e0b';
-
-        setTimeout(() => {
-            notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
-            setTimeout(() => notifEl.remove(), 300);
-        }, 8000);
+        setDownloadState(notifEl, 'warning', `Downloaded ${succeeded} of ${totalTracks}, ${failedTracks} Failed`);
+        removeBulkDownloadTask(notifEl, 8000);
     } else if (success) {
-        progressFill.style.width = '100%';
-        progressFill.style.background = '#10b981';
-        statusEl.textContent = '✓ Download complete';
-        statusEl.style.color = '#10b981';
-
-        setTimeout(() => {
-            notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
-            setTimeout(() => notifEl.remove(), 300);
-        }, 3000);
+        setDownloadState(notifEl, 'success', 'Downloaded');
+        removeBulkDownloadTask(notifEl, 3000);
     } else {
-        progressFill.style.background = '#ef4444';
-        statusEl.textContent = message || '✗ Download failed';
-        statusEl.style.color = '#ef4444';
-
-        setTimeout(() => {
-            notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
-            setTimeout(() => notifEl.remove(), 300);
-        }, 5000);
+        setDownloadState(notifEl, 'error', message || 'Download Failed. Try Again.');
+        removeBulkDownloadTask(notifEl, 5000);
     }
 }
 
@@ -1075,7 +964,7 @@ export async function downloadTrackWithMetadata(
     abortController = null
 ) {
     if (!track) {
-        showToast('No track is currently playing', 'info');
+        showNotification('No Track Is Currently Playing', 'info');
         return;
     }
 
@@ -1084,7 +973,7 @@ export async function downloadTrackWithMetadata(
 
     const downloadKey = `track-${track.id}`;
     if (ongoingDownloads.has(downloadKey)) {
-        showNotification('This track is already being downloaded');
+        showNotification('This Track Is Already Being Downloaded');
         return;
     }
 
@@ -1099,7 +988,7 @@ export async function downloadTrackWithMetadata(
     } catch (error) {
         ongoingDownloads.delete(downloadKey);
         const title = track?.title || track?.name || 'this track';
-        showNotification(`Couldn't download "${title}": ${friendlyEnrichError(error)}`);
+        showNotification(`Couldn’t Download “${title}”: ${friendlyEnrichError(error)}`);
         return;
     }
     const { enrichedTrack } = enriched;
@@ -1182,7 +1071,7 @@ export async function downloadTrackWithMetadata(
     } catch (error) {
         if (error.name !== 'AbortError') {
             const errorMsg =
-                error.message === RATE_LIMIT_ERROR_MESSAGE ? error.message : 'Download failed. Please try again.';
+                error.message === RATE_LIMIT_ERROR_MESSAGE ? error.message : 'Download Failed. Please Try Again.';
             completeDownloadTask(track.id, false, errorMsg);
         }
     } finally {
@@ -1197,7 +1086,7 @@ export async function downloadLikedTracks(tracks, api, quality, _lyricsManager =
         folderName,
         quality,
         type: 'liked',
-        name: 'Liked Tracks',
+        name: 'Liked Songs',
         api,
     });
 }

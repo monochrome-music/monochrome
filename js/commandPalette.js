@@ -1,13 +1,13 @@
-import { debounce } from './utils.js';
-import { db } from './db.js';
+import { debounce, escapeHtml, formatCount } from './utils.js';
+import { saveTracksToFavorites } from './favorites.js';
+import { getShortcutKeys, showCustomizeShortcuts } from './shortcutDialogs.js';
 import Fuse from 'fuse.js';
 import { navigate } from './navigation.js';
 import { showNotification } from './notifications.js';
 import { downloadTracks } from './downloads.js';
-import { handleTrackAction } from './events.js';
 import { openEditProfile } from './profile.js';
 import { authManager } from './accounts/auth.js';
-import { themeManager, visualizerSettings, downloadQualitySettings } from './storage.js';
+import { visualizerSettings, downloadQualitySettings, keyboardShortcuts } from './storage.js';
 import {
     SVG_SEARCH,
     SVG_HOUSE,
@@ -98,12 +98,6 @@ const ICONS = {
     radio: SVG_RADIO,
 };
 
-function escapeHtml(str) {
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-}
-
 class CommandPalette {
     constructor() {
         this.overlay = document.getElementById('command-palette-overlay');
@@ -153,14 +147,36 @@ class CommandPalette {
                 },
             },
             {
+                id: 'nav-discover',
+                group: 'Navigation',
+                icon: 'sparkles',
+                label: 'Go to Discover',
+                keywords: ['explore', 'browse', 'new', 'charts'],
+                action: () => navigate('/discover'),
+            },
+            {
                 id: 'nav-recent',
                 group: 'Navigation',
                 icon: 'clock',
-                label: 'Go to Recent',
-                keywords: ['recent', 'history', 'last played'],
-                action: () => {
-                    navigate('/recent');
-                },
+                label: 'Go to Recently Played',
+                keywords: ['history', 'recent', 'played'],
+                action: () => navigate('/recent'),
+            },
+            {
+                id: 'nav-podcasts',
+                group: 'Navigation',
+                icon: 'mic',
+                label: 'Go to Podcasts',
+                keywords: ['podcast', 'shows', 'episodes'],
+                action: () => navigate('/podcasts'),
+            },
+            {
+                id: 'nav-parties',
+                group: 'Navigation',
+                icon: 'radio',
+                label: 'Go to Parties',
+                keywords: ['party', 'listen together', 'room'],
+                action: () => navigate('/parties'),
             },
             {
                 id: 'nav-unreleased',
@@ -178,7 +194,6 @@ class CommandPalette {
                 icon: 'settings',
                 label: 'Go to Settings',
                 keywords: ['settings', 'preferences', 'config', 'options'],
-                shortcut: null,
                 action: () => {
                     navigate('/settings');
                 },
@@ -191,16 +206,6 @@ class CommandPalette {
                 keywords: ['about', 'version', 'credits'],
                 action: () => {
                     navigate('/about');
-                },
-            },
-            {
-                id: 'nav-download',
-                group: 'Navigation',
-                icon: 'download',
-                label: 'Go to Download',
-                keywords: ['download', 'desktop', 'app'],
-                action: () => {
-                    navigate('/download');
                 },
             },
             {
@@ -220,7 +225,7 @@ class CommandPalette {
                 icon: 'play',
                 label: 'Play / Pause',
                 keywords: ['play', 'pause', 'toggle', 'resume', 'stop'],
-                shortcut: 'Space',
+                shortcut: 'playPause',
                 action: () => {
                     Player.instance.handlePlayPause();
                 },
@@ -231,7 +236,7 @@ class CommandPalette {
                 icon: 'skipForward',
                 label: 'Next Track',
                 keywords: ['next', 'skip', 'forward'],
-                shortcut: 'Shift+\u2192',
+                shortcut: 'nextTrack',
                 action: () => {
                     Player.instance.playNext();
                 },
@@ -242,7 +247,7 @@ class CommandPalette {
                 icon: 'skipBack',
                 label: 'Previous Track',
                 keywords: ['previous', 'back', 'rewind'],
-                shortcut: 'Shift+\u2190',
+                shortcut: 'previousTrack',
                 action: () => {
                     Player.instance.playPrev();
                 },
@@ -253,7 +258,7 @@ class CommandPalette {
                 icon: 'shuffle',
                 label: 'Toggle Shuffle',
                 keywords: ['shuffle', 'random'],
-                shortcut: 'S',
+                shortcut: 'shuffle',
                 action: () => {
                     document.getElementById('shuffle-btn')?.click();
                 },
@@ -264,7 +269,7 @@ class CommandPalette {
                 icon: 'repeat',
                 label: 'Toggle Repeat',
                 keywords: ['repeat', 'loop', 'cycle'],
-                shortcut: 'R',
+                shortcut: 'repeat',
                 action: () => {
                     document.getElementById('repeat-btn')?.click();
                 },
@@ -275,7 +280,7 @@ class CommandPalette {
                 icon: 'volumeX',
                 label: 'Mute / Unmute',
                 keywords: ['mute', 'unmute', 'sound', 'volume', 'silent'],
-                shortcut: 'M',
+                shortcut: 'mute',
                 action: () => {
                     const el = Player.instance.activeElement;
                     if (el) el.muted = !el.muted;
@@ -287,7 +292,7 @@ class CommandPalette {
                 icon: 'volume',
                 label: 'Volume Up',
                 keywords: ['volume', 'louder'],
-                shortcut: '\u2191',
+                shortcut: 'volumeUp',
                 action: () => {
                     const p = Player.instance;
                     if (p) p.setVolume(p.userVolume + 0.1);
@@ -299,7 +304,7 @@ class CommandPalette {
                 icon: 'volume',
                 label: 'Volume Down',
                 keywords: ['volume', 'quieter', 'softer'],
-                shortcut: '\u2193',
+                shortcut: 'volumeDown',
                 action: () => {
                     const p = Player.instance;
                     if (p) p.setVolume(p.userVolume - 0.1);
@@ -310,10 +315,10 @@ class CommandPalette {
                 id: 'like-current',
                 group: 'Now Playing',
                 icon: 'heart',
-                label: 'Like Current Track',
+                label: 'Save Current Track to Library',
                 keywords: ['like', 'favorite', 'love', 'heart', 'save'],
                 action: () => {
-                    document.querySelector('.now-playing-bar .like-btn')?.click();
+                    document.getElementById('now-playing-like-btn')?.click();
                 },
             },
             {
@@ -323,7 +328,7 @@ class CommandPalette {
                 label: 'Download Current Track',
                 keywords: ['download', 'save', 'current'],
                 action: () => {
-                    document.querySelector('.now-playing-bar .download-btn')?.click();
+                    document.getElementById('download-current-btn')?.click();
                 },
             },
 
@@ -333,7 +338,7 @@ class CommandPalette {
                 icon: 'list',
                 label: 'Open Queue',
                 keywords: ['queue', 'list', 'up next'],
-                shortcut: 'Q',
+                shortcut: 'queue',
                 action: () => {
                     document.getElementById('queue-btn')?.click();
                 },
@@ -346,14 +351,14 @@ class CommandPalette {
                 keywords: ['wipe', 'clear', 'empty', 'queue'],
                 action: async () => {
                     Player.instance.wipeQueue();
-                    await this.notify('Queue cleared');
+                    this.notify('Queue Cleared');
                 },
             },
             {
                 id: 'queue-like-all',
                 group: 'Queue',
                 icon: 'heart',
-                label: 'Like All in Queue',
+                label: 'Save Queue to Library',
                 keywords: ['like', 'all', 'queue', 'heart', 'favorite'],
                 action: () => this.likeAllInQueue(),
             },
@@ -372,20 +377,19 @@ class CommandPalette {
                 icon: 'text',
                 label: 'Toggle Lyrics',
                 keywords: ['lyrics', 'words', 'text', 'karaoke'],
-                shortcut: 'L',
+                shortcut: 'lyrics',
                 action: () => {
-                    document.querySelector('.now-playing-bar .cover')?.click();
+                    document.getElementById('toggle-lyrics-btn')?.click();
                 },
             },
             {
                 id: 'fullscreen-open',
                 group: 'View',
                 icon: 'maximize',
-                label: 'Open Fullscreen View',
+                label: 'Open Full Screen',
                 keywords: ['fullscreen', 'expand', 'immersive', 'cover'],
                 action: () => {
-                    const cover = document.querySelector('.now-playing-bar .cover-art');
-                    if (cover) cover.click();
+                    document.getElementById('now-playing-fullscreen-btn')?.click();
                 },
             },
             {
@@ -449,7 +453,7 @@ class CommandPalette {
                 id: 'theme-black',
                 group: 'Theme',
                 icon: 'moon',
-                label: 'Theme: Monochrome',
+                label: 'Theme: Black',
                 keywords: ['theme', 'monochrome', 'black', 'dark', 'amoled'],
                 action: () => this.setTheme('monochrome'),
             },
@@ -532,7 +536,7 @@ class CommandPalette {
                 label: 'Open Theme Store',
                 keywords: ['theme', 'store', 'browse', 'community', 'custom'],
                 action: () => {
-                    document.getElementById('open-theme-store')?.click();
+                    document.getElementById('open-theme-store-btn')?.click();
                 },
             },
 
@@ -564,7 +568,7 @@ class CommandPalette {
                 id: 'sleep-15',
                 group: 'Audio',
                 icon: 'clock',
-                label: 'Sleep Timer: 15 min',
+                label: 'Sleep Timer: 15 Minutes',
                 keywords: ['sleep', 'timer', '15', 'minutes'],
                 action: () => this.setSleepTimer(15),
             },
@@ -572,7 +576,7 @@ class CommandPalette {
                 id: 'sleep-30',
                 group: 'Audio',
                 icon: 'clock',
-                label: 'Sleep Timer: 30 min',
+                label: 'Sleep Timer: 30 Minutes',
                 keywords: ['sleep', 'timer', '30', 'minutes'],
                 action: () => this.setSleepTimer(30),
             },
@@ -580,7 +584,7 @@ class CommandPalette {
                 id: 'sleep-60',
                 group: 'Audio',
                 icon: 'clock',
-                label: 'Sleep Timer: 60 min',
+                label: 'Sleep Timer: 60 Minutes',
                 keywords: ['sleep', 'timer', '60', 'minutes', 'hour'],
                 action: () => this.setSleepTimer(60),
             },
@@ -588,7 +592,7 @@ class CommandPalette {
                 id: 'sleep-120',
                 group: 'Audio',
                 icon: 'clock',
-                label: 'Sleep Timer: 120 min',
+                label: 'Sleep Timer: 120 Minutes',
                 keywords: ['sleep', 'timer', '120', 'minutes', 'hours'],
                 action: () => this.setSleepTimer(120),
             },
@@ -599,7 +603,7 @@ class CommandPalette {
                 icon: 'plus',
                 label: 'Create Playlist',
                 keywords: ['create', 'new', 'playlist', 'add'],
-                action: () => this.createPlaylist(),
+                action: () => document.getElementById('create-playlist-btn')?.click(),
             },
             {
                 id: 'lib-create-folder',
@@ -607,7 +611,7 @@ class CommandPalette {
                 icon: 'folderPlus',
                 label: 'Create Folder',
                 keywords: ['create', 'new', 'folder', 'add', 'organize'],
-                action: () => this.createFolder(),
+                action: () => document.getElementById('create-folder-btn')?.click(),
             },
 
             {
@@ -622,17 +626,17 @@ class CommandPalette {
                 id: 'sys-shortcuts',
                 group: 'System',
                 icon: 'keyboard',
-                label: 'View Keyboard Shortcuts',
+                label: 'Keyboard Shortcuts',
                 keywords: ['keyboard', 'shortcuts', 'keys', 'hotkeys', 'bindings'],
                 action: () => {
-                    document.getElementById('shortcuts-modal')?.style.setProperty('display', 'flex');
+                    showCustomizeShortcuts();
                 },
             },
             {
                 id: 'sys-export',
                 group: 'System',
                 icon: 'upload',
-                label: 'Export Data',
+                label: 'Export Library',
                 keywords: ['export', 'backup', 'data', 'save'],
                 action: () => this.navigateToSetting({ tab: 'system', id: 'export-library-btn' }),
             },
@@ -640,7 +644,7 @@ class CommandPalette {
                 id: 'sys-search-setting',
                 group: 'System',
                 icon: 'search',
-                label: 'Search Settings...',
+                label: 'Search Settings',
                 keywords: ['setting', 'find', 'search', 'preference', 'option', 'configure'],
                 keepOpen: true,
                 action: () => this.enterSettingsMode(),
@@ -653,7 +657,7 @@ class CommandPalette {
                 label: 'View Profile',
                 keywords: ['profile', 'account', 'user', 'me'],
                 action: () => {
-                    document.querySelector('.user-avatar-btn')?.click();
+                    document.getElementById('view-my-profile-btn')?.click();
                 },
             },
             {
@@ -717,7 +721,7 @@ class CommandPalette {
         this.settingsMode = false;
         this.overlay.style.display = 'flex';
         this.input.value = '';
-        this.input.placeholder = 'Search commands, music, settings...';
+        this.input.placeholder = 'Search Commands, Music, or Settings';
         this.input.focus();
         this.showDefaultCommands();
     }
@@ -732,7 +736,7 @@ class CommandPalette {
     enterSettingsMode() {
         this.settingsMode = true;
         this.input.value = '';
-        this.input.placeholder = 'Search settings...';
+        this.input.placeholder = 'Search Settings';
         this.input.focus();
         this.cacheAllSettings();
         this.renderSettingsResults('');
@@ -773,14 +777,14 @@ class CommandPalette {
             if (this.settingsMode) {
                 this.settingsMode = false;
                 this.input.value = '';
-                this.input.placeholder = 'Search commands, music, settings...';
+                this.input.placeholder = 'Search Commands, Music, or Settings';
                 this.showDefaultCommands();
             } else {
                 this.close();
             }
         } else if (e.key === 'Backspace' && this.settingsMode && !this.input.value) {
             this.settingsMode = false;
-            this.input.placeholder = 'Search commands, music, settings...';
+            this.input.placeholder = 'Search Commands, Music, or Settings';
             this.showDefaultCommands();
         }
     }
@@ -911,7 +915,7 @@ class CommandPalette {
         const loading = document.createElement('div');
         loading.className = 'cmdk-loading';
         loading.setAttribute('data-music-loading', '');
-        loading.innerHTML = '<div class="cmdk-loading-spinner"></div>Searching music...';
+        loading.innerHTML = '<div class="cmdk-loading-spinner"></div>Searching Music…';
         this.resultsContainer.appendChild(loading);
     }
 
@@ -924,27 +928,24 @@ class CommandPalette {
         this.resultsContainer.querySelector('.cmdk-empty')?.remove();
         this.resultsContainer.querySelectorAll('[data-music-group]').forEach((el) => el.remove());
 
-        let index = this.flatItems.length;
-
         for (const [heading, items] of Object.entries(musicGroups)) {
-            const groupEl = document.createElement('div');
-            groupEl.className = 'cmdk-group';
-            groupEl.setAttribute('data-music-group', '');
-
-            const headingEl = document.createElement('div');
-            headingEl.className = 'cmdk-group-heading';
-            headingEl.textContent = heading;
-            groupEl.appendChild(headingEl);
-
-            for (const item of items) {
-                const itemEl = this.createItemElement(item, index);
-                groupEl.appendChild(itemEl);
-                this.flatItems.push(item);
-                index++;
-            }
-
-            this.resultsContainer.appendChild(groupEl);
+            this.appendGroup(heading, items).setAttribute('data-music-group', '');
         }
+    }
+
+    appendGroup(heading, items) {
+        const groupEl = document.createElement('div');
+        groupEl.className = 'cmdk-group';
+        const headingEl = document.createElement('div');
+        headingEl.className = 'cmdk-group-heading';
+        headingEl.textContent = heading;
+        groupEl.append(headingEl);
+        for (const item of items) {
+            groupEl.append(this.createItemElement(item, this.flatItems.length));
+            this.flatItems.push(item);
+        }
+        this.resultsContainer.append(groupEl);
+        return groupEl;
     }
 
     groupBy(items, key) {
@@ -960,7 +961,6 @@ class CommandPalette {
     renderGroups(groups) {
         this.resultsContainer.innerHTML = '';
         this.flatItems = [];
-        let index = 0;
 
         const groupEntries = Object.entries(groups);
         if (groupEntries.length === 0) {
@@ -968,29 +968,14 @@ class CommandPalette {
             if (query) {
                 const empty = document.createElement('div');
                 empty.className = 'cmdk-empty';
-                empty.textContent = 'No commands found';
+                empty.textContent = 'No Commands Match That Search.';
                 this.resultsContainer.appendChild(empty);
             }
             return;
         }
 
         for (const [heading, items] of groupEntries) {
-            const groupEl = document.createElement('div');
-            groupEl.className = 'cmdk-group';
-
-            const headingEl = document.createElement('div');
-            headingEl.className = 'cmdk-group-heading';
-            headingEl.textContent = heading;
-            groupEl.appendChild(headingEl);
-
-            for (const item of items) {
-                const itemEl = this.createItemElement(item, index);
-                groupEl.appendChild(itemEl);
-                this.flatItems.push(item);
-                index++;
-            }
-
-            this.resultsContainer.appendChild(groupEl);
+            this.appendGroup(heading, items);
         }
 
         this.updateSelection();
@@ -1014,7 +999,7 @@ class CommandPalette {
 
         let shortcutHtml = '';
         if (item.shortcut) {
-            const keys = item.shortcut.split('+');
+            const keys = getShortcutKeys(keyboardShortcuts.getShortcuts()[item.shortcut]);
             shortcutHtml = `<div class="cmdk-item-shortcut">${keys.map((k) => `<kbd>${escapeHtml(k)}</kbd>`).join('')}</div>`;
         }
 
@@ -1141,30 +1126,20 @@ class CommandPalette {
         const settingElement = document.getElementById(setting.id);
         if (settingElement) {
             settingElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            settingElement.style.transition = 'background-color 0.3s ease-out, box-shadow 0.3s ease-out';
-            settingElement.style.backgroundColor = 'rgba(var(--highlight-rgb), 0.2)';
-            settingElement.style.boxShadow = '0 0 0 2px rgba(var(--highlight-rgb), 0.5)';
-            setTimeout(() => {
-                settingElement.style.backgroundColor = '';
-                settingElement.style.boxShadow = '';
-            }, 2000);
+            settingElement.classList.add('is-highlighted');
+            setTimeout(() => settingElement.classList.remove('is-highlighted'), 2000);
         }
     }
 
-    async setTheme(theme) {
-        themeManager.setTheme(theme);
-        const themeOptions = document.querySelectorAll('.theme-option');
-        themeOptions.forEach((opt) => {
-            if (opt.dataset.theme === theme) opt.classList.add('active');
-            else opt.classList.remove('active');
-        });
-        await this.notify(`Theme set to ${theme}`);
+    setTheme(theme) {
+        // The picker owns the applied state, so the palette presses the same button
+        document.querySelector(`#theme-picker [data-theme="${theme}"]`)?.click();
     }
 
     async toggleVisualizer() {
         const current = visualizerSettings.isEnabled();
         visualizerSettings.setEnabled(!current);
-        await this.notify(`Visualizer ${!current ? 'enabled' : 'disabled'}`);
+        this.notify(`Visualizer ${current ? 'Off' : 'On'}`);
 
         const overlay = document.getElementById('fullscreen-cover-overlay');
         if (overlay && getComputedStyle(overlay).display !== 'none') {
@@ -1177,7 +1152,6 @@ class CommandPalette {
         if (UIRenderer.instance.visualizer) {
             UIRenderer.instance.visualizer.setPreset(preset);
         }
-        await this.notify(`Visualizer preset: ${preset}`);
     }
 
     async setQuality(quality) {
@@ -1194,39 +1168,24 @@ class CommandPalette {
         const downloadSelect = document.getElementById('download-quality-setting');
         if (downloadSelect) downloadSelect.value = quality;
 
-        await this.notify(`Quality set to ${qualityNames[quality] || quality}`);
+        this.notify(`Quality Set to ${qualityNames[quality] || quality}`);
     }
 
     async setSleepTimer(minutes) {
         if (Player.instance) {
             Player.instance.setSleepTimer(minutes);
-            await this.notify(`Sleep timer: ${minutes} minutes`);
+            this.notify(`Sleep Timer Set for ${minutes} Minutes`);
         }
     }
 
     async likeAllInQueue() {
-        const player = Player.instance;
-        const ui = UIRenderer.instance;
-        if (!player || !ui) return;
-
-        const queue = player.getCurrentQueue();
+        const queue = Player.instance.getCurrentQueue();
         if (queue.length === 0) {
-            await this.notify('Queue is empty');
+            this.notify('The Queue Is Empty');
             return;
         }
-
-        const scrobbler = window.monochromeScrobbler;
-
-        let likedCount = 0;
-        await this.notify('Liking all tracks in queue...');
-        for (const track of queue) {
-            const isLiked = await db.isFavorite('track', track.id);
-            if (!isLiked) {
-                await handleTrackAction('toggle-like', track, player, ui.api, ui.lyricsManager, 'track', ui, scrobbler);
-                likedCount++;
-            }
-        }
-        await this.notify(`Liked ${likedCount} new track(s)`);
+        const added = await saveTracksToFavorites(queue);
+        this.notify(added ? `Saved ${formatCount(added, 'Track')} to Library` : 'Every Track Is Already Saved');
     }
 
     async downloadQueue() {
@@ -1236,36 +1195,22 @@ class CommandPalette {
 
         const queue = player.getCurrentQueue();
         if (queue.length === 0) {
-            await this.notify('Queue is empty');
+            this.notify('The Queue Is Empty');
             return;
         }
 
         await downloadTracks(queue, ui.api, downloadQualitySettings.getQuality(), ui.lyricsManager);
     }
 
-    async createPlaylist() {
-        const name = `New Playlist ${new Date().toLocaleDateString()}`;
-        await db.createPlaylist(name);
-        navigate('/library');
-        await this.notify('Playlist created');
-    }
-
-    async createFolder() {
-        const name = `New Folder ${new Date().toLocaleDateString()}`;
-        await db.createFolder(name);
-        navigate('/library');
-        await this.notify('Folder created');
-    }
-
     async clearCache() {
         const api = UIRenderer.instance.api;
         if (api) {
             await api.clearCache();
-            await this.notify('Cache cleared');
+            this.notify('Cache Cleared');
         }
     }
 
-    async notify(message) {
+    notify(message) {
         showNotification(message);
     }
 }

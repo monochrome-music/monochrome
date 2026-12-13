@@ -1,11 +1,4 @@
-import {
-    getCoverBlob,
-    getTrackTitle,
-    getFullArtistString,
-    getMimeType,
-    getTrackCoverId,
-    getFullArtistArray,
-} from './utils.js';
+import { getCoverBlob, getTrackTitle, getMimeType, getTrackCoverId, getFullArtistArray } from './utils.js';
 import { addMetadataWithTagLib, getMetadataWithTagLib } from './taglib.ts';
 import { LyricsManager } from './lyrics.js';
 import { Mp4Stik } from './taglib.types.ts';
@@ -151,7 +144,7 @@ export async function readTrackMetadata(file, { filename = file?.name || 'Unknow
         title: filename?.replace(/\.[^/.]+$/, ''),
         artists: [],
         artist: { name: 'Unknown Artist' }, // For fallback/compatibility
-        album: { title: 'Unknown Album', cover: 'assets/appicon.png', releaseDate: null },
+        album: { title: 'Unknown Album', cover: '/images/cover_placeholder.svg', releaseDate: null },
         duration: 0,
         isrc: null,
         copyright: null,
@@ -262,7 +255,7 @@ export async function readTrackMetadata(file, { filename = file?.name || 'Unknow
         console.warn('Error reading metadata for', filename, e);
     }
 
-    if (metadata.album.cover === 'assets/appicon.png' && siblings?.length > 0) {
+    if (metadata.album.cover === '/images/cover_placeholder.svg' && siblings?.length > 0) {
         const baseName = filename.substring(0, filename.lastIndexOf('.'));
         const imageExtensions = ['.jpg', '.jpeg', '.png', '.webp'];
         const coverFile = siblings.find((f) => {

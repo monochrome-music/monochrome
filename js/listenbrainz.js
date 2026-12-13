@@ -183,17 +183,8 @@ export class ListenBrainzScrobbler extends BaseScrobbler {
     }
 
     async scrobbleCurrentTrack() {
-        if (!this.isEnabled() || !this.currentTrack || this.hasScrobbled) return;
-
-        this.isScrobbling = true;
-
-        try {
-            const timestamp = Math.floor(Date.now() / 1000);
-            await this.submitListen('single', this.currentTrack, timestamp);
-            this.hasScrobbled = true;
-        } finally {
-            this.isScrobbling = false;
-        }
+        if (!this.isEnabled()) return;
+        await this._scrobbleOnce((track, timestamp) => this.submitListen('single', track, timestamp));
     }
 
     async loveTrack(track) {

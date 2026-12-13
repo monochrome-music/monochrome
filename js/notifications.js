@@ -16,6 +16,7 @@ export function ensureNotificationContainer() {
     if (!notificationContainer || !notificationContainer.isConnected) {
         notificationContainer = document.createElement('div');
         notificationContainer.id = 'download-notifications';
+        notificationContainer.setAttribute('role', 'status');
         document.body.appendChild(notificationContainer);
     }
     return notificationContainer;
@@ -58,15 +59,15 @@ export function showNotification(message, options = {}) {
         reportLink.href = buildErrorReportUrl(message, normalized.details || normalized.error || null);
         reportLink.target = '_blank';
         reportLink.rel = 'noopener noreferrer';
-        reportLink.textContent = 'Report this issue';
-        notifEl.appendChild(reportLink);
+        reportLink.textContent = 'Report This Issue';
+        innerDiv.appendChild(reportLink);
     }
 
     let dismissed = false;
     const dismiss = () => {
         if (dismissed) return;
         dismissed = true;
-        notifEl.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
+        notifEl.classList.add('is-leaving');
         setTimeout(() => notifEl.remove(), 300);
     };
 
@@ -81,5 +82,5 @@ export function showNotification(message, options = {}) {
 
     container.appendChild(notifEl);
 
-    setTimeout(dismiss, isError ? 10000 : 1500);
+    setTimeout(dismiss, isError ? 10000 : 3000);
 }

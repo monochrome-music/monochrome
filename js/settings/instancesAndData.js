@@ -1,4 +1,6 @@
 // js/settings/instancesAndData.js
+import { downloadTextFile } from '../fileDownload.ts';
+import { showNotification } from '../notifications.js';
 import {
     playlistSettings,
     settingsUiState,
@@ -11,7 +13,7 @@ import { authManager } from '../accounts/auth.js';
 import { syncManager } from '../accounts/pocketbase.js';
 import { modernSettings } from '../ModernSettings.js';
 import { escapeHtml } from '../utils.js';
-import { showAlertDialog, showConfirmDialog, showPromptDialog, showToast } from '../ui/components/index.js';
+import { showAlertDialog, showConfirmDialog, showPromptDialog } from '../ui/components/index.js';
 
 export async function initializeInstancesAndDataSettings({ api, ui }) {
     // Filename template setting
@@ -93,13 +95,13 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
     document.getElementById('refresh-speed-test-btn')?.addEventListener('click', async () => {
         const btn = document.getElementById('refresh-speed-test-btn');
         const originalText = btn.textContent;
-        btn.textContent = 'Testing...';
+        btn.textContent = 'Testing…';
         btn.disabled = true;
 
         try {
             await api.settings.refreshInstances();
             ui.renderApiSettings();
-            btn.textContent = 'Done!';
+            btn.textContent = 'Refreshed';
             setTimeout(() => {
                 btn.textContent = originalText;
                 btn.disabled = false;
@@ -123,9 +125,9 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
 
         if (button.classList.contains('add-instance')) {
             const url = await showPromptDialog({
-                title: `Add custom ${type === 'api' ? 'API' : 'streaming'} instance`,
-                label: 'Instance URL',
-                placeholder: 'https://my-instance.com',
+                title: `Add ${type === 'api' ? 'Catalog' : 'Streaming'} Server`,
+                label: 'Server URL',
+                placeholder: 'https://music.example.com',
                 confirmLabel: 'Add',
             });
             if (url && url.trim()) {
@@ -144,9 +146,9 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
             if (
                 url &&
                 (await showConfirmDialog({
-                    title: 'Delete custom instance',
-                    message: `Remove ${url} from your instance list?`,
-                    confirmLabel: 'Delete',
+                    title: 'Remove Server',
+                    message: `Remove ${url} From Your Server List?`,
+                    confirmLabel: 'Remove',
                     isDanger: true,
                 }))
             ) {
@@ -174,12 +176,12 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
     document.getElementById('clear-cache-btn')?.addEventListener('click', async () => {
         const btn = document.getElementById('clear-cache-btn');
         const originalText = btn.textContent;
-        btn.textContent = 'Clearing...';
+        btn.textContent = 'Clearing…';
         btn.disabled = true;
 
         try {
             await api.clearCache();
-            btn.textContent = 'Cleared!';
+            btn.textContent = 'Cleared';
             setTimeout(() => {
                 btn.textContent = originalText;
                 btn.disabled = false;
@@ -200,19 +202,20 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
     document.getElementById('auth-clear-cloud-btn')?.addEventListener('click', async () => {
         if (
             await showConfirmDialog({
-                title: 'Clear cloud data',
-                message: 'Are you sure you want to delete all your data from the cloud? This cannot be undone.',
-                confirmLabel: 'Clear cloud data',
+                title: 'Clear Cloud Data',
+                message:
+                    'Your Synced Library, Playlists, and Profile Are Deleted From the Server. This Cannot Be Undone.',
+                confirmLabel: 'Clear Cloud Data',
                 isDanger: true,
             })
         ) {
             try {
                 await syncManager.clearCloudData();
-                await showAlertDialog({ title: 'Cloud data cleared', message: 'All cloud data has been deleted.' });
+                await showAlertDialog({ title: 'Cloud Data Cleared', message: 'All Cloud Data Has Been Deleted.' });
                 await authManager.signOut();
             } catch (error) {
                 console.error('Failed to clear cloud data:', error);
-                showToast('Failed to clear cloud data: ' + error.message, 'error');
+                showNotification(`Cloud Data Could Not Be Deleted. ${error.message}`, 'error');
             }
         }
     });
@@ -220,15 +223,11 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
     // Backup & Restore
     document.getElementById('export-library-btn')?.addEventListener('click', async () => {
         const data = await db.exportData();
-        const blob = new Blob([JSON.stringify(data, null, 2)], {
-            type: 'application/json',
-        });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `monochrome-library-${new Date().toISOString().split('T')[0]}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
+        downloadTextFile(
+            JSON.stringify(data, null, 2),
+            `monochrome-library-${new Date().toISOString().split('T')[0]}.json`,
+            'application/json'
+        );
     });
 
     const importInput = document.getElementById('import-library-input');
@@ -246,14 +245,17 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
                 const data = JSON.parse(event.target.result);
                 await db.importData(data, true);
                 await showAlertDialog({
-                    title: 'Library imported',
-                    message: 'Your library has been imported. Reload the app to apply all updates.',
+                    title: 'Library Imported',
+                    message: 'Your Library Has Been Imported. Reload the App to Apply All Updates.',
                     confirmLabel: 'Reload',
                 });
                 window.location.reload();
             } catch (err) {
                 console.error('Import failed:', err);
-                showToast('Failed to import library. Please check the file format.', 'error');
+                showNotification(
+                    'The Library Could Not Be Imported. Choose a JSON File Exported From Monochrome.',
+                    'error'
+                );
             }
         };
         reader.readAsText(file);
@@ -272,15 +274,11 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
                 }
             }
         }
-        const blob = new Blob([JSON.stringify(settingsToExport, null, 2)], {
-            type: 'application/json',
-        });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `monochrome-settings-${new Date().toISOString().split('T')[0]}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
+        downloadTextFile(
+            JSON.stringify(settingsToExport, null, 2),
+            `monochrome-settings-${new Date().toISOString().split('T')[0]}.json`,
+            'application/json'
+        );
     });
 
     // Import All Settings
@@ -303,14 +301,17 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
                     }
                 }
                 await showAlertDialog({
-                    title: 'Settings imported',
-                    message: 'Settings imported. Reload the app to apply all changes.',
+                    title: 'Settings Imported',
+                    message: 'Settings Imported. Reload the App to Apply All Changes.',
                     confirmLabel: 'Reload',
                 });
                 window.location.reload();
             } catch (err) {
                 console.error('Import failed:', err);
-                showToast('Failed to import settings. Please check the file format.', 'error');
+                showNotification(
+                    'The Settings Could Not Be Imported. Choose a JSON File Exported From Monochrome.',
+                    'error'
+                );
             }
         };
         reader.readAsText(file);
@@ -335,9 +336,9 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
         }
 
         // Hide individual fields in the modal
-        if (pbFromEnv && customPbUrlInput) customPbUrlInput.closest('div[style]').style.display = 'none';
+        if (pbFromEnv && customPbUrlInput) customPbUrlInput.closest('.form-field').style.display = 'none';
         if (authFromEnv && customAppwriteEndpointInput)
-            customAppwriteEndpointInput.closest('div[style]').style.display = 'none';
+            customAppwriteEndpointInput.closest('.form-field').style.display = 'none';
 
         customDbBtn.addEventListener('click', () => {
             const pbUrl = localStorage.getItem('monochrome-pocketbase-url') || '';
@@ -383,8 +384,8 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
             }
 
             await showAlertDialog({
-                title: 'Settings saved',
-                message: 'Custom database settings saved. Reload to apply.',
+                title: 'Settings Saved',
+                message: 'Custom Database Settings Saved. Reload to Apply.',
                 confirmLabel: 'Reload',
             });
             window.location.reload();
@@ -393,8 +394,8 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
         customDbResetBtn.addEventListener('click', async () => {
             if (
                 await showConfirmDialog({
-                    title: 'Reset custom database',
-                    message: 'Reset custom database settings to default?',
+                    title: 'Reset Custom Database',
+                    message: 'Reset Custom Database Settings to Default?',
                     confirmLabel: 'Reset',
                     isDanger: true,
                 })
@@ -404,8 +405,8 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
                 localStorage.removeItem('monochrome-appwrite-endpoint');
                 localStorage.removeItem('monochrome-appwrite-project');
                 await showAlertDialog({
-                    title: 'Settings reset',
-                    message: 'Custom database settings cleared. Reload to apply.',
+                    title: 'Settings Reset',
+                    message: 'Custom Database Settings Cleared. Reload to Apply.',
                     confirmLabel: 'Reload',
                 });
                 window.location.reload();
@@ -437,9 +438,10 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
         resetLocalDataBtn.addEventListener('click', async () => {
             if (
                 await showConfirmDialog({
-                    title: 'Reset local data',
-                    message: 'This will clear all local data including settings, cache, and library. Cloud-synced data will not be affected.',
-                    confirmLabel: 'Reset local data',
+                    title: 'Reset Local Data',
+                    message:
+                        'This Will Clear All Local Data Including Settings, Cache, and Library. Cloud-Synced Data Will Not Be Affected.',
+                    confirmLabel: 'Reset Local Data',
                     isDanger: true,
                 })
             ) {
@@ -448,12 +450,11 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
                     window.location.reload();
                 } catch (error) {
                     console.error('Failed to reset local data:', error);
-                    showToast('Failed to reset local data: ' + error.message, 'error');
+                    showNotification(`Local Data Could Not Be Reset. ${error.message}`, 'error');
                 }
             }
         });
     }
-
 
     setupSettingsSearch();
     initializeBlockedContentManager();
@@ -606,7 +607,7 @@ function initializeBlockedContentManager() {
                         <div class="item-name">${escapeHtml(artist.name)}</div>
                         <div class="item-meta">${new Date(artist.blockedAt).toLocaleDateString()}</div>
                     </div>
-                    <button class="unblock-btn" data-id="${artist.id}" data-type="artist">Unblock</button>
+                    <button type="button" class="btn-secondary unblock-btn" data-id="${artist.id}" data-type="artist">Unblock</button>
                 </li>
             `
                 )
@@ -623,7 +624,7 @@ function initializeBlockedContentManager() {
                         <div class="item-name">${escapeHtml(album.title)}</div>
                         <div class="item-meta">${escapeHtml(album.artist || 'Unknown Artist')} • ${new Date(album.blockedAt).toLocaleDateString()}</div>
                     </div>
-                    <button class="unblock-btn" data-id="${album.id}" data-type="album">Unblock</button>
+                    <button type="button" class="btn-secondary unblock-btn" data-id="${album.id}" data-type="album">Unblock</button>
                 </li>
             `
                 )
@@ -640,7 +641,7 @@ function initializeBlockedContentManager() {
                         <div class="item-name">${escapeHtml(track.title)}</div>
                         <div class="item-meta">${escapeHtml(track.artist || 'Unknown Artist')} • ${new Date(track.blockedAt).toLocaleDateString()}</div>
                     </div>
-                    <button class="unblock-btn" data-id="${track.id}" data-type="track">Unblock</button>
+                    <button type="button" class="btn-secondary unblock-btn" data-id="${track.id}" data-type="track">Unblock</button>
                 </li>
             `
                 )
@@ -681,9 +682,9 @@ function initializeBlockedContentManager() {
         clearAllBtn.addEventListener('click', async () => {
             if (
                 await showConfirmDialog({
-                    title: 'Unblock all content',
-                    message: 'Are you sure you want to unblock all artists, albums, and tracks?',
-                    confirmLabel: 'Unblock all',
+                    title: 'Unblock All Content',
+                    message: 'Every Blocked Artist, Album, and Track Can Appear in Recommendations Again.',
+                    confirmLabel: 'Unblock All',
                     isDanger: true,
                 })
             ) {

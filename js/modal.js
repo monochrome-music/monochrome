@@ -1,11 +1,5 @@
-const escapeHtml = (str) =>
-    String(str).replace(
-        /[&<>"']/g,
-        (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
-    );
-
-const SVG_X =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+import { SVG_CLOSE } from './icons.ts';
+import { escapeHtml } from './utils.js';
 
 const CLOSE_SELECTORS = [
     '[data-modal-close]',
@@ -101,11 +95,14 @@ export function closeModal(el) {
     if (!el.id) setTimeout(() => el.remove(), 160);
 }
 
-export function openModal(el) {
-    el?.classList.add('active');
-}
-
 export const topModal = () => stack.at(-1)?.el ?? null;
+
+export const hasOpenModal = () => Boolean(document.querySelector('.modal.active'));
+
+export function closeAllModals() {
+    for (let i = 0, top; i < 20 && (top = topModal()); i++) closeModal(top);
+    document.querySelectorAll('.modal.active').forEach((modal) => modal.classList.remove('active'));
+}
 
 function onKeydown(e) {
     const top = topModal();
@@ -173,7 +170,7 @@ export function createModal({ title, content, description, size = 'md', actions 
                     <h3 class="modal-title">${escapeHtml(title || '')}</h3>
                     ${description ? `<p class="modal-description">${escapeHtml(description)}</p>` : ''}
                 </div>
-                <button type="button" class="modal-x" aria-label="Close">${SVG_X}</button>
+                <button type="button" class="modal-x" aria-label="Close">${SVG_CLOSE(18)}</button>
             </div>
             <div class="modal-body"></div>
             ${actions.length ? '<div class="modal-actions"></div>' : ''}
@@ -213,10 +210,4 @@ export function createModal({ title, content, description, size = 'md', actions 
     document.body.appendChild(modal);
     modal.classList.add('active');
     return { modal, body, close };
-}
-
-export function removeModal(el) {
-    if (!el) return;
-    el.classList.remove('active');
-    setTimeout(() => el.remove(), 160);
 }

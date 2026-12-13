@@ -101,7 +101,11 @@ export function initTooltips(root: ParentNode = document): void {
 
     const observer = new MutationObserver((mutations) => {
         for (const mutation of mutations) {
-            if (mutation.type === 'attributes' && mutation.attributeName === 'title' && mutation.target instanceof Element) {
+            if (
+                mutation.type === 'attributes' &&
+                mutation.attributeName === 'title' &&
+                mutation.target instanceof Element
+            ) {
                 convertNativeTitle(mutation.target);
             } else if (mutation.type === 'childList') {
                 for (const node of mutation.addedNodes) {

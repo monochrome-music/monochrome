@@ -1,4 +1,4 @@
-import { triggerDownload } from './download-utils';
+import { triggerDownload } from './fileDownload.ts';
 
 /**
  * A single entry to be included in a ZIP archive or written directly to a folder.

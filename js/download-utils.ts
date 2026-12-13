@@ -5,47 +5,10 @@ import {
     type ProgressEvent,
     isCustomFormat,
     getCustomFormat,
-    transcodeWithCustomFormat,
+    transcodeToFormat,
     getContainerFormat,
-    transcodeWithContainerFormat,
 } from './ffmpegFormats';
 import { ffmpegInfo, ffmpegNewContainer, ffmpeg } from './ffmpeg';
-
-export function triggerDownload(blob: Blob, filename: string): void {
-    const dl = (
-        window as unknown as { AndroidDownload?: { saveDownload: (b64: string, n: string, m: string) => void } }
-    ).AndroidDownload;
-    if (dl && typeof dl.saveDownload === 'function') {
-        const r = new FileReader();
-        r.onloadend = () => {
-            try {
-                const s = (r.result as string) || '';
-                const c = s.indexOf(',');
-                const b64 = c >= 0 ? s.substring(c + 1) : s;
-                dl.saveDownload(b64, filename, blob.type || 'application/octet-stream');
-            } catch {
-                // Java bridge unavailable/failed; fall back to the standard browser download.
-                downloadBlobViaAnchor(blob, filename);
-            }
-        };
-        r.onerror = () => downloadBlobViaAnchor(blob, filename);
-        r.readAsDataURL(blob);
-        return;
-    }
-
-    downloadBlobViaAnchor(blob, filename);
-}
-
-function downloadBlobViaAnchor(blob: Blob, filename: string): void {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-}
 
 /**
  * Apply post-processing to an audio Blob according to the requested quality.
@@ -58,13 +21,13 @@ function downloadBlobViaAnchor(blob: Blob, filename: string): void {
  * - If a custom lossy format is requested (isCustomFormat(quality)):
  *   - If the source is already lossy, returns the original Blob to avoid quality degradation.
  *   - Otherwise, obtains the custom format via getCustomFormat and transcodes using
- *     transcodeWithCustomFormat(...). Progress events are reported via onProgress.
+ *     transcodeToFormat(...). Progress events are reported via onProgress.
  *   - If encoding fails, onProgress is notified with an error stage and the original error is rethrown.
  * - If a lossless output is requested (quality ends with "LOSSLESS"):
  *   - Retrieves the configured lossless container and its format handler.
  *   - If the source is not lossless, logs a warning and returns the original Blob.
  *   - Otherwise:
- *     - If containerFmt.needsTranscode(blob) is true, transcodes via transcodeWithContainerFormat(...).
+ *     - If containerFmt.needsTranscode(blob) is true, transcodes via transcodeToFormat(...).
  *     - Else if the source is FLAC, calls rebuildFlacWithoutMetadata to strip/rebuild metadata safely.
  *     - Else remuxes into the desired container via ffmpegNewContainer (maps m4a -> mp4 where appropriate).
  *   - Any non-abort errors during lossless container conversion are caught and logged (conversion is best-effort).
@@ -120,14 +83,14 @@ export async function applyAudioPostProcessing(
         const format = getCustomFormat(quality);
         if (format) {
             try {
-                blob = await transcodeWithCustomFormat(blob, format, onProgress, signal);
+                blob = await transcodeToFormat(blob, format, onProgress, signal);
 
                 return blob;
             } catch (encodingError) {
                 if (onProgress) {
                     onProgress({
                         stage: 'error',
-                        message: `Encoding failed: ${(encodingError as Error).message}`,
+                        message: `Encoding Failed: ${(encodingError as Error).message}`,
                     });
                 }
                 throw encodingError;
@@ -171,7 +134,7 @@ export async function applyAudioPostProcessing(
             }
 
             if (await containerFmt?.needsTranscode(blob)) {
-                blob = await transcodeWithContainerFormat(blob, containerFmt, onProgress, signal);
+                blob = await transcodeToFormat(blob, containerFmt, onProgress, signal);
             } else if (extension === 'flac') {
                 blob = await rebuildFlacWithoutMetadata(blob);
             } else {

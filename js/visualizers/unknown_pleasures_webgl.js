@@ -7,6 +7,8 @@
  * - Prepared for future ambient haze effects
  */
 
+import { compileShader } from './shaders.js';
+
 export class UnknownPleasuresWebGL {
     // Propagation speed: controls how fast waves propagate between lines
     // Higher = faster propagation (1.0 = default, 0.5 = slower, 2.0 = faster)
@@ -299,8 +301,8 @@ export class UnknownPleasuresWebGL {
     }
 
     _createProgram(gl, vsSource, fsSource) {
-        const vs = this._compileShader(gl, gl.VERTEX_SHADER, vsSource);
-        const fs = this._compileShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        const vs = compileShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSource);
         if (!vs || !fs) return null;
 
         const program = gl.createProgram();
@@ -316,64 +318,29 @@ export class UnknownPleasuresWebGL {
         return program;
     }
 
-    _compileShader(gl, type, source) {
-        const shader = gl.createShader(type);
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-            console.error('Shader compile error:', gl.getShaderInfoLog(shader));
-            gl.deleteShader(shader);
-            return null;
-        }
-        return shader;
-    }
+    /** Creates a framebuffer that draws into its own texture. */
+    _createRenderTarget(gl, width, height) {
+        const framebuffer = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
 
-    _createFramebuffer(gl, width, height) {
-        // Framebuffer 1: Scene (lines) - FULL RESOLUTION
-        this.framebuffer = gl.createFramebuffer();
-        gl.bindFramebuffer(gl.FRAMEBUFFER, this.framebuffer);
-
-        this.sceneTexture = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, this.sceneTexture);
+        const texture = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+        return [framebuffer, texture];
+    }
 
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.sceneTexture, 0);
-
-        // Blur Resolution (Half size for performance)
+    _createFramebuffer(gl, width, height) {
+        // The scene keeps full resolution. Blurring at half size is enough and much cheaper.
         const blurW = Math.max(1, width >> 1);
         const blurH = Math.max(1, height >> 1);
-
-        // Framebuffer 2: Blur intermediate
-        this.blurFramebuffer = gl.createFramebuffer();
-        gl.bindFramebuffer(gl.FRAMEBUFFER, this.blurFramebuffer);
-
-        this.blurTexture = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, this.blurTexture);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, blurW, blurH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.blurTexture, 0);
-
-        // Framebuffer 3: Blur final
-        this.blurFinalFramebuffer = gl.createFramebuffer();
-        gl.bindFramebuffer(gl.FRAMEBUFFER, this.blurFinalFramebuffer);
-
-        this.blurFinalTexture = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, this.blurFinalTexture);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, blurW, blurH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.blurFinalTexture, 0);
+        [this.framebuffer, this.sceneTexture] = this._createRenderTarget(gl, width, height);
+        [this.blurFramebuffer, this.blurTexture] = this._createRenderTarget(gl, blurW, blurH);
+        [this.blurFinalFramebuffer, this.blurFinalTexture] = this._createRenderTarget(gl, blurW, blurH);
 
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }

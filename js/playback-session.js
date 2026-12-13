@@ -48,11 +48,8 @@ function needsFramedChallenge() {
 function challengeBox() {
     const box = document.createElement('div');
     box.className = 'playback-session-challenge';
-    box.style.cssText =
-        'position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:100000;display:none;' +
-        'padding:12px;border-radius:12px;background:var(--card,#111);border:1px solid var(--border,#333);' +
-        'box-shadow:0 8px 30px rgba(0,0,0,.5);text-align:center;font-size:.85rem;color:var(--foreground,#fff)';
-    box.innerHTML = '<div style="margin-bottom:8px">Quick check before playback</div><div></div>';
+    box.hidden = true;
+    box.innerHTML = '<p>Quick Check Before Playback</p><div></div>';
     document.body.appendChild(box);
     return box;
 }
@@ -61,8 +58,7 @@ async function solveFramedChallenge() {
     const box = challengeBox();
     const frame = document.createElement('iframe');
     frame.src = `${CHALLENGE_ORIGIN}/challenge`;
-    frame.title = 'Playback check';
-    frame.style.cssText = 'display:block;width:300px;height:65px;border:0;background:transparent';
+    frame.title = 'Playback Check';
     box.lastElementChild.appendChild(frame);
     let onMessage;
     let timer;
@@ -73,8 +69,8 @@ async function solveFramedChallenge() {
                 if (e.origin !== CHALLENGE_ORIGIN) return;
                 const d = e.data;
                 if (!d || d.type !== 'monochrome-challenge') return;
-                if (d.state === 'interactive') box.style.display = 'block';
-                else if (d.state === 'idle') box.style.display = 'none';
+                if (d.state === 'interactive') box.hidden = false;
+                else if (d.state === 'idle') box.hidden = true;
                 else if (d.state === 'done' && typeof d.token === 'string') resolve(d.token);
                 else if (d.state === 'error') reject(new Error('challenge error'));
             };
@@ -100,8 +96,8 @@ async function solveChallenge() {
             widgetId = turnstile.render(box.lastElementChild, {
                 sitekey: TURNSTILE_SITE_KEY,
                 appearance: 'interaction-only',
-                'before-interactive-callback': () => (box.style.display = 'block'),
-                'after-interactive-callback': () => (box.style.display = 'none'),
+                'before-interactive-callback': () => (box.hidden = false),
+                'after-interactive-callback': () => (box.hidden = true),
                 callback: (token) => resolve(token),
                 'error-callback': () => reject(new Error('challenge error')),
                 'timeout-callback': () => turnstile.reset(widgetId),

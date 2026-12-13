@@ -2,13 +2,15 @@
 import { lastFMStorage } from './storage.js';
 import { AudioscrobblerClient } from './scrobblers/scrobblerBase.js';
 
+/** Identifies the app to Last.fm. It is visible to every browser and is not a secret. */
+export const LASTFM_API_KEY = '85214f5abbc730e78770f27784b9bdf7';
+
 export class LastFMScrobbler extends AudioscrobblerClient {
     constructor() {
-        const defaultApiKey = '85214f5abbc730e78770f27784b9bdf7';
         const defaultApiSecret = '2c2c37fd86739191860db810dd063292';
         super({
             name: 'Last.fm',
-            apiKey: defaultApiKey,
+            apiKey: LASTFM_API_KEY,
             apiSecret: defaultApiSecret,
             apiUrl: 'https://ws.audioscrobbler.com/2.0/',
             authUrl: 'https://www.last.fm/api/auth/',
@@ -16,7 +18,7 @@ export class LastFMScrobbler extends AudioscrobblerClient {
             settings: lastFMStorage,
             stripFeaturedArtists: false,
         });
-        this.DEFAULT_API_KEY = defaultApiKey;
+        this.DEFAULT_API_KEY = LASTFM_API_KEY;
         this.DEFAULT_API_SECRET = defaultApiSecret;
         this.loadCredentials();
     }

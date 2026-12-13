@@ -2,24 +2,16 @@
 import { modernSettings } from './ModernSettings.js';
 import { qualityBadgeSettings, coverArtSizeSettings, trackDateSettings } from './storage.js';
 
-export const QUALITY = 'LOSSLESS';
-
 export const REPEAT_MODE = {
     OFF: 0,
     ALL: 1,
     ONE: 2,
 };
 
-export const AUDIO_QUALITIES = {
-    LOSSLESS: 'LOSSLESS',
-    HIGH: 'HIGH',
-    LOW: 'LOW',
-};
-
-export const QUALITY_PRIORITY = ['LOSSLESS', 'HIGH', 'LOW'];
+const QUALITY_PRIORITY = ['LOSSLESS', 'HIGH', 'LOW'];
 
 // No source serves Hi-Res or Atmos tiers; legacy tokens (stored settings, catalogue tags) fold into LOSSLESS.
-export const QUALITY_TOKENS = {
+const QUALITY_TOKENS = {
     LOSSLESS: [
         'LOSSLESS',
         'HIFI',
@@ -48,7 +40,7 @@ export const QUALITY_TOKENS = {
     LOW: ['LOW', 'LOW_QUALITY', 'LD', 'SD_LOW'],
 };
 
-export const RATE_LIMIT_ERROR_MESSAGE = 'Too Many Requests. Please wait a moment and try again.';
+export const RATE_LIMIT_ERROR_MESSAGE = 'Too Many Requests. Please Wait a Moment and Try Again.';
 
 export const formatTime = (seconds) => {
     if (isNaN(seconds)) return '0:00';
@@ -89,7 +81,7 @@ export const sanitizeForFilename = (value) => {
  * Sanitizes a single path component (no slashes allowed in the output).
  * Invalid filesystem characters are replaced with underscores.
  */
-export const sanitizeForPathComponent = (value) => {
+const sanitizeForPathComponent = (value) => {
     if (!value) return 'Unknown';
     return value
         .replace(/[\\/:*?"<>|]/g, '_')
@@ -247,7 +239,7 @@ export const getExtensionFromBlob = async (blob) => {
     return 'flac';
 };
 
-export const getExtensionForQuality = (quality) => {
+const getExtensionForQuality = (quality) => {
     switch (quality) {
         case 'LOW':
         case 'HIGH':
@@ -329,7 +321,7 @@ export const createQualityBadgeHTML = (track) => {
     return '';
 };
 
-export const deriveQualityFromTags = (rawTags) => {
+const deriveQualityFromTags = (rawTags) => {
     if (!Array.isArray(rawTags)) return null;
 
     const candidates = [];
@@ -465,7 +457,7 @@ export const debounce = (func, wait) => {
 
 const REPORT_SENSITIVE_KEY = /(authorization|cookie|password|secret|token|jwt|api.?key|decryption|manifest|url)/i;
 
-export function sanitizeErrorReportDetails(value, seen = new WeakSet()) {
+function sanitizeErrorReportDetails(value, seen = new WeakSet()) {
     if (value instanceof Error) {
         return { name: value.name, message: value.message };
     }
@@ -580,7 +572,7 @@ export const getTrackArtistsHTML = (track = {}, { fallback = 'Unknown Artist' } 
     return fallback;
 };
 
-export const formatTemplate = (template, data) =>
+const formatTemplate = (template, data) =>
     replaceTokens(template, {
         discNumber: String(Number(data.discNumber || 1)),
         trackNumber: data.trackNumber ? String(data.trackNumber).padStart(2, '0') : '00',
@@ -596,6 +588,14 @@ export const calculateTotalDuration = (tracks) => {
     if (!Array.isArray(tracks) || tracks.length === 0) return 0;
     return tracks.reduce((total, track) => total + (track.duration || 0), 0);
 };
+
+/**
+ * Formats a count with its noun, for example "1 Track" or "12 Tracks".
+ *
+ * @param {number} count
+ * @param {string} noun Singular noun in Title Case
+ */
+export const formatCount = (count, noun) => `${Number(count).toLocaleString('en-US')} ${noun}${count === 1 ? '' : 's'}`;
 
 export const formatDuration = (seconds) => {
     if (!seconds || isNaN(seconds)) return '0 min';
@@ -714,6 +714,17 @@ export async function getCoverBlob(api, coverId) {
 }
 
 /**
+ * Resolves a catalogue image reference to a URL. Catalogue responses carry full URLs or bare image UUIDs.
+ * Returns null when the reference has no known host, so callers can choose their own fallback.
+ */
+export function resolveImageUrl(reference, size = '320') {
+    if (typeof reference !== 'string') return null;
+    if (/^(?:https?:|blob:|data:|\/|assets\/)/.test(reference)) return reference;
+    if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(reference)) return null;
+    return `https://resources.tidal.com/images/${reference.replaceAll('-', '/')}/${size}x${size}.jpg`;
+}
+
+/**
  * Positions a menu element relative to a point or an anchor rectangle,
  * ensuring it stays within the viewport and becomes scrollable if too tall.
  * @param {HTMLElement} menu - The menu element to position
@@ -771,6 +782,41 @@ export function positionMenu(menu, x, y, anchorRect = null) {
     menu.style.top = `${top}px`;
     menu.style.left = `${left}px`;
     menu.style.visibility = 'visible';
+    enableMenuKeyboard(menu);
+}
+
+/** Moves focus into an open menu and lets arrow keys, Home, End, Enter and Escape drive it. */
+function enableMenuKeyboard(menu) {
+    const getItems = () =>
+        [...menu.querySelectorAll('li:not(.separator), button')].filter((item) => item.offsetParent && !item.disabled);
+    const opener = document.activeElement;
+    menu.setAttribute('role', 'menu');
+    for (const item of getItems()) {
+        item.setAttribute('role', 'menuitem');
+        item.tabIndex = -1;
+    }
+    getItems()[0]?.focus({ preventScroll: true });
+    menu.menuOpener = menu.contains(opener) ? menu.menuOpener : opener;
+
+    if (menu.dataset.keyboardBound) return;
+    menu.dataset.keyboardBound = 'true';
+    menu.addEventListener('keydown', (e) => {
+        const items = getItems();
+        const index = items.indexOf(document.activeElement);
+        const targets = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: items.length - 1 };
+        if (e.key in targets) {
+            items.at(targets[e.key] % items.length)?.focus();
+        } else if (e.key === 'Enter' || e.key === ' ') {
+            document.activeElement.click();
+        } else if (e.key === 'Escape' || e.key === 'Tab') {
+            menu.style.display = 'none';
+            menu.menuOpener?.focus?.();
+        } else {
+            return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+    });
 }
 
 export const getShareUrl = (path) => {
@@ -823,14 +869,6 @@ export function getFullArtistString(track) {
     return knownArtists.join('; ') || null;
 }
 
-export function fetchBlob(url) {
-    return fetch(url).then((d) => d.blob());
-}
-
-export async function fetchBlobURL(url) {
-    return URL.createObjectURL(await fetchBlob(url));
-}
-
 export function getMimeType(data) {
     if (data.length >= 2 && data[0] === 0xff && data[1] === 0xd8) return 'image/jpeg';
     if (data.length >= 8 && data[0] === 0x89 && data[1] === 0x50 && data[2] === 0x4e && data[3] === 0x47)
@@ -867,7 +905,7 @@ export function getTrackCoverId(track) {
  * @param {*} value - The value to convert to a positive integer.
  * @returns {number|null} The parsed positive integer, or null if the value is not a finite positive number.
  */
-export function toPositiveInt(value) {
+function toPositiveInt(value) {
     const parsed = parseInt(value, 10);
     return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
 }
@@ -942,5 +980,3 @@ export function replaceTokens(template, tokens) {
         return key in tokens ? tokens[key] : match;
     });
 }
-
-export { createModal } from './modal.js';

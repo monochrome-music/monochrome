@@ -5,7 +5,6 @@ import {
     normalizeTracksTrack,
     normalizeTracksRelease,
     normalizeTracksArtist,
-    normalizeTracksPlaylist,
     normalizeTracksSearchResults,
     extractTracksSuggestions,
     scoreTrackCandidate,
@@ -252,6 +251,36 @@ describe('tracks-api module', () => {
         let api;
         beforeEach(() => {
             api = new TracksStreamerAPI(TRACKS_API_BASE_URL);
+        });
+
+        it('loads an album once for simultaneous callers and remembers its label', async () => {
+            const release = {
+                releaseId: '304176400418488320',
+                title: 'Emotions',
+                label: 'Test Label',
+                copyrights: [{ text: '2026 Test' }],
+                artists: [{ artistId: '1', name: 'Test Artist' }],
+                tracks: [{ trackId: '2', title: 'One', artists: [{ artistId: '1', name: 'Test Artist' }] }],
+            };
+            api.fetchCatalog = vi.fn(async () => Response.json(release));
+
+            const [first, second] = await Promise.all([
+                api.getAlbum('304176400418488320'),
+                api.getAlbum('304176400418488320'),
+            ]);
+
+            expect(api.fetchCatalog).toHaveBeenCalledOnce();
+            expect(first.album.title).toBe('Emotions');
+            expect(first.album.artist.name).toBe('Test Artist');
+            expect(first.tracks[0].label).toBe('Test Label');
+            expect(second).toBe(first);
+        });
+
+        it('asks again after a failed album request', async () => {
+            api.fetchCatalog = vi.fn(async () => new Response('', { status: 500 }));
+            await expect(api.getAlbum('304176400418488320')).rejects.toThrow('500');
+            await expect(api.getAlbum('304176400418488320')).rejects.toThrow('500');
+            expect(api.fetchCatalog).toHaveBeenCalledTimes(2);
         });
 
         it('generates direct stream URL for any track ID', () => {

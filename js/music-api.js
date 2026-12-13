@@ -454,19 +454,12 @@ export class MusicAPI {
     // Cover/artwork methods
     getCoverUrl(id, size = '320') {
         if (!id) {
-            return '/images/monochrome_logo.svg';
+            return '/images/cover_placeholder.svg';
         }
         if (typeof id === 'string' && /^(?:https?:|blob:|data:|assets\/)/.test(id)) {
             return id;
         }
         return this.catalogAPI.getCoverUrl(this.stripProviderPrefix(id), size);
-    }
-
-    getCoverSrcset(id) {
-        if (typeof id === 'string' && id.startsWith('blob:')) {
-            return '';
-        }
-        return this.catalogAPI.getCoverSrcset(this.stripProviderPrefix(id));
     }
 
     getVideoCoverUrl(imageId, size = '1280') {
@@ -481,14 +474,10 @@ export class MusicAPI {
 
     getArtistPictureUrl(id, size = '320') {
         if (!id) {
-            return '/images/monochrome_logo.svg';
+            return '/images/cover_placeholder.svg';
         }
         if (typeof id === 'string' && /^(?:https?:|blob:|data:|assets\/)/.test(id)) return id;
         return this.catalogAPI.getArtistPictureUrl(this.stripProviderPrefix(id), size);
-    }
-
-    getArtistPictureSrcset(id) {
-        return this.catalogAPI.getArtistPictureSrcset(this.stripProviderPrefix(id));
     }
 
     extractStreamUrlFromManifest(manifest) {
@@ -599,23 +588,8 @@ export class MusicAPI {
         return id == null ? '' : String(id);
     }
 
-    // Tracks returned by search do not include their release's label or
-    // copyright, so resolve those (cached per release) before callers apply
-    // content filters.
-    async enrichTracksWithReleaseInfo(tracks, options = {}) {
-        if (!Array.isArray(tracks) || tracks.length === 0) return tracks;
-
-        const pendingIds = new Set();
-        for (const track of tracks) {
-            // Label alone is not enough: a release can be distributed by a
-            // blocked label while its display label differs.
-            if (!track || track.copyright || track.album?.copyright) continue;
-            const releaseId = this.getTrackReleaseId(track);
-            if (releaseId) pendingIds.add(releaseId);
-        }
-        if (pendingIds.size === 0) return tracks;
-
-        const releaseIds = [...pendingIds];
+    /** Loads label and copyright details for releases, a few at a time. Releases that fail are left out. */
+    async fetchReleaseInfos(releaseIds, options) {
         const infos = new Map();
         const concurrency = Math.max(1, Math.min(options.releaseInfoConcurrency || 4, releaseIds.length));
         let cursor = 0;
@@ -633,6 +607,26 @@ export class MusicAPI {
         };
 
         await Promise.all(Array.from({ length: concurrency }, () => worker()));
+        return infos;
+    }
+
+    // Tracks returned by search do not include their release's label or
+    // copyright, so resolve those (cached per release) before callers apply
+    // content filters.
+    async enrichTracksWithReleaseInfo(tracks, options = {}) {
+        if (!Array.isArray(tracks) || tracks.length === 0) return tracks;
+
+        const pendingIds = new Set();
+        for (const track of tracks) {
+            // Label alone is not enough: a release can be distributed by a
+            // blocked label while its display label differs.
+            if (!track || track.copyright || track.album?.copyright) continue;
+            const releaseId = this.getTrackReleaseId(track);
+            if (releaseId) pendingIds.add(releaseId);
+        }
+        if (pendingIds.size === 0) return tracks;
+
+        const infos = await this.fetchReleaseInfos([...pendingIds], options);
 
         for (const track of tracks) {
             const info = infos.get(this.getTrackReleaseId(track));
@@ -659,24 +653,7 @@ export class MusicAPI {
         }
         if (pendingIds.size === 0) return albums;
 
-        const releaseIds = [...pendingIds];
-        const infos = new Map();
-        const concurrency = Math.max(1, Math.min(options.releaseInfoConcurrency || 4, releaseIds.length));
-        let cursor = 0;
-
-        const worker = async () => {
-            while (cursor < releaseIds.length) {
-                const releaseId = releaseIds[cursor++];
-                try {
-                    const info = await this.tracksStreamerAPI.getReleaseInfo(releaseId, { signal: options.signal });
-                    if (info) infos.set(releaseId, info);
-                } catch (error) {
-                    if (error.name === 'AbortError') throw error;
-                }
-            }
-        };
-
-        await Promise.all(Array.from({ length: concurrency }, () => worker()));
+        const infos = await this.fetchReleaseInfos([...pendingIds], options);
 
         for (const album of albums) {
             const releaseId = String(album.tracksReleaseId || album.releaseId || album.id || '');
@@ -801,5 +778,3 @@ export class MusicAPI {
         return this._settings;
     }
 }
-
-export const musicAPI = new MusicAPI();

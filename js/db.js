@@ -1,3 +1,4 @@
+import { adoptConnection } from './databaseConnection.js';
 import { minifyLibraryItem } from './accounts/syncUtils.js';
 
 // A value IndexedDB can use as a record key for a keyPath store.
@@ -29,19 +30,7 @@ export class MusicDatabase {
             };
 
             request.onsuccess = (event) => {
-                this.db = event.target.result;
-                // If another tab upgrades the schema (versionchange) or the
-                // connection closes, drop our reference so the next open()
-                // re-opens instead of using a closing connection.
-                this.db.onversionchange = () => {
-                    try {
-                        this.db?.close();
-                    } catch {}
-                    this.db = null;
-                };
-                this.db.onclose = () => {
-                    this.db = null;
-                };
+                adoptConnection(this, event.target.result);
                 resolve(this.db);
             };
 
@@ -522,6 +511,19 @@ export class MusicDatabase {
         return results.some((r) => r);
     }
 
+    async _getEditablePlaylist(playlistId) {
+        const playlist = await this.performTransaction('user_playlists', 'readonly', (store) => store.get(playlistId));
+        if (!playlist) throw new Error('Playlist not found');
+        playlist.tracks = playlist.tracks || [];
+        return playlist;
+    }
+
+    /** Stores a playlist whose tracks changed, then syncs it and tells the page. */
+    async _savePlaylistTracks(playlist) {
+        await this.updatePlaylist(playlist);
+        window.dispatchEvent(new CustomEvent('playlist-tracks-changed'));
+    }
+
     _updatePlaylistMetadata(playlist) {
         playlist.numberOfTracks = playlist.tracks ? playlist.tracks.length : 0;
 
@@ -575,27 +577,18 @@ export class MusicDatabase {
     }
 
     async addTrackToPlaylist(playlistId, track) {
-        const playlist = await this.performTransaction('user_playlists', 'readonly', (store) => store.get(playlistId));
-        if (!playlist) throw new Error('Playlist not found');
-        playlist.tracks = playlist.tracks || [];
+        const playlist = await this._getEditablePlaylist(playlistId);
         const trackWithDate = { ...track, addedAt: Date.now() };
         const minifiedTrack = this._minifyItem(track.type || 'track', trackWithDate);
         if (playlist.tracks.some((t) => t.id === track.id)) return;
         playlist.tracks.push(minifiedTrack);
-        playlist.updatedAt = Date.now();
-        this._updatePlaylistMetadata(playlist);
-        await this.performTransaction('user_playlists', 'readwrite', (store) => store.put(playlist));
-
-        this._dispatchPlaylistSync('update', playlist);
-        window.dispatchEvent(new CustomEvent('playlist-tracks-changed'));
+        await this._savePlaylistTracks(playlist);
 
         return playlist;
     }
 
     async addTracksToPlaylist(playlistId, tracks) {
-        const playlist = await this.performTransaction('user_playlists', 'readonly', (store) => store.get(playlistId));
-        if (!playlist) throw new Error('Playlist not found');
-        playlist.tracks = playlist.tracks || [];
+        const playlist = await this._getEditablePlaylist(playlistId);
 
         let addedCount = 0;
         for (const track of tracks) {
@@ -607,32 +600,21 @@ export class MusicDatabase {
         }
 
         if (addedCount > 0) {
-            playlist.updatedAt = Date.now();
-            this._updatePlaylistMetadata(playlist);
-            await this.performTransaction('user_playlists', 'readwrite', (store) => store.put(playlist));
-            this._dispatchPlaylistSync('update', playlist);
-            window.dispatchEvent(new CustomEvent('playlist-tracks-changed'));
+            await this._savePlaylistTracks(playlist);
         }
 
         return playlist;
     }
 
     async removeTrackFromPlaylist(playlistId, trackId, trackType = null) {
-        const playlist = await this.performTransaction('user_playlists', 'readonly', (store) => store.get(playlistId));
-        if (!playlist) throw new Error('Playlist not found');
-        playlist.tracks = playlist.tracks || [];
+        const playlist = await this._getEditablePlaylist(playlistId);
         playlist.tracks = playlist.tracks.filter((t) => {
             if (trackType) {
                 return !(t.id == trackId && (t.type || 'track') === trackType);
             }
             return t.id != trackId;
         });
-        playlist.updatedAt = Date.now();
-        this._updatePlaylistMetadata(playlist);
-        await this.performTransaction('user_playlists', 'readwrite', (store) => store.put(playlist));
-
-        this._dispatchPlaylistSync('update', playlist);
-        window.dispatchEvent(new CustomEvent('playlist-tracks-changed'));
+        await this._savePlaylistTracks(playlist);
 
         return playlist;
     }

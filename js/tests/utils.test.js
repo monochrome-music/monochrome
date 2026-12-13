@@ -397,4 +397,26 @@ describe('utils.js', () => {
             expect(Array.from(waveformGenerator.invertWaveformMaskAlpha(pixels))).toEqual([0, 0, 0, 255, 0, 0, 0, 0]);
         });
     });
+
+    describe('formatCount', () => {
+        test('uses the singular only for exactly one and groups thousands', () => {
+            expect(utils.formatCount(0, 'Track')).toBe('0 Tracks');
+            expect(utils.formatCount(1, 'Track')).toBe('1 Track');
+            expect(utils.formatCount(1234, 'Track')).toBe('1,234 Tracks');
+        });
+    });
+
+    describe('resolveImageUrl', () => {
+        test('expands a bare image UUID into a sized URL', () => {
+            expect(utils.resolveImageUrl('0a1b2c3d-1111-2222-3333-444455556666', '640')).toBe(
+                'https://resources.tidal.com/images/0a1b2c3d/1111/2222/3333/444455556666/640x640.jpg'
+            );
+        });
+
+        test('keeps complete URLs and returns null for references without a host', () => {
+            expect(utils.resolveImageUrl('https://example.com/a.jpg')).toBe('https://example.com/a.jpg');
+            expect(utils.resolveImageUrl('12345')).toBeNull();
+            expect(utils.resolveImageUrl(undefined)).toBeNull();
+        });
+    });
 });

@@ -1,7 +1,7 @@
 import { InvisibleDictionary, baseCodecFrom } from './BaseCodec';
 import { v7 } from 'uuid';
 
-export const InvisibleCodec = baseCodecFrom(InvisibleDictionary);
+const InvisibleCodec = baseCodecFrom(InvisibleDictionary);
 
 export function doTimed<T>(message: string, callback: () => T): T {
     if (import.meta.env.DEV) {

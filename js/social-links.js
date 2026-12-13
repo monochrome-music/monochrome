@@ -145,7 +145,7 @@ const describe = (u) => {
     return path && path !== '/' ? `${host}${path}` : host;
 };
 
-export function groupSocialLinks(links) {
+function groupSocialLinks(links) {
     const groups = new Map();
     const seen = new Set();
     for (const link of links || []) {
@@ -190,7 +190,7 @@ function renderPrimary(g) {
     const items = g.links
         .map((l) => `<a ${linkAttrs(l.url)} class="social-menu-item" role="menuitem">${escapeHtml(l.text)}</a>`)
         .join('');
-    return `<button type="button" class="social-link" data-social-menu="${id}" data-tooltip="${label}" aria-label="${label} (${g.links.length} links)" aria-haspopup="menu" aria-expanded="false">${icon}<span class="social-count">${g.links.length}</span></button>
+    return `<button type="button" class="social-link" data-social-menu="${id}" data-tooltip="${label}" aria-label="${label} (${g.links.length} Links)" aria-haspopup="menu" aria-expanded="false">${icon}<span class="social-count">${g.links.length}</span></button>
         <div class="social-menu" id="${id}" role="menu" popover="manual"><div class="social-menu-title">${label}</div>${items}</div>`;
 }
 
@@ -218,7 +218,7 @@ export function renderSocialLinksHTML(links) {
     let html = primary.map(renderPrimary).join('');
     if (rest.length) {
         const id = `social-menu-${++menuSeq}`;
-        html += `<button type="button" class="social-link social-more" data-social-menu="${id}" data-tooltip="More links" aria-label="More links (${rest.length})" aria-haspopup="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+        html += `<button type="button" class="social-link social-more" data-social-menu="${id}" data-tooltip="More Links" aria-label="More Links (${rest.length})" aria-haspopup="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
             <div class="social-menu social-menu-more" id="${id}" role="menu" popover="manual">${rest.map(renderMoreItem).join('')}</div>`;
     }
     return html;

@@ -165,3 +165,34 @@ describe('LosslessAPI stream resolution (backend source picker)', () => {
         expect(pickStreamMock).toHaveBeenCalledTimes(1);
     });
 });
+
+describe('LosslessAPI missing records', () => {
+    test('asks each server once when none of them has the record', async () => {
+        const fetchMock = vi
+            .spyOn(globalThis, 'fetch')
+            .mockImplementation(async () => new Response('', { status: 404 }));
+        const refreshInstances = vi.fn();
+        const api = new LosslessAPI(
+            { getInstances: vi.fn(async () => ['https://one.test', 'https://two.test']), refreshInstances },
+            {}
+        );
+
+        await expect(api.fetchWithRetry('/album/?id=1')).rejects.toMatchObject({ status: 404 });
+
+        expect(fetchMock.mock.calls.map(([url]) => new URL(url).hostname).sort()).toEqual(['one.test', 'two.test']);
+        expect(refreshInstances).not.toHaveBeenCalled();
+        fetchMock.mockRestore();
+    });
+
+    test('uses the server that has the record when another does not', async () => {
+        const fetchMock = vi
+            .spyOn(globalThis, 'fetch')
+            .mockImplementation(async (url) => new Response('ok', { status: url.includes('two.test') ? 200 : 404 }));
+        const api = new LosslessAPI({ getInstances: vi.fn(async () => ['https://one.test', 'https://two.test']) }, {});
+
+        const response = await api.fetchWithRetry('/album/?id=1');
+
+        expect(response.ok).toBe(true);
+        fetchMock.mockRestore();
+    });
+});

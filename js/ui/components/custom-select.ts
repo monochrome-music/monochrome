@@ -133,7 +133,9 @@ export function enhanceCustomSelect(select: HTMLSelectElement): void {
         }
     }
 
-    const associatedLabel = select.id ? document.querySelector<HTMLLabelElement>(`label[for="${CSS.escape(select.id)}"]`) : null;
+    const associatedLabel = select.id
+        ? document.querySelector<HTMLLabelElement>(`label[for="${CSS.escape(select.id)}"]`)
+        : null;
     if (associatedLabel) {
         associatedLabel.id ||= `${baseId}-label`;
         trigger.setAttribute('aria-labelledby', `${associatedLabel.id} ${trigger.id}`);
@@ -179,7 +181,7 @@ export function enhanceCustomSelect(select: HTMLSelectElement): void {
         activeIndex: -1,
         syncFromSelect: () => {
             const selectedOption = select.selectedOptions[0] || select.options[0];
-            labelEl.textContent = selectedOption?.textContent?.trim() || 'Select option';
+            labelEl.textContent = selectedOption?.textContent?.trim() || 'Select Option';
             trigger.disabled = select.disabled;
             wrapper.classList.toggle('is-disabled', select.disabled);
 
@@ -242,7 +244,9 @@ export function enhanceCustomSelect(select: HTMLSelectElement): void {
     };
 
     const highlightIndex = (nextIndex: number) => {
-        const items = Array.from(listbox.querySelectorAll<HTMLLIElement>('[role="option"]:not([aria-disabled="true"])'));
+        const items = Array.from(
+            listbox.querySelectorAll<HTMLLIElement>('[role="option"]:not([aria-disabled="true"])')
+        );
         if (!items.length) return;
         const clamped = ((nextIndex % items.length) + items.length) % items.length;
         listbox.querySelectorAll('.is-active').forEach((el) => el.classList.remove('is-active'));
@@ -279,7 +283,9 @@ export function enhanceCustomSelect(select: HTMLSelectElement): void {
         trigger.setAttribute('aria-expanded', 'true');
         wrapper.classList.add('is-open');
 
-        const items = Array.from(listbox.querySelectorAll<HTMLLIElement>('[role="option"]:not([aria-disabled="true"])'));
+        const items = Array.from(
+            listbox.querySelectorAll<HTMLLIElement>('[role="option"]:not([aria-disabled="true"])')
+        );
         const selectedIdx = Math.max(
             0,
             items.findIndex((item) => item.getAttribute('aria-selected') === 'true')
@@ -296,7 +302,9 @@ export function enhanceCustomSelect(select: HTMLSelectElement): void {
     });
 
     trigger.addEventListener('keydown', (event) => {
-        const items = Array.from(listbox.querySelectorAll<HTMLLIElement>('[role="option"]:not([aria-disabled="true"])'));
+        const items = Array.from(
+            listbox.querySelectorAll<HTMLLIElement>('[role="option"]:not([aria-disabled="true"])')
+        );
         if (!controller.isOpen) {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
@@ -339,8 +347,7 @@ export function enhanceCustomSelect(select: HTMLSelectElement): void {
     });
 
     listbox.addEventListener('click', (event) => {
-        const target =
-            event.target instanceof Element ? event.target.closest<HTMLLIElement>('[role="option"]') : null;
+        const target = event.target instanceof Element ? event.target.closest<HTMLLIElement>('[role="option"]') : null;
         selectOptionElement(target ?? null);
     });
 
@@ -350,7 +357,9 @@ export function enhanceCustomSelect(select: HTMLSelectElement): void {
                 ? event.target.closest<HTMLLIElement>('[role="option"]:not([aria-disabled="true"])')
                 : null;
         if (!target) return;
-        const items = Array.from(listbox.querySelectorAll<HTMLLIElement>('[role="option"]:not([aria-disabled="true"])'));
+        const items = Array.from(
+            listbox.querySelectorAll<HTMLLIElement>('[role="option"]:not([aria-disabled="true"])')
+        );
         const idx = items.indexOf(target);
         if (idx >= 0) {
             highlightIndex(idx);

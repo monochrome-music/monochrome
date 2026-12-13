@@ -77,50 +77,44 @@ export class WaveformGenerator {
         }
     }
 
-    async loadWaveformPngAsAlphaMask(pngUrl, targetWidth = 1000, targetHeight = 28) {
+    /** Draws a waveform PNG at the requested size. Returns null when there is nothing to draw. */
+    async drawWaveformPng(pngUrl, width, height) {
         if (!pngUrl) return null;
-        let image = null;
-
+        const response = await fetch(pngUrl);
+        if (!response.ok) return null;
+        const image = await this.decodeImage(await response.blob());
         try {
-            const response = await fetch(pngUrl);
-            if (!response.ok) return null;
-            image = await this.decodeImage(await response.blob());
-
             const canvas = document.createElement('canvas');
-            canvas.width = targetWidth;
-            canvas.height = targetHeight;
+            canvas.width = width;
+            canvas.height = height;
             const context = canvas.getContext('2d');
+            context?.drawImage(image, 0, 0, width, height);
+            return context;
+        } finally {
+            if (typeof image.close === 'function') image.close();
+        }
+    }
+
+    async loadWaveformPngAsAlphaMask(pngUrl, targetWidth = 1000, targetHeight = 28) {
+        try {
+            const context = await this.drawWaveformPng(pngUrl, targetWidth, targetHeight);
             if (!context) return null;
 
-            context.drawImage(image, 0, 0, targetWidth, targetHeight);
             const imageData = context.getImageData(0, 0, targetWidth, targetHeight);
             this.invertWaveformMaskAlpha(imageData.data);
             context.putImageData(imageData, 0, 0);
-            return this.createMaskImageUrl(canvas);
+            return this.createMaskImageUrl(context.canvas);
         } catch (error) {
             console.warn('Unable to convert SoundCloud waveform mask:', error);
             return null;
-        } finally {
-            if (typeof image?.close === 'function') image.close();
         }
     }
 
     async loadWaveformPngSamples(pngUrl, targetWidth = 500, targetHeight = 140) {
-        if (!pngUrl) return null;
-        let image = null;
-
         try {
-            const response = await fetch(pngUrl);
-            if (!response.ok) return null;
-            image = await this.decodeImage(await response.blob());
-
-            const canvas = document.createElement('canvas');
-            canvas.width = targetWidth;
-            canvas.height = targetHeight;
-            const context = canvas.getContext('2d');
+            const context = await this.drawWaveformPng(pngUrl, targetWidth, targetHeight);
             if (!context) return null;
 
-            context.drawImage(image, 0, 0, targetWidth, targetHeight);
             const pixels = context.getImageData(0, 0, targetWidth, targetHeight).data;
             const samples = new Array(targetWidth).fill(0);
             for (let x = 0; x < targetWidth; x++) {
@@ -134,8 +128,6 @@ export class WaveformGenerator {
         } catch (error) {
             console.warn('Unable to extract SoundCloud waveform samples:', error);
             return null;
-        } finally {
-            if (typeof image?.close === 'function') image.close();
         }
     }
 

@@ -1,7 +1,10 @@
 // js/settings/graphicEqualizer.js
+import { downloadTextFile } from '../fileDownload.ts';
+import { showNotification } from '../notifications.js';
 import { equalizerSettings } from '../storage.js';
-import { audioContextManager, getPresetsForBandCount } from '../audio-context.js';
-import { showConfirmDialog, showPromptDialog, showToast } from '../ui/components/index.js';
+import { audioContextManager } from '../audio-context.js';
+import { getPresetsForBandCount } from '../equalizerPresets.js';
+import { showConfirmDialog, showPromptDialog } from '../ui/components/index.js';
 
 export function initializeGraphicEqualizerSettings() {
     // ========================================
@@ -33,12 +36,6 @@ export function initializeGraphicEqualizerSettings() {
     let GEQ_FREQUENCIES = generateGeqFrequencies(geqBandCount, geqFreqRange.min, geqFreqRange.max);
     let GEQ_LABELS = GEQ_FREQUENCIES.map(formatGeqFreq);
 
-    const geqBandsContainer = document.getElementById('graphic-eq-bands');
-    const geqPreampSlider = document.getElementById('graphic-eq-preamp-slider');
-    const geqPreampValue = document.getElementById('graphic-eq-preamp-value');
-    const geqPresetSelect = document.getElementById('graphic-eq-preset-select');
-    const geqResetBtn = document.getElementById('graphic-eq-reset-btn');
-
     const legacyGeqBandsContainer = document.getElementById('legacy-graphic-eq-bands');
     const legacyGeqPreampSlider = document.getElementById('legacy-graphic-eq-preamp-slider');
     const legacyGeqPreampValue = document.getElementById('legacy-graphic-eq-preamp-value');
@@ -49,24 +46,30 @@ export function initializeGraphicEqualizerSettings() {
     const geqFreqMinInput = document.getElementById('legacy-geq-freq-min');
     const geqFreqMaxInput = document.getElementById('legacy-geq-freq-max');
 
-    const geqPreampSliders = [geqPreampSlider, legacyGeqPreampSlider].filter(Boolean);
-    const geqPreampValues = [geqPreampValue, legacyGeqPreampValue].filter(Boolean);
-    const geqPresetSelects = [geqPresetSelect, legacyGeqPresetSelect].filter(Boolean);
+    const geqPreampSliders = [legacyGeqPreampSlider].filter(Boolean);
+    const geqPreampValues = [legacyGeqPreampValue].filter(Boolean);
+    const geqPresetSelects = [legacyGeqPresetSelect].filter(Boolean);
 
     let geqGains = equalizerSettings.getGraphicEqGains(geqBandCount) || new Array(geqBandCount).fill(0);
     let geqPreamp = equalizerSettings.getGraphicEqPreamp() || 0;
     const geqRange = equalizerSettings.getRange();
 
-    // Sync all slider UIs across both containers
+    // Reflect the stored gains in the sliders
     const geqSyncAllSliders = () => {
         geqGains.forEach((g, i) => {
-            ['geq', 'legacy-geq'].forEach((prefix) => {
-                const sl = document.getElementById(`${prefix}-slider-${i}`);
-                const vl = document.getElementById(`${prefix}-value-${i}`);
-                if (sl) sl.value = g;
-                if (vl) vl.textContent = `${g > 0 ? '+' : ''}${g.toFixed(1)}`;
-            });
+            const slider = document.getElementById(`legacy-geq-slider-${i}`);
+            const value = document.getElementById(`legacy-geq-value-${i}`);
+            if (slider) slider.value = g;
+            if (value) value.textContent = `${g > 0 ? '+' : ''}${g.toFixed(1)}`;
         });
+    };
+
+    const applyGeqPreamp = (preamp) => {
+        geqPreamp = preamp;
+        equalizerSettings.setGraphicEqPreamp(geqPreamp);
+        audioContextManager.setGraphicEqPreamp(geqPreamp);
+        geqPreampSliders.forEach((s) => (s.value = geqPreamp));
+        geqPreampValues.forEach((v) => (v.textContent = `${geqPreamp.toFixed(1)} dB`));
     };
 
     // Build vertical slider bands into a container
@@ -116,7 +119,6 @@ export function initializeGraphicEqualizerSettings() {
         });
     };
 
-    buildGeqBands(geqBandsContainer, 'geq');
     buildGeqBands(legacyGeqBandsContainer, 'legacy-geq');
 
     // Wire up preamp sliders
@@ -154,7 +156,7 @@ export function initializeGraphicEqualizerSettings() {
     });
 
     // Wire up reset buttons
-    [geqResetBtn, legacyGeqResetBtn].filter(Boolean).forEach((btn) => {
+    [legacyGeqResetBtn].filter(Boolean).forEach((btn) => {
         btn.addEventListener('click', () => {
             geqGains = new Array(geqBandCount).fill(0);
             equalizerSettings.setGraphicEqGains(geqGains);
@@ -168,7 +170,6 @@ export function initializeGraphicEqualizerSettings() {
     const rebuildGeq = () => {
         GEQ_FREQUENCIES = generateGeqFrequencies(geqBandCount, geqFreqRange.min, geqFreqRange.max);
         GEQ_LABELS = GEQ_FREQUENCIES.map(formatGeqFreq);
-        buildGeqBands(geqBandsContainer, 'geq');
         buildGeqBands(legacyGeqBandsContainer, 'legacy-geq');
         geqSyncAllSliders();
     };
@@ -239,13 +240,7 @@ export function initializeGraphicEqualizerSettings() {
                         : Math.SQRT2.toFixed(2);
                 lines.push(`Filter ${i + 1}: ON PK Fc ${freq} Hz Gain ${geqGains[i].toFixed(1)} dB Q ${q}`);
             });
-            const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'legacy-eq.txt';
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 0);
+            downloadTextFile(lines.join('\n'), 'legacy-eq.txt');
         });
     }
 
@@ -253,13 +248,7 @@ export function initializeGraphicEqualizerSettings() {
         legacyGeqExportCsvBtn.addEventListener('click', () => {
             const pairs = GEQ_FREQUENCIES.map((freq, i) => `${freq} ${geqGains[i].toFixed(1)}`).join('; ');
             const lines = [`Preamp: ${geqPreamp.toFixed(1)} dB`, `GraphicEQ: ${pairs}`];
-            const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'legacy-eq-apo.txt';
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 0);
+            downloadTextFile(lines.join('\n'), 'legacy-eq-apo.txt');
         });
     }
 
@@ -337,11 +326,7 @@ export function initializeGraphicEqualizerSettings() {
                     audioContextManager.setGraphicEqAllGains(geqGains);
                     geqSyncAllSliders();
                     if (hasPreamp) {
-                        geqPreamp = Math.max(-20, Math.min(20, preamp));
-                        equalizerSettings.setGraphicEqPreamp(geqPreamp);
-                        audioContextManager.setGraphicEqPreamp(geqPreamp);
-                        geqPreampSliders.forEach((s) => (s.value = geqPreamp));
-                        geqPreampValues.forEach((v) => (v.textContent = `${geqPreamp.toFixed(1)} dB`));
+                        applyGeqPreamp(Math.max(-20, Math.min(20, preamp)));
                     }
                     geqPresetSelects.forEach((s) => {
                         s.value = '';
@@ -385,7 +370,7 @@ export function initializeGraphicEqualizerSettings() {
             localStorage.setItem(LEGACY_GEQ_CUSTOM_PRESETS_KEY, JSON.stringify(presets));
         } catch (e) {
             console.error('[Legacy GEQ] Failed to save presets:', e);
-            showToast('Failed to save preset. Storage may be full.', 'error');
+            showNotification('The Preset Could Not Be Saved. Delete One You Do Not Use and Try Again.', 'error');
         }
     };
 
@@ -456,11 +441,7 @@ export function initializeGraphicEqualizerSettings() {
                 audioContextManager.setGraphicEqAllGains(geqGains);
                 geqSyncAllSliders();
                 if (customPresets[key].preamp !== undefined) {
-                    geqPreamp = customPresets[key].preamp;
-                    equalizerSettings.setGraphicEqPreamp(geqPreamp);
-                    audioContextManager.setGraphicEqPreamp(geqPreamp);
-                    geqPreampSliders.forEach((s) => (s.value = geqPreamp));
-                    geqPreampValues.forEach((v) => (v.textContent = `${geqPreamp.toFixed(1)} dB`));
+                    applyGeqPreamp(customPresets[key].preamp);
                 }
                 geqPresetSelects.forEach((s) => {
                     if (s !== select) s.value = key;
@@ -475,9 +456,9 @@ export function initializeGraphicEqualizerSettings() {
     if (legacyGeqSavePresetBtn) {
         legacyGeqSavePresetBtn.addEventListener('click', async () => {
             const name = await showPromptDialog({
-                title: 'Save EQ preset',
-                label: 'Preset name',
-                placeholder: 'My EQ preset',
+                title: 'Save EQ Preset',
+                label: 'Preset Name',
+                placeholder: 'My EQ Preset',
                 confirmLabel: 'Save',
             });
             if (!name || !name.trim()) return;
@@ -504,8 +485,8 @@ export function initializeGraphicEqualizerSettings() {
             const presetName = presets[selected]?.name || selected;
             if (
                 !(await showConfirmDialog({
-                    title: 'Delete preset',
-                    message: `Delete preset "${presetName}"?`,
+                    title: 'Delete Preset',
+                    message: `Delete Preset “${presetName}”?`,
                     confirmLabel: 'Delete',
                     isDanger: true,
                 }))
@@ -519,5 +500,4 @@ export function initializeGraphicEqualizerSettings() {
             updateDeleteBtnVisibility();
         });
     }
-
 }

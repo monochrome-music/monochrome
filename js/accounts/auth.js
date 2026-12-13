@@ -1,6 +1,6 @@
 // js/accounts/auth.js
+import { showNotification } from '../notifications.js';
 import { AUTH_BASE_URL, authClient } from './config.js';
-import { showToast } from '../ui/components/index.js';
 
 const LEGACY_AUTH_TOKEN_KEY = 'monochrome-auth-token';
 const NATIVE_OAUTH_HANDLED_URLS_KEY = 'monochrome-native-oauth-handled-urls';
@@ -177,7 +177,7 @@ async function getSessionFromBearerToken() {
         clearAuthToken();
         return null;
     }
-    if (!response.ok) throw new Error(`Session check failed: ${response.status}`);
+    if (!response.ok) throw new Error(`Session Check Failed: ${response.status}`);
     return response.json();
 }
 
@@ -192,7 +192,7 @@ async function getCurrentSession() {
     return getSessionFromBearerToken();
 }
 
-export class AuthManager {
+class AuthManager {
     constructor() {
         this.user = null;
         this.authListeners = [];
@@ -216,7 +216,7 @@ export class AuthManager {
         const nativeOAuthError = getNativeOAuthError(params);
         if (nativeOAuthError) {
             console.error('Native OAuth failed:', nativeOAuthError);
-            showToast(`Sign in failed: ${nativeOAuthError}`, 'error');
+            showNotification(`Sign In Failed: ${nativeOAuthError}`, 'error');
             return true;
         }
 
@@ -315,7 +315,7 @@ export class AuthManager {
                 if (!res.ok || data?.error || data?.message) {
                     throw new Error(getErrorMessage(data, `OAuth URL fetch failed (${res.status})`));
                 }
-                throw new Error(`Unexpected response from auth server: ${JSON.stringify(data)}`);
+                throw new Error(`Unexpected Response From Auth Server: ${JSON.stringify(data)}`);
             }
 
             await authClient.signIn.social({
@@ -325,7 +325,7 @@ export class AuthManager {
             });
         } catch (error) {
             console.error('Login failed:', error);
-            showToast(`Sign in failed: ${error.message}`, 'error');
+            showNotification(`Sign In Failed: ${error.message}`, 'error');
         }
     }
 
@@ -339,19 +339,23 @@ export class AuthManager {
         return this._signInSocial('discord');
     }
 
+    _completeSignIn(data) {
+        storeAuthToken(data?.token);
+        this.user = normalizeUser(data.user);
+        this.updateUI(this.user);
+        this.authListeners.forEach((listener) => listener(this.user));
+        return this.user;
+    }
+
     async signInWithEmail(email, password) {
         try {
             const { data, error } = await authClient.signIn.email({ email, password });
             if (error) throw new Error(error.message);
 
-            storeAuthToken(data?.token);
-            this.user = normalizeUser(data.user);
-            this.updateUI(this.user);
-            this.authListeners.forEach((listener) => listener(this.user));
-            return this.user;
+            return this._completeSignIn(data);
         } catch (error) {
             console.error('Email Login failed:', error);
-            showToast(`Sign in failed: ${error.message}`, 'error');
+            showNotification(`Sign In Failed: ${error.message}`, 'error');
             throw error;
         }
     }
@@ -365,14 +369,10 @@ export class AuthManager {
             });
             if (error) throw new Error(error.message);
 
-            storeAuthToken(data?.token);
-            this.user = normalizeUser(data.user);
-            this.updateUI(this.user);
-            this.authListeners.forEach((listener) => listener(this.user));
-            return this.user;
+            return this._completeSignIn(data);
         } catch (error) {
             console.error('Sign Up failed:', error);
-            showToast(`Sign up failed: ${error.message}`, 'error');
+            showNotification(`Sign Up Failed: ${error.message}`, 'error');
             throw error;
         }
     }
@@ -384,17 +384,17 @@ export class AuthManager {
                 redirectTo: window.location.origin + '/reset-password',
             });
             if (error) throw new Error(error.message);
-            showToast(`Password reset email sent to ${email}`, 'success');
+            showNotification(`Password Reset Email Sent to ${email}`, 'success');
         } catch (error) {
             console.error('Password reset failed:', error);
-            showToast(`Failed to send reset email: ${error.message}`, 'error');
+            showNotification(`The Reset Email Could Not Be Sent. ${error.message}`, 'error');
             throw error;
         }
     }
 
     async resetPassword(token, password, confirmPassword) {
         if (password !== confirmPassword) {
-            throw new Error('Passwords do not match');
+            throw new Error('The Passwords Do Not Match. Enter the Same Password Twice.');
         }
         try {
             const { error } = await authClient.resetPassword({ newPassword: password, token });
@@ -425,78 +425,35 @@ export class AuthManager {
     }
 
     updateUI(user) {
-        const connectBtn = document.getElementById('auth-connect-btn');
-        const clearDataBtn = document.getElementById('auth-clear-cloud-btn');
-        const statusText = document.getElementById('auth-status');
-        const emailContainer = document.getElementById('email-auth-container');
-        const emailToggleBtn = document.getElementById('toggle-email-auth-btn');
-        const githubBtn = document.getElementById('auth-github-btn');
-        const discordBtn = document.getElementById('auth-discord-btn');
+        const options = document.getElementById('auth-buttons-container');
+        if (!options) return;
 
-        if (!connectBtn) return;
+        // Behind the sign-in gate nobody reaches this page signed out
+        const isSignedIn = !!user || !!window.__AUTH_GATE__;
+        options.hidden = isSignedIn;
+        document.getElementById('account-signed-in').hidden = !isSignedIn;
+        document.getElementById('account-privacy').hidden = isSignedIn;
+        document.getElementById('auth-status').textContent = user
+            ? `Signed In as ${user.email}`
+            : isSignedIn
+              ? 'Signed In'
+              : 'Sign In to Sync Your Library Across Devices.';
 
-        if (window.__AUTH_GATE__) {
-            connectBtn.textContent = 'Sign Out';
-            connectBtn.classList.add('danger');
-            connectBtn.onclick = () => this.signOut();
-            if (clearDataBtn) clearDataBtn.style.display = 'none';
-            if (emailContainer) emailContainer.style.display = 'none';
-            if (emailToggleBtn) emailToggleBtn.style.display = 'none';
-            if (githubBtn) githubBtn.style.display = 'none';
-            if (discordBtn) discordBtn.style.display = 'none';
-            if (statusText) statusText.textContent = user ? `Signed in as ${user.email}` : 'Signed in';
+        const clearCloudBtn = document.getElementById('auth-clear-cloud-btn');
+        if (clearCloudBtn) clearCloudBtn.closest('.setting-item').hidden = !user;
 
-            const accountPage = document.getElementById('page-account');
-            if (accountPage) {
-                const title = accountPage.querySelector('.section-title');
-                if (title) title.textContent = 'Account';
-                accountPage.querySelectorAll('.account-content > p, .account-content > div').forEach((el) => {
-                    if (el.id !== 'auth-status' && el.id !== 'auth-buttons-container') {
-                        el.style.display = 'none';
-                    }
-                });
-            }
-
-            const customDbBtn = document.getElementById('custom-db-btn');
-            if (customDbBtn) {
-                const pbFromEnv = !!window.__POCKETBASE_URL__;
-                if (pbFromEnv) {
-                    const settingItem = customDbBtn.closest('.setting-item');
-                    if (settingItem) settingItem.style.display = 'none';
-                }
-            }
-
-            return;
+        // The server already chose the database
+        const customDbBtn = document.getElementById('custom-db-btn');
+        if (customDbBtn) {
+            customDbBtn.closest('.setting-item').hidden = !!window.__AUTH_GATE__ && !!window.__POCKETBASE_URL__;
         }
 
-        if (user) {
-            connectBtn.textContent = 'Sign Out';
-            connectBtn.classList.add('danger');
-            connectBtn.onclick = () => this.signOut();
-
-            if (clearDataBtn) clearDataBtn.style.display = 'block';
-            if (emailContainer) emailContainer.style.display = 'none';
-            if (emailToggleBtn) emailToggleBtn.style.display = 'none';
-            if (githubBtn) githubBtn.style.display = 'none';
-            if (discordBtn) discordBtn.style.display = 'none';
-            if (statusText) statusText.textContent = `Signed in as ${user.email}`;
-        } else {
-            connectBtn.textContent = 'Connect with Google';
-            connectBtn.classList.remove('danger');
-            connectBtn.onclick = () => this.signInWithGoogle();
-
-            if (clearDataBtn) clearDataBtn.style.display = 'none';
-            if (emailToggleBtn) emailToggleBtn.style.display = 'inline-block';
-            if (githubBtn) {
-                githubBtn.style.display = 'inline-block';
-                githubBtn.onclick = () => this.signInWithGitHub();
-            }
-            if (discordBtn) {
-                discordBtn.style.display = 'inline-block';
-                discordBtn.onclick = () => this.signInWithDiscord();
-            }
-            if (statusText) statusText.textContent = 'Sync your library across devices';
-        }
+        if (options.dataset.bound) return;
+        options.dataset.bound = 'true';
+        document.getElementById('auth-connect-btn').addEventListener('click', () => this.signInWithGoogle());
+        document.getElementById('auth-github-btn').addEventListener('click', () => this.signInWithGitHub());
+        document.getElementById('auth-discord-btn').addEventListener('click', () => this.signInWithDiscord());
+        document.getElementById('auth-sign-out-btn').addEventListener('click', () => this.signOut());
     }
 }
 

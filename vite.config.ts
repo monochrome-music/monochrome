@@ -7,6 +7,7 @@ import svgUse from './vite-plugin-svg-use.js';
 import uploadPlugin from './vite-plugin-upload.js';
 import { playwright } from '@vitest/browser-playwright';
 import { execSync } from 'child_process';
+import { readFileSync } from 'fs';
 
 const DEV_API_PREFIX = '/__api';
 const DEV_API_TARGET = 'https://api.monochrome.st';
@@ -37,13 +38,16 @@ function getGitCommitHash() {
 
 export default defineConfig(({ mode }) => {
     const commitHash = getGitCommitHash();
+    const { version } = JSON.parse(readFileSync(path.resolve(__dirname, 'package.json'), 'utf8')) as {
+        version: string;
+    };
     const isDev = mode === 'development';
 
     return {
         root: path.resolve(__dirname),
         test: {
             // https://vitest.dev/guide/browser/
-            exclude: ['**/node_modules/**', '**/dist/**', 'tests/**'],
+            include: ['js/**/*.test.{js,ts}'],
             browser: {
                 enabled: true,
                 provider: playwright({
@@ -58,6 +62,7 @@ export default defineConfig(({ mode }) => {
         base: './',
         define: {
             __COMMIT_HASH__: JSON.stringify(commitHash),
+            __APP_VERSION__: JSON.stringify(version),
             __VITEST__: !!process.env.VITEST,
             'process.env.CI': JSON.stringify(process.env.CI ?? ''),
         },
@@ -131,75 +136,75 @@ export default defineConfig(({ mode }) => {
             svgUse(),
             !process.env.VITEST &&
                 VitePWA({
-                registerType: 'prompt',
-                devOptions: {
-                    enabled: true,
-                    type: 'classic',
-                    disableRuntimeConfig: true,
-                    suppressWarnings: true,
-                },
-                workbox: {
-                    skipWaiting: true,
-                    clientsClaim: true,
-                    globPatterns: ['index.html', 'manifest.json'],
-                    importScripts: ['media-readahead.js'],
-                    cleanupOutdatedCaches: true,
-                    maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3 MiB limit
-                    // Define runtime caching strategies
-                    runtimeCaching: [
-                        {
-                            urlPattern: ({ request }) =>
-                                request.destination === 'script' || request.destination === 'worker',
-                            handler: isDev ? 'NetworkFirst' : 'CacheFirst',
-                            options: {
-                                cacheName: 'scripts',
-                                expiration: {
-                                    maxEntries: 200,
-                                    maxAgeSeconds: 60 * 24 * 60 * 60,
+                    registerType: 'prompt',
+                    devOptions: {
+                        enabled: true,
+                        type: 'classic',
+                        disableRuntimeConfig: true,
+                        suppressWarnings: true,
+                    },
+                    workbox: {
+                        skipWaiting: true,
+                        clientsClaim: true,
+                        globPatterns: ['index.html', 'manifest.json'],
+                        importScripts: ['media-readahead.js'],
+                        cleanupOutdatedCaches: true,
+                        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3 MiB limit
+                        // Define runtime caching strategies
+                        runtimeCaching: [
+                            {
+                                urlPattern: ({ request }) =>
+                                    request.destination === 'script' || request.destination === 'worker',
+                                handler: isDev ? 'NetworkFirst' : 'CacheFirst',
+                                options: {
+                                    cacheName: 'scripts',
+                                    expiration: {
+                                        maxEntries: 200,
+                                        maxAgeSeconds: 60 * 24 * 60 * 60,
+                                    },
                                 },
                             },
-                        },
-                        {
-                            urlPattern: ({ request }) =>
-                                request.destination === 'style' || request.destination === 'font',
-                            handler: 'CacheFirst',
-                            options: {
-                                cacheName: 'static-resources',
-                                expiration: {
-                                    maxEntries: 60,
-                                    maxAgeSeconds: 60 * 24 * 60 * 60,
+                            {
+                                urlPattern: ({ request }) =>
+                                    request.destination === 'style' || request.destination === 'font',
+                                handler: 'CacheFirst',
+                                options: {
+                                    cacheName: 'static-resources',
+                                    expiration: {
+                                        maxEntries: 60,
+                                        maxAgeSeconds: 60 * 24 * 60 * 60,
+                                    },
                                 },
                             },
-                        },
-                        {
-                            urlPattern: ({ request }) => request.destination === 'image',
-                            handler: 'StaleWhileRevalidate',
-                            options: {
-                                cacheName: 'images',
-                                expiration: {
-                                    maxEntries: 500,
-                                    maxAgeSeconds: 30 * 24 * 60 * 60, // 30 Days
+                            {
+                                urlPattern: ({ request }) => request.destination === 'image',
+                                handler: 'StaleWhileRevalidate',
+                                options: {
+                                    cacheName: 'images',
+                                    expiration: {
+                                        maxEntries: 500,
+                                        maxAgeSeconds: 30 * 24 * 60 * 60, // 30 Days
+                                    },
                                 },
                             },
-                        },
-                        {
-                            urlPattern: ({ request }) =>
-                                request.destination === 'audio' || request.destination === 'video',
-                            handler: 'CacheFirst',
-                            options: {
-                                cacheName: 'media',
-                                expiration: {
-                                    maxEntries: 50,
-                                    maxAgeSeconds: 60 * 24 * 60 * 60, // 60 Days
+                            {
+                                urlPattern: ({ request }) =>
+                                    request.destination === 'audio' || request.destination === 'video',
+                                handler: 'CacheFirst',
+                                options: {
+                                    cacheName: 'media',
+                                    expiration: {
+                                        maxEntries: 50,
+                                        maxAgeSeconds: 60 * 24 * 60 * 60, // 60 Days
+                                    },
+                                    rangeRequests: true, // Support scrubbing
                                 },
-                                rangeRequests: true, // Support scrubbing
                             },
-                        },
-                    ],
-                },
-                includeAssets: ['discord.html'],
-                manifest: false, // Use existing public/manifest.json
-            }),
+                        ],
+                    },
+                    includeAssets: ['discord.html'],
+                    manifest: false, // Use existing public/manifest.json
+                }),
         ],
     };
 });

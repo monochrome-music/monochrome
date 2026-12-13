@@ -12,7 +12,9 @@ import { createPlaceholder, decodeHtml } from '../utils.js';
 
 describe('Security hardening helpers', () => {
     it('parses relaxed Python container literals without executing code', () => {
-        const parsed = parseRelaxedContainerLiteral("{'id': 'p1', 'active': True, 'deleted': False, 'extra': None, 'items': [1, 2]}");
+        const parsed = parseRelaxedContainerLiteral(
+            "{'id': 'p1', 'active': True, 'deleted': False, 'extra': None, 'items': [1, 2]}"
+        );
         expect(parsed).toEqual({
             id: 'p1',
             active: true,
@@ -23,7 +25,7 @@ describe('Security hardening helpers', () => {
     });
 
     it('rejects arbitrary JS expressions and prototype pollution keys', () => {
-        expect(parseRelaxedContainerLiteral("[(function(){ window.__pwned = true })()]")).toBeUndefined();
+        expect(parseRelaxedContainerLiteral('[(function(){ window.__pwned = true })()]')).toBeUndefined();
         expect(parseRelaxedContainerLiteral("{'a': alert(1)}")).toBeUndefined();
         const protoObj = parseRelaxedContainerLiteral("{'__proto__': {'polluted': true}, 'safe': 'ok'}");
         expect(protoObj).toEqual({ safe: 'ok' });
@@ -118,7 +120,7 @@ describe('Listening party chat XSS prevention', () => {
         expect(imgs[0].getAttribute('src')).toBe('https://cdn.example.com/pic.png');
         expect(imgs[0].getAttribute('onclick')).toBeNull();
 
-        const links = Array.from(container.querySelectorAll('a.chat-link'));
+        const links = Array.from(container.querySelectorAll('a[href]'));
         expect(links.length).toBeGreaterThan(0);
         for (const link of links) {
             expect(link.getAttribute('rel')).toBe('noopener noreferrer');

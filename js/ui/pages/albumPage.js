@@ -1,0 +1,264 @@
+import { TRACKLIST_HEADER_HTML } from '../trackRows.js';
+import { contentBlockingSettings, recentActivityManager } from '../../storage.js';
+import {
+    escapeHtml,
+    hasExplicitContent,
+    formatCount,
+    formatDuration,
+    calculateTotalDuration,
+    createQualityBadgeHTML,
+    getTrackArtistsHTML,
+    getTrackArtists,
+} from '../../utils.js';
+import { playTracks } from '../../collectionActions.js';
+
+/** Album, mix, and single track pages. */
+export const albumPage = {
+    async renderAlbumPage(albumId, provider = null) {
+        await this.showPage('album');
+
+        const imageEl = document.getElementById('album-detail-image');
+        const titleEl = document.getElementById('album-detail-title');
+        const metaEl = document.getElementById('album-detail-meta');
+        const artistEl = document.getElementById('album-detail-producer');
+        const tracklistContainer = document.getElementById('album-detail-tracklist');
+        const relatedSections = ['more-albums', 'eps', 'similar-artists', 'similar-albums'].map((name) =>
+            document.getElementById(`album-section-${name}`)
+        );
+
+        this.showDetailSkeleton(imageEl, titleEl, [artistEl, metaEl]);
+        relatedSections.forEach((section) => {
+            section.style.display = 'none';
+        });
+        tracklistContainer.innerHTML = `${TRACKLIST_HEADER_HTML}${this.createSkeletonTracks(10)}`;
+
+        try {
+            const { album, tracks } = await this.api.getAlbum(albumId, provider);
+            this.currentAlbumId = albumId;
+
+            if (
+                contentBlockingSettings.shouldHideAlbum(album) ||
+                (tracks.length > 0 && tracks.every((track) => contentBlockingSettings.shouldHideTrack(track)))
+            ) {
+                await this.renderUnavailablePage();
+                return;
+            }
+
+            await this.setDetailCover(imageEl, this.api.getCoverUrl(album.cover), album.videoCoverUrl);
+            if (album.cover) await this.extractAndApplyColor(this.api.getCoverUrl(album.cover, '80'));
+
+            document.getElementById('album-detail-type').textContent =
+                album.type === 'EP' ? 'EP' : album.type === 'SINGLE' ? 'Single' : 'Album';
+            titleEl.innerHTML = `${escapeHtml(album.title)} ${hasExplicitContent(album) ? this.createExplicitBadge() : ''}`;
+            artistEl.innerHTML = `<a href="/artist/${album.artist.id}">${escapeHtml(album.artist.name)}</a>`;
+
+            const releaseDate = new Date(album.releaseDate || NaN);
+            metaEl.textContent = [
+                Number.isNaN(releaseDate.getTime())
+                    ? ''
+                    : releaseDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+                formatCount(tracks.length, 'Track'),
+                formatDuration(calculateTotalDuration(tracks)),
+                tracks.find((track) => track.copyright)?.copyright,
+            ]
+                .filter(Boolean)
+                .join(' • ');
+
+            tracks.sort((a, b) => {
+                const discA = a.volumeNumber ?? a.discNumber ?? 1;
+                const discB = b.volumeNumber ?? b.discNumber ?? 1;
+                return discA - discB || a.trackNumber - b.trackNumber;
+            });
+            tracklistContainer.innerHTML = TRACKLIST_HEADER_HTML;
+            await this.renderListWithTracks(tracklistContainer, tracks, false, true);
+
+            recentActivityManager.addAlbum(album);
+            await this.setHeaderLike('like-album-btn', 'album', album);
+            this.setHeaderMenu('album-menu-btn', 'album', album);
+            document.title = `${album.title} - ${album.artist.name}`;
+
+            const renderSection = (name, items, type, title) => {
+                if (!items?.length || this.currentAlbumId !== albumId) return;
+                if (title) document.getElementById(`album-title-${name}`).textContent = title;
+                this.renderCards(document.getElementById(`album-detail-${name}`), items, type);
+                document.getElementById(`album-section-${name}`).style.display = '';
+            };
+            const otherReleases = (items) =>
+                (items || [])
+                    .filter((item) => item.id != album.id)
+                    .filter((item, index, all) => index === all.findIndex((other) => other.title === item.title))
+                    .slice(0, 12);
+
+            const warn = (error) => console.warn('Failed to load related releases:', error);
+            void this.api
+                .getArtist(album.artist.id)
+                .then((artist) => {
+                    renderSection(
+                        'more-albums',
+                        otherReleases(artist.albums),
+                        'album',
+                        `More Albums From ${album.artist.name}`
+                    );
+                    renderSection(
+                        'eps',
+                        otherReleases(artist.eps),
+                        'album',
+                        `EPs and Singles From ${album.artist.name}`
+                    );
+                })
+                .catch(warn);
+            void this.api
+                .getSimilarArtists(album.artist.id)
+                .then((similar) =>
+                    renderSection('similar-artists', contentBlockingSettings.filterArtists(similar || []), 'artist')
+                )
+                .catch(warn);
+            void this.api
+                .getSimilarAlbums(albumId)
+                .then((similar) =>
+                    renderSection('similar-albums', contentBlockingSettings.filterAlbums(similar || []), 'album')
+                )
+                .catch(warn);
+        } catch (error) {
+            if (await this.openMovedItem('album', albumId)) return;
+            this.showDetailError('Album', error, titleEl, [artistEl, metaEl], tracklistContainer);
+        }
+    },
+
+    async renderMixPage(mixId, provider = null) {
+        await this.showPage('mix');
+
+        const imageEl = document.getElementById('mix-detail-image');
+        const titleEl = document.getElementById('mix-detail-title');
+        const metaEl = document.getElementById('mix-detail-meta');
+        const descEl = document.getElementById('mix-detail-description');
+        const tracklistContainer = document.getElementById('mix-detail-tracklist');
+
+        this.showDetailSkeleton(imageEl, titleEl, [metaEl, descEl]);
+        tracklistContainer.innerHTML = `${TRACKLIST_HEADER_HTML}${this.createSkeletonTracks(10, true)}`;
+
+        try {
+            const { mix, tracks } = await this.api.getMix(mixId, provider);
+            this.currentMixId = mixId;
+
+            const firstTrack = tracks[0];
+            const firstCover = firstTrack?.album?.cover;
+            await this.setDetailCover(
+                imageEl,
+                mix.cover || (firstCover ? this.api.getCoverUrl(firstCover) : '/images/cover_placeholder.svg'),
+                mix.cover ? null : firstTrack?.videoUrl || firstTrack?.videoCoverUrl || firstTrack?.album?.videoCoverUrl
+            );
+            await this.extractAndApplyColor(mix.cover || (firstCover && this.api.getCoverUrl(firstCover, '160')));
+
+            titleEl.textContent = mix.title || 'Mix';
+            metaEl.textContent = `${formatCount(tracks.length, 'Track')} • ${formatDuration(calculateTotalDuration(tracks))}`;
+            descEl.textContent = mix.subTitle || '';
+
+            tracklistContainer.innerHTML = TRACKLIST_HEADER_HTML;
+            await this.renderListWithTracks(tracklistContainer, tracks, true, true);
+
+            document.getElementById('play-mix-btn').onclick = () => void playTracks(tracks);
+            recentActivityManager.addMix(mix);
+            await this.setHeaderLike('like-mix-btn', 'mix', mix);
+            document.title = `${mix.title || 'Mix'} - Monochrome`;
+        } catch (error) {
+            this.showDetailError('Mix', error, titleEl, [metaEl, descEl], tracklistContainer);
+        }
+    },
+
+    async renderTrackPage(trackId, provider = null) {
+        await this.showPage('track');
+
+        const imageEl = document.getElementById('track-detail-image');
+        const titleEl = document.getElementById('track-detail-title');
+        const metaEl = document.getElementById('track-detail-meta');
+        const albumSection = document.getElementById('track-album-section');
+        const albumTracksContainer = document.getElementById('track-detail-album-tracks');
+        const similarSection = document.getElementById('track-similar-section');
+        const similarTracksContainer = document.getElementById('track-detail-similar-tracks');
+
+        this.showDetailSkeleton(imageEl, titleEl, [metaEl]);
+        albumSection.style.display = 'none';
+        similarSection.style.display = 'none';
+
+        try {
+            const track = await this.api.getTrackMetadata(trackId);
+            this.currentTrackPageId = track.id;
+
+            if (contentBlockingSettings.shouldHideTrack(track)) {
+                await this.renderUnavailablePage();
+                return;
+            }
+
+            const videoCoverUrl = track.videoUrl || track.videoCoverUrl || track.album?.videoCoverUrl || null;
+
+            if (!videoCoverUrl && track.type === 'video') {
+                this.api
+                    .getVideoStreamUrl(track.id)
+                    .then(async (url) => {
+                        if (url) {
+                            track.videoUrl = url;
+                            await this.renderTrackPage(trackId, provider);
+                        }
+                    })
+                    .catch(() => {});
+            }
+
+            await this.setDetailCover(
+                imageEl,
+                this.api.getCoverUrl(track.image || track.cover || track.album?.cover),
+                videoCoverUrl
+            );
+            if (track.album?.cover) await this.extractAndApplyColor(this.api.getCoverUrl(track.album.cover, '80'));
+
+            const explicitBadge = hasExplicitContent(track) ? this.createExplicitBadge() : '';
+            titleEl.innerHTML = `${escapeHtml(track.title)} ${explicitBadge} ${createQualityBadgeHTML(track)}`;
+            const releaseYear = new Date(track.album?.releaseDate || NaN).getFullYear();
+            metaEl.innerHTML = [
+                getTrackArtistsHTML(track),
+                track.album ? `<a href="/album/${track.album.id}">${escapeHtml(track.album.title)}</a>` : '',
+                releaseYear || '',
+            ]
+                .filter(Boolean)
+                .join(' • ');
+
+            document.getElementById('play-track-btn').onclick = () => void playTracks([track]);
+            await this.setHeaderLike('like-track-btn', 'track', track);
+
+            const albumRequest = track.album?.id ? this.api.getAlbum(track.album.id) : Promise.resolve({ tracks: [] });
+            const recommendationRequest = track.isLocal
+                ? Promise.resolve([])
+                : this.api.getRecommendedTracksForPlaylist([track], 12);
+            const [albumResult, recommendationResult] = await Promise.allSettled([albumRequest, recommendationRequest]);
+
+            if (this.currentPage !== 'track' || this.currentTrackPageId !== track.id) return;
+
+            const albumTracks = albumResult.status === 'fulfilled' ? albumResult.value?.tracks || [] : [];
+            if (albumResult.status === 'rejected') {
+                console.warn('Failed to load more tracks from album:', albumResult.reason);
+            } else if (albumTracks.length > 0) {
+                albumSection.style.display = '';
+                await this.renderListWithTracks(albumTracksContainer, albumTracks, false);
+            }
+
+            if (recommendationResult.status === 'rejected') {
+                console.warn('Failed to load similar tracks:', recommendationResult.reason);
+            } else {
+                const excludedIds = new Set([track.id, ...albumTracks.map((albumTrack) => albumTrack.id)].map(String));
+                const recommendations = contentBlockingSettings
+                    .filterTracks(recommendationResult.value || [])
+                    .filter((recommendedTrack) => !excludedIds.has(String(recommendedTrack.id)))
+                    .slice(0, 10);
+                if (recommendations.length > 0) {
+                    similarSection.style.display = '';
+                    await this.renderListWithTracks(similarTracksContainer, recommendations, true);
+                }
+            }
+
+            document.title = `${track.title} - ${getTrackArtists(track)}`;
+        } catch (error) {
+            albumSection.style.display = '';
+            this.showDetailError('Song', error, titleEl, [metaEl], albumTracksContainer);
+        }
+    },
+};

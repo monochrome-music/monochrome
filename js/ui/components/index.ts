@@ -3,7 +3,7 @@ import { initTooltips } from './tooltip.ts';
 import { initCustomColorInputs } from './color-picker.ts';
 import { initDisclosures } from './disclosure.ts';
 
-export { showAlertDialog, showConfirmDialog, showPromptDialog, showToast } from './dialogs.ts';
+export { showAlertDialog, showConfirmDialog, showPromptDialog } from './dialogs.ts';
 export { enhanceCustomSelect, initCustomSelects } from './custom-select.ts';
 export { initTooltips } from './tooltip.ts';
 export { enhanceCustomColorInput, initCustomColorInputs } from './color-picker.ts';

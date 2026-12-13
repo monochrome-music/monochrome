@@ -1,10 +1,10 @@
 // js/settings/appearanceAndLayout.js
+import { showNotification } from '../notifications.js';
 import {
     themeManager,
     nowPlayingSettings,
     fullscreenCoverClickSettings,
     lyricsSettings,
-    backgroundSettings,
     disableBlurEffectsSettings,
     dynamicColorSettings,
     cardSettings,
@@ -20,8 +20,9 @@ import {
     fullscreenCoverNoRoundSettings,
 } from '../storage.js';
 import { modernSettings } from '../ModernSettings.js';
-import { showConfirmDialog, showToast } from '../ui/components/index.js';
+import { showConfirmDialog } from '../ui/components/index.js';
 import { escapeHtml } from '../utils.js';
+import { SVG_ARROW_DOWN, SVG_ARROW_UP } from '../icons.ts';
 
 async function getButterchurnPresets(...args) {
     const butterchurnModule = await import('../visualizers/butterchurn.js');
@@ -59,74 +60,32 @@ export async function initializeAppearanceAndLayoutSettings({ player, ui }) {
         });
     });
 
-    const communityThemeContainer = document.getElementById('applied-community-theme-container');
-    const communityThemeBtn = document.getElementById('applied-community-theme-btn');
-    const communityThemeDetails = document.getElementById('community-theme-details-panel');
+    const communityThemeStatus = document.getElementById('community-theme-status');
     const communityThemeUnapplyBtn = document.getElementById('ct-unapply-btn');
-    const appliedThemeName = document.getElementById('applied-theme-name');
-    const ctDetailsTitle = document.getElementById('ct-details-title');
-    const ctDetailsAuthor = document.getElementById('ct-details-author');
 
     function updateCommunityThemeUI() {
-        const metadataStr = localStorage.getItem('community-theme');
-        if (metadataStr) {
-            try {
-                const metadata = JSON.parse(metadataStr);
-                if (communityThemeContainer) communityThemeContainer.style.display = 'block';
-                if (appliedThemeName) appliedThemeName.textContent = metadata.name;
-                if (ctDetailsTitle) ctDetailsTitle.textContent = metadata.name;
-                if (ctDetailsAuthor) ctDetailsAuthor.textContent = `by ${metadata.author}`;
-            } catch {
-                if (communityThemeContainer) communityThemeContainer.style.display = 'none';
-            }
-        } else {
-            if (communityThemeContainer) communityThemeContainer.style.display = 'none';
-            if (communityThemeDetails) communityThemeDetails.style.display = 'none';
+        let theme = null;
+        try {
+            theme = JSON.parse(localStorage.getItem('community-theme'));
+        } catch {
+            // Unreadable metadata means no community theme is applied
         }
+        communityThemeUnapplyBtn.hidden = !theme;
+        communityThemeStatus.textContent = theme
+            ? `Using ${theme.name} by ${theme.author}`
+            : 'Browse Themes Made by the Community';
     }
 
     updateCommunityThemeUI();
     window.addEventListener('theme-changed', updateCommunityThemeUI);
 
-    if (communityThemeBtn) {
-        communityThemeBtn.addEventListener('click', () => {
-            const isVisible = communityThemeDetails.style.display === 'block';
-            communityThemeDetails.style.display = isVisible ? 'none' : 'block';
-        });
-    }
-
-    if (communityThemeUnapplyBtn) {
-        communityThemeUnapplyBtn.addEventListener('click', async () => {
-            if (
-                await showConfirmDialog({
-                    title: 'Unapply community theme',
-                    message: 'Remove the currently applied community theme and revert to system default?',
-                    confirmLabel: 'Unapply',
-                    isDanger: true,
-                })
-            ) {
-                localStorage.removeItem('custom_theme_css');
-                localStorage.removeItem('community-theme');
-                const styleEl = document.getElementById('custom-theme-style');
-                if (styleEl) styleEl.remove();
-                themeManager.setTheme('system');
-
-                const themePicker = document.getElementById('theme-picker');
-                if (themePicker) {
-                    themePicker.querySelectorAll('.theme-option').forEach((opt) => {
-                        opt.classList.remove('active');
-                        opt.setAttribute('aria-pressed', 'false');
-                    });
-                    const systemOpt = themePicker.querySelector('[data-theme="system"]');
-                    if (systemOpt) {
-                        systemOpt.classList.add('active');
-                        systemOpt.setAttribute('aria-pressed', 'true');
-                    }
-                }
-                document.getElementById('custom-theme-editor').classList.remove('show');
-            }
-        });
-    }
+    communityThemeUnapplyBtn.addEventListener('click', () => {
+        localStorage.removeItem('custom_theme_css');
+        localStorage.removeItem('community-theme');
+        document.getElementById('custom-theme-style')?.remove();
+        themePicker.querySelector('[data-theme="system"]').click();
+        updateCommunityThemeUI();
+    });
 
     function renderCustomThemeEditor() {
         const grid = document.getElementById('theme-color-grid');
@@ -144,8 +103,8 @@ export async function initializeAppearanceAndLayoutSettings({ player, ui }) {
             .map(
                 ([key, value]) => `
             <div class="theme-color-input">
-                <label>${key}</label>
-                <input type="color" data-color="${key}" value="${value}">
+                <label for="theme-color-${key}">${key.charAt(0).toUpperCase()}${key.slice(1)}</label>
+                <input type="color" id="theme-color-${key}" data-color="${key}" value="${value}">
             </div>
         `
             )
@@ -163,7 +122,6 @@ export async function initializeAppearanceAndLayoutSettings({ player, ui }) {
     document.getElementById('reset-custom-theme')?.addEventListener('click', () => {
         renderCustomThemeEditor();
     });
-
 
     // Now Playing Mode
     const nowPlayingMode = document.getElementById('now-playing-mode');
@@ -243,15 +201,6 @@ export async function initializeAppearanceAndLayoutSettings({ player, ui }) {
         romajiLyricsToggle.checked = localStorage.getItem('lyricsRomajiMode') === 'true';
         romajiLyricsToggle.addEventListener('change', (e) => {
             localStorage.setItem('lyricsRomajiMode', e.target.checked ? 'true' : 'false');
-        });
-    }
-
-    // Album Background Toggle
-    const albumBackgroundToggle = document.getElementById('album-background-toggle');
-    if (albumBackgroundToggle) {
-        albumBackgroundToggle.checked = backgroundSettings.isEnabled();
-        albumBackgroundToggle.addEventListener('change', (e) => {
-            backgroundSettings.setEnabled(e.target.checked);
         });
     }
 
@@ -572,7 +521,6 @@ export async function initializeAppearanceAndLayoutSettings({ player, ui }) {
         });
     }
 
-
     // Visualizer Mode Select
     const visualizerModeSelect = document.getElementById('visualizer-mode-select');
     if (visualizerModeSelect) {
@@ -659,51 +607,7 @@ export async function initializeAppearanceAndLayoutSettings({ player, ui }) {
         });
     }
 
-    // Sidebar Section Toggles
-    const sidebarShowHomeToggle = document.getElementById('sidebar-show-home-toggle');
-    if (sidebarShowHomeToggle) {
-        sidebarShowHomeToggle.checked = sidebarSectionSettings.shouldShowHome();
-        sidebarShowHomeToggle.addEventListener('change', (e) => {
-            sidebarSectionSettings.setShowHome(e.target.checked);
-            sidebarSectionSettings.applySidebarVisibility();
-        });
-    }
-
-    const sidebarShowLibraryToggle = document.getElementById('sidebar-show-library-toggle');
-    if (sidebarShowLibraryToggle) {
-        sidebarShowLibraryToggle.checked = sidebarSectionSettings.shouldShowLibrary();
-        sidebarShowLibraryToggle.addEventListener('change', (e) => {
-            sidebarSectionSettings.setShowLibrary(e.target.checked);
-            sidebarSectionSettings.applySidebarVisibility();
-        });
-    }
-
-    const sidebarShowRecentToggle = document.getElementById('sidebar-show-recent-toggle');
-    if (sidebarShowRecentToggle) {
-        sidebarShowRecentToggle.checked = sidebarSectionSettings.shouldShowRecent();
-        sidebarShowRecentToggle.addEventListener('change', (e) => {
-            sidebarSectionSettings.setShowRecent(e.target.checked);
-            sidebarSectionSettings.applySidebarVisibility();
-        });
-    }
-
-    const sidebarShowUnreleasedToggle = document.getElementById('sidebar-show-unreleased-toggle');
-    if (sidebarShowUnreleasedToggle) {
-        sidebarShowUnreleasedToggle.checked = sidebarSectionSettings.shouldShowUnreleased();
-        sidebarShowUnreleasedToggle.addEventListener('change', (e) => {
-            sidebarSectionSettings.setShowUnreleased(e.target.checked);
-            sidebarSectionSettings.applySidebarVisibility();
-        });
-    }
-
-    const sidebarShowDonateToggle = document.getElementById('sidebar-show-donate-toggle');
-    if (sidebarShowDonateToggle) {
-        sidebarShowDonateToggle.checked = sidebarSectionSettings.shouldShowDonate();
-        sidebarShowDonateToggle.addEventListener('change', (e) => {
-            sidebarSectionSettings.setShowDonate(e.target.checked);
-            sidebarSectionSettings.applySidebarVisibility();
-        });
-    }
+    initializeSidebarSettings();
 
     const donationPromptToggle = document.getElementById('donation-prompts-toggle');
     if (donationPromptToggle) {
@@ -716,163 +620,57 @@ export async function initializeAppearanceAndLayoutSettings({ player, ui }) {
         });
     }
 
-    const sidebarShowSettingsToggle = document.getElementById('sidebar-show-settings-toggle');
-    if (sidebarShowSettingsToggle) {
-        sidebarShowSettingsToggle.checked = true;
-        sidebarShowSettingsToggle.disabled = true;
-        sidebarSectionSettings.setShowSettings(true);
-    }
-
-    const sidebarShowAboutToggle = document.getElementById('sidebar-show-about-bottom-toggle');
-    if (sidebarShowAboutToggle) {
-        sidebarShowAboutToggle.checked = sidebarSectionSettings.shouldShowAbout();
-        sidebarShowAboutToggle.addEventListener('change', (e) => {
-            sidebarSectionSettings.setShowAbout(e.target.checked);
-            sidebarSectionSettings.applySidebarVisibility();
-        });
-    }
-
-    const sidebarShowDiscordToggle = document.getElementById('sidebar-show-discordbtn-toggle');
-    if (sidebarShowDiscordToggle) {
-        sidebarShowDiscordToggle.checked = sidebarSectionSettings.shouldShowDiscord();
-        sidebarShowDiscordToggle.addEventListener('change', (e) => {
-            sidebarSectionSettings.setShowDiscord(e.target.checked);
-            sidebarSectionSettings.applySidebarVisibility();
-        });
-    }
-
-    const sidebarShowPartyToggle = document.getElementById('sidebar-show-party-toggle');
-    if (sidebarShowPartyToggle) {
-        sidebarShowPartyToggle.checked = sidebarSectionSettings.shouldShowParty();
-        sidebarShowPartyToggle.addEventListener('change', (e) => {
-            sidebarSectionSettings.setShowParty(e.target.checked);
-            sidebarSectionSettings.applySidebarVisibility();
-        });
-    }
-
-    const sidebarShowGithubToggle = document.getElementById('sidebar-show-githubbtn-toggle');
-    if (sidebarShowGithubToggle) {
-        sidebarShowGithubToggle.checked = sidebarSectionSettings.shouldShowGithub();
-        sidebarShowGithubToggle.addEventListener('change', (e) => {
-            sidebarSectionSettings.setShowGithub(e.target.checked);
-            sidebarSectionSettings.applySidebarVisibility();
-        });
-    }
-
-    // Apply sidebar visibility on initialization
-    sidebarSectionSettings.applySidebarVisibility();
-
-    const sidebarSettingsGroup = sidebarShowHomeToggle?.closest('.settings-group');
-    if (sidebarSettingsGroup) {
-        const toggleIdFromSidebarId = (sidebarId) =>
-            sidebarId ? sidebarId.replace('sidebar-nav-', 'sidebar-show-') + '-toggle' : '';
-
-        const sidebarOrderConfig = sidebarSectionSettings.DEFAULT_ORDER.map((sidebarId) => ({
-            sidebarId,
-            toggleId: toggleIdFromSidebarId(sidebarId),
-        }));
-
-        sidebarOrderConfig.forEach(({ toggleId, sidebarId }) => {
-            const toggle = document.getElementById(toggleId);
-            const item = toggle?.closest('.setting-item');
-            if (!item) return;
-            item.dataset.sidebarId = sidebarId;
-            item.classList.add('sidebar-setting-item');
-            item.draggable = true;
-        });
-
-        const mainContainer = sidebarSettingsGroup.querySelector('.sidebar-settings-main');
-        const bottomContainer = sidebarSettingsGroup.querySelector('.sidebar-settings-bottom');
-
-        const getSidebarItems = () => [
-            ...(mainContainer?.querySelectorAll('.sidebar-setting-item[data-sidebar-id]') ?? []),
-            ...(bottomContainer?.querySelectorAll('.sidebar-setting-item[data-sidebar-id]') ?? []),
-        ];
-
-        const applySidebarSettingsOrder = () => {
-            const order = sidebarSectionSettings.getOrder();
-            const bottomIds = sidebarSectionSettings.getBottomNavIds();
-            const mainOrder = order.filter((id) => !bottomIds.includes(id));
-            const bottomOrder = order.filter((id) => bottomIds.includes(id));
-            const allItems = getSidebarItems();
-            const itemMap = new Map(allItems.map((item) => [item.dataset.sidebarId, item]));
-
-            mainOrder.forEach((id) => {
-                const item = itemMap.get(id);
-                if (item && mainContainer) mainContainer.appendChild(item);
-            });
-            bottomOrder.forEach((id) => {
-                const item = itemMap.get(id);
-                if (item && bottomContainer) bottomContainer.appendChild(item);
-            });
-        };
-
-        applySidebarSettingsOrder();
-
-        let draggedItem = null;
-
-        const saveSidebarOrder = () => {
-            const order = getSidebarItems().map((item) => item.dataset.sidebarId);
-            sidebarSectionSettings.setOrder(order);
-            sidebarSectionSettings.applySidebarVisibility();
-        };
-
-        const handleDragStart = (e) => {
-            const item = e.target.closest('.sidebar-setting-item');
-            if (!item) return;
-            draggedItem = item;
-            draggedItem.classList.add('dragging');
-            if (e.dataTransfer) {
-                e.dataTransfer.effectAllowed = 'move';
-                e.dataTransfer.setData('text/plain', item.dataset.sidebarId || '');
-            }
-        };
-
-        const handleDragEnd = () => {
-            if (!draggedItem) return;
-            draggedItem.classList.remove('dragging');
-            draggedItem = null;
-            saveSidebarOrder();
-        };
-
-        const getDragAfterElement = (elements, y) => {
-            const draggableElements = elements.filter((el) => el !== draggedItem);
-            return draggableElements.reduce(
-                (closest, child) => {
-                    const box = child.getBoundingClientRect();
-                    const offset = y - box.top - box.height / 2;
-                    if (offset < 0 && offset > closest.offset) {
-                        return { offset, element: child };
-                    }
-                    return closest;
-                },
-                { offset: Number.NEGATIVE_INFINITY }
-            ).element;
-        };
-
-        const handleDragOver = (e) => {
-            e.preventDefault();
-            if (!draggedItem) return;
-            const container = draggedItem.parentElement;
-            if (container !== mainContainer && container !== bottomContainer) return;
-            const sectionItems = Array.from(container.querySelectorAll('.sidebar-setting-item[data-sidebar-id]'));
-            const afterElement = getDragAfterElement(sectionItems, e.clientY);
-            if (afterElement === draggedItem) return;
-            if (afterElement) {
-                container.insertBefore(draggedItem, afterElement);
-            } else {
-                container.appendChild(draggedItem);
-            }
-        };
-
-        sidebarSettingsGroup.addEventListener('dragstart', handleDragStart);
-        sidebarSettingsGroup.addEventListener('dragend', handleDragEnd);
-        sidebarSettingsGroup.addEventListener('dragover', handleDragOver);
-        sidebarSettingsGroup.addEventListener('drop', (e) => e.preventDefault());
-    }
-
-
     initializeFontSettings();
+}
+
+function initializeSidebarSettings() {
+    const container = document.getElementById('sidebar-order-settings-group');
+    const list = document.createElement('div');
+    container.append(list);
+
+    const render = () => {
+        const sections = sidebarSectionSettings.getSections();
+        list.innerHTML = sections
+            .map((section, index) => {
+                const isFirst = sections[index - 1]?.group !== section.group;
+                const isLast = sections[index + 1]?.group !== section.group;
+                return `
+                <div class="setting-item" data-section-id="${section.id}">
+                    <div class="info"><span class="label">${section.label}</span></div>
+                    <div class="setting-control">
+                        <button type="button" class="btn-icon" data-offset="-1" aria-label="Move ${section.label} Up" data-tooltip="Move Up" ${isFirst ? 'disabled' : ''}>${SVG_ARROW_UP(18)}</button>
+                        <button type="button" class="btn-icon" data-offset="1" aria-label="Move ${section.label} Down" data-tooltip="Move Down" ${isLast ? 'disabled' : ''}>${SVG_ARROW_DOWN(18)}</button>
+                        <label class="toggle-switch">
+                            <input type="checkbox" aria-label="Show ${section.label} in Sidebar" ${sidebarSectionSettings.isVisible(section) ? 'checked' : ''} ${section.key ? '' : 'disabled'}>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>`;
+            })
+            .join('');
+    };
+
+    list.addEventListener('click', (e) => {
+        const button = e.target.closest('[data-offset]');
+        if (!button) return;
+        const { sectionId } = button.closest('[data-section-id]').dataset;
+        if (!sidebarSectionSettings.move(sectionId, Number(button.dataset.offset))) return;
+        sidebarSectionSettings.apply();
+        render();
+        const row = list.querySelector(`[data-section-id="${sectionId}"]`);
+        const sameButton = row.querySelector(`[data-offset="${button.dataset.offset}"]`);
+        (sameButton.disabled ? row.querySelector('[data-offset]:not(:disabled)') : sameButton)?.focus();
+    });
+
+    list.addEventListener('change', (e) => {
+        const { sectionId } = e.target.closest('[data-section-id]').dataset;
+        const section = sidebarSectionSettings.SECTIONS.find(({ id }) => id === sectionId);
+        sidebarSectionSettings.setVisible(section, e.target.checked);
+        sidebarSectionSettings.apply();
+    });
+
+    render();
+    sidebarSectionSettings.apply();
 }
 
 function initializeFontSettings() {
@@ -904,8 +702,9 @@ function initializeFontSettings() {
     }
 
     // Initialize UI state
-    fontTypeSelect.value = config.type;
-    showFontSection(config.type);
+    const activeType = config.type === 'uploaded' ? 'upload' : config.type;
+    fontTypeSelect.value = activeType;
+    showFontSection(activeType);
 
     if (config.type === 'preset') {
         fontPresetSelect.value = config.family;
@@ -971,6 +770,7 @@ function initializeFontSettings() {
     });
 
     // File upload
+    document.getElementById('font-upload-btn').addEventListener('click', () => fontUploadInput.click());
     fontUploadInput.addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (!file) return;
@@ -982,7 +782,7 @@ function initializeFontSettings() {
             fontUploadInput.value = '';
         } catch (err) {
             console.error('Failed to upload font:', err);
-            showToast('Failed to upload font', 'error');
+            showNotification('The Font Could Not Be Added. Use a WOFF, WOFF2, TTF, or OTF File.', 'error');
         }
     });
 
@@ -998,15 +798,15 @@ function initializeFontSettings() {
             item.innerHTML = `
                 <span class="font-name">${escapeHtml(String(font.name || ''))}</span>
                 <div class="font-actions">
-                    <button class="btn-icon" data-id="${safeId}" data-action="use">Use</button>
-                    <button class="btn-icon btn-delete" data-id="${safeId}" data-action="delete">Delete</button>
+                    <button type="button" class="btn-text" data-id="${safeId}" data-action="use">Use</button>
+                    <button type="button" class="btn-text danger" data-id="${safeId}" data-action="delete">Delete</button>
                 </div>
             `;
             uploadedFontsList.appendChild(item);
         });
 
         // Add event listeners for buttons
-        uploadedFontsList.querySelectorAll('.btn-icon').forEach((btn) => {
+        uploadedFontsList.querySelectorAll('[data-action]').forEach((btn) => {
             btn.addEventListener('click', async (e) => {
                 const fontId = e.target.dataset.id;
                 const action = e.target.dataset.action;
@@ -1018,13 +818,19 @@ function initializeFontSettings() {
                 } else if (action === 'delete') {
                     if (
                         await showConfirmDialog({
-                            title: 'Delete font',
-                            message: 'Remove this uploaded font?',
-                            confirmLabel: 'Delete',
+                            title: 'Delete Font',
+                            message: 'The App Returns to the Default Font If This One Is in Use.',
+                            confirmLabel: 'Delete Font',
                             isDanger: true,
                         })
                     ) {
                         fontSettings.deleteUploadedFont(fontId);
+                        if (fontSettings.getConfig().fontId === fontId) {
+                            fontSettings.loadPresetFont('Inter');
+                            fontTypeSelect.value = 'preset';
+                            fontPresetSelect.value = 'Inter';
+                            showFontSection('preset');
+                        }
                         renderUploadedFontsList();
                     }
                 }

@@ -25,38 +25,6 @@ export interface PromptDialogOptions {
     validate?: (value: string) => string | null;
 }
 
-let toastTimer: ReturnType<typeof setTimeout> | null = null;
-
-/**
- * Displays a non-blocking status toast for transient feedback.
- */
-export function showToast(message: string, variant: 'info' | 'success' | 'error' = 'info'): void {
-    let region = document.getElementById('mono-toast-region');
-    if (!region) {
-        region = document.createElement('div');
-        region.id = 'mono-toast-region';
-        region.className = 'mono-toast-region';
-        region.setAttribute('aria-live', 'polite');
-        region.setAttribute('aria-atomic', 'true');
-        document.body.appendChild(region);
-    }
-
-    region.textContent = '';
-    const toast = document.createElement('div');
-    toast.className = `mono-toast mono-toast--${variant}`;
-    toast.setAttribute('role', 'status');
-    toast.textContent = message;
-    region.appendChild(toast);
-
-    if (toastTimer) {
-        clearTimeout(toastTimer);
-    }
-    toastTimer = setTimeout(() => {
-        toast.classList.add('is-leaving');
-        setTimeout(() => toast.remove(), 180);
-    }, 3200);
-}
-
 /**
  * Opens an accessible custom alert modal replacing browser alert().
  */
@@ -103,7 +71,7 @@ export function showAlertDialog({
  * Opens an accessible custom confirmation modal replacing browser confirm().
  */
 export function showConfirmDialog({
-    title = 'Confirm action',
+    title = 'Confirm Action',
     message,
     confirmLabel = 'Confirm',
     cancelLabel = 'Cancel',
@@ -170,7 +138,7 @@ export function showPromptDialog({
 }: PromptDialogOptions): Promise<string | null> {
     return new Promise((resolve) => {
         const form = document.createElement('form');
-        form.className = 'mono-prompt-form';
+        form.className = 'form-field';
         form.noValidate = true;
 
         if (message) {
@@ -184,14 +152,13 @@ export function showPromptDialog({
         const errorId = `${fieldId}-error`;
 
         const labelEl = document.createElement('label');
-        labelEl.className = 'modal-label';
         labelEl.setAttribute('for', fieldId);
         labelEl.textContent = label;
 
         const input = document.createElement('input');
         input.type = 'text';
         input.id = fieldId;
-        input.className = 'modal-input';
+        input.className = 'text-input';
         input.placeholder = placeholder;
         input.value = defaultValue;
         input.setAttribute('autofocus', '');
@@ -199,7 +166,7 @@ export function showPromptDialog({
 
         const errorEl = document.createElement('p');
         errorEl.id = errorId;
-        errorEl.className = 'mono-field-error';
+        errorEl.className = 'form-message text-danger';
         errorEl.setAttribute('role', 'status');
         errorEl.hidden = true;
 

@@ -10,7 +10,6 @@ import {
     monoAudioSettings,
     exponentialVolumeSettings,
     audioEffectsSettings,
-    musicProviderSettings,
     binauralDspSettings,
 } from '../storage.js';
 import { audioContextManager } from '../audio-context.js';
@@ -19,17 +18,6 @@ import { containerFormats, customFormats } from '../ffmpegFormats.ts';
 import { BulkDownloadMethod, modernSettings } from '../ModernSettings.js';
 
 export async function initializeDownloadsAndAudioEffectsSettings({ player }) {
-    // Music Provider setting
-    const musicProviderSetting = document.getElementById('music-provider-setting');
-    if (musicProviderSetting) {
-        musicProviderSetting.value = musicProviderSettings.getProvider();
-        musicProviderSetting.addEventListener('change', (e) => {
-            musicProviderSettings.setProvider(e.target.value);
-            // Reload page to apply changes
-            window.location.reload();
-        });
-    }
-
     // Streaming Quality setting
     const streamingQualitySetting = document.getElementById('streaming-quality-setting');
     if (streamingQualitySetting) {
@@ -119,8 +107,8 @@ export async function initializeDownloadsAndAudioEffectsSettings({ player }) {
             const sources = downloadQualitySetting.selectedOptions?.[0]?.dataset.sources;
             if (sourcesDescription) {
                 sourcesDescription.textContent = sources
-                    ? `Supported sources: ${sources}`
-                    : 'Quality for track downloads';
+                    ? `Supported Sources: ${sources}`
+                    : 'Quality for Track Downloads';
             }
         };
         updateDownloadQualityDetails();
@@ -553,7 +541,6 @@ export async function initializeDownloadsAndAudioEffectsSettings({ player }) {
             player.setPreservePitch(e.target.checked);
         });
     }
-
 
     // Watch for downloads tab becoming active and update setting visibility
     const downloadsTabContent = document.getElementById('settings-tab-downloads');

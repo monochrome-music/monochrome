@@ -11,6 +11,7 @@ import {
     silenceRemovalSettings,
     crossfadeSettings,
     donationPromptSettings,
+    sidebarSectionSettings,
 } from '../storage.js';
 
 describe('storage.js', () => {
@@ -199,6 +200,31 @@ describe('storage.js', () => {
             audioEffectsSettings.setSpeed(2.0);
             audioEffectsSettings.resetSpeed();
             expect(audioEffectsSettings.getSpeed()).toBe(1.0);
+        });
+    });
+
+    describe('sidebarSectionSettings', () => {
+        const ids = () => sidebarSectionSettings.getSections().map(({ id }) => id);
+
+        test('moves a section within its group and remembers it', () => {
+            expect(sidebarSectionSettings.move('sidebar-nav-discover', -1)).toBe(true);
+            expect(ids().slice(0, 2)).toEqual(['sidebar-nav-discover', 'sidebar-nav-home']);
+        });
+
+        test('never moves a section into another group', () => {
+            const before = ids();
+            expect(sidebarSectionSettings.move('sidebar-nav-library', -1)).toBe(false);
+            expect(sidebarSectionSettings.move('sidebar-nav-home', -1)).toBe(false);
+            expect(ids()).toEqual(before);
+        });
+
+        test('keeps every section when the saved order is unreadable or incomplete', () => {
+            const all = [...ids()].sort();
+            localStorage.setItem(sidebarSectionSettings.ORDER_KEY, '{broken');
+            expect([...ids()].sort()).toEqual(all);
+            localStorage.setItem(sidebarSectionSettings.ORDER_KEY, '["sidebar-nav-party","removed-section"]');
+            expect(ids()[0]).toBe('sidebar-nav-party');
+            expect([...ids()].sort()).toEqual(all);
         });
     });
 });

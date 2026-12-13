@@ -1,6 +1,8 @@
 export { default as SVG_ALIGN_LEFT } from '!lucide/align-left.svg?svg&icon';
 export { default as SVG_ANIMATE_SPIN } from '../images/animate-spin.svg?svg&icon';
 export { default as SVG_APPLE } from '../images/apple.svg?svg&icon';
+export { default as SVG_ARROW_DOWN } from '!lucide/arrow-down.svg?svg&icon';
+export { default as SVG_ARROW_UP } from '!lucide/arrow-up.svg?svg&icon';
 export { default as SVG_BIN } from '!lucide/trash-2.svg?svg&icon';
 export { default as SVG_CALENDAR } from '!lucide/calendar.svg?svg&icon';
 export { default as SVG_CHECK } from '!lucide/check.svg?svg&icon';
@@ -27,6 +29,7 @@ export { default as SVG_LEFT_ARROW } from '!lucide/chevron-left.svg?svg&icon';
 export { default as SVG_LIBRARY } from '!lucide/library.svg?svg&icon';
 export { default as SVG_LINK } from '!lucide/link.svg?svg&icon';
 export { default as SVG_LIST } from '!lucide/list.svg?svg&icon';
+export { default as SVG_LIST_PLUS } from '!lucide/list-plus.svg?svg&icon';
 export { default as SVG_LOG_IN } from '!lucide/log-in.svg?svg&icon';
 export { default as SVG_LOG_OUT } from '!lucide/log-out.svg?svg&icon';
 export { default as SVG_MAXIMIZE } from '!lucide/maximize.svg?svg&icon';

@@ -1,8 +1,5 @@
 //js/app.js
 import './sentry.js';
-import discordSvg from '../images/discord.svg?svg&size=22';
-import googleSvg from '../images/google.svg?svg&size=22';
-import githubSvg from '../images/github.svg?svg&size=22';
 import { hapticLight } from './haptics.js';
 import { MusicAPI } from './music-api.js';
 import { initPrefetch } from './prefetch.js';
@@ -11,7 +8,6 @@ import {
     themeManager,
     nowPlayingSettings,
     fullscreenCoverClickSettings,
-    downloadQualitySettings,
     sidebarSettings,
     sidebarSectionSettings,
     pwaUpdateSettings,
@@ -25,47 +21,39 @@ import { LyricsManager, openLyricsPanel, clearLyricsPanelSync } from './lyrics.j
 import { createRouter, updateTabTitle, navigate } from './router.js';
 import { initializePlayerEvents, initializeTrackInteractions, handleTrackAction } from './events.js';
 import { initializeUIInteractions, updateLocalFilesSupportUI } from './ui-interactions.js';
-import { debounce, escapeHtml, getShareUrl, normalizeQualityToken, sanitizeForFilename } from './utils.js';
+import { debounce, escapeHtml, formatCount, normalizeQualityToken } from './utils.js';
 import { sanitizeHttpUrl } from './security.js';
 import { uploadMediaImage } from './mediaUpload.js';
 import { sidePanelManager } from './side-panel.js';
 import { db } from './db.js';
 import { showNotification } from './notifications.js';
-import { downloadAlbum, downloadDiscography, downloadLikedTracks, downloadPlaylist } from './downloads.js';
 import { syncManager } from './accounts/pocketbase.js';
 import { authManager } from './accounts/auth.js';
 import { Capacitor } from '@capacitor/core';
 import { registerSW } from 'virtual:pwa-register';
-import { openEditProfile } from './profile.js';
+import './profile.js';
 import { ThemeStore } from './themeStore.js';
 import './commandPalette.js';
-import { initModals } from './modal.js';
-import { initCustomControls, showAlertDialog, showConfirmDialog, showToast } from './ui/components/index.js';
+import { closeAllModals, hasOpenModal, initModals } from './modal.js';
+import { initCustomControls, showAlertDialog, showConfirmDialog } from './ui/components/index.js';
 import { initTracker } from './tracker.js';
 import { initAnalytics } from './analytics.js';
-import { parseJSPF, parseXSPF, parseXML, parseM3U, parseDynamicCSV, importToLibrary } from './playlist-importer.js';
-import { generateFullCSV, generateFullJSON } from './playlist-generator.js';
+import { initializeCollectionActions } from './collectionActions.js';
+import { openPlaylistEditor, selectImportType } from './playlistDialogs.js';
+import { importSelectedPlaylistFile, showMissingTracks } from './playlistImport.js';
+import { showCustomizeShortcuts } from './shortcutDialogs.js';
 import { modernSettings } from './ModernSettings.js';
-import {
-    SVG_OFFLINE,
-    SVG_RIGHT_ARROW,
-    SVG_LEFT_ARROW,
-    SVG_ANIMATE_SPIN,
-    SVG_PLAY,
-    SVG_CLOSE,
-    SVG_RESET,
-} from './icons.js';
+import { SVG_CLOSE, SVG_LEFT_ARROW, SVG_PLAY, SVG_RIGHT_ARROW } from './icons.js';
 
-// Any cover image that fails to load falls back to the logo once (covers set from JS have no inline onerror).
+// Any cover image that fails to load falls back to the placeholder once (covers set from JS have no inline onerror).
 document.addEventListener(
     'error',
     (e) => {
         const img = e.target;
-        if (!(img instanceof HTMLImageElement) || img.dataset.coverFallback) return;
+        const fallback = '/images/cover_placeholder.svg';
+        if (!(img instanceof HTMLImageElement) || img.getAttribute('src') === fallback) return;
         if (!/cover|card-image|artwork/i.test(img.className)) return;
-        img.dataset.coverFallback = '1';
-        img.removeAttribute('srcset');
-        img.src = '/images/monochrome_logo.svg';
+        img.src = fallback;
     },
     true
 );
@@ -128,16 +116,6 @@ async function loadSettingsModule() {
     return settingsModule;
 }
 
-async function loadDownloadsModule() {
-    return {
-        showNotification,
-        downloadAlbum,
-        downloadDiscography,
-        downloadLikedTracks,
-        downloadPlaylist,
-    };
-}
-
 let contributorsLoaded = false;
 
 async function fetchcontributors() {
@@ -174,24 +152,23 @@ async function fetchcontributors() {
         data.forEach((user) => {
             const safeLogin = escapeHtml(String(user.login || ''));
             const safeAvatarUrl = sanitizeHttpUrl(user.avatar_url);
-            const avatarSrc = safeAvatarUrl ? `${safeAvatarUrl}&s=50` : '/assets/appicon.png';
-            const userDIV = document.createElement('div');
-            userDIV.innerHTML = `
-            <a href="https://github.com/${encodeURIComponent(user.login)}" target="_blank" rel="noopener noreferrer">
-            <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${escapeHtml(avatarSrc)}" alt="${safeLogin}" width="50" height="50" style="border-radius: 50%;" loading="lazy">
-            <span>${safeLogin}</span>
-            <span class="contrib">Contributions: ${escapeHtml(String(user.contributions ?? 0))}</span>
-            </a>
+            const avatarSrc = safeAvatarUrl ? `${safeAvatarUrl}&s=50` : '/images/user_placeholder.svg';
+            const link = document.createElement('a');
+            link.className = 'contributor';
+            link.href = `https://github.com/${encodeURIComponent(user.login)}`;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.innerHTML = `
+                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${escapeHtml(avatarSrc)}" alt="" width="40" height="40" loading="lazy">
+                <span class="contributor-name">${safeLogin}</span>
+                <span class="contributor-count">${formatCount(user.contributions ?? 0, 'Contribution')}</span>
             `;
-            con.appendChild(userDIV);
+            con.appendChild(link);
         });
-    } catch (e) {
+    } catch (error) {
+        console.warn('Failed to load contributors:', error);
         contributorsLoaded = false;
-        const con = document.querySelector('.about-contributors-failed');
-        if (!con) return;
-        con.innerHTML = `
-        <h4 style="text-align: center; color: var(--muted-foreground);">Failed to Fetch Contributor List</h4>
-        `;
+        document.querySelector('.about-contributors-failed').hidden = false;
     }
 }
 
@@ -252,9 +229,14 @@ function initializeKeyboardShortcuts(player, _audioPlayer) {
             document.getElementById('search-input')?.focus();
         },
         escape: () => {
-            document.getElementById('search-input')?.blur();
-            sidePanelManager.close();
-            clearLyricsPanelSync(player.activeElement, sidePanelManager.panel);
+            // Closes the topmost layer only: a side panel first, then the full-screen player
+            if (sidePanelManager.currentView) {
+                sidePanelManager.close();
+                clearLyricsPanelSync(player.activeElement, sidePanelManager.panel);
+                return;
+            }
+            const overlay = document.getElementById('fullscreen-cover-overlay');
+            if (getComputedStyle(overlay).display !== 'none') void closeFullscreenOverlay();
         },
         visualizerNext: () => {
             if (UIRenderer.instance.visualizer?.presets?.['butterchurn']) {
@@ -316,29 +298,6 @@ async function closeFullscreenOverlay() {
     }
 }
 
-function showOfflineNotification() {
-    const notification = document.createElement('div');
-    notification.className = 'offline-notification';
-    notification.innerHTML = `
-        ${SVG_OFFLINE(20)}
-        <span>You are offline. Some features may not work.</span>
-    `;
-    document.body.appendChild(notification);
-
-    setTimeout(() => {
-        notification.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
-        setTimeout(() => notification.remove(), 300);
-    }, 5000);
-}
-
-function hideOfflineNotification() {
-    const notification = document.querySelector('.offline-notification');
-    if (notification) {
-        notification.style.animation = 'slide-out 0.2s cubic-bezier(0.23, 1, 0.32, 1) forwards';
-        setTimeout(() => notification.remove(), 300);
-    }
-}
-
 async function disablePwaForAuthGate() {
     if (!('serviceWorker' in navigator)) return;
 
@@ -380,51 +339,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.querySelectorAll('.page').forEach((page) => {
             page.classList.toggle('active', page.id === `page-${targetId}`);
         });
-        const activeLibTab = document.querySelector('#page-library .search-tab.active')?.dataset?.tab || 'playlists';
-        document.querySelectorAll('.sidebar-nav a, .topbar-pill, .mobile-nav-item, .topbar-icon-btn').forEach((link) => {
-            let isActive = false;
-            if (link.closest('.library-shortcuts')) {
-                isActive = targetId === 'library' && link.dataset.libraryShortcut === activeLibTab;
-            } else {
-                isActive = link.pathname === `/${targetId}` || (targetId === 'home' && link.pathname === '/');
-            }
-            link.classList.toggle('active', isActive);
-            if (isActive) link.setAttribute('aria-current', 'page');
-            else link.removeAttribute('aria-current');
-        });
+        document.body.dataset.page = targetId;
     };
 
     syncInitialRoutePage();
     initModals();
     initCustomControls();
-
-    const activateHomeTab = (tabName) => {
-        const tabBtn = document.querySelector(`#page-home .home-tab[data-tab="${tabName}"]`);
-        if (tabBtn instanceof HTMLElement) {
-            tabBtn.click();
-        }
-    };
-
-    document.getElementById('welcome-explore-btn')?.addEventListener('click', () => {
-        navigate('/discover');
-    });
-    document.getElementById('welcome-picks-btn')?.addEventListener('click', () => {
-        activateHomeTab('editors-picks');
-    });
-    document.getElementById('welcome-search-btn')?.addEventListener('click', () => {
-        const searchInput = document.getElementById('search-input');
-        if (searchInput instanceof HTMLInputElement) {
-            searchInput.focus();
-            searchInput.select();
-        }
-    });
-    document.getElementById('welcome-local-btn')?.addEventListener('click', () => {
-        navigate('/library');
-        const localTab = document.querySelector('#page-library .search-tab[data-tab="local"]');
-        if (localTab instanceof HTMLElement) {
-            localTab.click();
-        }
-    });
 
     await modernSettings.waitPending();
 
@@ -450,21 +370,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Initialize analytics
     initAnalytics();
 
-    // Populate commit info
+    // Populate the version and commit shown on the About page
     {
         const repo = 'https://github.com/monochrome-music/monochrome';
         // eslint-disable-next-line no-undef
         const hash = typeof __COMMIT_HASH__ !== 'undefined' ? __COMMIT_HASH__ : 'dev';
-        const commitLink =
-            hash !== 'dev' && hash !== 'unknown'
-                ? `<a href="${repo}/commit/${hash}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">${hash}</a>`
-                : hash;
-        const repoLink = `<a href="${repo}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">monochrome-music/monochrome</a>`;
-        const html = `Commit ${commitLink} · ${repoLink}`;
-        const aboutEl = document.getElementById('about-commit-info');
-        const settingsEl = document.getElementById('settings-commit-info');
-        if (aboutEl) aboutEl.innerHTML = html;
-        if (settingsEl) settingsEl.innerHTML = html;
+        const isReleaseBuild = hash !== 'dev' && hash !== 'unknown';
+        // eslint-disable-next-line no-undef
+        document.getElementById('about-version').textContent = __APP_VERSION__;
+        document.getElementById('about-commit-info').innerHTML = isReleaseBuild
+            ? `Commit <a href="${repo}/commit/${hash}" target="_blank" rel="noopener noreferrer" class="text-link">${hash}</a>`
+            : 'Development Build';
     }
 
     new ThemeStore();
@@ -533,7 +449,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             const metadata = await readTrackMetadata(file);
                             metadata.id = `local-${idCounter++}-${file.name}`;
                             tracks.push(metadata);
-                            UIRenderer.instance.renderLocalFiles(document.getElementById('library-local-container'));
+                            UIRenderer.instance.renderLocalFiles();
                         }
                     } else if (entry.kind === 'directory') {
                         await scanBrowser(entry);
@@ -544,7 +460,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             tracks.sort((a, b) => (a.artist.name || '').localeCompare(b.artist.name || ''));
             // Update only the local-files section without navigating to the library page.
-            UIRenderer.instance.renderLocalFiles(document.getElementById('library-local-container'));
+            UIRenderer.instance.renderLocalFiles();
         } finally {
             window.localFilesScanInProgress = false;
         }
@@ -577,7 +493,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 window.localFilesCache = [...existing, metadata].sort((a, b) =>
                     (a.artist.name || '').localeCompare(b.artist.name || '')
                 );
-                UIRenderer.instance.renderLocalFiles(document.getElementById('library-local-container'));
+                UIRenderer.instance.renderLocalFiles();
             } catch {
                 // Fall back to a full rescan if metadata extraction fails.
                 await scanLocalMediaFolder(true);
@@ -599,7 +515,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.monochromeScrobbler = scrobbler;
 
     try {
-        sidebarSectionSettings.applySidebarVisibility();
+        sidebarSectionSettings.apply();
     } catch {}
     const lyricsManager = await LyricsManager.initialize(MusicAPI.instance);
     UIRenderer.instance.lyricsManager = lyricsManager;
@@ -612,7 +528,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     themeManager.setTheme(currentTheme);
 
     // Restore sidebar state
-    sidebarSettings.restoreState();
+    document.body.classList.toggle('sidebar-collapsed', sidebarSettings.isCollapsed());
+    syncSidebarToggle();
 
     // Render pinned items
     await UIRenderer.instance.renderPinnedItems();
@@ -622,30 +539,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     await initializeSettings(scrobbler, Player.instance, MusicAPI.instance, UIRenderer.instance);
     initCustomControls();
     document.documentElement.dataset.appReady = 'true';
-
-    // Track sidebar navigation clicks and library shortcut tabs
-    document.querySelectorAll('.sidebar-nav a').forEach((link) => {
-        link.addEventListener('click', () => {
-            const shortcut = link.dataset.libraryShortcut;
-            if (!shortcut) return;
-            const tabMap = {
-                tracks: 'tracks',
-                albums: 'albums',
-                artists: 'artists',
-                playlists: 'playlists',
-                saves: 'playlists',
-                folders: 'playlists',
-                pins: 'playlists',
-            };
-            const targetTab = tabMap[shortcut];
-            if (targetTab) {
-                setTimeout(() => {
-                    const tabBtn = document.querySelector(`#page-library .search-tab[data-tab="${targetTab}"]`);
-                    if (tabBtn instanceof HTMLElement) tabBtn.click();
-                }, 40);
-            }
-        });
-    });
 
     await initializePlayerEvents(Player.instance, audioPlayer, scrobbler, UIRenderer.instance);
     initializeTrackInteractions(
@@ -674,7 +567,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!e.target.closest('.cover') && !isFullscreenBtn && !isMobileTrackTap) return;
 
         if (!Player.instance.currentTrack) {
-            showToast('No track is currently playing', 'info');
+            showNotification('Nothing Is Playing Yet.');
             return;
         }
 
@@ -710,12 +603,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    // Toggle Share Button visibility on switch change
-    document.getElementById('playlist-public-toggle')?.addEventListener('change', (e) => {
-        const shareBtn = document.getElementById('playlist-share-btn');
-        if (shareBtn) shareBtn.style.display = e.target.checked ? 'flex' : 'none';
-    });
-
     document.getElementById('close-fullscreen-cover-btn')?.addEventListener('click', async () => {
         await closeFullscreenOverlay();
     });
@@ -743,8 +630,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                         if (toggleBtn) {
                             toggleBtn.classList.remove('active');
                             toggleBtn.classList.add('visible');
-                            toggleBtn.dataset.tooltip = 'Hide UI';
-                            toggleBtn.setAttribute('aria-label', 'Hide UI');
+                            toggleBtn.dataset.tooltip = 'Hide Controls';
+                            toggleBtn.setAttribute('aria-label', 'Hide Controls');
                         }
                     } else {
                         overlay.classList.add('ui-hidden');
@@ -752,8 +639,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                         if (toggleBtn) {
                             toggleBtn.classList.add('active');
                             toggleBtn.classList.remove('visible');
-                            toggleBtn.dataset.tooltip = 'Show UI';
-                            toggleBtn.setAttribute('aria-label', 'Show UI');
+                            toggleBtn.dataset.tooltip = 'Show Controls';
+                            toggleBtn.setAttribute('aria-label', 'Show Controls');
                         }
                     }
                     if (UIRenderer.instance && typeof UIRenderer.instance.setupUIToggleButton === 'function') {
@@ -781,74 +668,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
-        document.body.classList.toggle('sidebar-collapsed');
-        const isCollapsed = document.body.classList.contains('sidebar-collapsed');
-        const toggleBtn = document.getElementById('sidebar-toggle');
-        if (toggleBtn) {
-            toggleBtn.innerHTML = isCollapsed ? SVG_RIGHT_ARROW(20) : SVG_LEFT_ARROW(20);
-        }
-        // Save sidebar state to localStorage
+        const isCollapsed = document.body.classList.toggle('sidebar-collapsed');
         sidebarSettings.setCollapsed(isCollapsed);
+        syncSidebarToggle();
     });
 
-    // Import tab switching in playlist modal
     document.querySelectorAll('.import-tab').forEach((tab) => {
-        tab.addEventListener('click', () => {
-            const importType = tab.dataset.importType;
+        tab.addEventListener('click', () => selectImportType(tab.dataset.importType));
+    });
 
-            // Update tab styles
-            document.querySelectorAll('.import-tab').forEach((t) => {
-                t.classList.remove('active');
+    const csvSources = ['spotify', 'apple'];
+    csvSources.forEach((source) => {
+        document.getElementById(`csv-${source}-btn`)?.addEventListener('click', () => {
+            csvSources.forEach((other) => {
+                const isSelected = other === source;
+                const chip = document.getElementById(`csv-${other}-btn`);
+                chip.classList.toggle('active', isSelected);
+                chip.setAttribute('aria-pressed', String(isSelected));
+                document.getElementById(`csv-${other}-guide`).style.display = isSelected ? '' : 'none';
             });
-            tab.classList.add('active');
-
-            // Show/hide panels
-            document.getElementById('csv-import-panel').style.display = importType === 'csv' ? 'block' : 'none';
-            document.getElementById('jspf-import-panel').style.display = importType === 'jspf' ? 'block' : 'none';
-            document.getElementById('xspf-import-panel').style.display = importType === 'xspf' ? 'block' : 'none';
-            document.getElementById('xml-import-panel').style.display = importType === 'xml' ? 'block' : 'none';
-            document.getElementById('m3u-import-panel').style.display = importType === 'm3u' ? 'block' : 'none';
-
-            // Clear all file inputs except the active one (setting a file input's
-            // value to a non-empty string throws InvalidStateError)
-            if (importType !== 'csv') document.getElementById('csv-file-input').value = '';
-            if (importType !== 'jspf') document.getElementById('jspf-file-input').value = '';
-            if (importType !== 'xspf') document.getElementById('xspf-file-input').value = '';
-            if (importType !== 'xml') document.getElementById('xml-file-input').value = '';
-            if (importType !== 'm3u') document.getElementById('m3u-file-input').value = '';
+            document.getElementById('csv-input-container').style.display = '';
         });
     });
-    const spotifyBtn = document.getElementById('csv-spotify-btn');
-    const appleBtn = document.getElementById('csv-apple-btn');
-    const spotifyGuide = document.getElementById('csv-spotify-guide');
-    const appleGuide = document.getElementById('csv-apple-guide');
-    const inputContainer = document.getElementById('csv-input-container');
-
-    if (spotifyBtn && appleBtn) {
-        spotifyBtn.addEventListener('click', () => {
-            spotifyBtn.classList.remove('btn-secondary');
-            spotifyBtn.classList.add('btn-primary');
-
-            appleBtn.classList.remove('btn-primary');
-            appleBtn.classList.add('btn-secondary');
-
-            spotifyGuide.style.display = 'block';
-            appleGuide.style.display = 'none';
-            inputContainer.style.display = 'block';
-        });
-
-        appleBtn.addEventListener('click', () => {
-            appleBtn.classList.remove('btn-secondary');
-            appleBtn.classList.add('btn-primary');
-
-            spotifyBtn.classList.remove('btn-primary');
-            spotifyBtn.classList.add('btn-secondary');
-
-            appleGuide.style.display = 'block';
-            spotifyGuide.style.display = 'none';
-            inputContainer.style.display = 'block';
-        });
-    }
 
     // Cover image upload functionality
     const coverUploadBtn = document.getElementById('playlist-cover-upload-btn');
@@ -891,28 +732,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // Validate file type
         if (!file.type.startsWith('image/')) {
-            await showAlertDialog({ title: 'Invalid file', message: 'Please select an image file.' });
+            await showAlertDialog({ title: 'Not an Image', message: 'Choose a JPEG, PNG, WebP, GIF, or AVIF File.' });
             return;
         }
 
         // Show uploading status
-        coverUploadStatus.style.display = 'block';
+        coverUploadStatus.style.display = '';
         coverUploadText.textContent = 'Uploading…';
         coverUploadBtn.disabled = true;
 
         try {
-            const publicUrl = await uploadCoverImage(file);
-            coverUrlInput.value = publicUrl;
+            coverUrlInput.value = await uploadCoverImage(file);
             refreshCoverPreview();
-            coverUploadText.textContent = 'Done';
-            coverUploadText.style.color = 'var(--success)';
-
-            setTimeout(() => {
-                coverUploadStatus.style.display = 'none';
-            }, 2000);
+            coverUploadStatus.style.display = 'none';
         } catch (error) {
-            coverUploadText.textContent = 'Failed - try URL';
-            coverUploadText.style.color = 'var(--error)';
+            coverUploadText.textContent = 'Upload Failed. Use an Image URL Instead.';
             console.error('Upload failed:', error);
         } finally {
             coverUploadBtn.disabled = false;
@@ -921,9 +755,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     coverToggleUrlBtn?.addEventListener('click', () => {
         const show = coverUrlInput.style.display === 'none';
-        coverUrlInput.style.display = show ? 'block' : 'none';
-        coverToggleUrlBtn.textContent = show ? 'Hide URL' : 'Paste URL';
-        coverToggleUrlBtn.dataset.tooltip = show ? 'Hide URL input' : 'Use an image URL';
+        coverUrlInput.style.display = show ? '' : 'none';
+        coverToggleUrlBtn.textContent = show ? 'Hide Image URL' : 'Use Image URL';
         if (show) coverUrlInput.focus();
     });
 
@@ -938,7 +771,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('toggle-lyrics-btn')?.addEventListener('click', async (e) => {
         e.stopPropagation();
         if (!Player.instance.currentTrack) {
-            showToast('No track is currently playing', 'info');
+            showNotification('Nothing Is Playing Yet.');
             return;
         }
 
@@ -1018,1354 +851,158 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
     Player.instance.audioElements.forEach((element) => element.addEventListener('play', handleActiveAudioPlay));
 
+    initializeCollectionActions(lyricsManager);
+
+    const createMenuBtn = document.getElementById('library-create-btn');
+    const createMenu = document.getElementById('library-create-menu');
+    const setCreateMenuOpen = (isOpen) => {
+        createMenu.hidden = !isOpen;
+        createMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) createMenu.querySelector('button').focus();
+    };
+    document.addEventListener('click', (e) => {
+        setCreateMenuOpen(createMenu.hidden && Boolean(e.target.closest('#library-create-btn')));
+    });
+    createMenu.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        setCreateMenuOpen(false);
+        createMenuBtn.focus();
+    });
+
+    const refreshPlaylistViews = async (playlistId) => {
+        const path = window.location.pathname;
+        if (path === '/library') await UIRenderer.instance.renderLibraryPage();
+        if (path === `/userplaylist/${playlistId}`) await UIRenderer.instance.renderPlaylistPage(playlistId, 'user');
+    };
+
+    const setPlaylistVisibility = async (playlist, isPublic) => {
+        playlist.isPublic = isPublic;
+        if (!isPublic) {
+            // A playlist that was never published has nothing to withdraw.
+            await syncManager.unpublishPlaylist(playlist.id).catch(() => {});
+            return;
+        }
+        try {
+            await syncManager.publishPlaylist(playlist);
+        } catch (error) {
+            console.error('Failed to publish playlist:', error);
+            showNotification('Could Not Make the Playlist Public. Sign In, Then Try Again.', { type: 'error', error });
+        }
+    };
+
+    const savePlaylist = async () => {
+        const modal = document.getElementById('playlist-modal');
+        const valueOf = (id) => document.getElementById(id).value.trim();
+        let name = valueOf('playlist-name-input');
+        let description = valueOf('playlist-description-input');
+        let cover = valueOf('playlist-cover-input');
+        const isPublic = document.getElementById('playlist-public-toggle').checked;
+        const { editingId } = modal.dataset;
+
+        if (editingId) {
+            const playlist = await db.getPlaylist(editingId);
+            if (!name || !playlist) {
+                showNotification('Enter a Playlist Name.');
+                return;
+            }
+            Object.assign(playlist, { name, cover, description });
+            await setPlaylistVisibility(playlist, isPublic);
+            await db.performTransaction('user_playlists', 'readwrite', (store) => store.put(playlist));
+            await syncManager.syncUserPlaylist(playlist, 'update');
+            modal.classList.remove('active');
+            await refreshPlaylistViews(editingId);
+            return;
+        }
+
+        const imported = await importSelectedPlaylistFile({
+            strictAlbumMatch: document.getElementById('strict-album-match-toggle').checked,
+        });
+        if (!imported) return;
+        if (imported.importedToLibrary) {
+            modal.classList.remove('active');
+            await refreshPlaylistViews();
+            return;
+        }
+        name ||= imported.metadata?.title || '';
+        description ||= imported.metadata?.annotation || '';
+        cover ||= imported.metadata?.image || '';
+        if (!name) {
+            showNotification('Enter a Playlist Name.');
+            return;
+        }
+
+        const tracks = [...imported.tracks, ...(modal._pendingTracks || [])];
+        modal._pendingTracks = null;
+        const playlist = await db.createPlaylist(name, tracks, cover, description);
+        await setPlaylistVisibility(playlist, isPublic);
+        await db.performTransaction('user_playlists', 'readwrite', (store) => store.put(playlist));
+        await syncManager.syncUserPlaylist(playlist, 'create');
+        modal.classList.remove('active');
+        showNotification(`Created ${name}`);
+        await refreshPlaylistViews();
+        if (imported.missingTracks.length > 0) showMissingTracks(imported.missingTracks, name);
+    };
+
     document.addEventListener('click', async (e) => {
-        if (e.target.closest('#play-album-btn')) {
-            const btn = e.target.closest('#play-album-btn');
-            if (btn.disabled) return;
-
-            const firstTrackItem = document.querySelector(
-                '#album-detail-tracklist .track-item:not(.unavailable):not(.blocked)'
-            );
-            firstTrackItem?.click();
+        if (e.target.closest('#create-playlist-btn')) openPlaylistEditor({ allowImport: true });
+        if (e.target.closest('#playlist-modal-save')) await savePlaylist();
+        if (e.target.closest('#playlist-modal-cancel')) {
+            document.getElementById('playlist-modal').classList.remove('active');
         }
 
-        if (e.target.closest('#shuffle-album-btn')) {
-            const btn = e.target.closest('#shuffle-album-btn');
-            if (btn.disabled) return;
-
-            const pathParts = window.location.pathname.split('/');
-            const albumIndex = pathParts.indexOf('album');
-            let albumId = albumIndex !== -1 ? pathParts[albumIndex + 1] : null;
-            // Handle /album/t/ID format
-            if (albumId === 't') {
-                albumId = pathParts[albumIndex + 2];
-            }
-
-            if (!albumId) return;
-
-            try {
-                const { tracks } = await MusicAPI.instance.getAlbum(albumId);
-                if (tracks && tracks.length > 0) {
-                    const shuffledTracks = [...tracks].sort(() => Math.random() - 0.5);
-                    Player.instance.setQueue(shuffledTracks, 0);
-                    const shuffleBtn = document.getElementById('shuffle-btn');
-                    if (shuffleBtn) shuffleBtn.classList.remove('active');
-                    Player.instance.shuffleActive = false;
-                    await Player.instance.playTrackFromQueue();
-
-                    const { showNotification } = await loadDownloadsModule();
-                    showNotification('Shuffling album');
-                }
-            } catch (error) {
-                console.error('Failed to shuffle album:', error);
-                const { showNotification } = await loadDownloadsModule();
-                showNotification('Failed to shuffle album');
-            }
-        }
-
-        if (e.target.closest('#shuffle-artist-btn')) {
-            const btn = e.target.closest('#shuffle-artist-btn');
-            if (btn.disabled) return;
-            const artistId = window.location.pathname.split('/')[2];
-            if (!artistId) return;
-
-            btn.disabled = true;
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = `${SVG_ANIMATE_SPIN(18)}<span>Shuffling...</span>`;
-
-            try {
-                const artist = await MusicAPI.instance.getArtist(artistId);
-                const allReleases = [...(artist.albums || []), ...(artist.eps || [])];
-                const trackSet = new Set();
-                const allTracks = [];
-
-                // Fetch full artist discography tracks (albums + EPs), deduped by track ID.
-                const chunkSize = 8;
-                for (let i = 0; i < allReleases.length; i += chunkSize) {
-                    const chunk = allReleases.slice(i, i + chunkSize);
-                    await Promise.all(
-                        chunk.map(async (album) => {
-                            try {
-                                const { tracks } = await MusicAPI.instance.getAlbum(album.id);
-                                tracks.forEach((track) => {
-                                    if (!trackSet.has(track.id)) {
-                                        trackSet.add(track.id);
-                                        allTracks.push(track);
-                                    }
-                                });
-                            } catch (err) {
-                                console.warn(`Failed to fetch tracks for album ${album.title}:`, err);
-                            }
-                        })
-                    );
-                }
-
-                // Fallback to artist top tracks if discography fetch yields nothing.
-                if (allTracks.length === 0 && Array.isArray(artist.tracks)) {
-                    artist.tracks.forEach((track) => {
-                        if (!trackSet.has(track.id)) {
-                            trackSet.add(track.id);
-                            allTracks.push(track);
-                        }
-                    });
-                }
-
-                if (allTracks.length === 0) {
-                    throw new Error('No tracks found for this artist');
-                }
-
-                const shuffledTracks = [...allTracks].sort(() => Math.random() - 0.5);
-                Player.instance.setQueue(shuffledTracks, 0);
-                const shuffleBtn = document.getElementById('shuffle-btn');
-                if (shuffleBtn) shuffleBtn.classList.remove('active');
-                Player.instance.shuffleActive = false;
-                await Player.instance.playTrackFromQueue();
-
-                const { showNotification } = await loadDownloadsModule();
-                showNotification('Shuffling artist discography');
-            } catch (error) {
-                console.error('Failed to shuffle artist tracks:', error);
-                const { showNotification } = await loadDownloadsModule();
-                showNotification('Failed to shuffle artist tracks');
-            } finally {
-                if (document.body.contains(btn)) {
-                    btn.disabled = false;
-                    btn.innerHTML = originalHTML;
-                }
-            }
-        }
-        if (e.target.closest('#download-mix-btn')) {
-            const btn = e.target.closest('#download-mix-btn');
-            if (btn.disabled) return;
-
-            const mixId = window.location.pathname.split('/')[2];
-            if (!mixId) return;
-
-            btn.disabled = true;
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = `${SVG_ANIMATE_SPIN(20)}<span>Downloading...</span>`;
-
-            try {
-                const { mix, tracks } = await MusicAPI.instance.getMix(mixId);
-                const { downloadPlaylist } = await loadDownloadsModule();
-                await downloadPlaylist(
-                    mix,
-                    tracks,
-                    MusicAPI.instance,
-                    downloadQualitySettings.getQuality(),
-                    lyricsManager
-                );
-            } catch (error) {
-                console.error('Mix download failed:', error);
-                showToast('Failed to download mix: ' + error.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-            }
-        }
-
-        if (e.target.closest('#download-playlist-btn')) {
-            const btn = e.target.closest('#download-playlist-btn');
-            if (btn.disabled) return;
-
-            const playlistId = window.location.pathname.split('/')[2];
-            if (!playlistId) return;
-
-            btn.disabled = true;
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = `${SVG_ANIMATE_SPIN(20)}<span>Downloading...</span>`;
-
-            try {
-                let playlist, tracks;
-                let userPlaylist = await db.getPlaylist(playlistId);
-
-                if (!userPlaylist) {
-                    try {
-                        userPlaylist = await syncManager.getPublicPlaylist(playlistId);
-                    } catch {
-                        // Not a public playlist
-                    }
-                }
-
-                if (userPlaylist) {
-                    playlist = { ...userPlaylist, title: userPlaylist.name || userPlaylist.title };
-                    tracks = userPlaylist.tracks || [];
-                } else {
-                    const data = await MusicAPI.instance.getPlaylist(playlistId);
-                    playlist = data.playlist;
-                    tracks = data.tracks;
-                }
-
-                const { downloadPlaylist } = await loadDownloadsModule();
-                await downloadPlaylist(
-                    playlist,
-                    tracks,
-                    MusicAPI.instance,
-                    downloadQualitySettings.getQuality(),
-                    lyricsManager
-                );
-            } catch (error) {
-                console.error('Playlist download failed:', error);
-                showToast('Failed to download playlist: ' + error.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-            }
-        }
-
-        if (e.target.closest('#create-playlist-btn') || e.target.closest('#library-create-playlist-card')) {
-            const modal = document.getElementById('playlist-modal');
-            document.getElementById('playlist-modal-title').textContent = 'Create Playlist';
-            document.getElementById('playlist-name-input').value = '';
-            document.getElementById('playlist-cover-input').value = '';
-            document.getElementById('playlist-cover-file-input').value = '';
-            document.getElementById('playlist-description-input').value = '';
-            modal.dataset.editingId = '';
-            document.getElementById('import-section').style.display = 'block';
-            document.getElementById('csv-file-input').value = '';
-            document.getElementById('jspf-file-input').value = '';
-            document.getElementById('xspf-file-input').value = '';
-            document.getElementById('xml-file-input').value = '';
-            document.getElementById('m3u-file-input').value = '';
-
-            // Reset import tabs to CSV
-            document.querySelectorAll('.import-tab').forEach((tab) => {
-                tab.classList.toggle('active', tab.dataset.importType === 'csv');
-            });
-            document.getElementById('csv-import-panel').style.display = 'block';
-            document.getElementById('jspf-import-panel').style.display = 'none';
-            document.getElementById('xspf-import-panel').style.display = 'none';
-            document.getElementById('xml-import-panel').style.display = 'none';
-            document.getElementById('m3u-import-panel').style.display = 'none';
-
-            // Reset Public Toggle
-            const publicToggle = document.getElementById('playlist-public-toggle');
-            const shareBtn = document.getElementById('playlist-share-btn');
-            if (publicToggle) publicToggle.checked = false;
-            if (shareBtn) shareBtn.style.display = 'none';
-
-            // Reset cover upload state
-            const coverUploadBtn = document.getElementById('playlist-cover-upload-btn');
-            const coverUrlInput = document.getElementById('playlist-cover-input');
-            const coverUploadStatus = document.getElementById('playlist-cover-upload-status');
-            const coverToggleUrlBtn = document.getElementById('playlist-cover-toggle-url-btn');
-            if (coverUploadBtn) {
-                coverUploadBtn.style.display = 'flex';
-            }
-            if (coverUrlInput) coverUrlInput.style.display = 'none';
-            if (coverUploadStatus) coverUploadStatus.style.display = 'none';
-            if (coverToggleUrlBtn) {
-                coverToggleUrlBtn.textContent = 'Paste URL';
-                coverToggleUrlBtn.dataset.tooltip = 'Switch to URL input';
-            }
-
-            modal.classList.add('active');
-            document.getElementById('playlist-name-input').focus();
-        }
-
-        if (e.target.closest('#create-folder-btn') || e.target.closest('#library-create-folder-card')) {
-            const modal = document.getElementById('folder-modal');
+        if (e.target.closest('#create-folder-btn')) {
             document.getElementById('folder-name-input').value = '';
             document.getElementById('folder-cover-input').value = '';
-            modal.classList.add('active');
+            document.getElementById('folder-modal').classList.add('active');
             document.getElementById('folder-name-input').focus();
         }
 
         if (e.target.closest('#folder-modal-save')) {
             const name = document.getElementById('folder-name-input').value.trim();
             const cover = document.getElementById('folder-cover-input').value.trim();
-
-            if (name) {
-                const folder = await db.createFolder(name, cover);
-                await syncManager.syncUserFolder(folder, 'create');
-                UIRenderer.instance.renderLibraryPage();
-                document.getElementById('folder-modal').classList.remove('active');
-            } else {
-                showNotification('Please enter a folder name.');
+            if (!name) {
+                showNotification('Enter a Folder Name.');
+                return;
             }
+            const folder = await db.createFolder(name, cover);
+            await syncManager.syncUserFolder(folder, 'create');
+            document.getElementById('folder-modal').classList.remove('active');
+            await UIRenderer.instance.renderLibraryPage();
         }
 
         if (e.target.closest('#folder-modal-cancel')) {
             document.getElementById('folder-modal').classList.remove('active');
         }
 
-        if (e.target.closest('#library-liked-tracks-view-list')) {
-            localStorage.setItem('libraryLikedTracksView', 'list');
-            if (window.location.pathname.split('/').filter(Boolean)[0] === 'library') {
-                await UIRenderer.instance.renderLibraryPage();
-            }
-        }
-        if (e.target.closest('#library-liked-tracks-view-grid')) {
-            localStorage.setItem('libraryLikedTracksView', 'grid');
-            if (window.location.pathname.split('/').filter(Boolean)[0] === 'library') {
-                await UIRenderer.instance.renderLibraryPage();
-            }
-        }
-
         if (e.target.closest('#delete-folder-btn')) {
             const folderId = window.location.pathname.split('/')[2];
-            if (
-                folderId &&
-                (await showConfirmDialog({
-                    title: 'Delete folder',
-                    message: 'Are you sure you want to delete this folder?',
-                    confirmLabel: 'Delete',
-                    isDanger: true,
-                }))
-            ) {
-                await db.deleteFolder(folderId);
-                // Sync deletion to cloud
-                await syncManager.syncUserFolder({ id: folderId }, 'delete');
-                navigate('/library');
-            }
-        }
-
-        if (e.target.closest('#playlist-modal-save')) {
-            let name = document.getElementById('playlist-name-input').value.trim();
-            let description = document.getElementById('playlist-description-input').value.trim();
-            const isPublic = document.getElementById('playlist-public-toggle')?.checked;
-            const isStrictAlbumMatch = document.getElementById('strict-album-match-toggle')?.checked;
-
-            if (name) {
-                const modal = document.getElementById('playlist-modal');
-                const editingId = modal.dataset.editingId;
-
-                const handlePublicStatus = async (playlist) => {
-                    playlist.isPublic = isPublic;
-                    if (isPublic) {
-                        try {
-                            await syncManager.publishPlaylist(playlist);
-                        } catch (e) {
-                            console.error('Failed to publish playlist:', e);
-                            showToast('Failed to publish playlist. Please ensure you are signed in.', 'error');
-                        }
-                    } else {
-                        try {
-                            await syncManager.unpublishPlaylist(playlist.id);
-                        } catch {
-                            // Ignore error if it wasn't public
-                        }
-                    }
-                    return playlist;
-                };
-
-                if (editingId) {
-                    // Edit
-                    const cover = document.getElementById('playlist-cover-input').value.trim();
-                    await db.getPlaylist(editingId).then(async (playlist) => {
-                        if (playlist) {
-                            playlist.name = name;
-                            playlist.cover = cover;
-                            playlist.description = description;
-                            await handlePublicStatus(playlist);
-                            await db.performTransaction('user_playlists', 'readwrite', (store) => store.put(playlist));
-                            await syncManager.syncUserPlaylist(playlist, 'update');
-                            UIRenderer.instance.renderLibraryPage();
-                            // Also update current page if we are on it
-                            if (window.location.pathname === `/userplaylist/${editingId}`) {
-                                UIRenderer.instance.renderPlaylistPage(editingId, 'user');
-                            }
-                            modal.classList.remove('active');
-                            delete modal.dataset.editingId;
-                        }
-                    });
-                } else {
-                    // Create
-                    const csvFileInput = document.getElementById('csv-file-input');
-                    const jspfFileInput = document.getElementById('jspf-file-input');
-                    const xspfFileInput = document.getElementById('xspf-file-input');
-                    const xmlFileInput = document.getElementById('xml-file-input');
-                    const m3uFileInput = document.getElementById('m3u-file-input');
-
-                    const importOptions = { strictArtistMatch: true, strictAlbumMatch: isStrictAlbumMatch };
-
-                    let tracks = [];
-                    let cover = document.getElementById('playlist-cover-input').value.trim();
-
-                    // Helper function for import progress
-                    const setupProgressElements = () => {
-                        const progressElement = document.getElementById('csv-import-progress');
-                        const progressFill = document.getElementById('csv-progress-fill');
-                        const progressCurrent = document.getElementById('csv-progress-current');
-                        const progressTotal = document.getElementById('csv-progress-total');
-                        const currentTrackElement = progressElement.querySelector('.current-track');
-                        const currentArtistElement = progressElement.querySelector('.current-artist');
-                        return {
-                            progressElement,
-                            progressFill,
-                            progressCurrent,
-                            progressTotal,
-                            currentTrackElement,
-                            currentArtistElement,
-                        };
-                    };
-
-                    if (jspfFileInput.files.length > 0) {
-                        // Import from JSPF
-                        const file = jspfFileInput.files[0];
-                        const {
-                            progressElement,
-                            progressFill,
-                            progressCurrent,
-                            progressTotal,
-                            currentTrackElement,
-                            currentArtistElement,
-                        } = setupProgressElements();
-
-                        try {
-                            progressElement.style.display = 'block';
-                            progressFill.style.width = '0%';
-                            progressCurrent.textContent = '0';
-                            currentTrackElement.textContent = 'Reading JSPF file...';
-                            if (currentArtistElement) currentArtistElement.textContent = '';
-
-                            const jspfText = await file.text();
-
-                            const result = await parseJSPF(jspfText, MusicAPI.instance, (progress) => {
-                                const percentage = progress.total > 0 ? (progress.current / progress.total) * 100 : 0;
-                                progressFill.style.width = `${Math.min(percentage, 100)}%`;
-                                progressCurrent.textContent = progress.current.toString();
-                                progressTotal.textContent = progress.total.toString();
-                                currentTrackElement.textContent = progress.currentTrack;
-                                if (currentArtistElement)
-                                    currentArtistElement.textContent = progress.currentArtist || '';
-                            });
-
-                            tracks = result.tracks;
-                            const missingTracks = result.missingTracks;
-
-                            if (tracks.length === 0) {
-                                await showAlertDialog({
-                                    title: 'Import failed',
-                                    message: 'No valid tracks were found in the JSPF file. Please check the format.',
-                                });
-                                progressElement.style.display = 'none';
-                                return;
-                            }
-                            console.log(`Imported ${tracks.length} tracks from JSPF`);
-
-                            // Auto-fill playlist metadata from JSPF if not provided
-                            const jspfData = result.jspfData;
-                            if (jspfData && jspfData.playlist) {
-                                const playlist = jspfData.playlist;
-                                if (!name && playlist.title) {
-                                    name = playlist.title;
-                                }
-                                if (!description && playlist.annotation) {
-                                    description = playlist.annotation;
-                                }
-                                if (!cover && playlist.image) {
-                                    cover = playlist.image;
-                                }
-                            }
-
-                            // Track JSPF import
-                            const jspfPlaylist = result.jspfData?.playlist;
-                            const jspfCreator =
-                                jspfPlaylist?.creator ||
-                                jspfPlaylist?.extension?.['https://musicbrainz.org/doc/jspf#playlist']?.creator ||
-                                'unknown';
-
-                            if (missingTracks.length > 0) {
-                                setTimeout(() => {
-                                    showMissingTracksNotification(missingTracks, name || 'Untitled');
-                                }, 500);
-                            }
-                        } catch (error) {
-                            console.error('Failed to parse JSPF', error);
-                            await showAlertDialog({
-                                title: 'Import failed',
-                                message: 'Failed to parse JSPF file: ' + error.message,
-                            });
-                            progressElement.style.display = 'none';
-                            return;
-                        } finally {
-                            setTimeout(() => {
-                                progressElement.style.display = 'none';
-                            }, 1000);
-                        }
-                    } else if (csvFileInput.files.length > 0) {
-                        const file = csvFileInput.files[0];
-                        const {
-                            progressElement,
-                            progressFill,
-                            progressCurrent,
-                            progressTotal,
-                            currentTrackElement,
-                            currentArtistElement,
-                        } = setupProgressElements();
-
-                        try {
-                            progressElement.style.display = 'block';
-                            progressFill.style.width = '0%';
-                            progressCurrent.textContent = '0';
-                            currentTrackElement.textContent = 'Reading CSV file...';
-                            if (currentArtistElement) currentArtistElement.textContent = '';
-
-                            const csvText = await file.text();
-                            const lines = csvText.trim().split('\n');
-                            const totalItems = Math.max(0, lines.length - 1);
-                            progressTotal.textContent = totalItems.toString();
-
-                            const result = await parseDynamicCSV(
-                                csvText,
-                                MusicAPI.instance,
-                                (progress) => {
-                                    const percentage = totalItems > 0 ? (progress.current / totalItems) * 100 : 0;
-                                    progressFill.style.width = `${Math.min(percentage, 100)}%`;
-                                    progressCurrent.textContent = progress.current.toString();
-                                    currentTrackElement.textContent = progress.currentItem;
-                                    if (currentArtistElement) {
-                                        currentArtistElement.textContent = progress.type
-                                            ? `Importing ${progress.type}...`
-                                            : '';
-                                    }
-                                },
-                                importOptions
-                            );
-
-                            const isLibraryImport =
-                                result.albums.length > 0 ||
-                                result.artists.length > 0 ||
-                                Object.keys(result.playlists).length > 1;
-
-                            if (isLibraryImport) {
-                                currentTrackElement.textContent = 'Adding to library...';
-
-                                const importResults = await importToLibrary(
-                                    result,
-                                    db,
-                                    (progress) => {
-                                        if (progress.action === 'playlist') {
-                                            currentTrackElement.textContent = `Creating playlist: ${progress.item}`;
-                                        } else {
-                                            currentTrackElement.textContent = `Adding ${progress.action}: ${progress.item}`;
-                                        }
-                                    },
-                                    {
-                                        favoriteTracks: false,
-                                        favoriteAlbums: false,
-                                        favoriteArtists: false,
-                                    }
-                                );
-
-                                console.log('Import results:', importResults);
-
-                                const summary = [];
-                                if (importResults.tracks.added > 0)
-                                    summary.push(`${importResults.tracks.added} tracks`);
-                                if (importResults.albums.added > 0)
-                                    summary.push(`${importResults.albums.added} albums`);
-                                if (importResults.artists.added > 0)
-                                    summary.push(`${importResults.artists.added} artists`);
-                                if (importResults.playlists.created > 0)
-                                    summary.push(`${importResults.playlists.created} playlists`);
-
-                                await showAlertDialog({
-                                    title: 'Import complete',
-                                    message: `Imported to library: ${summary.join(', ')}${
-                                        result.missingItems.length > 0
-                                            ? `. ${result.missingItems.length} items could not be found.`
-                                            : '.'
-                                    }`,
-                                });
-                                progressElement.style.display = 'none';
-                            }
-
-                            tracks = result.tracks;
-                            const missingTracks = result.missingItems.filter((i) => i.type === 'track');
-
-                            if (tracks.length === 0) {
-                                await showAlertDialog({
-                                    title: 'Import failed',
-                                    message: 'No valid tracks were found in the CSV file. Please check the format.',
-                                });
-                                progressElement.style.display = 'none';
-                                return;
-                            }
-                            console.log(`Imported ${tracks.length} tracks from CSV`);
-
-                            if (missingTracks.length > 0) {
-                                setTimeout(() => {
-                                    showMissingTracksNotification(missingTracks, name || 'Untitled');
-                                }, 500);
-                            }
-                        } catch (error) {
-                            console.error('Failed to parse CSV', error);
-                            await showAlertDialog({
-                                title: 'Import failed',
-                                message: 'Failed to parse CSV file: ' + error.message,
-                            });
-                            progressElement.style.display = 'none';
-                            return;
-                        } finally {
-                            setTimeout(() => {
-                                progressElement.style.display = 'none';
-                            }, 1000);
-                        }
-                    } else if (xspfFileInput.files.length > 0) {
-                        // Import from XSPF
-                        const file = xspfFileInput.files[0];
-                        const {
-                            progressElement,
-                            progressFill,
-                            progressCurrent,
-                            progressTotal,
-                            currentTrackElement,
-                            currentArtistElement,
-                        } = setupProgressElements();
-
-                        try {
-                            progressElement.style.display = 'block';
-                            progressFill.style.width = '0%';
-                            progressCurrent.textContent = '0';
-                            currentTrackElement.textContent = 'Reading XSPF file...';
-                            if (currentArtistElement) currentArtistElement.textContent = '';
-
-                            const xspfText = await file.text();
-
-                            const result = await parseXSPF(xspfText, MusicAPI.instance, (progress) => {
-                                const percentage = progress.total > 0 ? (progress.current / progress.total) * 100 : 0;
-                                progressFill.style.width = `${Math.min(percentage, 100)}%`;
-                                progressCurrent.textContent = progress.current.toString();
-                                progressTotal.textContent = progress.total.toString();
-                                currentTrackElement.textContent = progress.currentTrack;
-                                if (currentArtistElement)
-                                    currentArtistElement.textContent = progress.currentArtist || '';
-                            });
-
-                            tracks = result.tracks;
-                            const missingTracks = result.missingTracks;
-
-                            if (tracks.length === 0) {
-                                await showAlertDialog({
-                                    title: 'Import failed',
-                                    message: 'No valid tracks were found in the XSPF file. Please check the format.',
-                                });
-                                progressElement.style.display = 'none';
-                                return;
-                            }
-                            console.log(`Imported ${tracks.length} tracks from XSPF`);
-
-                            if (missingTracks.length > 0) {
-                                setTimeout(() => {
-                                    showMissingTracksNotification(missingTracks, name || 'Untitled');
-                                }, 500);
-                            }
-                        } catch (error) {
-                            console.error('Failed to parse XSPF', error);
-                            await showAlertDialog({
-                                title: 'Import failed',
-                                message: 'Failed to parse XSPF file: ' + error.message,
-                            });
-                            progressElement.style.display = 'none';
-                            return;
-                        } finally {
-                            setTimeout(() => {
-                                progressElement.style.display = 'none';
-                            }, 1000);
-                        }
-                    } else if (xmlFileInput.files.length > 0) {
-                        // Import from XML
-                        const file = xmlFileInput.files[0];
-                        const {
-                            progressElement,
-                            progressFill,
-                            progressCurrent,
-                            progressTotal,
-                            currentTrackElement,
-                            currentArtistElement,
-                        } = setupProgressElements();
-
-                        try {
-                            progressElement.style.display = 'block';
-                            progressFill.style.width = '0%';
-                            progressCurrent.textContent = '0';
-                            currentTrackElement.textContent = 'Reading XML file...';
-                            if (currentArtistElement) currentArtistElement.textContent = '';
-
-                            const xmlText = await file.text();
-
-                            const result = await parseXML(xmlText, MusicAPI.instance, (progress) => {
-                                const percentage = progress.total > 0 ? (progress.current / progress.total) * 100 : 0;
-                                progressFill.style.width = `${Math.min(percentage, 100)}%`;
-                                progressCurrent.textContent = progress.current.toString();
-                                progressTotal.textContent = progress.total.toString();
-                                currentTrackElement.textContent = progress.currentTrack;
-                                if (currentArtistElement)
-                                    currentArtistElement.textContent = progress.currentArtist || '';
-                            });
-
-                            tracks = result.tracks;
-                            const missingTracks = result.missingTracks;
-
-                            if (tracks.length === 0) {
-                                await showAlertDialog({
-                                    title: 'Import failed',
-                                    message: 'No valid tracks were found in the XML file. Please check the format.',
-                                });
-                                progressElement.style.display = 'none';
-                                return;
-                            }
-                            console.log(`Imported ${tracks.length} tracks from XML`);
-
-                            if (missingTracks.length > 0) {
-                                setTimeout(() => {
-                                    showMissingTracksNotification(missingTracks, name || 'Untitled');
-                                }, 500);
-                            }
-                        } catch (error) {
-                            console.error('Failed to parse XML', error);
-                            await showAlertDialog({
-                                title: 'Import failed',
-                                message: 'Failed to parse XML file: ' + error.message,
-                            });
-                            progressElement.style.display = 'none';
-                            return;
-                        } finally {
-                            setTimeout(() => {
-                                progressElement.style.display = 'none';
-                            }, 1000);
-                        }
-                    } else if (m3uFileInput.files.length > 0) {
-                        // Import from M3U/M3U8
-                        const file = m3uFileInput.files[0];
-                        const {
-                            progressElement,
-                            progressFill,
-                            progressCurrent,
-                            progressTotal,
-                            currentTrackElement,
-                            currentArtistElement,
-                        } = setupProgressElements();
-
-                        try {
-                            progressElement.style.display = 'block';
-                            progressFill.style.width = '0%';
-                            progressCurrent.textContent = '0';
-                            currentTrackElement.textContent = 'Reading M3U file...';
-                            if (currentArtistElement) currentArtistElement.textContent = '';
-
-                            const m3uText = await file.text();
-
-                            const result = await parseM3U(m3uText, MusicAPI.instance, (progress) => {
-                                const percentage = progress.total > 0 ? (progress.current / progress.total) * 100 : 0;
-                                progressFill.style.width = `${Math.min(percentage, 100)}%`;
-                                progressCurrent.textContent = progress.current.toString();
-                                progressTotal.textContent = progress.total.toString();
-                                currentTrackElement.textContent = progress.currentTrack;
-                                if (currentArtistElement)
-                                    currentArtistElement.textContent = progress.currentArtist || '';
-                            });
-
-                            tracks = result.tracks;
-                            const missingTracks = result.missingTracks;
-
-                            if (tracks.length === 0) {
-                                await showAlertDialog({
-                                    title: 'Import failed',
-                                    message: 'No valid tracks were found in the M3U file. Please check the format.',
-                                });
-                                progressElement.style.display = 'none';
-                                return;
-                            }
-                            console.log(`Imported ${tracks.length} tracks from M3U`);
-
-                            if (missingTracks.length > 0) {
-                                setTimeout(() => {
-                                    showMissingTracksNotification(missingTracks, name || 'Untitled');
-                                }, 500);
-                            }
-                        } catch (error) {
-                            console.error('Failed to parse M3U', error);
-                            await showAlertDialog({
-                                title: 'Import failed',
-                                message: 'Failed to parse M3U file: ' + error.message,
-                            });
-                            progressElement.style.display = 'none';
-                            return;
-                        } finally {
-                            setTimeout(() => {
-                                progressElement.style.display = 'none';
-                            }, 1000);
-                        }
-                    }
-
-                    // Check for pending tracks (from Add to Playlist -> New Playlist)
-                    const modal = document.getElementById('playlist-modal');
-                    if (modal._pendingTracks && Array.isArray(modal._pendingTracks)) {
-                        tracks = [...tracks, ...modal._pendingTracks];
-                        delete modal._pendingTracks;
-                        // Also clear CSV input if we came from there? No, keep it separate.
-                        console.log(`Added ${tracks.length} tracks (including pending)`);
-                    }
-
-                    await db.createPlaylist(name, tracks, cover, description).then(async (playlist) => {
-                        await handlePublicStatus(playlist);
-                        // Update DB again with isPublic flag
-                        await db.performTransaction('user_playlists', 'readwrite', (store) => store.put(playlist));
-                        await syncManager.syncUserPlaylist(playlist, 'create');
-                        UIRenderer.instance.renderLibraryPage();
-                        modal.classList.remove('active');
-                    });
-                }
-            } else {
-                showNotification('Please enter a playlist name.');
-            }
-        }
-
-        if (e.target.closest('#playlist-modal-cancel')) {
-            document.getElementById('playlist-modal').classList.remove('active');
-        }
-
-        if (e.target.closest('.edit-playlist-btn')) {
-            const card = e.target.closest('.user-playlist');
-            const playlistId = card.dataset.userPlaylistId;
-            await db.getPlaylist(playlistId).then(async (playlist) => {
-                if (playlist) {
-                    const modal = document.getElementById('playlist-modal');
-                    document.getElementById('playlist-modal-title').textContent = 'Edit Playlist';
-                    document.getElementById('playlist-name-input').value = playlist.name;
-                    document.getElementById('playlist-cover-input').value = playlist.cover || '';
-                    document.getElementById('playlist-description-input').value = playlist.description || '';
-
-                    // Set Public Toggle
-                    const publicToggle = document.getElementById('playlist-public-toggle');
-                    const shareBtn = document.getElementById('playlist-share-btn');
-
-                    // Check if actually public in Pocketbase to be sure (async) or trust local flag
-                    // We trust local flag for UI speed, but could verify.
-                    if (publicToggle) publicToggle.checked = !!playlist.isPublic;
-
-                    if (shareBtn) {
-                        shareBtn.style.display = playlist.isPublic ? 'flex' : 'none';
-                        shareBtn.onclick = () => {
-                            const url = getShareUrl(`/userplaylist/${playlist.id}`);
-                            navigator.clipboard
-                                .writeText(url)
-                                .then(() => showToast('Link copied to clipboard', 'success'))
-                                .catch(console.error);
-                        };
-                    }
-
-                    // Set cover upload state - show URL input if there's an existing cover
-                    const coverUploadBtn = document.getElementById('playlist-cover-upload-btn');
-                    const coverUrlInput = document.getElementById('playlist-cover-input');
-                    const coverToggleUrlBtn = document.getElementById('playlist-cover-toggle-url-btn');
-                    if (playlist.cover) {
-                        if (coverUploadBtn) coverUploadBtn.style.display = 'flex';
-                        if (coverUrlInput) coverUrlInput.style.display = 'block';
-                        if (coverToggleUrlBtn) {
-                            coverToggleUrlBtn.textContent = 'Hide URL';
-                            coverToggleUrlBtn.dataset.tooltip = 'Switch to file upload';
-                        }
-                    } else {
-                        if (coverUploadBtn) {
-                            coverUploadBtn.style.display = 'flex';
-                        }
-                        if (coverUrlInput) coverUrlInput.style.display = 'none';
-                        if (coverToggleUrlBtn) {
-                            coverToggleUrlBtn.textContent = 'Paste URL';
-                            coverToggleUrlBtn.dataset.tooltip = 'Switch to URL input';
-                        }
-                    }
-
-                    modal.dataset.editingId = playlistId;
-                    document.getElementById('import-section').style.display = 'none';
-                    modal.classList.add('active');
-                    document.getElementById('playlist-name-input').focus();
-                }
+            const isConfirmed = await showConfirmDialog({
+                title: 'Delete Folder',
+                message: 'The Folder Is Deleted for Good. Its Playlists Stay in Your Library.',
+                confirmLabel: 'Delete',
+                isDanger: true,
             });
+            if (!isConfirmed) return;
+            await db.deleteFolder(folderId);
+            await syncManager.syncUserFolder({ id: folderId }, 'delete');
+            navigate('/library');
         }
 
-        if (e.target.closest('.delete-playlist-btn')) {
-            const card = e.target.closest('.user-playlist');
-            const playlistId = card.dataset.userPlaylistId;
-            if (
-                await showConfirmDialog({
-                    title: 'Delete playlist',
-                    message: 'Are you sure you want to delete this playlist?',
-                    confirmLabel: 'Delete',
-                    isDanger: true,
-                })
-            ) {
-                await db.deletePlaylist(playlistId);
-                await syncManager.syncUserPlaylist({ id: playlistId }, 'delete');
-                UIRenderer.instance.renderLibraryPage();
-            }
-        }
-
-        const libraryExportBtn = e.target.closest('.export-playlist-btn');
-        if (libraryExportBtn && libraryExportBtn.id !== 'export-playlist-btn') {
-            e.preventDefault();
-            e.stopPropagation();
-            const card = libraryExportBtn.closest('.user-playlist');
-            const playlistId = card?.dataset.userPlaylistId;
-            if (playlistId) {
-                showExportPlaylistMenu(libraryExportBtn, playlistId);
-            }
-        }
-
-        if (e.target.closest('#edit-playlist-btn')) {
-            const playlistId = window.location.pathname.split('/')[2];
-            await db
-                .getPlaylist(playlistId)
-                .then((playlist) => {
-                    if (playlist) {
-                        const modal = document.getElementById('playlist-modal');
-                        document.getElementById('playlist-modal-title').textContent = 'Edit Playlist';
-                        document.getElementById('playlist-name-input').value = playlist.name;
-                        document.getElementById('playlist-cover-input').value = playlist.cover || '';
-                        document.getElementById('playlist-description-input').value = playlist.description || '';
-
-                        const publicToggle = document.getElementById('playlist-public-toggle');
-                        const shareBtn = document.getElementById('playlist-share-btn');
-
-                        if (publicToggle) publicToggle.checked = !!playlist.isPublic;
-                        if (shareBtn) {
-                            shareBtn.style.display = playlist.isPublic ? 'flex' : 'none';
-                            shareBtn.onclick = async () => {
-                                const url = getShareUrl(`/userplaylist/${playlist.id}`);
-                                await navigator.clipboard
-                                    .writeText(url)
-                                    .then(() => showToast('Link copied to clipboard', 'success'))
-                                    .catch(console.error);
-                            };
-                        }
-
-                        // Set cover upload state - show URL input if there's an existing cover
-                        const coverUploadBtn = document.getElementById('playlist-cover-upload-btn');
-                        const coverUrlInput = document.getElementById('playlist-cover-input');
-                        const coverToggleUrlBtn = document.getElementById('playlist-cover-toggle-url-btn');
-                        if (playlist.cover) {
-                            if (coverUploadBtn) coverUploadBtn.style.display = 'flex';
-                            if (coverUrlInput) coverUrlInput.style.display = 'block';
-                            if (coverToggleUrlBtn) {
-                                coverToggleUrlBtn.textContent = 'Hide URL';
-                                coverToggleUrlBtn.dataset.tooltip = 'Switch to file upload';
-                            }
-                        } else {
-                            if (coverUploadBtn) {
-                                coverUploadBtn.style.display = 'flex';
-                            }
-                            if (coverUrlInput) coverUrlInput.style.display = 'none';
-                            if (coverToggleUrlBtn) {
-                                coverToggleUrlBtn.textContent = 'Paste URL';
-                                coverToggleUrlBtn.dataset.tooltip = 'Switch to URL input';
-                            }
-                        }
-
-                        modal.dataset.editingId = playlistId;
-                        document.getElementById('import-section').style.display = 'none';
-                        modal.classList.add('active');
-                        document.getElementById('playlist-name-input').focus();
-                    }
-                })
-                .catch(console.error);
-        }
-
-        if (e.target.closest('#delete-playlist-btn')) {
-            const playlistId = window.location.pathname.split('/')[2];
-            if (
-                await showConfirmDialog({
-                    title: 'Delete playlist',
-                    message: 'Are you sure you want to delete this playlist?',
-                    confirmLabel: 'Delete',
-                    isDanger: true,
-                })
-            ) {
-                await db.deletePlaylist(playlistId);
-                await syncManager.syncUserPlaylist({ id: playlistId }, 'delete');
-                navigate('/library');
-            }
-        }
-
-        const detailExportBtn = e.target.closest('#export-playlist-btn');
-        if (detailExportBtn) {
-            e.stopPropagation();
-            const playlistId = detailExportBtn.dataset.userPlaylistId || window.location.pathname.split('/')[2];
-            if (playlistId) {
-                showExportPlaylistMenu(detailExportBtn, playlistId);
-            }
-        }
-
-        if (e.target.closest('.remove-from-playlist-btn')) {
-            e.stopPropagation();
-            const btn = e.target.closest('.remove-from-playlist-btn');
-            const playlistId = window.location.pathname.split('/')[2];
-
-            await db.getPlaylist(playlistId).then(async (playlist) => {
-                let trackId = null;
-                let trackType = null;
-
-                // Prefer ID if available (from sorted view)
-                if (btn.dataset.trackId) {
-                    trackId = btn.dataset.trackId;
-                    trackType = btn.dataset.type || 'track';
-                } else if (btn.dataset.trackIndex) {
-                    // Fallback to index (legacy/unsorted)
-                    const index = parseInt(btn.dataset.trackIndex);
-                    if (playlist && playlist.tracks[index]) {
-                        trackId = playlist.tracks[index].id;
-                        trackType = playlist.tracks[index].type || 'track';
-                    }
-                }
-
-                if (trackId) {
-                    const updatedPlaylist = await db.removeTrackFromPlaylist(playlistId, trackId, trackType);
-                    await syncManager.syncUserPlaylist(updatedPlaylist, 'update');
-                    const scrollTop = document.querySelector('.main-content').scrollTop;
-                    await UIRenderer.instance.renderPlaylistPage(playlistId, 'user');
-                    document.querySelector('.main-content').scrollTop = scrollTop;
-                }
-            });
-        }
-
-        if (e.target.closest('#play-playlist-btn')) {
-            const btn = e.target.closest('#play-playlist-btn');
-            if (btn.disabled) return;
-
-            const playlistId = window.location.pathname.split('/')[2];
-            if (!playlistId) return;
-
-            try {
-                let tracks;
-                const userPlaylist = await db.getPlaylist(playlistId);
-                if (userPlaylist) {
-                    tracks = userPlaylist.tracks;
-                } else {
-                    // Try API, if fail, try Public Pocketbase
-                    try {
-                        const { tracks: apiTracks } = await MusicAPI.instance.getPlaylist(playlistId);
-                        tracks = apiTracks;
-                    } catch (e) {
-                        const publicPlaylist = await syncManager.getPublicPlaylist(playlistId);
-                        if (publicPlaylist) {
-                            tracks = publicPlaylist.tracks;
-                        } else {
-                            throw e;
-                        }
-                    }
-                }
-                if (tracks.length > 0) {
-                    Player.instance.setQueue(tracks, 0);
-                    document.getElementById('shuffle-btn').classList.remove('active');
-                    await Player.instance.playTrackFromQueue();
-                }
-            } catch (error) {
-                console.error('Failed to play playlist:', error);
-                showToast('Failed to play playlist: ' + error.message, 'error');
-            }
-        }
-
-        if (e.target.closest('#download-album-btn')) {
-            const btn = e.target.closest('#download-album-btn');
-            if (btn.disabled) return;
-
-            const albumId = window.location.pathname.split('/')[2];
-            if (!albumId) return;
-
-            btn.disabled = true;
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = `${SVG_ANIMATE_SPIN(20)}<span>Downloading...</span>`;
-
-            try {
-                const { album, tracks } = await MusicAPI.instance.getAlbum(albumId);
-                const { downloadAlbum } = await loadDownloadsModule();
-                await downloadAlbum(
-                    album,
-                    tracks,
-                    MusicAPI.instance,
-                    downloadQualitySettings.getQuality(),
-                    lyricsManager
-                );
-            } catch (error) {
-                console.error('Album download failed:', error);
-                showToast('Failed to download album: ' + error.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-            }
-        }
-
-        if (e.target.closest('#add-album-to-playlist-btn')) {
-            const btn = e.target.closest('#add-album-to-playlist-btn');
-            if (btn.disabled) return;
-
-            const albumId = window.location.pathname.split('/')[2];
-            if (!albumId) return;
-
-            try {
-                const { tracks } = await MusicAPI.instance.getAlbum(albumId);
-
-                if (!tracks || tracks.length === 0) {
-                    const { showNotification } = await loadDownloadsModule();
-                    showNotification('No tracks found in this album.');
-                    return;
-                }
-
-                const modal = document.getElementById('playlist-select-modal');
-                const list = document.getElementById('playlist-select-list');
-                const cancelBtn = document.getElementById('playlist-select-cancel');
-                const overlay = modal.querySelector('.modal-overlay');
-
-                const playlists = await db.getPlaylists(false);
-
-                list.innerHTML =
-                    `
-                    <div class="modal-option create-new-option" style="border-bottom: 1px solid var(--border); margin-bottom: 0.5rem;">
-                        <span style="font-weight: 600; color: var(--primary);">+ Create New Playlist</span>
-                    </div>
-                ` +
-                    playlists
-                        .map(
-                            (p) => `
-                    <div class="modal-option" data-id="${p.id}">
-                        <span>${p.name}</span>
-                    </div>
-                `
-                        )
-                        .join('');
-
-                const closeModal = () => {
-                    modal.classList.remove('active');
-                    cleanup();
-                };
-
-                const handleOptionClick = async (e) => {
-                    const option = e.target.closest('.modal-option');
-                    if (!option) return;
-
-                    if (option.classList.contains('create-new-option')) {
-                        closeModal();
-                        const createModal = document.getElementById('playlist-modal');
-                        document.getElementById('playlist-modal-title').textContent = 'Create Playlist';
-                        document.getElementById('playlist-name-input').value = '';
-                        document.getElementById('playlist-cover-input').value = '';
-                        createModal.dataset.editingId = '';
-                        document.getElementById('import-section').style.display = 'none'; // Hide import for simple add
-
-                        // Pass tracks
-                        createModal._pendingTracks = tracks;
-
-                        createModal.classList.add('active');
-                        document.getElementById('playlist-name-input').focus();
-                        return;
-                    }
-
-                    const playlistId = option.dataset.id;
-
-                    try {
-                        await db.addTracksToPlaylist(playlistId, tracks);
-                        const updatedPlaylist = await db.getPlaylist(playlistId);
-                        await syncManager.syncUserPlaylist(updatedPlaylist, 'update');
-                        const { showNotification } = await loadDownloadsModule();
-                        showNotification(`Added ${tracks.length} tracks to playlist.`);
-                        closeModal();
-                    } catch (err) {
-                        console.error(err);
-                        const { showNotification } = await loadDownloadsModule();
-                        showNotification('Failed to add tracks.');
-                    }
-                };
-
-                const cleanup = () => {
-                    cancelBtn.removeEventListener('click', closeModal);
-                    overlay.removeEventListener('click', closeModal);
-                    list.removeEventListener('click', handleOptionClick);
-                };
-
-                cancelBtn.addEventListener('click', closeModal);
-                overlay.addEventListener('click', closeModal);
-                list.addEventListener('click', handleOptionClick);
-
-                modal.classList.add('active');
-            } catch (error) {
-                console.error('Failed to prepare album for playlist:', error);
-                const { showNotification } = await loadDownloadsModule();
-                showNotification('Failed to load album tracks.');
-            }
-        }
-
-        if (e.target.closest('#play-artist-radio-btn')) {
-            const btn = e.target.closest('#play-artist-radio-btn');
-            if (btn.disabled) return;
-
-            const artistId = window.location.pathname.split('/')[2];
-            if (!artistId) return;
-
-            btn.disabled = true;
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = `${SVG_ANIMATE_SPIN(20)}<span>Loading...</span>`;
-
-            try {
-                const artist = await MusicAPI.instance.getArtist(artistId);
-
-                const allReleases = [...(artist.albums || []), ...(artist.eps || [])];
-                if (allReleases.length === 0) {
-                    throw new Error('No albums or EPs found for this artist');
-                }
-
-                const trackSet = new Set();
-                const allTracks = [];
-
-                const chunks = [];
-                const chunkSize = 3;
-                const albums = allReleases;
-
-                for (let i = 0; i < albums.length; i += chunkSize) {
-                    chunks.push(albums.slice(i, i + chunkSize));
-                }
-
-                for (const chunk of chunks) {
-                    await Promise.all(
-                        chunk.map(async (album) => {
-                            try {
-                                const { tracks } = await MusicAPI.instance.getAlbum(album.id);
-                                tracks.forEach((track) => {
-                                    if (!trackSet.has(track.id)) {
-                                        trackSet.add(track.id);
-                                        allTracks.push(track);
-                                    }
-                                });
-                            } catch (err) {
-                                console.warn(`Failed to fetch tracks for album ${album.title}:`, err);
-                            }
-                        })
-                    );
-                }
-
-                if (allTracks.length > 0) {
-                    for (let i = allTracks.length - 1; i > 0; i--) {
-                        const j = Math.floor(Math.random() * (i + 1));
-                        [allTracks[i], allTracks[j]] = [allTracks[j], allTracks[i]];
-                    }
-
-                    Player.instance.setQueue(allTracks, 0);
-                    await Player.instance.playTrackFromQueue();
-                } else {
-                    throw new Error('No tracks found across all albums');
-                }
-            } catch (error) {
-                console.error('Artist radio failed:', error);
-                showToast('Failed to start artist radio: ' + error.message, 'error');
-            } finally {
-                if (document.body.contains(btn)) {
-                    btn.disabled = false;
-                    btn.innerHTML = originalHTML;
-                }
-            }
-        }
-
-        if (e.target.closest('#shuffle-liked-tracks-btn')) {
-            const btn = e.target.closest('#shuffle-liked-tracks-btn');
-            if (btn.disabled) return;
-
-            try {
-                const likedTracks = await db.getFavorites('track');
-                if (likedTracks.length > 0) {
-                    // Shuffle array
-                    for (let i = likedTracks.length - 1; i > 0; i--) {
-                        const j = Math.floor(Math.random() * (i + 1));
-                        [likedTracks[i], likedTracks[j]] = [likedTracks[j], likedTracks[i]];
-                    }
-                    Player.instance.setQueue(likedTracks, 0);
-                    document.getElementById('shuffle-btn').classList.remove('active');
-                    await Player.instance.playTrackFromQueue();
-                }
-            } catch (error) {
-                console.error('Failed to shuffle liked tracks:', error);
-            }
-        }
-
-        if (e.target.closest('#download-liked-tracks-btn')) {
-            const btn = e.target.closest('#download-liked-tracks-btn');
-            if (btn.disabled) return;
-
-            btn.disabled = true;
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = SVG_ANIMATE_SPIN(16);
-
-            try {
-                const likedTracks = await db.getFavorites('track');
-                if (likedTracks.length === 0) {
-                    showToast('No liked tracks to download', 'info');
-                    return;
-                }
-                const { downloadLikedTracks } = await loadDownloadsModule();
-                await downloadLikedTracks(
-                    likedTracks,
-                    MusicAPI.instance,
-                    downloadQualitySettings.getQuality(),
-                    lyricsManager
-                );
-            } catch (error) {
-                console.error('Liked tracks download failed:', error);
-                showToast('Failed to download liked tracks: ' + error.message, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-            }
-        }
-
-        if (e.target.closest('#download-discography-btn')) {
-            const btn = e.target.closest('#download-discography-btn');
-            if (btn.disabled) return;
-
-            const artistId = window.location.pathname.split('/')[2];
-            if (!artistId) return;
-
-            try {
-                const artist = await MusicAPI.instance.getArtist(artistId);
-                showDiscographyDownloadModal(
-                    artist,
-                    MusicAPI.instance,
-                    downloadQualitySettings.getQuality(),
-                    lyricsManager,
-                    btn
-                );
-            } catch (error) {
-                console.error('Failed to load artist for discography download:', error);
-                showToast('Failed to load artist: ' + error.message, 'error');
-            }
-        }
-
-        // Local files selection handler
         if (e.target.closest('#select-local-folder-btn') || e.target.closest('#change-local-folder-btn')) {
-            const isChange = e.target.closest('#change-local-folder-btn') !== null;
             try {
-                const handle = await window.showDirectoryPicker({
-                    id: 'music-folder',
-                    mode: 'read',
-                });
-
+                const handle = await window.showDirectoryPicker({ id: 'music-folder', mode: 'read' });
                 await db.saveSetting('local_folder_handle', handle);
-
-                const btn = document.getElementById('select-local-folder-btn');
-                const btnText = document.getElementById('select-local-folder-text');
-                if (btn) {
-                    if (btnText) btnText.textContent = 'Scanning…';
-                    else btn.textContent = 'Scanning…';
-                    btn.disabled = true;
-                }
-
-                const tracks = scanLocalMediaFolder(true);
-                UIRenderer.instance.renderLibraryPage();
-            } catch (err) {
-                if (err.name !== 'AbortError') {
-                    console.error('Error selecting folder:', err);
-                    await showAlertDialog({
-                        title: 'Folder access failed',
-                        message: 'Failed to access folder. Please try again.',
-                    });
-                }
-                const btn = document.getElementById('select-local-folder-btn');
-                const btnText = document.getElementById('select-local-folder-text');
-                if (btn) {
-                    if (btnText) btnText.textContent = 'Select music folder';
-                    else btn.textContent = 'Select music folder';
-                    btn.disabled = false;
-                }
+                window.localFilesCache = undefined;
+                const scan = scanLocalMediaFolder();
+                await UIRenderer.instance.renderLibraryPage();
+                await scan;
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+                console.error('Failed to open the local folder:', error);
+                await showAlertDialog({
+                    title: 'Folder Not Opened',
+                    message: 'The Browser Could Not Read That Folder. Choose It Again and Allow Access.',
+                });
             }
         }
     });
@@ -2520,19 +1157,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    window.addEventListener('online', () => {
-        hideOfflineNotification();
-        console.log('Back online');
-    });
-
-    window.addEventListener('offline', () => {
-        showOfflineNotification();
-        console.log('Gone offline');
-    });
+    window.addEventListener('online', () => showNotification('You Are Back Online'));
+    window.addEventListener('offline', () =>
+        showNotification('You Are Offline. Only Downloaded and Local Music Will Play.')
+    );
 
     document.querySelector('.now-playing-bar .play-pause-btn').innerHTML = SVG_PLAY(20);
 
     const router = createRouter(UIRenderer.instance);
+
+    let shownPath = window.location.pathname;
 
     const handleRouteChange = async (event) => {
         const overlay = document.getElementById('fullscreen-cover-overlay');
@@ -2543,8 +1177,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         if (event && event.state && event.state.exitTrap) {
-            const { showNotification } = await loadDownloadsModule();
-            showNotification('Press back again to exit');
+            showNotification('Press Back Again to Exit');
             setTimeout(() => {
                 if (history.state && history.state.exitTrap) {
                     history.pushState({ app: true }, '', window.location.pathname);
@@ -2553,22 +1186,25 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
-        // Intercept back navigation to close modals first if setting is enabled
-        if (event && modalSettings.shouldInterceptBackToClose() && modalSettings.hasOpenModalsOrPanels()) {
+        // Back closes the open panel or dialog first if the setting is enabled. Links dispatch an untrusted event
+        // through navigate() and still open their page.
+        const isBackButton = event?.isTrusted && modalSettings.shouldInterceptBackToClose();
+        if (isBackButton && (sidePanelManager.isOpen() || hasOpenModal())) {
             sidePanelManager.close();
-            modalSettings.closeAllModals();
-            history.pushState(history.state || { app: true }, '', window.location.pathname);
+            closeAllModals();
+            history.pushState({ app: true }, '', shownPath);
             return;
         }
 
         // Close side panel (queue/lyrics) and modals on navigation if setting is enabled
         if (modalSettings.shouldCloseOnNavigation()) {
             sidePanelManager.close();
-            modalSettings.closeAllModals();
+            closeAllModals();
         }
 
         delete document.documentElement.dataset.routeReady;
         await router();
+        shownPath = window.location.pathname;
         document.documentElement.dataset.routeReady = 'true';
         if (window.location.pathname.replace(/\/+$/, '') === '/about') {
             void fetchcontributors();
@@ -2625,7 +1261,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 },
                 onNeedRefresh() {
                     if (import.meta.env.DEV) {
-                        console.info('Service Worker update available in dev; reload manually when ready.');
+                        console.log('Service Worker update available in dev; reload manually when ready.');
                         return;
                     }
 
@@ -2646,27 +1282,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    document.getElementById('show-shortcuts-btn')?.addEventListener('click', () => {
-        showKeyboardShortcuts();
-    });
-
     document.getElementById('customize-shortcuts-btn')?.addEventListener('click', () => {
-        showCustomizeShortcutsModal();
+        showCustomizeShortcuts();
     });
-
-    // Font Settings
-    const fontSelect = document.getElementById('font-select');
-    if (fontSelect) {
-        const savedFont = localStorage.getItem('monochrome-font');
-        if (savedFont) {
-            fontSelect.value = savedFont;
-        }
-        fontSelect.addEventListener('change', (e) => {
-            const font = e.target.value;
-            document.documentElement.style.setProperty('--font-family', font);
-            localStorage.setItem('monochrome-font', font);
-        });
-    }
 
     // Listener for Pocketbase Sync updates
     window.addEventListener('library-changed', () => {
@@ -2691,150 +1309,25 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    const contextMenu = document.getElementById('context-menu');
-    if (contextMenu) {
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
-                    if (contextMenu.style.display === 'block') {
-                        const track = contextMenu._contextTrack;
-                        const albumItem = contextMenu.querySelector('[data-action="go-to-album"]');
-
-                        if (track) {
-                            if (albumItem) {
-                                let label = 'album';
-                                const albumType = track.album?.type?.toUpperCase();
-                                const trackCount = track.album?.numberOfTracks;
-
-                                if (albumType === 'SINGLE' || trackCount === 1) label = 'single';
-                                else if (albumType === 'EP') label = 'EP';
-                                else if (trackCount && trackCount <= 6) label = 'EP';
-
-                                albumItem.textContent = `Go to ${label}`;
-                                albumItem.style.display = track.album ? 'block' : 'none';
-                            }
-                        }
-                    }
-                }
-            });
-        });
-
-        observer.observe(contextMenu, { attributes: true });
-    }
-
-    const headerAccountBtn = document.getElementById('header-account-btn');
-    const headerAccountDropdown = document.getElementById('header-account-dropdown');
-    const headerAccountImg = document.getElementById('header-account-img');
-    const headerAccountIcon = document.getElementById('header-account-icon');
-
-    // Temporarily disable accounts - show popup
-    const isAccountsDisabled = false;
-
-    if (headerAccountBtn && headerAccountDropdown) {
-        if (isAccountsDisabled) {
-            headerAccountBtn.style.opacity = '0.5';
-            headerAccountBtn.style.cursor = 'not-allowed';
-            headerAccountBtn.dataset.tooltip = 'Accounts temporarily unavailable';
-            headerAccountBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                showToast('Accounts are temporarily unavailable', 'info');
-            });
-        } else {
-            headerAccountBtn.addEventListener('click', async (e) => {
-                e.stopPropagation();
-                headerAccountDropdown.classList.toggle('active');
-                await updateAccountDropdown();
-            });
-        }
-
-        document.addEventListener('click', (e) => {
-            if (!headerAccountBtn.contains(e.target) && !headerAccountDropdown.contains(e.target)) {
-                headerAccountDropdown.classList.remove('active');
-            }
-        });
-
-        async function updateAccountDropdown() {
-            const user = authManager?.user;
-            headerAccountDropdown.innerHTML = '';
-
-            if (!user) {
-                const iconBtnStyle =
-                    'background:none;border:none;cursor:pointer;width:32px;height:32px;padding:0;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;transition:opacity 0.15s';
-                headerAccountDropdown.innerHTML = `
-                    <span style="font-size:0.75rem;color:var(--muted-foreground);padding:0.25rem 0.5rem">Connect with</span>
-                    <div style="display:flex;width:100%;justify-content:space-evenly;padding:0.25rem 0.5rem;align-items:center">
-                        <button id="header-discord-auth" aria-label="Connect with Discord" data-tooltip="Discord" style="${iconBtnStyle}">${discordSvg}</button>
-                        <button id="header-google-auth" aria-label="Connect with Google" data-tooltip="Google" style="${iconBtnStyle}">${googleSvg}</button>
-                        <button id="header-github-auth" aria-label="Connect with GitHub" data-tooltip="GitHub" style="${iconBtnStyle}">${githubSvg}</button>
-                    </div>
-                    <hr style="border:none;border-top:1px solid var(--border);margin:0.25rem 0">
-                    <button class="btn-secondary" id="header-email-auth">Connect with email</button>
-                `;
-
-                for (const id of ['header-discord-auth', 'header-google-auth', 'header-github-auth']) {
-                    const btn = document.getElementById(id);
-                    const svg = btn.querySelector('svg');
-                    svg.style.display = 'block';
-                    svg.style.filter = 'brightness(0) invert(1)';
-                    svg.style.transition = 'filter 0.15s';
-                    btn.addEventListener('mouseenter', () => {
-                        svg.style.filter = 'brightness(0) invert(0.5)';
-                    });
-                    btn.addEventListener('mouseleave', () => {
-                        svg.style.filter = 'brightness(0) invert(1)';
-                    });
-                }
-
-                document.getElementById('header-google-auth').onclick = () => authManager.signInWithGoogle();
-                document.getElementById('header-github-auth').onclick = () => authManager.signInWithGitHub();
-                document.getElementById('header-discord-auth').onclick = () => authManager.signInWithDiscord();
-                document.getElementById('header-email-auth').onclick = () => {
-                    document.getElementById('email-auth-modal').classList.add('active');
-                    headerAccountDropdown.classList.remove('active');
-                };
-            } else {
-                const data = await syncManager.getUserData();
-                const hasProfile = data && data.profile && data.profile.username;
-
-                if (hasProfile) {
-                    headerAccountDropdown.innerHTML = `
-                        <button class="btn-secondary" id="header-view-profile">My Profile</button>
-                        <button class="btn-secondary danger" id="header-sign-out">Sign Out</button>
-                    `;
-                    document.getElementById('header-view-profile').onclick = () => {
-                        navigate(`/user/@${data.profile.username}`);
-                        headerAccountDropdown.classList.remove('active');
-                    };
-                } else {
-                    headerAccountDropdown.innerHTML = `
-                        <button class="btn-primary" id="header-create-profile">Create Profile</button>
-                        <button class="btn-secondary danger" id="header-sign-out">Sign Out</button>
-                    `;
-                    document.getElementById('header-create-profile').onclick = async () => {
-                        openEditProfile().catch(console.error);
-                        headerAccountDropdown.classList.remove('active');
-                    };
-                }
-
-                document.getElementById('header-sign-out').onclick = () => authManager.signOut();
-            }
-        }
-
-        authManager.onAuthStateChanged(async (user) => {
-            if (user) {
-                const data = await syncManager.getUserData();
-                if (data && data.profile && data.profile.avatar_url) {
-                    headerAccountImg.src = data.profile.avatar_url + '?s=100';
-                    headerAccountImg.style.display = 'block';
-                    headerAccountIcon.style.display = 'none';
-                    return;
-                }
-            }
-            headerAccountImg.style.display = 'none';
-            headerAccountIcon.style.display = 'flex';
-        });
-    }
+    const accountImg = document.getElementById('header-account-img');
+    const accountIcon = document.getElementById('header-account-icon');
+    authManager.onAuthStateChanged(async (user) => {
+        const data = user ? await syncManager.getUserData() : null;
+        const avatarUrl = data?.profile?.avatar_url;
+        if (avatarUrl) accountImg.src = `${avatarUrl}?s=100`;
+        accountImg.hidden = !avatarUrl;
+        accountIcon.hidden = Boolean(avatarUrl);
+    });
 });
+
+function syncSidebarToggle() {
+    const isCollapsed = document.body.classList.contains('sidebar-collapsed');
+    const toggleBtn = document.getElementById('sidebar-toggle');
+    const label = isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar';
+    toggleBtn.innerHTML = isCollapsed ? SVG_RIGHT_ARROW(20) : SVG_LEFT_ARROW(20);
+    toggleBtn.dataset.tooltip = label;
+    toggleBtn.setAttribute('aria-label', label);
+}
 
 function showUpdateNotification(updateCallback) {
     // Remove any existing update notification
@@ -2846,16 +1339,11 @@ function showUpdateNotification(updateCallback) {
     const notification = document.createElement('div');
     notification.className = 'update-notification';
     notification.innerHTML = `
-        <div>
-            <strong>Update Available</strong>
-            <p>A new version of Monochrome is available.</p>
-        </div>
-        <div class="update-notification-actions">
-            <button class="btn-primary" id="update-now-btn">Update now</button>
-            <button class="btn-icon" id="dismiss-update-btn" aria-label="Dismiss update notification" data-tooltip="Dismiss">
-                ${SVG_CLOSE(16)}
-            </button>
-        </div>
+        <p>A New Version Is Ready.</p>
+        <button type="button" class="btn-primary" id="update-now-btn">Update Now</button>
+        <button type="button" class="btn-icon" id="dismiss-update-btn" aria-label="Dismiss" data-tooltip="Dismiss">
+            ${SVG_CLOSE(18)}
+        </button>
     `;
     document.body.appendChild(notification);
 
@@ -2872,464 +1360,4 @@ function showUpdateNotification(updateCallback) {
     document.getElementById('dismiss-update-btn').addEventListener('click', () => {
         notification.remove();
     });
-}
-
-function trackNeedsEnrichment(track) {
-    if (!track || !track.id) return false;
-    if (track.isPodcast || track.isTracker) return false;
-    return !track.isrc || !track.album?.title || !track.album?.artist?.name || track.trackNumber == null;
-}
-
-async function enrichTrack(track, api) {
-    try {
-        const full = await api.getTrackMetadata(track.id);
-        if (!full) return track;
-        return {
-            ...track,
-            title: track.title || full.title || null,
-            isrc: track.isrc || full.isrc || null,
-            trackNumber: track.trackNumber ?? full.trackNumber ?? null,
-            copyright: track.copyright || full.copyright || null,
-            version: track.version || full.version || null,
-            explicit: track.explicit || !!full.explicit,
-            duration: track.duration || full.duration || null,
-            artists: track.artists?.length ? track.artists : full.artists || [],
-            artist: track.artist || full.artist || null,
-            streamStartDate: track.streamStartDate || full.streamStartDate || null,
-            album:
-                track.album && track.album.title && track.album.artist?.name
-                    ? track.album
-                    : full.album
-                      ? {
-                            id: full.album.id ?? track.album?.id ?? null,
-                            title: full.album.title ?? track.album?.title ?? null,
-                            cover: full.album.cover ?? track.album?.cover ?? null,
-                            releaseDate: full.album.releaseDate ?? track.album?.releaseDate ?? null,
-                            artist: full.album.artist ?? track.album?.artist ?? null,
-                            numberOfTracks: full.album.numberOfTracks ?? track.album?.numberOfTracks ?? null,
-                        }
-                      : track.album || null,
-        };
-    } catch (err) {
-        console.warn(`Failed to enrich track ${track.id}:`, err);
-        return track;
-    }
-}
-
-async function exportUserPlaylist(playlistId, format) {
-    const playlist = await db.getPlaylist(playlistId);
-    if (!playlist) {
-        showNotification('Playlist not found.');
-        return;
-    }
-    const rawTracks = Array.isArray(playlist.tracks) ? playlist.tracks : [];
-    const safeName = sanitizeForFilename(playlist.name || playlist.title || 'playlist');
-
-    const api = MusicAPI.instance;
-    const needsEnrich = rawTracks.some(trackNeedsEnrichment);
-    if (needsEnrich) {
-        showNotification('Fetching track details for export…');
-    }
-    const tracks = api
-        ? await Promise.all(rawTracks.map((t) => (trackNeedsEnrichment(t) ? enrichTrack(t, api) : t)))
-        : rawTracks;
-
-    let content;
-    let mime;
-    let extension;
-    if (format === 'json') {
-        content = generateFullJSON(playlist, tracks);
-        mime = 'application/json;charset=utf-8;';
-        extension = 'json';
-    } else {
-        content = generateFullCSV(playlist, tracks);
-        mime = 'text/csv;charset=utf-8;';
-        extension = 'csv';
-    }
-
-    const blob = new Blob([content], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${safeName}.${extension}`;
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function showExportPlaylistMenu(anchorEl, playlistId) {
-    const menu = document.getElementById('export-playlist-menu');
-    if (!menu) return;
-    const rect = anchorEl.getBoundingClientRect();
-    menu.style.top = `${rect.bottom + 5}px`;
-    menu.style.left = `${rect.left}px`;
-    menu.style.display = 'block';
-
-    const closeMenu = () => {
-        menu.style.display = 'none';
-        menu.onclick = null;
-        document.removeEventListener('click', closeMenu);
-    };
-
-    menu.onclick = async (ev) => {
-        const li = ev.target.closest('li');
-        if (li && li.dataset.exportFormat) {
-            ev.stopPropagation();
-            closeMenu();
-            try {
-                await exportUserPlaylist(playlistId, li.dataset.exportFormat);
-            } catch (err) {
-                console.error('Failed to export playlist:', err);
-                showNotification('Failed to export playlist.');
-            }
-        }
-    };
-
-    setTimeout(() => document.addEventListener('click', closeMenu), 0);
-}
-
-function showMissingTracksNotification(missingTracks, playlistName) {
-    const modal = document.getElementById('missing-tracks-modal');
-    const listUl = document.getElementById('missing-tracks-list-ul');
-    const copyBtn = document.getElementById('copy-missing-tracks-btn');
-    const exportCSVBtn = document.getElementById('export-missing-tracks-csv-btn');
-
-    listUl.innerHTML = missingTracks
-        .map((track) => {
-            const text =
-                typeof track === 'string' ? track : `${track.artist ? track.artist + ' - ' : ''}${track.title}`;
-            return `<li>${escapeHtml(text)}</li>`;
-        })
-        .join('');
-
-    if (copyBtn) {
-        const newCopyBtn = copyBtn.cloneNode(true);
-        copyBtn.parentNode.replaceChild(newCopyBtn, copyBtn);
-
-        newCopyBtn.addEventListener('click', async () => {
-            const header = `Missing songs from ${playlistName} import:\n\n`;
-            const textToCopy =
-                header +
-                missingTracks
-                    .map((track) => {
-                        return typeof track === 'string'
-                            ? track
-                            : `${track.artist ? track.artist + ' - ' : ''}${track.title}`;
-                    })
-                    .join('\n');
-
-            await navigator.clipboard
-                .writeText(textToCopy)
-                .then(async () => {
-                    const originalText = newCopyBtn.textContent;
-                    newCopyBtn.textContent = 'Copied!';
-                    setTimeout(() => (newCopyBtn.textContent = originalText), 2000);
-                })
-                .catch(console.error);
-        });
-    }
-
-    if (exportCSVBtn) {
-        const newExportBtn = exportCSVBtn.cloneNode(true);
-        exportCSVBtn.parentNode.replaceChild(newExportBtn, exportCSVBtn);
-
-        newExportBtn.addEventListener('click', () => {
-            const headers = ['Artist', 'Title', 'Album'];
-            let csvContent = headers.join(',') + '\n';
-
-            missingTracks.forEach((track) => {
-                if (typeof track === 'string') {
-                    csvContent += `"${track.replace(/"/g, '""')}","",""\n`;
-                } else {
-                    const artist = (track.artist || '').replace(/"/g, '""');
-                    const title = (track.title || '').replace(/"/g, '""');
-                    const album = (track.album || '').replace(/"/g, '""');
-                    csvContent += `"${artist}","${title}","${album}"\n`;
-                }
-            });
-
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.setAttribute('href', url);
-            const fileName = `${playlistName.replace(/[^a-z0-9]/gi, '_').toLowerCase()}_missing_tracks.csv`;
-            link.setAttribute('download', fileName);
-            link.style.visibility = 'hidden';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        });
-    }
-
-    const closeModal = () => modal.classList.remove('active');
-
-    // Remove old listeners if any (though usually these functions are called once per instance,
-    // but since we reuse the same modal element we should be careful or use a one-time listener)
-    const handleClose = (e) => {
-        if (
-            e.target === modal ||
-            e.target.closest('.close-missing-tracks') ||
-            e.target.id === 'close-missing-tracks-btn' ||
-            e.target.classList.contains('modal-overlay')
-        ) {
-            closeModal();
-            modal.removeEventListener('click', handleClose);
-        }
-    };
-
-    modal.addEventListener('click', handleClose);
-    modal.classList.add('active');
-}
-
-function showDiscographyDownloadModal(artist, api, quality, lyricsManager, triggerBtn) {
-    const modal = document.getElementById('discography-download-modal');
-
-    document.getElementById('discography-artist-name').textContent = artist.name;
-    document.getElementById('albums-count').textContent = artist.albums?.length || 0;
-    document.getElementById('eps-count').textContent = (artist.eps || []).filter((a) => a.type === 'EP').length;
-    document.getElementById('singles-count').textContent = (artist.eps || []).filter((a) => a.type === 'SINGLE').length;
-
-    // Reset checkboxes
-    document.getElementById('download-albums').checked = true;
-    document.getElementById('download-eps').checked = true;
-    document.getElementById('download-singles').checked = true;
-
-    const closeModal = () => {
-        modal.classList.remove('active');
-    };
-
-    const handleClose = (e) => {
-        if (
-            e.target === modal ||
-            e.target.classList.contains('modal-overlay') ||
-            e.target.closest('.close-modal-btn') ||
-            e.target.id === 'cancel-discography-download'
-        ) {
-            closeModal();
-        }
-    };
-
-    modal.addEventListener('click', handleClose);
-
-    document.getElementById('start-discography-download').onclick = async () => {
-        const includeAlbums = document.getElementById('download-albums').checked;
-        const includeEPs = document.getElementById('download-eps').checked;
-        const includeSingles = document.getElementById('download-singles').checked;
-
-        if (!includeAlbums && !includeEPs && !includeSingles) {
-            await showAlertDialog({
-                title: 'Selection required',
-                message: 'Please select at least one type of release to download.',
-            });
-            return;
-        }
-
-        closeModal();
-
-        // Filter releases based on selection
-        let selectedReleases = [];
-        if (includeAlbums) {
-            selectedReleases = selectedReleases.concat(artist.albums || []);
-        }
-        if (includeEPs) {
-            selectedReleases = selectedReleases.concat((artist.eps || []).filter((a) => a.type === 'EP'));
-        }
-        if (includeSingles) {
-            selectedReleases = selectedReleases.concat((artist.eps || []).filter((a) => a.type === 'SINGLE'));
-        }
-
-        triggerBtn.disabled = true;
-        const originalHTML = triggerBtn.innerHTML;
-        triggerBtn.innerHTML = `${SVG_ANIMATE_SPIN(20)}<span>Downloading...</span>`;
-
-        try {
-            const { downloadDiscography } = await loadDownloadsModule();
-            await downloadDiscography(artist, selectedReleases, api, quality, lyricsManager);
-        } catch (error) {
-            console.error('Discography download failed:', error);
-            showToast('Failed to download discography: ' + error.message, 'error');
-        } finally {
-            triggerBtn.disabled = false;
-            triggerBtn.innerHTML = originalHTML;
-        }
-    };
-
-    modal.classList.add('active');
-}
-
-function showKeyboardShortcuts() {
-    const modal = document.getElementById('shortcuts-modal');
-
-    const closeModal = () => {
-        modal.classList.remove('active');
-
-        modal.removeEventListener('click', handleClose);
-    };
-
-    const handleClose = (e) => {
-        if (
-            e.target === modal ||
-            e.target.classList.contains('close-shortcuts') ||
-            e.target.classList.contains('modal-overlay')
-        ) {
-            closeModal();
-        }
-    };
-
-    modal.addEventListener('click', handleClose);
-    modal.classList.add('active');
-}
-
-function showCustomizeShortcutsModal() {
-    const modal = document.getElementById('customize-shortcuts-modal');
-    const shortcutsList = document.getElementById('shortcuts-list');
-    let recordingAction = null;
-    let recordingTimeout = null;
-
-    const formatKey = (key) => {
-        if (!key) return 'none';
-        const keyMap = {
-            ' ': 'Space',
-            arrowup: '↑',
-            arrowdown: '↓',
-            arrowleft: '←',
-            arrowright: '→',
-            escape: 'Esc',
-            backspace: 'Backspace',
-            delete: 'Delete',
-            insert: 'Insert',
-            home: 'Home',
-            end: 'End',
-            pageup: 'Page Up',
-            pagedown: 'Page Down',
-            '[': '[',
-            ']': ']',
-            '\\': '\\',
-            tab: 'Tab',
-            enter: 'Enter',
-            capslock: 'Caps Lock',
-            shift: 'Shift',
-            control: 'Ctrl',
-            alt: 'Alt',
-            meta: 'Meta',
-            contextmenu: 'Context Menu',
-        };
-        return keyMap[key.toLowerCase()] || key.toUpperCase();
-    };
-
-    const renderShortcuts = () => {
-        shortcutsList.innerHTML = '';
-        const currentShortcuts = keyboardShortcuts.getShortcuts();
-
-        for (const [action, shortcut] of Object.entries(currentShortcuts || {})) {
-            const item = document.createElement('div');
-            item.className = 'customize-shortcut-item';
-            item.dataset.action = action;
-
-            const modifiers = [];
-            if (shortcut?.shift) modifiers.push('Shift');
-            if (shortcut?.ctrl) modifiers.push('Ctrl');
-            if (shortcut?.alt) modifiers.push('Alt');
-
-            const keyDisplay = [...modifiers, formatKey(shortcut?.key)].join(' + ');
-
-            item.innerHTML = `
-                <span class="shortcut-description">${shortcut?.description || 'Unknown'}</span>
-                <div class="shortcut-key">
-                    <kbd class="${recordingAction === action ? 'recording' : ''}">${keyDisplay}</kbd>
-                    <button class="shortcut-btn" aria-label="Reset shortcut to default" data-tooltip="Reset to default">
-                        ${SVG_RESET(16)}
-                    </button>
-                </div>
-            `;
-
-            const kbd = item.querySelector('kbd');
-            kbd.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (recordingAction === action) {
-                    recordingAction = null;
-                    clearTimeout(recordingTimeout);
-                } else {
-                    recordingAction = action;
-                    recordingTimeout = setTimeout(() => {
-                        keyboardShortcuts.setShortcut(action, {
-                            key: null,
-                            shift: false,
-                            ctrl: false,
-                            alt: false,
-                            description: shortcut?.description || 'Unknown',
-                        });
-                        recordingAction = null;
-                        renderShortcuts();
-                    }, 3000);
-                }
-                renderShortcuts();
-            });
-
-            const resetBtn = item.querySelector('.shortcut-btn');
-            resetBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const defaults = keyboardShortcuts.getDefaultShortcuts();
-                keyboardShortcuts.setShortcut(action, defaults[action]);
-                renderShortcuts();
-            });
-
-            shortcutsList.appendChild(item);
-        }
-    };
-
-    const handleKeyDown = (e) => {
-        if (!recordingAction) return;
-
-        e.preventDefault();
-        e.stopPropagation();
-
-        const key = e.key === ' ' ? ' ' : e.key;
-
-        if (['Control', 'Shift', 'Alt', 'Meta'].includes(e.key)) {
-            return;
-        }
-
-        keyboardShortcuts.setShortcut(recordingAction, {
-            key: key,
-            shift: e.shiftKey,
-            ctrl: e.ctrlKey || e.metaKey,
-            alt: e.altKey,
-        });
-
-        clearTimeout(recordingTimeout);
-        recordingAction = null;
-        renderShortcuts();
-    };
-
-    const closeModal = () => {
-        modal.classList.remove('active');
-        recordingAction = null;
-        clearTimeout(recordingTimeout);
-        document.removeEventListener('keydown', handleKeyDown);
-        modal.removeEventListener('click', handleClose);
-    };
-
-    const handleClose = (e) => {
-        if (
-            e.target === modal ||
-            e.target.classList.contains('close-customize-shortcuts') ||
-            e.target.id === 'close-customize-shortcuts-btn' ||
-            e.target.classList.contains('modal-overlay')
-        ) {
-            closeModal();
-        }
-    };
-
-    document.getElementById('reset-shortcuts-btn')?.addEventListener('click', () => {
-        keyboardShortcuts.resetShortcuts();
-        renderShortcuts();
-    });
-
-    document.addEventListener('keydown', handleKeyDown);
-    modal.addEventListener('click', handleClose);
-    renderShortcuts();
-    modal.classList.add('active');
 }

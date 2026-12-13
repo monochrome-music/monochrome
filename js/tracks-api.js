@@ -95,6 +95,39 @@ export function cleanString(str) {
 }
 
 /**
+ * Lists the artists of a track or release. The catalog sends full artist records, or parallel lists of IDs and names.
+ */
+function normalizeArtists(item) {
+    const toArtist = (id, name, avatar) => {
+        const artistId = id ? String(id) : '';
+        return {
+            id: artistId,
+            artistId,
+            tracksArtistId: artistId,
+            name: name || 'Unknown Artist',
+            avatar: avatar || null,
+            picture: avatar || null,
+            provider: 'tracks',
+            _href: artistId ? `/artist/${artistId}` : '',
+        };
+    };
+
+    if (item.artists?.length > 0) {
+        return item.artists.map((artist, index) =>
+            toArtist(
+                artist.artistId || artist.id || item.artistIds?.[index],
+                artist.name || artist.displayName || item.artistNames?.[index],
+                artist.avatar
+            )
+        );
+    }
+    if (item.artistIds?.length > 0) {
+        return item.artistIds.map((id, index) => toArtist(id, item.artistNames?.[index]));
+    }
+    return [toArtist('', item.artistNames?.[0])];
+}
+
+/**
  * Normalizes a raw track from tracks.monochrome.st.
  * @param {Object} item
  * @returns {Object} Normalized track
@@ -104,49 +137,8 @@ export function normalizeTracksTrack(item) {
     const trackId = String(item.trackId || item.id || '');
     const id = trackId;
 
-    const artistId = item.artistIds?.[0] || item.artists?.[0]?.artistId || item.artists?.[0]?.id || '';
-    const artistName =
-        item.artistNames?.[0] || item.artists?.[0]?.name || item.artists?.[0]?.displayName || 'Unknown Artist';
-
-    const primaryArtist = {
-        id: artistId ? String(artistId) : '',
-        artistId: artistId ? String(artistId) : '',
-        tracksArtistId: artistId ? String(artistId) : '',
-        name: artistName,
-        avatar: item.artists?.[0]?.avatar || null,
-        picture: item.artists?.[0]?.avatar || null,
-        provider: 'tracks',
-        _href: artistId ? `/artist/${artistId}` : '',
-    };
-
-    let artists = [];
-    if (Array.isArray(item.artists) && item.artists.length > 0) {
-        artists = item.artists.map((a) => {
-            const aid = String(a.artistId || a.id || '');
-            return {
-                id: aid ? String(aid) : '',
-                artistId: aid,
-                tracksArtistId: aid,
-                name: a.name || a.displayName || 'Unknown Artist',
-                avatar: a.avatar || null,
-                picture: a.avatar || null,
-                provider: 'tracks',
-                _href: aid ? `/artist/${aid}` : '',
-            };
-        });
-    } else if (Array.isArray(item.artistIds) && item.artistIds.length > 0) {
-        artists = item.artistIds.map((aid, idx) => ({
-            id: String(aid),
-            artistId: String(aid),
-            tracksArtistId: String(aid),
-            name: item.artistNames?.[idx] || 'Unknown Artist',
-            provider: 'tracks',
-            _href: `/artist/${aid}`,
-        }));
-    }
-    if (artists.length === 0) {
-        artists = [primaryArtist];
-    }
+    const artists = normalizeArtists(item);
+    const primaryArtist = artists[0];
 
     const releaseId = item.releaseId ? String(item.releaseId) : '';
     const artwork = item.artwork || item.cover || '';
@@ -216,35 +208,8 @@ export function normalizeTracksRelease(item) {
     const releaseId = String(item.releaseId || item.id || '');
     const id = releaseId;
 
-    const artistId = item.artistIds?.[0] || item.artists?.[0]?.artistId || item.artists?.[0]?.id || '';
-    const artistName =
-        item.artistNames?.[0] || item.artists?.[0]?.name || item.artists?.[0]?.displayName || 'Unknown Artist';
-
-    const primaryArtist = {
-        id: artistId ? String(artistId) : '',
-        artistId: artistId ? String(artistId) : '',
-        tracksArtistId: artistId ? String(artistId) : '',
-        name: artistName,
-        avatar: item.artists?.[0]?.avatar || null,
-        provider: 'tracks',
-        _href: artistId ? `/artist/${artistId}` : '',
-    };
-
-    const artists =
-        Array.isArray(item.artists) && item.artists.length > 0
-            ? item.artists.map((a) => {
-                  const aid = String(a.artistId || a.id || '');
-                  return {
-                      id: aid ? String(aid) : '',
-                      artistId: aid,
-                      tracksArtistId: aid,
-                      name: a.name || a.displayName || 'Unknown Artist',
-                      avatar: a.avatar || null,
-                      provider: 'tracks',
-                      _href: aid ? `/artist/${aid}` : '',
-                  };
-              })
-            : [primaryArtist];
+    const artists = normalizeArtists(item);
+    const primaryArtist = artists[0];
 
     const artwork = item.artwork || item.cover || '';
     const trackCount = item.trackCount || (Array.isArray(item.tracks) ? item.tracks.length : 0);
@@ -531,6 +496,25 @@ export class TracksStreamerAPI {
         this.pendingRequests = new Map();
     }
 
+    storeReleaseInfo(id, data) {
+        const copyrights = Array.isArray(data.copyrights) ? data.copyrights : [];
+        const info = { id, label: data.label || '', copyright: copyrights[0]?.text || '', copyrights };
+        this.releaseInfoCache.set(id, info);
+        return info;
+    }
+
+    /** Runs `load`, or joins the request already running for the same key. */
+    async shareRequest(key, load) {
+        if (!this.pendingRequests.has(key)) {
+            this.pendingRequests.set(key, load());
+        }
+        try {
+            return await this.pendingRequests.get(key);
+        } finally {
+            this.pendingRequests.delete(key);
+        }
+    }
+
     /**
      * Internal fetch with retries on transient errors (502, 503, 504).
      */
@@ -610,11 +594,7 @@ export class TracksStreamerAPI {
             return this.searchCache.get(cacheKey);
         }
 
-        if (this.pendingRequests.has(cacheKey)) {
-            return this.pendingRequests.get(cacheKey);
-        }
-
-        const request = (async () => {
+        return this.shareRequest(cacheKey, async () => {
             const response = await this.fetchCatalog(`/search?q=${encodeURIComponent(cleanQuery)}`, {
                 signal: options.signal,
             });
@@ -642,14 +622,7 @@ export class TracksStreamerAPI {
                 this.searchCache.delete(this.searchCache.keys().next().value);
             }
             return normalized;
-        })();
-
-        this.pendingRequests.set(cacheKey, request);
-        try {
-            return await request;
-        } finally {
-            this.pendingRequests.delete(cacheKey);
-        }
+        });
     }
 
     /**
@@ -877,11 +850,7 @@ export class TracksStreamerAPI {
         }
 
         const requestKey = `release-info:${id}`;
-        if (this.pendingRequests.has(requestKey)) {
-            return this.pendingRequests.get(requestKey);
-        }
-
-        const request = (async () => {
+        return this.shareRequest(requestKey, async () => {
             const response = await this.fetchCatalog(`/releases/${encodeURIComponent(id)}`, {
                 signal: options.signal,
             });
@@ -890,23 +859,9 @@ export class TracksStreamerAPI {
             }
 
             const data = await response.json();
-            const copyrights = Array.isArray(data.copyrights) ? data.copyrights : [];
-            const info = {
-                id,
-                label: data.label || '',
-                copyright: copyrights[0]?.text || '',
-                copyrights,
-            };
-            this.releaseInfoCache.set(id, info);
+            const info = this.storeReleaseInfo(id, data);
             return info;
-        })();
-
-        this.pendingRequests.set(requestKey, request);
-        try {
-            return await request;
-        } finally {
-            this.pendingRequests.delete(requestKey);
-        }
+        });
     }
 
     /**
@@ -921,11 +876,7 @@ export class TracksStreamerAPI {
         }
 
         const requestKey = `release:${id}`;
-        if (this.pendingRequests.has(requestKey)) {
-            return this.pendingRequests.get(requestKey);
-        }
-
-        const request = (async () => {
+        return this.shareRequest(requestKey, async () => {
             const response = await this.fetchCatalog(
                 `/releases/${encodeURIComponent(id)}`,
                 { signal: options.signal },
@@ -937,14 +888,7 @@ export class TracksStreamerAPI {
 
             const data = await response.json();
             const album = normalizeTracksRelease(data);
-            const copyrights = Array.isArray(data.copyrights) ? data.copyrights : [];
-            const releaseInfo = {
-                id,
-                label: data.label || '',
-                copyright: copyrights[0]?.text || '',
-                copyrights,
-            };
-            this.releaseInfoCache.set(id, releaseInfo);
+            const releaseInfo = this.storeReleaseInfo(id, data);
 
             const tracks = (data.tracks || []).map((t) => {
                 return normalizeTracksTrack({
@@ -967,14 +911,7 @@ export class TracksStreamerAPI {
             const result = { album, tracks };
             this.releaseCache.set(id, result);
             return result;
-        })();
-
-        this.pendingRequests.set(requestKey, request);
-        try {
-            return await request;
-        } finally {
-            this.pendingRequests.delete(requestKey);
-        }
+        });
     }
 
     /**
@@ -989,11 +926,7 @@ export class TracksStreamerAPI {
         }
 
         const requestKey = `artist:${id}`;
-        if (this.pendingRequests.has(requestKey)) {
-            return this.pendingRequests.get(requestKey);
-        }
-
-        const request = (async () => {
+        return this.shareRequest(requestKey, async () => {
             const response = await this.fetchCatalog(
                 `/artists/${encodeURIComponent(id)}`,
                 { signal: options.signal },
@@ -1083,14 +1016,7 @@ export class TracksStreamerAPI {
 
             this.artistCache.set(id, fullArtist);
             return fullArtist;
-        })();
-
-        this.pendingRequests.set(requestKey, request);
-        try {
-            return await request;
-        } finally {
-            this.pendingRequests.delete(requestKey);
-        }
+        });
     }
 
     /**

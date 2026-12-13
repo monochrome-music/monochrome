@@ -41,7 +41,8 @@ export function enhanceCustomColorInput(input: HTMLInputElement): void {
     if (input.type !== 'color' || input.getAttribute(ENHANCED_ATTR) === '1') return;
     input.setAttribute(ENHANCED_ATTR, '1');
 
-    const labelText = input.getAttribute('aria-label') || input.getAttribute('data-tooltip') || input.title || 'Choose color';
+    const labelText =
+        input.getAttribute('aria-label') || input.getAttribute('data-tooltip') || input.title || 'Choose Color';
     input.removeAttribute('title');
 
     const wrapper = document.createElement('div');
@@ -136,7 +137,7 @@ export function enhanceCustomColorInput(input: HTMLInputElement): void {
             btn.type = 'button';
             btn.className = 'mono-color-preset';
             btn.style.backgroundColor = color;
-            btn.setAttribute('aria-label', `Select color ${color}`);
+            btn.setAttribute('aria-label', `Select Color ${color}`);
             btn.addEventListener('click', () => {
                 applyColor(color);
             });

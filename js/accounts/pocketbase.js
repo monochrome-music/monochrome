@@ -1,9 +1,9 @@
 //js/accounts/pocketbase.js
+import { showNotification } from '../notifications.js';
 import PocketBase from 'pocketbase';
 import { db } from '../db.js';
 import { authManager } from './auth.js';
 import { authApi, dataApi } from './authApi.js';
-import { showToast } from '../ui/components/index.js';
 import { minifyLibraryItem } from './syncUtils.js';
 import { parseRelaxedContainerLiteral } from '../security.js';
 
@@ -277,6 +277,31 @@ const syncManager = {
         await this._updateUserJSON(user.$id, 'history', []);
     },
 
+    _toPlaylistRecord(playlist) {
+        return {
+            id: playlist.id,
+            name: playlist.name,
+            cover: playlist.cover || null,
+            tracks: playlist.tracks ? playlist.tracks.map((t) => this._minifyItem(t.type || 'track', t)) : [],
+            createdAt: playlist.createdAt || Date.now(),
+            updatedAt: playlist.updatedAt || Date.now(),
+            numberOfTracks: playlist.tracks ? playlist.tracks.length : 0,
+            images: playlist.images || [],
+            isPublic: playlist.isPublic || false,
+        };
+    },
+
+    _toFolderRecord(folder) {
+        return {
+            id: folder.id,
+            name: folder.name,
+            cover: folder.cover || null,
+            playlists: folder.playlists || [],
+            createdAt: folder.createdAt || Date.now(),
+            updatedAt: folder.updatedAt || Date.now(),
+        };
+    },
+
     async syncUserPlaylist(playlist, action) {
         const user = authManager.user;
         if (!user) return;
@@ -290,17 +315,7 @@ const syncManager = {
             delete userPlaylists[playlist.id];
             await this.unpublishPlaylist(playlist.id);
         } else {
-            userPlaylists[playlist.id] = {
-                id: playlist.id,
-                name: playlist.name,
-                cover: playlist.cover || null,
-                tracks: playlist.tracks ? playlist.tracks.map((t) => this._minifyItem(t.type || 'track', t)) : [],
-                createdAt: playlist.createdAt || Date.now(),
-                updatedAt: playlist.updatedAt || Date.now(),
-                numberOfTracks: playlist.tracks ? playlist.tracks.length : 0,
-                images: playlist.images || [],
-                isPublic: playlist.isPublic || false,
-            };
+            userPlaylists[playlist.id] = this._toPlaylistRecord(playlist);
 
             if (playlist.isPublic) {
                 await this.publishPlaylist(playlist);
@@ -322,14 +337,7 @@ const syncManager = {
         if (action === 'delete') {
             delete userFolders[folder.id];
         } else {
-            userFolders[folder.id] = {
-                id: folder.id,
-                name: folder.name,
-                cover: folder.cover || null,
-                playlists: folder.playlists || [],
-                createdAt: folder.createdAt || Date.now(),
-                updatedAt: folder.updatedAt || Date.now(),
-            };
+            userFolders[folder.id] = this._toFolderRecord(folder);
         }
 
         await this._updateUserJSON(user.$id, 'user_folders', userFolders);
@@ -476,10 +484,10 @@ const syncManager = {
                 }),
             });
             this._userRecordCache = null;
-            showToast('Cloud data cleared', 'success');
+            showNotification('Cloud Data Cleared', 'success');
         } catch (error) {
             console.error('Failed to clear cloud data', error);
-            showToast('Failed to clear cloud data. Check the console for details.', 'error');
+            showNotification('Cloud Data Could Not Be Deleted. Check Your Connection and Try Again.', 'error');
         }
     },
 
@@ -537,19 +545,7 @@ const syncManager = {
 
                     localData.userPlaylists.forEach((playlist) => {
                         if (!userPlaylists[playlist.id]) {
-                            userPlaylists[playlist.id] = {
-                                id: playlist.id,
-                                name: playlist.name,
-                                cover: playlist.cover || null,
-                                tracks: playlist.tracks
-                                    ? playlist.tracks.map((t) => this._minifyItem(t.type || 'track', t))
-                                    : [],
-                                createdAt: playlist.createdAt || Date.now(),
-                                updatedAt: playlist.updatedAt || Date.now(),
-                                numberOfTracks: playlist.tracks ? playlist.tracks.length : 0,
-                                images: playlist.images || [],
-                                isPublic: playlist.isPublic || false,
-                            };
+                            userPlaylists[playlist.id] = this._toPlaylistRecord(playlist);
                             needsUpdate = true;
                         }
                     });
@@ -557,14 +553,7 @@ const syncManager = {
 
                     localData.userFolders.forEach((folder) => {
                         if (!userFolders[folder.id]) {
-                            userFolders[folder.id] = {
-                                id: folder.id,
-                                name: folder.name,
-                                cover: folder.cover || null,
-                                playlists: folder.playlists || [],
-                                createdAt: folder.createdAt || Date.now(),
-                                updatedAt: folder.updatedAt || Date.now(),
-                            };
+                            userFolders[folder.id] = this._toFolderRecord(folder);
                             needsUpdate = true;
                         }
                     });
@@ -661,4 +650,4 @@ if (pb) {
     authManager.onAuthStateChanged(syncManager.onAuthStateChanged.bind(syncManager));
 }
 
-export { pb, syncManager };
+export { syncManager };

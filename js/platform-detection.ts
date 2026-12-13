@@ -1,5 +1,5 @@
 /** The original user agent string before spoofing. */
-export const originalUserAgent = navigator.userAgent;
+const originalUserAgent = navigator.userAgent;
 
 /** A lowercase version of the original user agent string. */
 const lowerCaseOriginalUserAgent = originalUserAgent.toLowerCase();
@@ -21,16 +21,7 @@ export const isSafari =
 export const isChrome = lowerCaseOriginalUserAgent.includes('chrome') || lowerCaseOriginalUserAgent.includes('crios');
 
 /** If the browser is Firefox (excluding Chromium browsers with a modified user agent). */
-export const isFirefox = lowerCaseOriginalUserAgent.includes('firefox') && !isChrome;
-
-/** If the browser is Microsoft Edge. */
-export const isEdge = lowerCaseOriginalUserAgent.includes('edg/') || lowerCaseOriginalUserAgent.includes('edge/');
-
-/** If the browser is WebKitGTK. */
-export const isWebKitGtk =
-    lowerCaseOriginalUserAgent.includes('webkit') &&
-    lowerCaseOriginalUserAgent.includes('mozilla') &&
-    lowerCaseOriginalUserAgent.includes('linux');
+const isFirefox = lowerCaseOriginalUserAgent.includes('firefox') && !isChrome;
 
 export function getLocalFilesSupportInfo(): { supported: boolean; message: string | null } {
     const isFileSystemAccessSupported = 'showDirectoryPicker' in window;
@@ -46,7 +37,7 @@ export function getLocalFilesSupportInfo(): { supported: boolean; message: strin
         return {
             supported: false,
             message:
-                "We've detected you're on Brave, which disabled the File System API by default. Paste brave://flags/#file-system-access-api into your address bar, change it to Enabled, and relaunch your browser.",
+                'We’ve Detected You’re on Brave, Which Disabled the File System API by Default. Paste brave://flags/#file-system-access-api Into Your Address Bar, Change It to Enabled, and Relaunch Your Browser.',
         };
     }
 
@@ -54,13 +45,13 @@ export function getLocalFilesSupportInfo(): { supported: boolean; message: strin
         return {
             supported: false,
             message:
-                'Local Files is only available on Chromium-based browsers because Firefox and Safari explicitly do not support the File System Access API. We recommend <a href="https://helium.computer/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline">Helium</a>.',
+                'Local Files Is Only Available on Chromium-Based Browsers Because Firefox and Safari Explicitly Do Not Support the File System Access API. We Recommend <a href="https://helium.computer/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline">Helium</a>.',
         };
     }
 
     return {
         supported: false,
         message:
-            'Your browser doesn\'t support the File System Access API, which is required for Local Files. We recommend <a href="https://helium.computer/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline">Helium</a>.',
+            'Your Browser Doesn’t Support the File System Access API, Which Is Required for Local Files. We Recommend <a href="https://helium.computer/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline">Helium</a>.',
     };
 }

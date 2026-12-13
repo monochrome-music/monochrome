@@ -1,8 +1,7 @@
 // js/scrobblers/scrobblerBase.js
 import { lastFMStorage } from '../storage.js';
 
-const FEATURED_ARTIST_SPLIT_RE =
-    /\s*[&]\s*|\s+feat\.?\s+|\s+ft\.?\s+|\s+featuring\s+|\s+with\s+|\s+x\s+/i;
+const FEATURED_ARTIST_SPLIT_RE = /\s*[&]\s*|\s+feat\.?\s+|\s+ft\.?\s+|\s+featuring\s+|\s+with\s+|\s+x\s+/i;
 
 /**
  * Shared timer, threshold calculation, and primary artist extraction for music scrobblers.
@@ -66,6 +65,18 @@ export class BaseScrobbler {
         }, delay);
     }
 
+    /** Submits the current track once. `submit` receives the track and the time in seconds. */
+    async _scrobbleOnce(submit) {
+        if (!this.currentTrack || this.hasScrobbled) return;
+        this.isScrobbling = true;
+        try {
+            await submit(this.currentTrack, Math.floor(Date.now() / 1000));
+            this.hasScrobbled = true;
+        } finally {
+            this.isScrobbling = false;
+        }
+    }
+
     clearScrobbleTimer() {
         if (this.scrobbleTimer) {
             clearTimeout(this.scrobbleTimer);
@@ -91,16 +102,7 @@ export class BaseScrobbler {
  * Shared client for Audioscrobbler 2.0 compatible APIs (Last.fm and Libre.fm).
  */
 export class AudioscrobblerClient extends BaseScrobbler {
-    constructor({
-        name,
-        apiKey,
-        apiSecret,
-        apiUrl,
-        authUrl,
-        storagePrefix,
-        settings,
-        stripFeaturedArtists = false,
-    }) {
+    constructor({ name, apiKey, apiSecret, apiUrl, authUrl, storagePrefix, settings, stripFeaturedArtists = false }) {
         super({ stripFeaturedArtists });
         this.name = name;
         this.API_KEY = apiKey;
@@ -279,19 +281,16 @@ export class AudioscrobblerClient extends BaseScrobbler {
     }
 
     async scrobbleCurrentTrack() {
-        if (!this.isAuthenticated() || !this.currentTrack || this.hasScrobbled) return;
+        if (!this.isAuthenticated()) return;
 
-        this.isScrobbling = true;
         try {
-            const timestamp = Math.floor(Date.now() / 1000);
-            const { params, scrobbleTitle } = this._buildTrackParams(this.currentTrack, timestamp);
-            await this.makeRequest('track.scrobble', params, true);
-            this.hasScrobbled = true;
-            console.log(`[${this.name}] Scrobbled:`, scrobbleTitle);
+            await this._scrobbleOnce(async (track, timestamp) => {
+                const { params, scrobbleTitle } = this._buildTrackParams(track, timestamp);
+                await this.makeRequest('track.scrobble', params, true);
+                console.log(`[${this.name}] Scrobbled:`, scrobbleTitle);
+            });
         } catch (error) {
             console.error(`[${this.name}] Failed to scrobble:`, error);
-        } finally {
-            this.isScrobbling = false;
         }
     }
 

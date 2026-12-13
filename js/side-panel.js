@@ -1,4 +1,4 @@
-export class SidePanelManager {
+class SidePanelManager {
     constructor() {
         this.panel = document.getElementById('side-panel');
         this.titleElement = document.getElementById('side-panel-title');
@@ -17,7 +17,7 @@ export class SidePanelManager {
         window.dispatchEvent(
             new CustomEvent('side-panel-changed', {
                 detail: {
-                    active: this.panel.classList.contains('active'),
+                    active: this.isOpen(),
                     view: this.currentView,
                 },
             })
@@ -85,7 +85,7 @@ export class SidePanelManager {
 
     open(view, title, renderControlsCallback, renderContentCallback, forceOpen = false) {
         // If clicking the same view that is already open, close it
-        if (!forceOpen && this.currentView === view && this.panel.classList.contains('active')) {
+        if (!forceOpen && this.isActive(view)) {
             this.close();
             return;
         }
@@ -107,28 +107,24 @@ export class SidePanelManager {
     }
 
     close() {
-        // Track side panel close
-        if (this.currentView) {
-            if (this.currentView === 'lyrics') {
-                // Get current track from audio player context
-                const audioPlayer = document.getElementById('audio-player');
-            }
-        }
-
         this.panel.classList.remove('active');
         this.currentView = null;
         this.emitChange();
         // Optionally clear content after transition
         setTimeout(() => {
-            if (!this.panel.classList.contains('active')) {
+            if (!this.isOpen()) {
                 this.controlsElement.innerHTML = '';
                 this.contentElement.innerHTML = '';
             }
         }, 300);
     }
 
+    isOpen() {
+        return this.panel.classList.contains('active');
+    }
+
     isActive(view) {
-        return this.currentView === view && this.panel.classList.contains('active');
+        return this.currentView === view && this.isOpen();
     }
 
     async refresh(view, renderControlsCallback, renderContentCallback, options = {}) {

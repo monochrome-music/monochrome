@@ -52,7 +52,7 @@ const khz = (hz) => {
     return Number.isInteger(k) ? String(k) : k.toFixed(1);
 };
 
-export function servedLabel(info) {
+function servedLabel(info) {
     if (!info) return '';
     const codec = String(info.codec || '').toLowerCase();
     if (codec === 'flac' || (info.lossless && !codec)) {
@@ -62,20 +62,20 @@ export function servedLabel(info) {
     return info.bitrateKbps ? `${name} ${info.bitrateKbps}` : name;
 }
 
-export function servedDetails(info) {
+function servedDetails(info) {
     const rows = [['Source', sourceName(info)]];
     const codec = String(info?.codec || '').toLowerCase();
     if (codec === 'flac' || info?.lossless) {
-        rows.push(['Format', 'FLAC (lossless)']);
-        if (info?.bitDepth) rows.push(['Bit depth', `${info.bitDepth}-bit`]);
-        if (info?.sampleRateHz) rows.push(['Sample rate', `${khz(info.sampleRateHz)} kHz`]);
+        rows.push(['Format', 'FLAC (Lossless)']);
+        if (info?.bitDepth) rows.push(['Bit Depth', `${info.bitDepth}-bit`]);
+        if (info?.sampleRateHz) rows.push(['Sample Rate', `${khz(info.sampleRateHz)} kHz`]);
     } else {
-        rows.push(['Format', `${servedLabel({ ...info, bitrateKbps: null })} (lossy)`]);
+        rows.push(['Format', `${servedLabel({ ...info, bitrateKbps: null })} (Lossy)`]);
         if (info?.bitrateKbps) rows.push(['Bitrate', `${info.bitrateKbps} kbps`]);
     }
     if (info?.channels)
         rows.push(['Channels', info.channels === 2 ? 'Stereo' : info.channels === 1 ? 'Mono' : String(info.channels)]);
-    if (info?.excluded?.length) rows.push(['Note', `Switched here after ${info.excluded.join(', ')} failed`]);
+    if (info?.excluded?.length) rows.push(['Note', `Switched Here After ${info.excluded.join(', ')} Failed`]);
     return rows;
 }
 
