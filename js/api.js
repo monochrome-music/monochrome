@@ -1997,7 +1997,7 @@ export class LosslessAPI {
                         onProgress?.(new DownloadProgress(whole.size, whole.size));
                         return whole;
                     }
-                    if (info) {
+                    if (info && options.hedge) {
                         const won = await readHedged(response, {
                             signal: options.signal,
                             totalBytes,
@@ -2038,7 +2038,7 @@ export class LosslessAPI {
                             if (options.signal?.aborted) throw err;
                             console.warn(`[download] ${info.source || 'source'} failed mid-stream, trying next`, err);
                             lastError = err;
-                            from = info.attempt + 1;
+                            if (err?.failedLane !== 'alternate') from = info.attempt + 1;
                         }
                     }
                     if (!blob) throw lastError || new Error('Download failed');

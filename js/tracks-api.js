@@ -1,4 +1,5 @@
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
+import { explicitFit, hasUnwantedVersion, preferExplicit } from './track-version.js';
 
 export const TRACKS_API_BASE_URL = 'https://apiv2.monochrome.st/default';
 export const CATALOG_API_BASE_URL = 'https://apiv2.monochrome.st/catalog';
@@ -373,18 +374,6 @@ export function extractTracksSuggestions(results, query) {
     return suggestions;
 }
 
-const VERSION_TAGS =
-    /\b(live|en vivo|ao vivo|remix|acoustic|instrumental|karaoke|demo|sped up|slowed|nightcore|a ?cappella|cover)\b/g;
-
-const versionTags = (title) =>
-    new Set(
-        (
-            String(title || '')
-                .toLowerCase()
-                .match(VERSION_TAGS) || []
-        ).map((t) => t.replace(/\s+/g, ' '))
-    );
-
 const seconds = (d) => (d > 1000 ? Math.round(d / 1000) : Math.round(d || 0));
 
 export function scoreTrackCandidate(candidate, target) {
@@ -396,8 +385,7 @@ export function scoreTrackCandidate(candidate, target) {
         return 200;
     }
 
-    const wanted = versionTags(target.title);
-    if ([...versionTags(candidate.title)].some((t) => !wanted.has(t))) return 0;
+    if (hasUnwantedVersion(candidate.title, target.title)) return 0;
     const targetDur = seconds(target.duration);
     const candDur = seconds(candidate.duration);
     if (targetDur > 0 && candDur > 0 && Math.abs(targetDur - candDur) > Math.max(10, targetDur * 0.05)) return 0;
@@ -433,7 +421,9 @@ export function scoreTrackCandidate(candidate, target) {
         else if (diff <= 7) score += 10;
     }
 
-    return score;
+    if (score > 0) score += explicitFit(candidate, target.explicit) * 15;
+
+    return Math.max(0, score);
 }
 
 class PersistentReleaseInfoCache extends Map {
@@ -1071,9 +1061,10 @@ export class TracksStreamerAPI {
         const searchQuery = `${artist} ${title}`.trim();
         try {
             const searchResult = await this.searchTracks(searchQuery, { limit: 6 });
+            const scored = (searchResult.items || []).filter((c) => scoreTrackCandidate(c, inputTrack) > 0);
             let bestCandidate = null;
             let bestScore = 0;
-            for (const candidate of searchResult.items || []) {
+            for (const candidate of preferExplicit(scored, inputTrack.explicit)) {
                 const score = scoreTrackCandidate(candidate, inputTrack);
                 if (score > bestScore) {
                     bestScore = score;

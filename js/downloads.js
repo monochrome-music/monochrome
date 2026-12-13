@@ -367,6 +367,7 @@ async function downloadTrackBlob(track, quality, api, signal = null, onProgress 
 }
 
 const BULK_CONCURRENCY = 6;
+const RETRY_CONCURRENCY = 2;
 const SPEED_WINDOW_MS = 3000;
 const bulkSpeeds = new WeakMap();
 
@@ -378,10 +379,46 @@ function formatSpeed(bytesPerSec) {
 function recordTrackFailure(stats, track, err) {
     stats.failed += 1;
     if (!stats.firstError) stats.firstError = err?.message || String(err);
-    console.error(`Failed to download track ${getTrackTitle(track)}:`, err);
+    const artist = getTrackArtists(track);
+    const title = getTrackTitle(track);
+    (stats.failedTitles ||= []).push(artist ? `${artist} - ${title}` : title);
+    console.error(`Failed to download track ${title}:`, err);
 }
 
-export async function* downloadTracksInOrder(tracks, { api, quality, signal, notification, onProgress }) {
+export function describeFailedTracks(titles, limit = 3) {
+    if (!titles?.length) return '';
+    const shown = titles.slice(0, limit).join(', ');
+    const rest = titles.length - limit;
+    return rest > 0 ? `${shown} and ${rest} more` : shown;
+}
+
+export async function* downloadTracksWithRetry(tracks, options) {
+    const failed = [];
+    for await (const result of downloadTracksInOrder(tracks, options)) {
+        if (result.ok) yield result;
+        else failed.push(result);
+    }
+    if (!failed.length) return;
+    if (options.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+    const base = tracks.length - failed.length;
+    const retry = downloadTracksInOrder(
+        failed.map((r) => r.track),
+        {
+            ...options,
+            concurrency: RETRY_CONCURRENCY,
+            onProgress: options.onProgress ? (done) => options.onProgress(base + done) : undefined,
+        }
+    );
+    for await (const result of retry) {
+        const first = failed[result.index];
+        yield result.ok ? { ...result, index: first.index } : { ...first, error: result.error ?? first.error };
+    }
+}
+
+export async function* downloadTracksInOrder(
+    tracks,
+    { api, quality, signal, notification, onProgress, concurrency = BULK_CONCURRENCY }
+) {
     const jobs = new Array(tracks.length);
     const fractions = new Map();
     let started = 0;
@@ -443,8 +480,8 @@ export async function* downloadTracksInOrder(tracks, { api, quality, signal, not
         while (
             !signal.aborted &&
             started < tracks.length &&
-            running < BULK_CONCURRENCY &&
-            started < consumed + BULK_CONCURRENCY * 2
+            running < concurrency &&
+            started < consumed + concurrency * 2
         ) {
             jobs[started] = run(started);
             started += 1;
@@ -483,7 +520,7 @@ async function bulkDownload({
 }) {
     const { abortController } = bulkDownloadTasks.get(notification);
     const signal = abortController.signal;
-    const stats = { failed: 0, total: tracks.length, firstError: null };
+    const stats = { failed: 0, total: tracks.length, firstError: null, failedTitles: [] };
 
     async function* yieldFiles() {
         if (coverBlob && playlistSettings.shouldIncludeCover()) {
@@ -494,8 +531,8 @@ async function bulkDownload({
         const discLayout = await createDiscLayoutContext(tracks, api);
         const separateByDisc = discLayout.separateByDisc;
 
-        const trackPaths = [];
-        for await (const result of downloadTracksInOrder(tracks, {
+        const trackPaths = new Array(tracks.length).fill(null);
+        for await (const result of downloadTracksWithRetry(tracks, {
             api,
             quality,
             signal,
@@ -505,15 +542,14 @@ async function bulkDownload({
             const { index: i, track } = result;
             if (!result.ok) {
                 recordTrackFailure(stats, track, result.error);
-                updateBulkDownloadProgress(notification, i + 1, tracks.length, stats.failed);
-                trackPaths.push(null);
+                updateBulkDownloadProgress(notification, tracks.length, tracks.length, stats.failed);
                 continue;
             }
 
             const sequenceNumber = type === 'playlist' || type === 'queue' || type === 'liked' ? i + 1 : null;
             const filename = buildTrackFilename(track, quality, result.extension, sequenceNumber);
             const discNumber = discLayout.resolveDiscNumber(i);
-            trackPaths.push(separateByDisc ? `${getDiscFolderName(discNumber)}/${filename}` : filename);
+            trackPaths[i] = separateByDisc ? `${getDiscFolderName(discNumber)}/${filename}` : filename;
 
             yield {
                 name: buildZipTrackPath(folderName, filename, separateByDisc, discNumber),
@@ -789,6 +825,7 @@ async function startBulkDownload({
             failedTracks: stats?.failed || 0,
             totalTracks: stats?.total || 0,
             firstError: stats?.firstError,
+            failedTitles: stats?.failedTitles,
         });
 
         if (modernSettings.bulkDownloadMethod === BulkDownloadMethod.LocalMedia) {
@@ -870,7 +907,7 @@ export async function downloadDiscography(artist, selectedReleases, api, quality
     const notification = createBulkDownloadNotification('discography', artist.name, selectedReleases.length);
     const { abortController } = bulkDownloadTasks.get(notification);
     const signal = abortController.signal;
-    const stats = { failed: 0, total: 0, firstError: null };
+    const stats = { failed: 0, total: 0, firstError: null, failedTitles: [] };
 
     const seenFolders = new Set();
     const seenEntries = new Set();
@@ -917,9 +954,9 @@ export async function downloadDiscography(artist, selectedReleases, api, quality
                 const discLayout = await createDiscLayoutContext(tracks, api);
                 const separateByDisc = discLayout.separateByDisc;
 
-                const trackPaths = [];
+                const trackPaths = new Array(tracks.length).fill(null);
                 stats.total += tracks.length;
-                for await (const result of downloadTracksInOrder(tracks, {
+                for await (const result of downloadTracksWithRetry(tracks, {
                     api,
                     quality,
                     signal,
@@ -936,12 +973,11 @@ export async function downloadDiscography(artist, selectedReleases, api, quality
                     const { index: i, track } = result;
                     if (!result.ok) {
                         recordTrackFailure(stats, track, result.error);
-                        trackPaths.push(null);
                         continue;
                     }
                     const filename = buildTrackFilename(track, quality, result.extension);
                     const discNumber = discLayout.resolveDiscNumber(i);
-                    trackPaths.push(separateByDisc ? `${getDiscFolderName(discNumber)}/${filename}` : filename);
+                    trackPaths[i] = separateByDisc ? `${getDiscFolderName(discNumber)}/${filename}` : filename;
 
                     yield {
                         name: buildZipTrackPath(fullFolderPath, filename, separateByDisc, discNumber),
@@ -1047,6 +1083,7 @@ export async function downloadDiscography(artist, selectedReleases, api, quality
             failedTracks: stats.failed,
             totalTracks: stats.total,
             firstError: stats.firstError,
+            failedTitles: stats.failedTitles,
         });
     } catch (error) {
         if (error?.name === 'AbortError' || signal.aborted) {
@@ -1168,7 +1205,7 @@ function completeBulkDownload(
     notifEl,
     success = true,
     message = null,
-    { failedTracks = 0, totalTracks = 0, firstError = null } = {}
+    { failedTracks = 0, totalTracks = 0, firstError = null, failedTitles = [] } = {}
 ) {
     const progressFill = notifEl.querySelector('.download-progress-fill');
     const statusEl = notifEl.querySelector('.download-status');
@@ -1181,7 +1218,9 @@ function completeBulkDownload(
         const succeeded = Math.max(0, totalTracks - failedTracks);
         progressFill.style.width = '100%';
         progressFill.style.background = '#f59e0b';
-        statusEl.textContent = `warning: ${succeeded}/${totalTracks} downloaded - ${failedTracks} failed${firstError ? ` (${firstError})` : ''}`;
+        const names = describeFailedTracks(failedTitles);
+        statusEl.textContent = `warning: ${succeeded}/${totalTracks} downloaded - ${failedTracks} failed${names ? `: ${names}` : firstError ? ` (${firstError})` : ''}`;
+        statusEl.title = failedTitles?.length ? failedTitles.join('\n') : firstError || '';
         statusEl.style.color = '#f59e0b';
     } else if (success) {
         progressFill.style.width = '100%';
@@ -1242,6 +1281,7 @@ export async function downloadTrackWithMetadata(
             signal: controller.signal,
             track: enrichedTrack,
             enriched,
+            hedge: true,
             onProgress: (progress) => {
                 updateDownloadProgress(track.id, progress);
             },

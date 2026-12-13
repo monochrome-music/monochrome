@@ -76,7 +76,15 @@ export async function readHedged(response, { signal, totalBytes, onProgress, ope
             if (l.last) onProgress?.(l.last);
         };
         const settleIfDead = () => {
-            if (!settled && !opening && live().length === 0) finish(() => reject(firstError));
+            if (settled || opening || live().length) return;
+            const err = primary.error || firstError;
+            const alt = lanes[1];
+            const failedLane = primary.failed ? 'primary' : 'alternate';
+            if (err && typeof err === 'object') {
+                err.failedLane = failedLane;
+                if (alt?.failed) err.alternateSource = alt.response.headers.get('X-Source') || null;
+            }
+            finish(() => reject(err));
         };
         const watch = (l) => {
             l.done.then(
@@ -88,6 +96,7 @@ export async function readHedged(response, { signal, totalBytes, onProgress, ope
                 },
                 (err) => {
                     l.failed = true;
+                    if (l === primary) l.error = err;
                     if (l !== primary) release();
                     if (settled) return;
                     if (signal?.aborted) return finish(() => reject(err));
@@ -142,10 +151,7 @@ export async function readHedged(response, { signal, totalBytes, onProgress, ope
             if (decided || !alt || alt.failed || !alt.firstByteAt || now - alt.firstByteAt < HEDGE.compareMs) return;
             if (primary.failed) return;
             decided = true;
-            if (eta(alt, now) * HEDGE.margin < eta(primary, now)) {
-                promote(alt);
-                primary.ctrl.abort();
-            } else {
+            if (eta(alt, now) * HEDGE.margin >= eta(primary, now)) {
                 alt.ctrl.abort();
                 release();
             }

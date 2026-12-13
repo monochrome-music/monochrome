@@ -234,6 +234,22 @@ describe('tracks-api module', () => {
             ).toBeGreaterThanOrEqual(150);
         });
 
+        it('rejects clean edits for an uncensored target and prefers explicit versions', () => {
+            const target = { title: 'Mask Off', artist: { name: 'Future' }, duration: 204, explicit: true };
+            const clean = { title: 'Mask Off (Clean)', artistNames: ['Future'], duration: 204000, explicit: false };
+            const edited = { title: 'Mask Off - Edited', artistNames: ['Future'], duration: 204000 };
+            const radio = { title: 'Mask Off (Radio Edit)', artistNames: ['Future'], duration: 204000 };
+            const untaggedClean = { title: 'Mask Off', artistNames: ['Future'], duration: 204000, explicit: false };
+            const dirty = { title: 'Mask Off', artistNames: ['Future'], duration: 204000, explicit: true };
+            expect(scoreTrackCandidate(clean, target)).toBe(0);
+            expect(scoreTrackCandidate(edited, target)).toBe(0);
+            expect(scoreTrackCandidate(radio, target)).toBe(0);
+            expect(scoreTrackCandidate(dirty, target)).toBeGreaterThan(scoreTrackCandidate(untaggedClean, target));
+            expect(
+                scoreTrackCandidate(clean, { ...target, title: 'Mask Off (Edited)', explicit: false })
+            ).toBeGreaterThan(0);
+        });
+
         it('gives low score on completely mismatched tracks', () => {
             const target = { title: 'Bohemian Rhapsody', artist: { name: 'Queen' }, duration: 354 };
             const candidate = { title: 'Karma Police', artistNames: ['Radiohead'], duration: 264000 };
