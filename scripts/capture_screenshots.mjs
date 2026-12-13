@@ -104,9 +104,18 @@ async function waitForPageReady(page) {
             { timeout: 10000 }
         )
         .catch(() => {});
-    await page.waitForFunction(() => document.querySelectorAll('.skeleton').length === 0, { timeout: 2500 }).catch(
-        () => {}
-    );
+    await page
+        .waitForFunction(() => document.querySelectorAll('.skeleton').length === 0, { timeout: 2500 })
+        .catch(() => {});
+    await page
+        .waitForFunction(
+            () =>
+                [...document.images].every(
+                    (img) => img.complete || img.getBoundingClientRect().top > innerHeight || !img.checkVisibility()
+                ),
+            { timeout: 8000 }
+        )
+        .catch(() => {});
     await page.evaluate(async () => {
         if (document.fonts?.ready) {
             await document.fonts.ready;

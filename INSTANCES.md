@@ -1,7 +1,7 @@
 # Monochrome Instances
 
 Purpose: distinguishes the official hosted Monochrome deployment from unofficial public forks. Read when: checking instance status, reporting deployment bugs, or pointing users to a hosted app.
-Last verified: 2026-12-09.
+Last verified: 2026-12-13.
 
 ## Status
 

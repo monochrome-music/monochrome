@@ -1,15 +1,15 @@
 # Database
 
 Purpose: what data is stored and which rules hold. Read when: changing schema, queries, migrations, or data access.
-Last verified: 2026-12-09.
+Last verified: 2026-12-13.
 
 ## Stores
 
-| Store | Engine and Version | What It Holds | Where Configured |
-| --- | --- | --- | --- |
-| `MonochromeDB` | Browser IndexedDB `v11` | Liked tracks/albums/artists/playlists/mixes/videos, play history, local playlists, folders, pins, settings | `js/db.js` |
-| Web Storage (`localStorage`) | Browser `localStorage` | Theme tokens, scrobbler keys, audio DSP/equaliser presets, instance preferences | `js/storage.js` |
-| PocketBase backend | PocketBase SQLite schema | Cross-device account records, profiles, library items, playlists, folders, theme store | `database/pb_schema.json` & `docker/docker-compose.yml` |
+| Store                        | Engine and Version       | What It Holds                                                                                              | Where Configured                                        |
+| ---------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `MonochromeDB`               | Browser IndexedDB `v11`  | Liked tracks/albums/artists/playlists/mixes/videos, play history, local playlists, folders, pins, settings | `js/db.js`                                              |
+| Web Storage (`localStorage`) | Browser `localStorage`   | Theme tokens, scrobbler keys, audio DSP/equaliser presets, instance preferences                            | `js/storage/`                                           |
+| PocketBase backend           | PocketBase SQLite schema | Cross-device account records, profiles, library items, playlists, folders, theme store                     | `database/pb_schema.json` & `docker/docker-compose.yml` |
 
 ## Entities
 
@@ -43,6 +43,6 @@ Server account sync uses 10 PocketBase collections defined in [database/pb_schem
 
 ## Data Lifecycle
 
-- Multi-tab safety: `db.onversionchange` closes stale IndexedDB handles cleanly and `performTransaction` retries once on `InvalidStateError`.
-- Backups and exports: `js/settings/instancesAndData.js` and `js/playlist-generator.js` export full library JSON/CSV/M3U backups locally.
+- Multi-tab safety: `adoptConnection` in `js/databaseConnection.js` drops a connection that the browser or another tab closes, and `performTransaction` retries once on `InvalidStateError`.
+- Backups and exports: `js/settings/instancesAndData.js` and `js/playlistExport.js` export full library JSON/CSV/M3U backups locally.
 - Personal data: `lastfm_username`, scrobbler tokens, and PocketBase credentials remain user-controlled, and users can disconnect integrations or clear data directly from Settings.

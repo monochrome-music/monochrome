@@ -1,64 +1,74 @@
 # Design
 
-Purpose: how the UI looks and behaves. Read when: changing any user-facing UI, theme token, layout rule, or accessible component.
-Last verified: 2026-12-09.
+Purpose: how the UI looks and behaves. Read when: changing any user-facing UI, text, theme token, layout rule, or accessible control.
+Last verified: 2026-12-13.
+
+The interface is one flat, solid surface. Album art supplies the colour, hairline borders separate regions, and a single accent marks the main action and the current location.
 
 ## Tokens
 
-Core surface and interactive tokens live in [styles/tokens.css](styles/tokens.css) across twelve selectable themes (`system`, `monochrome`, `white`, `dark`, `ocean`, `purple`, `forest`, `mocha`, `machiatto`, `frappe`, `latte`, `custom`), paired with optional dynamic album-art tinting.
+[styles/tokens.css](styles/tokens.css) is the only place for raw values. Components use tokens, so every theme and scale change stays in one file.
 
-| Token | Monochrome Dark | White Light | Purpose |
-| :--- | :--- | :--- | :--- |
-| `--shell-bg` | `#050505` | `#f1f2f4` | Outer workspace frame behind top bar, rail, and stage |
-| `--background` | `#111` | `#fff` | Rounded main content stage |
-| `--foreground` | `#f5f5f7` | `#111114` | Primary text and headings |
-| `--card` | `#181818` | `#f4f4f6` | Cards, popovers, and panels |
-| `--card-foreground` | `#f5f5f7` | `#111114` | Text on card surfaces |
-| `--surface-elevated` | `#202023` | `#ececef` | Elevated pills, spotlight cards, and split asides |
-| `--surface-hover` | `#26262a` | `#e4e4e8` | Hover fill for interactive cards and track rows |
-| `--primary` | `#1ed760` | `#1ed760` | Primary CTA fill and primary play button |
-| `--primary-foreground` | `#060606` | `#060606` | Text and icons on primary CTA fill |
-| `--secondary` | `#222226` | `#e8e8ec` | Secondary action and control fill |
-| `--secondary-foreground` | `#e4e4e7` | `#1e1e24` | Text on secondary surfaces |
-| `--muted-foreground` | `#9e9ea7` | `#52525b` | Supporting labels and hints |
-| `--border` | `rgb(255 255 255 / 0.08)` | `rgb(0 0 0 / 0.09)` | Hairline separators and frame borders |
-| `--accent-text` | `#1ed760` | `#117a37` | High-contrast green accent text and playing track title |
-| `--ring` | `#1ed760` | `#117a37` | `:focus-visible` outline ring |
-| `--text-danger` | `#f87171` | `#b91c1c` | Destructive and error messaging |
+| Token                | Black Theme               | White Theme         | Role                                                       |
+| :------------------- | :------------------------ | :------------------ | :--------------------------------------------------------- |
+| `--background`       | `#111`                    | `#fff`              | Whole shell: page, sidebar, top bar, and mobile navigation |
+| `--card`             | `#181818`                 | `#f4f4f6`           | Panels, dialogs, menus, notices, and the player bar        |
+| `--foreground`       | `#f5f5f7`                 | `#111114`           | Titles and main text                                       |
+| `--muted-foreground` | `#9e9ea7`                 | `#52525b`           | Metadata, help text, and idle controls                     |
+| `--border`           | `rgb(255 255 255 / 0.08)` | `rgb(0 0 0 / 0.09)` | 1px separators and panel outlines                          |
+| `--primary`          | `#1ed760`                 | `#1ed760`           | Fill of the one main action in a view                      |
+| `--secondary`        | `#222226`                 | `#e8e8ec`           | Fill of other buttons and chips                            |
+| `--accent-text`      | `#1ed760`                 | `#117a37`           | Accent as text: active item, playing track                 |
+| `--ring`             | `#1ed760`                 | `#117a37`           | Focus outline                                              |
+| `--text-danger`      | `#f87171`                 | `#b91c1c`           | Errors and destructive text                                |
 
-Monochrome uses `'Inter'` with Noto Sans fallbacks (plus `--font-family-ja` for Japanese locales) and a customizable `--font-size-scale` (default `100%`):
-
-| Role | Value | Weight | Usage |
-| :--- | :--- | :--- | :--- |
-| Page title (`h1`) | `clamp(1.75rem, 2.5vw, 2.25rem)` | `700` | Single top-level page heading per route |
-| Section title (`h2`) | `1.35rem` | `700` | Shelf headers, Library sections, detail sections |
-| Card title (`h3`) | `1.35rem` - `1.75rem` hero / `0.925rem` cards | `600` - `700` | Hero card heading and media card titles |
-| Body and labels | `1rem` / `0.875rem` | `400` - `500` | Tracks, descriptions, settings rows |
-| Captions and badges | `0.75rem` | `500` - `600` | Explicit badge, sample rate, shelf counts |
-| Spacing and shell grid | `4px` base (`--space-1` to `--space-24`) | - | `--topbar-height: 56px`, `--sidebar-width: 224px`, `--player-bar-height-desktop: 78px` |
-
-- **Breakpoints**: Desktop (`> 1120px` full 224px rail, `769px` to `1120px` compact pills and 196px rail), Mobile and Tablet (`<= 768px` sticky top bar, off-canvas drawer sidebar, `--player-bar-height-mobile: 64px` floating mini-player above a `--mobile-nav-height: 60px` five-tab `.mobile-bottom-nav`).
+- `--surface-hover` and `--surface-active` mix the foreground into the surface, so they follow any theme, including community themes.
+- Text sizes: `--text-xs` 12px, `--text-sm` 14px, `--text-base` 16px, `--text-lg` 20px, `--text-xl` 28px, `--text-2xl` 40px. Page titles use `--text-xl`, section titles `--text-lg`.
+- Spacing: `--space-1` to `--space-16`, multiples of 4px. Pages use `--page-gutter`.
+- Shape: pressable things are pills (`--radius-full`), containers are rounded rectangles (`--radius-sm`, `--radius`, `--radius-lg`).
+- Controls are `--control-height` tall: 40px, and 44px at 768px and below or on touch devices.
+- Layers use the `--z-*` scale, from `--z-sticky` to `--z-tooltip`.
+- Breakpoints: 480px, 768px (mobile layout), 1024px, and 1280px. Use no others.
 
 ## Components
 
-All native browser popups, dropdowns, color wells, disclosures, and `title` attributes are replaced by custom accessible controls in [js/ui/components/](js/ui/components/index.ts):
-
-- **Custom Comboboxes ([js/ui/components/custom-select.ts](js/ui/components/custom-select.ts))**: Visually hides `<select>` with `.mono-native-select-plumbing` and renders a keyboard-navigable button trigger and fixed listbox supporting Arrow keys, Home/End, Escape, type-ahead, and dynamic `MutationObserver` updates.
-- **Custom Dialogs and Toasts ([js/ui/components/dialogs.ts](js/ui/components/dialogs.ts))**: Replaces `alert()`, `confirm()`, and `prompt()` with `showAlertDialog`, `showConfirmDialog`, `showPromptDialog` (focus-trapped `role="dialog"`, `aria-modal="true"`, Escape dismissal), and `#mono-toast-region` (`aria-live="polite"`).
-- **Custom Color Picker ([js/ui/components/color-picker.ts](js/ui/components/color-picker.ts))**: Enhances `[type="color"]` inputs inside the Theme Store editor with swatch triggers, preset palettes, validated hex input, and live previews.
-- **Custom Tooltips ([js/ui/components/tooltip.ts](js/ui/components/tooltip.ts))**: Replaces native `title` attributes with a viewport-aware `[role="tooltip"]` popover on hover (260ms delay) and `:focus-visible`.
-- **Custom Disclosures ([js/ui/components/disclosure.ts](js/ui/components/disclosure.ts))**: Replaces `<details>` elements with delegated `aria-expanded` and `aria-controls` buttons toggling `[hidden]` panels.
+| Component                                          | Where                                                                                | Rule                                                                                                              |
+| :------------------------------------------------- | :----------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
+| Buttons                                            | `.btn-primary`, `.btn-secondary`, `.btn-text`, `.btn-icon`, `.btn-danger`            | One `.btn-primary` per view. Icon buttons need an `aria-label`. `.btn-danger` appears only inside a confirmation. |
+| Tabs                                               | `.search-tabs`, `.settings-tabs`                                                     | One underline style everywhere. Tabs scroll sideways on narrow screens.                                           |
+| Chips                                              | `.filter-chip`                                                                       | Filter the current view. Chips never navigate.                                                                    |
+| Page header                                        | `.detail-header`, plain `h1` on main pages                                           | The title matches its navigation label. At 768px and below, artwork and text are centred on detail pages.         |
+| Rows and cards                                     | [js/ui/trackRows.js](js/ui/trackRows.js), [js/ui/mediaCards.js](js/ui/mediaCards.js) | All secondary actions sit in the one menu, which the three-dot button and right-click both open.                  |
+| Selection bar                                      | `.selection-bar`                                                                     | Replaces per-row actions while tracks are selected. Ctrl+click and Shift+click select.                            |
+| Notices                                            | [js/notifications.js](js/notifications.js)                                           | The only notification system. Errors can carry a report link under the text.                                      |
+| Empty, missing, and unavailable pages              | `.empty-state`, `#page-not-found`, `#page-unavailable`                               | State what happened and offer one way forward.                                                                    |
+| Select, dialog, tooltip, colour picker, disclosure | [js/ui/components/](js/ui/components/index.ts)                                       | Replace every native control. Do not add `alert()`, bare `<select>` popups, `<details>`, or `title` attributes.   |
 
 ## Patterns
 
-- **Desktop Three-Zone Shell**: `.app-topbar` (Library brand, rail collapse toggle, Back/Forward controls, `Home`/`Discover` route pills, `<search>` form, utility links) frames the collapsible left `.sidebar` and rounded `.main-content` above a full-width three-zone `.now-playing-bar` (left transport/progress/volume, centered track metadata, right actions/fullscreen/queue).
-- **Primary Pages and Detail Layouts**: `Home` combines filter chips, quick destination/recent grid, stacked playlist card decks (`.card--stacked`), and horizontal snap-scrolling `.card-shelf` rows. `Discover` pairs genre pills with a carousel spotlight and curated offline fallback. Empty `/search` shows `Browse all` tiles. `Library` adds inline list/grid and sort controls and limits sidebar shortcut highlights to the active Library tab. Album, Playlist, Mix, and Podcast routes use `.detail-split-layout` with sticky `.detail-split-aside` panels. `Artist` uses tabbed sections (`Home`, `Albums`, `Singles and EPs`, `About`, `Similar artists`).
-- **Icons and Touch Targets**: Icons resolve to inline SVG sprites from `lucide-static` (`js/icons.ts`). At `<= 768px` and `@media (pointer: coarse)`, interactive controls enforce at least `44px` hit targets, and `.mobile-bottom-nav::before` renders a gradient scrim behind the floating mini-player.
-- **Motion and Forms**: Global `@media (prefers-reduced-motion: reduce)` collapses transitions/animations to `0.01ms` and disables smooth scrolling. All forms (`search`, settings search, list filters, password reset, theme upload) use `novalidate` with explicit inline error containers, and UI copy avoids exclamation marks and uppercase CSS micro-labels.
+- **One home per destination.** On desktop the sidebar holds places, and the top bar holds search and account. On mobile five bottom tabs replace both, and More holds the rest. Do not add a second link to a place that the navigation already shows.
+- **One control per action.** A view shows an action once, and the row menu holds the rest.
+- **Solid colour only.** No gradients, glass, or glow. The equalizer graph and the visualizers draw data and are the only exception.
+- **Space separates, then borders.** Space inside a group is at most half the space between groups. Cards are never nested.
+- **Escape closes one layer at a time**: dialog, then side panel, then full-screen player.
+- **Motion** lasts 150ms or 220ms, only to show a state change, and stops under `prefers-reduced-motion`.
+- **Icons** come from `lucide-static`, and brand icons from `simple-icons` or `images/`.
+
+### Text
+
+- All user-facing text is in Title Case: labels, descriptions, notices, placeholders, tooltips, and `aria-label`.
+- These words stay lowercase inside a phrase: a, an, the, and, but, or, nor, for, of, on, in, to, at, by, as, per, via, vs.
+- Names, lyrics, user content, code, URLs, and units keep their own form.
+- Use US spelling, curly quotes, and an ellipsis character. Use no exclamation marks.
+- Errors say what went wrong and what to do next.
+- Counts go through `formatCount(n, 'Track')`, which handles the plural.
+- `node scripts/audit_copy_case.mjs` lists candidates that break the rule.
 
 ## Decisions
 
-- **Zero-framework custom controls in `js/ui/components/`**: preserves direct vanilla ESM/TypeScript DOM rendering without introducing a component framework runtime (`RESEARCH.md#client-build-testing-and-browser-primitives-2026-12-09`).
-- **Separate `--highlight` and `--accent-text` tokens**: keeps `#1ed760` for dark-foreground CTA pills while giving active track titles and text links `--accent-text` (`#117a37` on light `#fff`) for 4.5:1+ contrast.
-- **Route readiness flag (`dataset.routeReady`)**: synchronizes initial route rendering completion in `js/app.js` alongside `dataset.appReady` so offline/headless renders and screenshot captures wait until fallback views replace skeletons.
-- **Verification**: All 36 viewport/route/theme combinations (`375px`, `768px`, `1440px` across light and dark modes for `Home`, `Discover`, `Search`, `Library`, `Settings`, and `Parties`) are captured viewport-only into [docs/screenshots](docs/screenshots) via `scripts/capture_screenshots.mjs`.
+- Title Case everywhere, descriptions included: the product owner chose it as the house style over the common sentence-case convention.
+- One shell colour instead of a framed stage: the frame, the stage, and the cards gave each screen three competing backgrounds.
+- `--primary` and `--accent-text` are separate: green passes contrast as a fill under dark text, but not as text on white.
+- Album-art colours, the visualizer, and the CD cover are off by default: they override the theme, so the listener opts in.
+- Patterns taken from shipping music and work apps are recorded in [RESEARCH.md](RESEARCH.md#interface-references-2026-12-13).
+- Screenshots in [docs/screenshots](docs/screenshots) show six screens at 375px, 768px, and 1440px in both themes. Recapture them after a visual change with `scripts/capture_screenshots.mjs`.

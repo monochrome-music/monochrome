@@ -1,71 +1,99 @@
 # Architecture
 
-Purpose: how the codebase is organised and why. Read when: adding a module, moving code, or changing dependencies between parts.
-Last verified: 2026-12-09.
+Purpose: how the code is organised and why. Read when: adding a module, moving code, or changing dependencies between parts.
+Last verified: 2026-12-13.
 
 ## Overview
 
-Monochrome runs as a client-rendered PWA built with Vite, backed by IndexedDB locally, PocketBase for optional account sync, and Cloudflare Pages Functions (`functions/`) for crawler OpenGraph previews and SPA fallbacks.
+Monochrome is a client-rendered PWA built with Vite. It stores the library in IndexedDB, syncs signed-in accounts through PocketBase, and streams from catalog servers chosen at run time. Cloudflare Pages Functions in `functions/` serve link previews to crawlers and pass everyone else to the app.
 
 ```mermaid
-flowchart LR
-    Entry["js/app.js"] --> Router["js/router.js & js/events.js"]
-    Router --> UI["js/ui.js"]
-    Router --> Player["js/player.js"]
-    Router --> Settings["js/settings/"]
-    UI --> Presenter["js/playerPresenter.js"]
-    Player --> Presenter
-    UI --> API["js/music-api.js & js/api.js"]
-    Player --> API
-    API --> Storage["js/storage.js & js/db.js"]
-    Storage --> Sync["js/accounts/syncUtils.js"]
-    Edge["functions/**/*.js"] --> SharedEdge["functions/_shared/"]
+flowchart TD
+    App["js/app.js"] --> Events["js/events.js"]
+    App --> Router["js/router.js"]
+    App --> UI["js/ui.js"]
+    App --> Player["js/player.js"]
+    App -. "loaded on demand" .-> Settings["js/settings.js"]
+    Events --> Parts["Feature modules: downloads, lyrics, playlists, favorites"]
+    UI --> Parts
+    UI --> Bridges["js/navigation.js, js/notifications.js, js/playerPresenter.js"]
+    Player --> Bridges
+    App --> Catalog["js/music-api.js, js/api.js, js/tracks-api.js"]
+    Parts --> Data["js/storage.js, js/db.js"]
+    Player --> Data
+    Catalog --> Data
+    Edge["functions/"] --> Shared["functions/_shared/"]
 ```
 
 ## Module Map
 
-| Module or Path | Responsibility | Public API | May Depend On |
-| --- | --- | --- | --- |
-| `js/app.js` | Application bootstrap and event wiring | Entry module | All app modules |
-| `js/router.js`, `js/navigation.js` | Client-side routing and navigation bridge | `createRouter`, `navigate`, `updateTabTitle` | `js/profile.js`, `js/tracker.js`, `js/utils.js` |
-| `js/player.js`, `js/playerPresenter.js` | Audio/video playback queue and UI bridge | `Player`, `registerPlayerPresenter`, `getPlayerPresenter` | `js/playback-session.js`, `js/notifications.js`, `js/storage.js` |
-| `js/ui.js`, `js/ui/components/` | Page rendering and custom accessible controls | `UIRenderer`, `initCustomControls`, `showToast` | `js/navigation.js`, `js/notifications.js`, `js/storage.js` |
-| `js/settings/` | Tabbed settings handlers behind `js/settings.js` | `initializeSettings` | `js/storage.js`, `js/audio-context.js`, `js/autoeq-engine.js` |
-| `js/music-api.js`, `js/api.js`, `js/tracks-api.js` | Catalogue search and stream resolution | `MusicAPI`, `LosslessAPI` | `js/source-picker.js`, `js/playback-session.js`, `js/utils.js` |
-| `js/downloads.js`, `js/notifications.js` | Track/bulk downloads and notification toasts | `downloadTrackWithMetadata`, `showNotification` | `js/playlist-generator.js`, `js/bulk-download-writer.ts`, `js/db.js` |
-| `js/scrobblers/scrobblerBase.js` | Shared scrobbler timers and signing | `BaseScrobbler`, `AudioscrobblerClient` | `js/storage.js`, `js/md5.js` |
-| `js/accounts/`, `js/db.js` | Auth, IndexedDB storage, PocketBase sync | `MusicDatabase`, `syncManager`, `authManager`, `minifyLibraryItem` | `js/accounts/syncUtils.js`, `js/accounts/config.js`, `js/security.js` |
-| `js/security.js`, `js/mediaUpload.js` | Input/CSS/URL sanitisation, literal parser, image upload | `sanitizeHttpUrl`, `sanitizeThemeCss`, `parseRelaxedContainerLiteral`, `uploadMediaImage` | Browser Web APIs (`URL`, `fetch`) |
-| `functions/_shared/` | Crawler HTML meta tags, Tidal/CSV helpers | `createStaticBotHandler`, `renderBotMetaResponse`, `fetchWithTidalFallback` | Runtime Web Fetch API |
-| `styles/` | Ordered CSS partials imported by `styles.css` | CSS cascade variables and component classes | `styles/tokens.css` first |
+| Module or Path                                                                                                 | Responsibility                                                                                  | Public API                                                                                      | May Depend On                                                  |
+| -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `js/app.js`                                                                                                    | Start-up and wiring                                                                             | Entry module                                                                                    | Everything                                                     |
+| `js/events.js`, `js/events/`                                                                                   | Player controls, track selection, track actions, and the context menu                           | `initializePlayerEvents`, `initializeTrackInteractions`, `handleTrackAction`, `openContextMenu` | `js/player.js`, `js/ui.js`, feature modules, storage           |
+| `js/router.js`                                                                                                 | Maps a path to a page, and unknown paths to the not-found page                                  | `createRouter`, `updateTabTitle`, `navigate`                                                    | `js/navigation.js`, `js/profile.js`                            |
+| `js/ui.js`                                                                                                     | The `UIRenderer` class and shared page state                                                    | `UIRenderer`                                                                                    | `js/ui/`, storage, bridges                                     |
+| `js/ui/pages/`                                                                                                 | One module per page or page family                                                              | Method groups for `UIRenderer`                                                                  | `js/ui/trackRows.js`, feature modules                          |
+| `js/ui/{trackRows,mediaCards,fullscreenPlayer,fullscreenControls}.js`                                          | Rows, cards, and the full-screen player                                                         | Method groups for `UIRenderer`                                                                  | Storage, icons                                                 |
+| `js/ui/components/`                                                                                            | Accessible controls: select, dialog, tooltip, colour picker, disclosure                         | `initCustomControls`, `showAlertDialog`, `showConfirmDialog`, `showPromptDialog`                | `js/modal.js`, icons                                           |
+| `js/player.js`, `js/player/`                                                                                   | Playback, with queue, recommendations, transitions, media session, sleep timer, and video parts | `Player`                                                                                        | Storage, `js/audio-context.js`, bridges                        |
+| `js/audio-context.js`, `js/equalizerPresets.js`                                                                | Web Audio graph and equalizer presets                                                           | `audioContextManager`                                                                           | Storage                                                        |
+| `js/music-api.js`                                                                                              | One catalog interface over all sources                                                          | `MusicAPI`                                                                                      | `js/api.js`, `js/tracks-api.js`, `js/podcasts-api.js`          |
+| `js/api.js`, `js/api/`                                                                                         | Catalog client: records, search, collections, streams, and downloads of one track               | `LosslessAPI`                                                                                   | `js/source-picker.js`, `js/playback-session.js`, `js/cache.js` |
+| `js/storage.js`, `js/storage/`                                                                                 | Preferences in `localStorage`, one module per area                                              | Named setting objects                                                                           | `js/content-filter.ts` only                                    |
+| `js/db.js`, `js/databaseConnection.js`                                                                         | IndexedDB library, see [DATABASE.md](DATABASE.md)                                               | `db`, `adoptConnection`                                                                         | `js/accounts/syncUtils.js`                                     |
+| `js/settings.js`, `js/settings/`                                                                               | Settings page, one module per area                                                              | `initializeSettings`                                                                            | Storage, audio, feature modules                                |
+| `js/settings/equalizer.js`, `js/settings/equalizer/`                                                           | Precision equalizer sections around one shared state object from `context.js`                   | `initializePrecisionEqualizerSettings`                                                          | Storage, `js/autoeq-engine.js`                                 |
+| `js/fileDownload.ts`                                                                                           | Saves a file in the browser or through the Android bridge                                       | `triggerDownload`, `downloadTextFile`                                                           | Browser APIs only                                              |
+| `js/favorites.js`, `js/collectionActions.js`, `js/playlist{Dialogs,Export,Import}.js`, `js/shortcutDialogs.js` | One user workflow each, called from every place that offers it                                  | Named functions                                                                                 | `js/db.js`, bridges                                            |
+| `js/scrobblers/`, `js/multi-scrobbler.js`                                                                      | Scrobbler base classes and fan-out to every enabled service                                     | `BaseScrobbler`, `AudioscrobblerClient`, `MultiScrobbler`                                       | Storage, `js/md5.js`                                           |
+| `js/accounts/`                                                                                                 | Sign-in and PocketBase sync                                                                     | `authManager`, `syncManager`                                                                    | `js/db.js`, `js/security.js`                                   |
+| `js/security.js`, `js/mediaUpload.js`                                                                          | Sanitisers and image upload, see [SECURITY.md](SECURITY.md)                                     | `sanitizeHttpUrl`, `sanitizeThemeCss`, `uploadMediaImage`                                       | Browser APIs only                                              |
+| `functions/_shared/`                                                                                           | Crawler previews and catalog lookups at the edge                                                | `createStaticBotHandler`, `renderBotMetaResponse`                                               | Web Fetch API                                                  |
+| `styles/`                                                                                                      | Ordered CSS partials imported by `styles.css`                                                   | Classes and custom properties                                                                   | `styles/tokens.css` first                                      |
 
 ## Dependency Rules
 
-- Leaf UI components (`js/ui/components/*`, `js/notifications.js`, `js/navigation.js`, `js/playerPresenter.js`, `js/accounts/syncUtils.js`, `js/security.js`, `js/mediaUpload.js`) must not import `js/app.js`, `js/ui.js`, `js/player.js`, `js/events.js`, or `js/settings.js`: enforced by `node scripts/check_architecture.mjs` inside `npm run lint`.
-- No circular ES module imports are permitted anywhere under `js/`: enforced by DFS cycle detection in `scripts/check_architecture.mjs`.
-- Modules loaded synchronously on boot (such as `js/downloads.js`, `js/storage.js`, and `js/podcasts-api.js`) must be imported statically everywhere, while heavy optional features (`hls.js`, `metadata.js`, `settings.js`, `butterchurn.js`, `smart-recommendations.js`) remain purely dynamic so Vite splits chunks without duplicate warnings.
+`scripts/check_architecture.mjs` enforces these rules inside `npm run lint`:
+
+- No import cycles under `js/`.
+- Parts never import the module they belong to. Files in `js/ui/`, `js/player/`, `js/api/`, `js/storage/`, and `js/settings/equalizer/`, and the leaf files listed in the script, must not import `js/app.js`, `js/ui.js`, `js/player.js`, `js/events.js`, or `js/settings.js`.
+- Files in `js/storage/` import nothing outside that folder except `js/content-filter.ts`. Storage is the lowest layer.
+- Every relative import, static or dynamic, resolves to a file. Vite reports a wrong path in a dynamic import only when the user reaches it.
+- No module has more than 1,500 lines. `js/autoeq-data.js` is exempt because it is measurement data.
+
+`npm run lint:clones` fails when more than 0.5 percent of the lines in `js/` and `functions/` are duplicated.
+
+Review enforces this rule:
+
+- A module is imported either statically everywhere or dynamically everywhere. Heavy optional features (`hls.js`, `js/metadata.js`, `js/settings.js`, `js/visualizers/`) stay dynamic, so that Vite gives them their own chunk.
 
 ## Where New Code Goes
 
-- Add new accessible UI controls under `js/ui/components/` and export them through `js/ui/components/index.ts`.
-- Add new scrobbler integrations by extending `BaseScrobbler` or `AudioscrobblerClient` in `js/scrobblers/scrobblerBase.js`.
-- Add new settings panels under `js/settings/` and wire them in `js/settings/index.js`.
-- Add new crawler metadata routes under `functions/` by importing helpers from `functions/_shared/botMeta.js` and `functions/_shared/tidalMetaApi.js`.
-- Add new styles to the matching partial under `styles/` in base-before-modifier selector order.
+- A page: a method group in `js/ui/pages/`, composed in `js/ui.js`, with its route in `js/router.js` and its markup in `index.html`.
+- A workflow that several places offer: its own feature module in `js/`, so that each place calls the same function.
+- A preference: the matching module in `js/storage/`.
+- A settings panel: `js/settings/`, wired in `js/settings/index.js`.
+- An accessible control: `js/ui/components/`, exported from its `index.ts`.
+- A scrobbler: a subclass of `BaseScrobbler` or `AudioscrobblerClient`.
+- A crawler preview: `functions/`, using `functions/_shared/`.
+- A style: the matching partial in `styles/`, using tokens only. See [DESIGN.md](DESIGN.md#tokens).
 
 ## Decisions
 
-- **Presenter and navigation indirection (`playerPresenter.js`, `navigation.js`, `notifications.js`)**: broke the `ui.js <-> listening-party.js <-> player.js` and `router.js <-> profile.js` cycles without changing caller ergonomics.
-- **Constructor dependency injection on `LosslessAPI` and `MusicAPI`**: keeps test doubles deterministic under Vitest Browser Mode on Windows without mutating module bindings.
-- **Split CSS and settings into ordered domain partials**: eliminated the 14,188-line `styles.css` and 7,489-line `js/settings.js` monoliths while keeping global cascade and lazy settings loading intact.
+- Large classes are split into method groups that the entry module assigns to the prototype: callers keep one `Player`, `UIRenderer`, and `LosslessAPI` object, and each part has one reason to change.
+- The equalizer sections share one state object instead of a closure: the graph, bands, and profiles need the same curves, and a 3,800-line closure could not be split otherwise.
+- `js/navigation.js`, `js/notifications.js`, and `js/playerPresenter.js` are bridges: lower modules can navigate, notify, and refresh the player view without importing the router, UI, or player.
+- `LosslessAPI` and `MusicAPI` receive their dependencies in the constructor: tests pass fakes without changing module bindings.
+- `js/events.js`, `js/settings.js`, and `js/storage.js` only re-export: each folder has one public entry.
 
 ## Allowed Duplication
 
-- `js/playlist-generator.js` and `js/playlist-importer.js` contain isolated parser and emitter branches for playlist formats with different field schemas.
-- `functions/podcasts/[id].js` keeps its SHA-1 request signing inline rather than bundling external crypto utilities into Cloudflare Pages edge handlers.
+- `bun.lock` is the committed lockfile. npm writes its own `package-lock.json`, which stays ignored, because local set-up works with npm alone.
+- Expected values in tests repeat literals from the code on purpose.
 
 ## Growth Signals
 
-- Any module exceeding 1,500 lines without a clean internal submodule boundary (`js/settings/equalizer.js` and `js/ui.js` are current watch candidates).
-- `jscpd` duplicated-line ratio rising above 5 percent across `js/` and `functions/`.
-- Any Vite `dynamic import will not move module into another chunk` warning in `npm run build`.
+- `js/audio-context.js` or `js/app.js` reaches the 1,500-line limit. They are the two largest code modules.
+- `index.html` needs the same markup in a third place. It holds every page, so that is the point to render pages from modules.
+- The clone check passes 0.5 percent, or the build warns that a dynamic import will not move a module into another chunk.

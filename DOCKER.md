@@ -1,7 +1,7 @@
 # Docker Deployment Guide
 
 Purpose: how to run Monochrome and optional PocketBase containers with Docker Compose. Read when: building, running, or deploying Monochrome via Docker or Portainer.
-Last verified: 2026-12-09.
+Last verified: 2026-12-13.
 
 ## Quick Start
 
@@ -14,11 +14,11 @@ Run commands from the repository root pointing at `docker/docker-compose.yml`:
 
 Docker Compose profiles control which optional services start alongside `monochrome`:
 
-| Command | Services Started |
-| :--- | :--- |
-| `docker compose -f docker/docker-compose.yml up -d` | `monochrome` |
-| `docker compose -f docker/docker-compose.yml --profile pocketbase up -d` | `monochrome` and `pocketbase` |
-| `docker compose -f docker/docker-compose.yml --profile dev up -d` | `monochrome` and `monochrome-dev` |
+| Command                                                                                | Services Started                                 |
+| :------------------------------------------------------------------------------------- | :----------------------------------------------- |
+| `docker compose -f docker/docker-compose.yml up -d`                                    | `monochrome`                                     |
+| `docker compose -f docker/docker-compose.yml --profile pocketbase up -d`               | `monochrome` and `pocketbase`                    |
+| `docker compose -f docker/docker-compose.yml --profile dev up -d`                      | `monochrome` and `monochrome-dev`                |
 | `docker compose -f docker/docker-compose.yml --profile dev --profile pocketbase up -d` | `monochrome`, `monochrome-dev`, and `pocketbase` |
 
 ## Override File
@@ -84,12 +84,12 @@ docker compose -f docker/docker-compose.yml exec pocketbase tar xzf - -C / < bac
 - **Production (`docker/Dockerfile`)**: Multi-stage build using `oven/bun:1.3.11-alpine` (`bun install --frozen-lockfile` and `bun run build`) copied into unprivileged `nginx:1.28.2-alpine` (`USER nginx`), configured by [nginx.conf](nginx.conf) on container port `4173` (mapped to host `${MONOCHROME_PORT:-3000}`) with `/health` check. Build args include only public frontend options (`AUTH_ENABLED`, `AUTH_URL`, `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID`, `POCKETBASE_URL`, `SESSION_MAX_AGE`) and exclude secrets such as `AUTH_SECRET`.
 - **Development (`docker/Dockerfile.dev`)**: Uses `node:lts-alpine`, mounts the repository root at `/app`, and runs Vite hot-reload on port `5173` (`${MONOCHROME_DEV_PORT:-5173}`).
 
-| File | Purpose | Tracked Upstream |
-| :--- | :--- | :--- |
-| `docker/docker-compose.yml` | Service, network, healthcheck, and profile definitions | Yes |
-| `docker/docker-compose.override.yml` | Fork-specific container overrides | No |
-| `.env.example` | Environment variable template | Yes |
-| `.env` | Local configuration values | No |
-| `docker/Dockerfile` | Bun build + Nginx production image | Yes |
-| `docker/Dockerfile.dev` | Node dev hot-reload image | Yes |
-| `.dockerignore` | Docker build context exclusions | Yes |
+| File                                 | Purpose                                                | Tracked Upstream |
+| :----------------------------------- | :----------------------------------------------------- | :--------------- |
+| `docker/docker-compose.yml`          | Service, network, healthcheck, and profile definitions | Yes              |
+| `docker/docker-compose.override.yml` | Fork-specific container overrides                      | No               |
+| `.env.example`                       | Environment variable template                          | Yes              |
+| `.env`                               | Local configuration values                             | No               |
+| `docker/Dockerfile`                  | Bun build + Nginx production image                     | Yes              |
+| `docker/Dockerfile.dev`              | Node dev hot-reload image                              | Yes              |
+| `.dockerignore`                      | Docker build context exclusions                        | Yes              |

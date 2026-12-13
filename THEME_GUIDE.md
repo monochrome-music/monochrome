@@ -1,7 +1,7 @@
 # Monochrome Theme Guide
 
 Purpose: reference for creating, previewing, and publishing custom CSS themes in Monochrome. Read when: authoring community themes or adding new CSS tokens to `styles/tokens.css`.
-Last verified: 2026-12-09.
+Last verified: 2026-12-13.
 
 ## Getting Started
 
@@ -9,13 +9,10 @@ Custom themes override CSS custom properties inside a `:root` block. Notice that
 
 ```css
 :root {
-    --shell-bg: #050505;
     --background: #111;
     --foreground: #f5f5f7;
     --card: #181818;
     --card-foreground: #f5f5f7;
-    --surface-elevated: #202023;
-    --surface-hover: #26262a;
     --primary: #1ed760;
     --primary-foreground: #060606;
     --secondary: #222226;
@@ -23,44 +20,45 @@ Custom themes override CSS custom properties inside a `:root` block. Notice that
     --muted: #1e1e22;
     --muted-foreground: #9e9ea7;
     --border: rgb(255 255 255 / 0.08);
+    --input: #1b1b1e;
     --highlight: #1ed760;
     --accent-text: #1ed760;
     --ring: #1ed760;
-    --radius: 12px;
+    --radius: 8px;
     --font-family: 'Inter', sans-serif;
 }
 ```
 
 ## CSS Variables Reference
 
-| Variable | Description |
-| :--- | :--- |
-| `--shell-bg` | Outer frame background behind sidebar, top bar, and stage |
-| `--background` | Rounded main content stage background |
-| `--foreground` | Primary body text and headings |
-| `--card` | Background color for media cards, modals, and panels |
-| `--card-foreground` | Text color inside cards |
-| `--surface-elevated` | Elevated pills, spotlight surfaces, and aside blocks |
-| `--surface-hover` | Hover surface fill for interactive cards and rows |
-| `--primary` | Primary CTA fill and play button fill |
-| `--primary-foreground` | Text and icons placed on `--primary` |
-| `--secondary` | Secondary button and control fill |
-| `--secondary-foreground` | Text color on secondary elements |
-| `--muted` | Subtle container background fill |
-| `--muted-foreground` | Secondary metadata, timestamps, and labels |
-| `--border` | Hairline borders and panel dividers |
-| `--highlight` | Active indicator fill, equalizer bars, and progress fill |
-| `--accent-text` | Accessible accent text color (`#117a37` in light mode) |
-| `--ring` | `:focus-visible` focus outline color |
-| `--radius` | Base corner radius (e.g., `12px`, `0px`) |
-| `--font-family` | Font stack (validated by `js/security.js` for safe CSS values) |
+| Variable                 | Description                                                                  |
+| :----------------------- | :--------------------------------------------------------------------------- |
+| `--background`           | Background of the whole shell: page, sidebar, top bar, and mobile navigation |
+| `--foreground`           | Primary body text and headings                                               |
+| `--card`                 | Background of panels, dialogs, menus, notices, and the player bar            |
+| `--card-foreground`      | Text color inside cards                                                      |
+| `--primary`              | Primary CTA fill and play button fill                                        |
+| `--primary-foreground`   | Text and icons placed on `--primary`                                         |
+| `--secondary`            | Secondary button and control fill                                            |
+| `--secondary-foreground` | Text color on secondary elements                                             |
+| `--muted`                | Subtle container background fill                                             |
+| `--muted-foreground`     | Secondary metadata, timestamps, and labels                                   |
+| `--border`               | Hairline borders and panel dividers                                          |
+| `--input`                | Fill of text fields                                                          |
+| `--highlight`            | Active indicator fill, equalizer bars, and progress fill                     |
+| `--accent-text`          | Accessible accent text color (`#117a37` in light mode)                       |
+| `--ring`                 | `:focus-visible` focus outline color                                         |
+| `--radius`               | Corner radius of cards, rows, and artwork (for example `8px` or `0px`)       |
+| `--font-family`          | Font stack (validated by `js/security.js` for safe CSS values)               |
+
+Hover and pressed surfaces (`--surface-hover`, `--surface-active`) are mixed from `--foreground`, so a theme does not need to set them. Use solid colours. The interface has no gradients.
 
 ## Using the Theme Editor
 
-1. Open **Settings > Appearance > Open Theme Store**.
+1. Open **Settings > Appearance** and select **Open Theme Store**.
 2. Switch to the **Upload** tab.
-3. Set theme colors with the custom color picker swatcher or dropdown controls, or click **Template** to load the starter `:root` block.
-4. Click **Preview** to test contrast and styling in place before saving or publishing.
+3. Set theme colors with the color pickers and dropdowns, or select **Insert Template** to load the starter `:root` block.
+4. Select **Preview** to test contrast and styling in place before saving or publishing.
 
 ## Uploading Themes
 

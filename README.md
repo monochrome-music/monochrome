@@ -21,20 +21,20 @@ An open-source, privacy-respecting, ad-free web music player built as a client-r
 
 ## Screenshots
 
-| Screen | 375px | 768px | 1440px |
-| --- | --- | --- | --- |
-| Home, light | ![Home, light, 375px](docs/screenshots/home-375px-light.png) | ![Home, light, 768px](docs/screenshots/home-768px-light.png) | ![Home, light, 1440px](docs/screenshots/home-1440px-light.png) |
-| Home, dark | ![Home, dark, 375px](docs/screenshots/home-375px-dark.png) | ![Home, dark, 768px](docs/screenshots/home-768px-dark.png) | ![Home, dark, 1440px](docs/screenshots/home-1440px-dark.png) |
+| Screen          | 375px                                                                | 768px                                                                | 1440px                                                                 |
+| --------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Home, light     | ![Home, light, 375px](docs/screenshots/home-375px-light.png)         | ![Home, light, 768px](docs/screenshots/home-768px-light.png)         | ![Home, light, 1440px](docs/screenshots/home-1440px-light.png)         |
+| Home, dark      | ![Home, dark, 375px](docs/screenshots/home-375px-dark.png)           | ![Home, dark, 768px](docs/screenshots/home-768px-dark.png)           | ![Home, dark, 1440px](docs/screenshots/home-1440px-dark.png)           |
 | Discover, light | ![Discover, light, 375px](docs/screenshots/discover-375px-light.png) | ![Discover, light, 768px](docs/screenshots/discover-768px-light.png) | ![Discover, light, 1440px](docs/screenshots/discover-1440px-light.png) |
-| Discover, dark | ![Discover, dark, 375px](docs/screenshots/discover-375px-dark.png) | ![Discover, dark, 768px](docs/screenshots/discover-768px-dark.png) | ![Discover, dark, 1440px](docs/screenshots/discover-1440px-dark.png) |
-| Search, light | ![Search, light, 375px](docs/screenshots/search-375px-light.png) | ![Search, light, 768px](docs/screenshots/search-768px-light.png) | ![Search, light, 1440px](docs/screenshots/search-1440px-light.png) |
-| Search, dark | ![Search, dark, 375px](docs/screenshots/search-375px-dark.png) | ![Search, dark, 768px](docs/screenshots/search-768px-dark.png) | ![Search, dark, 1440px](docs/screenshots/search-1440px-dark.png) |
-| Library, light | ![Library, light, 375px](docs/screenshots/library-375px-light.png) | ![Library, light, 768px](docs/screenshots/library-768px-light.png) | ![Library, light, 1440px](docs/screenshots/library-1440px-light.png) |
-| Library, dark | ![Library, dark, 375px](docs/screenshots/library-375px-dark.png) | ![Library, dark, 768px](docs/screenshots/library-768px-dark.png) | ![Library, dark, 1440px](docs/screenshots/library-1440px-dark.png) |
+| Discover, dark  | ![Discover, dark, 375px](docs/screenshots/discover-375px-dark.png)   | ![Discover, dark, 768px](docs/screenshots/discover-768px-dark.png)   | ![Discover, dark, 1440px](docs/screenshots/discover-1440px-dark.png)   |
+| Search, light   | ![Search, light, 375px](docs/screenshots/search-375px-light.png)     | ![Search, light, 768px](docs/screenshots/search-768px-light.png)     | ![Search, light, 1440px](docs/screenshots/search-1440px-light.png)     |
+| Search, dark    | ![Search, dark, 375px](docs/screenshots/search-375px-dark.png)       | ![Search, dark, 768px](docs/screenshots/search-768px-dark.png)       | ![Search, dark, 1440px](docs/screenshots/search-1440px-dark.png)       |
+| Library, light  | ![Library, light, 375px](docs/screenshots/library-375px-light.png)   | ![Library, light, 768px](docs/screenshots/library-768px-light.png)   | ![Library, light, 1440px](docs/screenshots/library-1440px-light.png)   |
+| Library, dark   | ![Library, dark, 375px](docs/screenshots/library-375px-dark.png)     | ![Library, dark, 768px](docs/screenshots/library-768px-dark.png)     | ![Library, dark, 1440px](docs/screenshots/library-1440px-dark.png)     |
 | Settings, light | ![Settings, light, 375px](docs/screenshots/settings-375px-light.png) | ![Settings, light, 768px](docs/screenshots/settings-768px-light.png) | ![Settings, light, 1440px](docs/screenshots/settings-1440px-light.png) |
-| Settings, dark | ![Settings, dark, 375px](docs/screenshots/settings-375px-dark.png) | ![Settings, dark, 768px](docs/screenshots/settings-768px-dark.png) | ![Settings, dark, 1440px](docs/screenshots/settings-1440px-dark.png) |
-| Parties, light | ![Parties, light, 375px](docs/screenshots/parties-375px-light.png) | ![Parties, light, 768px](docs/screenshots/parties-768px-light.png) | ![Parties, light, 1440px](docs/screenshots/parties-1440px-light.png) |
-| Parties, dark | ![Parties, dark, 375px](docs/screenshots/parties-375px-dark.png) | ![Parties, dark, 768px](docs/screenshots/parties-768px-dark.png) | ![Parties, dark, 1440px](docs/screenshots/parties-1440px-dark.png) |
+| Settings, dark  | ![Settings, dark, 375px](docs/screenshots/settings-375px-dark.png)   | ![Settings, dark, 768px](docs/screenshots/settings-768px-dark.png)   | ![Settings, dark, 1440px](docs/screenshots/settings-1440px-dark.png)   |
+| Parties, light  | ![Parties, light, 375px](docs/screenshots/parties-375px-light.png)   | ![Parties, light, 768px](docs/screenshots/parties-768px-light.png)   | ![Parties, light, 1440px](docs/screenshots/parties-1440px-light.png)   |
+| Parties, dark   | ![Parties, dark, 375px](docs/screenshots/parties-375px-dark.png)     | ![Parties, dark, 768px](docs/screenshots/parties-768px-dark.png)     | ![Parties, dark, 1440px](docs/screenshots/parties-1440px-dark.png)     |
 
 ## Quick Start
 
@@ -45,34 +45,34 @@ Prerequisites: [Node.js](https://nodejs.org/) 22+ (or [Bun](https://bun.sh/)), a
 Run all commands from the repository root:
 
 ```bash
-npm install
-cp .env.example .env
 npm run dev
 ```
 
-- `npm install`: installs app and Playwright test dependencies cleanly inside `node_modules/`. Expect a zero exit code. If `playwright` browser binaries are missing for tests, run `npm run install:playwright`.
-- `npm run dev`: launches the Vite dev server on `http://127.0.0.1:5173/` (configured via `scripts/dev.mjs`) with local CORS proxying for PocketBase and auth endpoints. Expect an HTTP 200 HTML shell at `/`. If port 5173 is busy, set `PORT=4190` in `.env` or environment variables.
+- `npm run dev` installs dependencies on the first run and after they change, then serves the app on `http://127.0.0.1:5173/` and opens it in the browser. The first run takes a few minutes, later runs a few seconds. If port 5173 is busy, the next free port is used and printed.
+- If the first run is interrupted, run the command again to resume.
+- Configuration is optional. To change it, copy `.env.example` to `.env` (see [Environment Variables](#environment-variables)).
+- Catalog pages work locally, but upstream streams do not, because their session check rejects `127.0.0.1`. Local files play.
 - Docker quick start: see [DOCKER.md](DOCKER.md) for container profiles (`monochrome`, `pocketbase`, `dev`).
 
 ## Features
 
 - **Lossless and Local Audio**: lossless/Hi-Res stream resolution with API instance failover, offline IndexedDB library cache, ReplayGain normalisation, parametric AutoEQ, stereo width/HRTF processing, and local file folder playback.
-- **Interface and Visuals**: 12 built-in themes plus a Community Theme Store (`js/themeStore.js`), animated HLS album art, synced word/karaoke lyrics (`am-lyrics`), Butterchurn/spectrum visualisers, custom keyboard shortcuts, and Command Palette (`Ctrl+K`).
+- **Interface and Visuals**: ten built-in themes, a system option, a custom theme, and a Community Theme Store (`js/themeStore.js`), animated HLS album art, synced word/karaoke lyrics (`am-lyrics`), Butterchurn/spectrum visualisers, custom keyboard shortcuts, and Command Palette (`Ctrl+K`).
 - **Downloads and Metadata**: single and bulk ZIP/folder downloads (`client-zip`, `@ffmpeg/ffmpeg`, `@dantheman827/taglib-ts`) embedding ID3/FLAC/MP4 cover art and lyrics.
 - **Sync and Social**: optional cross-device sync via PocketBase (`database/pb_schema.json`), public user profiles, real-time listening parties, and scrobbling to Last.fm, Libre.fm, ListenBrainz, Maloja, and Sonosphere.
 
 ## Tech Stack
 
-| Tool / Library | Version | Purpose | Where Used |
-| --- | --- | --- | --- |
-| Vite | `^7.3.1` | Dev server, bundler, middleware plugins | `vite.config.ts`, `vite-plugin-*.js` |
-| TypeScript / ES Modules | `^5.9.3` | Browser UI modules and custom accessible components | `js/`, `js/ui/components/` |
-| PocketBase SDK | `^0.26.8` | Account data, profiles, playlists, community themes | `js/accounts/pocketbase.js` |
-| Better Auth / Jose | `^1.6.26` / `^6.2.0` | OAuth/email session client and token handling | `js/accounts/`, `functions/auth/` |
-| FFmpeg.wasm & TagLib.wasm | `^0.12.15` / `^0.1.5` | In-browser audio transcoding and metadata tagging | `js/downloads.js`, `js/metadata.js`, `js/taglib.ts` |
-| hls.js & Butterchurn | `^1.6.15` / `^2.6.7` | Animated covers and MilkDrop WebGL visualiser | `js/player.js`, `js/visualizers/` |
-| Vitest & Playwright | `^4.1.2` / `^1.58.2` | Headless Chromium integration suite and screenshots | `js/tests/`, `scripts/` |
-| ESLint, Stylelint, HTMLHint | `^9.39.3` / `^17.6.0` / `^1.9.2` | Code, CSS cascade, HTML, and boundary linting | `eslint.config.js`, `.stylelintrc.json`, `scripts/check_architecture.mjs` |
+| Tool / Library              | Version                          | Purpose                                                   | Where Used                                                                |
+| --------------------------- | -------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Vite                        | `^7.3.1`                         | Dev server, bundler, middleware plugins                   | `vite.config.ts`, `vite-plugin-*.js`                                      |
+| TypeScript / ES Modules     | `^5.9.3`                         | Browser UI modules and custom accessible components       | `js/`, `js/ui/components/`                                                |
+| PocketBase SDK              | `^0.26.8`                        | Account data, profiles, playlists, community themes       | `js/accounts/pocketbase.js`                                               |
+| Better Auth                 | `^1.6.26`                        | OAuth and email session client                            | `js/accounts/`                                                            |
+| FFmpeg.wasm & TagLib.wasm   | `^0.12.15` / `^0.1.5`            | In-browser audio transcoding and metadata tagging         | `js/downloads.js`, `js/metadata.js`, `js/taglib.ts`                       |
+| hls.js & Butterchurn        | `^1.6.15` / `^2.6.7`             | Video, animated covers, and the MilkDrop WebGL visualiser | `js/player/`, `js/visualizers/`                                           |
+| Vitest & Playwright         | `^4.1.2` / `^1.58.2`             | Headless Chromium integration suite and screenshots       | `js/tests/`, `scripts/`                                                   |
+| ESLint, Stylelint, HTMLHint | `^9.39.3` / `^17.6.0` / `^1.9.2` | Code, CSS cascade, HTML, and boundary linting             | `eslint.config.js`, `.stylelintrc.json`, `scripts/check_architecture.mjs` |
 
 ## Structure
 
@@ -82,8 +82,8 @@ npm run dev
 |-- database/             PocketBase JSON schema definition
 |-- docker/               Dockerfile, dev Dockerfile, and Compose stack
 |-- docs/                 Captured responsive viewport screenshots
-|-- functions/            Cloudflare Pages Functions for edge previews and auth proxy
-|-- images/               Inline SVG icons compiled by vite-plugin-svg-use
+|-- functions/            Cloudflare Pages Functions for link previews
+|-- images/               Inline SVG icons compiled by vite-plugin-svg-use.ts
 |-- js/                   Client modules, UI primitives, settings panels, tests
 |-- public/               Static web manifest, service worker helpers, datasets
 |-- scripts/              Cross-platform dev, test, lint, security, screenshot scripts
@@ -98,30 +98,34 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for module responsibilities and dependenc
 
 Copy `.env.example` to `.env` for local overrides or configure secrets inside Cloudflare Pages / Docker environment settings. Never commit `.env` or real secrets.
 
-| Variable | Requirement | Purpose | Format | Safe Example | Default | Security Notes |
-| --- | --- | --- | --- | --- | --- | --- |
-| `HOST`, `PORT` | Optional | Local Vite dev bind address and port | IP string, port integer | `127.0.0.1`, `5173` | `127.0.0.1`, `5173` | Bind `127.0.0.1` for local dev |
-| `AUTH_ENABLED` | Optional | Enable signed preview session gate | Boolean string | `false` | `false` | Requires `AUTH_SECRET` when `true` |
-| `AUTH_SECRET` | Conditional | Cookie session HMAC signing key | Random hex/base64 string | `<32-char-secret>` | None | Required at runtime when `AUTH_ENABLED=true`, never bake into Docker layers |
-| `AUTH_GATE_TOKEN` | Optional | Static shared verification token for preview gate | Random opaque string | `<token>` | None | Compared via SHA-256 constant-time equality when upstream verifier is unset |
-| `COOKIE_SECURE` | Optional | Set `Secure` attribute on `mono_session` cookie | Boolean string | `true` | `false` | Set `true` behind TLS |
-| `POCKETBASE_URL`, `AUTH_URL`, `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID` | Optional | Backend identity & sync endpoints | HTTPS URL / project ID | `https://api.example.com` | Unset | Injected into runtime config without secrets |
-| `TIDAL_CLIENT_ID`, `TIDAL_CLIENT_SECRET` | Edge optional | Tidal OAuth credentials for Pages bot previews | Client ID and secret | `<client-id>` | Unset | Configure only in `.dev.vars` / Cloudflare dashboard |
-| `PODCASTINDEX_API_KEY`, `PODCASTINDEX_API_SECRET` | Edge optional | PodcastIndex SHA-1 auth for bot previews | API key and secret | `<api-key>` | Unset | Configure only in Cloudflare bindings |
-| `MONOCHROME_API_INSTANCES` | Edge optional | Comma-separated upstream HiFi instance URLs | Comma-separated URLs | `https://eu-central.monochrome.tf` | Built-in list | Public upstream base URLs only |
-| `MEDIA_UPLOAD_API_KEY`, `VITE_MEDIA_UPLOAD_URL`, `VITE_MEDIA_UPLOAD_API_KEY` | Optional | Optional upload endpoint override and shared key | HTTPS URL, API key | `/upload` | `/upload` | Avoid shipping privileged static `VITE_*` keys to public browsers |
-| `PB_ADMIN_EMAIL`, `PB_ADMIN_PASSWORD` | Docker profile | Initial PocketBase admin bootstrap in Compose | Email, password | `admin@example.com` | Unset (required if PocketBase runs) | Compose fails if omitted |
+| Variable                                                                     | Requirement    | Purpose                                                    | Format                   | Safe Example                       | Default                                     | Security Notes                                                              |
+| ---------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------- | ------------------------ | ---------------------------------- | ------------------------------------------- | --------------------------------------------------------------------------- |
+| `HOST`, `PORT`                                                               | Optional       | Local Vite dev bind address and port                       | IP string, port integer  | `127.0.0.1`, `5173`                | `127.0.0.1`, `5173`                         | Bind `127.0.0.1` for local dev                                              |
+| `AUTH_ENABLED`                                                               | Optional       | Enable signed preview session gate                         | Boolean string           | `false`                            | `false`                                     | Requires `AUTH_SECRET` when `true`                                          |
+| `AUTH_SECRET`                                                                | Conditional    | Cookie session HMAC signing key                            | Random hex/base64 string | `<32-char-secret>`                 | None                                        | Required at runtime when `AUTH_ENABLED=true`, never bake into Docker layers |
+| `AUTH_GATE_TOKEN`                                                            | Optional       | Static shared verification token for preview gate          | Random opaque string     | `<token>`                          | None                                        | Compared via SHA-256 constant-time equality when upstream verifier is unset |
+| `COOKIE_SECURE`                                                              | Optional       | Set `Secure` attribute on `mono_session` cookie            | Boolean string           | `true`                             | `false`                                     | Set `true` behind TLS                                                       |
+| `POCKETBASE_URL`, `AUTH_URL`, `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID`     | Optional       | Backend identity & sync endpoints                          | HTTPS URL / project ID   | `https://api.example.com`          | Unset                                       | Injected into runtime config without secrets                                |
+| `TIDAL_CLIENT_ID`, `TIDAL_CLIENT_SECRET`                                     | Edge optional  | Tidal OAuth credentials for Pages bot previews             | Client ID and secret     | `<client-id>`                      | Unset                                       | Configure only in `.dev.vars` / Cloudflare dashboard                        |
+| `PODCASTINDEX_API_KEY`, `PODCASTINDEX_API_SECRET`                            | Edge optional  | PodcastIndex SHA-1 auth for bot previews                   | API key and secret       | `<api-key>`                        | Unset                                       | Configure only in Cloudflare bindings                                       |
+| `MONOCHROME_API_INSTANCES`                                                   | Edge optional  | Comma-separated upstream HiFi instance URLs                | Comma-separated URLs     | `https://eu-central.monochrome.tf` | Built-in list                               | Public upstream base URLs only                                              |
+| `AUTH_SERVER_URL`                                                            | Edge optional  | Data API base URL for profile and shared playlist previews | HTTPS URL                | `https://api.example.com`          | Unset (those previews fall back to the app) | Public base URL only                                                        |
+| `BETTER_AUTH_URL`                                                            | Optional       | Used when `AUTH_URL` is unset                              | HTTPS URL                | `https://api.example.com`          | Unset                                       | Public base URL only                                                        |
+| `SESSION_MAX_AGE`                                                            | Optional       | Lifetime of the session cookie                             | Milliseconds             | `604800000`                        | 7 days                                      | Shorter is safer on shared devices                                          |
+| `VITE_EXPLORE_WORKER`, `VITE_DEEZER_PROXY`                                   | Build optional | Sources for the Discover page                              | HTTPS URL                | `https://explore.example.com`      | Built-in worker, none                       | Compiled into the client, so never secret                                   |
+| `MEDIA_UPLOAD_API_KEY`, `VITE_MEDIA_UPLOAD_URL`, `VITE_MEDIA_UPLOAD_API_KEY` | Optional       | Optional upload endpoint override and shared key           | HTTPS URL, API key       | `/upload`                          | `/upload`                                   | Avoid shipping privileged static `VITE_*` keys to public browsers           |
+| `PB_ADMIN_EMAIL`, `PB_ADMIN_PASSWORD`                                        | Docker profile | Initial PocketBase admin bootstrap in Compose              | Email, password          | `admin@example.com`                | Unset (required if PocketBase runs)         | Compose fails if omitted                                                    |
 
 ## API
 
 When preview auth gating or local upload plugins run in `vite.config.ts` (`configurePreviewServer` / `configureServer`):
 
-| Method | Route | Purpose | Auth | Request Body / Params | Responses |
-| --- | --- | --- | --- | --- | --- |
-| `GET` | `/health` | Container and server health check | None | None | `200 OK` (`text/plain`: `OK`) |
-| `POST` | `/api/auth/login` | Verify user token with configured provider and mint `mono_session` cookie | Same-origin + valid token | JSON `{"userId":"u1","token":"..."}` (max 64 KB) | `200 {"ok":true}`, `400`/`401`, `403`, `413` |
-| `POST` | `/api/auth/logout` | Clear session cookie and send `Clear-Site-Data` | Same-origin | Empty | `200 {"ok":true}`, `403` |
-| `POST` | `/upload` | Upload cover or avatar raster image (max 10 MB) | Same-origin, API key or session when enabled | `multipart/form-data` field `file` | `200 {"success":true,"url":"..."}`, `400`, `401`, `403`, `413`, `415`, `500` |
+| Method | Route              | Purpose                                                                   | Auth                                         | Request Body / Params                            | Responses                                                                    |
+| ------ | ------------------ | ------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------- |
+| `GET`  | `/health`          | Container and server health check                                         | None                                         | None                                             | `200 OK` (`text/plain`: `OK`)                                                |
+| `POST` | `/api/auth/login`  | Verify user token with configured provider and mint `mono_session` cookie | Same-origin + valid token                    | JSON `{"userId":"u1","token":"..."}` (max 64 KB) | `200 {"ok":true}`, `400`/`401`, `403`, `413`                                 |
+| `POST` | `/api/auth/logout` | Clear session cookie and send `Clear-Site-Data`                           | Same-origin                                  | Empty                                            | `200 {"ok":true}`, `403`                                                     |
+| `POST` | `/upload`          | Upload cover or avatar raster image (max 10 MB)                           | Same-origin, API key or session when enabled | `multipart/form-data` field `file`               | `200 {"success":true,"url":"..."}`, `400`, `401`, `403`, `413`, `415`, `500` |
 
 Example login request and response:
 
@@ -133,7 +137,7 @@ curl -X POST http://127.0.0.1:4173/api/auth/login \
 
 ```json
 {
-  "ok": true
+    "ok": true
 }
 ```
 
@@ -141,20 +145,25 @@ Cloudflare Pages Functions under `functions/` intercept crawler `User-Agent` hea
 
 ## Scripts
 
-| Command | Action |
-| --- | --- |
-| `npm run dev` | Starts Vite dev server cleanly across platforms via `scripts/dev.mjs` |
-| `npm run build` | Builds production bundle into `dist/` and copies `extensions/` via `scripts/postbuild.mjs` |
-| `npm run preview` | Serves production `dist/` build with optional auth gate and `/health` |
-| `npm run lint` | Runs `eslint`, `stylelint`, `htmlhint`, and `scripts/check_architecture.mjs` |
-| `npm run format` | Formats source files with Prettier |
-| `npm run test:headless` | Runs Playwright-backed Vitest suites under `js/` headlessly |
-| `npm run test:security` | Runs Node middleware security regression tests (`tests/security-server.test.mjs`) |
-| `npm audit --omit=dev --audit-level=high` | Verifies zero high/critical production runtime dependency advisories |
+| Command                                            | Action                                                                            |
+| -------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `npm run dev`                                      | Installs dependencies when needed and starts the dev server (`scripts/dev.mjs`)   |
+| `npm run build`                                    | Builds the production bundle into `dist/`                                         |
+| `npm run preview`                                  | Serves production `dist/` build with optional auth gate and `/health`             |
+| `npm run lint`                                     | Runs `eslint`, `stylelint`, `htmlhint`, and `scripts/check_architecture.mjs`      |
+| `npm run lint:clones`                              | Fails when more than 0.5 percent of `js/` and `functions/` is duplicated          |
+| `npm run format`                                   | Formats source files with Prettier                                                |
+| `npm run install:playwright`                       | Downloads the Chromium build that the tests and captures use                      |
+| `npm run test:headless`                            | Runs Playwright-backed Vitest suites under `js/` headlessly                       |
+| `npm run test:security`                            | Runs Node middleware security regression tests (`tests/security-server.test.mjs`) |
+| `npm audit --omit=dev --audit-level=high`          | Verifies zero high/critical production runtime dependency advisories              |
+| `node scripts/capture_screenshots.mjs --url <url>` | Saves the screenshots above from a running app                                    |
+| `node scripts/audit_copy_case.mjs`                 | Lists text that may not be in Title Case. Most hits are log text                  |
+| `node scripts/check_secrets.mjs`                   | Scans staged changes for credentials. The pre-commit hook runs it                 |
 
 ## Testing
 
-- **Browser suite (`npm run test:headless`)**: executes 12 test files (`119` tests across storage, FFmpeg helper, ReplayGain, lyrics TTML, content filtering, streaming failover, security sanitisers, and listening-party XSS prevention) in headless Chromium.
+- **Browser suite (`npm run test:headless`)**: runs every `js/**/*.test.{js,ts}` file in headless Chromium: storage, the library database, catalog requests and failover, lyrics, equalizer imports, and sanitisers.
 - **Server security suite (`npm run test:security`)**: runs `tests/security-server.test.mjs` via `node --test` against `vite-plugin-auth-gate.js` and `vite-plugin-upload.js`.
 
 ## Build and Deployment
@@ -164,12 +173,12 @@ Cloudflare Pages Functions under `functions/` intercept crawler `User-Agent` hea
 
 ## Troubleshooting
 
-| Problem | Likely Cause | Diagnostic Command | Resolution |
-| --- | --- | --- | --- |
-| Chromium browser binary missing during tests | Playwright browsers not yet downloaded inside `.cache/` | `npm run install:playwright` | Re-run Playwright install then `npm run test:headless` |
-| Port `5173` already in use on `npm run dev` | Previous dev server or conflicting service holding port | `PORT=4191 npm run dev` | Stop conflicting process or pass a free `PORT` |
-| Self-hosted streaming returns API error | Public HiFi instances restrict unofficial third-party origins | Check Settings > Instances | Configure your own endpoint under Settings > Instances > Dev Mode |
-| Pre-commit hook blocks commit | Staged diff matches a forbidden key/token pattern | `node scripts/check_secrets.mjs` | Unstage and remove secret material before committing |
+| Problem                                      | Likely Cause                                                  | Diagnostic Command                      | Resolution                                                               |
+| -------------------------------------------- | ------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------ |
+| Chromium browser binary missing during tests | Playwright browsers not yet downloaded inside `.cache/`       | `npm run install:playwright`            | Re-run Playwright install then `npm run test:headless`                   |
+| Port `5173` already in use on `npm run dev`  | Previous dev server or conflicting service holding port       | Read the port that `npm run dev` prints | Use the printed address, stop the other process, or set `PORT` in `.env` |
+| Self-hosted streaming returns API error      | Public HiFi instances restrict unofficial third-party origins | Check Settings > Servers                | Set your own endpoint under Settings > Servers > Dev Mode                |
+| Pre-commit hook blocks commit                | Staged diff matches a forbidden key/token pattern             | `node scripts/check_secrets.mjs`        | Unstage and remove secret material before committing                     |
 
 ## Known Limitations
 
@@ -182,15 +191,15 @@ Licensed under the [Apache License 2.0](license).
 
 ## Documentation
 
-| Document | Question It Answers |
-| --- | --- |
-| [AGENTS.md](AGENTS.md) | Everyday build/test commands, naming table, architecture boundaries, and project gotchas |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Module responsibilities, allowed dependencies, and cycle/chunk rules |
-| [DATABASE.md](DATABASE.md) | IndexedDB `MonochromeDB` stores, PocketBase schema, sync invariants, and migrations |
-| [DESIGN.md](DESIGN.md) | Theme tokens, typography scale, accessible UI components, and responsive behaviour |
-| [SECURITY.md](SECURITY.md) | Threat model, security controls, verified findings, and credential rotation notes |
-| [RESEARCH.md](RESEARCH.md) | Evidence and rationale behind stack, UI primitive, and sanitiser choices |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Contributor setup, branch workflow, and commit formatting rules |
-| [DOCKER.md](DOCKER.md) | Docker Compose profiles (`monochrome`, `pocketbase`, `dev`) and reverse-proxy overrides |
-| [INSTANCES.md](INSTANCES.md) | Official vs unofficial hosted Monochrome instances |
-| [THEME_GUIDE.md](THEME_GUIDE.md) | Reference CSS custom properties for community theme authors |
+| Document                           | Question It Answers                                                                      |
+| ---------------------------------- | ---------------------------------------------------------------------------------------- |
+| [AGENTS.md](AGENTS.md)             | Everyday build/test commands, naming table, architecture boundaries, and project gotchas |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Module responsibilities, allowed dependencies, and cycle/chunk rules                     |
+| [DATABASE.md](DATABASE.md)         | IndexedDB `MonochromeDB` stores, PocketBase schema, sync invariants, and migrations      |
+| [DESIGN.md](DESIGN.md)             | Tokens, components, layout patterns, and text rules                                      |
+| [SECURITY.md](SECURITY.md)         | Threat model, security controls, verified findings, and credential rotation notes        |
+| [RESEARCH.md](RESEARCH.md)         | Evidence and rationale behind stack, UI primitive, and sanitiser choices                 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Contributor setup, branch workflow, and commit formatting rules                          |
+| [DOCKER.md](DOCKER.md)             | Docker Compose profiles (`monochrome`, `pocketbase`, `dev`) and reverse-proxy overrides  |
+| [INSTANCES.md](INSTANCES.md)       | Official vs unofficial hosted Monochrome instances                                       |
+| [THEME_GUIDE.md](THEME_GUIDE.md)   | Reference CSS custom properties for community theme authors                              |
