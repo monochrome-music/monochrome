@@ -30,7 +30,9 @@ const player = {
 
 vi.mock('./player.js', () => ({ Player: { instance: player } }));
 vi.mock('./accounts/auth.js', () => ({ authManager: { onAuthStateChanged: () => {} }, getAuthToken: () => null }));
-vi.mock('./accounts/pocketbase.js', () => ({ syncManager: { _minifyItem: (_t, x) => ({ id: x.id, title: x.title }) } }));
+vi.mock('./accounts/pocketbase.js', () => ({
+    syncManager: { _minifyItem: (_t, x) => ({ id: x.id, title: x.title }) },
+}));
 vi.mock('./downloads.js', () => ({ showNotification: vi.fn() }));
 vi.mock('./accounts/config.js', () => ({ AUTH_BASE_URL: 'https://api.example.test' }));
 
