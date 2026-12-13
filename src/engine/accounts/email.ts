@@ -4,11 +4,11 @@ import { setAuthToken } from './config';
 
 interface EmailAuthResult {
     data: { token?: string | null; user?: RawUser } | null;
-    error: { message?: string } | null;
+    error: { message?: string; code?: string } | null;
 }
 
 const toSession = ({ data, error }: EmailAuthResult, fallback: string): AuthSession => {
-    if (error) throw new AuthError(error.message || fallback);
+    if (error) throw new AuthError(error.message || fallback, error.code);
     const user = toUser(data?.user);
     if (!user) throw new AuthError(fallback);
     setAuthToken(data?.token);
@@ -22,6 +22,18 @@ export const signUpWithEmail = async (email: string, password: string): Promise<
     toSession(
         await authClient().signUp.email({ email, password, name: email.split('@')[0] ?? email }),
         'Sign-up failed'
+    );
+
+export const isUnverified = (error: unknown): boolean =>
+    error instanceof AuthError && error.code === 'EMAIL_NOT_VERIFIED';
+
+export const verifyEmailCode = async (email: string, password: string, otp: string): Promise<AuthSession> =>
+    toSession(
+        await authClient().$fetch<EmailAuthResult['data']>('/email-otp/verify-email', {
+            method: 'POST',
+            body: { email, password, otp },
+        }),
+        'Verification failed'
     );
 
 export const requestPasswordReset = async (email: string): Promise<void> => {

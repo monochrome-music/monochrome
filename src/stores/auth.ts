@@ -7,7 +7,7 @@ import {
     type AuthProvider,
     type AuthSession,
 } from '@/engine/accounts/auth';
-import { signInWithEmail, signUpWithEmail } from '@/engine/accounts/email';
+import { signInWithEmail, signUpWithEmail, verifyEmailCode } from '@/engine/accounts/email';
 import { mergeCloudLibrary, startCloudSync } from '@/engine/accounts/sync';
 import type { AuthUser } from '@/engine/types';
 import { errorMessage } from '@/lib/error';
@@ -25,6 +25,7 @@ interface AuthState {
     signIn: (provider: AuthProvider) => Promise<void>;
     signInWithEmail: (email: string, password: string) => Promise<void>;
     signUpWithEmail: (email: string, password: string) => Promise<void>;
+    verifyEmail: (email: string, password: string, code: string) => Promise<void>;
     signOut: () => Promise<void>;
 }
 
@@ -95,6 +96,8 @@ export const useAuth = create<AuthState>()((set, get) => {
         signInWithEmail: (email, password) => startEmailSession(() => signInWithEmail(email, password)),
 
         signUpWithEmail: (email, password) => startEmailSession(() => signUpWithEmail(email, password)),
+
+        verifyEmail: (email, password, code) => startEmailSession(() => verifyEmailCode(email, password, code)),
 
         signOut: async () => {
             refreshId++;

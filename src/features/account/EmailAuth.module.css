@@ -30,3 +30,21 @@
     font-size: var(--text-sm);
     text-align: center;
 }
+
+.lead {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+}
+
+.lead strong {
+    color: var(--color-fg);
+    font-weight: var(--weight-semibold);
+    overflow-wrap: anywhere;
+}
+
+.code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: var(--text-lg);
+    letter-spacing: 0.4em;
+    text-align: center;
+}

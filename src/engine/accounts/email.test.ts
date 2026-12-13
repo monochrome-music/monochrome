@@ -1,6 +1,13 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { getAuthToken } from './config';
-import { requestPasswordReset, resetPassword, signInWithEmail, signUpWithEmail } from './email';
+import {
+    isUnverified,
+    requestPasswordReset,
+    resetPassword,
+    signInWithEmail,
+    signUpWithEmail,
+    verifyEmailCode,
+} from './email';
 
 const user = { id: 'u1', name: 'ann', email: 'ann@example.com', image: null };
 
@@ -57,6 +64,38 @@ describe('signUpWithEmail', () => {
             method: 'POST',
             body: { email: 'ann@example.com', password: 'hunter22', name: 'ann' },
         });
+    });
+});
+
+describe('email verification', () => {
+    test('flags unverified accounts so the UI can ask for a code', async () => {
+        fetchMock.mockImplementation(async () =>
+            json({ message: 'Verify your email to continue.', code: 'EMAIL_NOT_VERIFIED' }, 403)
+        );
+        const failure = await signInWithEmail('ann@example.com', 'hunter22').catch((error: unknown) => error);
+        expect(isUnverified(failure)).toBe(true);
+        expect(getAuthToken()).toBe('');
+    });
+
+    test('exchanges the code for a session', async () => {
+        fetchMock.mockImplementation(async () => json({ token: 'tok', user }));
+        const session = await verifyEmailCode('ann@example.com', 'hunter22', '123456');
+        expect(await lastRequest()).toEqual({
+            url: 'https://api.monochrome.st/api/auth/email-otp/verify-email',
+            method: 'POST',
+            body: { email: 'ann@example.com', password: 'hunter22', otp: '123456' },
+        });
+        expect(session.user).toEqual(user);
+        expect(getAuthToken()).toBe('tok');
+    });
+
+    test('surfaces a wrong code', async () => {
+        fetchMock.mockImplementation(async () =>
+            json({ message: 'That code is wrong or expired', code: 'INVALID_OTP' }, 400)
+        );
+        await expect(verifyEmailCode('ann@example.com', 'hunter22', '000000')).rejects.toThrow(
+            'That code is wrong or expired'
+        );
     });
 });
 
