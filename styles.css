@@ -14935,3 +14935,144 @@ body.sidebar-collapsed #sidebar-nav-donate a {
     font-size: 0.75rem;
     color: var(--muted-foreground);
 }
+
+.app-download {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.app-download .section-title {
+    margin-bottom: var(--spacing-sm);
+}
+
+.app-download-intro {
+    color: var(--muted-foreground);
+    line-height: 1.6;
+    margin-bottom: var(--spacing-lg);
+    max-width: 560px;
+}
+
+.app-download-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.app-download-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+}
+
+.app-download-card.recommended {
+    border-color: var(--foreground);
+}
+
+.app-download-head {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.app-download-head svg {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: var(--foreground);
+    fill: var(--foreground);
+}
+
+.app-download-head h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.app-download-version {
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+}
+
+.app-download-badge {
+    display: none;
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: var(--foreground);
+    color: var(--background);
+}
+
+.app-download-card.recommended .app-download-badge {
+    display: inline-block;
+}
+
+.app-download-note {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+    flex: 1;
+}
+
+.app-download-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.app-download-actions .btn-primary,
+.app-download-actions .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.9rem;
+}
+
+.app-download-actions .btn-primary {
+    flex-basis: 100%;
+    justify-content: center;
+}
+
+.app-download-size {
+    opacity: 0.65;
+    font-weight: 400;
+}
+
+.app-download-loading {
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+}
+
+.app-download-sources {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-basis: 100%;
+    padding-top: var(--spacing-xs);
+}
+
+.app-download-source {
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+    text-decoration: underline;
+}
+
+.app-download-source:hover {
+    color: var(--foreground);
+}
+
+.app-download-footer {
+    margin-top: var(--spacing-lg);
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+}
+
+.app-download-footer a {
+    text-decoration: underline;
+}
