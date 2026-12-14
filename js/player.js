@@ -24,6 +24,7 @@ import { isIos, isSafari } from './platform-detection.js';
 import { isNativeAudio, nativizeMediaElement } from './native-audio.js';
 import { db } from './db.js';
 import { getProxyUrl } from './proxy-utils.js';
+import { isUnsupportedMediaError } from './playback-errors.js';
 import { getReplayGainScale } from './replay-gain.js';
 import { waveformGenerator } from './waveform.js';
 
@@ -81,6 +82,7 @@ export class Player {
         this.preloadAbortController = null;
         this.currentTrack = null;
         this.currentStreamProvider = null;
+        this._failedStreamInfo = null;
         this.safariSeekCorrectionSeconds = 0;
         this.seekSequence = 0;
         this.currentRgValues = null;
@@ -1144,6 +1146,7 @@ export class Player {
         this.updateMediaSession(track);
         this.updateMediaSessionPlaybackState();
 
+        let canFailoverCurrentSource = false;
         try {
             let streamUrl;
 
@@ -1305,6 +1308,7 @@ export class Player {
 
                 streamUrl = resolvedStreamInfo.url;
                 this.currentStreamInfo = resolvedStreamInfo;
+                canFailoverCurrentSource = true;
                 this.currentStreamProvider = resolvedStreamInfo.provider || null;
                 track.playbackQualityInfo = {
                     codec: resolvedStreamInfo.codec,
@@ -1380,6 +1384,14 @@ export class Player {
             if (error?.code === 'CONTENT_BLOCKED') {
                 console.warn(`Attempted to play blocked track: ${trackTitle}. Skipping...`);
                 await this.playNext();
+                return;
+            }
+
+            if (
+                canFailoverCurrentSource &&
+                isUnsupportedMediaError(error) &&
+                this.failover(activeElement, 'Source not supported')
+            ) {
                 return;
             }
 
@@ -1462,12 +1474,13 @@ export class Player {
         return true;
     }
 
-    failover(element, reason) {
+    failover(element, reason, failed = this.currentStreamInfo) {
         const track = this.currentTrack;
-        const failed = this.currentStreamInfo;
         if (!track || track.isLocal || !failed?.listenId) return false;
+        if (this._failedStreamInfo === failed) return true;
         const attempt = (failed.attempt || 0) + 1;
         if (attempt > 3) return false;
+        this._failedStreamInfo = failed;
         this.listenRetry = { id: track.id, attempt };
         this.preloadCache.delete(track.id);
         for (const c of [this.api, this.api?.tracksStreamerAPI]) {
