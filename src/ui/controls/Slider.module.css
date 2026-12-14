@@ -108,6 +108,10 @@
     transform: scale(1);
 }
 
+.slider[data-backdrop] .thumb {
+    opacity: 0;
+}
+
 .slider:has(:focus-visible) .track {
     outline: var(--focus-width) solid var(--color-fg);
     outline-offset: var(--space-1);
