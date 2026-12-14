@@ -54,9 +54,19 @@ const runMerge = async (): Promise<void> => {
         mixes: { ...cloud.library.mixes },
     };
     const byId = (item: { id: string | number }) => item.id;
+    const replacedAlbums = new Set(
+        Object.values(cloud.library.albums)
+            .map((album) => (album as { legacyId?: unknown } | null)?.legacyId)
+            .filter((id) => id != null)
+            .map(String)
+    );
     const libraryChanged = [
         mergeMissing(library.tracks, local.favorites_tracks, byId),
-        mergeMissing(library.albums, local.favorites_albums, byId),
+        mergeMissing(
+            library.albums,
+            local.favorites_albums.filter((album) => !replacedAlbums.has(String(album.id))),
+            byId
+        ),
         mergeMissing(library.artists, local.favorites_artists, byId),
         mergeMissing(library.playlists, local.favorites_playlists, (p) => favoriteKey('playlist', p)),
         mergeMissing(library.mixes, local.favorites_mixes, byId),
