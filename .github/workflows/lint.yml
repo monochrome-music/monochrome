@@ -49,4 +49,4 @@ jobs:
               run: npm run lint:clones
 
             - name: Audit Production Dependencies
-              run: npm audit --omit=dev --audit-level=high
+              run: bun audit --production --audit-level=high
