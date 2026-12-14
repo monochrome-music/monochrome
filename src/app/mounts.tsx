@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { attachDiscordPresence } from '@/engine/desktop';
 import { registerChallengeSolver } from '@/engine/api/session';
 import { attachListeningTracker } from '@/engine/listening/tracker';
 import { initOffline } from '@/engine/offline/library';
@@ -119,6 +120,7 @@ const usePlaybackEngine = () => {
                 onError: (id, error) => useScrobble.getState().reportError(id, error),
             }),
             attachListeningTracker(createPlaybackEvents(player)),
+            attachDiscordPresence(player),
             installShortcuts(shortcutActions),
         ];
         void useAuth.getState().init();

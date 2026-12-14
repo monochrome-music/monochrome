@@ -1,0 +1,52 @@
+import { imageUrl } from '@/engine/api/images';
+import type { Player } from '@/engine/playback/player';
+import type { PlayerEvents } from '@/engine/playback/types';
+import type { Unsubscribe } from '@/engine/types';
+import { getTrackArtists, getTrackTitle } from '@/lib/track';
+
+type Invoke = (cmd: string, args?: Record<string, unknown>) => Promise<unknown>;
+
+const tauri = (): Invoke | null =>
+    (window as { __TAURI_INTERNALS__?: { invoke?: Invoke } }).__TAURI_INTERNALS__?.invoke ?? null;
+
+export const isDesktop = (): boolean => tauri() !== null;
+
+const EVENTS: (keyof PlayerEvents)[] = ['trackstart', 'play', 'pause', 'seeked', 'ended'];
+
+export const attachDiscordPresence = (player: Player): Unsubscribe => {
+    const invoke = tauri();
+    if (!invoke) return () => undefined;
+    const { core } = player;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const send = () => {
+        const track = core.track;
+        const media = core.active;
+        if (!track) {
+            void invoke('discord_clear').catch(() => undefined);
+            return;
+        }
+        const duration = Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration || 0;
+        void invoke('discord_update_song', {
+            song: {
+                title: getTrackTitle(track) || 'Unknown Title',
+                artist: getTrackArtists(track) || 'Unknown Artist',
+                album: track.album?.title ?? null,
+                artwork: track.album?.cover ? imageUrl(track.album.cover, 640) : '',
+                url: `https://monochrome.st/track/${track.id}`,
+                position: media.currentTime || 0,
+                duration,
+                playing: !media.paused,
+            },
+        }).catch(() => undefined);
+    };
+    const queue = () => {
+        clearTimeout(timer);
+        timer = setTimeout(send, 250);
+    };
+    const offs = EVENTS.map((event) => core.events.on(event, queue));
+    return () => {
+        clearTimeout(timer);
+        offs.forEach((off) => off());
+        void invoke('discord_clear').catch(() => undefined);
+    };
+};

@@ -1,10 +1,12 @@
 import { registerSW } from 'virtual:pwa-register';
+import { isDesktop } from '@/engine/desktop';
 import { getSettingValue } from '@/stores/settings';
 import { toast } from '@/ui';
 
 const UPDATE_TOAST = 'pwa-update';
 
 export const registerPwa = (): void => {
+    if (isDesktop()) return;
     const updateSW = registerSW({
         onNeedRefresh() {
             if (import.meta.env.DEV) return;
