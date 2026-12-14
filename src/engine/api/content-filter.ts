@@ -18,14 +18,14 @@ const copyrightTexts = (c: CopyrightLike | CopyrightLike[]): string[] => {
     if (!c) return [];
     if (Array.isArray(c)) return c.flatMap((entry) => copyrightTexts(entry));
     const text = typeof c === 'string' ? c : c.text;
-    return text ? [text] : [];
+    return typeof text === 'string' && text ? [text] : [];
 };
 
 export const isBlockedCopyright = (c: CopyrightLike | CopyrightLike[]): boolean =>
     copyrightTexts(c).some((text) => BLOCKED_COPYRIGHTS.some((s) => text.toLowerCase().includes(s)));
 
 export const isBlockedLabel = (label: string | null | undefined): boolean => {
-    const text = (label ?? '').trim().toLowerCase();
+    const text = typeof label === 'string' ? label.trim().toLowerCase() : '';
     if (!text) return false;
     return BLOCKED_LABELS.some((blocked) => {
         if (blocked.includes(' ')) return text.includes(blocked);

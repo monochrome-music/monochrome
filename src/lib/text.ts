@@ -30,3 +30,10 @@ export const escapeHtml = (value: string): string =>
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
+
+export const textOf = (value: unknown): string | null => {
+    if (typeof value === 'string') return value;
+    if (typeof value === 'number') return String(value);
+    if (value && typeof value === 'object' && 'text' in value) return textOf(value.text);
+    return null;
+};

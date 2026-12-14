@@ -1,5 +1,6 @@
 import { toSeconds } from '@/lib/duration';
 import { normalizeQualityToken } from '@/lib/quality';
+import { textOf as text } from '@/lib/text';
 import type {
     Album,
     AlbumRef,
@@ -93,19 +94,19 @@ const decodeAlbumRef = (raw: StoredAlbumRef | null | undefined, copyright: strin
               title: raw.title ?? '',
               cover: raw.cover ?? null,
               releaseDate: raw.releaseDate ?? null,
-              label: raw.label ?? null,
-              copyright: raw.copyright ?? copyright,
+              label: text(raw.label),
+              copyright: text(raw.copyright) ?? copyright,
           }
         : null;
 
 export const decodeTrack = (raw: StoredTrack): Track => {
     const artists = refs(raw.artists, raw.artist);
-    const copyright = raw.copyright ?? null;
+    const copyright = text(raw.copyright);
     return {
         kind: 'track',
         id: String(raw.id),
-        title: raw.title || 'Unknown Title',
-        version: raw.version ?? null,
+        title: text(raw.title) || 'Unknown Title',
+        version: text(raw.version),
         duration: toSeconds(raw.duration),
         explicit: Boolean(raw.explicit),
         isrc: raw.isrc ?? null,
@@ -117,7 +118,14 @@ export const decodeTrack = (raw: StoredTrack): Track => {
         unavailable: Boolean(raw.unavailable),
         audioQuality: normalizeQualityToken(raw.audioQuality) ?? 'LOSSLESS',
         recordingId: raw.recordingId ?? null,
-        copyrights: Array.isArray(raw.copyrights) ? raw.copyrights : copyright ? [{ text: copyright }] : [],
+        copyrights: Array.isArray(raw.copyrights)
+            ? raw.copyrights.flatMap((entry) => {
+                  const value = text(entry);
+                  return value ? [{ text: value }] : [];
+              })
+            : copyright
+              ? [{ text: copyright }]
+              : [],
         source: decodeSource(raw),
     };
 };

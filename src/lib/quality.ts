@@ -38,7 +38,7 @@ const sanitizeToken = (value: string): string =>
         .replace(/[^A-Z0-9]+/g, '_');
 
 export const normalizeQualityToken = (value: string | null | undefined): Quality | null => {
-    if (!value) return null;
+    if (!value || typeof value !== 'string') return null;
     const token = sanitizeToken(value);
     for (const quality of QUALITY_PRIORITY) {
         if (QUALITY_TOKENS[quality].includes(token)) return quality;

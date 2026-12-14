@@ -1,4 +1,4 @@
-import { cleanString } from '@/lib/text';
+import { cleanString, textOf } from '@/lib/text';
 import { explicitFit, hasUnwantedVersion } from '@/lib/track-version';
 import type { Album, Artist, ArtistRef, Copyright, SearchResults, Track } from '../types';
 import type { RawArtist, RawArtistRef, RawCopyright, RawRelease, RawSearch, RawTrack } from './raw';
@@ -8,8 +8,9 @@ const UNKNOWN_ARTIST = 'Unknown Artist';
 const toCopyrights = (raw: RawCopyright[] | undefined): Copyright[] =>
     Array.isArray(raw)
         ? raw.flatMap((c) => {
-              if (!c?.text) return [];
-              return c.type ? [{ text: c.text, type: c.type }] : [{ text: c.text }];
+              const text = textOf(c);
+              if (!text) return [];
+              return c.type ? [{ text, type: c.type }] : [{ text }];
           })
         : [];
 
@@ -56,8 +57,8 @@ export const normalizeTrack = (raw: RawTrack): Track => {
                   title: raw.albumTitle || raw.releaseTitle || '',
                   cover: raw.artwork || raw.cover || null,
                   releaseDate: raw.releaseDate || null,
-                  label: raw.label || null,
-                  copyright: raw.copyright || copyrights[0]?.text || null,
+                  label: textOf(raw.label),
+                  copyright: textOf(raw.copyright) || copyrights[0]?.text || null,
               }
             : null,
         trackNumber: raw.trackNumber || 0,
@@ -85,7 +86,7 @@ export const normalizeAlbum = (raw: RawRelease): Album => {
         numberOfTracks: raw.trackCount || raw.tracks?.length || 0,
         type: raw.releaseType || 'ALBUM',
         upc: raw.upc || raw.gtin || null,
-        label: raw.label || null,
+        label: textOf(raw.label),
         copyright: copyrights[0]?.text || null,
         copyrights,
         description: raw.description || null,
