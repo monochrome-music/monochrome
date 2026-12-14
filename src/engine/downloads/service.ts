@@ -2,6 +2,8 @@ import { imageUrl } from '@/engine/api/images';
 import { getSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
 import type { Track } from '@/engine/types';
+import { i18n } from '@/i18n';
+import type { MessageKey } from '@/i18n/keys';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
 import { runBulk, type BulkPlan, type BulkProgress } from './bulk';
 import { prepareBulkWriter, prepareSingleWriter } from './destination';
@@ -16,15 +18,18 @@ export const downloadManager = new DownloadManager();
 
 export const currentDownloadQuality = (): DownloadQuality => toDownloadQuality(getSetting(SETTINGS.downloadQuality));
 
-const PHASE_LABELS: Record<TrackProgress['phase'], string> = {
-    resolving: 'Resolving',
-    downloading: 'Downloading',
-    converting: 'Converting',
-    tagging: 'Adding metadata',
+const PHASE_LABELS: Record<TrackProgress['phase'], MessageKey> = {
+    resolving: 'engine.downloads.phase.resolving',
+    downloading: 'engine.downloads.phase.downloading',
+    converting: 'engine.downloads.phase.converting',
+    tagging: 'engine.downloads.phase.tagging',
 };
 
 export const trackReport = (progress: TrackProgress, speed?: SpeedMeter): Partial<JobProgress> => {
-    const report: Partial<JobProgress> = { fraction: progressFraction(progress), label: PHASE_LABELS[progress.phase] };
+    const report: Partial<JobProgress> = {
+        fraction: progressFraction(progress),
+        label: i18n.t(PHASE_LABELS[progress.phase]),
+    };
     if (progress.phase !== 'downloading') return { ...report, bytesPerSecond: 0, receivedBytes: 0 };
     return {
         ...report,
@@ -67,7 +72,9 @@ const bulkReport = (plan: BulkPlan, progress: BulkProgress): Partial<JobProgress
     const current = Math.min(total, Math.floor(position));
     return {
         fraction: total ? Math.min(position / total, 1) : null,
-        label: `${current}/${total} ${multi ? 'releases' : 'tracks'}`,
+        label: multi
+            ? i18n.t('engine.downloads.progress.releases', { current, count: total })
+            : i18n.t('engine.downloads.progress.tracks', { current, count: total }),
         current,
         total,
         failed: progress.failed,

@@ -1,20 +1,21 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { DEFAULT_CUSTOM_THEME, type CustomTheme, type Theme } from '@/engine/storage/settings-schema';
+import type { MessageKey } from '@/i18n/keys';
 import { useSetting } from '@/stores/settings';
 
-export const THEME_LABELS: Record<Theme, string> = {
-    system: 'System',
-    monochrome: 'Black',
-    white: 'White',
-    dark: 'Dark',
-    ocean: 'Ocean',
-    purple: 'Purple',
-    forest: 'Forest',
-    mocha: 'Mocha',
-    machiatto: 'Macchiato',
-    frappe: 'Frappé',
-    latte: 'Latte',
-    custom: 'Custom',
+export const THEME_LABELS: Record<Theme, MessageKey> = {
+    system: 'settings.appearance.theme.options.system',
+    monochrome: 'settings.appearance.theme.options.monochrome',
+    white: 'settings.appearance.theme.options.white',
+    dark: 'settings.appearance.theme.options.dark',
+    ocean: 'settings.appearance.theme.options.ocean',
+    purple: 'settings.appearance.theme.options.purple',
+    forest: 'settings.appearance.theme.options.forest',
+    mocha: 'settings.appearance.theme.options.mocha',
+    machiatto: 'settings.appearance.theme.options.machiatto',
+    frappe: 'settings.appearance.theme.options.frappe',
+    latte: 'settings.appearance.theme.options.latte',
+    custom: 'settings.appearance.theme.options.custom',
 };
 
 const LIGHT_THEMES = new Set<Theme>(['white', 'latte']);

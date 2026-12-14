@@ -6,6 +6,6 @@ export default defineConfig({
     test: {
         environment: 'happy-dom',
         include: ['src/**/*.test.ts'],
-        setupFiles: ['fake-indexeddb/auto'],
+        setupFiles: ['fake-indexeddb/auto', './src/i18n/test-setup.ts'],
     },
 });

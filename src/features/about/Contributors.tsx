@@ -1,12 +1,15 @@
+import { useTranslation } from 'react-i18next';
+import { formatNumber } from '@/i18n/format';
 import { useQuery } from '@/features/shared';
 import { Spinner } from '@/ui';
 import styles from './About.module.css';
 import { loadContributors } from './contributorsApi';
 
 export function Contributors() {
+    const { t } = useTranslation();
     const { data, error } = useQuery('about:contributors', loadContributors);
-    if (error && !data) return <h4 className={styles.failed}>Failed to Fetch Contributor List</h4>;
-    if (!data) return <Spinner className={styles.loading} label="Loading contributors" />;
+    if (error && !data) return <h4 className={styles.failed}>{t('shell.about.contributors.failed')}</h4>;
+    if (!data) return <Spinner className={styles.loading} label={t('shell.about.contributors.loading')} />;
     return (
         <ul className={styles.contributors}>
             {data.map((user) => (
@@ -26,7 +29,12 @@ export function Contributors() {
                             referrerPolicy="no-referrer"
                         />
                         <span className={styles.login}>{user.login}</span>
-                        <span className={styles.count}>Contributions: {user.contributions}</span>
+                        <span className={styles.count}>
+                            {t('shell.about.contributors.count', {
+                                count: user.contributions,
+                                value: formatNumber(user.contributions),
+                            })}
+                        </span>
                     </a>
                 </li>
             ))}

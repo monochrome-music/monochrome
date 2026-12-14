@@ -1,8 +1,10 @@
 import { Heart, HeartOff, Pencil, Pin, PinOff, Search, Trash2, UserRound } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { albumPlan, playlistPlan } from '@/engine/downloads';
 import type { Pinnable } from '@/engine/storage/pinned';
 import type { Album, Artist, FavoriteItems, FavoriteKind, Mix, Playlist, UserPlaylist } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { useIsFavorite, useLibrary } from '@/stores/library';
 import { confirm, MenuItem, MenuSeparator, toast } from '@/ui';
 import { toggleLike } from './actions';
@@ -15,24 +17,27 @@ import { albumPath, artistPath, userPlaylistPath } from './paths';
 
 function SaveItem<K extends FavoriteKind>({ kind, item }: { kind: K; item: FavoriteItems[K] }) {
     const saved = useIsFavorite(kind, item.id);
+    const { t } = useTranslation();
     return (
         <MenuItem icon={saved ? <HeartOff /> : <Heart />} onSelect={() => void toggleLike(kind, item)}>
-            {saved ? 'Remove from Library' : 'Save to Library'}
+            {saved ? t('shared.menu.removeFromLibrary') : t('shared.menu.saveToLibrary')}
         </MenuItem>
     );
 }
 
 function PinItem({ pin }: { pin: Pinnable }) {
     const pinned = useLibrary((state) => state.pinned.some((entry) => entry.id === pin.item.id));
+    const { t } = useTranslation();
     return (
         <MenuItem icon={pinned ? <PinOff /> : <Pin />} onSelect={() => void useLibrary.getState().togglePinned(pin)}>
-            {pinned ? 'Unpin' : 'Pin to sidebar'}
+            {pinned ? t('shared.menu.unpin') : t('shared.menu.pin')}
         </MenuItem>
     );
 }
 
 export function AlbumMenu({ album }: { album: Album }) {
     const [, navigate] = useLocation();
+    const { t } = useTranslation();
     return (
         <>
             <CollectionMenuItems
@@ -49,11 +54,11 @@ export function AlbumMenu({ album }: { album: Album }) {
             <PinItem pin={{ type: 'album', item: album }} />
             {album.artist.id && (
                 <MenuItem icon={<UserRound />} onSelect={() => navigate(artistPath(album.artist.id))}>
-                    Go to artist
+                    {t('common.actions.goToArtist')}
                 </MenuItem>
             )}
             <MenuItem icon={<Search />} onSelect={() => void openInHarmony(album)}>
-                Open in Harmony
+                {t('shared.menu.openInHarmony')}
             </MenuItem>
             <MenuSeparator />
             <BlockAlbumItem album={album} />
@@ -72,17 +77,18 @@ export function MixMenu({ mix }: { mix: Mix }) {
 
 const deleteUserPlaylist = async (playlist: UserPlaylist) => {
     const confirmed = await confirm({
-        title: `Delete ${playlist.name}?`,
-        description: 'This playlist will be permanently removed from your library.',
-        confirmLabel: 'Delete',
+        title: i18n.t('shared.menu.deleteConfirm.title', { name: playlist.name }),
+        description: i18n.t('shared.menu.deleteConfirm.description'),
+        confirmLabel: i18n.t('common.actions.delete'),
         danger: true,
     });
     if (!confirmed) return;
     await useLibrary.getState().deletePlaylist(playlist.id);
-    toast(`Deleted ${playlist.name}`);
+    toast(i18n.t('shared.menu.deleted', { name: playlist.name }));
 };
 
 export function UserPlaylistMenu({ playlist }: { playlist: UserPlaylist }) {
+    const { t } = useTranslation();
     return (
         <>
             <CollectionMenuItems
@@ -96,10 +102,10 @@ export function UserPlaylistMenu({ playlist }: { playlist: UserPlaylist }) {
             <MenuSeparator />
             <PinItem pin={{ type: 'user-playlist', item: playlist }} />
             <MenuItem icon={<Pencil />} onSelect={() => openEditPlaylist(playlist)}>
-                Edit details
+                {t('shared.menu.editDetails')}
             </MenuItem>
             <MenuItem icon={<Trash2 />} danger onSelect={() => void deleteUserPlaylist(playlist)}>
-                Delete playlist
+                {t('shared.menu.deletePlaylist')}
             </MenuItem>
         </>
     );

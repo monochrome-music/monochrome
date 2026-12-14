@@ -1,0 +1,230 @@
+{
+    "nav": {
+        "home": "Sākums",
+        "library": "Bibliotēka",
+        "recent": "Nesen",
+        "unreleased": "Neizdotā",
+        "donate": "Ziedot",
+        "settings": "Iestatījumi",
+        "about": "Par lietotni",
+        "getApp": "Lietotne",
+        "parties": "Ballītes"
+    },
+    "sidebar": {
+        "label": "Galvenā navigācija",
+        "home": "Monochrome sākums",
+        "expand": "Izvērst sānjoslu",
+        "collapse": "Sakļaut sānjoslu",
+        "closeMenu": "Aizvērt izvēlni",
+        "more": "Vairāk",
+        "pinned": "Piespraustie"
+    },
+    "header": {
+        "openMenu": "Atvērt izvēlni",
+        "back": "Atpakaļ",
+        "forward": "Uz priekšu",
+        "account": "Konts"
+    },
+    "search": {
+        "placeholder": "Meklē dziesmas, izpildītājus, albumus…",
+        "recent": "Nesenie meklējumi",
+        "suggestions": "Ieteikumi",
+        "removeHistory": "Noņemt „{{query}}” no vēstures",
+        "clearHistory": "Notīrīt visu vēsturi"
+    },
+    "notFound": {
+        "title": "Lapa nav atrasta",
+        "description": "Šī lapa neeksistē vai ir pārvietota.",
+        "goHome": "Uz sākumu"
+    },
+    "routeError": {
+        "title": "Šajā lapā radās kļūme",
+        "retry": "Mēģināt vēlreiz"
+    },
+    "update": {
+        "title": "Pieejams atjauninājums",
+        "desktopDescription": "Pieejama Monochrome versija {{version}}.",
+        "webDescription": "Pieejama jauna Monochrome versija.",
+        "action": "Atjaunināt tagad",
+        "failed": "Atjaunināšana neizdevās"
+    },
+    "ui": {
+        "explicit": {
+            "label": "Nepiedienīgs saturs",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "Pauzēts",
+            "nowPlaying": "Tagad skan"
+        },
+        "media": {
+            "play": "Atskaņot: {{title}}",
+            "pause": "Pauzēt: {{title}}"
+        },
+        "track": {
+            "select": "Atlasīt: {{title}}",
+            "moreOptions": "Citas iespējas"
+        },
+        "shelf": {
+            "scrollBackward": "Ritināt atpakaļ",
+            "scrollForward": "Ritināt uz priekšu"
+        },
+        "skeleton": {
+            "page": "Ielādē",
+            "tracks": "Ielādē dziesmas"
+        },
+        "spinner": {
+            "loading": "Ielādē"
+        },
+        "search": {
+            "clear": "Notīrīt meklēšanu"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "Paziņojumi",
+            "close": "Aizvērt paziņojumu"
+        }
+    },
+    "palette": {
+        "label": "Komandu palete",
+        "placeholder": "Meklē komandas, mūziku, iestatījumus…",
+        "searchSettings": "Meklēt iestatījumos…",
+        "empty": "Nav atrasta neviena komanda",
+        "settingsGroup": "Iestatījumi • {{tab}}",
+        "footer": {
+            "navigate": "pārvietoties",
+            "select": "izvēlēties",
+            "close": "aizvērt"
+        },
+        "groups": {
+            "navigation": "Navigācija",
+            "playback": "Atskaņošana",
+            "nowPlaying": "Tagad skan",
+            "view": "Skats",
+            "queue": "Rinda",
+            "audio": "Audio",
+            "account": "Konts",
+            "library": "Bibliotēka",
+            "theme": "Motīvs",
+            "system": "Sistēma"
+        },
+        "nav": {
+            "goTo": "Doties uz: {{page}}",
+            "home": "Sākums",
+            "library": "Bibliotēka",
+            "libraryKeywords": "iecienītie atskaņošanas saraksti favorīti izlase patīk",
+            "recent": "Nesen atskaņotās",
+            "recentKeywords": "vēsture nesen klausītās",
+            "unreleased": "Neizdotā mūzika",
+            "parties": "Klausīšanās ballītes",
+            "partiesKeywords": "ballīte kopā klausīties kopīgi",
+            "settings": "Iestatījumi",
+            "settingsKeywords": "preferences opcijas uzstādījumi",
+            "about": "Par Monochrome",
+            "donate": "Ziedot",
+            "donateKeywords": "atbalsts ziedojums atbalstīt",
+            "download": "Iegūt lietotni",
+            "downloadKeywords": "instalēt lietotne datoram mobilā android ios",
+            "account": "Konts",
+            "accountKeywords": "profils lietotājs"
+        },
+        "quality": {
+            "lossless": "Bezzudumu (FLAC)",
+            "high": "Augsta (AAC 320)",
+            "low": "Zema (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "Nākamā dziesma",
+            "previousTrack": "Iepriekšējā dziesma",
+            "likeTrack": "Iecienīt pašreizējo dziesmu",
+            "startRadio": "Sākt bezgalīgo radio",
+            "stopRadio": "Apturēt bezgalīgo radio",
+            "openNowPlaying": "Atvērt „Tagad skan”",
+            "shuffle": "Pārslēgt jaukšanu",
+            "repeat": "Mainīt atkārtošanas režīmu",
+            "mute": "Izslēgt skaņu",
+            "unmute": "Ieslēgt skaņu",
+            "volumeUp": "Palielināt skaļumu",
+            "volumeDown": "Samazināt skaļumu",
+            "showQueue": "Rādīt rindu",
+            "clearQueue": "Notīrīt rindu",
+            "showLyrics": "Rādīt dziesmas vārdus",
+            "visualizerOn": "Ieslēgt vizualizētāju",
+            "visualizerOff": "Izslēgt vizualizētāju",
+            "visualizerPreset": "Vizualizētājs: {{preset}}",
+            "quality": "Straumēšanas kvalitāte: {{quality}}",
+            "sleepTimer_zero": "Miega taimeris: {{count}} minūtes",
+            "sleepTimer_one": "Miega taimeris: {{count}} minūte",
+            "sleepTimer_other": "Miega taimeris: {{count}} minūtes",
+            "sleepTimerOff": "Izslēgt miega taimeri",
+            "signInDiscord": "Pierakstīties ar Discord",
+            "createPlaylist": "Izveidot atskaņošanas sarakstu",
+            "downloadTrack": "Lejupielādēt pašreizējo dziesmu",
+            "likeQueue": "Iecienīt visas rindā",
+            "downloadQueue": "Lejupielādēt rindu",
+            "viewProfile": "Skatīt profilu",
+            "editProfile": "Rediģēt profilu",
+            "createFolder": "Izveidot mapi",
+            "theme": "Motīvs: {{theme}}",
+            "clearCache": "Notīrīt kešatmiņu",
+            "shortcuts": "Skatīt īsinājumtaustiņus",
+            "exportData": "Eksportēt datus",
+            "searchSettings": "Meklēt iestatījumos…"
+        },
+        "keywords": {
+            "likeTrack": "iecienīt patīk favorīts sirds noņemt izlase",
+            "radio": "radio automātiskā atskaņošana līdzīgas autoplay",
+            "nowPlaying": "pilnekrāns vāciņš tagad skan",
+            "volumeUp": "skaļāk skaļums",
+            "volumeDown": "klusāk skaļums",
+            "visualizerPreset": "priekšiestatījums vizualizētājs vizualizācija",
+            "quality": "kvalitāte bitu pārraides ātrums bitrate flac",
+            "sleepTimer": "miega taimeris apturēt gulēt",
+            "createPlaylist": "jauns atskaņošanas saraksts playlist",
+            "downloadTrack": "lejupielādēt saglabāt pašreizējo",
+            "likeQueue": "iecienīt visas patīk favorīts sirds",
+            "downloadQueue": "lejupielādēt saglabāt visas",
+            "viewProfile": "profils konts lietotājs es",
+            "editProfile": "rediģēt profils lietotājvārds avatārs attēlojamais vārds",
+            "createFolder": "izveidot jauna mape pievienot kārtot",
+            "theme": "motīvs tēma izskats {{theme}}",
+            "clearCache": "kešatmiņa notīrīt atiestatīt tīrīt cache",
+            "shortcuts": "īsinājumtaustiņi taustiņi saīsnes karstie taustiņi",
+            "exportData": "eksportēt dublējums dati saglabāt",
+            "searchSettings": "iestatījumi atrast meklēt preferences opcijas konfigurēt"
+        },
+        "toasts": {
+            "queueEmpty": "Rinda ir tukša",
+            "profileFailed": "Neizdevās ielādēt profilu",
+            "themeSet": "Motīvs nomainīts: {{theme}}",
+            "cacheCleared": "Kešatmiņa notīrīta"
+        }
+    },
+    "about": {
+        "title": "Par Monochrome",
+        "description": "Monochrome ir viegls, privātumu respektējošs mūzikas straumēšanas klients, kas radīts augstas precizitātes audio atskaņošanai. Veidots ar modernām tīmekļa tehnoloģijām, tas nodrošina tīru klausīšanās pieredzi bez traucēkļiem.",
+        "support": {
+            "title": "Atbalsti Monochrome",
+            "description": "Ja Monochrome tev ir noderējis un tev ir iespēja, apsver ziedojumu.<br/>Tas palīdz apmaksāt serveri un domēnu, un tu atbalsti mūs :)",
+            "donate": "Ziedot Monochrome",
+            "star": "Atzīmēt ar zvaigzni GitHub"
+        },
+        "credit": "ar <heart/> veidoja <link>{{name}}</link>.",
+        "love": "mīlestību",
+        "commissions": "Mēs pieņemam arī apmaksātus programmēšanas pasūtījumus (par velti nestrādājam)! Sazinies ar jebkuru no mums, lai uzzinātu vairāk.",
+        "contributors": {
+            "title": "Līdzdalībnieku saraksts:",
+            "failed": "Neizdevās ielādēt līdzdalībnieku sarakstu",
+            "loading": "Ielādē līdzdalībniekus",
+            "count_zero": "Ieguldījumi: {{value}}",
+            "count_one": "Ieguldījumi: {{value}}",
+            "count_other": "Ieguldījumi: {{value}}"
+        },
+        "version": "Versija {{version}}",
+        "commit": "Commit",
+        "disclaimer": "Šis ir neatkarīgs klients, un tas nav saistīts ne ar vienu mūzikas straumēšanas pakalpojumu un nav to apstiprināts.",
+        "legal": "Šī lietotne neizvieto, neglabā un neizplata nekādus multivides failus.<br/>Viss saturs, kas tiek attēlots vai kuram piekļūst ar šo lietotni, tiek nodrošināts ar trešo pušu pakalpojumiem un API, kas ir publiski pieejami internetā.<br/>Mēs nekontrolējam, nepārvaldām un neuzturam nekādus ārējos satura avotus un neesam atbildīgi par trešo pušu nodrošinātā satura precizitāti, pieejamību vai likumību.<br/>Lietotāji ir pilnībā atbildīgi par to, kā viņi izmanto šo lietotni, un par to, lai šī izmantošana atbilstu viņu jurisdikcijā piemērojamajiem likumiem un noteikumiem."
+    }
+}

@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from 'react-i18next';
 import type { TrackerEra, TrackerProject } from '@/engine/tracker-types';
 import {
     CollectionActions,
@@ -14,17 +15,22 @@ import { OtherEras } from './EraCard';
 import { availableTracks, eraSource, useTrackerProject } from './tracker';
 
 export function TrackerProjectPage({ sheetId, name }: { sheetId: string; name: string }) {
+    const { t } = useTranslation();
     const { data, error, reload } = useTrackerProject(sheetId);
 
-    if (error && !data) return <LoadError error={error} what="Project" onRetry={reload} />;
+    if (error && !data) return <LoadError error={error} what={t('catalog.unreleased.projectNoun')} onRetry={reload} />;
     if (!data) return <PageSkeleton />;
 
     const era = data.eras.find((item) => item.name === name);
     if (!era)
         return (
             <NotFound
-                what="Project"
-                action={<ButtonLink href={unreleasedPath(sheetId)}>Back to {data.artist.name}</ButtonLink>}
+                what={t('catalog.unreleased.projectNoun')}
+                action={
+                    <ButtonLink href={unreleasedPath(sheetId)}>
+                        {t('catalog.unreleased.backTo', { name: data.artist.name })}
+                    </ButtonLink>
+                }
             />
         );
     return <ProjectView sheetId={sheetId} project={data} era={era} />;
@@ -37,6 +43,7 @@ interface ProjectViewProps {
 }
 
 function ProjectView({ sheetId, project, era }: ProjectViewProps) {
+    const { t } = useTranslation();
     const source = eraSource(sheetId, era);
     const playable = availableTracks(era.tracks);
     const collection = usePlayCollection(source, () => playable);
@@ -46,25 +53,27 @@ function ProjectView({ sheetId, project, era }: ProjectViewProps) {
         <>
             <PageHeader
                 title={era.name}
-                type="Unreleased Project"
+                type={t('catalog.unreleased.project')}
                 cover={cover}
                 backdrop={cover}
                 meta={[
-                    <>
-                        By{' '}
-                        <TextLink href={unreleasedPath(sheetId)} tone="default">
-                            {project.artist.name}
-                        </TextLink>
-                    </>,
+                    <Trans
+                        key="by"
+                        i18nKey="catalog.unreleased.byArtist"
+                        values={{ name: project.artist.name }}
+                        components={{
+                            link: <TextLink href={unreleasedPath(sheetId)} tone="default" children={null} />,
+                        }}
+                    />,
                     era.timeline,
-                    `${era.tracks.length} track${era.tracks.length === 1 ? '' : 's'}`,
-                    `${playable.length} available`,
+                    t('common.entities.track', { count: era.tracks.length }),
+                    t('catalog.unreleased.available', { count: playable.length }),
                 ]}
                 description={era.description || undefined}
                 actions={
                     <CollectionActions
                         playback={collection}
-                        playLabel="Play Project"
+                        playLabel={t('catalog.unreleased.playProject')}
                         disabled={!playable.length}
                         onDownload={() => void downloadTracks(playable)}
                         onAddToPlaylist={() => openAddToPlaylist(playable)}
@@ -72,9 +81,13 @@ function ProjectView({ sheetId, project, era }: ProjectViewProps) {
                 }
             />
             {era.tracks.length ? (
-                <ConnectedTrackList tracks={era.tracks} context={source} label={`${era.name} tracks`} />
+                <ConnectedTrackList
+                    tracks={era.tracks}
+                    context={source}
+                    label={t('catalog.unreleased.projectTracks', { name: era.name })}
+                />
             ) : (
-                <EmptyState compact title="No tracks in this project." />
+                <EmptyState compact title={t('catalog.unreleased.noTracks')} />
             )}
             <OtherEras sheetId={sheetId} project={project} current={era.name} />
         </>

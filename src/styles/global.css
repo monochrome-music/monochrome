@@ -142,3 +142,7 @@ kbd {
 am-lyrics {
     font-family: var(--font-family);
 }
+
+[dir='rtl'] .rtl-mirror {
+    scale: -1 1;
+}

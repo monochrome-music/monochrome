@@ -1,4 +1,6 @@
 import type { HistoryEntry, Track } from '@/engine/types';
+import { i18n } from '@/i18n';
+import { formatDate } from '@/i18n/format';
 
 export interface DayGroup {
     key: string;
@@ -11,9 +13,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 const dayLabel = (day: Date, today: Date): string => {
     const diff = Math.round((today.getTime() - day.getTime()) / DAY_MS);
-    if (diff === 0) return 'Today';
-    if (diff === 1) return 'Yesterday';
-    return day.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    if (diff === 0) return i18n.t('library.recent.today');
+    if (diff === 1) return i18n.t('library.recent.yesterday');
+    return formatDate(day, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 };
 
 const startOfDay = (timestamp: number): Date => {

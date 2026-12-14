@@ -1,4 +1,5 @@
 import { MicVocal, Share2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useLayout } from '@/app/layoutStore';
 import type { Track } from '@/engine/types';
 import {
@@ -23,6 +24,7 @@ import { ExplicitBadge, IconButton, PageHeader } from '@/ui';
 import styles from './Track.module.css';
 
 export function TrackHero({ track }: { track: Track }) {
+    const { t } = useTranslation();
     const playback = usePlayCollection({ key: `track:${track.id}`, artistId: track.artist.id }, () => [track]);
     const isCurrent = usePlayer((state) => state.track?.id === track.id);
     const year = yearOf(track.album?.releaseDate);
@@ -38,7 +40,7 @@ export function TrackHero({ track }: { track: Track }) {
             title={trackTitle(track)}
             type={
                 <span className={styles.type}>
-                    Song
+                    {t('catalog.track.type')}
                     {track.explicit && <ExplicitBadge />}
                     <QualityBadge quality={track.audioQuality} />
                 </span>
@@ -53,24 +55,24 @@ export function TrackHero({ track }: { track: Track }) {
             actions={
                 <CollectionActions
                     playback={playback}
-                    playLabel="Play"
+                    playLabel={t('common.actions.play')}
                     shuffle={false}
                     disabled={track.unavailable}
                     onDownload={() => void downloadTracks([track])}
                     onAddToPlaylist={() => openAddToPlaylist([track])}
                     like={<LikeButton kind="track" item={track} size="md" variant="ghost" round />}
                     menu={<TrackMenu track={track} />}
-                    menuLabel={`More options for ${track.title}`}
+                    menuLabel={t('catalog.moreOptions', { name: track.title })}
                 >
                     <IconButton
-                        label="Lyrics"
+                        label={t('common.nouns.lyrics')}
                         icon={<MicVocal />}
                         variant="outline"
                         disabled={track.unavailable}
                         onClick={() => void showLyrics()}
                     />
                     <IconButton
-                        label="Share"
+                        label={t('common.actions.share')}
                         icon={<Share2 />}
                         variant="outline"
                         onClick={() => void shareLink(track.title, trackPath(track.id))}

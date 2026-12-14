@@ -1,0 +1,226 @@
+{
+    "nav": {
+        "home": "Trang chủ",
+        "library": "Thư viện",
+        "recent": "Gần đây",
+        "unreleased": "Chưa phát hành",
+        "donate": "Ủng hộ",
+        "settings": "Cài đặt",
+        "about": "Giới thiệu",
+        "getApp": "Tải ứng dụng",
+        "parties": "Nghe chung"
+    },
+    "sidebar": {
+        "label": "Điều hướng chính",
+        "home": "Trang chủ Monochrome",
+        "expand": "Mở rộng thanh bên",
+        "collapse": "Thu gọn thanh bên",
+        "closeMenu": "Đóng menu",
+        "more": "Thêm",
+        "pinned": "Đã ghim"
+    },
+    "header": {
+        "openMenu": "Mở menu",
+        "back": "Quay lại",
+        "forward": "Tiến tới",
+        "account": "Tài khoản"
+    },
+    "search": {
+        "placeholder": "Tìm bài hát, nghệ sĩ, album…",
+        "recent": "Tìm kiếm gần đây",
+        "suggestions": "Gợi ý",
+        "removeHistory": "Xóa {{query}} khỏi lịch sử",
+        "clearHistory": "Xóa toàn bộ lịch sử"
+    },
+    "notFound": {
+        "title": "Không tìm thấy trang",
+        "description": "Trang này không tồn tại hoặc đã được chuyển đi.",
+        "goHome": "Về trang chủ"
+    },
+    "routeError": {
+        "title": "Trang này đã gặp sự cố",
+        "retry": "Thử lại"
+    },
+    "update": {
+        "title": "Có bản cập nhật",
+        "desktopDescription": "Đã có Monochrome {{version}}.",
+        "webDescription": "Đã có phiên bản Monochrome mới.",
+        "action": "Cập nhật ngay",
+        "failed": "Cập nhật thất bại"
+    },
+    "ui": {
+        "explicit": {
+            "label": "Nội dung phản cảm",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "Đã tạm dừng",
+            "nowPlaying": "Đang phát"
+        },
+        "media": {
+            "play": "Phát {{title}}",
+            "pause": "Tạm dừng {{title}}"
+        },
+        "track": {
+            "select": "Chọn {{title}}",
+            "moreOptions": "Tùy chọn khác"
+        },
+        "shelf": {
+            "scrollBackward": "Cuộn sang trái",
+            "scrollForward": "Cuộn sang phải"
+        },
+        "skeleton": {
+            "page": "Đang tải",
+            "tracks": "Đang tải bài hát"
+        },
+        "spinner": {
+            "loading": "Đang tải"
+        },
+        "search": {
+            "clear": "Xóa tìm kiếm"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "Thông báo",
+            "close": "Đóng thông báo"
+        }
+    },
+    "palette": {
+        "label": "Bảng lệnh",
+        "placeholder": "Tìm lệnh, nhạc, cài đặt…",
+        "searchSettings": "Tìm cài đặt…",
+        "empty": "Không tìm thấy lệnh nào",
+        "settingsGroup": "Cài đặt • {{tab}}",
+        "footer": {
+            "navigate": "di chuyển",
+            "select": "chọn",
+            "close": "đóng"
+        },
+        "groups": {
+            "navigation": "Điều hướng",
+            "playback": "Phát nhạc",
+            "nowPlaying": "Đang phát",
+            "view": "Hiển thị",
+            "queue": "Danh sách chờ",
+            "audio": "Âm thanh",
+            "account": "Tài khoản",
+            "library": "Thư viện",
+            "theme": "Chủ đề",
+            "system": "Hệ thống"
+        },
+        "nav": {
+            "goTo": "Đi tới {{page}}",
+            "home": "Trang chủ",
+            "library": "Thư viện",
+            "libraryKeywords": "yêu thích danh sách phát đã thích favorites playlists liked",
+            "recent": "Đã phát gần đây",
+            "recentKeywords": "lịch sử gần đây history",
+            "unreleased": "Chưa phát hành",
+            "parties": "Phòng nghe chung",
+            "partiesKeywords": "phòng nghe chung cùng nhau bạn bè party together",
+            "settings": "Cài đặt",
+            "settingsKeywords": "tùy chọn thiết lập cấu hình preferences options",
+            "about": "Giới thiệu",
+            "donate": "Ủng hộ",
+            "donateKeywords": "ủng hộ quyên góp hỗ trợ donate support",
+            "download": "Tải ứng dụng",
+            "downloadKeywords": "cài đặt máy tính điện thoại di động android ios install desktop",
+            "account": "Tài khoản",
+            "accountKeywords": "hồ sơ cá nhân profile"
+        },
+        "quality": {
+            "lossless": "Lossless (FLAC)",
+            "high": "Cao (AAC 320)",
+            "low": "Thấp (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "Bài tiếp theo",
+            "previousTrack": "Bài trước",
+            "likeTrack": "Thích bài đang phát",
+            "startRadio": "Bật Radio vô tận",
+            "stopRadio": "Tắt Radio vô tận",
+            "openNowPlaying": "Mở màn hình Đang phát",
+            "shuffle": "Bật/tắt trộn bài",
+            "repeat": "Chuyển chế độ lặp lại",
+            "mute": "Tắt tiếng",
+            "unmute": "Bật tiếng",
+            "volumeUp": "Tăng âm lượng",
+            "volumeDown": "Giảm âm lượng",
+            "showQueue": "Hiện danh sách chờ",
+            "clearQueue": "Xóa danh sách chờ",
+            "showLyrics": "Hiện lời bài hát",
+            "visualizerOn": "Bật hiệu ứng hình ảnh",
+            "visualizerOff": "Tắt hiệu ứng hình ảnh",
+            "visualizerPreset": "Hiệu ứng hình ảnh: {{preset}}",
+            "quality": "Chất lượng phát trực tuyến: {{quality}}",
+            "sleepTimer_other": "Hẹn giờ tắt: {{count}} phút",
+            "sleepTimerOff": "Tắt hẹn giờ tắt",
+            "signInDiscord": "Đăng nhập bằng Discord",
+            "createPlaylist": "Tạo danh sách phát",
+            "downloadTrack": "Tải xuống bài đang phát",
+            "likeQueue": "Thích tất cả trong danh sách chờ",
+            "downloadQueue": "Tải xuống danh sách chờ",
+            "viewProfile": "Xem hồ sơ",
+            "editProfile": "Sửa hồ sơ",
+            "createFolder": "Tạo thư mục",
+            "theme": "Chủ đề: {{theme}}",
+            "clearCache": "Xóa bộ nhớ đệm",
+            "shortcuts": "Xem phím tắt",
+            "exportData": "Xuất dữ liệu",
+            "searchSettings": "Tìm cài đặt…"
+        },
+        "keywords": {
+            "likeTrack": "thích yêu thích bỏ thích trái tim tim favorite unlike heart",
+            "radio": "radio tự động phát tương tự autoplay similar",
+            "nowPlaying": "toàn màn hình ảnh bìa đang phát fullscreen cover",
+            "volumeUp": "to hơn tăng âm lượng louder",
+            "volumeDown": "nhỏ hơn giảm âm lượng quieter softer",
+            "visualizerPreset": "cài đặt sẵn kiểu hiệu ứng hình ảnh preset visualizer",
+            "quality": "chất lượng tốc độ bit quality bitrate flac",
+            "sleepTimer": "hẹn giờ tắt ngủ dừng sleep timer stop",
+            "createPlaylist": "danh sách phát mới tạo new playlist",
+            "downloadTrack": "tải xuống lưu bài hiện tại download save current",
+            "likeQueue": "thích tất cả yêu thích trái tim like all favorite heart",
+            "downloadQueue": "tải xuống lưu tất cả download save all",
+            "viewProfile": "hồ sơ tài khoản người dùng tôi profile account user me",
+            "editProfile": "sửa hồ sơ tên người dùng ảnh đại diện tên hiển thị edit profile username avatar display name",
+            "createFolder": "tạo thư mục mới thêm sắp xếp create new folder add organize",
+            "theme": "chủ đề giao diện màu sắc theme appearance {{theme}}",
+            "clearCache": "bộ nhớ đệm xóa đặt lại dọn dẹp cache clear reset clean",
+            "shortcuts": "phím tắt bàn phím tổ hợp phím keyboard shortcuts keys hotkeys bindings",
+            "exportData": "xuất sao lưu dữ liệu lưu export backup data save",
+            "searchSettings": "cài đặt tìm kiếm tùy chọn thiết lập cấu hình setting find search preference option configure"
+        },
+        "toasts": {
+            "queueEmpty": "Danh sách chờ trống",
+            "profileFailed": "Không thể tải hồ sơ",
+            "themeSet": "Đã đổi chủ đề thành {{theme}}",
+            "cacheCleared": "Đã xóa bộ nhớ đệm"
+        }
+    },
+    "about": {
+        "title": "Giới thiệu Monochrome",
+        "description": "Monochrome là ứng dụng phát nhạc trực tuyến gọn nhẹ, chú trọng quyền riêng tư, được thiết kế để phát âm thanh chất lượng cao. Được xây dựng bằng công nghệ web hiện đại, ứng dụng mang lại trải nghiệm nghe nhạc gọn gàng, không gây xao nhãng.",
+        "support": {
+            "title": "Ủng hộ Monochrome",
+            "description": "Nếu Monochrome hữu ích với bạn và bạn có điều kiện, hãy cân nhắc ủng hộ chúng mình.<br/>Khoản ủng hộ giúp chi trả phí máy chủ và tên miền, đồng thời là cách để bạn tiếp sức cho chúng mình :)",
+            "donate": "Ủng hộ Monochrome",
+            "star": "Gắn sao trên GitHub"
+        },
+        "credit": "được tạo với <heart/> bởi <link>{{name}}</link>.",
+        "love": "tình yêu",
+        "commissions": "Chúng mình cũng nhận đặt hàng viết code có trả phí (chúng mình không làm miễn phí)! Liên hệ bất kỳ ai trong nhóm để biết chi tiết.",
+        "contributors": {
+            "title": "Danh sách người đóng góp:",
+            "failed": "Không thể tải danh sách người đóng góp",
+            "loading": "Đang tải danh sách người đóng góp",
+            "count_other": "Số lần đóng góp: {{value}}"
+        },
+        "version": "Phiên bản {{version}}",
+        "commit": "Commit",
+        "disclaimer": "Đây là ứng dụng độc lập, không liên kết với hay được bảo trợ bởi bất kỳ dịch vụ phát nhạc trực tuyến nào.",
+        "legal": "Ứng dụng này không lưu trữ, chứa hay phân phối bất kỳ tệp đa phương tiện nào.<br/>Mọi nội dung hiển thị hoặc truy cập qua ứng dụng đều do các dịch vụ và API bên thứ ba công khai trên internet cung cấp.<br/>Chúng tôi không kiểm soát, vận hành hay duy trì bất kỳ nguồn nội dung bên ngoài nào và không chịu trách nhiệm về tính chính xác, khả dụng hay hợp pháp của nội dung do bên thứ ba cung cấp.<br/>Người dùng hoàn toàn chịu trách nhiệm về cách sử dụng ứng dụng này và đảm bảo việc sử dụng tuân thủ luật pháp và quy định hiện hành tại nơi mình sinh sống."
+    }
+}

@@ -1,0 +1,958 @@
+{
+    "tabs": {
+        "appearance": "दिखावट",
+        "interface": "इंटरफ़ेस",
+        "audio": "ऑडियो",
+        "scrobbling": "स्क्रॉबलिंग",
+        "downloads": "डाउनलोड",
+        "system": "सिस्टम"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "थीम",
+            "typography": "टाइपोग्राफ़ी",
+            "effects": "इफ़ेक्ट",
+            "fullscreenPlayer": "फ़ुलस्क्रीन प्लेयर",
+            "visualizer": "विज़ुअलाइज़र"
+        },
+        "theme": {
+            "label": "थीम",
+            "keywords": "रंग डार्क लाइट गहरा हल्का पैलेट कस्टम color dark light palette custom",
+            "options": {
+                "system": "सिस्टम",
+                "monochrome": "काला",
+                "white": "सफ़ेद",
+                "dark": "डार्क",
+                "ocean": "ओशन",
+                "purple": "पर्पल",
+                "forest": "फ़ॉरेस्ट",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "कस्टम"
+            },
+            "custom": {
+                "background": "बैकग्राउंड",
+                "text": "टेक्स्ट",
+                "accent": "एक्सेंट",
+                "surface": "सतह",
+                "border": "बॉर्डर"
+            }
+        },
+        "font": {
+            "label": "फ़ॉन्ट",
+            "description": "प्रीसेट, Google Fonts, URL में से चुनें, या अपना फ़ॉन्ट अपलोड करें",
+            "keywords": "फ़ॉन्ट टाइपफ़ेस अक्षर फ़ैमिली गूगल अपलोड typeface family google upload",
+            "sourceLabel": "फ़ॉन्ट का स्रोत",
+            "google": {
+                "label": "Google Font",
+                "description": "फ़ॉन्ट का नाम या fonts.google.com लिंक"
+            },
+            "preset": {
+                "label": "प्रीसेट",
+                "description": "बिल्ट-इन फ़ॉन्ट विकल्प",
+                "ariaLabel": "फ़ॉन्ट प्रीसेट"
+            },
+            "uploaded": {
+                "failed": "फ़ॉन्ट अपलोड नहीं हो सका",
+                "deleteConfirm": "{{name}} हटाएँ?",
+                "label": "अपलोड किए गए फ़ॉन्ट",
+                "description": "इस डिवाइस पर सेव की गई WOFF, WOFF2, TTF या OTF फ़ाइलें",
+                "upload": "अपलोड करें",
+                "delete": "{{name}} हटाएँ"
+            },
+            "url": {
+                "label": "फ़ॉन्ट URL",
+                "description": ".woff, .woff2, .ttf या .otf फ़ाइल का लिंक",
+                "nameLabel": "फ़ॉन्ट का नाम",
+                "namePlaceholder": "नाम (वैकल्पिक)"
+            },
+            "sources": {
+                "preset": "प्रीसेट",
+                "google": "Google Fonts",
+                "url": "URL",
+                "upload": "अपलोड"
+            },
+            "presets": {
+                "interDefault": "Inter (डिफ़ॉल्ट)",
+                "systemUi": "सिस्टम UI",
+                "monospace": "Monospace"
+            }
+        },
+        "fontSize": {
+            "label": "फ़ॉन्ट साइज़",
+            "description": "बेस फ़ॉन्ट साइज़ (50–200%)"
+        },
+        "dynamicColor": {
+            "label": "डायनैमिक रंग",
+            "description": "एक्सेंट रंग को मौजूदा एल्बम कवर से मिलाएँ"
+        },
+        "albumBackground": {
+            "label": "एल्बम कवर बैकग्राउंड",
+            "description": "एल्बम पेज के बैकग्राउंड में धुंधला एल्बम कवर इस्तेमाल करें"
+        },
+        "waveformSeekbar": {
+            "label": "वेवफ़ॉर्म सीकबार",
+            "description": "प्रोग्रेस बार में ट्रैक का वेवफ़ॉर्म दिखाएँ (प्रायोगिक)"
+        },
+        "disableBlur": {
+            "label": "ब्लर इफ़ेक्ट बंद करें",
+            "description": "पूरे ऐप में ब्लर इफ़ेक्ट बंद करें"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "कवर पर क्लिक करने पर",
+            "description": "फ़ुलस्क्रीन में कवर पर क्लिक करने पर क्या हो",
+            "options": {
+                "exit": "फ़ुलस्क्रीन से बाहर निकलें",
+                "hideUi": "UI छिपाएँ",
+                "pauseResume": "रोकें/फिर से चलाएँ",
+                "next": "अगला ट्रैक",
+                "previous": "पिछला ट्रैक",
+                "nothing": "कुछ न करें"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "चौकोर एल्बम कवर",
+            "description": "फ़ुलस्क्रीन में एल्बम कवर के कोने गोल न करें"
+        },
+        "cdAlbumCover": {
+            "label": "CD एल्बम कवर",
+            "description": "फ़ुलस्क्रीन में एल्बम कवर को CD की तरह घुमाएँ"
+        },
+        "visualizer": {
+            "label": "फ़ुलस्क्रीन विज़ुअलाइज़र",
+            "description": "फ़ुलस्क्रीन में विज़ुअलाइज़र दिखाएँ"
+        },
+        "visualizerPreset": {
+            "label": "विज़ुअलाइज़र स्टाइल",
+            "description": "विज़ुअलाइज़ेशन स्टाइल",
+            "options": {
+                "lcd": "LCD पिक्सेल",
+                "particles": "पार्टिकल्स"
+            }
+        },
+        "visualizerMode": {
+            "label": "विज़ुअलाइज़र मोड",
+            "description": "फ़ुलस्क्रीन में विज़ुअलाइज़र कैसे दिखे",
+            "options": {
+                "solid": "ठोस बैकग्राउंड",
+                "blended": "कवर आर्ट पर मिला हुआ"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "स्मार्ट इंटेंसिटी",
+            "description": "गाने की एनर्जी के हिसाब से इंटेंसिटी बदलें"
+        },
+        "visualizerSensitivity": {
+            "label": "विज़ुअलाइज़र संवेदनशीलता",
+            "description": "विज़ुअलाइज़र इफ़ेक्ट की तीव्रता।"
+        },
+        "visualizerDimAmount": {
+            "label": "विज़ुअलाइज़र ब्राइटनेस",
+            "description": "अगर विज़ुअलाइज़र बहुत चमकीला हो तो इसे कम करें"
+        },
+        "butterchurnCycle": {
+            "label": "प्रीसेट बदलते रहें",
+            "description": "प्रीसेट अपने-आप बदलें"
+        },
+        "butterchurnPreset": {
+            "label": "Butterchurn प्रीसेट",
+            "description": "कोई खास प्रीसेट चुनें",
+            "loading": "लोड हो रहा है…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "बदलने का अंतराल",
+            "description": "प्रीसेट बदलने के बीच के सेकंड"
+        },
+        "butterchurnRandomize": {
+            "label": "रैंडम प्रीसेट",
+            "description": "अगला प्रीसेट रैंडम चुनें"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "भाषा",
+            "homePage": "होम पेज",
+            "cardsTracks": "कार्ड और ट्रैक",
+            "nowPlaying": "अभी चल रहा है",
+            "navigation": "नेविगेशन",
+            "sidebar": "साइडबार",
+            "notifications": "सूचनाएँ"
+        },
+        "homeRecommendedSongs": {
+            "label": "सुझाए गए गाने दिखाएँ",
+            "description": "होम पेज पर सुझाए गए गाने दिखाएँ"
+        },
+        "homeRecommendedAlbums": {
+            "label": "सुझाए गए एल्बम दिखाएँ",
+            "description": "होम पेज पर सुझाए गए एल्बम दिखाएँ"
+        },
+        "homeRecommendedArtists": {
+            "label": "सुझाए गए कलाकार दिखाएँ",
+            "description": "होम पेज पर सुझाए गए कलाकार दिखाएँ"
+        },
+        "homeJumpBackIn": {
+            "label": "“फिर से सुनें” दिखाएँ",
+            "description": "हाल के एल्बम, प्लेलिस्ट और मिक्स दिखाएँ"
+        },
+        "homeEditorsPicks": {
+            "label": "एडिटर की पसंद दिखाएँ",
+            "description": "चुनिंदा एल्बम दिखाएँ"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "एडिटर की पसंद शफ़ल करें",
+            "description": "हर बार लोड होने पर क्रम बदलें"
+        },
+        "editorsPicksSource": {
+            "label": "एडिटर की पसंद का स्रोत",
+            "description": "एडिटर की पसंद की कौन-सी सूची दिखानी है",
+            "current": "मौजूदा"
+        },
+        "compactArtistCards": {
+            "label": "कॉम्पैक्ट कलाकार",
+            "description": "कलाकार कार्ड को कॉम्पैक्ट हॉरिज़ॉन्टल लेआउट में दिखाएँ"
+        },
+        "compactAlbumCards": {
+            "label": "कॉम्पैक्ट एल्बम",
+            "description": "एल्बम कार्ड को कॉम्पैक्ट हॉरिज़ॉन्टल लेआउट में दिखाएँ"
+        },
+        "showQualityBadges": {
+            "label": "क्वालिटी बैज दिखाएँ",
+            "description": "चल रहा फ़ॉर्मैट दिखाएँ (जैसे FLAC 16/44.1)"
+        },
+        "useAlbumReleaseYear": {
+            "label": "एल्बम रिलीज़ का साल",
+            "description": "ट्रैक की तारीख की जगह एल्बम का मूल साल दिखाएँ"
+        },
+        "likeAlbumTracks": {
+            "label": "एल्बम के ट्रैक पसंद करें",
+            "description": "एल्बम पसंद करने पर उसका हर गाना पसंद किए गए गानों में जोड़ें"
+        },
+        "nowPlayingMode": {
+            "label": "एल्बम कवर पर क्लिक करने पर",
+            "description": "प्लेयर के एल्बम कवर पर क्लिक करने पर क्या खुले",
+            "options": {
+                "album": "एल्बम पर जाएँ",
+                "cover": "फ़ुलस्क्रीन मोड",
+                "lyrics": "बोल पैनल"
+            }
+        },
+        "romaji": {
+            "label": "रोमाजी बोल",
+            "description": "जापानी बोल लैटिन अक्षरों में दिखाएँ"
+        },
+        "closeModalsOnNavigation": {
+            "label": "पेज बदलने पर पैनल बंद करें",
+            "description": "पेज बदलने पर मोडल, बोल और कतार बंद करें"
+        },
+        "interceptBackToCloseModals": {
+            "label": "बैक दबाने पर पहले पैनल बंद हों",
+            "description": "बैक दबाने पर पेज बदलने से पहले खुले पैनल बंद होते हैं"
+        },
+        "sidebarItems": {
+            "label": "साइडबार आइटम",
+            "description": "चुनें कि साइडबार में कौन-से लिंक दिखें, और क्रम बदलने के लिए उन्हें खींचें",
+            "keywords": "होम लाइब्रेरी हाल अप्रकाशित दान सेटिंग परिचय पार्टी क्रम home library recent unreleased donate settings about discord parties github order",
+            "items": {
+                "recent": "हाल के",
+                "unreleased": "अप्रकाशित",
+                "donate": "दान करें",
+                "about": "परिचय",
+                "parties": "पार्टियाँ"
+            },
+            "show": "साइडबार में {{label}} दिखाएँ",
+            "move": "{{label}} खिसकाएँ (Alt + ऐरो कुंजियाँ)"
+        },
+        "donationPrompts": {
+            "label": "दान के रिमाइंडर",
+            "description": "कभी-कभार Monochrome का साथ देने का सुझाव दें"
+        },
+        "language": {
+            "keywords": "भाषा हिंदी अनुवाद लोकेल language locale translation"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "प्लेबैक",
+            "volume": "वॉल्यूम",
+            "spatialAudio": "स्पेशियल ऑडियो",
+            "equalizer": "इक्वलाइज़र"
+        },
+        "deviceSync": {
+            "label": "सभी डिवाइसों पर सिंक करें",
+            "description": "साइन इन किए गए अपने डिवाइसों के बीच प्लेबैक मिरर करें और चुनें कि संगीत कहाँ चले। हर डिवाइस पर अलग गाने चलाने के लिए इसे बंद करें।",
+            "keywords": "कनेक्ट डिवाइस रिमोट ट्रांसफ़र connect devices remote transfer"
+        },
+        "deviceName": {
+            "label": "डिवाइस का नाम",
+            "description": "यह डिवाइस आपके दूसरे डिवाइसों पर किस नाम से दिखे",
+            "keywords": "कनेक्ट डिवाइस connect devices"
+        },
+        "streamingQuality": {
+            "label": "स्ट्रीमिंग क्वालिटी",
+            "description": "स्ट्रीम की डिफ़ॉल्ट क्वालिटी",
+            "keywords": "क्वालिटी गुणवत्ता लॉसलेस हाई लो lossless high low"
+        },
+        "crossfade": {
+            "label": "क्रॉसफ़ेड",
+            "description": "ट्रैक के अंत और अगले की शुरुआत को आपस में मिलाएँ"
+        },
+        "crossfadeDuration": {
+            "label": "क्रॉसफ़ेड अवधि",
+            "description": "ट्रैक कितनी देर तक आपस में मिलें"
+        },
+        "silenceRemoval": {
+            "label": "खामोशी हटाएँ",
+            "description": "शुरुआत और अंत की खामोशी छोड़ दें"
+        },
+        "playbackSpeed": {
+            "label": "प्लेबैक स्पीड",
+            "description": "प्लेबैक की रफ़्तार (0.01x–100x)",
+            "valueLabel": "प्लेबैक स्पीड का मान",
+            "reset": "प्लेबैक स्पीड रीसेट करें"
+        },
+        "preservePitch": {
+            "label": "पिच बनाए रखें",
+            "description": "स्पीड बदलने पर मूल पिच बनाए रखें"
+        },
+        "replayGainMode": {
+            "label": "ReplayGain मोड",
+            "description": "सभी ट्रैक का वॉल्यूम एक-समान करें",
+            "options": {
+                "off": "बंद",
+                "track": "ट्रैक",
+                "album": "एल्बम"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "ReplayGain प्रीएम्प",
+            "description": "dB में अतिरिक्त गेन"
+        },
+        "exponentialVolume": {
+            "label": "एक्सपोनेंशियल वॉल्यूम",
+            "description": "कम वॉल्यूम पर ज़्यादा बारीक कंट्रोल"
+        },
+        "monoAudio": {
+            "label": "मोनो ऑडियो",
+            "description": "बाएँ और दाएँ चैनल को मिलाएँ"
+        },
+        "binaural": {
+            "label": "बाइनॉरल / स्पेशियल DSP",
+            "description": "3D ऑडियो के लिए HRTF रेंडरिंग, स्टीरियो के लिए क्रॉसफ़ीड",
+            "keywords": "क्रॉसफ़ीड स्टीरियो चौड़ाई हेडफ़ोन स्पेशियल crossfeed hrtf stereo width headphones",
+            "hrtfPresets": {
+                "intimate": "नज़दीकी",
+                "studio": "स्टूडियो",
+                "wide": "चौड़ा"
+            },
+            "crossfeedLevels": {
+                "low": "लो",
+                "medium": "मीडियम",
+                "high": "हाई"
+            },
+            "status": {
+                "idle": "प्लेबैक के साथ शुरू होता है",
+                "multichannel_one": "मल्टीचैनल HRTF ({{count}} चैनल)",
+                "multichannel_other": "मल्टीचैनल HRTF ({{count}} चैनल)",
+                "stereo": "स्टीरियो: क्रॉसफ़ीड और चौड़ाई"
+            },
+            "hrtfOption": "{{name}} ({{angle}})",
+            "crossfeed": {
+                "label": "क्रॉसफ़ीड",
+                "description": "हेडफ़ोन पर स्पीकर जैसी आवाज़ का एहसास दें"
+            },
+            "crossfeedLevel": "क्रॉसफ़ीड लेवल",
+            "hrtfPreset": {
+                "label": "HRTF प्रीसेट",
+                "description": "मल्टीचैनल रेंडरिंग के लिए वर्चुअल स्पीकर का कोण"
+            },
+            "stereoWidth": {
+                "label": "स्टीरियो चौड़ाई",
+                "description": "स्पेशियल चौड़ाई बदलें (0 = मोनो, 1 = सामान्य, 2 = चौड़ा)"
+            },
+            "widthAmount": "चौड़ाई की मात्रा"
+        },
+        "eqStudio": {
+            "label": "EQ स्टूडियो",
+            "description": "ग्राफ़िक, पैरामेट्रिक और AutoEQ",
+            "keywords": "इक्वलाइज़र प्रीसेट बैंड प्रीएम्प हेडफ़ोन बेस equalizer eq preset band preamp headphone autoeq parametric legacy"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "स्क्रॉबलिंग"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "स्क्रॉबल सीमा",
+            "description": "ट्रैक का कितना हिस्सा चलने पर उसे गिना जाए"
+        },
+        "lastfmPassword": {
+            "label": "पासवर्ड से Last.fm साइन इन",
+            "title": "पासवर्ड से साइन इन करें",
+            "hint": "ऑथराइज़ेशन पूरा नहीं हुआ। इसकी जगह सीधे Last.fm में साइन इन करें।",
+            "usernameLabel": "Last.fm यूज़रनेम",
+            "username": "यूज़रनेम",
+            "passwordLabel": "Last.fm पासवर्ड",
+            "password": "पासवर्ड",
+            "signIn": "साइन इन करें"
+        },
+        "lastfmCredentials": {
+            "label": "कस्टम API क्रेडेंशियल",
+            "description": "अपनी Last.fm API की और सीक्रेट इस्तेमाल करें",
+            "hint": "क्रेडेंशियल सहेजने या साफ़ करने से आप Last.fm से साइन आउट हो जाएँगे।",
+            "apiKeyLabel": "Last.fm API की",
+            "apiKey": "API की",
+            "apiSecretLabel": "Last.fm API सीक्रेट",
+            "apiSecret": "API सीक्रेट",
+            "saved": "Last.fm क्रेडेंशियल सहेजे गए",
+            "clear": "साफ़ करें"
+        },
+        "listenbrainz": {
+            "description": "ListenBrainz पर सुने गए गाने भेजें"
+        },
+        "listenbrainzToken": {
+            "label": "यूज़र टोकन",
+            "description": "आपकी ListenBrainz प्रोफ़ाइल सेटिंग में मिलेगा",
+            "placeholder": "टोकन"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "कस्टम API URL",
+            "description": "सेल्फ़-होस्टेड इंस्टेंस के लिए; listenbrainz.org के लिए खाली छोड़ें"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "पसंद करने पर लव करें",
+            "description": "यहाँ ट्रैक पसंद करने पर ListenBrainz पर उसे लव करें"
+        },
+        "maloja": {
+            "description": "सेल्फ़-होस्टेड Maloja सर्वर पर स्क्रॉबल भेजें"
+        },
+        "malojaToken": {
+            "label": "API की",
+            "placeholder": "API की"
+        },
+        "malojaCustomUrl": {
+            "label": "सर्वर URL"
+        },
+        "connect": {
+            "keywords": "कनेक्ट डिस्कनेक्ट लव पसंद स्क्रॉबल खाता connect disconnect love like scrobble account",
+            "connected": "कनेक्ट है",
+            "connectedAs": "{{username}} के रूप में कनेक्ट है",
+            "opening": "ऑथराइज़ेशन खोला जा रहा है…",
+            "waiting": "ऑथराइज़ेशन का इंतज़ार है…",
+            "description": "आप जो सुनते हैं उसे {{service}} पर स्क्रॉबल करें",
+            "disconnect": "डिस्कनेक्ट करें",
+            "connect": "कनेक्ट करें",
+            "enable": {
+                "label": "स्क्रॉबलिंग चालू करें",
+                "description": "चलाए गए गाने {{service}} पर भेजें"
+            },
+            "loveOnLike": {
+                "label": "पसंद करने पर लव करें",
+                "description": "यहाँ ट्रैक पसंद करने पर {{service}} पर उसे लव करें"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "क्वालिटी",
+            "bulkDownloads": "बल्क डाउनलोड",
+            "fileNaming": "फ़ाइल नामकरण",
+            "metadataExtras": "मेटाडेटा और एक्स्ट्रा",
+            "playlistFiles": "प्लेलिस्ट फ़ाइलें"
+        },
+        "downloadQuality": {
+            "label": "डाउनलोड क्वालिटी",
+            "description": "ट्रैक डाउनलोड की क्वालिटी",
+            "keywords": "क्वालिटी फ़ॉर्मैट mp3 ogg opus aac flac format"
+        },
+        "losslessContainer": {
+            "label": "लॉसलेस कंटेनर",
+            "description": "लॉसलेस डाउनलोड का कंटेनर फ़ॉर्मैट",
+            "keywords": "लॉसलेस कंटेनर फ़ॉर्मैट flac alac apple",
+            "options": {
+                "nochange": "न बदलें"
+            }
+        },
+        "coverArtSize": {
+            "label": "कवर आर्ट का साइज़",
+            "description": "डाउनलोड और एम्बेड किए गए कवर आर्ट का साइज़"
+        },
+        "bulkMethod": {
+            "label": "बल्क डाउनलोड का तरीका",
+            "description": "कई ट्रैक कैसे सहेजे जाएँ",
+            "keywords": "ज़िप फ़ोल्डर लोकल अलग zip folder local individual",
+            "options": {
+                "zip": "ZIP आर्काइव",
+                "folder": "फ़ोल्डर पिकर",
+                "local": "लोकल मीडिया फ़ोल्डर",
+                "individual": "अलग-अलग फ़ाइलें"
+            }
+        },
+        "rememberFolder": {
+            "label": "पिछला फ़ोल्डर याद रखें",
+            "description": "सहेजा गया फ़ोल्डर रीसेट करें",
+            "toggleDescription": "फ़ोल्डर पिकर से चुना गया पिछला फ़ोल्डर फिर से इस्तेमाल करें",
+            "reset": {
+                "label": "सहेजा गया फ़ोल्डर रीसेट करें",
+                "description": "याद रखा गया फ़ोल्डर भूल जाएँ",
+                "done": "सहेजा गया फ़ोल्डर साफ़ हो गया",
+                "action": "रीसेट करें"
+            }
+        },
+        "singlesToFolder": {
+            "label": "एकल डाउनलोड फ़ोल्डर में",
+            "description": "अकेले ट्रैक ब्राउज़र की जगह फ़ोल्डर में सहेजें"
+        },
+        "forceZipBlob": {
+            "label": "ZIP हमेशा Blob के रूप में बनाएँ",
+            "description": "ZIP मेमोरी में बनाएँ",
+            "toggleDescription": "ZIP मेमोरी में बनाएँ; स्ट्रीमिंग विफल हो तो इस्तेमाल करें"
+        },
+        "filenameTemplate": {
+            "label": "फ़ाइल नाम टेम्प्लेट",
+            "keywords": "टोकन ट्रैक नंबर कलाकार शीर्षक tokens track number artist title",
+            "tokens": "टोकन: {discNumber}, {trackNumber}, {artist}, {title}, {album}"
+        },
+        "folderTemplate": {
+            "label": "फ़ोल्डर टेम्प्लेट",
+            "keywords": "टोकन एल्बम कलाकार साल tokens album artist year",
+            "tokens": "टोकन: {albumTitle}, {albumArtist}, {year}; सब-फ़ोल्डर के लिए / इस्तेमाल करें"
+        },
+        "playlistSeparateDiscs": {
+            "label": "डिस्क अलग करें",
+            "description": "कई डिस्क वाली रिलीज़ को Disc फ़ोल्डरों में रखें"
+        },
+        "writeArtistsSeparately": {
+            "label": "कलाकार अलग-अलग लिखें",
+            "description": "हर कलाकार को अलग टैग में लिखें",
+            "toggleDescription": "हर कलाकार को अलग टैग में लिखें (प्लेयर का सपोर्ट ज़रूरी)"
+        },
+        "lyricsWithDownloads": {
+            "label": "बोल डाउनलोड करें",
+            "description": ".lrc फ़ाइलें शामिल करें"
+        },
+        "playlistIncludeCover": {
+            "label": "कवर फ़ाइल शामिल करें",
+            "description": "cover.jpg शामिल करें"
+        },
+        "playlistGenerateM3u": {
+            "label": "M3U बनाएँ",
+            "description": "M3U प्लेलिस्ट शामिल करें"
+        },
+        "playlistGenerateM3u8": {
+            "label": "M3U8 बनाएँ",
+            "description": "एक्सटेंडेड M3U8 प्लेलिस्ट शामिल करें"
+        },
+        "playlistGenerateCue": {
+            "label": "CUE बनाएँ",
+            "description": "एल्बम के लिए CUE शीट शामिल करें"
+        },
+        "playlistGenerateNfo": {
+            "label": "NFO बनाएँ",
+            "description": "NFO जानकारी फ़ाइल शामिल करें"
+        },
+        "playlistGenerateJson": {
+            "label": "JSON बनाएँ",
+            "description": "JSON मेटाडेटा फ़ाइल शामिल करें"
+        },
+        "playlistRelativePaths": {
+            "label": "रिलेटिव पाथ",
+            "description": "प्लेलिस्ट फ़ाइलों में रिलेटिव पाथ इस्तेमाल करें"
+        },
+        "playlistFiles": {
+            "keywords": "ज़िप आर्काइव प्लेलिस्ट zip archive playlist"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "खाता",
+            "general": "सामान्य",
+            "data": "डेटा",
+            "debug": "डीबग",
+            "dangerZone": "डेंजर ज़ोन",
+            "about": "परिचय"
+        },
+        "account": {
+            "label": "खाता",
+            "description": "अपनी लाइब्रेरी सिंक करने के लिए साइन इन करें",
+            "keywords": "साइन इन आउट सिंक क्लाउड खाता लॉगिन sign in out sync cloud discord google github",
+            "signedOut": "अपनी लाइब्रेरी, प्लेलिस्ट और इतिहास सिंक करने के लिए साइन इन करें",
+            "signIn": "साइन इन करें",
+            "syncError": "सिंक त्रुटि: {{error}}",
+            "signedIn": "साइन इन है",
+            "manage": "मैनेज करें",
+            "signOut": "साइन आउट करें"
+        },
+        "shortcuts": {
+            "label": "कीबोर्ड शॉर्टकट",
+            "description": "कीबोर्ड शॉर्टकट देखें और बदलें",
+            "keywords": "कुंजियाँ हॉटकी शॉर्टकट keys hotkeys bindings",
+            "actions": {
+                "playPause": "चलाएँ / रोकें",
+                "seekForward": "10 सेकंड आगे जाएँ",
+                "seekBackward": "10 सेकंड पीछे जाएँ",
+                "nextTrack": "अगला ट्रैक",
+                "previousTrack": "पिछला ट्रैक",
+                "volumeUp": "वॉल्यूम बढ़ाएँ",
+                "volumeDown": "वॉल्यूम घटाएँ",
+                "mute": "म्यूट / अनम्यूट",
+                "shuffle": "शफ़ल चालू/बंद करें",
+                "repeat": "रिपीट चालू/बंद करें",
+                "queue": "कतार खोलें",
+                "lyrics": "बोल दिखाएँ/छिपाएँ",
+                "search": "खोज पर जाएँ",
+                "escape": "मोडल बंद करें",
+                "visualizerNext": "अगला विज़ुअलाइज़र प्रीसेट",
+                "visualizerPrev": "पिछला विज़ुअलाइज़र प्रीसेट",
+                "visualizerCycle": "विज़ुअलाइज़र ऑटो-साइकल चालू/बंद करें",
+                "multiSelectToggle": "ट्रैक चुनें/हटाएँ (एक-एक करके)",
+                "multiSelectRange": "ट्रैक की रेंज चुनें"
+            },
+            "change": "{{action}} का शॉर्टकट बदलें",
+            "pressKeys": "कुंजियाँ दबाएँ…",
+            "resetOne": "{{action}} रीसेट करें",
+            "help": "किसी शॉर्टकट पर क्लिक करें, फिर नई कुंजियाँ दबाएँ। Esc दबाकर रद्द करें।",
+            "resetAll": "सभी रीसेट करें",
+            "customize": "बदलें"
+        },
+        "pwaAutoUpdate": {
+            "label": "ऐप ऑटो-अपडेट",
+            "description": "नए वर्शन अपने-आप इंस्टॉल करें"
+        },
+        "analytics": {
+            "label": "एनालिटिक्स",
+            "description": "ऐप को बेहतर बनाने में मदद के लिए गुमनाम इस्तेमाल का डेटा भेजें"
+        },
+        "libraryBackup": {
+            "label": "लाइब्रेरी बैकअप",
+            "description": "अपनी लाइब्रेरी और इतिहास को JSON के रूप में एक्सपोर्ट या इंपोर्ट करें",
+            "keywords": "एक्सपोर्ट इंपोर्ट बैकअप export import",
+            "invalid": "यह लाइब्रेरी बैकअप नहीं है",
+            "imported": "लाइब्रेरी इंपोर्ट हो गई",
+            "nothingNew": "इंपोर्ट करने के लिए कुछ नया नहीं"
+        },
+        "settingsBackup": {
+            "label": "सेटिंग बैकअप",
+            "description": "ऐप की सभी सेटिंग को JSON के रूप में एक्सपोर्ट या इंपोर्ट करें",
+            "keywords": "एक्सपोर्ट इंपोर्ट बैकअप export import",
+            "invalid": "यह सेटिंग बैकअप नहीं है"
+        },
+        "cache": {
+            "label": "कैश",
+            "description": "अनुरोध कम करने के लिए API जवाब सहेजता है",
+            "keywords": "कैश साफ़ करें clear cache",
+            "cleared": "कैश साफ़ हो गया",
+            "clear": "कैश साफ़ करें"
+        },
+        "blockedContent": {
+            "label": "ब्लॉक की गई सामग्री",
+            "description": "सुझावों से छिपाए गए कलाकार, एल्बम और ट्रैक",
+            "keywords": "ब्लॉक अनब्लॉक छिपाएँ block unblock hide",
+            "unknownArtist": "कलाकार {{id}}",
+            "alwaysHidden": "हमेशा छिपा हुआ",
+            "unblock": "{{name}} को अनब्लॉक करें",
+            "clearConfirm": {
+                "title": "सब कुछ अनब्लॉक करें?",
+                "description": "ब्लॉक किए गए सभी कलाकार, एल्बम और ट्रैक फिर से दिखने लगेंगे।",
+                "confirm": "सभी अनब्लॉक करें"
+            },
+            "summary_one": "सुझावों से छिपाए गए कलाकार, एल्बम और ट्रैक ({{count}})",
+            "summary_other": "सुझावों से छिपाए गए कलाकार, एल्बम और ट्रैक ({{count}})",
+            "manage": "मैनेज करें",
+            "clearAll": "सभी साफ़ करें",
+            "artists_one": "कलाकार ({{count}})",
+            "artists_other": "कलाकार ({{count}})",
+            "albums_one": "एल्बम ({{count}})",
+            "albums_other": "एल्बम ({{count}})",
+            "tracks_one": "ट्रैक ({{count}})",
+            "tracks_other": "ट्रैक ({{count}})"
+        },
+        "sourceLock": {
+            "label": "स्रोत लॉक करें",
+            "description": "सिर्फ़ एक स्रोत आज़माएँ; अगर उसमें ट्रैक न हो तो प्लेबैक विफल हो जाएगा",
+            "options": {
+                "auto": "ऑटो"
+            }
+        },
+        "devMode": {
+            "label": "डेव मोड",
+            "description": "सभी API अनुरोध लोकल कैटलॉग API सर्वर से भेजें"
+        },
+        "devModeUrl": {
+            "label": "डेव मोड API URL",
+            "description": "आपके लोकल कैटलॉग API का URL"
+        },
+        "resetLocalData": {
+            "label": "लोकल डेटा रीसेट करें",
+            "description": "सारा लोकल स्टोरेज और कैश साफ़ करें",
+            "keywords": "साफ़ हटाएँ मिटाएँ रीसेट clear delete wipe",
+            "confirm": {
+                "title": "लोकल डेटा रीसेट करें?",
+                "description": "इससे इस डिवाइस पर आपकी लोकल लाइब्रेरी, सेटिंग और कैश साफ़ हो जाएँगे। क्लाउड सिंक बना रहेगा।",
+                "descriptionOffline": "इससे इस डिवाइस पर आपकी लोकल लाइब्रेरी, सेटिंग, कैश और ऑफ़लाइन डाउनलोड साफ़ हो जाएँगे। क्लाउड सिंक बना रहेगा।",
+                "confirm": "रीसेट करें"
+            },
+            "rowDescription": "सारा लोकल स्टोरेज और कैश साफ़ करें (क्लाउड सिंक बना रहेगा)",
+            "action": "रीसेट करें"
+        },
+        "clearCloudData": {
+            "label": "क्लाउड डेटा साफ़ करें",
+            "description": "क्लाउड से अपना सारा डेटा हटाएँ",
+            "keywords": "हटाएँ खाता सिंक क्लाउड delete account sync",
+            "confirm": {
+                "title": "क्लाउड डेटा हटाएँ?",
+                "description": "इससे आपके खाते में सिंक किया गया सब कुछ हट जाएगा। इसे वापस नहीं लाया जा सकता।"
+            },
+            "done": "क्लाउड डेटा हटा दिया गया",
+            "failed": "क्लाउड डेटा नहीं हटाया जा सका",
+            "rowDescription": "क्लाउड से अपना सारा डेटा हटाएँ; इसे वापस नहीं लाया जा सकता",
+            "action": "साफ़ करें"
+        },
+        "about": {
+            "label": "Monochrome के बारे में",
+            "description": "वर्शन और सोर्स कोड",
+            "keywords": "वर्शन संस्करण version github",
+            "version": "वर्शन {{version}}",
+            "source": "सोर्स"
+        },
+        "importFailed": "इंपोर्ट विफल रहा"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "लॉसलेस",
+        "high": "हाई",
+        "low": "लो"
+    },
+    "page": {
+        "search": "सेटिंग खोजें",
+        "sections": "सेटिंग के सेक्शन",
+        "noResults": "कोई सेटिंग नहीं मिली",
+        "noResultsDescription": "“{{query}}” से कुछ भी मेल नहीं खाता।"
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "{{label}} रीसेट करें",
+    "eq": {
+        "studioDescription": "ग्राफ़िक, पैरामेट्रिक, AutoEQ और स्पीकर रूम करेक्शन",
+        "modeLabel": "इक्वलाइज़र मोड",
+        "modes": {
+            "legacy": "लेगेसी EQ",
+            "parametric": "पैरामेट्रिक EQ",
+            "autoeq": "AutoEQ",
+            "speaker": "स्पीकर EQ"
+        },
+        "howTo": {
+            "label": "इस्तेमाल कैसे करें",
+            "legacy": {
+                "title": "लेगेसी EQ - ग्राफ़िक इक्वलाइज़र",
+                "step1": "इक्वलाइज़र का लेआउट अपने हिसाब से बनाने के लिए ऊपर बैंड की संख्या (3-32) और फ़्रीक्वेंसी रेंज (Min/Max Hz) सेट करें।",
+                "step2": "हर फ़्रीक्वेंसी बैंड को बढ़ाने या घटाने के लिए स्लाइडर खींचें। बैंड आपकी रेंज में लॉगरिदमिक रूप से बँटे होते हैं।",
+                "step3": "शुरुआत के लिए कोई प्रीसेट (बेस बूस्ट, रॉक, वोकल बूस्ट आदि) चुनें - प्रीसेट आपके बैंड की संख्या के हिसाब से अपने-आप ढल जाते हैं।",
+                "step4": "कुल लेवल बढ़ाने या घटाने के लिए प्रीएम्प स्लाइडर बदलें - बड़े बूस्ट से डिस्टॉर्शन सुनाई दे तो इसे कम करें।",
+                "step5": "अपने कस्टम प्रीसेट नाम के साथ सहेजें, ताकि बाद में उन्हें फिर से इस्तेमाल कर सकें।",
+                "step6": "“एक्सपोर्ट करें” EQ को EqualizerAPO टेक्स्ट फ़ॉर्मैट में सहेजता है। “APO एक्सपोर्ट करें” एक GraphicEQ कॉन्फ़िग लाइन सहेजता है, जिसे आप सीधे Equalizer APO की config.txt में पेस्ट कर सकते हैं।",
+                "step7": "“इंपोर्ट करें” EqualizerAPO टेक्स्ट फ़ाइलों या सामान्य फ़्रीक्वेंसी/गेन CSV फ़ाइलों से EQ सेटिंग लोड करता है - पॉइंट अपने-आप आपके मौजूदा बैंड पर मैप हो जाते हैं।",
+                "step8": "सभी बैंड को वापस 0 dB पर लाने के लिए “रीसेट करें” पर क्लिक करें।",
+                "tip1": "सुझाव: दूसरी फ़्रीक्वेंसी बढ़ाने के बजाय समस्या वाली फ़्रीक्वेंसी घटाएँ - आवाज़ साफ़ रहती है और क्लिपिंग नहीं होती।"
+            },
+            "autoeq": {
+                "title": "AutoEQ - हेडफ़ोन करेक्शन",
+                "step1": "डेटाबेस में खोजकर अपना हेडफ़ोन चुनें।",
+                "step2": "एक टारगेट कर्व चुनें - Harman सबसे लोकप्रिय है।",
+                "step3": "फ़िल्टर बैंड सेट करें (ज़्यादा = बारीक करेक्शन, 10 एक अच्छा डिफ़ॉल्ट है)।",
+                "step4": "“AutoEQ चलाएँ” पर क्लिक करें - एल्गोरिदम पैरामेट्रिक फ़िल्टर बनाता है, जो आपके हेडफ़ोन के रिस्पॉन्स को टारगेट की ओर ढालते हैं।",
+                "step5": "ग्राफ़ पर करेक्टेड कर्व अनुमानित नतीजा दिखाता है।",
+                "step6": "प्रोफ़ाइल सहेजें, ताकि आप हेडफ़ोन के बीच तुरंत स्विच कर सकें।",
+                "tip1": "सुझाव: पॉज़िटिव EQ गेन से क्लिपिंग रोकने के लिए “ऑटो प्रीएम्प” इस्तेमाल करें।"
+            },
+            "parametric": {
+                "title": "पैरामेट्रिक EQ - मैनुअल कंट्रोल",
+                "step1": "हर बैंड में पीक, लो शेल्फ़ और हाई शेल्फ़ फ़िल्टर टाइप होते हैं, जिनमें फ़्रीक्वेंसी, गेन और Q (बैंडविड्थ) सेट किए जा सकते हैं।",
+                "step2": "हर बैंड को स्टीरियो, मिड या साइड पर सेट करें, ताकि तय हो कि वह स्टीरियो इमेज के किस हिस्से पर असर डाले।",
+                "step3": "फ़िल्टर की संख्या बदलने के लिए “बैंड जोड़ें” और हटाने वाले बटन इस्तेमाल करें।",
+                "step4": "दूसरे ऐप में इस्तेमाल के लिए सेटिंग EqualizerAPO फ़ॉर्मैट में इंपोर्ट/एक्सपोर्ट करें।",
+                "tip1": "सुझाव: कम Q = चौड़ा कर्व, ज़्यादा Q = पतला और सटीक कट।",
+                "tip2": "मिड/साइड सुझाव: सिर्फ़ बीच की इमेज (वोकल, बेस, किक) को EQ करने के लिए बैंड को मिड पर सेट करें। सिर्फ़ स्टीरियो चौड़ाई (रिवर्ब, एंबियंस, पैन किए गए इंस्ट्रूमेंट) को EQ करने के लिए साइड पर सेट करें। कसे हुए, मोनो-कम्पैटिबल बेस के लिए साइड पर 200 Hz से नीचे लो-एंड घटाकर देखें - या साइड को छुए बिना वोकल आगे लाने के लिए मिड पर 2-5 kHz के आसपास प्रेज़ेंस बढ़ाएँ।"
+            },
+            "speaker": {
+                "title": "स्पीकर EQ - रूम करेक्शन",
+                "step1": "अपना स्पीकर कॉन्फ़िग चुनें (2.0, 5.1 या 7.1)।",
+                "step2": "एक बार में एक स्पीकर पर काम करने के लिए किसी चैनल टैब (आगे बायाँ, आगे दायाँ आदि) पर क्लिक करें।",
+                "step3": "मापें: माइक बटन पर क्लिक करें - 5 सेकंड तक पिंक नॉइज़ बजेगा और आपका माइक्रोफ़ोन कमरे का रिस्पॉन्स रिकॉर्ड करेगा। या REW या ऐसे किसी टूल की मेज़रमेंट फ़ाइल इंपोर्ट करें।",
+                "step4": "एक टारगेट चुनें - स्पीकर के लिए Harman In-Room की सलाह दी जाती है।",
+                "step5": "बेस सीमा (इसके नीचे EQ न करें) और रूम सीमा (इसके ऊपर EQ न करें) सेट करें - ग्राफ़ पर लाइनें सक्रिय रेंज दिखाती हैं।",
+                "step6": "उस चैनल के करेक्शन फ़िल्टर बनाने के लिए “AutoEQ” पर क्लिक करें।",
+                "step7": "नीचे बैंड सूची में फ़िल्टर को बारीकी से एडजस्ट करें।",
+                "step8": "हर चैनल के लिए दोहराएँ, फिर सभी चैनल के साथ JSON एक्सपोर्ट करें।",
+                "tip1": "सुझाव: माइक को उसी जगह रखें जहाँ आप बैठकर सुनते हैं। सबसे अच्छे नतीजों के लिए हर स्पीकर को अलग से मापें।"
+            }
+        },
+        "target": "टारगेट",
+        "minHz": "Min Hz",
+        "maxHz": "Max Hz",
+        "preamp": "प्रीएम्प",
+        "autoeq": {
+            "loadFailed": "मेज़रमेंट लोड नहीं हो सका",
+            "noCorrection": "इस टारगेट के लिए किसी करेक्शन की ज़रूरत नहीं",
+            "applied_one": "{{count}} फ़िल्टर लागू किया गया",
+            "applied_other": "{{count}} फ़िल्टर लागू किए गए",
+            "selected": "चुना गया: {{name}}",
+            "filterBands": "फ़िल्टर बैंड",
+            "sampleRate": "सैंपल रेट",
+            "run": "AutoEQ चलाएँ",
+            "autoPreamp": "ऑटो प्रीएम्प",
+            "runToSave": "प्रोफ़ाइल सहेजने के लिए AutoEQ चलाएँ",
+            "profileMeta_one": "{{target}} · {{count}} बैंड",
+            "profileMeta_other": "{{target}} · {{count}} बैंड"
+        },
+        "profiles": {
+            "applied": "{{name}} लागू किया गया",
+            "saved": "प्रोफ़ाइल सहेजी गई",
+            "name": "प्रोफ़ाइल का नाम",
+            "list": "सहेजी गई प्रोफ़ाइलें",
+            "apply": "{{name}} लागू करें",
+            "load": "{{name}} लोड करें",
+            "delete": "{{name}} हटाएँ",
+            "save": "प्रोफ़ाइल सहेजें",
+            "loaded": "“{{name}}” लोड किया गया",
+            "unnamed": "बिना नाम"
+        },
+        "graphic": {
+            "bands": "बैंड",
+            "importFailed": "यह EQ फ़ाइल पढ़ी नहीं जा सकी",
+            "imported": "EQ इंपोर्ट हो गया",
+            "exportApo": "APO एक्सपोर्ट करें"
+        },
+        "headphones": {
+            "types": {
+                "all": "सभी प्रकार",
+                "overEar": "ओवर-ईयर",
+                "inEar": "इन-ईयर"
+            },
+            "search": "हेडफ़ोन खोजें",
+            "loadingDatabase": "हेडफ़ोन डेटाबेस लोड हो रहा है…",
+            "searchCount_one": "{{count}} हेडफ़ोन में खोजें",
+            "searchCount_other": "{{count}} हेडफ़ोन में खोजें",
+            "type": "हेडफ़ोन का प्रकार",
+            "label": "हेडफ़ोन",
+            "loading": "लोड हो रहा है",
+            "noResults": "“{{query}}” से कोई हेडफ़ोन मेल नहीं खाता।"
+        },
+        "parametric": {
+            "types": {
+                "peaking": "पीक",
+                "lowShelf": "लो शेल्फ़",
+                "highShelf": "हाई शेल्फ़"
+            },
+            "channels": {
+                "stereo": "स्टीरियो",
+                "mid": "मिड",
+                "side": "साइड"
+            },
+            "bandType": "बैंड {{band}} का प्रकार",
+            "bandFrequency": "बैंड {{band}} की फ़्रीक्वेंसी (Hz)",
+            "bandGain": "बैंड {{band}} का गेन",
+            "bandQ": "बैंड {{band}} का Q",
+            "bandChannel": "बैंड {{band}} का चैनल",
+            "removeBand": "बैंड {{band}} हटाएँ",
+            "addBand": "बैंड जोड़ें"
+        },
+        "presets": {
+            "custom": "कस्टम",
+            "customItem": "★ {{name}}",
+            "nameRequired": "प्रीसेट का नाम डालें",
+            "saved": "प्रीसेट सहेजा गया",
+            "label": "प्रीसेट",
+            "delete": "प्रीसेट हटाएँ",
+            "newName": "नए प्रीसेट का नाम",
+            "name": "प्रीसेट का नाम",
+            "flat": "फ़्लैट",
+            "bassBoost": "बेस बूस्ट",
+            "bassReducer": "बेस कम",
+            "trebleBoost": "ट्रेबल बूस्ट",
+            "trebleReducer": "ट्रेबल कम",
+            "vocalBoost": "वोकल बूस्ट",
+            "loudness": "लाउडनेस",
+            "rock": "रॉक",
+            "pop": "पॉप",
+            "classical": "क्लासिकल",
+            "jazz": "जैज़",
+            "electronic": "इलेक्ट्रॉनिक",
+            "hipHop": "हिप-हॉप",
+            "rAndB": "R&B",
+            "acoustic": "अकूस्टिक",
+            "podcast": "पॉडकास्ट / बातचीत"
+        },
+        "graph": {
+            "label": "फ़्रीक्वेंसी रिस्पॉन्स",
+            "original": "मूल",
+            "corrected": "करेक्टेड"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "आगे बायाँ",
+                "fr": "आगे दायाँ",
+                "c": "सेंटर",
+                "lfe": "सब",
+                "sl": "सराउंड बायाँ",
+                "sr": "सराउंड दायाँ",
+                "sbl": "पीछे बायाँ",
+                "sbr": "पीछे दायाँ"
+            },
+            "micDenied": "माइक की अनुमति नहीं मिली",
+            "measureFailed": "माप नहीं हो सका",
+            "points_one": "{{count}} पॉइंट",
+            "points_other": "{{count}} पॉइंट",
+            "requestingMic": "माइक की अनुमति माँगी जा रही है…",
+            "measuring": "माप जारी… {{percent}}",
+            "measuringAll": "सभी का माप जारी… {{percent}}",
+            "measuredAll": "{{points}} → {{channels}}",
+            "channelCount_one": "{{count}} चैनल",
+            "channelCount_other": "{{count}} चैनल",
+            "measured": "{{points}} (मापा गया)",
+            "measurementInvalid": "यह मेज़रमेंट पढ़ा नहीं जा सका",
+            "targetInvalid": "यह टारगेट पढ़ा नहीं जा सका",
+            "optimized": "{{channel}} ऑप्टिमाइज़ किया गया",
+            "optimizedCount_one": "{{count}} चैनल ऑप्टिमाइज़ किया गया",
+            "optimizedCount_other": "{{count}} चैनल ऑप्टिमाइज़ किए गए",
+            "loaded_one": "लोड किया गया: {{count}} चैनल",
+            "loaded_other": "लोड किए गए: {{count}} चैनल",
+            "error": "त्रुटि: {{message}}",
+            "invalidJson": "अमान्य JSON फ़ॉर्मैट",
+            "configs": {
+                "stereo": "2.0 स्टीरियो",
+                "surround51": "5.1 सराउंड",
+                "surround71": "7.1 सराउंड"
+            },
+            "measure": "पिंक नॉइज़ से कमरा मापें",
+            "importMeasurement": "मेज़रमेंट फ़ाइल इंपोर्ट करें",
+            "clearMeasurement": "मेज़रमेंट साफ़ करें",
+            "layout": "लेआउट",
+            "exportJson": "JSON एक्सपोर्ट करें",
+            "importJson": "JSON इंपोर्ट करें",
+            "channel": "स्पीकर चैनल",
+            "noMeasurement": "कोई मेज़रमेंट नहीं",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "सभी पर AutoEQ",
+            "measureAll": "सभी मापें",
+            "importTarget": "टारगेट कर्व इंपोर्ट करें",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "बेस सीमा",
+            "roomLimit": "रूम सीमा",
+            "profilesSaveFailed": "स्पीकर प्रोफ़ाइलें सहेजी नहीं जा सकीं",
+            "defaultProfileName": "स्पीकर {{config}}",
+            "profileName": "स्पीकर प्रोफ़ाइल का नाम",
+            "profiles": "सहेजी गई स्पीकर प्रोफ़ाइलें",
+            "profileMeta_one": "{{config}} · {{count}} चैनल",
+            "profileMeta_other": "{{config}} · {{count}} चैनल"
+        }
+    }
+}

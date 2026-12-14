@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { loadButterchurnLibrary } from '@/engine/visualizers';
 import { selectButterchurnPreset } from '@/features/visualizer/controls';
 import { Select, type SelectOption } from '@/ui';
 import { SettingRow } from '../rows/SettingRow';
 import styles from '../rows/Rows.module.css';
 
-const LOADING: SelectOption[] = [{ value: '', label: 'Loading...', disabled: true }];
-
 export function ButterchurnPresetRow() {
-    const [options, setOptions] = useState<SelectOption[]>(LOADING);
+    const { t } = useTranslation();
+    const [options, setOptions] = useState<SelectOption[] | null>(null);
     const [value, setValue] = useState('');
 
     useEffect(() => {
@@ -29,13 +29,20 @@ export function ButterchurnPresetRow() {
     };
 
     return (
-        <SettingRow label="Butterchurn Preset" description="Select a specific preset">
+        <SettingRow
+            label={t('settings.appearance.butterchurnPreset.label')}
+            description={t('settings.appearance.butterchurnPreset.description')}
+        >
             <Select
                 className={styles.select}
-                aria-label="Butterchurn Preset"
-                options={options}
+                aria-label={t('settings.appearance.butterchurnPreset.label')}
+                options={
+                    options ?? [
+                        { value: '', label: t('settings.appearance.butterchurnPreset.loading'), disabled: true },
+                    ]
+                }
                 value={value}
-                disabled={options === LOADING}
+                disabled={options === null}
                 onValueChange={onChange}
             />
         </SettingRow>

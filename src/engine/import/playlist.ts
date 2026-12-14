@@ -1,4 +1,5 @@
 import type { Track } from '../types';
+import { i18n } from '@/i18n';
 import { isAbortError } from '@/lib/async';
 import { PLAYLIST_PARSERS, type PlaylistFormat } from './formats';
 import { catalogImportSearch, rowPause, type ImportSearch } from './search';
@@ -28,7 +29,7 @@ const resolvePlaylistEntries = async (
         onProgress?.({
             current: index,
             total: entries.length,
-            label: entry.title || 'Unknown track',
+            label: entry.title || i18n.t('engine.import.unknownTrack'),
             detail: entry.artist,
         });
         if (!entry.title || (requireArtist && !entry.artist)) continue;

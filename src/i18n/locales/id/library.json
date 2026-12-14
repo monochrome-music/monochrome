@@ -1,0 +1,148 @@
+{
+    "page": {
+        "sections": "Bagian koleksi",
+        "filter": "Filter koleksi"
+    },
+    "tabs": {
+        "likedTracks": "Lagu Disukai",
+        "localFiles": "File Lokal",
+        "downloaded": "Diunduh"
+    },
+    "myPlaylists": {
+        "title": "Playlist Saya",
+        "newFolder": "Folder baru",
+        "newPlaylist": "Playlist baru",
+        "create": "Buat playlist"
+    },
+    "folder": {
+        "type": "Folder",
+        "moreOptions": "Opsi lainnya untuk {{name}}",
+        "rename": "Ganti nama folder",
+        "delete": "Hapus folder",
+        "deleteConfirm": {
+            "title": "Hapus {{name}}?",
+            "description": "Folder akan dihapus. Playlist di dalamnya tetap ada di koleksimu."
+        },
+        "deleted": "{{name}} dihapus",
+        "playlistAdded": "Playlist ditambahkan ke folder",
+        "addFailed": "Tidak dapat menambahkan playlist",
+        "created": "Dibuat {{date}}",
+        "notFoundDescription": "Mungkin folder ini sudah dihapus.",
+        "goToLibrary": "Ke Koleksi",
+        "empty": {
+            "title": "Folder ini kosong",
+            "missing": "Beberapa playlist mungkin sudah dihapus.",
+            "description": "Tambahkan playlist ke sini, atau seret playlist ke folder ini di Koleksi."
+        },
+        "manage": {
+            "label": "Kelola playlist",
+            "add": "Tambahkan playlist",
+            "inFolder": "Playlist di folder ini",
+            "createFirst": "Buat playlist terlebih dahulu",
+            "updateFailed": "Tidak dapat memperbarui folder"
+        }
+    },
+    "local": {
+        "accessFailed": "Gagal mengakses folder",
+        "listLabel": "File lokal",
+        "noAudioFiles": "Tidak ada file audio di “{{folder}}”",
+        "playFromDevice": "Putar file dari perangkatmu",
+        "selectDescription": "Pilih folder di perangkatmu untuk memutar file lokal. Pembacaan metadata masih sederhana (tag FLAC/MP3).",
+        "loadFolder": "Muat “{{folder}}”",
+        "changeFolder": "Ganti Folder",
+        "selectFolder": "Pilih Folder Musik",
+        "summary_other": "{{folder}} · {{count}} file",
+        "unsupported": {
+            "title": "File Lokal tidak tersedia",
+            "brave": "Kamu terdeteksi memakai Brave, yang menonaktifkan File System Access API secara default. Tempel {{flag}} ke bilah alamat, ubah ke Enabled, lalu buka ulang browser.",
+            "engine": "File Lokal hanya tersedia di browser berbasis Chromium karena Firefox dan Safari tidak mendukung File System Access API. Kami merekomendasikan <link>Helium</link>.",
+            "generic": "Browser kamu tidak mendukung File System Access API, yang dibutuhkan untuk File Lokal. Kami merekomendasikan <link>Helium</link>."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "Belum ada lagu yang disukai",
+            "description": "Ketuk ikon hati pada lagu mana pun untuk menyimpannya di sini."
+        },
+        "view": "Tampilan",
+        "listView": "Daftar",
+        "cardView": "Kartu",
+        "listLabel": "Lagu disukai"
+    },
+    "favorites": {
+        "emptyAlbums": "Belum ada album yang disukai",
+        "emptyArtists": "Belum ada artis yang disukai",
+        "emptyPlaylists": "Belum ada playlist atau mix yang disukai"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "Hapus unduhan?",
+            "description_other": "Hapus semua {{count}} lagu ({{size}}) dari perangkat ini?"
+        },
+        "removeAll": "Hapus semua unduhan",
+        "listLabel": "Lagu yang diunduh",
+        "empty": {
+            "title": "Belum ada unduhan",
+            "description": "Klik kanan lagu, album, atau playlist lalu pilih Unduh untuk offline."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "Playlist publik",
+            "private": "Playlist privat"
+        },
+        "empty": {
+            "title": "Playlist ini kosong",
+            "description": "Tambahkan lagu dari menu lagu mana pun, atau pilih dari saran di bawah."
+        },
+        "notFoundDescription": "Jika ini playlist buatan pengguna, pastikan playlist diatur ke publik.",
+        "searchTracks": "Cari lagu",
+        "updateFailed": "Tidak dapat memperbarui playlist",
+        "nowPublic": "Playlist sekarang publik",
+        "nowPrivate": "Playlist sekarang privat",
+        "moreOptions": "Opsi lainnya untuk {{name}}",
+        "editDetails": "Edit detail",
+        "deleted": "{{name}} dihapus",
+        "deleteConfirm": {
+            "title": "Hapus {{name}}?",
+            "description": "Playlist ini akan dihapus permanen dari koleksimu."
+        },
+        "menu": {
+            "public": "Playlist publik",
+            "exportCsv": "Ekspor sebagai CSV",
+            "exportJson": "Ekspor sebagai JSON",
+            "delete": "Hapus playlist"
+        },
+        "sort": {
+            "label": "Urutkan lagu",
+            "by": "Urutkan menurut",
+            "custom": "Urutan playlist",
+            "title": "Judul (A-Z)",
+            "artist": "Artis (A-Z)",
+            "album": "Album (A-Z)"
+        },
+        "recommended": {
+            "title": "Lagu rekomendasi",
+            "refresh": "Muat ulang rekomendasi",
+            "addTrack": "Tambahkan {{title}} ke {{name}}",
+            "added": "Ditambahkan ke {{name}}",
+            "addFailed": "Tidak dapat menambahkan lagu",
+            "loadFailed": "Tidak dapat memuat rekomendasi.",
+            "none": "Belum ada rekomendasi saat ini."
+        }
+    },
+    "recent": {
+        "title": "Baru diputar",
+        "clear": "Hapus riwayat",
+        "clearConfirm": {
+            "title": "Hapus riwayat mendengarkan?",
+            "description": "Hapus semua lagu yang baru diputar? Tindakan ini tidak dapat diurungkan.",
+            "confirm": "Hapus"
+        },
+        "cleared": "Riwayat dihapus",
+        "clearFailed": "Tidak dapat menghapus riwayat",
+        "empty": "Kamu belum memutar lagu apa pun.",
+        "today": "Hari ini",
+        "yesterday": "Kemarin"
+    }
+}

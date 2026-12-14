@@ -1,7 +1,9 @@
 import { GripVertical } from 'lucide-react';
 import type { MouseEvent, ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { shouldHideTrack } from '@/engine/storage/content-blocking';
 import type { Track } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { OfflineBadge } from '@/features/offline/OfflineBadge';
 import { formatTime, yearOf } from '@/lib/format';
 import { TrackRow, outsideRow, type SortableHandleProps, type SortableItemProps } from '@/ui';
@@ -35,18 +37,19 @@ interface ConnectedTrackRowProps {
 }
 
 const rowTooltip = (track: Track, blocked: boolean) => {
-    if (track.unavailable) return 'This track is currently unavailable';
-    return blocked ? `Blocked: ${blockReason(track)}` : undefined;
+    if (track.unavailable) return i18n.t('shared.track.unavailable');
+    return blocked ? i18n.t('shared.track.blocked', { reason: blockReason(track) }) : undefined;
 };
 
 function RowActions({ track, sortHandle }: { track: Track; sortHandle?: SortableHandleProps | null }) {
+    const { t } = useTranslation();
     return (
         <>
             {sortHandle !== undefined && (
                 <button
                     type="button"
                     className={styles.grip}
-                    aria-label={`Reorder ${track.title}. Alt plus arrow keys move it`}
+                    aria-label={t('shared.track.reorder', { title: track.title })}
                     {...sortHandle}
                 >
                     <GripVertical />

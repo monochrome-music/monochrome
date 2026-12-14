@@ -2,6 +2,7 @@ import { imageUrl } from '@/engine/api/images';
 import { audioGraph } from '@/engine/audio/graph';
 import { isIos } from '@/engine/audio/platform';
 import type { Track } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
 import type { Player } from './player';
 
@@ -48,9 +49,9 @@ export const setMediaMetadata = (track: Track | null): void => {
     const cover = track.album?.cover;
     ms.metadata = new MediaMetadata({});
     ms.metadata = new MediaMetadata({
-        title: getTrackTitle(track) || 'Unknown Title',
-        artist: getTrackArtists(track) || 'Unknown Artist',
-        album: track.album?.title || 'Unknown Album',
+        title: getTrackTitle(track) || i18n.t('engine.unknown.title'),
+        artist: getTrackArtists(track) || i18n.t('engine.unknown.artist'),
+        album: track.album?.title || i18n.t('engine.unknown.album'),
         artwork: cover ? [{ src: imageUrl(cover, 1280), sizes: '1280x1280', type: 'image/jpeg' }] : [],
     });
 };

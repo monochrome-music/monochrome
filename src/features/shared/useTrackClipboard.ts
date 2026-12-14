@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { i18n } from '@/i18n';
 import { useLibrary } from '@/stores/library';
 import { toast } from '@/ui';
 import { selectedTracksOf, useSelection } from './selection';
@@ -15,8 +16,8 @@ const paste = async (playlistId: string) => {
     if (!playlist) return;
     const updated = await useLibrary.getState().addTracksToPlaylist(playlistId, copied);
     const added = updated.tracks.length - playlist.numberOfTracks;
-    if (added) toast.success(`Pasted ${added === 1 ? '1 track' : `${added} tracks`} into ${playlist.name}`);
-    else toast(`Already in ${playlist.name}`);
+    if (added) toast.success(i18n.t('shared.clipboard.pasted', { count: added, playlist: playlist.name }));
+    else toast(i18n.t('shared.addToPlaylist.alreadyIn', { playlist: playlist.name }));
 };
 
 export function useTrackClipboard(): void {
@@ -29,7 +30,7 @@ export function useTrackClipboard(): void {
                 event.preventDefault();
                 const copied = selectedTracksOf(state.tracks, state.selected);
                 useSelection.setState({ copied });
-                toast(`Copied ${copied.length === 1 ? '1 track' : `${copied.length} tracks`}`);
+                toast(i18n.t('shared.clipboard.copied', { count: copied.length }));
             } else if (key === 'v' && state.copied.length) {
                 const match = PLAYLIST_PATH.exec(window.location.pathname);
                 if (!match?.[1]) return;

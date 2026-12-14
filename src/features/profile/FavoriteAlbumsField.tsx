@@ -1,4 +1,5 @@
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { Album } from '@/engine/types';
 import { coverSrc } from '@/features/shared';
 import { Cover, Field, IconButton, Textarea } from '@/ui';
@@ -13,6 +14,7 @@ interface FavoriteAlbumsFieldProps {
 }
 
 export function FavoriteAlbumsField({ albums, onChange }: FavoriteAlbumsFieldProps) {
+    const { t } = useTranslation();
     const update = (index: number, patch: Partial<Album>) =>
         onChange(albums.map((album, i) => (i === index ? { ...album, ...patch } : album)));
     const add = (album: Album) => {
@@ -21,7 +23,10 @@ export function FavoriteAlbumsField({ albums, onChange }: FavoriteAlbumsFieldPro
     };
 
     return (
-        <Field label="Favorite albums of all time" hint={`Up to ${MAX_ALBUMS} albums`}>
+        <Field
+            label={t('account.profile.favorites.title')}
+            hint={t('account.profile.favorites.limit', { count: MAX_ALBUMS })}
+        >
             <div className={styles.albums}>
                 {albums.map((album, index) => (
                     <div key={album.id} className={styles.album}>
@@ -33,7 +38,7 @@ export function FavoriteAlbumsField({ albums, onChange }: FavoriteAlbumsFieldPro
                                     <span className={styles.resultSub}>{album.artist.name}</span>
                                 </span>
                                 <IconButton
-                                    label={`Remove ${album.title}`}
+                                    label={t('account.profile.favorites.remove', { title: album.title })}
                                     icon={<X />}
                                     size="sm"
                                     variant="ghost"
@@ -43,8 +48,8 @@ export function FavoriteAlbumsField({ albums, onChange }: FavoriteAlbumsFieldPro
                             <Textarea
                                 value={album.description ?? ''}
                                 onChange={(event) => update(index, { description: event.target.value })}
-                                placeholder="Why is this a favorite?"
-                                aria-label={`Why ${album.title} is a favorite`}
+                                placeholder={t('account.profile.favorites.whyPlaceholder')}
+                                aria-label={t('account.profile.favorites.whyLabel', { title: album.title })}
                                 rows={2}
                             />
                         </div>
@@ -52,7 +57,11 @@ export function FavoriteAlbumsField({ albums, onChange }: FavoriteAlbumsFieldPro
                 ))}
                 <CatalogPicker
                     includeTracks={false}
-                    placeholder={albums.length >= MAX_ALBUMS ? 'Maximum reached' : 'Search albums to add'}
+                    placeholder={
+                        albums.length >= MAX_ALBUMS
+                            ? t('account.profile.favorites.maxReached')
+                            : t('account.profile.favorites.search')
+                    }
                     disabled={albums.length >= MAX_ALBUMS}
                     onPick={(item) => {
                         if (item.kind === 'album') add(item);

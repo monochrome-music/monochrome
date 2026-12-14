@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { filterTracks } from '@/engine/storage/content-blocking';
 import type { Track } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { usePlayer } from '@/stores/player';
 import { toast } from '@/ui';
 
@@ -25,7 +26,7 @@ export const playTracksFrom = async (
     const start = tracks[index];
     const playable = filterTracks(tracks.filter((track) => !track.unavailable));
     if (!playable.length) {
-        toast.warning('Nothing to play');
+        toast.warning(i18n.t('shared.actions.nothingToPlay'));
         return;
     }
     const startIndex = shuffle

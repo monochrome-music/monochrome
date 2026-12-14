@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { QueueEntry } from '@/engine/playback/queue-model';
 import { isHardcodedBlockedTrack } from '@/engine/storage/content-blocking';
 import type { StreamProbe } from '@/engine/types';
@@ -36,6 +37,7 @@ function SortableQueueRow({ entry, state }: { entry: ShownEntry; state: RowState
 }
 
 export function QueueList() {
+    const { t } = useTranslation();
     const items = useQueue((state) => state.items);
     const current = useQueue((state) => state.index);
     const playing = usePlayer((state) => state.status === 'playing');
@@ -85,7 +87,7 @@ export function QueueList() {
             overlayClassName={styles.overlay}
         >
             <TrackList
-                label="Queue"
+                label={t('common.nouns.queue')}
                 className={styles.list}
                 rows={{
                     count: shown.length,

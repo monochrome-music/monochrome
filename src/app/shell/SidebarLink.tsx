@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'wouter';
 import { BrandIcon } from '@/ui/display/BrandIcon';
 import type { NavItem } from './navItems';
@@ -16,16 +17,18 @@ interface SidebarLinkProps {
 }
 
 export function SidebarLink({ item, collapsed, children }: SidebarLinkProps) {
+    const { t } = useTranslation();
     const [location] = useLocation();
     const { icon: Icon } = item;
+    const label = typeof item.label === 'string' ? t(item.label) : item.label.brand;
     const content = (
         <>
             {'path' in Icon ? <BrandIcon icon={Icon} className={styles.icon} /> : <Icon className={styles.icon} />}
-            <span className={styles.label}>{item.label}</span>
+            <span className={styles.label}>{label}</span>
             {children}
         </>
     );
-    const title = collapsed ? item.label : undefined;
+    const title = collapsed ? label : undefined;
 
     if (item.external) {
         return (

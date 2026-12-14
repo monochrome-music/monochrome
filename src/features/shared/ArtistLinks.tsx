@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { Fragment, type MouseEventHandler } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ArtistRef, Track } from '@/engine/types';
 import { TextLink } from '@/ui';
 import styles from './ArtistLinks.module.css';
@@ -25,13 +26,14 @@ export function ArtistLinks({
     hrefFor = catalogArtistPath,
     clickFor,
 }: ArtistLinksProps) {
+    const { t } = useTranslation();
     return (
         <span className={clsx(styles.links, inline && styles.inline, className)}>
             {artists.map((artist, index) => {
                 const href = hrefFor(artist);
                 return (
                     <Fragment key={`${artist.id}-${index}`}>
-                        {index > 0 && ', '}
+                        {index > 0 && t('shared.artistSeparator')}
                         {href ? (
                             <TextLink href={href} tone={tone} onClick={clickFor?.(artist)}>
                                 {artist.name}

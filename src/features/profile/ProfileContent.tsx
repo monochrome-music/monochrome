@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { PublicProfile, UserPlaylist } from '@/engine/types';
 import { AlbumCard, coverSrc, userPlaylistPath } from '@/features/shared';
 import { EmptyState, MediaCard, MediaGrid, Section } from '@/ui';
@@ -6,10 +7,11 @@ import { LastfmSections } from './LastfmSections';
 import { ProfileHeader } from './ProfileHeader';
 
 function PublicPlaylistCard({ playlist }: { playlist: UserPlaylist }) {
+    const { t } = useTranslation();
     return (
         <MediaCard
             title={playlist.name}
-            subtitle={`${playlist.numberOfTracks} ${playlist.numberOfTracks === 1 ? 'track' : 'tracks'}`}
+            subtitle={t('common.entities.track', { count: playlist.numberOfTracks })}
             cover={coverSrc(playlist.cover)}
             collage={playlist.images.map((image) => coverSrc(image, 160))}
             href={userPlaylistPath(playlist.id)}
@@ -18,6 +20,7 @@ function PublicPlaylistCard({ playlist }: { playlist: UserPlaylist }) {
 }
 
 export function ProfileContent({ profile, onEdit }: { profile: PublicProfile; onEdit?: () => void }) {
+    const { t } = useTranslation();
     const owner = !!onEdit;
     const showPlaylists = owner || profile.privacy.playlists !== 'private';
     const playlists = profile.playlists.filter((playlist) => owner || playlist.isPublic);
@@ -27,7 +30,7 @@ export function ProfileContent({ profile, onEdit }: { profile: PublicProfile; on
         <>
             <ProfileHeader profile={profile} onEdit={onEdit} />
             {profile.favoriteAlbums.length > 0 && (
-                <Section title="Favorite albums of all time">
+                <Section title={t('account.profile.favorites.title')}>
                     <div className={styles.favorites}>
                         {profile.favoriteAlbums.map((album) => (
                             <div key={album.id} className={styles.favorite}>
@@ -41,7 +44,7 @@ export function ProfileContent({ profile, onEdit }: { profile: PublicProfile; on
                 </Section>
             )}
             {showPlaylists && (
-                <Section title={owner ? 'Playlists' : 'Public playlists'}>
+                <Section title={owner ? t('common.nouns.playlists') : t('account.profile.publicPlaylists')}>
                     {playlists.length ? (
                         <MediaGrid>
                             {playlists.map((playlist) => (
@@ -49,7 +52,7 @@ export function ProfileContent({ profile, onEdit }: { profile: PublicProfile; on
                             ))}
                         </MediaGrid>
                     ) : (
-                        <EmptyState title="No public playlists" compact />
+                        <EmptyState title={t('account.profile.noPublicPlaylists')} compact />
                     )}
                 </Section>
             )}

@@ -1,8 +1,10 @@
 import { FolderOpen } from 'lucide-react';
 import { useEffect } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { chooseLocalFolder, initLocalFiles, loadSavedFolder } from '@/engine/local/library';
 import { localFilesSupport } from '@/engine/local/support';
 import { CollectionActions, NoMatches, usePlayCollection } from '@/features/shared';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { getTrackArtists } from '@/lib/track';
 import { useLocalFiles } from '@/stores/localFiles';
@@ -14,47 +16,34 @@ import { matchQuery } from './matchQuery';
 const SOURCE = { key: 'local-files' };
 
 const report = (work: Promise<void>) =>
-    void work.catch((error: unknown) => toast.error('Failed to access folder', { description: errorMessage(error) }));
+    void work.catch((error: unknown) => toast.error(i18n.t('library.local.accessFailed'), { description: errorMessage(error) }));
 
 const choose = () => report(chooseLocalFolder());
 
 function UnsupportedReason({ reason }: { reason: 'brave' | 'engine' | 'generic' }) {
-    const helium = (
-        <>
-            We recommend{' '}
-            <TextLink href="https://helium.computer/" external>
-                Helium
-            </TextLink>
-            .
-        </>
-    );
-    if (reason === 'brave') {
-        return "We've detected you're on Brave, which disables the File System Access API by default. Paste brave://flags/#file-system-access-api into your address bar, change it to Enabled, and relaunch your browser.";
-    }
-    if (reason === 'engine') {
-        return (
-            <>
-                Local Files is only available on Chromium-based browsers because Firefox and Safari do not support the
-                File System Access API. {helium}
-            </>
-        );
-    }
+    const { t } = useTranslation();
+    if (reason === 'brave') return t('library.local.unsupported.brave', { flag: 'brave://flags/#file-system-access-api' });
     return (
-        <>Your browser doesn&apos;t support the File System Access API, which is required for Local Files. {helium}</>
+        <Trans
+            i18nKey={reason === 'engine' ? 'library.local.unsupported.engine' : 'library.local.unsupported.generic'}
+            components={{ link: <TextLink href="https://helium.computer/" external children={null} /> }}
+        />
     );
 }
 
 function Unsupported({ reason }: { reason: 'brave' | 'engine' | 'generic' }) {
+    const { t } = useTranslation();
     return (
         <EmptyState
             icon={<FolderOpen />}
-            title="Local Files unavailable"
+            title={t('library.local.unsupported.title')}
             description={<UnsupportedReason reason={reason} />}
         />
     );
 }
 
 function LocalFiles({ query }: { query: string }) {
+    const { t } = useTranslation();
     const { status, folder, tracks: all } = useLocalFiles();
     const tracks = all.filter((track) => matchQuery(query, track.title, getTrackArtists(track), track.album?.title));
     const playback = usePlayCollection(SOURCE, () => tracks);
@@ -68,16 +57,20 @@ function LocalFiles({ query }: { query: string }) {
         return (
             <EmptyState
                 icon={<FolderOpen />}
-                title={status === 'ready' ? `No audio files in "${folder}"` : 'Play files from your device'}
-                description="Select a folder on your device to play local files. Metadata reading is basic (FLAC/MP3 tags)."
+                title={
+                    status === 'ready'
+                        ? t('library.local.noAudioFiles', { folder })
+                        : t('library.local.playFromDevice')
+                }
+                description={t('library.local.selectDescription')}
                 action={
                     status === 'locked' ? (
                         <Button variant="primary" onClick={() => report(loadSavedFolder())}>
-                            Load &quot;{folder}&quot;
+                            {t('library.local.loadFolder', { folder })}
                         </Button>
                     ) : (
                         <Button variant="primary" onClick={choose}>
-                            {status === 'ready' ? 'Change Folder' : 'Select Music Folder'}
+                            {status === 'ready' ? t('library.local.changeFolder') : t('library.local.selectFolder')}
                         </Button>
                     )
                 }
@@ -87,14 +80,14 @@ function LocalFiles({ query }: { query: string }) {
     return (
         <>
             <div className={styles.listActions}>
-                <CollectionActions playback={playback} playLabel="Play">
+                <CollectionActions playback={playback} playLabel={t('common.actions.play')}>
                     <Button onClick={choose} disabled={status === 'scanning'}>
-                        Change Folder
+                        {t('library.local.changeFolder')}
                     </Button>
                 </CollectionActions>
                 <span className={styles.localCount}>
                     {status === 'scanning' && <Spinner size="sm" />}
-                    {folder} · {all.length} {all.length === 1 ? 'file' : 'files'}
+                    {t('library.local.summary', { folder, count: all.length })}
                 </span>
             </div>
             {tracks.length ? <LocalTrackList tracks={tracks} source={SOURCE} /> : status === 'ready' && <NoMatches />}

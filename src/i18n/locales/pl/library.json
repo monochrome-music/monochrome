@@ -1,0 +1,154 @@
+{
+    "page": {
+        "sections": "Sekcje biblioteki",
+        "filter": "Filtruj bibliotekę"
+    },
+    "tabs": {
+        "likedTracks": "Polubione",
+        "localFiles": "Pliki lokalne",
+        "downloaded": "Pobrane"
+    },
+    "myPlaylists": {
+        "title": "Moje playlisty",
+        "newFolder": "Nowy folder",
+        "newPlaylist": "Nowa playlista",
+        "create": "Utwórz playlistę"
+    },
+    "folder": {
+        "type": "Folder",
+        "moreOptions": "Więcej opcji: {{name}}",
+        "rename": "Zmień nazwę folderu",
+        "delete": "Usuń folder",
+        "deleteConfirm": {
+            "title": "Usunąć „{{name}}”?",
+            "description": "Folder zostanie usunięty. Playlisty w nim zawarte pozostaną w Twojej bibliotece."
+        },
+        "deleted": "Usunięto „{{name}}”",
+        "playlistAdded": "Dodano playlistę do folderu",
+        "addFailed": "Nie udało się dodać playlisty",
+        "created": "Utworzono {{date}}",
+        "notFoundDescription": "Mógł zostać usunięty.",
+        "goToLibrary": "Przejdź do biblioteki",
+        "empty": {
+            "title": "Ten folder jest pusty",
+            "missing": "Niektóre playlisty mogły zostać usunięte.",
+            "description": "Dodaj tu playlisty lub przeciągnij jakąś na ten folder w bibliotece."
+        },
+        "manage": {
+            "label": "Zarządzaj playlistami",
+            "add": "Dodaj playlisty",
+            "inFolder": "Playlisty w tym folderze",
+            "createFirst": "Najpierw utwórz playlistę",
+            "updateFailed": "Nie udało się zaktualizować folderu"
+        }
+    },
+    "local": {
+        "accessFailed": "Nie udało się uzyskać dostępu do folderu",
+        "listLabel": "Pliki lokalne",
+        "noAudioFiles": "Brak plików audio w folderze „{{folder}}”",
+        "playFromDevice": "Odtwarzaj pliki ze swojego urządzenia",
+        "selectDescription": "Wybierz folder na urządzeniu, aby odtwarzać pliki lokalne. Odczyt metadanych jest podstawowy (tagi FLAC/MP3).",
+        "loadFolder": "Wczytaj „{{folder}}”",
+        "changeFolder": "Zmień folder",
+        "selectFolder": "Wybierz folder z muzyką",
+        "summary_one": "{{folder}} · {{count}} plik",
+        "summary_few": "{{folder}} · {{count}} pliki",
+        "summary_many": "{{folder}} · {{count}} plików",
+        "summary_other": "{{folder}} · {{count}} pliku",
+        "unsupported": {
+            "title": "Pliki lokalne są niedostępne",
+            "brave": "Wykryliśmy, że używasz przeglądarki Brave, która domyślnie wyłącza File System Access API. Wklej {{flag}} do paska adresu, zmień ustawienie na „Enabled” i uruchom ponownie przeglądarkę.",
+            "engine": "Pliki lokalne są dostępne tylko w przeglądarkach opartych na Chromium, ponieważ Firefox i Safari nie obsługują File System Access API. Polecamy <link>Helium</link>.",
+            "generic": "Twoja przeglądarka nie obsługuje File System Access API, które jest wymagane do obsługi plików lokalnych. Polecamy <link>Helium</link>."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "Brak polubionych utworów",
+            "description": "Kliknij serce przy dowolnym utworze, aby zapisać go tutaj."
+        },
+        "view": "Widok",
+        "listView": "Lista",
+        "cardView": "Karty",
+        "listLabel": "Polubione utwory"
+    },
+    "favorites": {
+        "emptyAlbums": "Brak polubionych albumów",
+        "emptyArtists": "Brak polubionych wykonawców",
+        "emptyPlaylists": "Brak polubionych playlist i miksów"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "Usunąć pobrane?",
+            "description_one": "Usunąć {{count}} utwór ({{size}}) z tego urządzenia?",
+            "description_few": "Usunąć wszystkie {{count}} utwory ({{size}}) z tego urządzenia?",
+            "description_many": "Usunąć wszystkie {{count}} utworów ({{size}}) z tego urządzenia?",
+            "description_other": "Usunąć wszystkie {{count}} utworu ({{size}}) z tego urządzenia?"
+        },
+        "removeAll": "Usuń wszystkie pobrane",
+        "listLabel": "Pobrane utwory",
+        "empty": {
+            "title": "Brak pobranych",
+            "description": "Kliknij prawym przyciskiem utwór, album lub playlistę i wybierz „Pobierz offline”."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "Playlista publiczna",
+            "private": "Playlista prywatna"
+        },
+        "empty": {
+            "title": "Ta playlista jest pusta",
+            "description": "Dodawaj utwory z menu dowolnego utworu lub wybierz z poniższych sugestii."
+        },
+        "notFoundDescription": "Jeśli to playlista użytkownika, upewnij się, że jest ustawiona jako publiczna.",
+        "searchTracks": "Szukaj utworów",
+        "updateFailed": "Nie udało się zaktualizować playlisty",
+        "nowPublic": "Playlista jest teraz publiczna",
+        "nowPrivate": "Playlista jest teraz prywatna",
+        "moreOptions": "Więcej opcji: {{name}}",
+        "editDetails": "Edytuj szczegóły",
+        "deleted": "Usunięto „{{name}}”",
+        "deleteConfirm": {
+            "title": "Usunąć „{{name}}”?",
+            "description": "Ta playlista zostanie trwale usunięta z Twojej biblioteki."
+        },
+        "menu": {
+            "public": "Playlista publiczna",
+            "exportCsv": "Eksportuj jako CSV",
+            "exportJson": "Eksportuj jako JSON",
+            "delete": "Usuń playlistę"
+        },
+        "sort": {
+            "label": "Sortuj utwory",
+            "by": "Sortuj według",
+            "custom": "Kolejność playlisty",
+            "title": "Tytuł (A–Z)",
+            "artist": "Wykonawca (A–Z)",
+            "album": "Album (A–Z)"
+        },
+        "recommended": {
+            "title": "Polecane utwory",
+            "refresh": "Odśwież rekomendacje",
+            "addTrack": "Dodaj „{{title}}” do „{{name}}”",
+            "added": "Dodano do „{{name}}”",
+            "addFailed": "Nie udało się dodać utworu",
+            "loadFailed": "Nie udało się wczytać rekomendacji.",
+            "none": "Brak rekomendacji w tej chwili."
+        }
+    },
+    "recent": {
+        "title": "Ostatnio odtwarzane",
+        "clear": "Wyczyść historię",
+        "clearConfirm": {
+            "title": "Wyczyścić historię słuchania?",
+            "description": "Wyczyścić wszystkie ostatnio odtwarzane utwory? Tej operacji nie można cofnąć.",
+            "confirm": "Wyczyść"
+        },
+        "cleared": "Wyczyszczono historię",
+        "clearFailed": "Nie udało się wyczyścić historii",
+        "empty": "Nie odtworzono jeszcze żadnych utworów.",
+        "today": "Dzisiaj",
+        "yesterday": "Wczoraj"
+    }
+}

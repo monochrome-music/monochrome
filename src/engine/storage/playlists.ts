@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 import { uuid } from '@/lib/id';
 import type { Id, Track, UserPlaylist } from '../types';
 import { emitLibraryChange } from './events';
@@ -39,7 +40,7 @@ const save = async (playlist: UserPlaylist, action: 'create' | 'update'): Promis
 
 const requirePlaylist = async (id: Id): Promise<UserPlaylist> => {
     const playlist = await getPlaylist(id);
-    if (!playlist) throw new Error('Playlist not found');
+    if (!playlist) throw new Error(i18n.t('engine.library.playlistNotFound'));
     return playlist;
 };
 

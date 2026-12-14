@@ -1,0 +1,187 @@
+{
+    "menu": {
+        "label": "Account",
+        "labelWithName": "Account: {{name}}",
+        "signedIn": "Ingelogd",
+        "myProfile": "Mijn profiel",
+        "connectWith": "Verbinden met",
+        "unavailable": "Niet beschikbaar",
+        "email": "E-mail"
+    },
+    "signIn": {
+        "failed": "Inloggen mislukt",
+        "description": "Maak een account om je bibliotheek, playlists en geschiedenis tussen apparaten te synchroniseren.",
+        "continueWith": "Doorgaan met {{provider}}",
+        "providerUnavailable": "{{provider}} (niet beschikbaar)",
+        "continueWithEmail": "Doorgaan met e-mail",
+        "privacy": "We bewaren alleen je muziekgegevens en een willekeurige ID. Als je inlogt via een andere dienst, deelt die je wachtwoord nooit met ons."
+    },
+    "details": {
+        "label": "Je account",
+        "loading": "Account laden",
+        "noProfile": "Nog geen openbaar profiel",
+        "syncInfo": "Je bibliotheek wordt tussen apparaten gesynchroniseerd zolang je bent ingelogd.",
+        "syncError": "Synchronisatieprobleem: {{error}}",
+        "profileFailed": "Kan je profiel niet laden.",
+        "viewProfile": "Profiel bekijken",
+        "dangerZone": "Gevarenzone",
+        "dangerDescription": "Verwijder je gesynchroniseerde bibliotheek, playlists, mappen en geschiedenis uit de cloud. Gegevens op dit apparaat blijven bewaard.",
+        "deleteCloud": "Cloudgegevens verwijderen",
+        "deleteConfirm": {
+            "title": "Cloudgegevens verwijderen?",
+            "description": "Weet je zeker dat je AL je gegevens uit de cloud wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
+            "confirm": "Alles verwijderen"
+        },
+        "deleted": "Cloudgegevens verwijderd",
+        "deleteFailed": "Kan cloudgegevens niet verwijderen"
+    },
+    "email": {
+        "email": "E-mail",
+        "emailPlaceholder": "jij@voorbeeld.nl",
+        "password": "Wachtwoord",
+        "missingCredentials": "Vul je e-mailadres en wachtwoord in.",
+        "forgot": "Vergeten?",
+        "resetEmailMissing": "Vul je e-mailadres in om je wachtwoord opnieuw in te stellen.",
+        "resetSent": "E-mail voor wachtwoordherstel verstuurd naar {{email}}",
+        "resetFailed": "Kan e-mail voor wachtwoordherstel niet versturen: {{error}}",
+        "signIn": {
+            "title": "Inloggen met e-mail",
+            "prompt": "Geen account?",
+            "other": "Registreren"
+        },
+        "signUp": {
+            "title": "Account maken",
+            "submit": "Account maken",
+            "prompt": "Heb je al een account?"
+        },
+        "verify": {
+            "title": "Controleer je e-mail",
+            "description": "Een eenmalige stap om te bevestigen dat dit adres van jou is.",
+            "lead": "Vul de 6-cijferige code in die naar <strong>{{email}}</strong> is gestuurd.",
+            "code": "Code",
+            "codeRequired": "Vul de 6-cijferige code in.",
+            "submit": "Verifiëren",
+            "resend": "Nieuwe code sturen",
+            "resendIn_one": "Nieuwe code sturen ({{count}} s)",
+            "resendIn_other": "Nieuwe code sturen ({{count}} s)"
+        }
+    },
+    "resetPassword": {
+        "title": "Wachtwoord opnieuw instellen",
+        "invalidLink": "Ongeldige of ontbrekende link voor wachtwoordherstel.",
+        "success": "Wachtwoord opnieuw ingesteld. Inloggen wordt geopend…",
+        "newPassword": "Nieuw wachtwoord",
+        "confirmPassword": "Nieuw wachtwoord bevestigen",
+        "submit": "Wachtwoord opnieuw instellen",
+        "tooShort_one": "Wachtwoord moet minstens {{count}} teken bevatten.",
+        "tooShort_other": "Wachtwoord moet minstens {{count}} tekens bevatten.",
+        "mismatch": "Wachtwoorden komen niet overeen."
+    },
+    "profile": {
+        "noun": "Profiel",
+        "user": "Gebruiker",
+        "notFound": "Er bestaat geen gebruiker met de naam @{{name}}.",
+        "loading": "Profiel laden",
+        "edit": "Profiel bewerken",
+        "create": "Profiel maken",
+        "saved": "Profiel opgeslagen",
+        "saveFailed": "Kan profiel niet opslaan",
+        "song": "Nummer",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "Geen resultaten",
+        "searchResults": "Zoekresultaten",
+        "publicPlaylists": "Openbare playlists",
+        "noPublicPlaylists": "Geen openbare playlists",
+        "fields": {
+            "about": "Over",
+            "displayName": "Weergavenaam",
+            "avatarUrl": "Avatar-URL",
+            "bannerUrl": "Banner-URL",
+            "website": "Website",
+            "lastfmUsername": "Last.fm-gebruikersnaam",
+            "showPlaylists": "Mijn playlists op mijn profiel tonen",
+            "showLastfm": "Mijn Last.fm-link op mijn profiel tonen"
+        },
+        "username": {
+            "label": "Gebruikersnaam",
+            "empty": "Gebruikersnaam mag niet leeg zijn",
+            "invalid": "Gebruik letters, cijfers, punten, streepjes of underscores",
+            "taken": "Gebruikersnaam is al in gebruik",
+            "checking": "Beschikbaarheid controleren…",
+            "available": "Gebruikersnaam is beschikbaar",
+            "checkFailed": "Kan beschikbaarheid niet controleren"
+        },
+        "favorites": {
+            "title": "Favoriete albums aller tijden",
+            "limit_one": "Maximaal {{count}} album",
+            "limit_other": "Maximaal {{count}} albums",
+            "remove": "{{title}} verwijderen",
+            "whyPlaceholder": "Waarom is dit een favoriet?",
+            "whyLabel": "Waarom {{title}} een favoriet is",
+            "maxReached": "Maximum bereikt",
+            "search": "Albums zoeken om toe te voegen"
+        },
+        "status": {
+            "listeningTo": "Luistert naar",
+            "listeningToText": "Luistert naar: {{text}}",
+            "hint": "Kies een nummer of album om op je profiel te tonen",
+            "clear": "Status wissen",
+            "search": "Nummers of albums zoeken"
+        },
+        "lastfm": {
+            "recent": "Recent gescrobbeld",
+            "poweredBy": "Mogelijk gemaakt door Last.fm",
+            "topArtists": "Topartiesten",
+            "topAlbums": "Topalbums",
+            "topTracks": "Topnummers",
+            "nowPlaying": "Wordt nu gescrobbeld",
+            "playedAt": "{{date}} {{time}}",
+            "plays_one": "{{formatted}} keer afgespeeld",
+            "plays_other": "{{formatted}} keer afgespeeld",
+            "lookupFailed": "Opzoeken mislukt",
+            "trackNotFound": "Nummer niet gevonden",
+            "artistNotFound": "Artiest niet gevonden in bibliotheek",
+            "albumNotFound": "Album niet gevonden in bibliotheek"
+        }
+    },
+    "donate": {
+        "title": "Doneren",
+        "lede": "Monochrome heeft geen advertenties of abonnementen. Met donaties betalen we de servers.",
+        "goal": "Donatiedoel",
+        "progress": "Voortgang van donatiedoel",
+        "raisedOf": "van {{goal}} opgehaald",
+        "count_one": "{{count}} donatie",
+        "count_other": "{{count}} donaties",
+        "none": "Nog geen donaties",
+        "thanks": "Met dank aan <b>{{names}}</b>",
+        "thanksMore_one": "Met dank aan <b>{{names}}</b> en nog {{count}}",
+        "thanksMore_other": "Met dank aan <b>{{names}}</b> en nog {{count}}",
+        "history": "Jouw donaties",
+        "linkCopied": "Link gekopieerd",
+        "copyFailed": "Kopiëren mislukt",
+        "otherWays": {
+            "title": "Andere manieren om te helpen",
+            "star": "Ster geven op GitHub",
+            "discord": "Word lid van de Discord",
+            "share": "Monochrome delen"
+        },
+        "methods": {
+            "crypto": "Crypto",
+            "card": "Cadeaukaart"
+        },
+        "reminder": {
+            "title": "Maandelijkse herinnering",
+            "detail": "Eén bericht per maand, op elk moment af te melden.",
+            "method": "Betaalmethode voor herinnering",
+            "contact": "Discord-gebruikersnaam, gebruikers-ID of e-mailadres",
+            "contactRequired": "Vul je Discord-gebruikersnaam, gebruikers-ID of e-mailadres in.",
+            "set": "Herinnering instellen",
+            "setting": "Herinnering instellen…"
+        },
+        "banner": {
+            "title": "Steun Monochrome",
+            "text": "Geniet je van de muziek? Monochrome is gratis, heeft geen advertenties en draait volledig op donaties.",
+            "later": "Misschien later"
+        }
+    }
+}

@@ -1,0 +1,230 @@
+{
+    "nav": {
+        "home": "בית",
+        "library": "ספרייה",
+        "recent": "אחרונים",
+        "unreleased": "גנוזים",
+        "donate": "תרומה",
+        "settings": "הגדרות",
+        "about": "אודות",
+        "getApp": "הורדת האפליקציה",
+        "parties": "מסיבות"
+    },
+    "sidebar": {
+        "label": "ראשי",
+        "home": "דף הבית של Monochrome",
+        "expand": "הרחבת סרגל הצד",
+        "collapse": "כיווץ סרגל הצד",
+        "closeMenu": "סגירת התפריט",
+        "more": "עוד",
+        "pinned": "מוצמדים"
+    },
+    "header": {
+        "openMenu": "פתיחת התפריט",
+        "back": "חזרה",
+        "forward": "קדימה",
+        "account": "חשבון"
+    },
+    "search": {
+        "placeholder": "חיפוש שירים, אמנים, אלבומים…",
+        "recent": "חיפושים אחרונים",
+        "suggestions": "הצעות",
+        "removeHistory": "הסרת {{query}} מההיסטוריה",
+        "clearHistory": "ניקוי כל ההיסטוריה"
+    },
+    "notFound": {
+        "title": "הדף לא נמצא",
+        "description": "הדף הזה לא קיים או שהועבר.",
+        "goHome": "לדף הבית"
+    },
+    "routeError": {
+        "title": "הדף קרס",
+        "retry": "ניסיון חוזר"
+    },
+    "update": {
+        "title": "יש עדכון זמין",
+        "desktopDescription": "גרסה {{version}} של Monochrome זמינה.",
+        "webDescription": "גרסה חדשה של Monochrome זמינה.",
+        "action": "עדכון עכשיו",
+        "failed": "העדכון נכשל"
+    },
+    "ui": {
+        "explicit": {
+            "label": "תוכן בוטה",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "מושהה",
+            "nowPlaying": "מתנגן עכשיו"
+        },
+        "media": {
+            "play": "ניגון {{title}}",
+            "pause": "השהיית {{title}}"
+        },
+        "track": {
+            "select": "בחירת {{title}}",
+            "moreOptions": "אפשרויות נוספות"
+        },
+        "shelf": {
+            "scrollBackward": "גלילה אחורה",
+            "scrollForward": "גלילה קדימה"
+        },
+        "skeleton": {
+            "page": "בטעינה",
+            "tracks": "השירים בטעינה"
+        },
+        "spinner": {
+            "loading": "בטעינה"
+        },
+        "search": {
+            "clear": "ניקוי החיפוש"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "התראות",
+            "close": "סגירת ההתראה"
+        }
+    },
+    "palette": {
+        "label": "לוח פקודות",
+        "placeholder": "חיפוש פקודות, מוזיקה, הגדרות…",
+        "searchSettings": "חיפוש בהגדרות…",
+        "empty": "לא נמצאו פקודות",
+        "settingsGroup": "הגדרות • {{tab}}",
+        "footer": {
+            "navigate": "ניווט",
+            "select": "בחירה",
+            "close": "סגירה"
+        },
+        "groups": {
+            "navigation": "ניווט",
+            "playback": "ניגון",
+            "nowPlaying": "מתנגן עכשיו",
+            "view": "תצוגה",
+            "queue": "תור",
+            "audio": "שמע",
+            "account": "חשבון",
+            "library": "ספרייה",
+            "theme": "ערכת נושא",
+            "system": "מערכת"
+        },
+        "nav": {
+            "goTo": "מעבר אל {{page}}",
+            "home": "בית",
+            "library": "ספרייה",
+            "libraryKeywords": "מועדפים פלייליסטים אהובים אהבתי ספרייה favorites playlists liked",
+            "recent": "הושמעו לאחרונה",
+            "recentKeywords": "היסטוריה אחרונים history",
+            "unreleased": "גנוזים",
+            "parties": "מסיבות האזנה",
+            "partiesKeywords": "מסיבה ביחד האזנה משותפת חברים party together",
+            "settings": "הגדרות",
+            "settingsKeywords": "העדפות אפשרויות הגדרות preferences options",
+            "about": "אודות",
+            "donate": "תרומה",
+            "donateKeywords": "תמיכה תרומה לתרום support donation",
+            "download": "הורדת האפליקציה",
+            "downloadKeywords": "התקנה אפליקציה מחשב נייד טלפון install desktop mobile android ios",
+            "account": "חשבון",
+            "accountKeywords": "פרופיל משתמש profile"
+        },
+        "quality": {
+            "lossless": "ללא אובדן (FLAC)",
+            "high": "גבוהה (AAC 320)",
+            "low": "נמוכה (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "השיר הבא",
+            "previousTrack": "השיר הקודם",
+            "likeTrack": "הוספת השיר הנוכחי לאהובים",
+            "startRadio": "הפעלת רדיו אינסופי",
+            "stopRadio": "עצירת רדיו אינסופי",
+            "openNowPlaying": "פתיחת ״מתנגן עכשיו״",
+            "shuffle": "הפעלה/כיבוי של ערבוב",
+            "repeat": "החלפת מצב חזרה",
+            "mute": "השתקה",
+            "unmute": "ביטול השתקה",
+            "volumeUp": "הגברת עוצמת השמע",
+            "volumeDown": "הנמכת עוצמת השמע",
+            "showQueue": "הצגת התור",
+            "clearQueue": "ניקוי התור",
+            "showLyrics": "הצגת המילים",
+            "visualizerOn": "הפעלת הוויזואלייזר",
+            "visualizerOff": "כיבוי הוויזואלייזר",
+            "visualizerPreset": "ויזואלייזר: {{preset}}",
+            "quality": "איכות סטרימינג: {{quality}}",
+            "sleepTimer_one": "טיימר שינה: דקה אחת",
+            "sleepTimer_two": "טיימר שינה: שתי דקות",
+            "sleepTimer_other": "טיימר שינה: {{count}} דקות",
+            "sleepTimerOff": "כיבוי טיימר השינה",
+            "signInDiscord": "התחברות עם Discord",
+            "createPlaylist": "יצירת פלייליסט",
+            "downloadTrack": "הורדת השיר הנוכחי",
+            "likeQueue": "הוספת כל התור לאהובים",
+            "downloadQueue": "הורדת התור",
+            "viewProfile": "הצגת הפרופיל",
+            "editProfile": "עריכת הפרופיל",
+            "createFolder": "יצירת תיקייה",
+            "theme": "ערכת נושא: {{theme}}",
+            "clearCache": "ניקוי המטמון",
+            "shortcuts": "הצגת קיצורי מקלדת",
+            "exportData": "ייצוא נתונים",
+            "searchSettings": "חיפוש בהגדרות…"
+        },
+        "keywords": {
+            "likeTrack": "אהבתי אהובים מועדפים לב הסרה favorite unlike heart",
+            "radio": "רדיו ניגון אוטומטי דומים autoplay similar",
+            "nowPlaying": "מסך מלא עטיפה מתנגן fullscreen cover",
+            "volumeUp": "חזק יותר הגברה ווליום עוצמה louder",
+            "volumeDown": "שקט יותר הנמכה ווליום עוצמה quieter softer",
+            "visualizerPreset": "פריסט ויזואלייזר הדמיה אנימציה preset visualizer",
+            "quality": "איכות קצב סיביות ביטרייט flac quality bitrate",
+            "sleepTimer": "טיימר שינה עצירה כיבוי sleep timer stop",
+            "createPlaylist": "פלייליסט חדש רשימת השמעה new playlist",
+            "downloadTrack": "הורדה שמירה נוכחי download save current",
+            "likeQueue": "אהבתי הכול אהובים מועדפים לב like all favorite heart",
+            "downloadQueue": "הורדה שמירה הכול תור download save all",
+            "viewProfile": "פרופיל חשבון משתמש אני profile account user me",
+            "editProfile": "עריכה פרופיל שם משתמש תמונה אווטאר שם תצוגה edit profile username avatar display name",
+            "createFolder": "יצירה תיקייה חדשה הוספה ארגון create new folder add organize",
+            "theme": "ערכת נושא מראה עיצוב {{theme}} theme appearance",
+            "clearCache": "מטמון ניקוי איפוס קאש cache clear reset clean",
+            "shortcuts": "קיצורי מקלדת מקשים קיצורים keyboard shortcuts keys hotkeys bindings",
+            "exportData": "ייצוא גיבוי נתונים שמירה export backup data save",
+            "searchSettings": "הגדרה חיפוש העדפה אפשרות התאמה setting find search preference option configure"
+        },
+        "toasts": {
+            "queueEmpty": "התור ריק",
+            "profileFailed": "לא ניתן לטעון את הפרופיל",
+            "themeSet": "ערכת הנושא הוגדרה ל־{{theme}}",
+            "cacheCleared": "המטמון נוקה"
+        }
+    },
+    "about": {
+        "title": "אודות Monochrome",
+        "description": "Monochrome הוא נגן סטרימינג קל ושומר על פרטיות, שנועד להשמעת אודיו באיכות גבוהה. הוא בנוי בטכנולוגיות ווב מודרניות ומציע חוויית האזנה נקייה וללא הסחות דעת.",
+        "support": {
+            "title": "תמיכה ב־Monochrome",
+            "description": "אם Monochrome מועיל לכם ואתם יכולים, שקלו לתרום.<br/>התרומה עוזרת לשלם על השרת והדומיין, וכך אתם תומכים בנו :)",
+            "donate": "תרומה ל־Monochrome",
+            "star": "סימון בכוכב ב־GitHub"
+        },
+        "credit": "נוצר ב־<heart/> על ידי <link>{{name}}</link>.",
+        "love": "אהבה",
+        "commissions": "אנחנו גם מקבלים הזמנות פיתוח בתשלום (לא עובדים בחינם)! לפרטים אפשר לפנות לכל אחד מאיתנו.",
+        "contributors": {
+            "title": "רשימת התורמים לקוד:",
+            "failed": "טעינת רשימת התורמים לקוד נכשלה",
+            "loading": "רשימת התורמים בטעינה",
+            "count_one": "תרומות לקוד: {{value}}",
+            "count_two": "תרומות לקוד: {{value}}",
+            "count_other": "תרומות לקוד: {{value}}"
+        },
+        "version": "גרסה {{version}}",
+        "commit": "קומיט",
+        "disclaimer": "זהו נגן עצמאי שאינו קשור לשום שירות סטרימינג של מוזיקה ואינו מאושר על ידו.",
+        "legal": "אפליקציה זו אינה מארחת, מאחסנת או מפיצה קובצי מדיה כלשהם.<br/>כל התוכן המוצג או הנגיש דרך האפליקציה מסופק על ידי שירותים וממשקי API של צד שלישי הזמינים לציבור באינטרנט.<br/>איננו שולטים במקורות תוכן חיצוניים, איננו מפעילים או מתחזקים אותם, ואיננו אחראים לדיוק, לזמינות או לחוקיות של תוכן כלשהו המסופק על ידי צד שלישי.<br/>המשתמשים אחראים באופן בלעדי לאופן השימוש שלהם באפליקציה ולווידוא שהשימוש עומד בחוקים ובתקנות החלים בתחום השיפוט שלהם."
+    }
+}

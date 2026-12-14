@@ -1,0 +1,181 @@
+{
+    "format": {
+        "minutes": "{{minutes}} min",
+        "hoursMinutes": "{{hours}} u {{minutes}} min",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "Onbekende titel",
+        "artist": "Onbekende artiest",
+        "album": "Onbekend album"
+    },
+    "errors": {
+        "contentBlocked": "Deze content is niet beschikbaar.",
+        "trackUnavailable": "Dit nummer is niet beschikbaar"
+    },
+    "playback": {
+        "unavailable": "“{{title}}” is op dit moment bij geen enkele bron beschikbaar.",
+        "unavailableUntitled": "Dit nummer is op dit moment bij geen enkele bron beschikbaar.",
+        "turnstile": "Snelle controle voor het afspelen"
+    },
+    "party": {
+        "playbackNotReady": "Afspelen is nog niet klaar voor luisterparty's.",
+        "guest": "Gast",
+        "member": "Lid",
+        "defaultName": "Party van {{owner}}",
+        "defaultNameAnonymous": "Luisterparty",
+        "errors": {
+            "timeout": "Verzoek aan luisterparty duurde te lang.",
+            "notOpen": "Verbinding met luisterparty is niet open.",
+            "connect": "Kan geen verbinding maken met de luisterpartyserver.",
+            "closed": "Verbinding met luisterparty verbroken.",
+            "failed": "Verzoek aan luisterparty mislukt.",
+            "unexpected": "Onverwacht antwoord van de partyserver."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "Pop-up geblokkeerd! Sta pop-ups toe."
+    },
+    "donations": {
+        "reminderDiscord": "Herinnering ingesteld. We hebben {{name}} een DM gestuurd; met de knop Afmelden daarin kun je op elk moment stoppen.",
+        "reminderEmail": "Herinnering ingesteld voor {{name}}. Elke e-mail bevat een afmeldlink.",
+        "error": "Er is iets misgegaan. Probeer het opnieuw.",
+        "status": {
+            "received": "Donatie ontvangen",
+            "receivedAmount": "{{amount}} ontvangen",
+            "thanks": "Bedankt dat je Monochrome steunt.",
+            "expired": "Betaling verlopen",
+            "expiredDetail": "Er is niets binnengekomen voor de deadline.",
+            "failed": "Betaling mislukt",
+            "refunded": "Betaling teruggestort",
+            "retry": "Start een nieuwe donatie om het opnieuw te proberen.",
+            "detected": "Betaling gedetecteerd",
+            "detectedAmount": "{{amount}} gedetecteerd",
+            "confirming": "Wachten op netwerkbevestigingen. Je kunt deze pagina sluiten en later terugkomen.",
+            "waiting": "Wachten op je betaling",
+            "waitingDetail": "Deze pagina wordt vanzelf bijgewerkt zodra de betaling op het netwerk zichtbaar is."
+        },
+        "label": {
+            "received": "Ontvangen",
+            "failed": "Mislukt",
+            "refunded": "Teruggestort",
+            "expired": "Verlopen",
+            "confirming": "Wordt bevestigd",
+            "waiting": "In afwachting"
+        },
+        "goal": {
+            "target": "van {{goal}} opgehaald",
+            "targetWithCount_one": "van {{goal}} opgehaald · {{count}} donatie",
+            "targetWithCount_other": "van {{goal}} opgehaald · {{count}} donaties"
+        }
+    },
+    "account": {
+        "defaultName": "Gebruiker",
+        "validation": {
+            "credentials": "Vul je e-mailadres en wachtwoord in.",
+            "resetEmail": "Vul je e-mailadres in om je wachtwoord opnieuw in te stellen.",
+            "passwordLength_one": "Wachtwoord moet minstens {{count}} teken bevatten.",
+            "passwordLength_other": "Wachtwoord moet minstens {{count}} tekens bevatten.",
+            "passwordMismatch": "Wachtwoorden komen niet overeen."
+        },
+        "errors": {
+            "verification": "Verificatie mislukt",
+            "resetEmail": "Kan e-mail voor wachtwoordherstel niet versturen",
+            "resetPassword": "Kan wachtwoord niet opnieuw instellen",
+            "server": "Fout van authenticatieserver: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "Bron",
+        "auto": "Automatisch",
+        "format": "Formaat",
+        "bitDepth": "Bitdiepte",
+        "sampleRate": "Samplefrequentie",
+        "bitrate": "Bitrate",
+        "channels": "Kanalen",
+        "lossless": "{{format}} (lossless)",
+        "lossy": "{{format}} (lossy)",
+        "bits": "{{value}}-bit",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelCount_one": "{{count}} kan.",
+        "channelCount_other": "{{count}} kan."
+    },
+    "speakers": {
+        "frontLeft": "Voor L",
+        "frontRight": "Voor R",
+        "center": "Midden",
+        "sub": "Sub",
+        "surroundLeft": "Surr L",
+        "surroundRight": "Surr R",
+        "backLeft": "Achter L",
+        "backRight": "Achter R"
+    },
+    "releases": {
+        "downloadApk": "APK downloaden",
+        "downloadIpa": "IPA downloaden",
+        "installer": "Installatieprogramma (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "LCD-pixels",
+        "particles": "Deeltjes"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "Download liep vast bij elke beschikbare bron. Probeer het later opnieuw.",
+            "conversion": "Conversie mislukt: {{message}}",
+            "notFound": "Dit nummer is niet gevonden bij de provider",
+            "forbidden": "Dit nummer kan niet worden gedownload",
+            "rateLimited": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
+            "noStream": "Er is geen audiostream beschikbaar voor dit nummer",
+            "generic": "Download mislukt. Probeer het opnieuw."
+        },
+        "phase": {
+            "resolving": "Opzoeken",
+            "downloading": "Downloaden",
+            "converting": "Converteren",
+            "tagging": "Metadata toevoegen"
+        },
+        "progress": {
+            "queued": "In wachtrij",
+            "cancelled": "Geannuleerd",
+            "starting": "Starten",
+            "done": "Klaar",
+            "tracks_one": "{{current}}/{{count}} nummer",
+            "tracks_other": "{{current}}/{{count}} nummers",
+            "releases_one": "{{current}}/{{count}} release",
+            "releases_other": "{{current}}/{{count}} releases"
+        },
+        "failedMore_one": "{{titles}} en nog {{count}}",
+        "failedMore_other": "{{titles}} en nog {{count}}"
+    },
+    "import": {
+        "unknownItem": "Onbekend item",
+        "unknownTrack": "Onbekend nummer",
+        "importingTrack": "Nummer importeren…",
+        "importingAlbum": "Album importeren…",
+        "importingArtist": "Artiest importeren…"
+    },
+    "library": {
+        "folderNotFound": "Map niet gevonden",
+        "playlistNotFound": "Playlist niet gevonden"
+    },
+    "offline": {
+        "failed": "Offline download mislukt"
+    },
+    "lyrics": {
+        "offset": "{{value}}s"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Discord RPC uitzetten",
+            "enableDiscord": "Discord RPC aanzetten",
+            "quit": "Afsluiten"
+        }
+    }
+}

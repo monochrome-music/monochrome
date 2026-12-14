@@ -1,4 +1,5 @@
 import { useConditions } from '../conditions';
+import { useLabel } from '../label';
 import type { SettingItem } from '../types';
 import { NumberSetting } from './NumberSetting';
 import { SelectSetting } from './SelectSetting';
@@ -7,12 +8,23 @@ import { TextSetting } from './TextSetting';
 import { ToggleSetting } from './ToggleSetting';
 
 function ItemControl({ item, disabled }: { item: SettingItem; disabled: boolean }) {
-    const common = { label: item.label, description: item.description, disabled };
+    const translate = useLabel();
+    const common = {
+        label: translate(item.label),
+        description: item.description && translate(item.description),
+        disabled,
+    };
     switch (item.kind) {
         case 'toggle':
             return <ToggleSetting name={item.setting} {...common} />;
         case 'select':
-            return <SelectSetting name={item.setting} options={item.options} {...common} />;
+            return (
+                <SelectSetting
+                    name={item.setting}
+                    options={item.options.map((option) => ({ ...option, label: translate(option.label) }))}
+                    {...common}
+                />
+            );
         case 'slider':
             return (
                 <SliderSetting
@@ -32,12 +44,19 @@ function ItemControl({ item, disabled }: { item: SettingItem; disabled: boolean 
                     min={item.min}
                     max={item.max}
                     step={item.step}
-                    unit={item.unit}
+                    unit={item.unit && translate(item.unit)}
                     {...common}
                 />
             );
         case 'text':
-            return <TextSetting name={item.setting} placeholder={item.placeholder} secret={item.secret} {...common} />;
+            return (
+                <TextSetting
+                    name={item.setting}
+                    placeholder={item.placeholder && translate(item.placeholder)}
+                    secret={item.secret}
+                    {...common}
+                />
+            );
         case 'custom':
             return <item.Component />;
     }

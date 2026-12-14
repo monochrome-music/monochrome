@@ -1,0 +1,138 @@
+{
+    "bar": {
+        "label": "Reproductor"
+    },
+    "nowPlaying": {
+        "label": "Reproduciendo ahora",
+        "close": "Cerrar Reproduciendo ahora",
+        "upNext": "A continuación",
+        "showLyrics": "Mostrar letra",
+        "hideLyrics": "Ocultar letra",
+        "showUi": "Mostrar interfaz",
+        "hideUi": "Ocultar interfaz",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Cerrar Reproduciendo ahora",
+        "hideUi": "Mostrar/ocultar interfaz",
+        "pauseResume": "Reproducir o pausar",
+        "next": "Siguiente canción",
+        "previous": "Canción anterior",
+        "toggleLyrics": "Mostrar/ocultar letra",
+        "openNowPlaying": "Abrir Reproduciendo ahora"
+    },
+    "partyButton": {
+        "defaultName": "Sesión de escucha",
+        "summary_one": "{{name}} ({{count}} oyente)",
+        "summary_many": "{{name}} ({{count}} de oyentes)",
+        "summary_other": "{{name}} ({{count}} oyentes)",
+        "open": "Abrir sesión de escucha: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Ocultar cola",
+        "hideLyrics": "Ocultar letra",
+        "noLyrics": "Sin letra"
+    },
+    "download": {
+        "file": "Descargar archivo"
+    },
+    "radio": {
+        "loading": "Buscando más canciones para ti…"
+    },
+    "seek": "Posición",
+    "sleep": {
+        "title": "Temporizador",
+        "titleActive": "Temporizador (activado)",
+        "endOfTrack": "Al terminar la canción",
+        "extend": "+{{duration}}",
+        "off": "Desactivar",
+        "customMinutes": "Minutos personalizados",
+        "customPlaceholder": "Min",
+        "start": "Iniciar",
+        "stopAfterTrack": "La reproducción se detendrá después de esta canción",
+        "set_one": "Temporizador configurado para {{count}} minuto",
+        "set_many": "Temporizador configurado para {{count}} de minutos",
+        "set_other": "Temporizador configurado para {{count}} minutos",
+        "turnedOff": "Temporizador desactivado"
+    },
+    "transport": {
+        "enableShuffle": "Activar aleatorio",
+        "disableShuffle": "Desactivar aleatorio",
+        "repeatOff": "Repetición desactivada",
+        "repeatAll": "Repetir todo",
+        "repeatOne": "Repetir una"
+    },
+    "volume": {
+        "label": "Volumen",
+        "mute": "Silenciar",
+        "unmute": "Activar sonido"
+    },
+    "notices": {
+        "report": "Reportar este problema"
+    },
+    "queue": {
+        "clearConfirm": "¿Vaciar la cola?",
+        "clearConfirmLabel": "Vaciar",
+        "startRadio": "Iniciar radio infinita",
+        "stopRadio": "Detener radio infinita",
+        "titleWithCount": "Cola · {{total}}",
+        "download": "Descargar cola",
+        "likeAll": "Añadir todo a Me gusta",
+        "addToPlaylist": "Añadir cola a playlist",
+        "clear": "Vaciar cola",
+        "empty": "La cola está vacía.",
+        "blocked": "Bloqueada: {{reason}}",
+        "reorder": "Reordenar {{title}}. Muévela con Alt y las teclas de flecha",
+        "remove": "Quitar {{title}} de la cola"
+    },
+    "lyrics": {
+        "options": "Opciones de letra",
+        "syncOffset": "Desfase de sincronización: {{offset}}",
+        "earlier": "Adelantar {{step}}",
+        "later": "Retrasar {{step}}",
+        "resetOffset": "Restablecer desfase",
+        "romajiMode": "Reemplazar japonés por romaji",
+        "downloadLrc": "Descargar LRC",
+        "downloadTtml": "Descargar TTML",
+        "downloadText": "Descargar texto",
+        "romanization": "Romanización",
+        "translate": "Traducir al inglés",
+        "nothingPlaying": "No se está reproduciendo nada",
+        "nothingPlayingHint": "Reproduce una canción para ver su letra."
+    },
+    "visualizer": {
+        "label": "Visualizador",
+        "show": "Mostrar visualizador",
+        "preset": "Preajuste",
+        "autoCycle": "Alternar preajustes automáticamente",
+        "autoCycleOn": "Alternancia automática de preajustes activada",
+        "autoCycleOff": "Alternancia automática de preajustes desactivada",
+        "warning": {
+            "title": "Advertencia de fotosensibilidad",
+            "description": "El visualizador contiene luces intermitentes y patrones que se mueven rápidamente, que pueden provocar convulsiones en personas con epilepsia fotosensible. Se recomienda precaución.",
+            "confirm": "Continuar y no volver a mostrar"
+        },
+        "presets": {
+            "lcd": "Píxeles LCD",
+            "particles": "Partículas",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Preajuste anterior",
+        "nextPreset": "Siguiente preajuste"
+    },
+    "connect": {
+        "playingOn": "Reproduciendo en {{device}}",
+        "playingTrackOn": "{{track}} · Reproduciendo en {{device}}",
+        "connect": "Conectar a un dispositivo",
+        "moved": "Reproducción transferida a {{device}}",
+        "movedElsewhere": "Reproducción transferida a otro dispositivo",
+        "devices": "Dispositivos",
+        "hint": "Desactívalo en Configuración → Reproducción para reproducir canciones distintas en cada dispositivo.",
+        "thisDevice": "{{name}} (este dispositivo)",
+        "playing": "Reproduciendo",
+        "remoteProgress": "Progreso remoto",
+        "playHere": "Reproducir aquí"
+    }
+}

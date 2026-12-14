@@ -1,0 +1,138 @@
+{
+    "bar": {
+        "label": "Player"
+    },
+    "nowPlaying": {
+        "label": "Se redă acum",
+        "close": "Închide ecranul Se redă acum",
+        "upNext": "Urmează",
+        "showLyrics": "Afișează versurile",
+        "hideLyrics": "Ascunde versurile",
+        "showUi": "Afișează interfața",
+        "hideUi": "Ascunde interfața",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Închide ecranul Se redă acum",
+        "hideUi": "Comută interfața",
+        "pauseResume": "Redare sau pauză",
+        "next": "Piesa următoare",
+        "previous": "Piesa anterioară",
+        "toggleLyrics": "Comută versurile",
+        "openNowPlaying": "Deschide ecranul Se redă acum"
+    },
+    "partyButton": {
+        "defaultName": "Sesiune de ascultare",
+        "summary_one": "{{name}} ({{count}} ascultător)",
+        "summary_few": "{{name}} ({{count}} ascultători)",
+        "summary_other": "{{name}} ({{count}} de ascultători)",
+        "open": "Deschide sesiunea de ascultare: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Ascunde coada",
+        "hideLyrics": "Ascunde versurile",
+        "noLyrics": "Fără versuri"
+    },
+    "download": {
+        "file": "Descarcă fișierul"
+    },
+    "radio": {
+        "loading": "Căutăm mai multe piese pentru tine…"
+    },
+    "seek": "Derulare",
+    "sleep": {
+        "title": "Temporizator de oprire",
+        "titleActive": "Temporizator de oprire (activ)",
+        "endOfTrack": "La finalul piesei",
+        "extend": "+{{duration}}",
+        "off": "Oprește",
+        "customMinutes": "Minute personalizate",
+        "customPlaceholder": "Minute",
+        "start": "Pornește",
+        "stopAfterTrack": "Redarea se va opri după această piesă",
+        "set_one": "Temporizator setat pentru {{count}} minut",
+        "set_few": "Temporizator setat pentru {{count}} minute",
+        "set_other": "Temporizator setat pentru {{count}} de minute",
+        "turnedOff": "Temporizatorul de oprire a fost dezactivat"
+    },
+    "transport": {
+        "enableShuffle": "Activează redarea aleatorie",
+        "disableShuffle": "Dezactivează redarea aleatorie",
+        "repeatOff": "Repetare dezactivată",
+        "repeatAll": "Repetă tot",
+        "repeatOne": "Repetă piesa"
+    },
+    "volume": {
+        "label": "Volum",
+        "mute": "Dezactivează sunetul",
+        "unmute": "Activează sunetul"
+    },
+    "notices": {
+        "report": "Raportează problema"
+    },
+    "queue": {
+        "clearConfirm": "Golești coada?",
+        "clearConfirmLabel": "Golește",
+        "startRadio": "Pornește Radio infinit",
+        "stopRadio": "Oprește Radio infinit",
+        "titleWithCount": "Coadă · {{total}}",
+        "download": "Descarcă coada",
+        "likeAll": "Apreciază tot",
+        "addToPlaylist": "Adaugă coada în playlist",
+        "clear": "Golește coada",
+        "empty": "Coada este goală.",
+        "blocked": "Blocat: {{reason}}",
+        "reorder": "Reordonează {{title}}. Alt + săgeți pentru mutare",
+        "remove": "Elimină {{title}} din coadă"
+    },
+    "lyrics": {
+        "options": "Opțiuni versuri",
+        "syncOffset": "Decalaj sincronizare: {{offset}}",
+        "earlier": "Mai devreme cu {{step}}",
+        "later": "Mai târziu cu {{step}}",
+        "resetOffset": "Resetează decalajul",
+        "romajiMode": "Înlocuiește japoneza cu romaji",
+        "downloadLrc": "Descarcă LRC",
+        "downloadTtml": "Descarcă TTML",
+        "downloadText": "Descarcă textul",
+        "romanization": "Romanizare",
+        "translate": "Tradu în engleză",
+        "nothingPlaying": "Nu se redă nimic",
+        "nothingPlayingHint": "Redă o piesă ca să-i vezi versurile."
+    },
+    "visualizer": {
+        "label": "Vizualizator",
+        "show": "Afișează vizualizatorul",
+        "preset": "Presetare",
+        "autoCycle": "Schimbă automat presetările",
+        "autoCycleOn": "Schimbarea automată a presetărilor e activată",
+        "autoCycleOff": "Schimbarea automată a presetărilor e dezactivată",
+        "warning": {
+            "title": "Avertisment de fotosensibilitate",
+            "description": "Vizualizatorul conține lumini intermitente și modele în mișcare rapidă care pot declanșa crize la persoanele cu epilepsie fotosensibilă. Se recomandă prudență.",
+            "confirm": "Continuă și nu mai afișa"
+        },
+        "presets": {
+            "lcd": "Pixeli LCD",
+            "particles": "Particule",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Presetarea anterioară",
+        "nextPreset": "Presetarea următoare"
+    },
+    "connect": {
+        "playingOn": "Se redă pe {{device}}",
+        "playingTrackOn": "{{track}} · Se redă pe {{device}}",
+        "connect": "Conectează-te la un dispozitiv",
+        "moved": "Redarea a fost mutată pe {{device}}",
+        "movedElsewhere": "Redarea a fost mutată pe alt dispozitiv",
+        "devices": "Dispozitive",
+        "hint": "Dezactivează opțiunea din Setări → Redare ca să redai piese diferite pe fiecare dispozitiv.",
+        "thisDevice": "{{name}} (acest dispozitiv)",
+        "playing": "Se redă",
+        "remoteProgress": "Progres la distanță",
+        "playHere": "Redă aici"
+    }
+}

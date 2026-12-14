@@ -1,0 +1,192 @@
+{
+    "moreOptions": "אפשרויות נוספות עבור {{name}}",
+    "similarArtists": "אמנים דומים",
+    "dmca": {
+        "title": "לא זמין",
+        "description": "התוכן הזה לא זמין בעקבות הודעת DMCA."
+    },
+    "mix": {
+        "title": "המיקס לא זמין",
+        "description": "מיקסים לא זמינים בקטלוג הנוכחי."
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "שיר",
+        "playTrack": "ניגון השיר",
+        "moreFromAlbum": "עוד מהאלבום",
+        "similar": "שירים דומים"
+    },
+    "trackInfo": {
+        "unreleased": "שיר גנוז",
+        "notes": "הערות",
+        "sourceUrl": "כתובת המקור",
+        "lossless": "ללא אובדן",
+        "yes": "כן",
+        "fields": {
+            "artist": "אמן",
+            "era": "תקופה",
+            "timeline": "ציר זמן",
+            "category": "קטגוריה",
+            "trackNumber": "מספר רצועה",
+            "duration": "משך",
+            "quality": "איכות",
+            "availableLength": "אורך זמין",
+            "album": "אלבום",
+            "releaseDate": "תאריך יציאה",
+            "discNumber": "מספר דיסק",
+            "version": "גרסה",
+            "explicit": "תוכן בוטה",
+            "isrc": "ISRC",
+            "label": "לייבל",
+            "copyright": "זכויות יוצרים",
+            "trackId": "מזהה שיר",
+            "albumId": "מזהה אלבום"
+        }
+    },
+    "album": {
+        "play": "ניגון האלבום",
+        "moreFrom": "עוד אלבומים של {{name}}",
+        "epsFrom": "EP וסינגלים של {{name}}",
+        "similar": "אלבומים דומים",
+        "disc": "דיסק {{number}}",
+        "discLabel": "{{title}}, דיסק {{number}}"
+    },
+    "artist": {
+        "radio": "רדיו",
+        "downloadDiscography": "הורדת הדיסקוגרפיה",
+        "noReleasesToDownload": "אין מה להוריד",
+        "readMore": "קריאה נוספת",
+        "biography": "ביוגרפיה",
+        "inLibrary_one": "בספרייה שלך ({{count}})",
+        "inLibrary_two": "בספרייה שלך ({{count}})",
+        "inLibrary_other": "בספרייה שלך ({{count}})",
+        "hide": "הסתרה",
+        "show": "הצגה",
+        "yourTracks": "השירים שלך של {{name}}",
+        "popular": "שירים פופולריים",
+        "popularBy": "שירים פופולריים של {{name}}",
+        "noReleases": "לא נמצאו אלבומים",
+        "epsAndSingles": "EP וסינגלים",
+        "compilations": "אוספים",
+        "unreleased": {
+            "loading": "בטעינה…",
+            "failed": "הטעינה נכשלה",
+            "none": "אין פרויקטים גנוזים",
+            "load": "טעינת פרויקטים גנוזים"
+        },
+        "socials": {
+            "label": "קישורים של {{name}}",
+            "website": "אתר",
+            "websites": "אתרים",
+            "moreLinks": "קישורים נוספים",
+            "moreLinksCount_one": "קישורים נוספים ({{count}})",
+            "moreLinksCount_two": "קישורים נוספים ({{count}})",
+            "moreLinksCount_other": "קישורים נוספים ({{count}})",
+            "groupLinks_one": "{{name}} (קישור אחד)",
+            "groupLinks_two": "{{name}} (שני קישורים)",
+            "groupLinks_other": "{{name}} ({{count}} קישורים)"
+        }
+    },
+    "podcasts": {
+        "browse": "עיון בפודקאסטים",
+        "search": "חיפוש פודקאסטים",
+        "resultsFor": "תוצאות עבור ״{{query}}״",
+        "trending": "פופולרי עכשיו",
+        "searchFailed": "חיפוש הפודקאסטים נכשל",
+        "trendingFailed": "טעינת הפודקאסטים הפופולריים נכשלה",
+        "noResults": "לא נמצאו פודקאסטים.",
+        "noTrending": "לא נמצאו פודקאסטים פופולריים.",
+        "unknown": "פודקאסט לא ידוע",
+        "episodes": "פרקים",
+        "episodeCount_one": "פרק אחד",
+        "episodeCount_two": "שני פרקים",
+        "episodeCount_other": "{{count}} פרקים",
+        "episodesFailed": "טעינת הפרקים נכשלה",
+        "noEpisodes": "אין עדיין פרקים.",
+        "playLatest": "ניגון הפרק האחרון"
+    },
+    "unreleased": {
+        "title": "מוזיקה גנוזה",
+        "song": "שיר גנוז",
+        "artist": "אמן עם חומרים גנוזים",
+        "project": "פרויקט גנוז",
+        "projectNoun": "פרויקט",
+        "projects": "פרויקטים",
+        "byArtist": "מאת <link>{{name}}</link>",
+        "fromProject": "מתוך <link>{{name}}</link>",
+        "backTo": "חזרה אל {{name}}",
+        "available_one": "אחד זמין",
+        "available_two": "שניים זמינים",
+        "available_other": "{{count}} זמינים",
+        "playProject": "ניגון הפרויקט",
+        "projectTracks": "השירים של {{name}}",
+        "noTracks": "אין שירים בפרויקט הזה.",
+        "moreFrom": "עוד חומרים גנוזים של {{name}}",
+        "noArtistMatches": "לא נמצאו אמנים שתואמים לחיפוש.",
+        "noData": "אין נתונים זמינים על מוזיקה גנוזה.",
+        "credit": "השירים הגנוזים והמידע עליהם מסופקים על ידי <link>ArtistGrid</link>. כדאי לשקול לתרום להם.",
+        "searchArtists": "חיפוש אמנים",
+        "loadFailed": "לא ניתן לטעון את המוזיקה הגנוזה",
+        "searchResults_one": "תוצאות חיפוש (שיר אחד)",
+        "searchResults_two": "תוצאות חיפוש (שני שירים)",
+        "searchResults_other": "תוצאות חיפוש ({{count}} שירים)",
+        "searchResultsLabel": "תוצאות חיפוש",
+        "noSongs": "לא נמצאו שירים.",
+        "projectCount_one": "פרויקט גנוז אחד",
+        "projectCount_two": "שני פרויקטים גנוזים",
+        "projectCount_other": "{{count}} פרויקטים גנוזים",
+        "shufflePlay": "ניגון בערבוב",
+        "searchSongs": "חיפוש בכל השירים הגנוזים"
+    },
+    "home": {
+        "welcome": {
+            "title": "ברוכים הבאים ל־Monochrome",
+            "description": "עדיין לא האזנת לשום דבר. כדי להתחיל, אפשר לחפש את השירים האהובים עליך!"
+        },
+        "tabs": {
+            "label": "מדורי דף הבית",
+            "explore": "חם וחדש",
+            "editorsPicks": "בחירת העורכים"
+        },
+        "noEditorsPicks": "אין כרגע בחירות של העורכים.",
+        "jumpBackIn": {
+            "title": "להמשיך מאיפה שהפסקת",
+            "empty": "אין עדיין פריטים אחרונים…",
+            "clearConfirm": "לנקות את הפעילות האחרונה?",
+            "clear": "ניקוי",
+            "clearLabel": "ניקוי הפעילות האחרונה"
+        },
+        "refresh": "רענון",
+        "recommendedSongs": "שירים מומלצים",
+        "noSongs": "לא נמצאו המלצות לשירים.",
+        "infiniteRadio": "רדיו אינסופי",
+        "recommendedAlbums": "אלבומים מומלצים",
+        "albumsEmpty": "ספרו לנו עוד על מה שאתם אוהבים כדי שנוכל להמליץ על אלבומים!",
+        "albumsFailed": "טעינת המלצות האלבומים נכשלה.",
+        "recommendedArtists": "אמנים מומלצים",
+        "artistsEmpty": "כדי לקבל המלצות על אמנים, כדאי להאזין לעוד מוזיקה.",
+        "artistsFailed": "טעינת המלצות האמנים נכשלה.",
+        "explore": {
+            "newAndNoteworthy": "חדש ומעניין",
+            "trendingTracks": "שירים פופולריים עכשיו",
+            "trendingAlbums": "אלבומים פופולריים עכשיו",
+            "genres": "ז׳אנרים",
+            "genreEmpty": "אין תוכן זמין לז׳אנר הזה.",
+            "empty": "אין תוכן זמין לגילוי."
+        }
+    },
+    "search": {
+        "documentTitle": "חיפוש: {{query}}",
+        "title": "תוצאות חיפוש עבור ״{{query}}״",
+        "tabsLabel": "סוגי תוצאות חיפוש",
+        "podcasts": "פודקאסטים",
+        "failed": "החיפוש נכשל",
+        "tracksMatching": "שירים שתואמים ל־{{query}}",
+        "empty": {
+            "tracks": "לא נמצאו שירים.",
+            "albums": "לא נמצאו אלבומים.",
+            "artists": "לא נמצאו אמנים.",
+            "podcasts": "לא נמצאו פודקאסטים."
+        }
+    }
+}

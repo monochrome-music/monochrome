@@ -7,7 +7,7 @@
     min-height: 0;
     padding: var(--space-4) var(--space-3) var(--space-3);
     overflow-y: auto;
-    border-right: 1px solid var(--color-border);
+    border-inline-end: 1px solid var(--color-border);
     background: var(--color-bg);
     transition: width var(--duration-normal) var(--ease-out);
 }
@@ -18,7 +18,7 @@
     justify-content: space-between;
     gap: calc(var(--space-1) * 1.5);
     min-height: var(--size-sm);
-    padding-left: var(--space-3);
+    padding-inline-start: var(--space-3);
 }
 
 .brand {
@@ -162,7 +162,7 @@
 
 .collapsed .top {
     flex-direction: column;
-    padding-left: 0;
+    padding-inline-start: 0;
 }
 
 .collapsed .brandName,
@@ -173,6 +173,14 @@
 
 .collapsed .collapse svg {
     transform: rotate(180deg);
+}
+
+[dir='rtl'] .collapse svg {
+    transform: scaleX(-1);
+}
+
+[dir='rtl'] .collapsed .collapse svg {
+    transform: none;
 }
 
 .collapsed .link {
@@ -190,7 +198,7 @@
         position: fixed;
         top: 0;
         bottom: 0;
-        left: 0;
+        inset-inline-start: 0;
         z-index: var(--z-sidebar);
         width: min(var(--sidebar-width), 85vw);
         padding: calc(var(--space-4) + env(safe-area-inset-top)) var(--space-3) var(--space-3);
@@ -202,7 +210,13 @@
             visibility 0s linear var(--duration-slow);
     }
 
-    .open {
+    [dir='rtl'] .sidebar,
+    [dir='rtl'] .collapsed {
+        transform: translateX(100%);
+    }
+
+    .open,
+    [dir='rtl'] .open {
         transform: none;
         visibility: visible;
         transition: transform var(--duration-slow) var(--ease-drawer);
@@ -210,7 +224,7 @@
 
     .collapsed .top {
         flex-direction: row;
-        padding-left: var(--space-3);
+        padding-inline-start: var(--space-3);
     }
 
     .collapsed .brandName,

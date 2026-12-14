@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n';
+import { formatNumber } from '@/i18n/format';
 import { bool, num } from '../storage/codecs';
 import { defineSetting, getSetting, setSetting } from '../storage/settings';
 
@@ -27,4 +29,10 @@ export const setLyricsOffset = (trackId: string, offsetMs: number): void =>
     setSetting(offsetSetting(trackId), offsetMs);
 
 export const formatLyricsOffset = (offsetMs: number): string =>
-    `${offsetMs >= 0 ? '+' : '-'}${(Math.abs(offsetMs) / 1000).toFixed(1)}s`;
+    i18n.t('engine.lyrics.offset', {
+        value: formatNumber(offsetMs / 1000, {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+            signDisplay: 'always',
+        }),
+    });

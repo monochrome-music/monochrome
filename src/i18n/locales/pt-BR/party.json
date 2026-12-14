@@ -1,0 +1,81 @@
+{
+    "guest": "Convidado",
+    "chat": {
+        "youtube": "Vídeo do YouTube",
+        "gif": "GIF",
+        "title": "Chat",
+        "empty": "Nenhuma mensagem ainda. Diga oi!",
+        "placeholder": "Mensagem",
+        "send": "Enviar",
+        "typingOne": "{{name}} está digitando…",
+        "typingTwo": "{{first}} e {{second}} estão digitando…",
+        "typingMany_one": "{{name}} e mais {{count}} pessoa estão digitando…",
+        "typingMany_other": "{{name}} e mais {{count}} pessoas estão digitando…",
+        "typingMany_many": "{{name}} e mais {{count}} pessoas estão digitando…"
+    },
+    "ended": {
+        "title": "Sessão encerrada",
+        "description": "O anfitrião encerrou a sessão em grupo."
+    },
+    "join": {
+        "title": "Entrar na sessão",
+        "confirm": "Você está prestes a entrar em uma sessão em grupo. Todos na sessão poderão ver seu perfil. Vamos ouvir juntos?",
+        "action": "Entrar",
+        "pickNickname": "Escolha um apelido",
+        "asGuest": "Entrar como convidado",
+        "pickNicknameDescription": "Você ainda não tem um perfil. Escolha um apelido para que as outras pessoas da sessão saibam quem você é.",
+        "guestDescription": "Digite um apelido para entrar na sessão!",
+        "nicknamePlaceholder": "Seu apelido",
+        "joining": "Entrando na sessão",
+        "failed": "Não foi possível entrar na sessão. Ela pode ter sido encerrada."
+    },
+    "members": {
+        "title": "Ouvintes",
+        "host": "Anfitrião",
+        "you": "Você"
+    },
+    "nowPlaying": {
+        "nothing": "Nada tocando",
+        "hostHint": "Coloque algo para tocar e comece a sessão",
+        "guestHint": "Aguardando o anfitrião tocar algo",
+        "playing": "Tocando agora",
+        "paused": "Pausado"
+    },
+    "hero": {
+        "badge": "Sessão em grupo",
+        "copyInvite": "Copiar convite",
+        "leave": "Sair",
+        "unknownHost": "Desconhecido",
+        "meta_one": "Organizada por {{host}} · {{count}} ouvindo",
+        "meta_other": "Organizada por {{host}} · {{count}} ouvindo",
+        "meta_many": "Organizada por {{host}} · {{count}} ouvindo",
+        "endConfirm": {
+            "title": "Encerrar sessão?",
+            "description": "Se você sair, a sessão será encerrada para todos. Tem certeza?",
+            "confirm": "Encerrar sessão"
+        }
+    },
+    "requests": {
+        "title": "Pedidos",
+        "empty": "Nenhum pedido ainda. Clique com o botão direito em uma música e escolha Pedir na sessão.",
+        "unknownTitle": "Título desconhecido",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Membro",
+        "queue": "Pôr na fila",
+        "added": "“{{title}}” adicionada à fila"
+    },
+    "landing": {
+        "title": "Sessões em grupo",
+        "lede": "Ouça música com seus amigos em tempo real. O anfitrião controla a música e todo mundo curte junto.",
+        "unavailableTitle": "Temporariamente indisponível",
+        "unavailable": "Não foi possível conectar as sessões em grupo ao servidor em tempo real. Tente novamente em instantes.",
+        "guestHint": "Dá para organizar como convidado. Entre para usar o nome e o avatar do seu perfil no chat.",
+        "signIn": "Entrar",
+        "alreadyIn": "Você já está em uma sessão em grupo.",
+        "return": "Voltar à sessão",
+        "namePlaceholder": "Nome da sessão",
+        "nameLabel": "Nome da sessão",
+        "create": "Criar sessão em grupo",
+        "createFailed": "Não foi possível criar a sessão"
+    }
+}

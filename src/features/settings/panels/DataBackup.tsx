@@ -1,3 +1,6 @@
+import { useTranslation } from 'react-i18next';
+import type { MessageKey } from '@/i18n/keys';
+import { i18n } from '@/i18n';
 import { exportLibrary, importLibrary } from '@/engine/storage/backup';
 import { SETTINGS } from '@/engine/storage/settings-schema';
 import { clearEntityCache } from '@/engine/api/entities';
@@ -27,12 +30,12 @@ const importLibraryFile = async () => {
     try {
         const data = await readJson();
         if (data === null) return;
-        if (!isRecord(data)) throw new Error('Not a library backup');
+        if (!isRecord(data)) throw new Error(i18n.t('settings.system.libraryBackup.invalid'));
         const changed = await importLibrary(data);
-        if (changed) toast.success('Library imported');
-        else toast('Nothing new to import');
+        if (changed) toast.success(i18n.t('settings.system.libraryBackup.imported'));
+        else toast(i18n.t('settings.system.libraryBackup.nothingNew'));
     } catch (error) {
-        toast.error(error instanceof Error ? error.message : 'Import failed');
+        toast.error(error instanceof Error ? error.message : i18n.t('settings.system.importFailed'));
     }
 };
 
@@ -51,32 +54,33 @@ const importSettingsFile = async () => {
     try {
         const data = await readJson();
         if (data === null) return;
-        if (!isRecord(data)) throw new Error('Not a settings backup');
+        if (!isRecord(data)) throw new Error(i18n.t('settings.system.settingsBackup.invalid'));
         for (const [key, value] of Object.entries(data)) {
             if (isSettingKey(key)) localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
         }
         window.location.reload();
     } catch (error) {
-        toast.error(error instanceof Error ? error.message : 'Import failed');
+        toast.error(error instanceof Error ? error.message : i18n.t('settings.system.importFailed'));
     }
 };
 
 interface BackupRowProps {
-    label: string;
-    description: string;
+    labelKey: MessageKey;
+    descriptionKey: MessageKey;
     onExport: () => unknown;
     onImport: () => unknown;
 }
 
-function BackupRow({ label, description, onExport, onImport }: BackupRowProps) {
+function BackupRow({ labelKey, descriptionKey, onExport, onImport }: BackupRowProps) {
+    const { t } = useTranslation();
     return (
-        <SettingRow label={label} description={description}>
+        <SettingRow label={t(labelKey)} description={t(descriptionKey)}>
             <div className={styles.row}>
                 <Button variant="secondary" size="sm" onClick={() => void onExport()}>
-                    Export
+                    {t('common.actions.export')}
                 </Button>
                 <Button variant="secondary" size="sm" onClick={() => void onImport()}>
-                    Import
+                    {t('common.actions.import')}
                 </Button>
             </div>
         </SettingRow>
@@ -85,8 +89,8 @@ function BackupRow({ label, description, onExport, onImport }: BackupRowProps) {
 
 export const LibraryBackupRow = () => (
     <BackupRow
-        label="Library Backup"
-        description="Export or import your library and history as JSON"
+        labelKey="settings.system.libraryBackup.label"
+        descriptionKey="settings.system.libraryBackup.description"
         onExport={exportLibraryFile}
         onImport={importLibraryFile}
     />
@@ -94,26 +98,27 @@ export const LibraryBackupRow = () => (
 
 export const SettingsBackupRow = () => (
     <BackupRow
-        label="Settings Backup"
-        description="Export or import all app settings as JSON"
+        labelKey="settings.system.settingsBackup.label"
+        descriptionKey="settings.system.settingsBackup.description"
         onExport={exportSettingsFile}
         onImport={importSettingsFile}
     />
 );
 
 export function ClearCacheRow() {
+    const { t } = useTranslation();
     return (
-        <SettingRow label="Cache" description="Stores API responses to reduce requests">
+        <SettingRow label={t('settings.system.cache.label')} description={t('settings.system.cache.description')}>
             <Button
                 variant="secondary"
                 size="sm"
                 onClick={() => {
                     clearEntityCache();
                     clearSearchCache();
-                    toast.success('Cache cleared');
+                    toast.success(t('settings.system.cache.cleared'));
                 }}
             >
-                Clear Cache
+                {t('settings.system.cache.clear')}
             </Button>
         </SettingRow>
     );

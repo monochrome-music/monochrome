@@ -1,8 +1,20 @@
 import { useSyncExternalStore } from 'react';
 import { audioGraph } from '@/engine/audio/graph';
 import { VISUALIZER_PRESETS, type VisualizerHandle, type VisualizerPresetKey } from '@/engine/visualizers';
+import { i18n } from '@/i18n';
+import type { MessageKey } from '@/i18n/keys';
 import { getSettingValue, setSettingValue } from '@/stores/settings';
 import { confirm, toast } from '@/ui';
+
+const PRESET_LABELS: Record<VisualizerPresetKey, MessageKey> = {
+    lcd: 'player.visualizer.presets.lcd',
+    particles: 'player.visualizer.presets.particles',
+    'unknown-pleasures': 'player.visualizer.presets.unknownPleasures',
+    butterchurn: 'player.visualizer.presets.butterchurn',
+    kawarp: 'player.visualizer.presets.kawarp',
+};
+
+export const visualizerPresetLabel = (key: VisualizerPresetKey): string => i18n.t(PRESET_LABELS[key]);
 
 let handle: VisualizerHandle | null = null;
 let pendingConsent: Promise<boolean> | null = null;
@@ -20,7 +32,7 @@ const stepPreset = (delta: number) => {
     const next = VISUALIZER_PRESETS.at((index + delta) % VISUALIZER_PRESETS.length);
     if (!next) return;
     selectVisualizerPreset(next.key);
-    toast(next.label);
+    toast(visualizerPresetLabel(next.key));
 };
 
 export const visualizerNext = (): void => {
@@ -38,15 +50,14 @@ export const selectButterchurnPreset = (name: string): void => handle?.selectBut
 export const toggleVisualizerCycle = (): void => {
     const enabled = !getSettingValue('butterchurnCycle');
     setSettingValue('butterchurnCycle', enabled);
-    toast(enabled ? 'Preset auto-cycle on' : 'Preset auto-cycle off');
+    toast(enabled ? i18n.t('player.visualizer.autoCycleOn') : i18n.t('player.visualizer.autoCycleOff'));
 };
 
 const askConsent = async (): Promise<boolean> => {
     const accepted = await confirm({
-        title: 'Photosensitivity warning',
-        description:
-            'The visualizer contains flashing lights and rapidly moving patterns that may trigger seizures for people with photosensitive epilepsy. Viewer discretion is advised.',
-        confirmLabel: "Proceed & don't show again",
+        title: i18n.t('player.visualizer.warning.title'),
+        description: i18n.t('player.visualizer.warning.description'),
+        confirmLabel: i18n.t('player.visualizer.warning.confirm'),
     });
     if (accepted) setSettingValue('epilepsyWarningDismissed', true);
     else setSettingValue('visualizer', false);

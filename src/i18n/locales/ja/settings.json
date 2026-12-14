@@ -1,0 +1,945 @@
+{
+    "tabs": {
+        "appearance": "外観",
+        "interface": "インターフェース",
+        "audio": "オーディオ",
+        "scrobbling": "Scrobble",
+        "downloads": "ダウンロード",
+        "system": "システム"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "テーマ",
+            "typography": "文字",
+            "effects": "エフェクト",
+            "fullscreenPlayer": "全画面プレーヤー",
+            "visualizer": "ビジュアライザー"
+        },
+        "theme": {
+            "label": "テーマ",
+            "keywords": "テーマ カラー 色 ダーク ライト 配色 カスタム color dark light palette custom",
+            "options": {
+                "system": "システム",
+                "monochrome": "ブラック",
+                "white": "ホワイト",
+                "dark": "ダーク",
+                "ocean": "オーシャン",
+                "purple": "パープル",
+                "forest": "フォレスト",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "カスタム"
+            },
+            "custom": {
+                "background": "背景",
+                "text": "テキスト",
+                "accent": "アクセント",
+                "surface": "サーフェス",
+                "border": "枠線"
+            }
+        },
+        "font": {
+            "label": "フォント",
+            "description": "プリセット、Google Fonts、URLから選ぶか、独自のフォントをアップロードできます",
+            "keywords": "フォント 書体 字体 グーグル アップロード typeface family google upload",
+            "sourceLabel": "フォントの取得元",
+            "google": {
+                "label": "Googleフォント",
+                "description": "フォント名またはfonts.google.comのリンク"
+            },
+            "preset": {
+                "label": "プリセット",
+                "description": "内蔵フォントから選択",
+                "ariaLabel": "フォントのプリセット"
+            },
+            "uploaded": {
+                "failed": "フォントをアップロードできませんでした",
+                "deleteConfirm": "{{name}}を削除しますか？",
+                "label": "アップロードしたフォント",
+                "description": "このデバイスに保存されたWOFF、WOFF2、TTF、OTFファイル",
+                "upload": "アップロード",
+                "delete": "{{name}}を削除"
+            },
+            "url": {
+                "label": "フォントのURL",
+                "description": ".woff、.woff2、.ttf、.otfファイルへのリンク",
+                "nameLabel": "フォント名",
+                "namePlaceholder": "名前（任意）"
+            },
+            "sources": {
+                "preset": "プリセット",
+                "google": "Google Fonts",
+                "url": "URL",
+                "upload": "アップロード"
+            },
+            "presets": {
+                "interDefault": "Inter（デフォルト）",
+                "systemUi": "システムUI",
+                "monospace": "等幅"
+            }
+        },
+        "fontSize": {
+            "label": "フォントサイズ",
+            "description": "基本のフォントサイズ（50～200%）"
+        },
+        "dynamicColor": {
+            "label": "ダイナミックカラー",
+            "description": "アクセントカラーを再生中のアルバムアートに合わせます"
+        },
+        "albumBackground": {
+            "label": "アルバムカバーの背景",
+            "description": "アルバムページの背景にぼかしたアルバムカバーを使用します"
+        },
+        "waveformSeekbar": {
+            "label": "波形シークバー",
+            "description": "プログレスバーに曲の波形を表示します（試験的機能）"
+        },
+        "disableBlur": {
+            "label": "ぼかし効果を無効化",
+            "description": "アプリ全体のぼかし効果をオフにします"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "カバークリック時の動作",
+            "description": "全画面表示でカバーをクリックしたときの動作",
+            "options": {
+                "exit": "全画面表示を終了",
+                "hideUi": "UIを非表示",
+                "pauseResume": "一時停止／再開",
+                "next": "次の曲",
+                "previous": "前の曲",
+                "nothing": "何もしない"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "正方形のアルバムカバー",
+            "description": "全画面表示でアルバムカバーの角を丸めません"
+        },
+        "cdAlbumCover": {
+            "label": "CD風アルバムカバー",
+            "description": "全画面表示でアルバムカバーをCDのように回転させます"
+        },
+        "visualizer": {
+            "label": "全画面ビジュアライザー",
+            "description": "全画面表示でビジュアライザーを表示します"
+        },
+        "visualizerPreset": {
+            "label": "ビジュアライザーのスタイル",
+            "description": "表示スタイル",
+            "options": {
+                "lcd": "LCDピクセル",
+                "particles": "パーティクル"
+            }
+        },
+        "visualizerMode": {
+            "label": "ビジュアライザーのモード",
+            "description": "全画面表示でのビジュアライザーの描画方法",
+            "options": {
+                "solid": "単色の背景",
+                "blended": "カバーアートに合成"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "スマート強度",
+            "description": "曲のエネルギーに合わせて強度を調整します"
+        },
+        "visualizerSensitivity": {
+            "label": "ビジュアライザーの感度",
+            "description": "ビジュアライザーのエフェクトの強さ。"
+        },
+        "visualizerDimAmount": {
+            "label": "ビジュアライザーの明るさ",
+            "description": "ビジュアライザーが明るすぎる場合は下げてください"
+        },
+        "butterchurnCycle": {
+            "label": "プリセットを切り替え",
+            "description": "プリセットを自動で切り替えます"
+        },
+        "butterchurnPreset": {
+            "label": "Butterchurnのプリセット",
+            "description": "特定のプリセットを選択",
+            "loading": "読み込み中…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "切り替え間隔",
+            "description": "プリセットを切り替えるまでの秒数"
+        },
+        "butterchurnRandomize": {
+            "label": "プリセットをランダム化",
+            "description": "次のプリセットをランダムに選びます"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "言語",
+            "homePage": "ホームページ",
+            "cardsTracks": "カードと曲",
+            "nowPlaying": "再生中",
+            "navigation": "ナビゲーション",
+            "sidebar": "サイドバー",
+            "notifications": "通知"
+        },
+        "homeRecommendedSongs": {
+            "label": "おすすめの曲を表示",
+            "description": "ホームページにおすすめの曲を表示します"
+        },
+        "homeRecommendedAlbums": {
+            "label": "おすすめのアルバムを表示",
+            "description": "ホームページにおすすめのアルバムを表示します"
+        },
+        "homeRecommendedArtists": {
+            "label": "おすすめのアーティストを表示",
+            "description": "ホームページにおすすめのアーティストを表示します"
+        },
+        "homeJumpBackIn": {
+            "label": "「もう一度聴く」を表示",
+            "description": "最近のアルバム、プレイリスト、ミックスを表示します"
+        },
+        "homeEditorsPicks": {
+            "label": "「編集部のおすすめ」を表示",
+            "description": "厳選されたアルバムを表示します"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "「編集部のおすすめ」をシャッフル",
+            "description": "読み込むたびに順序をランダムにします"
+        },
+        "editorsPicksSource": {
+            "label": "「編集部のおすすめ」のソース",
+            "description": "表示する「編集部のおすすめ」リスト",
+            "current": "最新"
+        },
+        "compactArtistCards": {
+            "label": "アーティストをコンパクト表示",
+            "description": "アーティストカードを横長のコンパクトなレイアウトで表示します"
+        },
+        "compactAlbumCards": {
+            "label": "アルバムをコンパクト表示",
+            "description": "アルバムカードを横長のコンパクトなレイアウトで表示します"
+        },
+        "showQualityBadges": {
+            "label": "音質バッジを表示",
+            "description": "再生中のフォーマットを表示します（例：FLAC 16/44.1）"
+        },
+        "useAlbumReleaseYear": {
+            "label": "アルバムのリリース年",
+            "description": "曲の日付の代わりにアルバムのオリジナルのリリース年を表示します"
+        },
+        "likeAlbumTracks": {
+            "label": "アルバムの曲をお気に入りに追加",
+            "description": "アルバムをお気に入りに追加すると、すべての曲を「お気に入りの曲」に追加します"
+        },
+        "nowPlayingMode": {
+            "label": "アルバムアートクリック時の動作",
+            "description": "プレーヤーのアルバムアートをクリックしたときに開くもの",
+            "options": {
+                "album": "アルバムへ移動",
+                "cover": "全画面モード",
+                "lyrics": "歌詞パネル"
+            }
+        },
+        "romaji": {
+            "label": "ローマ字歌詞",
+            "description": "日本語の歌詞をローマ字で表示します"
+        },
+        "closeModalsOnNavigation": {
+            "label": "ページ移動時にパネルを閉じる",
+            "description": "ページを切り替えるときに、モーダル、歌詞、キューを閉じます"
+        },
+        "interceptBackToCloseModals": {
+            "label": "「戻る」で先にパネルを閉じる",
+            "description": "「戻る」を押すと、ページ移動の前に開いているパネルを閉じます"
+        },
+        "sidebarItems": {
+            "label": "サイドバーの項目",
+            "description": "サイドバーに表示するリンクを選び、ドラッグで並べ替えます",
+            "keywords": "ホーム ライブラリ 最近 未発表 寄付 設定 概要 パーティー 並べ替え 順序 home library recent unreleased donate settings about discord parties github order",
+            "items": {
+                "recent": "最近再生",
+                "unreleased": "未発表曲",
+                "donate": "寄付",
+                "about": "概要",
+                "parties": "パーティー"
+            },
+            "show": "サイドバーに{{label}}を表示",
+            "move": "{{label}}を移動（Alt＋矢印キー）"
+        },
+        "donationPrompts": {
+            "label": "寄付のお知らせ",
+            "description": "ときどきMonochromeへの支援をお願いします"
+        },
+        "language": {
+            "keywords": "言語 ロケール 翻訳 日本語 language locale translation"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "再生",
+            "volume": "音量",
+            "spatialAudio": "空間オーディオ",
+            "equalizer": "イコライザー"
+        },
+        "deviceSync": {
+            "label": "デバイス間で同期",
+            "description": "ログイン中のデバイス間で再生を同期し、音楽を再生するデバイスを切り替えます。オフにすると、デバイスごとに別の曲を再生できます。",
+            "keywords": "接続 デバイス リモート 転送 同期 connect devices remote transfer"
+        },
+        "deviceName": {
+            "label": "デバイス名",
+            "description": "他のデバイスに表示されるこのデバイスの名前",
+            "keywords": "接続 デバイス 名前 connect devices"
+        },
+        "streamingQuality": {
+            "label": "ストリーミング音質",
+            "description": "ストリーミング再生のデフォルト音質",
+            "keywords": "音質 品質 ロスレス 高音質 低音質 lossless high low"
+        },
+        "crossfade": {
+            "label": "クロスフェード",
+            "description": "曲の終わりと次の曲の始まりを重ねます"
+        },
+        "crossfadeDuration": {
+            "label": "クロスフェードの長さ",
+            "description": "曲を重ねる時間"
+        },
+        "silenceRemoval": {
+            "label": "無音部分を除去",
+            "description": "曲の最初と最後の無音部分をスキップします"
+        },
+        "playbackSpeed": {
+            "label": "再生速度",
+            "description": "再生速度（0.01x～100x）",
+            "valueLabel": "再生速度の値",
+            "reset": "再生速度をリセット"
+        },
+        "preservePitch": {
+            "label": "ピッチを維持",
+            "description": "速度を変えても元のピッチを保ちます"
+        },
+        "replayGainMode": {
+            "label": "ReplayGainモード",
+            "description": "曲間の音量を均一にします",
+            "options": {
+                "off": "オフ",
+                "track": "曲",
+                "album": "アルバム"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "ReplayGainプリアンプ",
+            "description": "追加のゲイン（dB）"
+        },
+        "exponentialVolume": {
+            "label": "指数カーブ音量",
+            "description": "小音量時により細かく調整できます"
+        },
+        "monoAudio": {
+            "label": "モノラルオーディオ",
+            "description": "左右のチャンネルを1つにまとめます"
+        },
+        "binaural": {
+            "label": "バイノーラル／空間DSP",
+            "description": "3DオーディオのHRTFレンダリング、ステレオのクロスフィード",
+            "keywords": "クロスフィード ステレオ 幅 ヘッドホン 立体音響 空間 crossfeed hrtf stereo width headphones",
+            "hrtfPresets": {
+                "intimate": "近接",
+                "studio": "スタジオ",
+                "wide": "ワイド"
+            },
+            "crossfeedLevels": {
+                "low": "弱",
+                "medium": "中",
+                "high": "強"
+            },
+            "status": {
+                "idle": "再生開始時に有効になります",
+                "multichannel_other": "マルチチャンネルHRTF（{{count}}チャンネル）",
+                "stereo": "ステレオ：クロスフィードと幅"
+            },
+            "hrtfOption": "{{name}}（{{angle}}）",
+            "crossfeed": {
+                "label": "クロスフィード",
+                "description": "ヘッドホンでスピーカーのような聴こえ方を再現します"
+            },
+            "crossfeedLevel": "クロスフィードの強さ",
+            "hrtfPreset": {
+                "label": "HRTFプリセット",
+                "description": "マルチチャンネルレンダリング用の仮想スピーカーの角度"
+            },
+            "stereoWidth": {
+                "label": "ステレオの幅",
+                "description": "空間の広がりを調整します（0＝モノラル、1＝標準、2＝ワイド）"
+            },
+            "widthAmount": "幅の値"
+        },
+        "eqStudio": {
+            "label": "EQスタジオ",
+            "description": "グラフィック、パラメトリック、AutoEQ",
+            "keywords": "イコライザー EQ プリセット バンド プリアンプ ヘッドホン イヤホン パラメトリック 音質調整 equalizer preset band preamp headphone autoeq parametric legacy"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "Scrobble"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "Scrobbleのしきい値",
+            "description": "再生としてカウントされるまでに曲を再生する割合"
+        },
+        "lastfmPassword": {
+            "label": "Last.fmパスワードでログイン",
+            "title": "パスワードでログイン",
+            "hint": "認証が完了しませんでした。代わりにLast.fmに直接ログインしてください。",
+            "usernameLabel": "Last.fmのユーザー名",
+            "username": "ユーザー名",
+            "passwordLabel": "Last.fmのパスワード",
+            "password": "パスワード",
+            "signIn": "ログイン"
+        },
+        "lastfmCredentials": {
+            "label": "カスタムAPI認証情報",
+            "description": "独自のLast.fm APIキーとシークレットを使用します",
+            "hint": "認証情報を保存またはクリアすると、Last.fmからログアウトされます。",
+            "apiKeyLabel": "Last.fm APIキー",
+            "apiKey": "APIキー",
+            "apiSecretLabel": "Last.fm APIシークレット",
+            "apiSecret": "APIシークレット",
+            "saved": "Last.fmの認証情報を保存しました",
+            "clear": "クリア"
+        },
+        "listenbrainz": {
+            "description": "再生履歴をListenBrainzに送信します"
+        },
+        "listenbrainzToken": {
+            "label": "ユーザートークン",
+            "description": "ListenBrainzのプロフィール設定で確認できます",
+            "placeholder": "トークン"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "カスタムAPI URL",
+            "description": "セルフホストのインスタンス用。listenbrainz.orgを使う場合は空欄にしてください"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "お気に入り追加時にLove",
+            "description": "ここで曲をお気に入りに追加すると、ListenBrainzでもLoveします"
+        },
+        "maloja": {
+            "description": "セルフホストのMalojaサーバーにScrobbleを送信します"
+        },
+        "malojaToken": {
+            "label": "APIキー",
+            "placeholder": "APIキー"
+        },
+        "malojaCustomUrl": {
+            "label": "サーバーURL"
+        },
+        "connect": {
+            "keywords": "接続 連携 解除 お気に入り Scrobble スクロブル アカウント connect disconnect love like scrobble account",
+            "connected": "接続済み",
+            "connectedAs": "{{username}}として接続中",
+            "opening": "認証画面を開いています…",
+            "waiting": "認証を待っています…",
+            "description": "聴いた曲を{{service}}にScrobbleします",
+            "disconnect": "接続解除",
+            "connect": "接続",
+            "enable": {
+                "label": "Scrobbleを有効化",
+                "description": "再生履歴を{{service}}に送信します"
+            },
+            "loveOnLike": {
+                "label": "お気に入り追加時にLove",
+                "description": "ここで曲をお気に入りに追加すると、{{service}}でもLoveします"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "音質",
+            "bulkDownloads": "一括ダウンロード",
+            "fileNaming": "ファイル名",
+            "metadataExtras": "メタデータと追加ファイル",
+            "playlistFiles": "プレイリストファイル"
+        },
+        "downloadQuality": {
+            "label": "ダウンロード音質",
+            "description": "曲をダウンロードするときの音質",
+            "keywords": "音質 形式 フォーマット mp3 ogg opus aac flac format"
+        },
+        "losslessContainer": {
+            "label": "ロスレスのコンテナ",
+            "description": "ロスレスでダウンロードするときのコンテナ形式",
+            "keywords": "コンテナ 形式 flac alac apple",
+            "options": {
+                "nochange": "変更しない"
+            }
+        },
+        "coverArtSize": {
+            "label": "カバーアートのサイズ",
+            "description": "ダウンロード・埋め込みするカバーアートのサイズ"
+        },
+        "bulkMethod": {
+            "label": "一括ダウンロードの方法",
+            "description": "複数の曲を保存する方法",
+            "keywords": "ZIP 圧縮 フォルダ ローカル 個別 zip folder local individual",
+            "options": {
+                "zip": "ZIPアーカイブ",
+                "folder": "フォルダを選択",
+                "local": "ローカルメディアフォルダ",
+                "individual": "個別のファイル"
+            }
+        },
+        "rememberFolder": {
+            "label": "最後のフォルダを記憶",
+            "description": "保存したフォルダをリセット",
+            "toggleDescription": "「フォルダを選択」で最後に選んだフォルダを再利用します",
+            "reset": {
+                "label": "保存したフォルダをリセット",
+                "description": "記憶したフォルダを消去します",
+                "done": "保存したフォルダを消去しました",
+                "action": "リセット"
+            }
+        },
+        "singlesToFolder": {
+            "label": "単曲ダウンロードをフォルダに保存",
+            "description": "単曲をブラウザではなくフォルダに保存します"
+        },
+        "forceZipBlob": {
+            "label": "ZIPをBlobとして強制作成",
+            "description": "ZIPをメモリ上で作成します",
+            "toggleDescription": "ZIPをメモリ上で作成します。ストリーミングが失敗する場合に使用してください"
+        },
+        "filenameTemplate": {
+            "label": "ファイル名のテンプレート",
+            "keywords": "トークン トラック番号 アーティスト タイトル ファイル名 tokens track number artist title",
+            "tokens": "トークン：{discNumber}、{trackNumber}、{artist}、{title}、{album}"
+        },
+        "folderTemplate": {
+            "label": "フォルダのテンプレート",
+            "keywords": "トークン アルバム アーティスト 年 フォルダ tokens album artist year",
+            "tokens": "トークン：{albumTitle}、{albumArtist}、{year}。/でサブフォルダを作成します"
+        },
+        "playlistSeparateDiscs": {
+            "label": "ディスクを分ける",
+            "description": "複数ディスクの作品をディスクごとのフォルダに分けます"
+        },
+        "writeArtistsSeparately": {
+            "label": "アーティストを個別に書き込む",
+            "description": "各アーティストを個別のタグとして書き込みます",
+            "toggleDescription": "各アーティストを個別のタグとして書き込みます（プレーヤーの対応が必要）"
+        },
+        "lyricsWithDownloads": {
+            "label": "歌詞をダウンロード",
+            "description": ".lrcファイルを含めます"
+        },
+        "playlistIncludeCover": {
+            "label": "カバーファイルを含める",
+            "description": "cover.jpgを含めます"
+        },
+        "playlistGenerateM3u": {
+            "label": "M3Uを生成",
+            "description": "M3Uプレイリストを含めます"
+        },
+        "playlistGenerateM3u8": {
+            "label": "M3U8を生成",
+            "description": "拡張M3U8プレイリストを含めます"
+        },
+        "playlistGenerateCue": {
+            "label": "CUEを生成",
+            "description": "アルバムのCUEシートを含めます"
+        },
+        "playlistGenerateNfo": {
+            "label": "NFOを生成",
+            "description": "NFO情報ファイルを含めます"
+        },
+        "playlistGenerateJson": {
+            "label": "JSONを生成",
+            "description": "JSONメタデータファイルを含めます"
+        },
+        "playlistRelativePaths": {
+            "label": "相対パス",
+            "description": "プレイリストファイルで相対パスを使用します"
+        },
+        "playlistFiles": {
+            "keywords": "ZIP アーカイブ プレイリスト zip archive playlist"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "アカウント",
+            "general": "一般",
+            "data": "データ",
+            "debug": "デバッグ",
+            "dangerZone": "危険な操作",
+            "about": "概要"
+        },
+        "account": {
+            "label": "アカウント",
+            "description": "ログインしてライブラリを同期",
+            "keywords": "ログイン ログアウト サインイン 同期 クラウド sign in out sync cloud discord google github",
+            "signedOut": "ログインすると、ライブラリ、プレイリスト、履歴を同期できます",
+            "signIn": "ログイン",
+            "syncError": "同期エラー：{{error}}",
+            "signedIn": "ログイン中",
+            "manage": "管理",
+            "signOut": "ログアウト"
+        },
+        "shortcuts": {
+            "label": "キーボードショートカット",
+            "description": "キーボードショートカットの表示とカスタマイズ",
+            "keywords": "キー ホットキー ショートカット 割り当て keys hotkeys bindings",
+            "actions": {
+                "playPause": "再生／一時停止",
+                "seekForward": "10秒早送り",
+                "seekBackward": "10秒巻き戻し",
+                "nextTrack": "次の曲",
+                "previousTrack": "前の曲",
+                "volumeUp": "音量を上げる",
+                "volumeDown": "音量を下げる",
+                "mute": "ミュート／ミュート解除",
+                "shuffle": "シャッフルを切り替え",
+                "repeat": "リピートを切り替え",
+                "queue": "キューを開く",
+                "lyrics": "歌詞の表示を切り替え",
+                "search": "検索欄にフォーカス",
+                "escape": "モーダルを閉じる",
+                "visualizerNext": "次のビジュアライザープリセット",
+                "visualizerPrev": "前のビジュアライザープリセット",
+                "visualizerCycle": "ビジュアライザーの自動切り替えをオン／オフ",
+                "multiSelectToggle": "曲の選択を切り替え（個別）",
+                "multiSelectRange": "曲を範囲選択"
+            },
+            "change": "{{action}}のショートカットを変更",
+            "pressKeys": "キーを入力…",
+            "resetOne": "{{action}}をリセット",
+            "help": "ショートカットをクリックしてから、新しいキーの組み合わせを押してください。Escでキャンセルします。",
+            "resetAll": "すべてリセット",
+            "customize": "カスタマイズ"
+        },
+        "pwaAutoUpdate": {
+            "label": "アプリの自動アップデート",
+            "description": "新しいバージョンを自動的にインストールします"
+        },
+        "analytics": {
+            "label": "アナリティクス",
+            "description": "匿名の使用状況データを送信して、アプリの改善に協力します"
+        },
+        "libraryBackup": {
+            "label": "ライブラリのバックアップ",
+            "description": "ライブラリと履歴をJSONでエクスポート・インポートします",
+            "keywords": "エクスポート インポート バックアップ 復元 export import",
+            "invalid": "ライブラリのバックアップではありません",
+            "imported": "ライブラリをインポートしました",
+            "nothingNew": "インポートする新しい項目はありません"
+        },
+        "settingsBackup": {
+            "label": "設定のバックアップ",
+            "description": "すべてのアプリ設定をJSONでエクスポート・インポートします",
+            "keywords": "エクスポート インポート バックアップ 復元 export import",
+            "invalid": "設定のバックアップではありません"
+        },
+        "cache": {
+            "label": "キャッシュ",
+            "description": "APIの応答を保存してリクエストを減らします",
+            "keywords": "キャッシュ 消去 クリア 削除 clear cache",
+            "cleared": "キャッシュを消去しました",
+            "clear": "キャッシュを消去"
+        },
+        "blockedContent": {
+            "label": "ブロックしたコンテンツ",
+            "description": "おすすめに表示しないアーティスト、アルバム、曲",
+            "keywords": "ブロック 解除 非表示 隠す block unblock hide",
+            "unknownArtist": "アーティスト {{id}}",
+            "alwaysHidden": "常に非表示",
+            "unblock": "{{name}}のブロックを解除",
+            "clearConfirm": {
+                "title": "すべてのブロックを解除しますか？",
+                "description": "ブロックしたすべてのアーティスト、アルバム、曲が再び表示されるようになります。",
+                "confirm": "すべて解除"
+            },
+            "summary_other": "おすすめに表示しないアーティスト、アルバム、曲（{{count}}）",
+            "manage": "管理",
+            "clearAll": "すべて解除",
+            "artists_other": "アーティスト（{{count}}）",
+            "albums_other": "アルバム（{{count}}）",
+            "tracks_other": "曲（{{count}}）"
+        },
+        "sourceLock": {
+            "label": "ソースを固定",
+            "description": "1つのソースのみを試し、そのソースに曲がない場合は再生に失敗します",
+            "options": {
+                "auto": "自動"
+            }
+        },
+        "devMode": {
+            "label": "開発者モード",
+            "description": "すべてのAPIリクエストをローカルのカタログAPIサーバー経由で送信します"
+        },
+        "devModeUrl": {
+            "label": "開発者モードのAPI URL",
+            "description": "ローカルのカタログAPIのURL"
+        },
+        "resetLocalData": {
+            "label": "ローカルデータをリセット",
+            "description": "すべてのローカルストレージとキャッシュを消去します",
+            "keywords": "消去 削除 初期化 リセット clear delete wipe",
+            "confirm": {
+                "title": "ローカルデータをリセットしますか？",
+                "description": "このデバイス上のローカルライブラリ、設定、キャッシュを消去します。クラウド同期のデータは保持されます。",
+                "descriptionOffline": "このデバイス上のローカルライブラリ、設定、キャッシュ、オフライン用ダウンロードを消去します。クラウド同期のデータは保持されます。",
+                "confirm": "リセット"
+            },
+            "rowDescription": "すべてのローカルストレージとキャッシュを消去します（クラウド同期のデータは保持されます）",
+            "action": "リセット"
+        },
+        "clearCloudData": {
+            "label": "クラウドデータを消去",
+            "description": "クラウド上のすべてのデータを削除します",
+            "keywords": "削除 アカウント 同期 クラウド delete account sync",
+            "confirm": {
+                "title": "クラウドデータを削除しますか？",
+                "description": "アカウントに同期されたすべてのデータを削除します。この操作は元に戻せません。"
+            },
+            "done": "クラウドデータを削除しました",
+            "failed": "クラウドデータを削除できませんでした",
+            "rowDescription": "クラウド上のすべてのデータを削除します。元に戻すことはできません",
+            "action": "消去"
+        },
+        "about": {
+            "label": "Monochromeについて",
+            "description": "バージョンとソースコード",
+            "keywords": "バージョン ソースコード version github",
+            "version": "バージョン{{version}}",
+            "source": "ソース"
+        },
+        "importFailed": "インポートに失敗しました"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "ロスレス",
+        "high": "高音質",
+        "low": "低音質"
+    },
+    "page": {
+        "search": "設定を検索",
+        "sections": "設定のセクション",
+        "noResults": "設定が見つかりません",
+        "noResultsDescription": "「{{query}}」に一致する設定はありません。"
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "{{label}}をリセット",
+    "eq": {
+        "studioDescription": "グラフィック、パラメトリック、AutoEQ、スピーカーのルーム補正",
+        "modeLabel": "イコライザーのモード",
+        "modes": {
+            "legacy": "従来型EQ",
+            "parametric": "パラメトリックEQ",
+            "autoeq": "AutoEQ",
+            "speaker": "スピーカーEQ"
+        },
+        "howTo": {
+            "label": "使い方",
+            "legacy": {
+                "title": "従来型EQ - グラフィックイコライザー",
+                "step1": "上部でバンド数（3～32）と周波数範囲（最小／最大Hz）を設定して、イコライザーのレイアウトをカスタマイズします。",
+                "step2": "スライダーをドラッグして、各周波数バンドをブースト（増幅）またはカット（減衰）します。バンドは範囲内に対数スケールで配置されます。",
+                "step3": "出発点としてプリセット（低音ブースト、ロック、ボーカルなど）を選びます。プリセットはバンド数に合わせて自動調整されます。",
+                "step4": "プリアンプのスライダーで全体のレベルを上げ下げします。大きくブーストして音が歪む場合は下げてください。",
+                "step5": "独自のカスタムプリセットに名前を付けて保存すると、後で呼び出せます。",
+                "step6": "「エクスポート」はEQをEqualizerAPOのテキスト形式で保存します。「APOをエクスポート」は、Equalizer APOのconfig.txtにそのまま貼り付けられるGraphicEQの設定行を保存します。",
+                "step7": "「インポート」はEqualizerAPOのテキストファイルや、周波数／ゲインのシンプルなCSVファイルからEQ設定を読み込みます。各ポイントは現在のバンドに自動的に割り当てられます。",
+                "step8": "「リセット」をクリックすると、すべてのバンドが0 dBのフラットに戻ります。",
+                "tip1": "ヒント：他の帯域をブーストするより、問題のある周波数をカットしましょう。よりクリーンな音になり、クリッピングも防げます。"
+            },
+            "autoeq": {
+                "title": "AutoEQ - ヘッドホン補正",
+                "step1": "データベースを検索して、お使いのヘッドホンを選択します。",
+                "step2": "ターゲットカーブを選びます。最も一般的なのはHarmanです。",
+                "step3": "フィルターのバンド数を調整します（多いほど細かく補正されます。10が標準的な値です）。",
+                "step4": "「AutoEQを実行」をクリックすると、アルゴリズムがヘッドホンの特性をターゲットに近づけるパラメトリックフィルターを生成します。",
+                "step5": "グラフ上の補正後のカーブが、予測される結果を示します。",
+                "step6": "プロファイルを保存すると、ヘッドホンをすぐに切り替えられます。",
+                "tip1": "ヒント：「自動プリアンプ」を使うと、EQのプラスのゲインによるクリッピングを防げます。"
+            },
+            "parametric": {
+                "title": "パラメトリックEQ - 手動調整",
+                "step1": "各バンドはピーキング、ローシェルフ、ハイシェルフのフィルタータイプに対応し、周波数、ゲイン、Q（帯域幅）を設定できます。",
+                "step2": "各バンドをステレオ、ミッド、サイドのいずれかに設定して、ステレオイメージのどの部分に作用させるかを選びます。",
+                "step3": "「バンドを追加」と削除ボタンでフィルターの数を変更します。",
+                "step4": "他のアプリで使えるよう、EqualizerAPO形式で設定をインポート／エクスポートできます。",
+                "tip1": "ヒント：Qを下げるとカーブが広がり、Qを上げるとピンポイントで狭くカットできます。",
+                "tip2": "ミッド／サイドのヒント：バンドをミッドに設定すると、中央の音像（ボーカル、ベース、キック）だけをEQできます。サイドに設定すると、ステレオの広がり（リバーブ、アンビエンス、左右に振られた楽器）だけをEQできます。サイドの200 Hz以下の低域をカットするとタイトでモノラル互換の低音になり、ミッドの2～5 kHz付近のプレゼンスをブーストすると、サイドに触れずにボーカルを前に出せます。"
+            },
+            "speaker": {
+                "title": "スピーカーEQ - ルーム補正",
+                "step1": "スピーカー構成（2.0、5.1、7.1）を選択します。",
+                "step2": "チャンネルタブ（前方L、前方Rなど）をクリックして、スピーカーを1台ずつ調整します。",
+                "step3": "測定：マイクボタンをクリックすると、ピンクノイズが5秒間再生され、マイクが部屋の特性を収録します。REWなどの測定ファイルをインポートすることもできます。",
+                "step4": "ターゲットを選びます。スピーカーにはHarman In-Roomがおすすめです。",
+                "step5": "低音リミット（これより下はEQしない）とルームリミット（これより上はEQしない）を設定します。グラフ上の線が有効な範囲を示します。",
+                "step6": "「AutoEQ」をクリックして、そのチャンネルの補正フィルターを生成します。",
+                "step7": "下のバンドリストでフィルターを微調整します。",
+                "step8": "各チャンネルで繰り返し、すべてのチャンネルを含むJSONをエクスポートします。",
+                "tip1": "ヒント：マイクはリスニングポジションに置いてください。最良の結果を得るには、スピーカーを1台ずつ測定してください。"
+            }
+        },
+        "target": "ターゲット",
+        "minHz": "最小Hz",
+        "maxHz": "最大Hz",
+        "preamp": "プリアンプ",
+        "autoeq": {
+            "loadFailed": "測定データを読み込めませんでした",
+            "noCorrection": "このターゲットでは補正は不要です",
+            "applied_other": "{{count}}個のフィルターを適用しました",
+            "selected": "選択中：{{name}}",
+            "filterBands": "フィルターバンド数",
+            "sampleRate": "サンプルレート",
+            "run": "AutoEQを実行",
+            "autoPreamp": "自動プリアンプ",
+            "runToSave": "プロファイルを保存するにはAutoEQを実行してください",
+            "profileMeta_other": "{{target}} · {{count}}バンド"
+        },
+        "profiles": {
+            "applied": "{{name}}を適用しました",
+            "saved": "プロファイルを保存しました",
+            "name": "プロファイル名",
+            "list": "保存したプロファイル",
+            "apply": "{{name}}を適用",
+            "load": "{{name}}を読み込む",
+            "delete": "{{name}}を削除",
+            "save": "プロファイルを保存",
+            "loaded": "「{{name}}」を読み込みました",
+            "unnamed": "名称未設定"
+        },
+        "graphic": {
+            "bands": "バンド数",
+            "importFailed": "このEQファイルを読み込めませんでした",
+            "imported": "EQをインポートしました",
+            "exportApo": "APOをエクスポート"
+        },
+        "headphones": {
+            "types": {
+                "all": "すべてのタイプ",
+                "overEar": "オーバーイヤー",
+                "inEar": "インイヤー"
+            },
+            "search": "ヘッドホンを検索",
+            "loadingDatabase": "ヘッドホンのデータベースを読み込み中…",
+            "searchCount_other": "{{count}}機種のヘッドホンを検索",
+            "type": "ヘッドホンのタイプ",
+            "label": "ヘッドホン",
+            "loading": "読み込み中",
+            "noResults": "「{{query}}」に一致するヘッドホンはありません。"
+        },
+        "parametric": {
+            "types": {
+                "peaking": "ピーク",
+                "lowShelf": "ローシェルフ",
+                "highShelf": "ハイシェルフ"
+            },
+            "channels": {
+                "stereo": "ステレオ",
+                "mid": "ミッド",
+                "side": "サイド"
+            },
+            "bandType": "バンド{{band}}のタイプ",
+            "bandFrequency": "バンド{{band}}の周波数（Hz）",
+            "bandGain": "バンド{{band}}のゲイン",
+            "bandQ": "バンド{{band}}のQ",
+            "bandChannel": "バンド{{band}}のチャンネル",
+            "removeBand": "バンド{{band}}を削除",
+            "addBand": "バンドを追加"
+        },
+        "presets": {
+            "custom": "カスタム",
+            "customItem": "★ {{name}}",
+            "nameRequired": "プリセット名を入力してください",
+            "saved": "プリセットを保存しました",
+            "label": "プリセット",
+            "delete": "プリセットを削除",
+            "newName": "新しいプリセット名",
+            "name": "プリセット名",
+            "flat": "フラット",
+            "bassBoost": "低音ブースト",
+            "bassReducer": "低音カット",
+            "trebleBoost": "高音ブースト",
+            "trebleReducer": "高音カット",
+            "vocalBoost": "ボーカルブースト",
+            "loudness": "ラウドネス",
+            "rock": "ロック",
+            "pop": "ポップ",
+            "classical": "クラシック",
+            "jazz": "ジャズ",
+            "electronic": "エレクトロニック",
+            "hipHop": "ヒップホップ",
+            "rAndB": "R&B",
+            "acoustic": "アコースティック",
+            "podcast": "ポッドキャスト／音声"
+        },
+        "graph": {
+            "label": "周波数特性",
+            "original": "補正前",
+            "corrected": "補正後"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "前方L",
+                "fr": "前方R",
+                "c": "センター",
+                "lfe": "サブ",
+                "sl": "サラウンドL",
+                "sr": "サラウンドR",
+                "sbl": "後方L",
+                "sbr": "後方R"
+            },
+            "micDenied": "マイクへのアクセスが拒否されました",
+            "measureFailed": "測定に失敗しました",
+            "points_other": "{{count}}ポイント",
+            "requestingMic": "マイクへのアクセスを要求中…",
+            "measuring": "測定中… {{percent}}",
+            "measuringAll": "すべて測定中… {{percent}}",
+            "measuredAll": "{{points}} → {{channels}}",
+            "channelCount_other": "{{count}}チャンネル",
+            "measured": "{{points}}（測定済み）",
+            "measurementInvalid": "この測定データを読み込めませんでした",
+            "targetInvalid": "このターゲットを読み込めませんでした",
+            "optimized": "{{channel}}を最適化しました",
+            "optimizedCount_other": "{{count}}チャンネルを最適化しました",
+            "loaded_other": "読み込み完了：{{count}}チャンネル",
+            "error": "エラー：{{message}}",
+            "invalidJson": "無効なJSON形式です",
+            "configs": {
+                "stereo": "2.0 ステレオ",
+                "surround51": "5.1 サラウンド",
+                "surround71": "7.1 サラウンド"
+            },
+            "measure": "ピンクノイズで部屋を測定",
+            "importMeasurement": "測定ファイルをインポート",
+            "clearMeasurement": "測定データを消去",
+            "layout": "構成",
+            "exportJson": "JSONをエクスポート",
+            "importJson": "JSONをインポート",
+            "channel": "スピーカーチャンネル",
+            "noMeasurement": "測定データなし",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "すべてAutoEQ",
+            "measureAll": "すべて測定",
+            "importTarget": "ターゲットカーブをインポート",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "低音リミット",
+            "roomLimit": "ルームリミット",
+            "profilesSaveFailed": "スピーカープロファイルを保存できませんでした",
+            "defaultProfileName": "スピーカー {{config}}",
+            "profileName": "スピーカープロファイル名",
+            "profiles": "保存したスピーカープロファイル",
+            "profileMeta_other": "{{config}} · {{count}}ch"
+        }
+    }
+}

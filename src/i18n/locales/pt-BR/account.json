@@ -1,0 +1,193 @@
+{
+    "menu": {
+        "label": "Conta",
+        "labelWithName": "Conta: {{name}}",
+        "signedIn": "Conectado",
+        "myProfile": "Meu perfil",
+        "connectWith": "Conectar com",
+        "unavailable": "Indisponível",
+        "email": "E-mail"
+    },
+    "signIn": {
+        "failed": "Falha ao entrar",
+        "description": "Crie uma conta para sincronizar sua biblioteca, playlists e histórico entre dispositivos.",
+        "continueWith": "Continuar com {{provider}}",
+        "providerUnavailable": "{{provider}} (indisponível)",
+        "continueWithEmail": "Continuar com e-mail",
+        "privacy": "Só armazenamos seus dados de música e um ID aleatório. Quando você usa um provedor de login, ele nunca compartilha sua senha conosco."
+    },
+    "details": {
+        "label": "Sua conta",
+        "loading": "Carregando conta",
+        "noProfile": "Nenhum perfil público ainda",
+        "syncInfo": "Sua biblioteca é sincronizada entre dispositivos enquanto você estiver conectado.",
+        "syncError": "Problema de sincronização: {{error}}",
+        "profileFailed": "Não foi possível carregar seu perfil.",
+        "viewProfile": "Ver perfil",
+        "dangerZone": "Zona de perigo",
+        "dangerDescription": "Remova da nuvem sua biblioteca, playlists, pastas e histórico sincronizados. Os dados neste dispositivo são mantidos.",
+        "deleteCloud": "Excluir dados da nuvem",
+        "deleteConfirm": {
+            "title": "Excluir dados da nuvem?",
+            "description": "Tem certeza de que quer excluir TODOS os seus dados da nuvem? Não é possível desfazer.",
+            "confirm": "Excluir tudo"
+        },
+        "deleted": "Dados da nuvem excluídos",
+        "deleteFailed": "Não foi possível excluir os dados da nuvem"
+    },
+    "email": {
+        "email": "E-mail",
+        "emailPlaceholder": "voce@exemplo.com",
+        "password": "Senha",
+        "missingCredentials": "Informe o e-mail e a senha.",
+        "forgot": "Esqueceu?",
+        "resetEmailMissing": "Informe seu endereço de e-mail para redefinir a senha.",
+        "resetSent": "E-mail de redefinição de senha enviado para {{email}}",
+        "resetFailed": "Falha ao enviar o e-mail de redefinição: {{error}}",
+        "signIn": {
+            "title": "Entrar com e-mail",
+            "prompt": "Não tem uma conta?",
+            "other": "Criar conta"
+        },
+        "signUp": {
+            "title": "Criar uma conta",
+            "submit": "Criar conta",
+            "prompt": "Já tem uma conta?"
+        },
+        "verify": {
+            "title": "Confira seu e-mail",
+            "description": "Uma etapa única para confirmar que este endereço é seu.",
+            "lead": "Digite o código de 6 dígitos enviado para <strong>{{email}}</strong>.",
+            "code": "Código",
+            "codeRequired": "Digite o código de 6 dígitos.",
+            "submit": "Verificar",
+            "resend": "Enviar novo código",
+            "resendIn_one": "Enviar novo código ({{count}} s)",
+            "resendIn_other": "Enviar novo código ({{count}} s)",
+            "resendIn_many": "Enviar novo código ({{count}} s)"
+        }
+    },
+    "resetPassword": {
+        "title": "Redefinir sua senha",
+        "invalidLink": "Link de redefinição de senha inválido ou ausente.",
+        "success": "Senha redefinida. Abrindo o login…",
+        "newPassword": "Nova senha",
+        "confirmPassword": "Confirmar nova senha",
+        "submit": "Redefinir senha",
+        "tooShort_one": "A senha precisa ter pelo menos {{count}} caractere.",
+        "tooShort_other": "A senha precisa ter pelo menos {{count}} caracteres.",
+        "tooShort_many": "A senha precisa ter pelo menos {{count}} caracteres.",
+        "mismatch": "As senhas não coincidem."
+    },
+    "profile": {
+        "noun": "Perfil",
+        "user": "Usuário",
+        "notFound": "Ninguém usa o nome @{{name}}.",
+        "loading": "Carregando perfil",
+        "edit": "Editar perfil",
+        "create": "Criar perfil",
+        "saved": "Perfil salvo",
+        "saveFailed": "Não foi possível salvar o perfil",
+        "song": "Música",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "Nenhum resultado",
+        "searchResults": "Resultados da busca",
+        "publicPlaylists": "Playlists públicas",
+        "noPublicPlaylists": "Nenhuma playlist pública",
+        "fields": {
+            "about": "Sobre",
+            "displayName": "Nome de exibição",
+            "avatarUrl": "URL do avatar",
+            "bannerUrl": "URL do banner",
+            "website": "Site",
+            "lastfmUsername": "Nome de usuário do Last.fm",
+            "showPlaylists": "Mostrar minhas playlists no perfil",
+            "showLastfm": "Mostrar meu link do Last.fm no perfil"
+        },
+        "username": {
+            "label": "Nome de usuário",
+            "empty": "O nome de usuário não pode ficar vazio",
+            "invalid": "Use letras, números, pontos, hifens ou sublinhados",
+            "taken": "Este nome de usuário já está em uso",
+            "checking": "Verificando disponibilidade…",
+            "available": "Nome de usuário disponível",
+            "checkFailed": "Não foi possível verificar a disponibilidade"
+        },
+        "favorites": {
+            "title": "Álbuns favoritos de todos os tempos",
+            "limit_one": "Até {{count}} álbum",
+            "limit_other": "Até {{count}} álbuns",
+            "limit_many": "Até {{count}} álbuns",
+            "remove": "Remover {{title}}",
+            "whyPlaceholder": "Por que este é um favorito?",
+            "whyLabel": "Por que {{title}} é um favorito",
+            "maxReached": "Limite atingido",
+            "search": "Buscar álbuns para adicionar"
+        },
+        "status": {
+            "listeningTo": "Ouvindo",
+            "listeningToText": "Ouvindo: {{text}}",
+            "hint": "Escolha uma música ou álbum para mostrar no seu perfil",
+            "clear": "Limpar status",
+            "search": "Buscar músicas ou álbuns"
+        },
+        "lastfm": {
+            "recent": "Scrobbles recentes",
+            "poweredBy": "Com tecnologia Last.fm",
+            "topArtists": "Artistas mais ouvidos",
+            "topAlbums": "Álbuns mais ouvidos",
+            "topTracks": "Músicas mais ouvidas",
+            "nowPlaying": "Fazendo scrobble agora",
+            "playedAt": "{{date}} {{time}}",
+            "plays_one": "{{formatted}} reprodução",
+            "plays_other": "{{formatted}} reproduções",
+            "plays_many": "{{formatted}} reproduções",
+            "lookupFailed": "Falha na busca",
+            "trackNotFound": "Música não encontrada",
+            "artistNotFound": "Artista não encontrado na biblioteca",
+            "albumNotFound": "Álbum não encontrado na biblioteca"
+        }
+    },
+    "donate": {
+        "title": "Doar",
+        "lede": "O Monochrome não tem anúncios nem assinaturas. As doações pagam os servidores.",
+        "goal": "Meta de doações",
+        "progress": "Progresso da meta de doações",
+        "raisedOf": "arrecadados de {{goal}}",
+        "count_one": "{{count}} doação",
+        "count_other": "{{count}} doações",
+        "count_many": "{{count}} doações",
+        "none": "Nenhuma doação ainda",
+        "thanks": "Obrigado a <b>{{names}}</b>",
+        "thanksMore_one": "Obrigado a <b>{{names}}</b> e mais {{count}}",
+        "thanksMore_other": "Obrigado a <b>{{names}}</b> e mais {{count}}",
+        "thanksMore_many": "Obrigado a <b>{{names}}</b> e mais {{count}}",
+        "history": "Suas doações",
+        "linkCopied": "Link copiado",
+        "copyFailed": "Falha ao copiar",
+        "otherWays": {
+            "title": "Outras formas de ajudar",
+            "star": "Dar estrela no GitHub",
+            "discord": "Entrar no Discord",
+            "share": "Compartilhar o Monochrome"
+        },
+        "methods": {
+            "crypto": "Cripto",
+            "card": "Cartão-presente"
+        },
+        "reminder": {
+            "title": "Lembrete mensal",
+            "detail": "Uma mensagem por mês; cancele a inscrição quando quiser.",
+            "method": "Forma de pagamento do lembrete",
+            "contact": "Nome de usuário do Discord, ID de usuário ou e-mail",
+            "contactRequired": "Informe seu nome de usuário do Discord, ID de usuário ou e-mail.",
+            "set": "Ativar lembrete",
+            "setting": "Ativando lembrete…"
+        },
+        "banner": {
+            "title": "Apoie o Monochrome",
+            "text": "Curtindo a música? O Monochrome é gratuito, não tem anúncios e se mantém só com doações.",
+            "later": "Agora não"
+        }
+    }
+}

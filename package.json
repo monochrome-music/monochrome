@@ -9,7 +9,8 @@
         "typecheck": "tsc -b --noEmit",
         "lint": "eslint src",
         "format": "prettier --write src",
-        "test": "vitest run"
+        "test": "vitest run",
+        "i18n:check": "node scripts/i18n-check.mjs"
     },
     "dependencies": {
         "@base-ui/react": "^1.9.0",
@@ -30,10 +31,12 @@
         "client-zip": "^2.6.0",
         "clsx": "^2.1.1",
         "fuse.js": "^7.5.0",
+        "i18next": "^27.2.12",
         "lucide-react": "^1.90.0",
         "motion": "^15.0.2",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
+        "react-i18next": "^18.0.3",
         "simple-icons": "^16.40.0",
         "sonner": "^2.0.8",
         "workbox-window": "^7.4.1",
@@ -48,6 +51,7 @@
         "@types/wicg-file-system-access": "^2023.10.7",
         "@vitejs/plugin-react": "^6.3.1",
         "eslint": "^10.16.0",
+        "eslint-plugin-i18next": "^6.1.5",
         "eslint-plugin-react-hooks": "^7.1.1",
         "eslint-plugin-react-refresh": "^0.5.8",
         "fake-indexeddb": "^6.2.9",

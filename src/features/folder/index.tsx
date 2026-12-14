@@ -1,17 +1,19 @@
 import { FolderOpen, Pencil, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useLocation, useParams } from 'wouter';
 import type { UserFolder, UserPlaylist } from '@/engine/types';
 import { FolderArt } from '@/features/library/FolderArt';
 import { confirmDeleteFolder, playlistCount } from '@/features/library/folderActions';
+import { formatDate } from '@/i18n/format';
 import { NotFound, openFolderForm, UserPlaylistCard } from '@/features/shared';
 import { useLibrary } from '@/stores/library';
 import { ButtonLink, EmptyState, IconButton, MediaGrid, PageHeader, PageSkeleton } from '@/ui';
 import { AddPlaylistsMenu } from './AddPlaylistsMenu';
 
-const createdOn = (timestamp: number) =>
-    new Date(timestamp).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+const createdOn = (timestamp: number) => formatDate(timestamp, { year: 'numeric', month: 'long', day: 'numeric' });
 
 function FolderActions({ folder }: { folder: UserFolder }) {
+    const { t } = useTranslation();
     const [, navigate] = useLocation();
     const remove = async () => {
         if (await confirmDeleteFolder(folder)) navigate('/library');
@@ -20,26 +22,32 @@ function FolderActions({ folder }: { folder: UserFolder }) {
         <>
             <AddPlaylistsMenu folder={folder} />
             <IconButton
-                label="Rename folder"
+                label={t('library.folder.rename')}
                 icon={<Pencil />}
                 variant="outline"
                 onClick={() => openFolderForm(folder)}
             />
-            <IconButton label="Delete folder" icon={<Trash2 />} variant="outline" onClick={() => void remove()} />
+            <IconButton
+                label={t('library.folder.delete')}
+                icon={<Trash2 />}
+                variant="outline"
+                onClick={() => void remove()}
+            />
         </>
     );
 }
 
 function FolderContents({ folder, playlists }: { folder: UserFolder; playlists: UserPlaylist[] }) {
+    const { t } = useTranslation();
     if (!playlists.length)
         return (
             <EmptyState
                 icon={<FolderOpen />}
-                title="This folder is empty"
+                title={t('library.folder.empty.title')}
                 description={
                     folder.playlists.length
-                        ? 'Some playlists may have been deleted.'
-                        : 'Add playlists here, or drag one onto the folder in your Library.'
+                        ? t('library.folder.empty.missing')
+                        : t('library.folder.empty.description')
                 }
                 action={<AddPlaylistsMenu folder={folder} />}
                 compact
@@ -55,6 +63,7 @@ function FolderContents({ folder, playlists }: { folder: UserFolder; playlists: 
 }
 
 export default function FolderPage() {
+    const { t } = useTranslation();
     const { id = '' } = useParams<{ id: string }>();
     const loaded = useLibrary((state) => state.loaded);
     const folder = useLibrary((state) => state.folders.find((entry) => entry.id === id));
@@ -64,9 +73,9 @@ export default function FolderPage() {
     if (!folder)
         return (
             <NotFound
-                what="Folder"
-                description="It may have been deleted."
-                action={<ButtonLink href="/library">Go to Library</ButtonLink>}
+                what={t('library.folder.type')}
+                description={t('library.folder.notFoundDescription')}
+                action={<ButtonLink href="/library">{t('library.folder.goToLibrary')}</ButtonLink>}
             />
         );
 
@@ -76,11 +85,11 @@ export default function FolderPage() {
         <>
             <PageHeader
                 title={folder.name}
-                type="Folder"
+                type={t('library.folder.type')}
                 coverSlot={<FolderArt cover={folder.cover} size="hero" />}
                 meta={[
                     playlistCount(playlists.length),
-                    folder.createdAt > 0 && `Created ${createdOn(folder.createdAt)}`,
+                    folder.createdAt > 0 && t('library.folder.created', { date: createdOn(folder.createdAt) }),
                 ]}
                 actions={<FolderActions folder={folder} />}
             />

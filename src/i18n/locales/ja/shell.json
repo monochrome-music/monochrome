@@ -1,0 +1,226 @@
+{
+    "nav": {
+        "home": "ホーム",
+        "library": "ライブラリ",
+        "recent": "最近再生",
+        "unreleased": "未発表曲",
+        "donate": "寄付",
+        "settings": "設定",
+        "about": "概要",
+        "getApp": "アプリを入手",
+        "parties": "パーティー"
+    },
+    "sidebar": {
+        "label": "メイン",
+        "home": "Monochromeホーム",
+        "expand": "サイドバーを展開",
+        "collapse": "サイドバーを折りたたむ",
+        "closeMenu": "メニューを閉じる",
+        "more": "その他",
+        "pinned": "ピン留め"
+    },
+    "header": {
+        "openMenu": "メニューを開く",
+        "back": "戻る",
+        "forward": "進む",
+        "account": "アカウント"
+    },
+    "search": {
+        "placeholder": "曲、アーティスト、アルバムを検索…",
+        "recent": "最近の検索",
+        "suggestions": "候補",
+        "removeHistory": "履歴から「{{query}}」を削除",
+        "clearHistory": "履歴をすべて消去"
+    },
+    "notFound": {
+        "title": "ページが見つかりません",
+        "description": "このページは存在しないか、移動した可能性があります。",
+        "goHome": "ホームへ戻る"
+    },
+    "routeError": {
+        "title": "このページでエラーが発生しました",
+        "retry": "再試行"
+    },
+    "update": {
+        "title": "アップデートがあります",
+        "desktopDescription": "Monochrome {{version}}が利用可能です。",
+        "webDescription": "Monochromeの新しいバージョンが利用可能です。",
+        "action": "今すぐアップデート",
+        "failed": "アップデートに失敗しました"
+    },
+    "ui": {
+        "explicit": {
+            "label": "露骨な表現を含む",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "一時停止中",
+            "nowPlaying": "再生中"
+        },
+        "media": {
+            "play": "{{title}}を再生",
+            "pause": "{{title}}を一時停止"
+        },
+        "track": {
+            "select": "{{title}}を選択",
+            "moreOptions": "その他のオプション"
+        },
+        "shelf": {
+            "scrollBackward": "左へスクロール",
+            "scrollForward": "右へスクロール"
+        },
+        "skeleton": {
+            "page": "読み込み中",
+            "tracks": "曲を読み込み中"
+        },
+        "spinner": {
+            "loading": "読み込み中"
+        },
+        "search": {
+            "clear": "検索をクリア"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "通知",
+            "close": "通知を閉じる"
+        }
+    },
+    "palette": {
+        "label": "コマンドパレット",
+        "placeholder": "コマンド、音楽、設定を検索…",
+        "searchSettings": "設定を検索…",
+        "empty": "コマンドが見つかりません",
+        "settingsGroup": "設定 • {{tab}}",
+        "footer": {
+            "navigate": "移動",
+            "select": "選択",
+            "close": "閉じる"
+        },
+        "groups": {
+            "navigation": "ナビゲーション",
+            "playback": "再生",
+            "nowPlaying": "再生中",
+            "view": "表示",
+            "queue": "キュー",
+            "audio": "オーディオ",
+            "account": "アカウント",
+            "library": "ライブラリ",
+            "theme": "テーマ",
+            "system": "システム"
+        },
+        "nav": {
+            "goTo": "{{page}}へ移動",
+            "home": "ホーム",
+            "library": "ライブラリ",
+            "libraryKeywords": "お気に入り プレイリスト ライブラリ 保存 favorites liked",
+            "recent": "最近再生した項目",
+            "recentKeywords": "履歴 再生履歴 最近 history",
+            "unreleased": "未発表曲",
+            "parties": "リスニングパーティー",
+            "partiesKeywords": "パーティー 一緒に 同時視聴 共有 party together",
+            "settings": "設定",
+            "settingsKeywords": "設定 環境設定 オプション 構成 preferences options",
+            "about": "概要",
+            "donate": "寄付",
+            "donateKeywords": "寄付 支援 サポート 応援 donation support",
+            "download": "アプリを入手",
+            "downloadKeywords": "インストール デスクトップ モバイル スマホ アプリ android ios install",
+            "account": "アカウント",
+            "accountKeywords": "プロフィール アカウント ユーザー profile"
+        },
+        "quality": {
+            "lossless": "ロスレス（FLAC）",
+            "high": "高音質（AAC 320）",
+            "low": "低音質（AAC 96）"
+        },
+        "commands": {
+            "nextTrack": "次の曲",
+            "previousTrack": "前の曲",
+            "likeTrack": "再生中の曲をお気に入りに追加",
+            "startRadio": "無限ラジオを開始",
+            "stopRadio": "無限ラジオを停止",
+            "openNowPlaying": "再生中画面を開く",
+            "shuffle": "シャッフルを切り替え",
+            "repeat": "リピートモードを切り替え",
+            "mute": "ミュート",
+            "unmute": "ミュート解除",
+            "volumeUp": "音量を上げる",
+            "volumeDown": "音量を下げる",
+            "showQueue": "キューを表示",
+            "clearQueue": "キューをクリア",
+            "showLyrics": "歌詞を表示",
+            "visualizerOn": "ビジュアライザーをオン",
+            "visualizerOff": "ビジュアライザーをオフ",
+            "visualizerPreset": "ビジュアライザー：{{preset}}",
+            "quality": "ストリーミング音質：{{quality}}",
+            "sleepTimer_other": "スリープタイマー：{{count}}分",
+            "sleepTimerOff": "スリープタイマーをオフ",
+            "signInDiscord": "Discordでログイン",
+            "createPlaylist": "プレイリストを作成",
+            "downloadTrack": "再生中の曲をダウンロード",
+            "likeQueue": "キューの曲をすべてお気に入りに追加",
+            "downloadQueue": "キューをダウンロード",
+            "viewProfile": "プロフィールを表示",
+            "editProfile": "プロフィールを編集",
+            "createFolder": "フォルダを作成",
+            "theme": "テーマ：{{theme}}",
+            "clearCache": "キャッシュを消去",
+            "shortcuts": "キーボードショートカットを表示",
+            "exportData": "データをエクスポート",
+            "searchSettings": "設定を検索…"
+        },
+        "keywords": {
+            "likeTrack": "お気に入り いいね ハート 解除 favorite heart",
+            "radio": "ラジオ 自動再生 類似 おすすめ autoplay similar",
+            "nowPlaying": "再生中 全画面 フルスクリーン ジャケット カバー fullscreen cover",
+            "volumeUp": "音量 大きく ボリューム louder",
+            "volumeDown": "音量 小さく ボリューム quieter",
+            "visualizerPreset": "ビジュアライザー プリセット 映像 エフェクト visualizer preset",
+            "quality": "音質 品質 ビットレート ロスレス flac bitrate",
+            "sleepTimer": "スリープ タイマー おやすみ 停止 sleep timer",
+            "createPlaylist": "新規 プレイリスト 作成 new playlist",
+            "downloadTrack": "ダウンロード 保存 再生中 download save",
+            "likeQueue": "すべて お気に入り いいね ハート like all",
+            "downloadQueue": "ダウンロード 保存 すべて キュー download all",
+            "viewProfile": "プロフィール アカウント ユーザー 自分 profile",
+            "editProfile": "プロフィール 編集 ユーザー名 アバター 表示名 アイコン profile edit",
+            "createFolder": "フォルダ 作成 新規 追加 整理 folder",
+            "theme": "テーマ 外観 見た目 {{theme}} theme",
+            "clearCache": "キャッシュ 消去 クリア リセット 削除 cache",
+            "shortcuts": "キーボード ショートカット キー ホットキー 操作 shortcuts hotkeys",
+            "exportData": "エクスポート バックアップ データ 保存 export backup",
+            "searchSettings": "設定 検索 環境設定 オプション 構成 settings search"
+        },
+        "toasts": {
+            "queueEmpty": "キューは空です",
+            "profileFailed": "プロフィールを読み込めませんでした",
+            "themeSet": "テーマを{{theme}}に設定しました",
+            "cacheCleared": "キャッシュを消去しました"
+        }
+    },
+    "about": {
+        "title": "Monochromeについて",
+        "description": "Monochromeは、高音質再生のために設計された、軽量でプライバシー重視の音楽ストリーミングクライアントです。モダンなWeb技術で構築されており、シンプルで集中できるリスニング体験を提供します。",
+        "support": {
+            "title": "Monochromeを支援",
+            "description": "Monochromeが役に立っていて余裕があれば、寄付をご検討ください。<br/>サーバーやドメインの費用に充てられ、私たちの活動の支えにもなります :)",
+            "donate": "Monochromeに寄付",
+            "star": "GitHubでスターを付ける"
+        },
+        "credit": "<link>{{name}}</link>が<heart/>を込めて制作。",
+        "love": "愛",
+        "commissions": "有償のコード開発のご依頼も承っています（無償では対応しません）。詳しくはメンバーの誰かにお問い合わせください。",
+        "contributors": {
+            "title": "コントリビューター一覧：",
+            "failed": "コントリビューター一覧を取得できませんでした",
+            "loading": "コントリビューターを読み込み中",
+            "count_other": "コントリビューション：{{value}}"
+        },
+        "version": "バージョン{{version}}",
+        "commit": "コミット",
+        "disclaimer": "これは独立したクライアントであり、いかなる音楽ストリーミングサービスとも提携しておらず、承認も受けていません。",
+        "legal": "このアプリケーションは、メディアファイルをホスト、保存、配布することはありません。<br/>本アプリで表示またはアクセスされるすべてのコンテンツは、インターネット上で公開されている第三者のサービスおよびAPIによって提供されています。<br/>当方は外部のコンテンツソースを管理、運営、保守しておらず、第三者が提供するコンテンツの正確性、可用性、合法性について一切責任を負いません。<br/>ユーザーは、本アプリケーションの利用方法、およびその利用が居住地域で適用される法令に準拠していることについて、単独で責任を負うものとします。"
+    }
+}

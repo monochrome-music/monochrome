@@ -1,0 +1,175 @@
+{
+    "format": {
+        "minutes": "{{minutes}} mnt",
+        "hoursMinutes": "{{hours}} j {{minutes}} mnt",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "Judul Tidak Diketahui",
+        "artist": "Artis Tidak Diketahui",
+        "album": "Album Tidak Diketahui"
+    },
+    "errors": {
+        "contentBlocked": "Konten ini tidak tersedia.",
+        "trackUnavailable": "Lagu ini tidak tersedia"
+    },
+    "playback": {
+        "unavailable": "“{{title}}” saat ini tidak tersedia dari sumber mana pun.",
+        "unavailableUntitled": "Lagu ini saat ini tidak tersedia dari sumber mana pun.",
+        "turnstile": "Verifikasi singkat sebelum diputar"
+    },
+    "party": {
+        "playbackNotReady": "Pemutaran belum siap untuk party.",
+        "guest": "Tamu",
+        "member": "Anggota",
+        "defaultName": "Party {{owner}}",
+        "defaultNameAnonymous": "Party Dengar Bersama",
+        "errors": {
+            "timeout": "Waktu permintaan party habis.",
+            "notOpen": "Koneksi party belum terbuka.",
+            "connect": "Tidak dapat terhubung ke server party.",
+            "closed": "Koneksi party ditutup.",
+            "failed": "Permintaan party gagal.",
+            "unexpected": "Respons party tidak terduga."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "Pop-up diblokir! Izinkan pop-up terlebih dahulu."
+    },
+    "donations": {
+        "reminderDiscord": "Pengingat diatur. Kami sudah mengirim DM ke {{name}}, gunakan tombol Unsubscribe di DM itu untuk berhenti kapan saja.",
+        "reminderEmail": "Pengingat diatur untuk {{name}}. Setiap email berisi link berhenti berlangganan.",
+        "error": "Terjadi kesalahan. Coba lagi.",
+        "status": {
+            "received": "Donasi diterima",
+            "receivedAmount": "{{amount}} diterima",
+            "thanks": "Terima kasih telah mendukung Monochrome.",
+            "expired": "Pembayaran kedaluwarsa",
+            "expiredDetail": "Tidak ada pembayaran yang masuk sebelum batas waktu.",
+            "failed": "Pembayaran gagal",
+            "refunded": "Pembayaran dikembalikan",
+            "retry": "Mulai donasi baru untuk mencoba lagi.",
+            "detected": "Pembayaran terdeteksi",
+            "detectedAmount": "{{amount}} terdeteksi",
+            "confirming": "Menunggu konfirmasi jaringan. Kamu boleh menutup halaman ini dan memeriksanya lagi kapan saja.",
+            "waiting": "Menunggu pembayaranmu",
+            "waitingDetail": "Halaman ini akan diperbarui otomatis begitu pembayaran terlihat di jaringan."
+        },
+        "label": {
+            "received": "Diterima",
+            "failed": "Gagal",
+            "refunded": "Dikembalikan",
+            "expired": "Kedaluwarsa",
+            "confirming": "Mengonfirmasi",
+            "waiting": "Menunggu"
+        },
+        "goal": {
+            "target": "terkumpul dari target {{goal}}",
+            "targetWithCount_other": "terkumpul dari target {{goal}} · {{count}} donasi"
+        }
+    },
+    "account": {
+        "defaultName": "Pengguna",
+        "validation": {
+            "credentials": "Masukkan email dan kata sandi.",
+            "resetEmail": "Masukkan alamat email untuk mereset kata sandi.",
+            "passwordLength_other": "Kata sandi minimal {{count}} karakter.",
+            "passwordMismatch": "Kata sandi tidak cocok."
+        },
+        "errors": {
+            "verification": "Verifikasi gagal",
+            "resetEmail": "Tidak dapat mengirim email reset",
+            "resetPassword": "Tidak dapat mereset kata sandi",
+            "server": "Error server autentikasi: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "Sumber",
+        "auto": "Otomatis",
+        "format": "Format",
+        "bitDepth": "Kedalaman bit",
+        "sampleRate": "Sample rate",
+        "bitrate": "Bitrate",
+        "channels": "Kanal",
+        "lossless": "{{format}} (lossless)",
+        "lossy": "{{format}} (lossy)",
+        "bits": "{{value}}-bit",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelCount_other": "{{count}} ch"
+    },
+    "speakers": {
+        "frontLeft": "Depan Ki",
+        "frontRight": "Depan Ka",
+        "center": "Tengah",
+        "sub": "Sub",
+        "surroundLeft": "Surr Ki",
+        "surroundRight": "Surr Ka",
+        "backLeft": "Blkg Ki",
+        "backRight": "Blkg Ka"
+    },
+    "releases": {
+        "downloadApk": "Unduh APK",
+        "downloadIpa": "Unduh IPA",
+        "installer": "Installer (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "Piksel LCD",
+        "particles": "Partikel"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "Unduhan macet di semua sumber yang tersedia. Coba lagi nanti.",
+            "conversion": "Konversi gagal: {{message}}",
+            "notFound": "Lagu ini tidak ditemukan di penyedia",
+            "forbidden": "Lagu ini tidak dapat diunduh",
+            "rateLimited": "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
+            "noStream": "Tidak ada stream audio yang tersedia untuk lagu ini",
+            "generic": "Unduhan gagal. Coba lagi."
+        },
+        "phase": {
+            "resolving": "Mencari sumber",
+            "downloading": "Mengunduh",
+            "converting": "Mengonversi",
+            "tagging": "Menambah metadata"
+        },
+        "progress": {
+            "queued": "Dalam antrean",
+            "cancelled": "Dibatalkan",
+            "starting": "Memulai",
+            "done": "Selesai",
+            "tracks_other": "{{current}}/{{count}} lagu",
+            "releases_other": "{{current}}/{{count}} rilisan"
+        },
+        "failedMore_other": "{{titles}} dan {{count}} lainnya"
+    },
+    "import": {
+        "unknownItem": "Item tidak diketahui",
+        "unknownTrack": "Lagu tidak diketahui",
+        "importingTrack": "Mengimpor lagu…",
+        "importingAlbum": "Mengimpor album…",
+        "importingArtist": "Mengimpor artis…"
+    },
+    "library": {
+        "folderNotFound": "Folder tidak ditemukan",
+        "playlistNotFound": "Playlist tidak ditemukan"
+    },
+    "offline": {
+        "failed": "Unduhan offline gagal"
+    },
+    "lyrics": {
+        "offset": "{{value}} dtk"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Nonaktifkan Discord RPC",
+            "enableDiscord": "Aktifkan Discord RPC",
+            "quit": "Keluar"
+        }
+    }
+}

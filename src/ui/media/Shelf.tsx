@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { IconButton } from '../controls/IconButton';
 import { StaggerContext, useStaggerGroup } from '../motion/stagger';
 import { Section } from '../page/Section';
@@ -23,16 +24,21 @@ interface ScrollButtonProps {
     disabled: boolean;
 }
 
+const inlineSign = (element: HTMLElement): 1 | -1 => (getComputedStyle(element).direction === 'rtl' ? -1 : 1);
+
 function ScrollButton({ row, direction, disabled }: ScrollButtonProps) {
+    const { t } = useTranslation();
     return (
         <IconButton
-            label={direction < 0 ? 'Scroll left' : 'Scroll right'}
-            icon={direction < 0 ? <ChevronLeft /> : <ChevronRight />}
+            label={direction < 0 ? t('shell.ui.shelf.scrollBackward') : t('shell.ui.shelf.scrollForward')}
+            icon={direction < 0 ? <ChevronLeft className="rtl-mirror" /> : <ChevronRight className="rtl-mirror" />}
             size="sm"
             variant="outline"
             round
             disabled={disabled}
-            onClick={() => row?.scrollBy({ left: direction * row.clientWidth * 0.85, behavior: 'smooth' })}
+            onClick={() =>
+                row?.scrollBy({ left: direction * inlineSign(row) * row.clientWidth * 0.85, behavior: 'smooth' })
+            }
         />
     );
 }
@@ -44,8 +50,9 @@ export function Shelf({ title, href, seeAllLabel, actions, id, itemWidth = 'md',
 
     const measure = useCallback(() => {
         if (!row) return;
-        const start = row.scrollLeft <= 1;
-        const end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+        const offset = Math.abs(row.scrollLeft);
+        const start = offset <= 1;
+        const end = offset + row.clientWidth >= row.scrollWidth - 1;
         setEdges((current) => (current.start === start && current.end === end ? current : { start, end }));
     }, [row]);
 

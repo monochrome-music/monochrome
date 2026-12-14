@@ -1,0 +1,140 @@
+{
+    "bar": {
+        "label": "Плеер"
+    },
+    "nowPlaying": {
+        "label": "Сейчас играет",
+        "close": "Закрыть «Сейчас играет»",
+        "upNext": "Далее",
+        "showLyrics": "Показать текст",
+        "hideLyrics": "Скрыть текст",
+        "showUi": "Показать интерфейс",
+        "hideUi": "Скрыть интерфейс",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Закрыть «Сейчас играет»",
+        "hideUi": "Показать/скрыть интерфейс",
+        "pauseResume": "Воспроизведение / пауза",
+        "next": "Следующий трек",
+        "previous": "Предыдущий трек",
+        "toggleLyrics": "Показать/скрыть текст",
+        "openNowPlaying": "Открыть «Сейчас играет»"
+    },
+    "partyButton": {
+        "defaultName": "Совместное прослушивание",
+        "summary_one": "{{name}} ({{count}} слушатель)",
+        "summary_few": "{{name}} ({{count}} слушателя)",
+        "summary_many": "{{name}} ({{count}} слушателей)",
+        "summary_other": "{{name}} ({{count}} слушателя)",
+        "open": "Открыть совместное прослушивание: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Скрыть очередь",
+        "hideLyrics": "Скрыть текст",
+        "noLyrics": "Нет текста"
+    },
+    "download": {
+        "file": "Скачать файл"
+    },
+    "radio": {
+        "loading": "Подбираем для вас ещё песни…"
+    },
+    "seek": "Позиция воспроизведения",
+    "sleep": {
+        "title": "Таймер сна",
+        "titleActive": "Таймер сна (вкл.)",
+        "endOfTrack": "В конце трека",
+        "extend": "+{{duration}}",
+        "off": "Выкл.",
+        "customMinutes": "Своё время в минутах",
+        "customPlaceholder": "Минуты",
+        "start": "Старт",
+        "stopAfterTrack": "Воспроизведение остановится после этого трека",
+        "set_one": "Таймер сна установлен на {{count}} минуту",
+        "set_few": "Таймер сна установлен на {{count}} минуты",
+        "set_many": "Таймер сна установлен на {{count}} минут",
+        "set_other": "Таймер сна установлен на {{count}} минуты",
+        "turnedOff": "Таймер сна выключен"
+    },
+    "transport": {
+        "enableShuffle": "Включить перемешивание",
+        "disableShuffle": "Выключить перемешивание",
+        "repeatOff": "Повтор выкл.",
+        "repeatAll": "Повторять все",
+        "repeatOne": "Повторять трек"
+    },
+    "volume": {
+        "label": "Громкость",
+        "mute": "Выключить звук",
+        "unmute": "Включить звук"
+    },
+    "notices": {
+        "report": "Сообщить о проблеме"
+    },
+    "queue": {
+        "clearConfirm": "Очистить очередь?",
+        "clearConfirmLabel": "Очистить",
+        "startRadio": "Включить бесконечное радио",
+        "stopRadio": "Выключить бесконечное радио",
+        "titleWithCount": "Очередь · {{total}}",
+        "download": "Скачать очередь",
+        "likeAll": "Добавить всё в любимое",
+        "addToPlaylist": "Добавить очередь в плейлист",
+        "clear": "Очистить очередь",
+        "empty": "Очередь пуста.",
+        "blocked": "Заблокировано: {{reason}}",
+        "reorder": "Переместить «{{title}}». Используйте Alt и клавиши со стрелками",
+        "remove": "Убрать «{{title}}» из очереди"
+    },
+    "lyrics": {
+        "options": "Параметры текста",
+        "syncOffset": "Сдвиг синхронизации: {{offset}}",
+        "earlier": "Раньше на {{step}}",
+        "later": "Позже на {{step}}",
+        "resetOffset": "Сбросить сдвиг",
+        "romajiMode": "Заменять японский текст ромадзи",
+        "downloadLrc": "Скачать LRC",
+        "downloadTtml": "Скачать TTML",
+        "downloadText": "Скачать текст",
+        "romanization": "Транслитерация",
+        "translate": "Перевести на английский",
+        "nothingPlaying": "Ничего не играет",
+        "nothingPlayingHint": "Включите трек, чтобы увидеть его текст."
+    },
+    "visualizer": {
+        "label": "Визуализатор",
+        "show": "Показать визуализатор",
+        "preset": "Пресет",
+        "autoCycle": "Автосмена пресетов",
+        "autoCycleOn": "Автосмена пресетов включена",
+        "autoCycleOff": "Автосмена пресетов выключена",
+        "warning": {
+            "title": "Предупреждение о светочувствительности",
+            "description": "Визуализатор содержит вспышки света и быстро движущиеся узоры, которые могут вызвать приступы у людей со светочувствительной эпилепсией. Будьте осторожны.",
+            "confirm": "Продолжить и больше не показывать"
+        },
+        "presets": {
+            "lcd": "ЖК-пиксели",
+            "particles": "Частицы",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Предыдущий пресет",
+        "nextPreset": "Следующий пресет"
+    },
+    "connect": {
+        "playingOn": "Играет на устройстве {{device}}",
+        "playingTrackOn": "{{track}} · Играет на устройстве {{device}}",
+        "connect": "Подключиться к устройству",
+        "moved": "Воспроизведение перенесено на {{device}}",
+        "movedElsewhere": "Воспроизведение перенесено на другое устройство",
+        "devices": "Устройства",
+        "hint": "Отключите в разделе «Настройки → Воспроизведение», чтобы слушать разные песни на каждом устройстве.",
+        "thisDevice": "{{name}} (это устройство)",
+        "playing": "Играет",
+        "remoteProgress": "Прогресс на удалённом устройстве",
+        "playHere": "Слушать здесь"
+    }
+}

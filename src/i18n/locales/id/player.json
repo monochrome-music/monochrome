@@ -1,0 +1,134 @@
+{
+    "bar": {
+        "label": "Pemutar"
+    },
+    "nowPlaying": {
+        "label": "Sedang diputar",
+        "close": "Tutup Sedang Diputar",
+        "upNext": "Berikutnya",
+        "showLyrics": "Tampilkan lirik",
+        "hideLyrics": "Sembunyikan lirik",
+        "showUi": "Tampilkan UI",
+        "hideUi": "Sembunyikan UI",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Tutup Sedang Diputar",
+        "hideUi": "Tampilkan/sembunyikan antarmuka",
+        "pauseResume": "Putar atau jeda",
+        "next": "Lagu berikutnya",
+        "previous": "Lagu sebelumnya",
+        "toggleLyrics": "Tampilkan/sembunyikan lirik",
+        "openNowPlaying": "Buka Sedang Diputar"
+    },
+    "partyButton": {
+        "defaultName": "Party Dengar Bersama",
+        "summary_other": "{{name}} ({{count}} pendengar)",
+        "open": "Buka party: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Sembunyikan antrean",
+        "hideLyrics": "Sembunyikan lirik",
+        "noLyrics": "Tidak ada lirik"
+    },
+    "download": {
+        "file": "Unduh file"
+    },
+    "radio": {
+        "loading": "Mencarikan lagu lain untukmu…"
+    },
+    "seek": "Posisi pemutaran",
+    "sleep": {
+        "title": "Timer tidur",
+        "titleActive": "Timer tidur (aktif)",
+        "endOfTrack": "Akhir lagu",
+        "extend": "+{{duration}}",
+        "off": "Matikan",
+        "customMinutes": "Menit kustom",
+        "customPlaceholder": "Menit",
+        "start": "Mulai",
+        "stopAfterTrack": "Pemutaran akan berhenti setelah lagu ini",
+        "set_other": "Timer tidur diatur selama {{count}} menit",
+        "turnedOff": "Timer tidur dimatikan"
+    },
+    "transport": {
+        "enableShuffle": "Aktifkan acak",
+        "disableShuffle": "Nonaktifkan acak",
+        "repeatOff": "Ulangi nonaktif",
+        "repeatAll": "Ulangi semua",
+        "repeatOne": "Ulangi satu"
+    },
+    "volume": {
+        "label": "Volume",
+        "mute": "Bisukan",
+        "unmute": "Bunyikan"
+    },
+    "notices": {
+        "report": "Laporkan masalah ini"
+    },
+    "queue": {
+        "clearConfirm": "Kosongkan antrean?",
+        "clearConfirmLabel": "Kosongkan",
+        "startRadio": "Mulai Radio Tanpa Batas",
+        "stopRadio": "Hentikan Radio Tanpa Batas",
+        "titleWithCount": "Antrean · {{total}}",
+        "download": "Unduh antrean",
+        "likeAll": "Sukai semua",
+        "addToPlaylist": "Tambahkan antrean ke playlist",
+        "clear": "Kosongkan antrean",
+        "empty": "Antrean kosong.",
+        "blocked": "Diblokir: {{reason}}",
+        "reorder": "Ubah urutan {{title}}. Tekan Alt + tombol panah untuk memindahkannya",
+        "remove": "Hapus {{title}} dari antrean"
+    },
+    "lyrics": {
+        "options": "Opsi lirik",
+        "syncOffset": "Offset sinkron: {{offset}}",
+        "earlier": "Lebih awal {{step}}",
+        "later": "Lebih lambat {{step}}",
+        "resetOffset": "Reset offset",
+        "romajiMode": "Ganti teks Jepang dengan romaji",
+        "downloadLrc": "Unduh LRC",
+        "downloadTtml": "Unduh TTML",
+        "downloadText": "Unduh teks",
+        "romanization": "Romanisasi",
+        "translate": "Terjemahkan ke bahasa Inggris",
+        "nothingPlaying": "Tidak ada yang diputar",
+        "nothingPlayingHint": "Putar lagu untuk melihat liriknya."
+    },
+    "visualizer": {
+        "label": "Visualizer",
+        "show": "Tampilkan visualizer",
+        "preset": "Preset",
+        "autoCycle": "Ganti preset otomatis",
+        "autoCycleOn": "Ganti preset otomatis aktif",
+        "autoCycleOff": "Ganti preset otomatis nonaktif",
+        "warning": {
+            "title": "Peringatan fotosensitivitas",
+            "description": "Visualizer ini mengandung cahaya berkedip dan pola yang bergerak cepat yang dapat memicu kejang pada penderita epilepsi fotosensitif. Harap berhati-hati.",
+            "confirm": "Lanjutkan & jangan tampilkan lagi"
+        },
+        "presets": {
+            "lcd": "Piksel LCD",
+            "particles": "Partikel",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Preset sebelumnya",
+        "nextPreset": "Preset berikutnya"
+    },
+    "connect": {
+        "playingOn": "Diputar di {{device}}",
+        "playingTrackOn": "{{track}} · Diputar di {{device}}",
+        "connect": "Hubungkan ke perangkat",
+        "moved": "Pemutaran dipindahkan ke {{device}}",
+        "movedElsewhere": "Pemutaran dipindahkan ke perangkat lain",
+        "devices": "Perangkat",
+        "hint": "Nonaktifkan di Pengaturan → Pemutaran untuk memutar lagu berbeda di setiap perangkat.",
+        "thisDevice": "{{name}} (perangkat ini)",
+        "playing": "Memutar",
+        "remoteProgress": "Posisi pemutaran jarak jauh",
+        "playHere": "Putar di sini"
+    }
+}

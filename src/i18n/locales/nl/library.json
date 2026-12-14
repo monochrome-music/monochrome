@@ -1,0 +1,150 @@
+{
+    "page": {
+        "sections": "Bibliotheekonderdelen",
+        "filter": "Bibliotheek filteren"
+    },
+    "tabs": {
+        "likedTracks": "Favoriete nummers",
+        "localFiles": "Lokale bestanden",
+        "downloaded": "Gedownload"
+    },
+    "myPlaylists": {
+        "title": "Mijn playlists",
+        "newFolder": "Nieuwe map",
+        "newPlaylist": "Nieuwe playlist",
+        "create": "Playlist maken"
+    },
+    "folder": {
+        "type": "Map",
+        "moreOptions": "Meer opties voor {{name}}",
+        "rename": "Naam van map wijzigen",
+        "delete": "Map verwijderen",
+        "deleteConfirm": {
+            "title": "{{name}} verwijderen?",
+            "description": "De map wordt verwijderd. Playlists erin blijven in je bibliotheek staan."
+        },
+        "deleted": "{{name}} verwijderd",
+        "playlistAdded": "Playlist toegevoegd aan map",
+        "addFailed": "Kan playlist niet toevoegen",
+        "created": "Gemaakt op {{date}}",
+        "notFoundDescription": "Mogelijk is de map verwijderd.",
+        "goToLibrary": "Naar bibliotheek",
+        "empty": {
+            "title": "Deze map is leeg",
+            "missing": "Sommige playlists zijn mogelijk verwijderd.",
+            "description": "Voeg hier playlists toe, of sleep er een naar de map in je bibliotheek."
+        },
+        "manage": {
+            "label": "Playlists beheren",
+            "add": "Playlists toevoegen",
+            "inFolder": "Playlists in deze map",
+            "createFirst": "Maak eerst een playlist",
+            "updateFailed": "Kan map niet bijwerken"
+        }
+    },
+    "local": {
+        "accessFailed": "Geen toegang tot map",
+        "listLabel": "Lokale bestanden",
+        "noAudioFiles": "Geen audiobestanden in “{{folder}}”",
+        "playFromDevice": "Bestanden van je apparaat afspelen",
+        "selectDescription": "Selecteer een map op je apparaat om lokale bestanden af te spelen. Metadata worden alleen basaal uitgelezen (FLAC-/MP3-tags).",
+        "loadFolder": "“{{folder}}” laden",
+        "changeFolder": "Map wijzigen",
+        "selectFolder": "Muziekmap selecteren",
+        "summary_one": "{{folder}} · {{count}} bestand",
+        "summary_other": "{{folder}} · {{count}} bestanden",
+        "unsupported": {
+            "title": "Lokale bestanden niet beschikbaar",
+            "brave": "Je gebruikt Brave, dat de File System Access API standaard uitschakelt. Plak {{flag}} in je adresbalk, zet de optie op Enabled en start je browser opnieuw.",
+            "engine": "Lokale bestanden werkt alleen in browsers op basis van Chromium, omdat Firefox en Safari de File System Access API niet ondersteunen. We raden <link>Helium</link> aan.",
+            "generic": "Je browser ondersteunt de File System Access API niet, die nodig is voor lokale bestanden. We raden <link>Helium</link> aan."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "Nog geen favoriete nummers",
+            "description": "Tik op het hartje bij een nummer om het hier op te slaan."
+        },
+        "view": "Weergave",
+        "listView": "Lijst",
+        "cardView": "Kaarten",
+        "listLabel": "Favoriete nummers"
+    },
+    "favorites": {
+        "emptyAlbums": "Nog geen favoriete albums",
+        "emptyArtists": "Nog geen favoriete artiesten",
+        "emptyPlaylists": "Nog geen favoriete playlists of mixen"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "Downloads verwijderen?",
+            "description_one": "{{count}} nummer ({{size}}) van dit apparaat verwijderen?",
+            "description_other": "Alle {{count}} nummers ({{size}}) van dit apparaat verwijderen?"
+        },
+        "removeAll": "Alle downloads verwijderen",
+        "listLabel": "Gedownloade nummers",
+        "empty": {
+            "title": "Nog geen downloads",
+            "description": "Klik met rechts op een nummer, album of playlist en kies Offline beschikbaar maken."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "Openbare playlist",
+            "private": "Privéplaylist"
+        },
+        "empty": {
+            "title": "Deze playlist is leeg",
+            "description": "Voeg nummers toe via het menu van een nummer, of kies uit de suggesties hieronder."
+        },
+        "notFoundDescription": "Als dit een eigen playlist is, controleer dan of hij openbaar is.",
+        "searchTracks": "Nummers zoeken",
+        "updateFailed": "Kan playlist niet bijwerken",
+        "nowPublic": "Playlist is nu openbaar",
+        "nowPrivate": "Playlist is nu privé",
+        "moreOptions": "Meer opties voor {{name}}",
+        "editDetails": "Gegevens bewerken",
+        "deleted": "{{name}} verwijderd",
+        "deleteConfirm": {
+            "title": "{{name}} verwijderen?",
+            "description": "Deze playlist wordt definitief uit je bibliotheek verwijderd."
+        },
+        "menu": {
+            "public": "Openbare playlist",
+            "exportCsv": "Exporteren als CSV",
+            "exportJson": "Exporteren als JSON",
+            "delete": "Playlist verwijderen"
+        },
+        "sort": {
+            "label": "Nummers sorteren",
+            "by": "Sorteren op",
+            "custom": "Volgorde van playlist",
+            "title": "Titel (A-Z)",
+            "artist": "Artiest (A-Z)",
+            "album": "Album (A-Z)"
+        },
+        "recommended": {
+            "title": "Aanbevolen nummers",
+            "refresh": "Aanbevelingen vernieuwen",
+            "addTrack": "{{title}} toevoegen aan {{name}}",
+            "added": "Toegevoegd aan {{name}}",
+            "addFailed": "Kan nummer niet toevoegen",
+            "loadFailed": "Kan aanbevelingen niet laden.",
+            "none": "Op dit moment geen aanbevelingen."
+        }
+    },
+    "recent": {
+        "title": "Recent afgespeeld",
+        "clear": "Geschiedenis wissen",
+        "clearConfirm": {
+            "title": "Luistergeschiedenis wissen?",
+            "description": "Alle recent afgespeelde nummers wissen? Dit kan niet ongedaan worden gemaakt.",
+            "confirm": "Wissen"
+        },
+        "cleared": "Geschiedenis gewist",
+        "clearFailed": "Kan geschiedenis niet wissen",
+        "empty": "Je hebt nog geen nummers afgespeeld.",
+        "today": "Vandaag",
+        "yesterday": "Gisteren"
+    }
+}

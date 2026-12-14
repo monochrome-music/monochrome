@@ -1,0 +1,138 @@
+{
+    "bar": {
+        "label": "Player"
+    },
+    "nowPlaying": {
+        "label": "In riproduzione",
+        "close": "Chiudi In riproduzione",
+        "upNext": "A seguire",
+        "showLyrics": "Mostra testo",
+        "hideLyrics": "Nascondi testo",
+        "showUi": "Mostra interfaccia",
+        "hideUi": "Nascondi interfaccia",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Chiudi In riproduzione",
+        "hideUi": "Mostra/nascondi interfaccia",
+        "pauseResume": "Riproduci o metti in pausa",
+        "next": "Brano successivo",
+        "previous": "Brano precedente",
+        "toggleLyrics": "Mostra/nascondi testo",
+        "openNowPlaying": "Apri In riproduzione"
+    },
+    "partyButton": {
+        "defaultName": "Party d'ascolto",
+        "summary_one": "{{name}} ({{count}} ascoltatore)",
+        "summary_many": "{{name}} ({{count}} ascoltatori)",
+        "summary_other": "{{name}} ({{count}} ascoltatori)",
+        "open": "Apri il party d'ascolto: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Nascondi coda",
+        "hideLyrics": "Nascondi testo",
+        "noLyrics": "Nessun testo"
+    },
+    "download": {
+        "file": "Scarica file"
+    },
+    "radio": {
+        "loading": "Cerco altri brani per te…"
+    },
+    "seek": "Posizione",
+    "sleep": {
+        "title": "Timer di spegnimento",
+        "titleActive": "Timer di spegnimento (attivo)",
+        "endOfTrack": "Fine del brano",
+        "extend": "+{{duration}}",
+        "off": "Disattiva",
+        "customMinutes": "Minuti personalizzati",
+        "customPlaceholder": "Minuti",
+        "start": "Avvia",
+        "stopAfterTrack": "La riproduzione si fermerà dopo questo brano",
+        "set_one": "Timer di spegnimento impostato su {{count}} minuto",
+        "set_many": "Timer di spegnimento impostato su {{count}} minuti",
+        "set_other": "Timer di spegnimento impostato su {{count}} minuti",
+        "turnedOff": "Timer di spegnimento disattivato"
+    },
+    "transport": {
+        "enableShuffle": "Attiva riproduzione casuale",
+        "disableShuffle": "Disattiva riproduzione casuale",
+        "repeatOff": "Ripetizione disattivata",
+        "repeatAll": "Ripeti tutto",
+        "repeatOne": "Ripeti brano"
+    },
+    "volume": {
+        "label": "Volume",
+        "mute": "Disattiva audio",
+        "unmute": "Riattiva audio"
+    },
+    "notices": {
+        "report": "Segnala questo problema"
+    },
+    "queue": {
+        "clearConfirm": "Svuotare la coda?",
+        "clearConfirmLabel": "Svuota",
+        "startRadio": "Avvia Radio infinita",
+        "stopRadio": "Interrompi Radio infinita",
+        "titleWithCount": "Coda · {{total}}",
+        "download": "Scarica coda",
+        "likeAll": "Aggiungi tutti ai Preferiti",
+        "addToPlaylist": "Aggiungi la coda a una playlist",
+        "clear": "Svuota coda",
+        "empty": "La coda è vuota.",
+        "blocked": "Bloccato: {{reason}}",
+        "reorder": "Riordina {{title}}. Usa Alt + frecce per spostarlo",
+        "remove": "Rimuovi {{title}} dalla coda"
+    },
+    "lyrics": {
+        "options": "Opzioni del testo",
+        "syncOffset": "Sfasamento: {{offset}}",
+        "earlier": "Anticipa di {{step}}",
+        "later": "Posticipa di {{step}}",
+        "resetOffset": "Azzera sfasamento",
+        "romajiMode": "Sostituisci il giapponese con il romaji",
+        "downloadLrc": "Scarica LRC",
+        "downloadTtml": "Scarica TTML",
+        "downloadText": "Scarica testo",
+        "romanization": "Traslitterazione",
+        "translate": "Traduci in inglese",
+        "nothingPlaying": "Nessuna riproduzione",
+        "nothingPlayingHint": "Riproduci un brano per vederne il testo."
+    },
+    "visualizer": {
+        "label": "Visualizzatore",
+        "show": "Mostra visualizzatore",
+        "preset": "Preset",
+        "autoCycle": "Ciclo automatico dei preset",
+        "autoCycleOn": "Ciclo automatico dei preset attivo",
+        "autoCycleOff": "Ciclo automatico dei preset disattivato",
+        "warning": {
+            "title": "Avviso di fotosensibilità",
+            "description": "Il visualizzatore contiene luci lampeggianti e motivi in rapido movimento che possono provocare crisi nelle persone affette da epilessia fotosensibile. Si consiglia cautela nella visione.",
+            "confirm": "Procedi e non mostrare più"
+        },
+        "presets": {
+            "lcd": "Pixel LCD",
+            "particles": "Particelle",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Preset precedente",
+        "nextPreset": "Preset successivo"
+    },
+    "connect": {
+        "playingOn": "In riproduzione su {{device}}",
+        "playingTrackOn": "{{track}} · In riproduzione su {{device}}",
+        "connect": "Connetti a un dispositivo",
+        "moved": "Riproduzione spostata su {{device}}",
+        "movedElsewhere": "Riproduzione spostata su un altro dispositivo",
+        "devices": "Dispositivi",
+        "hint": "Disattiva in Impostazioni → Riproduzione per ascoltare brani diversi su ogni dispositivo.",
+        "thisDevice": "{{name}} (questo dispositivo)",
+        "playing": "In riproduzione",
+        "remoteProgress": "Avanzamento remoto",
+        "playHere": "Riproduci qui"
+    }
+}

@@ -1,0 +1,181 @@
+{
+    "menu": {
+        "label": "账号",
+        "labelWithName": "账号：{{name}}",
+        "signedIn": "已登录",
+        "myProfile": "我的主页",
+        "connectWith": "登录方式",
+        "unavailable": "不可用",
+        "email": "邮箱"
+    },
+    "signIn": {
+        "failed": "登录失败",
+        "description": "创建账号，即可在设备之间同步你的音乐库、歌单和播放历史。",
+        "continueWith": "通过 {{provider}} 继续",
+        "providerUnavailable": "{{provider}}（不可用）",
+        "continueWithEmail": "通过邮箱继续",
+        "privacy": "我们仅存储你的音乐数据和一个随机 ID。使用第三方登录时，对方绝不会向我们透露你的密码。"
+    },
+    "details": {
+        "label": "你的账号",
+        "loading": "正在加载账号",
+        "noProfile": "暂无公开个人主页",
+        "syncInfo": "登录期间，你的音乐库会在各设备间同步。",
+        "syncError": "同步问题：{{error}}",
+        "profileFailed": "无法加载你的个人主页。",
+        "viewProfile": "查看个人主页",
+        "dangerZone": "危险区域",
+        "dangerDescription": "从云端删除你已同步的音乐库、歌单、文件夹和播放历史。此设备上的数据将保留。",
+        "deleteCloud": "删除云端数据",
+        "deleteConfirm": {
+            "title": "删除云端数据？",
+            "description": "确定要从云端删除你的所有数据吗？此操作无法撤销。",
+            "confirm": "全部删除"
+        },
+        "deleted": "云端数据已删除",
+        "deleteFailed": "无法删除云端数据"
+    },
+    "email": {
+        "email": "邮箱",
+        "emailPlaceholder": "you@example.com",
+        "password": "密码",
+        "missingCredentials": "请输入邮箱和密码。",
+        "forgot": "忘记密码？",
+        "resetEmailMissing": "请输入你的邮箱地址以重置密码。",
+        "resetSent": "密码重置邮件已发送至 {{email}}",
+        "resetFailed": "重置邮件发送失败：{{error}}",
+        "signIn": {
+            "title": "使用邮箱登录",
+            "prompt": "还没有账号？",
+            "other": "立即注册"
+        },
+        "signUp": {
+            "title": "创建账号",
+            "submit": "创建账号",
+            "prompt": "已有账号？"
+        },
+        "verify": {
+            "title": "请查收邮件",
+            "description": "只需验证一次，确认此邮箱归你所有。",
+            "lead": "请输入发送至 <strong>{{email}}</strong> 的 6 位验证码。",
+            "code": "验证码",
+            "codeRequired": "请输入 6 位验证码。",
+            "submit": "验证",
+            "resend": "重新发送验证码",
+            "resendIn_other": "重新发送验证码（{{count}} 秒）"
+        }
+    },
+    "resetPassword": {
+        "title": "重置密码",
+        "invalidLink": "密码重置链接无效或缺失。",
+        "success": "密码重置成功，正在打开登录页面…",
+        "newPassword": "新密码",
+        "confirmPassword": "确认新密码",
+        "submit": "重置密码",
+        "tooShort_other": "密码长度至少为 {{count}} 个字符。",
+        "mismatch": "两次输入的密码不一致。"
+    },
+    "profile": {
+        "noun": "个人主页",
+        "user": "用户",
+        "notFound": "没有名为 @{{name}} 的用户。",
+        "loading": "正在加载个人主页",
+        "edit": "编辑资料",
+        "create": "创建个人主页",
+        "saved": "资料已保存",
+        "saveFailed": "无法保存资料",
+        "song": "歌曲",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "无结果",
+        "searchResults": "搜索结果",
+        "publicPlaylists": "公开歌单",
+        "noPublicPlaylists": "没有公开歌单",
+        "fields": {
+            "about": "简介",
+            "displayName": "显示名称",
+            "avatarUrl": "头像链接",
+            "bannerUrl": "横幅链接",
+            "website": "网站",
+            "lastfmUsername": "Last.fm 用户名",
+            "showPlaylists": "在我的个人主页上显示我的歌单",
+            "showLastfm": "在我的个人主页上显示我的 Last.fm 链接"
+        },
+        "username": {
+            "label": "用户名",
+            "empty": "用户名不能为空",
+            "invalid": "只能使用字母、数字、点、连字符或下划线",
+            "taken": "用户名已被占用",
+            "checking": "正在检查是否可用…",
+            "available": "用户名可用",
+            "checkFailed": "无法检查是否可用"
+        },
+        "favorites": {
+            "title": "最爱专辑",
+            "limit_other": "最多 {{count}} 张专辑",
+            "remove": "移除 {{title}}",
+            "whyPlaceholder": "为什么它是你的最爱？",
+            "whyLabel": "{{title}} 是你最爱的原因",
+            "maxReached": "已达上限",
+            "search": "搜索要添加的专辑"
+        },
+        "status": {
+            "listeningTo": "正在听",
+            "listeningToText": "正在听：{{text}}",
+            "hint": "选择一首歌曲或一张专辑显示在你的个人主页上",
+            "clear": "清除状态",
+            "search": "搜索歌曲或专辑"
+        },
+        "lastfm": {
+            "recent": "最近的播放记录",
+            "poweredBy": "数据来自 Last.fm",
+            "topArtists": "最常听的艺人",
+            "topAlbums": "最常听的专辑",
+            "topTracks": "最常听的歌曲",
+            "nowPlaying": "正在收听",
+            "playedAt": "{{date}} {{time}}",
+            "plays_other": "{{formatted}} 次播放",
+            "lookupFailed": "查询失败",
+            "trackNotFound": "未找到歌曲",
+            "artistNotFound": "音乐库中未找到该艺人",
+            "albumNotFound": "音乐库中未找到该专辑"
+        }
+    },
+    "donate": {
+        "title": "捐助",
+        "lede": "Monochrome 没有广告，也没有订阅。捐助用于支付服务器费用。",
+        "goal": "捐助目标",
+        "progress": "捐助目标进度",
+        "raisedOf": "已筹集，目标 {{goal}}",
+        "count_other": "{{count}} 笔捐助",
+        "none": "暂无捐助",
+        "thanks": "感谢 <b>{{names}}</b>",
+        "thanksMore_other": "感谢 <b>{{names}}</b> 及另外 {{count}} 位支持者",
+        "history": "你的捐助",
+        "linkCopied": "链接已复制",
+        "copyFailed": "复制失败",
+        "otherWays": {
+            "title": "其他支持方式",
+            "star": "在 GitHub 上点 Star",
+            "discord": "加入 Discord",
+            "share": "分享 Monochrome"
+        },
+        "methods": {
+            "crypto": "加密货币",
+            "card": "礼品卡"
+        },
+        "reminder": {
+            "title": "每月提醒",
+            "detail": "每月一条消息，可随时退订。",
+            "method": "提醒付款方式",
+            "contact": "Discord 用户名、用户 ID 或邮箱",
+            "contactRequired": "请输入你的 Discord 用户名、用户 ID 或邮箱。",
+            "set": "设置提醒",
+            "setting": "正在设置提醒…"
+        },
+        "banner": {
+            "title": "支持 Monochrome",
+            "text": "喜欢这里的音乐吗？Monochrome 完全免费、没有广告，全靠捐助运营。",
+            "later": "以后再说"
+        }
+    }
+}

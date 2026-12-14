@@ -60,7 +60,7 @@
 }
 
 .readMore {
-    margin-left: var(--space-2);
+    margin-inline-start: var(--space-2);
     color: var(--color-fg);
     font-weight: var(--weight-semibold);
 }

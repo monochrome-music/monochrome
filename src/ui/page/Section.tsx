@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'wouter';
 import styles from './Section.module.css';
 
@@ -11,7 +12,8 @@ interface SectionHeaderProps {
     id?: string;
 }
 
-function SectionHeader({ title, href, seeAllLabel = 'See all', actions, id }: SectionHeaderProps) {
+function SectionHeader({ title, href, seeAllLabel, actions, id }: SectionHeaderProps) {
+    const { t } = useTranslation();
     return (
         <div className={styles.header}>
             <h2 id={id} className={styles.title}>
@@ -22,7 +24,7 @@ function SectionHeader({ title, href, seeAllLabel = 'See all', actions, id }: Se
                     {actions}
                     {href && (
                         <Link href={href} className={styles.seeAll}>
-                            {seeAllLabel}
+                            {seeAllLabel ?? t('common.actions.seeAll')}
                         </Link>
                     )}
                 </div>

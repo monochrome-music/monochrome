@@ -1,5 +1,6 @@
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Artist, Track } from '@/engine/types';
 import { ConnectedTrackList } from '@/features/shared';
 import { useLibrary } from '@/stores/library';
@@ -10,6 +11,7 @@ const byArtist = (artistId: string) => (track: Track) =>
     track.artist.id === artistId || track.artists.some((artist) => artist.id === artistId);
 
 export function LibraryTracks({ artist }: { artist: Artist }) {
+    const { t } = useTranslation();
     const [open, setOpen] = useState(true);
     const liked = useLibrary((state) => state.favorites.track);
     const playlistTracks = usePlaylistTracks();
@@ -26,7 +28,7 @@ export function LibraryTracks({ artist }: { artist: Artist }) {
 
     return (
         <Section
-            title={`In your library (${tracks.length})`}
+            title={t('catalog.artist.inLibrary', { count: tracks.length })}
             actions={
                 <Button
                     variant="ghost"
@@ -35,7 +37,7 @@ export function LibraryTracks({ artist }: { artist: Artist }) {
                     aria-expanded={open}
                     onClick={() => setOpen(!open)}
                 >
-                    {open ? 'Hide' : 'Show'}
+                    {open ? t('catalog.artist.hide') : t('catalog.artist.show')}
                 </Button>
             }
         >
@@ -45,7 +47,7 @@ export function LibraryTracks({ artist }: { artist: Artist }) {
                     context={{ key: `artist:${artist.id}:library`, artistId: artist.id }}
                     showCover
                     showAlbum
-                    label={`Your tracks by ${artist.name}`}
+                    label={t('catalog.artist.yourTracks', { name: artist.name })}
                 />
             )}
         </Section>

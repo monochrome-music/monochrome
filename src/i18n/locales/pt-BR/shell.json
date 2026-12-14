@@ -1,0 +1,230 @@
+{
+    "nav": {
+        "home": "Início",
+        "library": "Biblioteca",
+        "recent": "Recentes",
+        "unreleased": "Inéditas",
+        "donate": "Doar",
+        "settings": "Configurações",
+        "about": "Sobre",
+        "getApp": "Baixe o app",
+        "parties": "Sessões"
+    },
+    "sidebar": {
+        "label": "Principal",
+        "home": "Início do Monochrome",
+        "expand": "Expandir barra lateral",
+        "collapse": "Recolher barra lateral",
+        "closeMenu": "Fechar menu",
+        "more": "Mais",
+        "pinned": "Fixados"
+    },
+    "header": {
+        "openMenu": "Abrir menu",
+        "back": "Voltar",
+        "forward": "Avançar",
+        "account": "Conta"
+    },
+    "search": {
+        "placeholder": "Busque músicas, artistas, álbuns…",
+        "recent": "Buscas recentes",
+        "suggestions": "Sugestões",
+        "removeHistory": "Remover {{query}} do histórico",
+        "clearHistory": "Limpar todo o histórico"
+    },
+    "notFound": {
+        "title": "Página não encontrada",
+        "description": "Esta página não existe ou foi movida.",
+        "goHome": "Ir para o início"
+    },
+    "routeError": {
+        "title": "Esta página travou",
+        "retry": "Tentar novamente"
+    },
+    "update": {
+        "title": "Atualização disponível",
+        "desktopDescription": "O Monochrome {{version}} está disponível.",
+        "webDescription": "Uma nova versão do Monochrome está disponível.",
+        "action": "Atualizar agora",
+        "failed": "Falha na atualização"
+    },
+    "ui": {
+        "explicit": {
+            "label": "Explícito",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "Pausado",
+            "nowPlaying": "Tocando agora"
+        },
+        "media": {
+            "play": "Tocar {{title}}",
+            "pause": "Pausar {{title}}"
+        },
+        "track": {
+            "select": "Selecionar {{title}}",
+            "moreOptions": "Mais opções"
+        },
+        "shelf": {
+            "scrollBackward": "Rolar para a esquerda",
+            "scrollForward": "Rolar para a direita"
+        },
+        "skeleton": {
+            "page": "Carregando",
+            "tracks": "Carregando músicas"
+        },
+        "spinner": {
+            "loading": "Carregando"
+        },
+        "search": {
+            "clear": "Limpar busca"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "Notificações",
+            "close": "Fechar notificação"
+        }
+    },
+    "palette": {
+        "label": "Paleta de comandos",
+        "placeholder": "Busque comandos, músicas, configurações…",
+        "searchSettings": "Buscar nas configurações…",
+        "empty": "Nenhum comando encontrado",
+        "settingsGroup": "Configurações • {{tab}}",
+        "footer": {
+            "navigate": "navegar",
+            "select": "selecionar",
+            "close": "fechar"
+        },
+        "groups": {
+            "navigation": "Navegação",
+            "playback": "Reprodução",
+            "nowPlaying": "Tocando agora",
+            "view": "Exibição",
+            "queue": "Fila",
+            "audio": "Áudio",
+            "account": "Conta",
+            "library": "Biblioteca",
+            "theme": "Tema",
+            "system": "Sistema"
+        },
+        "nav": {
+            "goTo": "Ir para {{page}}",
+            "home": "Início",
+            "library": "Biblioteca",
+            "libraryKeywords": "favoritos playlists curtidas biblioteca coleção",
+            "recent": "Tocadas recentemente",
+            "recentKeywords": "histórico recentes",
+            "unreleased": "Inéditas",
+            "parties": "Sessões em grupo",
+            "partiesKeywords": "sessão grupo festa juntos amigos ouvir",
+            "settings": "Configurações",
+            "settingsKeywords": "preferências opções ajustes",
+            "about": "Sobre",
+            "donate": "Doar",
+            "donateKeywords": "apoiar doação contribuir ajudar",
+            "download": "Baixe o app",
+            "downloadKeywords": "instalar desktop computador celular mobile android ios aplicativo",
+            "account": "Conta",
+            "accountKeywords": "perfil usuário"
+        },
+        "quality": {
+            "lossless": "Sem perdas (FLAC)",
+            "high": "Alta (AAC 320)",
+            "low": "Baixa (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "Próxima música",
+            "previousTrack": "Música anterior",
+            "likeTrack": "Curtir música atual",
+            "startRadio": "Iniciar rádio infinita",
+            "stopRadio": "Parar rádio infinita",
+            "openNowPlaying": "Abrir Tocando agora",
+            "shuffle": "Ativar/desativar aleatório",
+            "repeat": "Alternar modo de repetição",
+            "mute": "Silenciar",
+            "unmute": "Ativar som",
+            "volumeUp": "Aumentar volume",
+            "volumeDown": "Diminuir volume",
+            "showQueue": "Mostrar fila",
+            "clearQueue": "Limpar fila",
+            "showLyrics": "Mostrar letra",
+            "visualizerOn": "Ativar visualizador",
+            "visualizerOff": "Desativar visualizador",
+            "visualizerPreset": "Visualizador: {{preset}}",
+            "quality": "Qualidade de streaming: {{quality}}",
+            "sleepTimer_one": "Timer de sono: {{count}} minuto",
+            "sleepTimer_other": "Timer de sono: {{count}} minutos",
+            "sleepTimer_many": "Timer de sono: {{count}} minutos",
+            "sleepTimerOff": "Desativar timer de sono",
+            "signInDiscord": "Entrar com Discord",
+            "createPlaylist": "Criar playlist",
+            "downloadTrack": "Baixar música atual",
+            "likeQueue": "Curtir tudo na fila",
+            "downloadQueue": "Baixar fila",
+            "viewProfile": "Ver perfil",
+            "editProfile": "Editar perfil",
+            "createFolder": "Criar pasta",
+            "theme": "Tema: {{theme}}",
+            "clearCache": "Limpar cache",
+            "shortcuts": "Ver atalhos de teclado",
+            "exportData": "Exportar dados",
+            "searchSettings": "Buscar nas configurações…"
+        },
+        "keywords": {
+            "likeTrack": "curtir favorito favoritar descurtir coração gostei",
+            "radio": "rádio reprodução automática autoplay semelhantes parecidas",
+            "nowPlaying": "tocando agora tela cheia capa",
+            "volumeUp": "mais alto aumentar som",
+            "volumeDown": "mais baixo diminuir abaixar som",
+            "visualizerPreset": "predefinição estilo visualizador",
+            "quality": "qualidade taxa de bits bitrate flac sem perdas",
+            "sleepTimer": "timer de sono temporizador dormir parar",
+            "createPlaylist": "nova playlist criar lista",
+            "downloadTrack": "baixar download salvar música atual",
+            "likeQueue": "curtir tudo favoritos coração",
+            "downloadQueue": "baixar download salvar tudo fila",
+            "viewProfile": "perfil conta usuário eu",
+            "editProfile": "editar perfil nome de usuário avatar foto nome de exibição",
+            "createFolder": "criar nova pasta adicionar organizar",
+            "theme": "tema aparência cores {{theme}}",
+            "clearCache": "cache limpar redefinir apagar",
+            "shortcuts": "atalhos de teclado teclas comandos hotkeys",
+            "exportData": "exportar backup cópia de segurança dados salvar",
+            "searchSettings": "configuração buscar procurar preferência opção ajustes configurar"
+        },
+        "toasts": {
+            "queueEmpty": "A fila está vazia",
+            "profileFailed": "Não foi possível carregar o perfil",
+            "themeSet": "Tema alterado para {{theme}}",
+            "cacheCleared": "Cache limpo"
+        }
+    },
+    "about": {
+        "title": "Sobre o Monochrome",
+        "description": "O Monochrome é um cliente de streaming de música leve e focado em privacidade, feito para reprodução de áudio em alta fidelidade. Criado com tecnologias web modernas, ele oferece uma experiência de audição limpa e sem distrações.",
+        "support": {
+            "title": "Apoie o Monochrome",
+            "description": "Se o Monochrome tem sido útil para você e você puder, considere fazer uma doação.<br/>Ela ajuda a pagar o servidor e o domínio, e você ainda nos apoia :)",
+            "donate": "Doar para o Monochrome",
+            "star": "Dar estrela no GitHub"
+        },
+        "credit": "feito com <heart/> por <link>{{name}}</link>.",
+        "love": "amor",
+        "commissions": "Também aceitamos trabalhos de programação pagos (não trabalhamos de graça)! Fale com qualquer um de nós para saber mais.",
+        "contributors": {
+            "title": "Lista de colaboradores:",
+            "failed": "Falha ao carregar a lista de colaboradores",
+            "loading": "Carregando colaboradores",
+            "count_one": "Contribuições: {{value}}",
+            "count_other": "Contribuições: {{value}}",
+            "count_many": "Contribuições: {{value}}"
+        },
+        "version": "Versão {{version}}",
+        "commit": "Commit",
+        "disclaimer": "Este é um cliente independente, sem afiliação ou endosso de nenhum serviço de streaming de música.",
+        "legal": "Este aplicativo não hospeda, armazena nem distribui nenhum arquivo de mídia.<br/>Todo o conteúdo exibido ou acessado por meio deste app é fornecido por serviços e APIs de terceiros disponíveis publicamente na internet.<br/>Não controlamos, operamos nem mantemos nenhuma fonte de conteúdo externa e não somos responsáveis pela precisão, disponibilidade ou legalidade de qualquer conteúdo fornecido por terceiros.<br/>Os usuários são os únicos responsáveis pela forma como usam este aplicativo e por garantir que esse uso esteja de acordo com as leis e regulamentos aplicáveis em sua jurisdição."
+    }
+}

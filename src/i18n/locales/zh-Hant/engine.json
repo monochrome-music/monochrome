@@ -1,0 +1,175 @@
+{
+    "format": {
+        "minutes": "{{minutes}} 分鐘",
+        "hoursMinutes": "{{hours}} 小時 {{minutes}} 分鐘",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "未知標題",
+        "artist": "未知藝人",
+        "album": "未知專輯"
+    },
+    "errors": {
+        "contentBlocked": "此內容無法使用。",
+        "trackUnavailable": "此歌曲無法使用"
+    },
+    "playback": {
+        "unavailable": "目前沒有任何來源提供「{{title}}」。",
+        "unavailableUntitled": "目前沒有任何來源提供這首歌曲。",
+        "turnstile": "播放前的快速驗證"
+    },
+    "party": {
+        "playbackNotReady": "播放功能尚未準備好進行聆聽派對。",
+        "guest": "訪客",
+        "member": "成員",
+        "defaultName": "{{owner}} 的派對",
+        "defaultNameAnonymous": "聆聽派對",
+        "errors": {
+            "timeout": "聆聽派對請求逾時。",
+            "notOpen": "聆聽派對連線尚未開啟。",
+            "connect": "無法連線至聆聽派對伺服器。",
+            "closed": "聆聽派對連線已關閉。",
+            "failed": "聆聽派對請求失敗。",
+            "unexpected": "派對回應異常。"
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "彈出式視窗遭到封鎖！請允許彈出式視窗。"
+    },
+    "donations": {
+        "reminderDiscord": "已設定提醒。我們已私訊 {{name}}，隨時可以使用訊息中的「取消訂閱」按鈕停止。",
+        "reminderEmail": "已為 {{name}} 設定提醒。每封郵件都附有取消訂閱連結。",
+        "error": "發生錯誤，請再試一次。",
+        "status": {
+            "received": "已收到贊助",
+            "receivedAmount": "已收到 {{amount}}",
+            "thanks": "感謝你支持 Monochrome。",
+            "expired": "付款已逾期",
+            "expiredDetail": "期限內未收到任何款項。",
+            "failed": "付款失敗",
+            "refunded": "已退款",
+            "retry": "請重新發起一筆贊助再試一次。",
+            "detected": "已偵測到付款",
+            "detectedAmount": "已偵測到 {{amount}}",
+            "confirming": "正在等待網路確認。你可以關閉此頁面，稍後隨時回來查看。",
+            "waiting": "正在等待你的付款",
+            "waitingDetail": "網路上偵測到付款後，此頁面會自動更新。"
+        },
+        "label": {
+            "received": "已收到",
+            "failed": "失敗",
+            "refunded": "已退款",
+            "expired": "已逾期",
+            "confirming": "確認中",
+            "waiting": "等待中"
+        },
+        "goal": {
+            "target": "已募得（目標 {{goal}}）",
+            "targetWithCount_other": "已募得（目標 {{goal}}）· {{count}} 筆贊助"
+        }
+    },
+    "account": {
+        "defaultName": "使用者",
+        "validation": {
+            "credentials": "請輸入電子郵件和密碼。",
+            "resetEmail": "請輸入你的電子郵件地址以重設密碼。",
+            "passwordLength_other": "密碼至少須包含 {{count}} 個字元。",
+            "passwordMismatch": "兩次輸入的密碼不一致。"
+        },
+        "errors": {
+            "verification": "驗證失敗",
+            "resetEmail": "無法寄送重設郵件",
+            "resetPassword": "無法重設密碼",
+            "server": "驗證伺服器錯誤：{{status}}"
+        }
+    },
+    "probe": {
+        "source": "來源",
+        "auto": "自動",
+        "format": "格式",
+        "bitDepth": "位元深度",
+        "sampleRate": "取樣率",
+        "bitrate": "位元率",
+        "channels": "聲道",
+        "lossless": "{{format}}（無損）",
+        "lossy": "{{format}}（有損）",
+        "bits": "{{value}} 位元",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "單聲道",
+        "stereo": "立體聲",
+        "channelCount_other": "{{count}} 聲道"
+    },
+    "speakers": {
+        "frontLeft": "前左",
+        "frontRight": "前右",
+        "center": "中置",
+        "sub": "重低音",
+        "surroundLeft": "環繞左",
+        "surroundRight": "環繞右",
+        "backLeft": "後左",
+        "backRight": "後右"
+    },
+    "releases": {
+        "downloadApk": "下載 APK",
+        "downloadIpa": "下載 IPA",
+        "installer": "安裝程式（.exe）",
+        "appleSilicon": "Apple Silicon（.dmg）"
+    },
+    "visualizers": {
+        "lcd": "LCD 像素",
+        "particles": "粒子"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "所有可用來源的下載都已停滯，請稍後再試。",
+            "conversion": "轉換失敗：{{message}}",
+            "notFound": "在提供者中找不到這首歌曲",
+            "forbidden": "這首歌曲無法下載",
+            "rateLimited": "請求次數過多，請稍候再試。",
+            "noStream": "這首歌曲沒有可用的音訊串流",
+            "generic": "下載失敗，請再試一次。"
+        },
+        "phase": {
+            "resolving": "解析中",
+            "downloading": "下載中",
+            "converting": "轉換中",
+            "tagging": "寫入中繼資料"
+        },
+        "progress": {
+            "queued": "排隊中",
+            "cancelled": "已取消",
+            "starting": "即將開始",
+            "done": "完成",
+            "tracks_other": "{{current}}/{{count}} 首歌曲",
+            "releases_other": "{{current}}/{{count}} 個作品"
+        },
+        "failedMore_other": "{{titles}} 及另外 {{count}} 首"
+    },
+    "import": {
+        "unknownItem": "未知項目",
+        "unknownTrack": "未知歌曲",
+        "importingTrack": "正在匯入歌曲…",
+        "importingAlbum": "正在匯入專輯…",
+        "importingArtist": "正在匯入藝人…"
+    },
+    "library": {
+        "folderNotFound": "找不到資料夾",
+        "playlistNotFound": "找不到播放清單"
+    },
+    "offline": {
+        "failed": "離線下載失敗"
+    },
+    "lyrics": {
+        "offset": "{{value}} 秒"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "停用 Discord RPC",
+            "enableDiscord": "啟用 Discord RPC",
+            "quit": "結束"
+        }
+    }
+}

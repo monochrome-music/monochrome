@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { Track } from '@/engine/types';
+import { formatDate } from '@/i18n/format';
 import { groupByDay } from './groupByDay';
 
 const track = (id: string) => ({ id, title: id }) as unknown as Track;
@@ -19,7 +20,7 @@ describe('groupByDay', () => {
         expect(groups.map((group) => group.label)).toEqual([
             'Today',
             'Yesterday',
-            new Date(2026, 5, 1).toLocaleDateString(undefined, {
+            formatDate(new Date(2026, 5, 1), {
                 weekday: 'long',
                 year: 'numeric',
                 month: 'long',

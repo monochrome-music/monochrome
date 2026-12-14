@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from 'react-i18next';
 import { isBlockedTrackerTrack } from '@/engine/api/content-filter';
 import { getTrackerTrack, type TrackerTrackPage as TrackerTrackData } from '@/engine/api/unreleased';
 import {
@@ -17,6 +18,7 @@ import { PageHeader, PageSkeleton, TextLink } from '@/ui';
 import { DmcaNotice } from './DmcaNotice';
 
 function TrackerTrackView({ data: { project, era, track } }: { data: TrackerTrackData }) {
+    const { t } = useTranslation();
     const { sheetId } = project.artist;
     const queue = availableTracks(era.tracks);
     const source = eraSource(sheetId, era);
@@ -33,32 +35,36 @@ function TrackerTrackView({ data: { project, era, track } }: { data: TrackerTrac
 
     return (
         <>
-            <title>{`${track.title} - ${project.artist.name}`}</title>
+            <title>{t('catalog.track.documentTitle', { title: track.title, artist: project.artist.name })}</title>
             <PageHeader
                 title={track.title}
-                type="Unreleased Song"
+                type={t('catalog.unreleased.song')}
                 cover={cover}
                 backdrop={cover}
                 meta={[
-                    <>
-                        By{' '}
-                        <TextLink href={unreleasedPath(sheetId)} tone="default">
-                            {project.artist.name}
-                        </TextLink>
-                    </>,
-                    <>
-                        From{' '}
-                        <TextLink href={unreleasedPath(sheetId, era.name)} tone="default">
-                            {era.name}
-                        </TextLink>
-                    </>,
+                    <Trans
+                        key="by"
+                        i18nKey="catalog.unreleased.byArtist"
+                        values={{ name: project.artist.name }}
+                        components={{
+                            link: <TextLink href={unreleasedPath(sheetId)} tone="default" children={null} />,
+                        }}
+                    />,
+                    <Trans
+                        key="from"
+                        i18nKey="catalog.unreleased.fromProject"
+                        values={{ name: era.name }}
+                        components={{
+                            link: <TextLink href={unreleasedPath(sheetId, era.name)} tone="default" children={null} />,
+                        }}
+                    />,
                     era.timeline,
                     formatTime(track.duration),
                 ]}
                 actions={
                     <CollectionActions
                         playback={playback}
-                        playLabel="Play Track"
+                        playLabel={t('catalog.track.playTrack')}
                         shuffle={false}
                         disabled={track.unavailable}
                     />
@@ -71,12 +77,13 @@ function TrackerTrackView({ data: { project, era, track } }: { data: TrackerTrac
 }
 
 export function TrackerTrackPage({ id }: { id: string }) {
+    const { t } = useTranslation();
     const blocked = isBlockedTrackerTrack(id);
     const { data, error, reload } = useQuery(blocked ? null : `tracker:track:${id}`, (signal) =>
         getTrackerTrack(id, { signal })
     );
     if (blocked) return <DmcaNotice />;
     if (data) return <TrackerTrackView data={data} />;
-    if (error) return <LoadError error={error} what="Track" onRetry={reload} />;
+    if (error) return <LoadError error={error} what={t('common.nouns.track')} onRetry={reload} />;
     return <PageSkeleton />;
 }

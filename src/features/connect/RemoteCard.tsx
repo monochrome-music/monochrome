@@ -1,5 +1,6 @@
 import { SkipBack, SkipForward } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { coverSrc, trackTitle } from '@/features/shared';
 import { getTrackArtists } from '@/lib/track';
 import { remotePosition, useConnect } from '@/stores/connect';
@@ -18,6 +19,7 @@ const useTick = (active: boolean): void => {
 };
 
 export function RemoteCard() {
+    const { t } = useTranslation();
     const device = useConnect((state) => state.remoteDevice);
     const remote = useConnect((state) => state.remote);
     const selfId = useConnect((state) => state.selfId);
@@ -33,21 +35,38 @@ export function RemoteCard() {
                 <div className={styles.remoteInfo}>
                     <div className={styles.remoteTitle}>{trackTitle(track)}</div>
                     <div className={styles.remoteArtist}>{getTrackArtists(track)}</div>
-                    <ProgressBar value={progress} label="Remote progress" tone="success" className={styles.bar} />
+                    <ProgressBar
+                        value={progress}
+                        label={t('player.connect.remoteProgress')}
+                        tone="success"
+                        className={styles.bar}
+                    />
                 </div>
             </div>
             <div className={styles.controls}>
-                <IconButton label="Previous" icon={<SkipBack />} size="sm" round onClick={() => command('previous')} />
                 <IconButton
-                    label={remote.playing ? 'Pause' : 'Play'}
+                    label={t('common.actions.previous')}
+                    icon={<SkipBack />}
+                    size="sm"
+                    round
+                    onClick={() => command('previous')}
+                />
+                <IconButton
+                    label={remote.playing ? t('common.actions.pause') : t('common.actions.play')}
                     icon={<PlayPauseIcon playing={remote.playing} />}
                     size="sm"
                     round
                     onClick={() => command('toggle')}
                 />
-                <IconButton label="Next" icon={<SkipForward />} size="sm" round onClick={() => command('next')} />
+                <IconButton
+                    label={t('common.actions.next')}
+                    icon={<SkipForward />}
+                    size="sm"
+                    round
+                    onClick={() => command('next')}
+                />
                 <Button size="sm" pill className={styles.here} onClick={() => transfer(selfId)}>
-                    Play here
+                    {t('player.connect.playHere')}
                 </Button>
             </div>
         </>

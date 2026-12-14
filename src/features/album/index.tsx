@@ -1,5 +1,6 @@
 import { ShieldAlert } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation, useParams } from 'wouter';
 import { getAlbum } from '@/engine/api/catalog';
 import { resolveLegacyAlbum } from '@/engine/api/entity-id';
@@ -18,6 +19,7 @@ const isUnavailable = ({ album, tracks }: AlbumData) =>
     isHardcodedBlockedAlbum(album) || (tracks.length > 0 && tracks.every(isHardcodedBlockedTrack));
 
 function AlbumView({ data }: { data: AlbumData }) {
+    const { t } = useTranslation();
     const { album } = data;
     const page = useMemo(() => ({ album, tracks: [...data.tracks].sort(byPosition) }), [album, data.tracks]);
 
@@ -29,14 +31,14 @@ function AlbumView({ data }: { data: AlbumData }) {
         return (
             <EmptyState
                 icon={<ShieldAlert />}
-                title="Unavailable"
-                description="This content is unavailable due to a DMCA notice."
+                title={t('catalog.dmca.title')}
+                description={t('catalog.dmca.description')}
             />
         );
 
     return (
         <>
-            <title>{`${album.title} - ${album.artist.name}`}</title>
+            <title>{t('catalog.track.documentTitle', { title: album.title, artist: album.artist.name })}</title>
             <AlbumHero page={page} />
             <AlbumTracks page={page} />
             <AlbumCredits page={page} />
@@ -46,6 +48,7 @@ function AlbumView({ data }: { data: AlbumData }) {
 }
 
 export default function AlbumPage() {
+    const { t } = useTranslation();
     const { id = '' } = useParams<{ id: string }>();
     const [, navigate] = useLocation();
     const { data, error, reload } = useQuery(`album:${id}`, async (signal) => {
@@ -54,6 +57,6 @@ export default function AlbumPage() {
         return getAlbum(real ?? id, { signal });
     });
     if (data) return <AlbumView key={id} data={data} />;
-    if (error) return <LoadError error={error} what="Album" onRetry={reload} />;
+    if (error) return <LoadError error={error} what={t('common.nouns.album')} onRetry={reload} />;
     return <PageSkeleton />;
 }

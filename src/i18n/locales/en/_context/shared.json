@@ -1,0 +1,86 @@
+{
+    "shared": {
+        "artistSeparator": "Separator placed between artist names in a list, including the trailing space",
+        "like": {
+            "add": "Menu item / button: adds the item to the user's Liked collection",
+            "remove": "Menu item / button: removes the item from the user's Liked collection"
+        },
+        "cards": {
+            "mix": "Card subtitle: the item is an auto-generated mix (playlist); noun (short)",
+            "yearPrefix": "Release year shown before the artist links on an album card; keep the separator and trailing space",
+            "artistsYear": "Track card subtitle; {{artists}} is a list of artist names, {{year}} the release year"
+        },
+        "menu": {
+            "unpin": "Menu item: verb, removes the item from the sidebar (short)",
+            "pin": "Menu item: verb (short)",
+            "goToProject": "Menu item: open the unreleased-music project (era) this track belongs to",
+            "openInHarmony": "Harmony is the name of an external metadata website; keep it untranslated",
+            "likeAll": "Menu item: verb, like all selected tracks (short)",
+            "requested": "Toast after requesting a song in a listening party"
+        },
+        "selection": {
+            "count_one": "Number of selected tracks (short)",
+            "count_other": "Number of selected tracks (short)",
+            "clear": "Button: verb, clears the selection (short)"
+        },
+        "pageStates": {
+            "notFound": "Page title; {{what}} is a capitalized translated noun such as 'Album' or 'Playlist'. Rephrase freely (e.g. 'Not found: {{what}}') if your grammar needs it",
+            "notFoundDescription": "{{whatLower}} is the same noun in lowercase, {{what}} the capitalized form; use whichever fits, or rephrase so the noun stands alone",
+            "loadFailed": "{{whatLower}} is a lowercase translated noun such as 'album'; {{what}} is the capitalized form; rephrase if gender/case needs it",
+            "unavailable": "Page title: the content cannot be shown (short)"
+        },
+        "form": {
+            "name": "Form field label: name of a playlist or folder (short)",
+            "optional": "Hint next to a form field that can be left empty (short)"
+        },
+        "cover": {
+            "upload": "Button: verb, upload an image file (short)"
+        },
+        "import": {
+            "chooseFile": "Button (short)",
+            "guideSpotify": "<link> wraps the name of the Exportify website; keep the tags",
+            "guideApple": "<link> wraps the name of the TuneMyMusic website; keep the tags",
+            "progressCount": "Import progress counter, e.g. '12 / 40'",
+            "creatingPlaylist": "{{item}} is a playlist name",
+            "addingTrack": "{{item}} is a track title",
+            "addingAlbum": "{{item}} is an album title",
+            "addingArtist": "{{item}} is an artist name",
+            "librarySummary": "{{items}} is a list such as '3 tracks, 2 artists' or the 'nothing new' text",
+            "nothingNew": "Inserted into librarySummary when nothing was imported; lowercase mid-sentence",
+            "missing": {
+                "ok": "Button: closes the dialog (short)"
+            }
+        },
+        "quality": {
+            "tiers": {
+                "hires": "Audio quality tier name (short)",
+                "lossless": "Audio quality tier name (short)",
+                "lossy": "Audio quality tier name (short)"
+            },
+            "bitDepth": "Audio bit depth, e.g. '24 bit' (short)",
+            "channels": "Number of audio channels, e.g. '6 ch' (short)",
+            "via": "{{source}} is the name of the server/source that delivered the audio",
+            "pcmVia": "{{kbps}} is the uncompressed bitrate; {{source}} the server/source name",
+            "auto": "Shown as the source when it was picked automatically; lowercase (short)"
+        },
+        "downloads": {
+            "clear": "Button: verb, removes finished downloads from the list (short)",
+            "groupActive": "Section heading (short)",
+            "groupFinished": "Section heading (short)",
+            "converting": "Status of a track being converted to another audio format (short)",
+            "detail": {
+                "sizeOf": "{{received}} and {{total}} are formatted sizes such as '3.2 MB'",
+                "speed": "{{speed}} is a formatted size such as '1.2 MB'; '/s' means per second",
+                "partialNames": "{{names}} is a list of track titles that failed"
+            }
+        },
+        "appDownload": {
+            "olderVersions": "<mobile> and <desktop> wrap links to the release pages of the mobile and desktop apps; keep the tags",
+            "yourDevice": "Badge on the platform the user is currently on (short)",
+            "version": "App version label, e.g. 'v1.2.3' (short)"
+        },
+        "offline": {
+            "downloaded": "Badge tooltip: the track is saved for offline listening (short)"
+        }
+    }
+}

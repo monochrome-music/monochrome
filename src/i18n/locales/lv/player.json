@@ -1,0 +1,138 @@
+{
+    "bar": {
+        "label": "Atskaņotājs"
+    },
+    "nowPlaying": {
+        "label": "Tagad skan",
+        "close": "Aizvērt „Tagad skan”",
+        "upNext": "Nākamā",
+        "showLyrics": "Rādīt dziesmas vārdus",
+        "hideLyrics": "Paslēpt dziesmas vārdus",
+        "showUi": "Rādīt saskarni",
+        "hideUi": "Paslēpt saskarni",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Aizvērt „Tagad skan”",
+        "hideUi": "Pārslēgt saskarni",
+        "pauseResume": "Atskaņot vai pauzēt",
+        "next": "Nākamā dziesma",
+        "previous": "Iepriekšējā dziesma",
+        "toggleLyrics": "Pārslēgt dziesmas vārdus",
+        "openNowPlaying": "Atvērt „Tagad skan”"
+    },
+    "partyButton": {
+        "defaultName": "Klausīšanās ballīte",
+        "summary_zero": "{{name}} ({{count}} klausītāji)",
+        "summary_one": "{{name}} ({{count}} klausītājs)",
+        "summary_other": "{{name}} ({{count}} klausītāji)",
+        "open": "Atvērt klausīšanās ballīti: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Paslēpt rindu",
+        "hideLyrics": "Paslēpt dziesmas vārdus",
+        "noLyrics": "Nav dziesmas vārdu"
+    },
+    "download": {
+        "file": "Lejupielādēt failu"
+    },
+    "radio": {
+        "loading": "Meklējam tev vēl dziesmas…"
+    },
+    "seek": "Pozīcija",
+    "sleep": {
+        "title": "Miega taimeris",
+        "titleActive": "Miega taimeris (ieslēgts)",
+        "endOfTrack": "Dziesmas beigās",
+        "extend": "+{{duration}}",
+        "off": "Izslēgt",
+        "customMinutes": "Pielāgotas minūtes",
+        "customPlaceholder": "Minūtes",
+        "start": "Sākt",
+        "stopAfterTrack": "Atskaņošana apstāsies pēc šīs dziesmas",
+        "set_zero": "Miega taimeris iestatīts uz {{count}} minūtēm",
+        "set_one": "Miega taimeris iestatīts uz {{count}} minūti",
+        "set_other": "Miega taimeris iestatīts uz {{count}} minūtēm",
+        "turnedOff": "Miega taimeris izslēgts"
+    },
+    "transport": {
+        "enableShuffle": "Ieslēgt jaukšanu",
+        "disableShuffle": "Izslēgt jaukšanu",
+        "repeatOff": "Atkārtošana izslēgta",
+        "repeatAll": "Atkārtot visu",
+        "repeatOne": "Atkārtot vienu"
+    },
+    "volume": {
+        "label": "Skaļums",
+        "mute": "Izslēgt skaņu",
+        "unmute": "Ieslēgt skaņu"
+    },
+    "notices": {
+        "report": "Ziņot par šo problēmu"
+    },
+    "queue": {
+        "clearConfirm": "Notīrīt rindu?",
+        "clearConfirmLabel": "Notīrīt",
+        "startRadio": "Sākt bezgalīgo radio",
+        "stopRadio": "Apturēt bezgalīgo radio",
+        "titleWithCount": "Rinda · {{total}}",
+        "download": "Lejupielādēt rindu",
+        "likeAll": "Iecienīt visas",
+        "addToPlaylist": "Pievienot rindu atskaņošanas sarakstam",
+        "clear": "Notīrīt rindu",
+        "empty": "Rinda ir tukša.",
+        "blocked": "Bloķēts: {{reason}}",
+        "reorder": "Pārkārtot: {{title}}. Pārvieto ar Alt un bulttaustiņiem",
+        "remove": "Noņemt no rindas: {{title}}"
+    },
+    "lyrics": {
+        "options": "Dziesmas vārdu iestatījumi",
+        "syncOffset": "Sinhronizācijas nobīde: {{offset}}",
+        "earlier": "Agrāk par {{step}}",
+        "later": "Vēlāk par {{step}}",
+        "resetOffset": "Atiestatīt nobīdi",
+        "romajiMode": "Aizstāt japāņu tekstu ar romadzi",
+        "downloadLrc": "Lejupielādēt LRC",
+        "downloadTtml": "Lejupielādēt TTML",
+        "downloadText": "Lejupielādēt tekstu",
+        "romanization": "Romanizācija",
+        "translate": "Tulkot angļu valodā",
+        "nothingPlaying": "Nekas neskan",
+        "nothingPlayingHint": "Atskaņo dziesmu, lai redzētu tās vārdus."
+    },
+    "visualizer": {
+        "label": "Vizualizētājs",
+        "show": "Rādīt vizualizētāju",
+        "preset": "Stils",
+        "autoCycle": "Automātiski mainīt stilus",
+        "autoCycleOn": "Automātiskā stilu maiņa ieslēgta",
+        "autoCycleOff": "Automātiskā stilu maiņa izslēgta",
+        "warning": {
+            "title": "Brīdinājums par fotojutīgumu",
+            "description": "Vizualizētājā ir mirgojoša gaisma un strauji mainīgi raksti, kas cilvēkiem ar fotojutīgu epilepsiju var izraisīt lēkmes. Ievēro piesardzību.",
+            "confirm": "Turpināt un vairs nerādīt"
+        },
+        "presets": {
+            "lcd": "LCD pikseļi",
+            "particles": "Daļiņas",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Iepriekšējais stils",
+        "nextPreset": "Nākamais stils"
+    },
+    "connect": {
+        "playingOn": "Skan ierīcē {{device}}",
+        "playingTrackOn": "{{track}} · Skan ierīcē {{device}}",
+        "connect": "Savienot ar ierīci",
+        "moved": "Atskaņošana pārcelta uz ierīci {{device}}",
+        "movedElsewhere": "Atskaņošana pārcelta uz citu ierīci",
+        "devices": "Ierīces",
+        "hint": "Izslēdz to sadaļā Iestatījumi → Atskaņošana, lai katrā ierīcē atskaņotu citas dziesmas.",
+        "thisDevice": "{{name}} (šī ierīce)",
+        "playing": "Skan",
+        "remoteProgress": "Attālās ierīces progress",
+        "playHere": "Atskaņot šeit"
+    }
+}

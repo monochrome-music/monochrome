@@ -1,0 +1,152 @@
+{
+    "page": {
+        "sections": "מדורי הספרייה",
+        "filter": "סינון הספרייה"
+    },
+    "tabs": {
+        "likedTracks": "שירים אהובים",
+        "localFiles": "קבצים מקומיים",
+        "downloaded": "הורדות"
+    },
+    "myPlaylists": {
+        "title": "הפלייליסטים שלי",
+        "newFolder": "תיקייה חדשה",
+        "newPlaylist": "פלייליסט חדש",
+        "create": "יצירת פלייליסט"
+    },
+    "folder": {
+        "type": "תיקייה",
+        "moreOptions": "אפשרויות נוספות עבור {{name}}",
+        "rename": "שינוי שם התיקייה",
+        "delete": "מחיקת התיקייה",
+        "deleteConfirm": {
+            "title": "למחוק את {{name}}?",
+            "description": "התיקייה תוסר. הפלייליסטים שבתוכה יישארו בספרייה שלך."
+        },
+        "deleted": "{{name}} נמחקה",
+        "playlistAdded": "הפלייליסט נוסף לתיקייה",
+        "addFailed": "לא ניתן להוסיף את הפלייליסט",
+        "created": "נוצרה ב־{{date}}",
+        "notFoundDescription": "ייתכן שהיא נמחקה.",
+        "goToLibrary": "מעבר לספרייה",
+        "empty": {
+            "title": "התיקייה הזו ריקה",
+            "missing": "ייתכן שחלק מהפלייליסטים נמחקו.",
+            "description": "אפשר להוסיף לכאן פלייליסטים, או לגרור פלייליסט אל התיקייה בספרייה."
+        },
+        "manage": {
+            "label": "ניהול פלייליסטים",
+            "add": "הוספת פלייליסטים",
+            "inFolder": "פלייליסטים בתיקייה הזו",
+            "createFirst": "קודם צריך ליצור פלייליסט",
+            "updateFailed": "לא ניתן לעדכן את התיקייה"
+        }
+    },
+    "local": {
+        "accessFailed": "הגישה לתיקייה נכשלה",
+        "listLabel": "קבצים מקומיים",
+        "noAudioFiles": "אין קובצי שמע ב־״{{folder}}״",
+        "playFromDevice": "ניגון קבצים מהמכשיר",
+        "selectDescription": "יש לבחור תיקייה במכשיר כדי לנגן קבצים מקומיים. קריאת המטא־נתונים בסיסית (תגיות FLAC/MP3).",
+        "loadFolder": "טעינת ״{{folder}}״",
+        "changeFolder": "החלפת תיקייה",
+        "selectFolder": "בחירת תיקיית מוזיקה",
+        "summary_one": "{{folder}} · קובץ אחד",
+        "summary_two": "{{folder}} · שני קבצים",
+        "summary_other": "{{folder}} · {{count}} קבצים",
+        "unsupported": {
+            "title": "קבצים מקומיים לא זמינים",
+            "brave": "זיהינו שהדפדפן הוא Brave, שמשבית כברירת מחדל את File System Access API. יש להדביק את {{flag}} בשורת הכתובת, לשנות ל־Enabled ולהפעיל מחדש את הדפדפן.",
+            "engine": "קבצים מקומיים זמינים רק בדפדפנים מבוססי Chromium, כי Firefox ו־Safari לא תומכים ב־File System Access API. אנחנו ממליצים על <link>Helium</link>.",
+            "generic": "הדפדפן שלך לא תומך ב־File System Access API, שנדרש לקבצים מקומיים. אנחנו ממליצים על <link>Helium</link>."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "אין עדיין שירים אהובים",
+            "description": "אפשר להקיש על הלב ליד כל שיר כדי לשמור אותו כאן."
+        },
+        "view": "תצוגה",
+        "listView": "רשימה",
+        "cardView": "כרטיסים",
+        "listLabel": "שירים אהובים"
+    },
+    "favorites": {
+        "emptyAlbums": "אין עדיין אלבומים אהובים",
+        "emptyArtists": "אין עדיין אמנים אהובים",
+        "emptyPlaylists": "אין עדיין פלייליסטים או מיקסים אהובים"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "להסיר את ההורדות?",
+            "description_one": "להסיר מהמכשיר את השיר ({{size}})?",
+            "description_two": "להסיר מהמכשיר את שני השירים ({{size}})?",
+            "description_other": "להסיר מהמכשיר את כל {{count}} השירים ({{size}})?"
+        },
+        "removeAll": "הסרת כל ההורדות",
+        "listLabel": "שירים שהורדו",
+        "empty": {
+            "title": "אין עדיין הורדות",
+            "description": "אפשר ללחוץ לחיצה ימנית על שיר, אלבום או פלייליסט ולבחור ״הורדה להאזנה אופליין״."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "פלייליסט ציבורי",
+            "private": "פלייליסט פרטי"
+        },
+        "empty": {
+            "title": "הפלייליסט הזה ריק",
+            "description": "אפשר להוסיף שירים מתפריט של כל שיר, או לבחור מההצעות למטה."
+        },
+        "notFoundDescription": "אם זה פלייליסט אישי, יש לוודא שהוא מוגדר כציבורי.",
+        "searchTracks": "חיפוש שירים",
+        "updateFailed": "לא ניתן לעדכן את הפלייליסט",
+        "nowPublic": "הפלייליסט ציבורי עכשיו",
+        "nowPrivate": "הפלייליסט פרטי עכשיו",
+        "moreOptions": "אפשרויות נוספות עבור {{name}}",
+        "editDetails": "עריכת פרטים",
+        "deleted": "{{name}} נמחק",
+        "deleteConfirm": {
+            "title": "למחוק את {{name}}?",
+            "description": "הפלייליסט יוסר מהספרייה שלך לצמיתות."
+        },
+        "menu": {
+            "public": "פלייליסט ציבורי",
+            "exportCsv": "ייצוא כ־CSV",
+            "exportJson": "ייצוא כ־JSON",
+            "delete": "מחיקת הפלייליסט"
+        },
+        "sort": {
+            "label": "מיון שירים",
+            "by": "מיון לפי",
+            "custom": "סדר הפלייליסט",
+            "title": "שם (א–ת)",
+            "artist": "אמן (א–ת)",
+            "album": "אלבום (א–ת)"
+        },
+        "recommended": {
+            "title": "שירים מומלצים",
+            "refresh": "רענון ההמלצות",
+            "addTrack": "הוספת {{title}} אל {{name}}",
+            "added": "נוסף אל {{name}}",
+            "addFailed": "לא ניתן להוסיף את השיר",
+            "loadFailed": "לא ניתן לטעון המלצות.",
+            "none": "אין המלצות כרגע."
+        }
+    },
+    "recent": {
+        "title": "הושמעו לאחרונה",
+        "clear": "ניקוי ההיסטוריה",
+        "clearConfirm": {
+            "title": "לנקות את היסטוריית ההאזנה?",
+            "description": "לנקות את כל השירים שהושמעו לאחרונה? אי אפשר לבטל את הפעולה.",
+            "confirm": "ניקוי"
+        },
+        "cleared": "ההיסטוריה נוקתה",
+        "clearFailed": "לא ניתן לנקות את ההיסטוריה",
+        "empty": "עדיין לא הושמעו שירים.",
+        "today": "היום",
+        "yesterday": "אתמול"
+    }
+}

@@ -1,0 +1,152 @@
+{
+    "page": {
+        "sections": "Bibliotēkas sadaļas",
+        "filter": "Filtrēt bibliotēku"
+    },
+    "tabs": {
+        "likedTracks": "Iecienītās dziesmas",
+        "localFiles": "Lokālie faili",
+        "downloaded": "Lejupielādētās"
+    },
+    "myPlaylists": {
+        "title": "Mani atskaņošanas saraksti",
+        "newFolder": "Jauna mape",
+        "newPlaylist": "Jauns atskaņošanas saraksts",
+        "create": "Izveidot atskaņošanas sarakstu"
+    },
+    "folder": {
+        "type": "Mape",
+        "moreOptions": "Citas iespējas: {{name}}",
+        "rename": "Pārdēvēt mapi",
+        "delete": "Dzēst mapi",
+        "deleteConfirm": {
+            "title": "Dzēst „{{name}}”?",
+            "description": "Mape tiks noņemta. Tajā esošie atskaņošanas saraksti paliks tavā bibliotēkā."
+        },
+        "deleted": "Izdzēsts: {{name}}",
+        "playlistAdded": "Atskaņošanas saraksts pievienots mapei",
+        "addFailed": "Neizdevās pievienot atskaņošanas sarakstu",
+        "created": "Izveidota: {{date}}",
+        "notFoundDescription": "Iespējams, tā ir izdzēsta.",
+        "goToLibrary": "Doties uz bibliotēku",
+        "empty": {
+            "title": "Šī mape ir tukša",
+            "missing": "Daži atskaņošanas saraksti, iespējams, ir izdzēsti.",
+            "description": "Pievieno atskaņošanas sarakstus šeit vai velc kādu uz mapes bibliotēkā."
+        },
+        "manage": {
+            "label": "Pārvaldīt atskaņošanas sarakstus",
+            "add": "Pievienot atskaņošanas sarakstus",
+            "inFolder": "Atskaņošanas saraksti šajā mapē",
+            "createFirst": "Vispirms izveido atskaņošanas sarakstu",
+            "updateFailed": "Neizdevās atjaunināt mapi"
+        }
+    },
+    "local": {
+        "accessFailed": "Neizdevās piekļūt mapei",
+        "listLabel": "Lokālie faili",
+        "noAudioFiles": "Mapē „{{folder}}” nav audio failu",
+        "playFromDevice": "Atskaņo failus no savas ierīces",
+        "selectDescription": "Izvēlies mapi savā ierīcē, lai atskaņotu lokālos failus. Metadatu nolasīšana ir vienkārša (FLAC/MP3 tagi).",
+        "loadFolder": "Ielādēt „{{folder}}”",
+        "changeFolder": "Mainīt mapi",
+        "selectFolder": "Izvēlēties mūzikas mapi",
+        "summary_zero": "{{folder}} · {{count}} faili",
+        "summary_one": "{{folder}} · {{count}} fails",
+        "summary_other": "{{folder}} · {{count}} faili",
+        "unsupported": {
+            "title": "Lokālie faili nav pieejami",
+            "brave": "Konstatējām, ka izmanto Brave, kurā File System Access API pēc noklusējuma ir atspējots. Ielīmē {{flag}} adreses joslā, iestati vērtību „Enabled” un restartē pārlūku.",
+            "engine": "Lokālie faili ir pieejami tikai Chromium pārlūkos, jo Firefox un Safari neatbalsta File System Access API. Iesakām <link>Helium</link>.",
+            "generic": "Tavs pārlūks neatbalsta File System Access API, kas nepieciešams lokālajiem failiem. Iesakām <link>Helium</link>."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "Vēl nav iecienītu dziesmu",
+            "description": "Pieskaries sirsniņai pie jebkuras dziesmas, lai to saglabātu šeit."
+        },
+        "view": "Skats",
+        "listView": "Saraksts",
+        "cardView": "Kartītes",
+        "listLabel": "Iecienītās dziesmas"
+    },
+    "favorites": {
+        "emptyAlbums": "Vēl nav iecienītu albumu",
+        "emptyArtists": "Vēl nav iecienītu izpildītāju",
+        "emptyPlaylists": "Vēl nav iecienītu atskaņošanas sarakstu vai miksu"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "Noņemt lejupielādes?",
+            "description_zero": "Noņemt no šīs ierīces visas {{count}} dziesmas ({{size}})?",
+            "description_one": "Noņemt no šīs ierīces {{count}} dziesmu ({{size}})?",
+            "description_other": "Noņemt no šīs ierīces visas {{count}} dziesmas ({{size}})?"
+        },
+        "removeAll": "Noņemt visas lejupielādes",
+        "listLabel": "Lejupielādētās dziesmas",
+        "empty": {
+            "title": "Vēl nav lejupielāžu",
+            "description": "Ar peles labo pogu noklikšķini uz dziesmas, albuma vai atskaņošanas saraksta un izvēlies „Lejupielādēt bezsaistei”."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "Publisks atskaņošanas saraksts",
+            "private": "Privāts atskaņošanas saraksts"
+        },
+        "empty": {
+            "title": "Šis atskaņošanas saraksts ir tukšs",
+            "description": "Pievieno dziesmas no jebkuras dziesmas izvēlnes vai izvēlies no ieteikumiem zemāk."
+        },
+        "notFoundDescription": "Ja šis ir pielāgots atskaņošanas saraksts, pārliecinies, ka tas ir publisks.",
+        "searchTracks": "Meklēt dziesmas",
+        "updateFailed": "Neizdevās atjaunināt atskaņošanas sarakstu",
+        "nowPublic": "Atskaņošanas saraksts tagad ir publisks",
+        "nowPrivate": "Atskaņošanas saraksts tagad ir privāts",
+        "moreOptions": "Citas iespējas: {{name}}",
+        "editDetails": "Rediģēt informāciju",
+        "deleted": "Izdzēsts: {{name}}",
+        "deleteConfirm": {
+            "title": "Dzēst „{{name}}”?",
+            "description": "Šis atskaņošanas saraksts tiks neatgriezeniski noņemts no tavas bibliotēkas."
+        },
+        "menu": {
+            "public": "Publisks atskaņošanas saraksts",
+            "exportCsv": "Eksportēt kā CSV",
+            "exportJson": "Eksportēt kā JSON",
+            "delete": "Dzēst atskaņošanas sarakstu"
+        },
+        "sort": {
+            "label": "Kārtot dziesmas",
+            "by": "Kārtot pēc",
+            "custom": "Saraksta secība",
+            "title": "Nosaukums (A–Z)",
+            "artist": "Izpildītājs (A–Z)",
+            "album": "Albums (A–Z)"
+        },
+        "recommended": {
+            "title": "Ieteiktās dziesmas",
+            "refresh": "Atsvaidzināt ieteikumus",
+            "addTrack": "Pievienot „{{title}}” sarakstam „{{name}}”",
+            "added": "Pievienota sarakstam „{{name}}”",
+            "addFailed": "Neizdevās pievienot dziesmu",
+            "loadFailed": "Neizdevās ielādēt ieteikumus.",
+            "none": "Pašlaik nav ieteikumu."
+        }
+    },
+    "recent": {
+        "title": "Nesen atskaņotās",
+        "clear": "Notīrīt vēsturi",
+        "clearConfirm": {
+            "title": "Notīrīt klausīšanās vēsturi?",
+            "description": "Notīrīt visas nesen atskaņotās dziesmas? To nevar atsaukt.",
+            "confirm": "Notīrīt"
+        },
+        "cleared": "Vēsture notīrīta",
+        "clearFailed": "Neizdevās notīrīt vēsturi",
+        "empty": "Vēl nav atskaņota neviena dziesma.",
+        "today": "Šodien",
+        "yesterday": "Vakar"
+    }
+}

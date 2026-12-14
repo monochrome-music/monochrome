@@ -1,5 +1,6 @@
 import { AlertDialog } from '@base-ui/react/alert-dialog';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '../controls/Button';
 import { DialogFrame } from './DialogFrame';
 import { useLayer } from './useLayer';
@@ -22,11 +23,12 @@ export function ConfirmDialog({
     onConfirm,
     title,
     description,
-    confirmLabel = 'Confirm',
-    cancelLabel = 'Cancel',
+    confirmLabel,
+    cancelLabel,
     danger = false,
     loading = false,
 }: ConfirmDialogProps) {
+    const { t } = useTranslation();
     const requestClose = () => {
         if (!loading) onClose();
     };
@@ -49,7 +51,7 @@ export function ConfirmDialog({
                 footer={
                     <>
                         <Button variant="ghost" onClick={onClose} disabled={loading}>
-                            {cancelLabel}
+                            {cancelLabel ?? t('common.actions.cancel')}
                         </Button>
                         <Button
                             variant={danger ? 'danger' : 'primary'}
@@ -57,7 +59,7 @@ export function ConfirmDialog({
                             loading={loading}
                             data-autofocus
                         >
-                            {confirmLabel}
+                            {confirmLabel ?? t('common.actions.confirm')}
                         </Button>
                     </>
                 }

@@ -1,14 +1,16 @@
+import { useTranslation } from 'react-i18next';
 import { Slider } from '@/ui';
 import { decibels } from '../format';
 import styles from './Eq.module.css';
 
 export function PreampSlider({ value, onCommit }: { value: number; onCommit: (value: number) => void }) {
+    const { t } = useTranslation();
     return (
         <div className={styles.preamp}>
-            <span className={styles.preampLabel}>Preamp</span>
+            <span className={styles.preampLabel}>{t('settings.eq.preamp')}</span>
             <Slider
                 className={styles.grow}
-                label="Preamp"
+                label={t('settings.eq.preamp')}
                 value={value}
                 min={-20}
                 max={20}

@@ -1,0 +1,971 @@
+{
+    "tabs": {
+        "appearance": "Aspect",
+        "interface": "Interfață",
+        "audio": "Audio",
+        "scrobbling": "Scrobbling",
+        "downloads": "Descărcări",
+        "system": "Sistem"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "Temă",
+            "typography": "Tipografie",
+            "effects": "Efecte",
+            "fullscreenPlayer": "Player pe ecran complet",
+            "visualizer": "Vizualizator"
+        },
+        "theme": {
+            "label": "Temă",
+            "keywords": "culoare culori întunecat luminos mod paletă personalizat temă color dark light palette custom",
+            "options": {
+                "system": "Sistem",
+                "monochrome": "Negru",
+                "white": "Alb",
+                "dark": "Întunecat",
+                "ocean": "Ocean",
+                "purple": "Mov",
+                "forest": "Pădure",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "Personalizată"
+            },
+            "custom": {
+                "background": "Fundal",
+                "text": "Text",
+                "accent": "Accent",
+                "surface": "Suprafață",
+                "border": "Contur"
+            }
+        },
+        "font": {
+            "label": "Font",
+            "description": "Alege dintre presetări, Google Fonts, URL-uri sau încarcă propriul font",
+            "keywords": "font familie caractere tipografie google încarcă typeface upload",
+            "sourceLabel": "Sursa fontului",
+            "google": {
+                "label": "Font Google",
+                "description": "Numele fontului sau un link fonts.google.com"
+            },
+            "preset": {
+                "label": "Presetare",
+                "description": "Fonturi incluse",
+                "ariaLabel": "Presetare font"
+            },
+            "uploaded": {
+                "failed": "Încărcarea fontului a eșuat",
+                "deleteConfirm": "Ștergi {{name}}?",
+                "label": "Fonturi încărcate",
+                "description": "Fișiere WOFF, WOFF2, TTF sau OTF stocate pe acest dispozitiv",
+                "upload": "Încarcă",
+                "delete": "Șterge {{name}}"
+            },
+            "url": {
+                "label": "URL font",
+                "description": "Link către un fișier .woff, .woff2, .ttf sau .otf",
+                "nameLabel": "Numele fontului",
+                "namePlaceholder": "Nume (opțional)"
+            },
+            "sources": {
+                "preset": "Presetare",
+                "google": "Google Fonts",
+                "url": "URL",
+                "upload": "Încărcare"
+            },
+            "presets": {
+                "interDefault": "Inter (implicit)",
+                "systemUi": "Font de sistem",
+                "monospace": "Monospațiat"
+            }
+        },
+        "fontSize": {
+            "label": "Dimensiunea fontului",
+            "description": "Dimensiunea de bază a fontului (50–200%)"
+        },
+        "dynamicColor": {
+            "label": "Culori dinamice",
+            "description": "Potrivește culoarea de accent cu coperta albumului curent"
+        },
+        "albumBackground": {
+            "label": "Fundal cu coperta albumului",
+            "description": "Folosește coperta estompată a albumului ca fundal al paginii albumului"
+        },
+        "waveformSeekbar": {
+            "label": "Bară de progres cu formă de undă",
+            "description": "Afișează forma de undă a piesei în bara de progres (experimental)"
+        },
+        "disableBlur": {
+            "label": "Dezactivează estomparea",
+            "description": "Dezactivează efectele de estompare din toată aplicația"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "Acțiune la clic pe copertă",
+            "description": "Ce se întâmplă când dai clic pe copertă pe ecran complet",
+            "options": {
+                "exit": "Ieși din ecran complet",
+                "hideUi": "Ascunde interfața",
+                "pauseResume": "Pauză/reluare",
+                "next": "Piesa următoare",
+                "previous": "Piesa anterioară",
+                "nothing": "Nimic"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "Copertă pătrată",
+            "description": "Nu rotunji colțurile copertei pe ecran complet"
+        },
+        "cdAlbumCover": {
+            "label": "Copertă CD",
+            "description": "Rotește coperta albumului ca pe un CD pe ecran complet"
+        },
+        "visualizer": {
+            "label": "Vizualizator pe ecran complet",
+            "description": "Afișează vizualizatorul pe ecran complet"
+        },
+        "visualizerPreset": {
+            "label": "Stilul vizualizatorului",
+            "description": "Stilul vizualizării",
+            "options": {
+                "lcd": "Pixeli LCD",
+                "particles": "Particule"
+            }
+        },
+        "visualizerMode": {
+            "label": "Modul vizualizatorului",
+            "description": "Cum este desenat vizualizatorul pe ecran complet",
+            "options": {
+                "solid": "Fundal uniform",
+                "blended": "Suprapus peste copertă"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "Intensitate inteligentă",
+            "description": "Ajustează intensitatea după energia piesei"
+        },
+        "visualizerSensitivity": {
+            "label": "Sensibilitatea vizualizatorului",
+            "description": "Intensitatea efectelor vizualizatorului."
+        },
+        "visualizerDimAmount": {
+            "label": "Luminozitatea vizualizatorului",
+            "description": "Redu valoarea dacă vizualizatorul este prea luminos"
+        },
+        "butterchurnCycle": {
+            "label": "Schimbă presetările",
+            "description": "Schimbă automat presetările"
+        },
+        "butterchurnPreset": {
+            "label": "Presetare Butterchurn",
+            "description": "Alege o anumită presetare",
+            "loading": "Se încarcă…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "Durata ciclului",
+            "description": "Secunde între schimbările de presetare"
+        },
+        "butterchurnRandomize": {
+            "label": "Presetări aleatorii",
+            "description": "Alege aleatoriu următoarea presetare"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "Limbă",
+            "homePage": "Pagina principală",
+            "cardsTracks": "Carduri și piese",
+            "nowPlaying": "Se redă acum",
+            "navigation": "Navigare",
+            "sidebar": "Bară laterală",
+            "notifications": "Notificări"
+        },
+        "homeRecommendedSongs": {
+            "label": "Afișează piese recomandate",
+            "description": "Afișează piese recomandate pe pagina principală"
+        },
+        "homeRecommendedAlbums": {
+            "label": "Afișează albume recomandate",
+            "description": "Afișează albume recomandate pe pagina principală"
+        },
+        "homeRecommendedArtists": {
+            "label": "Afișează artiști recomandați",
+            "description": "Afișează artiști recomandați pe pagina principală"
+        },
+        "homeJumpBackIn": {
+            "label": "Afișează Continuă de unde ai rămas",
+            "description": "Afișează albumele, playlisturile și mixurile recente"
+        },
+        "homeEditorsPicks": {
+            "label": "Afișează Alegerile editorilor",
+            "description": "Afișează o selecție de albume alese de editori"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "Amestecă Alegerile editorilor",
+            "description": "Ordine aleatorie la fiecare încărcare"
+        },
+        "editorsPicksSource": {
+            "label": "Sursa Alegerilor editorilor",
+            "description": "Ce listă de alegeri ale editorilor se afișează",
+            "current": "Actuală"
+        },
+        "compactArtistCards": {
+            "label": "Artiști compacți",
+            "description": "Afișează cardurile artiștilor într-un aspect orizontal compact"
+        },
+        "compactAlbumCards": {
+            "label": "Albume compacte",
+            "description": "Afișează cardurile albumelor într-un aspect orizontal compact"
+        },
+        "showQualityBadges": {
+            "label": "Afișează etichetele de calitate",
+            "description": "Afișează formatul redat (de ex. FLAC 16/44.1)"
+        },
+        "useAlbumReleaseYear": {
+            "label": "Anul lansării albumului",
+            "description": "Afișează anul original al albumului în locul datei piesei"
+        },
+        "likeAlbumTracks": {
+            "label": "Apreciază piesele albumului",
+            "description": "Adaugă fiecare piesă la Piese apreciate când apreciezi un album"
+        },
+        "nowPlayingMode": {
+            "label": "Acțiune la clic pe copertă",
+            "description": "Ce se deschide când dai clic pe coperta din player",
+            "options": {
+                "album": "Mergi la album",
+                "cover": "Mod ecran complet",
+                "lyrics": "Panoul de versuri"
+            }
+        },
+        "romaji": {
+            "label": "Versuri în romaji",
+            "description": "Afișează versurile japoneze cu caractere latine"
+        },
+        "closeModalsOnNavigation": {
+            "label": "Închide panourile la navigare",
+            "description": "Închide ferestrele, versurile și coada la schimbarea paginii"
+        },
+        "interceptBackToCloseModals": {
+            "label": "Înapoi închide întâi panourile",
+            "description": "Butonul Înapoi închide panourile deschise înainte de a naviga"
+        },
+        "sidebarItems": {
+            "label": "Elementele barei laterale",
+            "description": "Alege ce linkuri apar în bara laterală și trage-le pentru a le reordona",
+            "keywords": "acasă bibliotecă recente nelansate donează setări despre discord sesiuni github ordine home library recent unreleased donate settings about parties order",
+            "items": {
+                "recent": "Recente",
+                "unreleased": "Nelansate",
+                "donate": "Donează",
+                "about": "Despre",
+                "parties": "Sesiuni"
+            },
+            "show": "Afișează {{label}} în bara laterală",
+            "move": "Mută {{label}} (Alt + săgeți)"
+        },
+        "donationPrompts": {
+            "label": "Mementouri pentru donații",
+            "description": "Te invită ocazional să susții Monochrome"
+        },
+        "language": {
+            "keywords": "limbă limba traducere localizare română language locale translation"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "Redare",
+            "volume": "Volum",
+            "spatialAudio": "Audio spațial",
+            "equalizer": "Egalizator"
+        },
+        "deviceSync": {
+            "label": "Sincronizare între dispozitive",
+            "description": "Oglindește redarea între dispozitivele tale conectate și alege unde se redă muzica. Dezactivează opțiunea ca să redai piese diferite pe fiecare dispozitiv.",
+            "keywords": "conectare dispozitive telecomandă la distanță transfer connect devices remote"
+        },
+        "deviceName": {
+            "label": "Numele dispozitivului",
+            "description": "Cum apare acest dispozitiv pe celelalte dispozitive ale tale",
+            "keywords": "conectare dispozitive connect devices"
+        },
+        "streamingQuality": {
+            "label": "Calitatea streamingului",
+            "description": "Calitatea implicită pentru redarea în flux",
+            "keywords": "lossless fără pierderi înaltă scăzută calitate high low"
+        },
+        "crossfade": {
+            "label": "Crossfade",
+            "description": "Suprapune finalul unei piese cu începutul următoarei"
+        },
+        "crossfadeDuration": {
+            "label": "Durata crossfade",
+            "description": "Cât timp se suprapun piesele"
+        },
+        "silenceRemoval": {
+            "label": "Elimină liniștea",
+            "description": "Sari peste liniștea de la început și de la final"
+        },
+        "playbackSpeed": {
+            "label": "Viteza de redare",
+            "description": "Rata de redare (0,01x–100x)",
+            "valueLabel": "Valoarea vitezei de redare",
+            "reset": "Resetează viteza de redare"
+        },
+        "preservePitch": {
+            "label": "Păstrează tonalitatea",
+            "description": "Păstrează tonalitatea originală când schimbi viteza"
+        },
+        "replayGainMode": {
+            "label": "Mod ReplayGain",
+            "description": "Normalizează volumul între piese",
+            "options": {
+                "off": "Dezactivat",
+                "track": "Piesă",
+                "album": "Album"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "Preamplificare ReplayGain",
+            "description": "Câștig suplimentar în dB"
+        },
+        "exponentialVolume": {
+            "label": "Volum exponențial",
+            "description": "Control mai fin la volum scăzut"
+        },
+        "monoAudio": {
+            "label": "Audio mono",
+            "description": "Combină canalele stâng și drept"
+        },
+        "binaural": {
+            "label": "DSP binaural / spațial",
+            "description": "Randare HRTF pentru audio 3D, crossfeed pentru stereo",
+            "keywords": "crossfeed hrtf lățime stereo căști spațial 3d binaural width headphones",
+            "hrtfPresets": {
+                "intimate": "Intim",
+                "studio": "Studio",
+                "wide": "Larg"
+            },
+            "crossfeedLevels": {
+                "low": "Scăzut",
+                "medium": "Mediu",
+                "high": "Ridicat"
+            },
+            "status": {
+                "idle": "Pornește odată cu redarea",
+                "multichannel_one": "HRTF multicanal ({{count}} canal)",
+                "multichannel_few": "HRTF multicanal ({{count}} canale)",
+                "multichannel_other": "HRTF multicanal ({{count}} de canale)",
+                "stereo": "Stereo: crossfeed și lățime"
+            },
+            "hrtfOption": "{{name}} ({{angle}})",
+            "crossfeed": {
+                "label": "Crossfeed",
+                "description": "Simulează redarea prin boxe în căști"
+            },
+            "crossfeedLevel": "Nivel crossfeed",
+            "hrtfPreset": {
+                "label": "Presetare HRTF",
+                "description": "Unghiul boxelor virtuale pentru randarea multicanal"
+            },
+            "stereoWidth": {
+                "label": "Lățime stereo",
+                "description": "Ajustează lățimea spațială (0 = mono, 1 = neutru, 2 = larg)"
+            },
+            "widthAmount": "Nivel lățime"
+        },
+        "eqStudio": {
+            "label": "Studio EQ",
+            "description": "Grafic, parametric și AutoEQ",
+            "keywords": "egalizator eq presetare bandă benzi preamplificare căști autoeq parametric clasic equalizer preset band preamp headphone legacy"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "Scrobbling"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "Prag de scrobbling",
+            "description": "Cât dintr-o piesă trebuie redat ca să fie înregistrată"
+        },
+        "lastfmPassword": {
+            "label": "Conectare Last.fm cu parolă",
+            "title": "Conectează-te cu parola",
+            "hint": "Autorizarea nu s-a finalizat. Conectează-te direct la Last.fm.",
+            "usernameLabel": "Nume de utilizator Last.fm",
+            "username": "Nume de utilizator",
+            "passwordLabel": "Parola Last.fm",
+            "password": "Parolă",
+            "signIn": "Conectează-te"
+        },
+        "lastfmCredentials": {
+            "label": "Date de acces API personalizate",
+            "description": "Folosește propria cheie API și propriul secret Last.fm",
+            "hint": "Salvarea sau ștergerea datelor de acces te deconectează de la Last.fm.",
+            "apiKeyLabel": "Cheie API Last.fm",
+            "apiKey": "Cheie API",
+            "apiSecretLabel": "Secret API Last.fm",
+            "apiSecret": "Secret API",
+            "saved": "Datele de acces Last.fm au fost salvate",
+            "clear": "Șterge"
+        },
+        "listenbrainz": {
+            "description": "Trimite ascultările la ListenBrainz"
+        },
+        "listenbrainzToken": {
+            "label": "Token de utilizator",
+            "description": "Îl găsești în setările profilului ListenBrainz",
+            "placeholder": "Token"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "URL API personalizat",
+            "description": "Pentru instanțe găzduite de tine; lasă gol pentru listenbrainz.org"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "Love la apreciere",
+            "description": "Marchează piesele cu Love pe ListenBrainz când le apreciezi aici"
+        },
+        "maloja": {
+            "description": "Trimite scrobble-urile la un server Maloja găzduit de tine"
+        },
+        "malojaToken": {
+            "label": "Cheie API",
+            "placeholder": "Cheie API"
+        },
+        "malojaCustomUrl": {
+            "label": "URL server"
+        },
+        "connect": {
+            "keywords": "conectează deconectează cont love apreciere scrobble connect disconnect like account",
+            "connected": "Conectat",
+            "connectedAs": "Conectat ca {{username}}",
+            "opening": "Se deschide autorizarea…",
+            "waiting": "Se așteaptă autorizarea…",
+            "description": "Fă scrobble pe {{service}} pentru ce asculți",
+            "disconnect": "Deconectează",
+            "connect": "Conectează",
+            "enable": {
+                "label": "Activează scrobblingul",
+                "description": "Trimite redările la {{service}}"
+            },
+            "loveOnLike": {
+                "label": "Love la apreciere",
+                "description": "Marchează piesele cu Love pe {{service}} când le apreciezi aici"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "Calitate",
+            "bulkDownloads": "Descărcări în masă",
+            "fileNaming": "Denumirea fișierelor",
+            "metadataExtras": "Metadate și extra",
+            "playlistFiles": "Fișiere playlist"
+        },
+        "downloadQuality": {
+            "label": "Calitatea descărcărilor",
+            "description": "Calitatea pentru descărcarea pieselor",
+            "keywords": "mp3 ogg opus aac flac format calitate descărcare"
+        },
+        "losslessContainer": {
+            "label": "Container lossless",
+            "description": "Formatul containerului pentru descărcările lossless",
+            "keywords": "flac alac apple container",
+            "options": {
+                "nochange": "Nu schimba"
+            }
+        },
+        "coverArtSize": {
+            "label": "Dimensiunea copertei",
+            "description": "Dimensiunea copertei descărcate și încorporate"
+        },
+        "bulkMethod": {
+            "label": "Metoda de descărcare în masă",
+            "description": "Cum se salvează mai multe piese",
+            "keywords": "zip arhivă folder dosar local individual fișiere",
+            "options": {
+                "zip": "Arhivă ZIP",
+                "folder": "Selector de folder",
+                "local": "Folder media local",
+                "individual": "Fișiere individuale"
+            }
+        },
+        "rememberFolder": {
+            "label": "Ține minte ultimul folder",
+            "description": "Resetează folderul salvat",
+            "toggleDescription": "Refolosește ultimul folder ales cu Selectorul de folder",
+            "reset": {
+                "label": "Resetează folderul salvat",
+                "description": "Uită folderul memorat",
+                "done": "Folderul salvat a fost șters",
+                "action": "Resetează"
+            }
+        },
+        "singlesToFolder": {
+            "label": "Descărcări individuale în folder",
+            "description": "Salvează piesele individuale în folder în loc de browser"
+        },
+        "forceZipBlob": {
+            "label": "Forțează ZIP ca blob",
+            "description": "Construiește arhivele ZIP în memorie",
+            "toggleDescription": "Construiește arhivele ZIP în memorie; folosește dacă streamingul eșuează"
+        },
+        "filenameTemplate": {
+            "label": "Șablon pentru numele fișierelor",
+            "keywords": "simboluri variabile număr piesă artist titlu tokens track number title",
+            "tokens": "Variabile: {discNumber}, {trackNumber}, {artist}, {title}, {album}"
+        },
+        "folderTemplate": {
+            "label": "Șablon pentru foldere",
+            "keywords": "simboluri variabile album artist an tokens year",
+            "tokens": "Variabile: {albumTitle}, {albumArtist}, {year}; folosește / pentru subfoldere"
+        },
+        "playlistSeparateDiscs": {
+            "label": "Separă discurile",
+            "description": "Pune lansările cu mai multe discuri în foldere Disc"
+        },
+        "writeArtistsSeparately": {
+            "label": "Scrie artiștii separat",
+            "description": "Scrie fiecare artist ca etichetă separată",
+            "toggleDescription": "Scrie fiecare artist ca etichetă separată (necesită suport în player)"
+        },
+        "lyricsWithDownloads": {
+            "label": "Descarcă versurile",
+            "description": "Include fișiere .lrc"
+        },
+        "playlistIncludeCover": {
+            "label": "Include fișierul copertei",
+            "description": "Include cover.jpg"
+        },
+        "playlistGenerateM3u": {
+            "label": "Generează M3U",
+            "description": "Include un playlist M3U"
+        },
+        "playlistGenerateM3u8": {
+            "label": "Generează M3U8",
+            "description": "Include un playlist M3U8 extins"
+        },
+        "playlistGenerateCue": {
+            "label": "Generează CUE",
+            "description": "Include o foaie CUE pentru albume"
+        },
+        "playlistGenerateNfo": {
+            "label": "Generează NFO",
+            "description": "Include un fișier de informații NFO"
+        },
+        "playlistGenerateJson": {
+            "label": "Generează JSON",
+            "description": "Include un fișier de metadate JSON"
+        },
+        "playlistRelativePaths": {
+            "label": "Căi relative",
+            "description": "Folosește căi relative în fișierele playlist"
+        },
+        "playlistFiles": {
+            "keywords": "zip arhivă playlist m3u fișiere archive"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "Cont",
+            "general": "General",
+            "data": "Date",
+            "debug": "Depanare",
+            "dangerZone": "Zonă periculoasă",
+            "about": "Despre"
+        },
+        "account": {
+            "label": "Cont",
+            "description": "Conectează-te ca să-ți sincronizezi biblioteca",
+            "keywords": "conectare deconectare autentificare sincronizare cloud discord google github sign in out sync",
+            "signedOut": "Conectează-te ca să-ți sincronizezi biblioteca, playlisturile și istoricul",
+            "signIn": "Conectează-te",
+            "syncError": "Eroare de sincronizare: {{error}}",
+            "signedIn": "Conectat",
+            "manage": "Gestionează",
+            "signOut": "Deconectează-te"
+        },
+        "shortcuts": {
+            "label": "Comenzi rapide de la tastatură",
+            "description": "Vezi și personalizează comenzile rapide de la tastatură",
+            "keywords": "taste scurtături tastatură combinații comenzi rapide keys hotkeys bindings shortcuts",
+            "actions": {
+                "playPause": "Redare / Pauză",
+                "seekForward": "Derulează înainte 10 s",
+                "seekBackward": "Derulează înapoi 10 s",
+                "nextTrack": "Piesa următoare",
+                "previousTrack": "Piesa anterioară",
+                "volumeUp": "Mărește volumul",
+                "volumeDown": "Micșorează volumul",
+                "mute": "Dezactivează / activează sunetul",
+                "shuffle": "Comută redarea aleatorie",
+                "repeat": "Comută repetarea",
+                "queue": "Deschide coada",
+                "lyrics": "Comută versurile",
+                "search": "Focalizează căutarea",
+                "escape": "Închide ferestrele",
+                "visualizerNext": "Presetarea următoare a vizualizatorului",
+                "visualizerPrev": "Presetarea anterioară a vizualizatorului",
+                "visualizerCycle": "Comută schimbarea automată a presetărilor",
+                "multiSelectToggle": "Comută selecția piesei (individual)",
+                "multiSelectRange": "Selectează un interval de piese"
+            },
+            "change": "Schimbă comanda rapidă pentru {{action}}",
+            "pressKeys": "Apasă tastele…",
+            "resetOne": "Resetează {{action}}",
+            "help": "Dă clic pe o comandă rapidă, apoi apasă noua combinație de taste. Esc anulează.",
+            "resetAll": "Resetează tot",
+            "customize": "Personalizează"
+        },
+        "pwaAutoUpdate": {
+            "label": "Actualizare automată a aplicației",
+            "description": "Instalează automat versiunile noi"
+        },
+        "analytics": {
+            "label": "Statistici de utilizare",
+            "description": "Trimite date anonime de utilizare pentru a ajuta la îmbunătățirea aplicației"
+        },
+        "libraryBackup": {
+            "label": "Copie de rezervă a bibliotecii",
+            "description": "Exportă sau importă biblioteca și istoricul ca JSON",
+            "keywords": "exportă importă backup copie de rezervă export import",
+            "invalid": "Nu este o copie de rezervă a bibliotecii",
+            "imported": "Biblioteca a fost importată",
+            "nothingNew": "Nimic nou de importat"
+        },
+        "settingsBackup": {
+            "label": "Copie de rezervă a setărilor",
+            "description": "Exportă sau importă toate setările aplicației ca JSON",
+            "keywords": "exportă importă backup copie de rezervă export import",
+            "invalid": "Nu este o copie de rezervă a setărilor"
+        },
+        "cache": {
+            "label": "Cache",
+            "description": "Stochează răspunsurile API pentru a reduce numărul de cereri",
+            "keywords": "golește cache memorie curăță clear cache",
+            "cleared": "Memoria cache a fost golită",
+            "clear": "Golește cache-ul"
+        },
+        "blockedContent": {
+            "label": "Conținut blocat",
+            "description": "Artiști, albume și piese ascunse din recomandări",
+            "keywords": "blochează deblochează ascunde blocat block unblock hide",
+            "unknownArtist": "Artist {{id}}",
+            "alwaysHidden": "Ascuns întotdeauna",
+            "unblock": "Deblochează {{name}}",
+            "clearConfirm": {
+                "title": "Deblochezi tot?",
+                "description": "Toți artiștii, albumele și piesele blocate vor apărea din nou.",
+                "confirm": "Deblochează tot"
+            },
+            "summary_one": "Artiști, albume și piese ascunse din recomandări ({{count}})",
+            "summary_few": "Artiști, albume și piese ascunse din recomandări ({{count}})",
+            "summary_other": "Artiști, albume și piese ascunse din recomandări ({{count}})",
+            "manage": "Gestionează",
+            "clearAll": "Deblochează tot",
+            "artists_one": "Artiști ({{count}})",
+            "artists_few": "Artiști ({{count}})",
+            "artists_other": "Artiști ({{count}})",
+            "albums_one": "Albume ({{count}})",
+            "albums_few": "Albume ({{count}})",
+            "albums_other": "Albume ({{count}})",
+            "tracks_one": "Piese ({{count}})",
+            "tracks_few": "Piese ({{count}})",
+            "tracks_other": "Piese ({{count}})"
+        },
+        "sourceLock": {
+            "label": "Fixează sursa",
+            "description": "Folosește o singură sursă și afișează o eroare dacă piesa nu există acolo",
+            "options": {
+                "auto": "Automat"
+            }
+        },
+        "devMode": {
+            "label": "Mod dezvoltator",
+            "description": "Direcționează toate cererile API printr-un server local de API pentru catalog"
+        },
+        "devModeUrl": {
+            "label": "URL API mod dezvoltator",
+            "description": "URL-ul API-ului local pentru catalog"
+        },
+        "resetLocalData": {
+            "label": "Resetează datele locale",
+            "description": "Șterge toată stocarea locală și memoria cache",
+            "keywords": "șterge curăță resetează date locale clear delete wipe",
+            "confirm": {
+                "title": "Resetezi datele locale?",
+                "description": "Se vor șterge biblioteca locală, setările și memoria cache de pe acest dispozitiv. Sincronizarea în cloud se păstrează.",
+                "descriptionOffline": "Se vor șterge biblioteca locală, setările, memoria cache și descărcările offline de pe acest dispozitiv. Sincronizarea în cloud se păstrează.",
+                "confirm": "Resetează"
+            },
+            "rowDescription": "Șterge toată stocarea locală și memoria cache (sincronizarea în cloud se păstrează)",
+            "action": "Resetează"
+        },
+        "clearCloudData": {
+            "label": "Șterge datele din cloud",
+            "description": "Șterge toate datele tale din cloud",
+            "keywords": "șterge cont sincronizare cloud delete account sync",
+            "confirm": {
+                "title": "Ștergi datele din cloud?",
+                "description": "Se va șterge tot ce este sincronizat în contul tău. Acțiunea nu poate fi anulată."
+            },
+            "done": "Datele din cloud au fost șterse",
+            "failed": "Datele din cloud nu au putut fi șterse",
+            "rowDescription": "Șterge toate datele tale din cloud; acțiunea nu poate fi anulată",
+            "action": "Șterge"
+        },
+        "about": {
+            "label": "Despre Monochrome",
+            "description": "Versiune și cod sursă",
+            "keywords": "versiune cod sursă github version",
+            "version": "Versiunea {{version}}",
+            "source": "Cod sursă"
+        },
+        "importFailed": "Importul a eșuat"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "Lossless",
+        "high": "Înaltă",
+        "low": "Scăzută"
+    },
+    "page": {
+        "search": "Caută în setări",
+        "sections": "Secțiuni setări",
+        "noResults": "Nu s-au găsit setări",
+        "noResultsDescription": "Nimic nu corespunde cu „{{query}}”."
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "Resetează {{label}}",
+    "eq": {
+        "studioDescription": "Grafic, parametric, AutoEQ și corecție a camerei pentru boxe",
+        "modeLabel": "Modul egalizatorului",
+        "modes": {
+            "legacy": "EQ clasic",
+            "parametric": "EQ parametric",
+            "autoeq": "AutoEQ",
+            "speaker": "EQ boxe"
+        },
+        "howTo": {
+            "label": "Cum se folosește",
+            "legacy": {
+                "title": "EQ clasic – egalizator grafic",
+                "step1": "Setează numărul de benzi (3–32) și intervalul de frecvență (Min/Max Hz) din partea de sus pentru a personaliza aspectul egalizatorului.",
+                "step2": "Trage glisoarele pentru a amplifica sau atenua fiecare bandă de frecvență. Benzile sunt distribuite logaritmic în intervalul ales.",
+                "step3": "Alege o presetare (Amplificare bas, Rock, Voce etc.) ca punct de plecare – presetările se adaptează automat la numărul de benzi.",
+                "step4": "Ajustează glisorul de preamplificare pentru a crește sau scădea nivelul general – redu-l dacă auzi distorsiuni din cauza amplificărilor mari.",
+                "step5": "Salvează-ți propriile presetări cu un nume ca să le poți folosi mai târziu.",
+                "step6": "„Exportă” salvează EQ-ul în format text EqualizerAPO. „Exportă APO” salvează o linie de configurare GraphicEQ pe care o poți lipi direct în fișierul config.txt din Equalizer APO.",
+                "step7": "„Importă” încarcă setările EQ din fișiere text EqualizerAPO sau din fișiere CSV simple frecvență/câștig – punctele sunt mapate automat la benzile curente.",
+                "step8": "Dă clic pe Resetează pentru a readuce toate benzile la 0 dB.",
+                "tip1": "Sfat: atenuează frecvențele problematice în loc să le amplifici pe celelalte – sună mai curat și evită clippingul."
+            },
+            "autoeq": {
+                "title": "AutoEQ – corecție pentru căști",
+                "step1": "Alege-ți căștile căutându-le în baza de date.",
+                "step2": "Alege o curbă țintă – Harman este cea mai populară.",
+                "step3": "Ajustează benzile de filtrare (mai multe = corecție mai fină, 10 este o valoare bună).",
+                "step4": "Dă clic pe Rulează AutoEQ – algoritmul generează filtre parametrice care apropie răspunsul căștilor tale de țintă.",
+                "step5": "Curba corectată din grafic arată rezultatul estimat.",
+                "step6": "Salvează profilul ca să poți comuta instantaneu între căști.",
+                "tip1": "Sfat: folosește Preamplificare automată ca să eviți clippingul cauzat de câștigurile EQ pozitive."
+            },
+            "parametric": {
+                "title": "EQ parametric – control manual",
+                "step1": "Fiecare bandă acceptă filtre de tip Peak, Low shelf și High shelf, cu frecvență, câștig și Q (lățime de bandă).",
+                "step2": "Setează fiecare bandă pe Stereo, Mid sau Side pentru a alege ce parte a imaginii stereo afectează.",
+                "step3": "Folosește Adaugă bandă și butoanele de eliminare pentru a schimba numărul de filtre.",
+                "step4": "Importă/exportă setările în format EqualizerAPO pentru a le folosi în alte aplicații.",
+                "tip1": "Sfat: Q mai mic = curbă mai largă, Q mai mare = tăietură mai îngustă și precisă.",
+                "tip2": "Sfaturi Mid/Side: setează o bandă pe Mid ca să egalizezi doar imaginea centrală (voce, bas, toba mare). Setează-o pe Side ca să egalizezi doar lățimea stereo (reverb, ambianță, instrumente panoramate). Încearcă să atenuezi frecvențele joase pe Side sub 200 Hz pentru un bas mai strâns, compatibil mono – sau amplifică prezența pe Mid în jur de 2–5 kHz ca să aduci vocea în față fără să atingi laturile."
+            },
+            "speaker": {
+                "title": "EQ boxe – corecția camerei",
+                "step1": "Alege configurația boxelor (2.0, 5.1 sau 7.1).",
+                "step2": "Dă clic pe fila unui canal (Față S, Față D etc.) ca să lucrezi pe câte o boxă.",
+                "step3": "Măsoară: dă clic pe butonul microfonului – zgomotul roz se redă 5 secunde, timp în care microfonul captează răspunsul camerei. Sau importă un fișier de măsurătoare din REW sau un program similar.",
+                "step4": "Alege o țintă – Harman In-Room este recomandată pentru boxe.",
+                "step5": "Setează Limita basului (nu egaliza sub ea) și Limita camerei (nu egaliza peste ea) – liniile din grafic arată intervalul activ.",
+                "step6": "Dă clic pe AutoEQ pentru a genera filtre de corecție pentru acel canal.",
+                "step7": "Reglează fin filtrele din lista de benzi de mai jos.",
+                "step8": "Repetă pentru fiecare canal, apoi Exportă JSON cu toate canalele.",
+                "tip1": "Sfat: așază microfonul în poziția de ascultare. Măsoară fiecare boxă separat pentru cele mai bune rezultate."
+            }
+        },
+        "target": "Țintă",
+        "minHz": "Min Hz",
+        "maxHz": "Max Hz",
+        "preamp": "Preamplificare",
+        "autoeq": {
+            "loadFailed": "Măsurătoarea nu a putut fi încărcată",
+            "noCorrection": "Nu este necesară nicio corecție pentru această țintă",
+            "applied_one": "S-a aplicat {{count}} filtru",
+            "applied_few": "S-au aplicat {{count}} filtre",
+            "applied_other": "S-au aplicat {{count}} de filtre",
+            "selected": "Selectat: {{name}}",
+            "filterBands": "Benzi de filtrare",
+            "sampleRate": "Rată de eșantionare",
+            "run": "Rulează AutoEQ",
+            "autoPreamp": "Preamplificare automată",
+            "runToSave": "Rulează AutoEQ ca să salvezi un profil",
+            "profileMeta_one": "{{target}} · {{count}} bandă",
+            "profileMeta_few": "{{target}} · {{count}} benzi",
+            "profileMeta_other": "{{target}} · {{count}} de benzi"
+        },
+        "profiles": {
+            "applied": "S-a aplicat {{name}}",
+            "saved": "Profil salvat",
+            "name": "Numele profilului",
+            "list": "Profiluri salvate",
+            "apply": "Aplică {{name}}",
+            "load": "Încarcă {{name}}",
+            "delete": "Șterge {{name}}",
+            "save": "Salvează profilul",
+            "loaded": "S-a încărcat „{{name}}”",
+            "unnamed": "Fără nume"
+        },
+        "graphic": {
+            "bands": "Benzi",
+            "importFailed": "Fișierul EQ nu a putut fi citit",
+            "imported": "EQ importat",
+            "exportApo": "Exportă APO"
+        },
+        "headphones": {
+            "types": {
+                "all": "Toate tipurile",
+                "overEar": "Over-ear",
+                "inEar": "In-ear"
+            },
+            "search": "Caută căști",
+            "loadingDatabase": "Se încarcă baza de date cu căști…",
+            "searchCount_one": "Caută printre {{count}} model de căști",
+            "searchCount_few": "Caută printre {{count}} modele de căști",
+            "searchCount_other": "Caută printre {{count}} de modele de căști",
+            "type": "Tipul căștilor",
+            "label": "Căști",
+            "loading": "Se încarcă",
+            "noResults": "Nicio pereche de căști nu corespunde cu „{{query}}”."
+        },
+        "parametric": {
+            "types": {
+                "peaking": "Peak",
+                "lowShelf": "Low shelf",
+                "highShelf": "High shelf"
+            },
+            "channels": {
+                "stereo": "Stereo",
+                "mid": "Mid",
+                "side": "Side"
+            },
+            "bandType": "Tipul benzii {{band}}",
+            "bandFrequency": "Frecvența benzii {{band}} (Hz)",
+            "bandGain": "Câștigul benzii {{band}}",
+            "bandQ": "Q-ul benzii {{band}}",
+            "bandChannel": "Canalul benzii {{band}}",
+            "removeBand": "Elimină banda {{band}}",
+            "addBand": "Adaugă bandă"
+        },
+        "presets": {
+            "custom": "Personalizat",
+            "customItem": "★ {{name}}",
+            "nameRequired": "Introdu un nume pentru presetare",
+            "saved": "Presetare salvată",
+            "label": "Presetare",
+            "delete": "Șterge presetarea",
+            "newName": "Numele noii presetări",
+            "name": "Numele presetării",
+            "flat": "Plat",
+            "bassBoost": "Amplificare bas",
+            "bassReducer": "Reducere bas",
+            "trebleBoost": "Amplificare înalte",
+            "trebleReducer": "Reducere înalte",
+            "vocalBoost": "Amplificare voce",
+            "loudness": "Loudness",
+            "rock": "Rock",
+            "pop": "Pop",
+            "classical": "Clasică",
+            "jazz": "Jazz",
+            "electronic": "Electronică",
+            "hipHop": "Hip-hop",
+            "rAndB": "R&B",
+            "acoustic": "Acustică",
+            "podcast": "Podcast / Vorbire"
+        },
+        "graph": {
+            "label": "Răspuns în frecvență",
+            "original": "Original",
+            "corrected": "Corectat"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "Față S",
+                "fr": "Față D",
+                "c": "Centru",
+                "lfe": "Sub",
+                "sl": "Surr S",
+                "sr": "Surr D",
+                "sbl": "Spate S",
+                "sbr": "Spate D"
+            },
+            "micDenied": "Acces la microfon refuzat",
+            "measureFailed": "Măsurarea a eșuat",
+            "points_one": "{{count}} punct",
+            "points_few": "{{count}} puncte",
+            "points_other": "{{count}} de puncte",
+            "requestingMic": "Se solicită microfonul…",
+            "measuring": "Se măsoară… {{percent}}",
+            "measuringAll": "Se măsoară tot… {{percent}}",
+            "measuredAll": "{{points}} → {{channels}}",
+            "channelCount_one": "{{count}} canal",
+            "channelCount_few": "{{count}} canale",
+            "channelCount_other": "{{count}} de canale",
+            "measured": "Măsurat: {{points}}",
+            "measurementInvalid": "Măsurătoarea nu a putut fi citită",
+            "targetInvalid": "Ținta nu a putut fi citită",
+            "optimized": "{{channel}} optimizat",
+            "optimizedCount_one": "{{count}} canal optimizat",
+            "optimizedCount_few": "{{count}} canale optimizate",
+            "optimizedCount_other": "{{count}} de canale optimizate",
+            "loaded_one": "Încărcat: {{count}} canal",
+            "loaded_few": "Încărcate: {{count}} canale",
+            "loaded_other": "Încărcate: {{count}} de canale",
+            "error": "Eroare: {{message}}",
+            "invalidJson": "Format JSON nevalid",
+            "configs": {
+                "stereo": "2.0 Stereo",
+                "surround51": "5.1 Surround",
+                "surround71": "7.1 Surround"
+            },
+            "measure": "Măsoară camera cu zgomot roz",
+            "importMeasurement": "Importă fișier de măsurătoare",
+            "clearMeasurement": "Șterge măsurătoarea",
+            "layout": "Configurație",
+            "exportJson": "Exportă JSON",
+            "importJson": "Importă JSON",
+            "channel": "Canalul boxei",
+            "noMeasurement": "Nicio măsurătoare",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "AutoEQ pentru toate",
+            "measureAll": "Măsoară tot",
+            "importTarget": "Importă curba țintă",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "Limita basului",
+            "roomLimit": "Limita camerei",
+            "profilesSaveFailed": "Profilurile boxelor nu au putut fi salvate",
+            "defaultProfileName": "Boxe {{config}}",
+            "profileName": "Numele profilului boxelor",
+            "profiles": "Profiluri de boxe salvate",
+            "profileMeta_one": "{{config}} · {{count}} can.",
+            "profileMeta_few": "{{config}} · {{count}} can.",
+            "profileMeta_other": "{{config}} · {{count}} can."
+        }
+    }
+}

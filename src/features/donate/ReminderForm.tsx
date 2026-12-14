@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ReminderMethod } from '@/engine/donations/types';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { useDonationReminder } from '@/stores/donationReminder';
 import { Button, Field, Input, Tabs } from '@/ui';
@@ -15,6 +17,7 @@ interface ReminderFormProps {
 const DONE_CLOSE_MS = 2500;
 
 export function ReminderForm({ initialMethod, onDone, actions = (submit) => submit }: ReminderFormProps) {
+    const { t } = useTranslation();
     const savedContact = useDonationReminder((state) => state.contact);
     const subscribe = useDonationReminder((state) => state.subscribe);
     const [method, setMethod] = useState(initialMethod);
@@ -38,7 +41,7 @@ export function ReminderForm({ initialMethod, onDone, actions = (submit) => subm
         setError(null);
         setDone(null);
         const value = contact.trim();
-        if (!value) return setError('Enter your Discord username, user ID, or email.');
+        if (!value) return setError(i18n.t('account.donate.reminder.contactRequired'));
         setBusy(true);
         try {
             setDone(await subscribe(value, method));
@@ -51,14 +54,20 @@ export function ReminderForm({ initialMethod, onDone, actions = (submit) => subm
 
     const submit = (
         <Button type="submit" variant={onDone ? 'primary' : 'secondary'} loading={busy} fullWidth={!onDone}>
-            {busy ? 'Setting reminder…' : 'Set reminder'}
+            {busy ? t('account.donate.reminder.setting') : t('account.donate.reminder.set')}
         </Button>
     );
 
     return (
         <form className={styles.form} noValidate onSubmit={(event) => void onSubmit(event)}>
-            <Tabs items={METHODS} value={method} onChange={setMethod} label="Reminder payment method" variant="pill" />
-            <Field label="Discord username, user ID, or email" htmlFor={contactId}>
+            <Tabs
+                items={METHODS.map((item) => ({ value: item.value, label: t(item.label) }))}
+                value={method}
+                onChange={setMethod}
+                label={t('account.donate.reminder.method')}
+                variant="pill"
+            />
+            <Field label={t('account.donate.reminder.contact')} htmlFor={contactId}>
                 <Input
                     ref={input}
                     id={contactId}

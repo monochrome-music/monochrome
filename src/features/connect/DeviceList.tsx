@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { Laptop, Smartphone, Speaker, Tablet } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { deviceName } from '@/engine/connect/device';
 import type { DeviceKind } from '@/engine/connect/types';
 import { useConnect } from '@/stores/connect';
@@ -13,6 +14,7 @@ function DeviceIcon({ kind }: { kind?: DeviceKind }) {
 }
 
 export function DeviceList() {
+    const { t } = useTranslation();
     const selfId = useConnect((state) => state.selfId);
     const selfKind = useConnect((state) => state.selfKind);
     const customName = useConnect((state) => state.customName);
@@ -20,7 +22,7 @@ export function DeviceList() {
     const active = useConnect((state) => state.active);
     const transfer = useConnect((state) => state.transfer);
     const rows = [
-        { id: selfId, name: `${customName || deviceName()} (this device)`, kind: selfKind },
+        { id: selfId, name: t('player.connect.thisDevice', { name: customName || deviceName() }), kind: selfKind },
         ...devices.filter((device) => device.id !== selfId),
     ];
     return (
@@ -37,7 +39,7 @@ export function DeviceList() {
                     >
                         <DeviceIcon kind={device.kind} />
                         <span className={styles.deviceName}>{device.name}</span>
-                        {current && active && <span className={styles.live}>Playing</span>}
+                        {current && active && <span className={styles.live}>{t('player.connect.playing')}</span>}
                     </button>
                 );
             })}

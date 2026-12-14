@@ -1,8 +1,10 @@
 import { Download, Radio, Shuffle } from 'lucide-react';
 import { useState, type CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
 import { discographyPlan } from '@/engine/downloads';
 import type { ArtistPage } from '@/engine/types';
 import { ArtistMenu, coverSrc, LikeButton, playCollection, type PlaySource, usePageAccent } from '@/features/shared';
+import { i18n } from '@/i18n';
 import { useDownloads } from '@/stores/downloads';
 import { usePlayer } from '@/stores/player';
 import { Button, IconButton, MoreMenu, PageHeader, toast } from '@/ui';
@@ -14,6 +16,7 @@ import { ArtistSocials } from './socials/ArtistSocials';
 type Busy = 'radio' | 'shuffle' | null;
 
 export function ArtistHero({ page }: { page: ArtistPage }) {
+    const { t } = useTranslation();
     const { artist } = page;
     const [busy, setBusy] = useState<Busy>(null);
     const source: PlaySource = { key: `artist:${artist.id}`, artistId: artist.id };
@@ -35,7 +38,7 @@ export function ArtistHero({ page }: { page: ArtistPage }) {
     const downloadDiscography = () => {
         const releases = [...page.albums, ...page.eps, ...page.compilations];
         if (!releases.length) {
-            toast.warning('No releases to download');
+            toast.warning(i18n.t('catalog.artist.noReleasesToDownload'));
             return;
         }
         void useDownloads.getState().downloadCollection(discographyPlan(artist, releases), { cover: artist.picture });
@@ -45,7 +48,7 @@ export function ArtistHero({ page }: { page: ArtistPage }) {
         <div className={styles.hero} data-banner={banner ? '' : undefined} style={bannerStyle}>
             <PageHeader
                 title={artist.name}
-                type="Artist"
+                type={t('common.nouns.artist')}
                 cover={coverSrc(artist.picture, 640)}
                 round
                 backdrop={banner ? undefined : coverSrc(artist.picture, 320)}
@@ -61,10 +64,10 @@ export function ArtistHero({ page }: { page: ArtistPage }) {
                             disabled={busy !== null}
                             onClick={() => void run('radio')}
                         >
-                            Radio
+                            {t('catalog.artist.radio')}
                         </Button>
                         <IconButton
-                            label="Shuffle"
+                            label={t('common.actions.shuffle')}
                             icon={<Shuffle />}
                             variant="ghost"
                             round
@@ -72,14 +75,14 @@ export function ArtistHero({ page }: { page: ArtistPage }) {
                             onClick={() => void run('shuffle')}
                         />
                         <IconButton
-                            label="Download discography"
+                            label={t('catalog.artist.downloadDiscography')}
                             icon={<Download />}
                             variant="ghost"
                             round
                             onClick={downloadDiscography}
                         />
                         <LikeButton kind="artist" item={artist} size="md" variant="ghost" round />
-                        <MoreMenu label={`More options for ${artist.name}`} variant="ghost" round>
+                        <MoreMenu label={t('catalog.moreOptions', { name: artist.name })} variant="ghost" round>
                             <ArtistMenu artist={artist} />
                         </MoreMenu>
                     </>

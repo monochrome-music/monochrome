@@ -1,0 +1,140 @@
+{
+    "bar": {
+        "label": "Odtwarzacz"
+    },
+    "nowPlaying": {
+        "label": "Teraz odtwarzane",
+        "close": "Zamknij „Teraz odtwarzane”",
+        "upNext": "Następne",
+        "showLyrics": "Pokaż tekst",
+        "hideLyrics": "Ukryj tekst",
+        "showUi": "Pokaż interfejs",
+        "hideUi": "Ukryj interfejs",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Zamknij „Teraz odtwarzane”",
+        "hideUi": "Przełącz interfejs",
+        "pauseResume": "Odtwórz lub wstrzymaj",
+        "next": "Następny utwór",
+        "previous": "Poprzedni utwór",
+        "toggleLyrics": "Przełącz tekst",
+        "openNowPlaying": "Otwórz „Teraz odtwarzane”"
+    },
+    "partyButton": {
+        "defaultName": "Wspólne słuchanie",
+        "summary_one": "{{name}} ({{count}} słuchacz)",
+        "summary_few": "{{name}} ({{count}} słuchaczy)",
+        "summary_many": "{{name}} ({{count}} słuchaczy)",
+        "summary_other": "{{name}} ({{count}} słuchacza)",
+        "open": "Otwórz sesję wspólnego słuchania: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Ukryj kolejkę",
+        "hideLyrics": "Ukryj tekst",
+        "noLyrics": "Brak tekstu"
+    },
+    "download": {
+        "file": "Pobierz plik"
+    },
+    "radio": {
+        "loading": "Szukamy dla Ciebie więcej utworów…"
+    },
+    "seek": "Przewijanie",
+    "sleep": {
+        "title": "Wyłącznik czasowy",
+        "titleActive": "Wyłącznik czasowy (wł.)",
+        "endOfTrack": "Koniec utworu",
+        "extend": "+{{duration}}",
+        "off": "Wyłącz",
+        "customMinutes": "Własna liczba minut",
+        "customPlaceholder": "Minuty",
+        "start": "Start",
+        "stopAfterTrack": "Odtwarzanie zatrzyma się po tym utworze",
+        "set_one": "Wyłącznik czasowy ustawiony na {{count}} minutę",
+        "set_few": "Wyłącznik czasowy ustawiony na {{count}} minuty",
+        "set_many": "Wyłącznik czasowy ustawiony na {{count}} minut",
+        "set_other": "Wyłącznik czasowy ustawiony na {{count}} minuty",
+        "turnedOff": "Wyłącznik czasowy wyłączony"
+    },
+    "transport": {
+        "enableShuffle": "Włącz odtwarzanie losowe",
+        "disableShuffle": "Wyłącz odtwarzanie losowe",
+        "repeatOff": "Powtarzanie wył.",
+        "repeatAll": "Powtarzaj wszystko",
+        "repeatOne": "Powtarzaj utwór"
+    },
+    "volume": {
+        "label": "Głośność",
+        "mute": "Wycisz",
+        "unmute": "Włącz dźwięk"
+    },
+    "notices": {
+        "report": "Zgłoś ten problem"
+    },
+    "queue": {
+        "clearConfirm": "Wyczyścić kolejkę?",
+        "clearConfirmLabel": "Wyczyść",
+        "startRadio": "Włącz nieskończone radio",
+        "stopRadio": "Wyłącz nieskończone radio",
+        "titleWithCount": "Kolejka · {{total}}",
+        "download": "Pobierz kolejkę",
+        "likeAll": "Polub wszystkie",
+        "addToPlaylist": "Dodaj kolejkę do playlisty",
+        "clear": "Wyczyść kolejkę",
+        "empty": "Kolejka jest pusta.",
+        "blocked": "Zablokowano: {{reason}}",
+        "reorder": "Zmień kolejność: {{title}}. Alt + strzałki przesuwają element",
+        "remove": "Usuń {{title}} z kolejki"
+    },
+    "lyrics": {
+        "options": "Opcje tekstu",
+        "syncOffset": "Przesunięcie synchronizacji: {{offset}}",
+        "earlier": "Wcześniej o {{step}}",
+        "later": "Później o {{step}}",
+        "resetOffset": "Resetuj przesunięcie",
+        "romajiMode": "Zastąp japoński zapisem romaji",
+        "downloadLrc": "Pobierz LRC",
+        "downloadTtml": "Pobierz TTML",
+        "downloadText": "Pobierz tekst",
+        "romanization": "Latynizacja",
+        "translate": "Przetłumacz na angielski",
+        "nothingPlaying": "Nic nie jest odtwarzane",
+        "nothingPlayingHint": "Odtwórz utwór, aby zobaczyć jego tekst."
+    },
+    "visualizer": {
+        "label": "Wizualizacja",
+        "show": "Pokaż wizualizację",
+        "preset": "Styl",
+        "autoCycle": "Automatycznie zmieniaj style",
+        "autoCycleOn": "Automatyczna zmiana stylów wł.",
+        "autoCycleOff": "Automatyczna zmiana stylów wył.",
+        "warning": {
+            "title": "Ostrzeżenie o fotowrażliwości",
+            "description": "Wizualizacja zawiera migające światła i szybko zmieniające się wzory, które mogą wywołać napady u osób z padaczką fotogenną. Zachowaj ostrożność.",
+            "confirm": "Kontynuuj i nie pokazuj ponownie"
+        },
+        "presets": {
+            "lcd": "Piksele LCD",
+            "particles": "Cząsteczki",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Poprzedni styl",
+        "nextPreset": "Następny styl"
+    },
+    "connect": {
+        "playingOn": "Odtwarzanie na: {{device}}",
+        "playingTrackOn": "{{track}} · Odtwarzanie na: {{device}}",
+        "connect": "Połącz z urządzeniem",
+        "moved": "Przeniesiono odtwarzanie na: {{device}}",
+        "movedElsewhere": "Przeniesiono odtwarzanie na inne urządzenie",
+        "devices": "Urządzenia",
+        "hint": "Wyłącz w Ustawieniach → Odtwarzanie, aby odtwarzać różne utwory na każdym urządzeniu.",
+        "thisDevice": "{{name}} (to urządzenie)",
+        "playing": "Odtwarza",
+        "remoteProgress": "Postęp zdalny",
+        "playHere": "Odtwarzaj tutaj"
+    }
+}

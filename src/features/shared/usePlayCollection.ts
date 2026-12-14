@@ -1,4 +1,5 @@
 import type { Track } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { isAbortError } from '@/lib/async';
 import { errorMessage } from '@/lib/error';
 import { usePlayer } from '@/stores/player';
@@ -18,7 +19,8 @@ export const playCollection = async (load: TrackLoader, source: PlaySource, shuf
     try {
         await playTracksFrom(await load(), 0, source, shuffle);
     } catch (error) {
-        if (!isAbortError(error)) toast.error('Could not play', { description: errorMessage(error) });
+        if (!isAbortError(error))
+            toast.error(i18n.t('shared.actions.playFailed'), { description: errorMessage(error) });
     }
 };
 

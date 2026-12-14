@@ -1,5 +1,5 @@
 import { frequencyLabel } from '@/engine/audio/eq-presets';
-import { signedDecimal } from '../format';
+import { hertz, signedDecimal } from '../format';
 import styles from './Eq.module.css';
 
 interface BandSliderProps {
@@ -17,7 +17,7 @@ export function BandSlider({ frequency, gain, range, onChange }: BandSliderProps
             <input
                 type="range"
                 className={styles.bandInput}
-                aria-label={`${label} Hz`}
+                aria-label={hertz(label)}
                 min={-range}
                 max={range}
                 step={0.1}

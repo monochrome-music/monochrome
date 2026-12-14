@@ -1,0 +1,193 @@
+{
+    "menu": {
+        "label": "חשבון",
+        "labelWithName": "חשבון: {{name}}",
+        "signedIn": "מחובר",
+        "myProfile": "הפרופיל שלי",
+        "connectWith": "התחברות עם",
+        "unavailable": "לא זמין",
+        "email": "אימייל"
+    },
+    "signIn": {
+        "failed": "ההתחברות נכשלה",
+        "description": "אפשר ליצור חשבון כדי לסנכרן את הספרייה, הפלייליסטים וההיסטוריה בין מכשירים.",
+        "continueWith": "המשך עם {{provider}}",
+        "providerUnavailable": "{{provider}} (לא זמין)",
+        "continueWithEmail": "המשך עם אימייל",
+        "privacy": "אנחנו שומרים רק את נתוני המוזיקה שלך ומזהה אקראי. בהתחברות דרך ספק חיצוני, הוא אף פעם לא משתף איתנו את הסיסמה שלך."
+    },
+    "details": {
+        "label": "החשבון שלך",
+        "loading": "החשבון בטעינה",
+        "noProfile": "אין עדיין פרופיל ציבורי",
+        "syncInfo": "כל עוד החשבון מחובר, הספרייה מסתנכרנת בין המכשירים.",
+        "syncError": "בעיית סנכרון: {{error}}",
+        "profileFailed": "לא ניתן לטעון את הפרופיל שלך.",
+        "viewProfile": "הצגת הפרופיל",
+        "dangerZone": "אזור מסוכן",
+        "dangerDescription": "הסרה של הספרייה, הפלייליסטים, התיקיות וההיסטוריה המסונכרנים מהענן. הנתונים במכשיר הזה יישמרו.",
+        "deleteCloud": "מחיקת הנתונים בענן",
+        "deleteConfirm": {
+            "title": "למחוק את הנתונים בענן?",
+            "description": "למחוק את כל הנתונים שלך מהענן? אי אפשר לבטל את הפעולה.",
+            "confirm": "מחיקת הכול"
+        },
+        "deleted": "הנתונים בענן נמחקו",
+        "deleteFailed": "לא ניתן למחוק את הנתונים בענן"
+    },
+    "email": {
+        "email": "אימייל",
+        "emailPlaceholder": "you@example.com",
+        "password": "סיסמה",
+        "missingCredentials": "יש להזין גם אימייל וגם סיסמה.",
+        "forgot": "שכחת?",
+        "resetEmailMissing": "כדי לאפס את הסיסמה, יש להזין כתובת אימייל.",
+        "resetSent": "אימייל לאיפוס הסיסמה נשלח אל {{email}}",
+        "resetFailed": "שליחת האימייל לאיפוס נכשלה: {{error}}",
+        "signIn": {
+            "title": "התחברות עם אימייל",
+            "prompt": "אין לך חשבון?",
+            "other": "ליצירת חשבון"
+        },
+        "signUp": {
+            "title": "יצירת חשבון",
+            "submit": "יצירת חשבון",
+            "prompt": "כבר יש לך חשבון?"
+        },
+        "verify": {
+            "title": "שלחנו לך אימייל",
+            "description": "שלב חד־פעמי לאישור שהכתובת הזו שייכת לך.",
+            "lead": "יש להזין את הקוד בן 6 הספרות שנשלח אל <strong>{{email}}</strong>.",
+            "code": "קוד",
+            "codeRequired": "יש להזין את הקוד בן 6 הספרות.",
+            "submit": "אימות",
+            "resend": "שליחת קוד חדש",
+            "resendIn_one": "שליחת קוד חדש ({{count}} שנ׳)",
+            "resendIn_two": "שליחת קוד חדש ({{count}} שנ׳)",
+            "resendIn_other": "שליחת קוד חדש ({{count}} שנ׳)"
+        }
+    },
+    "resetPassword": {
+        "title": "איפוס הסיסמה",
+        "invalidLink": "הקישור לאיפוס הסיסמה לא תקין או חסר.",
+        "success": "הסיסמה אופסה בהצלחה. פותחים את מסך ההתחברות…",
+        "newPassword": "סיסמה חדשה",
+        "confirmPassword": "אימות הסיסמה החדשה",
+        "submit": "איפוס הסיסמה",
+        "tooShort_one": "הסיסמה צריכה להכיל לפחות תו אחד.",
+        "tooShort_two": "הסיסמה צריכה להכיל לפחות שני תווים.",
+        "tooShort_other": "הסיסמה צריכה להכיל לפחות {{count}} תווים.",
+        "mismatch": "הסיסמאות לא תואמות."
+    },
+    "profile": {
+        "noun": "פרופיל",
+        "user": "משתמש",
+        "notFound": "אין משתמש בשם ‎@{{name}}.",
+        "loading": "הפרופיל בטעינה",
+        "edit": "עריכת הפרופיל",
+        "create": "יצירת פרופיל",
+        "saved": "הפרופיל נשמר",
+        "saveFailed": "לא ניתן לשמור את הפרופיל",
+        "song": "שיר",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "אין תוצאות",
+        "searchResults": "תוצאות חיפוש",
+        "publicPlaylists": "פלייליסטים ציבוריים",
+        "noPublicPlaylists": "אין פלייליסטים ציבוריים",
+        "fields": {
+            "about": "אודות",
+            "displayName": "שם תצוגה",
+            "avatarUrl": "כתובת URL של תמונת הפרופיל",
+            "bannerUrl": "כתובת URL של תמונת הבאנר",
+            "website": "אתר",
+            "lastfmUsername": "שם משתמש ב־Last.fm",
+            "showPlaylists": "הצגת הפלייליסטים שלי בפרופיל",
+            "showLastfm": "הצגת הקישור ל־Last.fm בפרופיל"
+        },
+        "username": {
+            "label": "שם משתמש",
+            "empty": "שם המשתמש לא יכול להיות ריק",
+            "invalid": "אפשר להשתמש באותיות, ספרות, נקודות, מקפים או קווים תחתונים",
+            "taken": "שם המשתמש כבר תפוס",
+            "checking": "בודקים זמינות…",
+            "available": "שם המשתמש פנוי",
+            "checkFailed": "לא ניתן לבדוק זמינות"
+        },
+        "favorites": {
+            "title": "האלבומים האהובים של כל הזמנים",
+            "limit_one": "עד אלבום אחד",
+            "limit_two": "עד שני אלבומים",
+            "limit_other": "עד {{count}} אלבומים",
+            "remove": "הסרת {{title}}",
+            "whyPlaceholder": "למה זה אהוב עליך?",
+            "whyLabel": "למה {{title}} אהוב עליך",
+            "maxReached": "הגעת למקסימום",
+            "search": "חיפוש אלבומים להוספה"
+        },
+        "status": {
+            "listeningTo": "מאזין/ה ל־",
+            "listeningToText": "מאזין/ה ל־{{text}}",
+            "hint": "אפשר לבחור שיר או אלבום שיוצג בפרופיל שלך",
+            "clear": "ניקוי הסטטוס",
+            "search": "חיפוש שירים או אלבומים"
+        },
+        "lastfm": {
+            "recent": "סקרובלים אחרונים",
+            "poweredBy": "מופעל על ידי Last.fm",
+            "topArtists": "אמנים מובילים",
+            "topAlbums": "אלבומים מובילים",
+            "topTracks": "שירים מובילים",
+            "nowPlaying": "מתנגן עכשיו",
+            "playedAt": "{{date}} {{time}}",
+            "plays_one": "השמעה אחת",
+            "plays_two": "שתי השמעות",
+            "plays_other": "{{formatted}} השמעות",
+            "lookupFailed": "החיפוש נכשל",
+            "trackNotFound": "השיר לא נמצא",
+            "artistNotFound": "האמן לא נמצא בספרייה",
+            "albumNotFound": "האלבום לא נמצא בספרייה"
+        }
+    },
+    "donate": {
+        "title": "תרומה",
+        "lede": "ב־Monochrome אין פרסומות ואין מינויים. התרומות משלמות על השרתים.",
+        "goal": "יעד התרומות",
+        "progress": "ההתקדמות לעבר יעד התרומות",
+        "raisedOf": "גויסו מתוך {{goal}}",
+        "count_one": "תרומה אחת",
+        "count_two": "שתי תרומות",
+        "count_other": "{{count}} תרומות",
+        "none": "אין עדיין תרומות",
+        "thanks": "תודה ל־<b>{{names}}</b>",
+        "thanksMore_one": "תודה ל־<b>{{names}}</b> ועוד אחד",
+        "thanksMore_two": "תודה ל־<b>{{names}}</b> ועוד שניים",
+        "thanksMore_other": "תודה ל־<b>{{names}}</b> ועוד {{count}}",
+        "history": "התרומות שלך",
+        "linkCopied": "הקישור הועתק",
+        "copyFailed": "ההעתקה נכשלה",
+        "otherWays": {
+            "title": "דרכים נוספות לעזור",
+            "star": "סימון בכוכב ב־GitHub",
+            "discord": "הצטרפות ל־Discord",
+            "share": "שיתוף Monochrome"
+        },
+        "methods": {
+            "crypto": "קריפטו",
+            "card": "כרטיס מתנה"
+        },
+        "reminder": {
+            "title": "תזכורת חודשית",
+            "detail": "הודעה אחת בחודש, אפשר לבטל את המינוי בכל עת.",
+            "method": "אמצעי תשלום לתזכורת",
+            "contact": "שם משתמש ב־Discord, מזהה משתמש או אימייל",
+            "contactRequired": "יש להזין שם משתמש ב־Discord, מזהה משתמש או אימייל.",
+            "set": "הגדרת תזכורת",
+            "setting": "מגדירים תזכורת…"
+        },
+        "banner": {
+            "title": "תמיכה ב־Monochrome",
+            "text": "נהנים מהמוזיקה? Monochrome חינמי, בלי פרסומות, ופועל כולו מתרומות.",
+            "later": "אולי אחר כך"
+        }
+    }
+}

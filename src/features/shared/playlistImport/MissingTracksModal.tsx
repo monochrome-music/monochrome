@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { saveBlob } from '@/engine/downloads/media';
 import { missingTrackLabel, missingTracksCsv, missingTracksFilename, missingTracksText } from '@/engine/import';
 import { copyText } from '@/lib/url';
@@ -9,12 +10,13 @@ import styles from './PlaylistImport.module.css';
 export function MissingTracksModal() {
     const current = useMissingImport((state) => state.current);
     const [copied, setCopied] = useState(false);
+    const { t } = useTranslation();
     if (!current) return null;
     const { playlistName, tracks } = current;
 
     const copy = async () => {
         if (!(await copyText(missingTracksText(playlistName, tracks)))) {
-            toast.error('Could not copy to clipboard');
+            toast.error(t('shared.import.missing.copyFailed'));
             return;
         }
         setCopied(true);
@@ -31,23 +33,26 @@ export function MissingTracksModal() {
         <Modal
             open
             onClose={closeMissingTracks}
-            title="Some tracks were not added"
-            description="This could be an issue with the import, so try searching for them and adding them yourself. Monochrome might also not have them."
+            title={t('shared.import.missing.title')}
+            description={t('shared.import.missing.description')}
             footer={
                 <>
                     <Button variant="ghost" onClick={() => void copy()}>
-                        {copied ? 'Copied!' : 'Copy to clipboard'}
+                        {copied ? t('shared.import.missing.copied') : t('shared.import.missing.copy')}
                     </Button>
                     <Button variant="ghost" onClick={exportCsv}>
-                        Export as CSV
+                        {t('shared.import.missing.exportCsv')}
                     </Button>
                     <Button variant="primary" onClick={closeMissingTracks}>
-                        OK
+                        {t('shared.import.missing.ok')}
                     </Button>
                 </>
             }
         >
-            <ul className={styles.missingList} aria-label={`${tracks.length} missing tracks`}>
+            <ul
+                className={styles.missingList}
+                aria-label={t('shared.import.missing.listLabel', { count: tracks.length })}
+            >
                 {tracks.map((track, index) => (
                     <li key={index}>{missingTrackLabel(track)}</li>
                 ))}

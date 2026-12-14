@@ -1,22 +1,22 @@
 import type { Track } from '@/engine/types';
+import { compareText } from '@/i18n/format';
+import type { MessageKey } from '@/i18n/keys';
 import { getTrackArtists } from '@/lib/track';
 
 export type PlaylistSort = 'custom' | 'title' | 'artist' | 'album';
 
-export const SORT_OPTIONS: readonly { value: PlaylistSort; label: string }[] = [
-    { value: 'custom', label: 'Playlist order' },
-    { value: 'title', label: 'Title (A-Z)' },
-    { value: 'artist', label: 'Artist (A-Z)' },
-    { value: 'album', label: 'Album (A-Z)' },
+export const SORT_OPTIONS: readonly { value: PlaylistSort; label: MessageKey }[] = [
+    { value: 'custom', label: 'library.userPlaylist.sort.custom' },
+    { value: 'title', label: 'library.userPlaylist.sort.title' },
+    { value: 'artist', label: 'library.userPlaylist.sort.artist' },
+    { value: 'album', label: 'library.userPlaylist.sort.album' },
 ];
 
-const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
-
 const compare: Record<Exclude<PlaylistSort, 'custom'>, (a: Track, b: Track) => number> = {
-    title: (a, b) => collator.compare(a.title, b.title),
-    artist: (a, b) => collator.compare(getTrackArtists(a), getTrackArtists(b)),
+    title: (a, b) => compareText(a.title, b.title),
+    artist: (a, b) => compareText(getTrackArtists(a), getTrackArtists(b)),
     album: (a, b) =>
-        collator.compare(a.album?.title ?? '', b.album?.title ?? '') ||
+        compareText(a.album?.title ?? '', b.album?.title ?? '') ||
         a.discNumber - b.discNumber ||
         a.trackNumber - b.trackNumber,
 };

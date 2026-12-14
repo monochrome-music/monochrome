@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './Donate.module.css';
 
 const DONATE_ORIGIN = 'https://apiv2.monochrome.st';
 
 export function DonateEmbed({ path, onPath }: { path: string; onPath: (path: string) => void }) {
+    const { t } = useTranslation();
     const [height, setHeight] = useState(560);
     const latest = useRef(onPath);
     useEffect(() => {
@@ -28,7 +30,7 @@ export function DonateEmbed({ path, onPath }: { path: string; onPath: (path: str
             ref={frame}
             className={styles.embed}
             src={`${DONATE_ORIGIN}/donate/${encodeURIComponent(path)}`}
-            title="Donate"
+            title={t('account.donate.title')}
             style={{ height }}
             allow="clipboard-write"
         />

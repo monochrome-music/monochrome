@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
 import { albumPlan } from '@/engine/downloads';
 import type { AlbumPage } from '@/engine/types';
+import { formatDate } from '@/i18n/format';
 import { formatDuration, totalDuration, yearOf } from '@/lib/format';
 import {
     AlbumMenu,
@@ -15,11 +17,10 @@ import {
 import { useDownloads } from '@/stores/downloads';
 import { ExplicitBadge, PageHeader } from '@/ui';
 import styles from './Album.module.css';
-
-const TYPE_LABELS: Record<string, string> = { ALBUM: 'Album', EP: 'EP', SINGLE: 'Single', COMPILATION: 'Compilation' };
+import { releaseTypeLabel } from './releaseType';
 
 const fullDate = (date: string) =>
-    new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+    formatDate(date, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 function ReleaseDate({ date }: { date: string | null }) {
     const year = yearOf(date);
@@ -33,6 +34,7 @@ function ReleaseDate({ date }: { date: string | null }) {
 }
 
 export function AlbumHero({ page }: { page: AlbumPage }) {
+    const { t } = useTranslation();
     const { album, tracks } = page;
     const playback = usePlayCollection({ key: `album:${album.id}`, artistId: album.artist.id }, () => tracks);
     const artists = album.artists.length ? album.artists : [album.artist];
@@ -46,7 +48,7 @@ export function AlbumHero({ page }: { page: AlbumPage }) {
                 title={album.title}
                 type={
                     <span className={styles.type}>
-                        {TYPE_LABELS[album.type] ?? album.type}
+                        {releaseTypeLabel(album.type)}
                         {album.explicit && <ExplicitBadge />}
                     </span>
                 }
@@ -54,13 +56,13 @@ export function AlbumHero({ page }: { page: AlbumPage }) {
                 meta={[
                     <ArtistLinks key="artists" artists={artists} tone="default" />,
                     album.releaseDate && <ReleaseDate key="date" date={album.releaseDate} />,
-                    `${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}`,
+                    t('common.entities.track', { count: tracks.length }),
                     formatDuration(totalDuration(tracks)),
                 ]}
                 actions={
                     <CollectionActions
                         playback={playback}
-                        playLabel="Play Album"
+                        playLabel={t('catalog.album.play')}
                         disabled={!tracks.length}
                         onDownload={() =>
                             void useDownloads.getState().downloadCollection(albumPlan(album, tracks), {
@@ -70,7 +72,7 @@ export function AlbumHero({ page }: { page: AlbumPage }) {
                         onAddToPlaylist={() => openAddToPlaylist(tracks)}
                         like={<LikeButton kind="album" item={album} size="md" variant="ghost" round />}
                         menu={<AlbumMenu album={album} />}
-                        menuLabel={`More options for ${album.title}`}
+                        menuLabel={t('catalog.moreOptions', { name: album.title })}
                     />
                 }
             />

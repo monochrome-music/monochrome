@@ -1,4 +1,5 @@
 import { ListMusic } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useLayout } from '@/app/layoutStore';
 import { ConnectBanner, ConnectButton } from '@/features/connect';
 import { LikeButton } from '@/features/shared';
@@ -18,12 +19,13 @@ import { useTabTitle } from './useTabTitle';
 import { VolumeControl } from './VolumeControl';
 
 export function PlayerBar() {
+    const { t } = useTranslation();
     const track = usePlayer((state) => state.track);
     usePlaybackNotices();
     useTabTitle(track);
     if (!track) return null;
     return (
-        <div className={styles.bar} role="region" aria-label="Player">
+        <div className={styles.bar} role="region" aria-label={t('player.bar.label')}>
             <ConnectBanner />
             <RadioIndicator />
             <div className={styles.info}>
@@ -54,7 +56,7 @@ export function PlayerBar() {
                 <SleepTimerButton />
                 <ConnectButton />
                 <IconButton
-                    label="Queue"
+                    label={t('common.nouns.queue')}
                     icon={<ListMusic />}
                     size="sm"
                     round

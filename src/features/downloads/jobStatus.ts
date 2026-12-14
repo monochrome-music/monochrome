@@ -1,4 +1,6 @@
 import { describeFailedTracks, type DownloadJob } from '@/engine/downloads';
+import { i18n } from '@/i18n';
+import { formatNumber } from '@/i18n/format';
 import { formatBytes } from '@/lib/format';
 
 export type JobTone = 'default' | 'success' | 'warning' | 'danger';
@@ -22,33 +24,43 @@ export const jobTone = (job: DownloadJob): JobTone => {
 
 export const jobDetail = (job: DownloadJob): string => {
     const { progress } = job;
-    if (job.status === 'queued') return 'Waiting to start';
+    if (job.status === 'queued') return i18n.t('shared.downloads.detail.waiting');
     if (job.status === 'running') {
         const size = progress.receivedBytes
             ? progress.totalBytes
-                ? `${formatBytes(progress.receivedBytes)} of ${formatBytes(progress.totalBytes)}`
+                ? i18n.t('shared.downloads.detail.sizeOf', {
+                      received: formatBytes(progress.receivedBytes),
+                      total: formatBytes(progress.totalBytes),
+                  })
                 : formatBytes(progress.receivedBytes)
             : null;
         return [
             progress.total > 1
-                ? `${progress.current} of ${progress.total}`
-                : (size ?? (progress.label || 'Downloading')),
-            progress.failed ? `${progress.failed} failed` : null,
-            progress.bytesPerSecond ? `${formatBytes(progress.bytesPerSecond)}/s` : null,
+                ? i18n.t('shared.downloads.detail.countOf', { current: progress.current, total: progress.total })
+                : (size ?? (progress.label || i18n.t('shared.downloads.detail.downloading'))),
+            progress.failed ? i18n.t('shared.downloads.detail.failedCount', { count: progress.failed }) : null,
+            progress.bytesPerSecond
+                ? i18n.t('shared.downloads.detail.speed', { speed: formatBytes(progress.bytesPerSecond) })
+                : null,
         ]
             .filter(Boolean)
             .join(' · ');
     }
-    if (job.status === 'cancelled') return 'Cancelled';
-    if (job.status === 'failed') return job.error ?? 'Failed';
+    if (job.status === 'cancelled') return i18n.t('shared.downloads.detail.cancelled');
+    if (job.status === 'failed') return job.error ?? i18n.t('shared.downloads.detail.failed');
     if (job.status === 'partial' && job.outcome) {
         const names = describeFailedTracks(job.outcome.failedTitles);
-        return `${job.outcome.failed} of ${job.outcome.total} failed${names ? ` · ${names}` : ''}`;
+        const counts = { failed: job.outcome.failed, total: job.outcome.total };
+        return names
+            ? i18n.t('shared.downloads.detail.partialNames', { ...counts, names })
+            : i18n.t('shared.downloads.detail.partial', counts);
     }
-    return job.outcome && job.outcome.total > 1 ? `${job.outcome.total} tracks saved` : 'Saved';
+    return job.outcome && job.outcome.total > 1
+        ? i18n.t('shared.downloads.detail.savedMany', { count: job.outcome.total })
+        : i18n.t('shared.downloads.detail.saved');
 };
 
-export const percent = (fraction: number) => `${Math.round(fraction * 100)}%`;
+export const percent = (fraction: number) => formatNumber(fraction, { style: 'percent', maximumFractionDigits: 0 });
 
 export const overallFraction = (jobs: readonly DownloadJob[]): number | null => {
     const active = jobs.filter(isActive);

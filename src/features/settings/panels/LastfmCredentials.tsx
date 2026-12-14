@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSetting } from '@/stores/settings';
 import { useScrobble } from '@/stores/scrobble';
 import { Button, Input, toast } from '@/ui';
@@ -6,6 +7,7 @@ import { SwitchRow } from '../rows/SwitchRow';
 import styles from './Panels.module.css';
 
 function CredentialsForm() {
+    const { t } = useTranslation();
     const savedKey = useSetting('lastfmCustomApiKey');
     const savedSecret = useSetting('lastfmCustomApiSecret');
     const save = useScrobble((state) => state.setLastfmCustomCredentials);
@@ -14,18 +16,18 @@ function CredentialsForm() {
 
     return (
         <div className={styles.stack}>
-            <div className={styles.hint}>Saving or clearing credentials signs you out of Last.fm.</div>
+            <div className={styles.hint}>{t('settings.scrobbling.lastfmCredentials.hint')}</div>
             <div className={styles.row}>
                 <Input
-                    aria-label="Last.fm API key"
-                    placeholder="API key"
+                    aria-label={t('settings.scrobbling.lastfmCredentials.apiKeyLabel')}
+                    placeholder={t('settings.scrobbling.lastfmCredentials.apiKey')}
                     wrapperClassName={styles.grow}
                     value={apiKey}
                     onChange={(event) => setApiKey(event.target.value)}
                 />
                 <Input
-                    aria-label="Last.fm API secret"
-                    placeholder="API secret"
+                    aria-label={t('settings.scrobbling.lastfmCredentials.apiSecretLabel')}
+                    placeholder={t('settings.scrobbling.lastfmCredentials.apiSecret')}
                     type="password"
                     wrapperClassName={styles.grow}
                     value={apiSecret}
@@ -38,10 +40,10 @@ function CredentialsForm() {
                     disabled={!apiKey.trim() || !apiSecret.trim()}
                     onClick={() => {
                         save({ apiKey, apiSecret });
-                        toast.success('Last.fm credentials saved');
+                        toast.success(t('settings.scrobbling.lastfmCredentials.saved'));
                     }}
                 >
-                    Save
+                    {t('common.actions.save')}
                 </Button>
                 <Button
                     size="sm"
@@ -52,7 +54,7 @@ function CredentialsForm() {
                         setApiSecret('');
                     }}
                 >
-                    Clear
+                    {t('settings.scrobbling.lastfmCredentials.clear')}
                 </Button>
             </div>
         </div>
@@ -60,13 +62,14 @@ function CredentialsForm() {
 }
 
 export function LastfmCredentials() {
+    const { t } = useTranslation();
     const enabled = useSetting('lastfmCustomCredentials');
     const setEnabled = useScrobble((state) => state.setLastfmUseCustomCredentials);
     return (
         <>
             <SwitchRow
-                label="Custom API Credentials"
-                description="Use your own Last.fm API key and secret"
+                label={t('settings.scrobbling.lastfmCredentials.label')}
+                description={t('settings.scrobbling.lastfmCredentials.description')}
                 checked={enabled}
                 onCheckedChange={setEnabled}
             />

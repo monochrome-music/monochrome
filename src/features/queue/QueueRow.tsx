@@ -1,4 +1,5 @@
 import { GripVertical, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { shouldHideTrack } from '@/engine/storage/content-blocking';
 import type { StreamProbe, Track } from '@/engine/types';
 import { coverSrc, LikeButton, QualityBadge, TrackArtistLinks, TrackMenu } from '@/features/shared';
@@ -32,6 +33,7 @@ const play = (index: number, current: boolean) => {
 };
 
 export function QueueRow({ track, index, current, playing, served, handle }: QueueRowProps) {
+    const { t } = useTranslation();
     const blocked = shouldHideTrack(track);
     return (
         <TrackRow
@@ -46,14 +48,14 @@ export function QueueRow({ track, index, current, playing, served, handle }: Que
             active={current}
             playing={current && playing}
             unavailable={track.unavailable || blocked}
-            tooltip={blocked ? `Blocked: ${blockReason(track)}` : undefined}
+            tooltip={blocked ? t('player.queue.blocked', { reason: blockReason(track) }) : undefined}
             onPlay={() => play(index, current)}
             className={styles.row}
             leading={
                 <button
                     type="button"
                     className={styles.grip}
-                    aria-label={`Reorder ${track.title}. Alt plus arrow keys move it`}
+                    aria-label={t('player.queue.reorder', { title: track.title })}
                     {...handle}
                 >
                     <GripVertical />
@@ -65,7 +67,7 @@ export function QueueRow({ track, index, current, playing, served, handle }: Que
                     <button
                         type="button"
                         className={styles.remove}
-                        aria-label={`Remove ${track.title} from queue`}
+                        aria-label={t('player.queue.remove', { title: track.title })}
                         onClick={() => remove(index)}
                     >
                         <Trash2 />

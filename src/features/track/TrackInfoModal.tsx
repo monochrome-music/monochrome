@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { usePlayer } from '@/stores/player';
 import { Button, Modal, TextLink } from '@/ui';
 import { closeTrackInfo, trackInfo, useTrackInfo, type InfoRow } from './trackInfo';
@@ -15,6 +16,7 @@ const Rows = ({ rows, className }: { rows: InfoRow[]; className?: string }) => (
 );
 
 export function TrackInfoModal() {
+    const { t } = useTranslation();
     const track = useTrackInfo((state) => state.track);
     const served = usePlayer((state) => (track && state.track?.id === track.id ? state.served : null));
     if (!track) return null;
@@ -26,23 +28,23 @@ export function TrackInfoModal() {
             open
             onClose={closeTrackInfo}
             title={track.title}
-            description={tracker ? 'Unreleased Track' : undefined}
+            description={tracker ? t('catalog.trackInfo.unreleased') : undefined}
             footer={
                 <Button variant="primary" onClick={closeTrackInfo}>
-                    Close
+                    {t('common.actions.close')}
                 </Button>
             }
         >
             <Rows rows={info.rows} className={styles.rows} />
             {info.notes && (
                 <section className={styles.block}>
-                    <h4 className={styles.blockTitle}>Notes</h4>
+                    <h4 className={styles.blockTitle}>{t('catalog.trackInfo.notes')}</h4>
                     <p className={styles.notes}>{info.notes}</p>
                 </section>
             )}
             {info.sourceUrl && (
                 <section className={styles.block}>
-                    <h4 className={styles.blockTitle}>Source URL</h4>
+                    <h4 className={styles.blockTitle}>{t('catalog.trackInfo.sourceUrl')}</h4>
                     <TextLink href={info.sourceUrl} external className={styles.url}>
                         {info.sourceUrl}
                     </TextLink>

@@ -1,0 +1,81 @@
+{
+    "guest": "Viesis",
+    "chat": {
+        "youtube": "YouTube video",
+        "gif": "GIF",
+        "title": "Tērzēšana",
+        "empty": "Vēl nav ziņu. Pasveicini!",
+        "placeholder": "Ziņa",
+        "send": "Sūtīt",
+        "typingOne": "{{name}} raksta…",
+        "typingTwo": "{{first}} un {{second}} raksta…",
+        "typingMany_zero": "{{name}} un vēl {{count}} raksta…",
+        "typingMany_one": "{{name}} un vēl {{count}} raksta…",
+        "typingMany_other": "{{name}} un vēl {{count}} raksta…"
+    },
+    "ended": {
+        "title": "Ballīte beigusies",
+        "description": "Rīkotājs ir beidzis klausīšanās ballīti."
+    },
+    "join": {
+        "title": "Pievienoties ballītei",
+        "confirm": "Tu gatavojies pievienoties klausīšanās ballītei. Visi ballītes dalībnieki redzēs tavu profilu. Sāksim klausīties kopā?",
+        "action": "Pievienoties",
+        "pickNickname": "Izvēlies segvārdu",
+        "asGuest": "Pievienoties kā viesis",
+        "pickNicknameDescription": "Tev vēl nav profila. Izvēlies segvārdu, lai citi ballītes dalībnieki redzētu, kas tu esi.",
+        "guestDescription": "Ievadi segvārdu, lai pievienotos ballītei!",
+        "nicknamePlaceholder": "Tavs segvārds",
+        "joining": "Pievienojas ballītei",
+        "failed": "Neizdevās pievienoties ballītei. Iespējams, tā ir beigusies."
+    },
+    "members": {
+        "title": "Klausītāji",
+        "host": "Rīkotājs",
+        "you": "Tu"
+    },
+    "nowPlaying": {
+        "nothing": "Nekas neskan",
+        "hostHint": "Atskaņo kaut ko, lai sāktu ballīti",
+        "guestHint": "Gaida, kad rīkotājs kaut ko atskaņos",
+        "playing": "Tagad skan",
+        "paused": "Pauzēts"
+    },
+    "hero": {
+        "badge": "Klausīšanās ballīte",
+        "copyInvite": "Kopēt ielūgumu",
+        "leave": "Pamest",
+        "unknownHost": "Nezināms",
+        "meta_zero": "Rīko {{host}} · klausās {{count}}",
+        "meta_one": "Rīko {{host}} · klausās {{count}}",
+        "meta_other": "Rīko {{host}} · klausās {{count}}",
+        "endConfirm": {
+            "title": "Beigt ballīti?",
+            "description": "Ja aiziesi, ballīte beigsies visiem. Vai tiešām?",
+            "confirm": "Beigt ballīti"
+        }
+    },
+    "requests": {
+        "title": "Pieprasījumi",
+        "empty": "Vēl nav pieprasījumu. Ar peles labo pogu noklikšķini uz dziesmas un izvēlies „Pieprasīt ballītē”.",
+        "unknownTitle": "Nezināms nosaukums",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Dalībnieks",
+        "queue": "Ierindot",
+        "added": "Pievienota rindai: „{{title}}”"
+    },
+    "landing": {
+        "title": "Klausīšanās ballītes",
+        "lede": "Klausies mūziku kopā ar draugiem reāllaikā. Rīkotājs izvēlas mūziku, visi bauda.",
+        "unavailableTitle": "Īslaicīgi nav pieejams",
+        "unavailable": "Klausīšanās ballītēm neizdevās izveidot savienojumu ar reāllaika serveri. Pēc brīža mēģini vēlreiz.",
+        "guestHint": "Rīkot var arī kā viesis. Pieraksties, lai tērzēšanā izmantotu sava profila vārdu un avatāru.",
+        "signIn": "Pierakstīties",
+        "alreadyIn": "Tu jau esi klausīšanās ballītē.",
+        "return": "Atgriezties ballītē",
+        "namePlaceholder": "Ballītes nosaukums",
+        "nameLabel": "Ballītes nosaukums",
+        "create": "Izveidot klausīšanās ballīti",
+        "createFailed": "Neizdevās izveidot ballīti"
+    }
+}

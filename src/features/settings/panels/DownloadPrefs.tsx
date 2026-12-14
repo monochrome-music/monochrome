@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { BulkDownloadMethod, DownloadSettings } from '@/engine/downloads/settings';
 import { DEFAULT_FILENAME_TEMPLATE, DEFAULT_FOLDER_TEMPLATE, saveFolderHandle } from '@/engine/downloads/settings';
+import type { MessageKey } from '@/i18n/keys';
 import { useDownloads } from '@/stores/downloads';
 import { Button, Input, Select, toast } from '@/ui';
 import { SettingRow } from '../rows/SettingRow';
@@ -20,35 +22,43 @@ const useDownloadSetting = <K extends keyof DownloadSettings>(key: K) => {
 
 const usesFolder = (method: BulkDownloadMethod) => method === 'folder' || method === 'local';
 
-const METHODS: { value: BulkDownloadMethod; label: string }[] = [
-    { value: 'zip', label: 'ZIP Archive' },
-    { value: 'folder', label: 'Folder Picker' },
-    { value: 'local', label: 'Local Media Folder' },
-    { value: 'individual', label: 'Individual Files' },
+const METHODS: { value: BulkDownloadMethod; label: MessageKey }[] = [
+    { value: 'zip', label: 'settings.downloads.bulkMethod.options.zip' },
+    { value: 'folder', label: 'settings.downloads.bulkMethod.options.folder' },
+    { value: 'local', label: 'settings.downloads.bulkMethod.options.local' },
+    { value: 'individual', label: 'settings.downloads.bulkMethod.options.individual' },
 ];
 
-function DownloadToggle({ setting, label, description }: { setting: BoolKey; label: string; description: string }) {
+interface DownloadToggleProps {
+    setting: BoolKey;
+    labelKey: MessageKey;
+    descriptionKey: MessageKey;
+}
+
+function DownloadToggle({ setting, labelKey, descriptionKey }: DownloadToggleProps) {
+    const { t } = useTranslation();
     const [value, setValue] = useDownloadSetting(setting);
-    return <SwitchRow label={label} description={description} checked={value} onCheckedChange={setValue} />;
+    return <SwitchRow label={t(labelKey)} description={t(descriptionKey)} checked={value} onCheckedChange={setValue} />;
 }
 
 function TemplateRow({
     setting,
-    label,
-    tokens,
+    labelKey,
+    tokensKey,
     fallback,
 }: {
     setting: TemplateKey;
-    label: string;
-    tokens: string;
+    labelKey: MessageKey;
+    tokensKey: MessageKey;
     fallback: string;
 }) {
+    const { t } = useTranslation();
     const [saved, save] = useDownloadSetting(setting);
     const [draft, setDraft] = useState<string | null>(null);
     return (
-        <SettingRow label={label} description={`Tokens: ${tokens}`} wide>
+        <SettingRow label={t(labelKey)} description={t(tokensKey)} wide>
             <Input
-                aria-label={label}
+                aria-label={t(labelKey)}
                 wrapperClassName={rows.textInput}
                 spellCheck={false}
                 placeholder={fallback}
@@ -64,13 +74,17 @@ function TemplateRow({
 }
 
 export function BulkMethodRow() {
+    const { t } = useTranslation();
     const [method, setMethod] = useDownloadSetting('bulkDownloadMethod');
     return (
-        <SettingRow label="Bulk Download Method" description="How multiple tracks are saved">
+        <SettingRow
+            label={t('settings.downloads.bulkMethod.label')}
+            description={t('settings.downloads.bulkMethod.description')}
+        >
             <Select
-                aria-label="Bulk Download Method"
+                aria-label={t('settings.downloads.bulkMethod.label')}
                 className={rows.select}
-                options={METHODS}
+                options={METHODS.map((option) => ({ value: option.value, label: t(option.label) }))}
                 value={method}
                 onValueChange={(value) => setMethod(value as BulkDownloadMethod)}
             />
@@ -79,26 +93,30 @@ export function BulkMethodRow() {
 }
 
 export function RememberFolderRow() {
+    const { t } = useTranslation();
     const method = useDownloads((state) => state.settings.bulkDownloadMethod);
     if (method !== 'folder') return null;
     return (
         <>
             <DownloadToggle
                 setting="rememberBulkDownloadFolder"
-                label="Remember Last Folder"
-                description="Reuse the last folder chosen with Folder Picker"
+                labelKey="settings.downloads.rememberFolder.label"
+                descriptionKey="settings.downloads.rememberFolder.toggleDescription"
             />
-            <SettingRow label="Reset Saved Folder" description="Forget the remembered folder">
+            <SettingRow
+                label={t('settings.downloads.rememberFolder.reset.label')}
+                description={t('settings.downloads.rememberFolder.reset.description')}
+            >
                 <Button
                     variant="secondary"
                     size="sm"
                     onClick={() =>
                         void saveFolderHandle('bulk_download_folder_handle', null).then(() =>
-                            toast.success('Saved folder cleared')
+                            toast.success(t('settings.downloads.rememberFolder.reset.done'))
                         )
                     }
                 >
-                    Reset
+                    {t('settings.downloads.rememberFolder.reset.action')}
                 </Button>
             </SettingRow>
         </>
@@ -111,8 +129,8 @@ export function SinglesToFolderRow() {
     return (
         <DownloadToggle
             setting="downloadSinglesToFolder"
-            label="Single Downloads to Folder"
-            description="Save single tracks to the folder instead of the browser"
+            labelKey="settings.downloads.singlesToFolder.label"
+            descriptionKey="settings.downloads.singlesToFolder.description"
         />
     );
 }
@@ -123,8 +141,8 @@ export function ForceZipBlobRow() {
     return (
         <DownloadToggle
             setting="forceZipBlob"
-            label="Force ZIP as Blob"
-            description="Build ZIPs in memory; use if streaming fails"
+            labelKey="settings.downloads.forceZipBlob.label"
+            descriptionKey="settings.downloads.forceZipBlob.toggleDescription"
         />
     );
 }
@@ -132,8 +150,8 @@ export function ForceZipBlobRow() {
 export const FilenameTemplateRow = () => (
     <TemplateRow
         setting="filenameTemplate"
-        label="Filename Template"
-        tokens="{discNumber}, {trackNumber}, {artist}, {title}, {album}"
+        labelKey="settings.downloads.filenameTemplate.label"
+        tokensKey="settings.downloads.filenameTemplate.tokens"
         fallback={DEFAULT_FILENAME_TEMPLATE}
     />
 );
@@ -141,8 +159,8 @@ export const FilenameTemplateRow = () => (
 export const FolderTemplateRow = () => (
     <TemplateRow
         setting="folderTemplate"
-        label="Folder Template"
-        tokens="{albumTitle}, {albumArtist}, {year}; use / for subfolders"
+        labelKey="settings.downloads.folderTemplate.label"
+        tokensKey="settings.downloads.folderTemplate.tokens"
         fallback={DEFAULT_FOLDER_TEMPLATE}
     />
 );
@@ -150,7 +168,7 @@ export const FolderTemplateRow = () => (
 export const WriteArtistsSeparatelyRow = () => (
     <DownloadToggle
         setting="writeArtistsSeparately"
-        label="Write Artists Separately"
-        description="Write each artist as its own tag (needs player support)"
+        labelKey="settings.downloads.writeArtistsSeparately.label"
+        descriptionKey="settings.downloads.writeArtistsSeparately.toggleDescription"
     />
 );

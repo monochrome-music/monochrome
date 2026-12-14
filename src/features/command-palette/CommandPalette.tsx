@@ -1,12 +1,15 @@
 import clsx from 'clsx';
 import { Search } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { ShortcutsModal } from '@/features/settings/panels/ShortcutsModal';
 import { Cover, Kbd, Modal, Spinner } from '@/ui';
 import styles from './CommandPalette.module.css';
 import { usePalette } from './paletteStore';
 import { usePaletteResults, type PaletteItem } from './usePaletteResults';
+
+const KEYS = { up: '↑', down: '↓', enter: 'Enter', escape: 'Esc' } as const;
 
 const groupItems = (items: readonly PaletteItem[]) => {
     const groups = new Map<string, PaletteItem[]>();
@@ -33,7 +36,7 @@ function PaletteOption({ id, item, active, onHover, onRun }: PaletteOptionProps)
             onClick={onRun}
         >
             {item.cover !== undefined ? (
-                <Cover src={item.cover} size="xs" round={item.group === 'Artists'} />
+                <Cover src={item.cover} size="xs" round={item.round} />
             ) : (
                 <span className={styles.icon}>{item.icon}</span>
             )}
@@ -78,23 +81,25 @@ function PaletteGroup({ group, items, indexOf, active, listId, onSelect, onRun }
 }
 
 function PaletteFooter() {
+    const { t } = useTranslation();
     return (
         <footer className={styles.footer}>
             <span>
-                <Kbd>↑</Kbd>
-                <Kbd>↓</Kbd> navigate
+                <Kbd>{KEYS.up}</Kbd>
+                <Kbd>{KEYS.down}</Kbd> {t('shell.palette.footer.navigate')}
             </span>
             <span>
-                <Kbd>Enter</Kbd> select
+                <Kbd>{KEYS.enter}</Kbd> {t('shell.palette.footer.select')}
             </span>
             <span>
-                <Kbd>Esc</Kbd> close
+                <Kbd>{KEYS.escape}</Kbd> {t('shell.palette.footer.close')}
             </span>
         </footer>
     );
 }
 
 function PaletteBody({ onClose }: { onClose: () => void }) {
+    const { t } = useTranslation();
     const [, navigate] = useLocation();
     const [query, setQuery] = useState('');
     const [selected, setSelected] = useState(0);
@@ -137,13 +142,13 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
                 <input
                     data-autofocus
                     className={styles.input}
-                    placeholder={settingsMode ? 'Search settings...' : 'Search commands, music, settings...'}
+                    placeholder={settingsMode ? t('shell.palette.searchSettings') : t('shell.palette.placeholder')}
                     value={query}
                     role="combobox"
                     aria-expanded="true"
                     aria-controls={listId}
                     aria-activedescendant={ordered[active] ? `${listId}-${ordered[active].id}` : undefined}
-                    aria-label="Command palette"
+                    aria-label={t('shell.palette.label')}
                     onChange={(event) => {
                         setQuery(event.target.value);
                         setSelected(0);
@@ -153,7 +158,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
                 {searching && <Spinner size="sm" />}
             </div>
             <div ref={list} id={listId} role="listbox" className={styles.results}>
-                {ordered.length === 0 && !searching && <p className={styles.empty}>No commands found</p>}
+                {ordered.length === 0 && !searching && <p className={styles.empty}>{t('shell.palette.empty')}</p>}
                 {grouped.map(([group, groupItems]) => (
                     <PaletteGroup
                         key={group}
@@ -173,12 +178,20 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
 }
 
 export function CommandPalette() {
+    const { t } = useTranslation();
     const open = usePalette((state) => state.open);
     const shortcutsOpen = usePalette((state) => state.shortcutsOpen);
     const close = () => usePalette.getState().setOpen(false);
     return (
         <>
-            <Modal open={open} onClose={close} label="Command palette" size="lg" hideClose className={styles.palette}>
+            <Modal
+                open={open}
+                onClose={close}
+                label={t('shell.palette.label')}
+                size="lg"
+                hideClose
+                className={styles.palette}
+            >
                 <PaletteBody onClose={close} />
             </Modal>
             <ShortcutsModal open={shortcutsOpen} onClose={() => usePalette.getState().setShortcutsOpen(false)} />

@@ -1,6 +1,8 @@
 import { Download, Plus, RotateCcw, Upload } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { EqBand } from '@/engine/audio/biquad';
 import { MAX_BANDS, MIN_BANDS, type EqSnapshot } from '@/engine/audio/eq-storage';
+import { i18n } from '@/i18n';
 import { Button, toast } from '@/ui';
 import { downloadFile, pickTextFile } from '../files';
 import styles from './Eq.module.css';
@@ -37,6 +39,7 @@ const newBand = (bands: readonly EqBand[]): EqBand => ({
 });
 
 export function ParametricPanel() {
+    const { t } = useTranslation();
     const eq = useEqualizer();
     const bands = bandsOf(eq);
     const apply = (next: EqBand[]) => equalizer.applyBands(next, { skipPreamp: true });
@@ -44,8 +47,8 @@ export function ParametricPanel() {
     const importText = async () => {
         const text = await pickTextFile('.txt,text/plain');
         if (text === null) return;
-        if (equalizer.importText(text)) toast.success('EQ imported');
-        else toast.error('Could not read that EQ file');
+        if (equalizer.importText(text)) toast.success(i18n.t('settings.eq.graphic.imported'));
+        else toast.error(i18n.t('settings.eq.graphic.importFailed'));
     };
 
     return (
@@ -78,20 +81,20 @@ export function ParametricPanel() {
                     disabled={bands.length >= MAX_BANDS}
                     onClick={() => apply([...bands, newBand(bands)])}
                 >
-                    Add Band
+                    {t('settings.eq.parametric.addBand')}
                 </Button>
                 <Button variant="secondary" icon={<RotateCcw />} onClick={() => equalizer.reset()}>
-                    Reset
+                    {t('common.actions.reset')}
                 </Button>
                 <Button variant="secondary" icon={<Upload />} onClick={() => void importText()}>
-                    Import
+                    {t('common.actions.import')}
                 </Button>
                 <Button
                     variant="secondary"
                     icon={<Download />}
                     onClick={() => downloadFile('parametric-eq.txt', equalizer.exportText(), 'text/plain')}
                 >
-                    Export
+                    {t('common.actions.export')}
                 </Button>
             </div>
         </div>

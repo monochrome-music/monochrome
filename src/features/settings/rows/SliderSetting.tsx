@@ -1,5 +1,6 @@
 import { RotateCcw } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { resetSettingValue, useSettingState } from '@/stores/settings';
 import { IconButton, Slider } from '@/ui';
 import type { NumberSetting, RowFieldProps } from '../types';
@@ -26,6 +27,7 @@ export function SliderSetting({
     resettable,
     disabled,
 }: SliderSettingProps) {
+    const { t } = useTranslation();
     const [value, setValue] = useSettingState(name);
     const [draft, setDraft] = useState<number | null>(null);
     const shown = draft ?? value;
@@ -49,7 +51,7 @@ export function SliderSetting({
             <span className={styles.value}>{format(shown)}</span>
             {resettable && (
                 <IconButton
-                    label={`Reset ${label}`}
+                    label={t('settings.resetValue', { label })}
                     icon={<RotateCcw />}
                     size="sm"
                     disabled={disabled}

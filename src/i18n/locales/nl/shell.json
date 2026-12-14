@@ -1,0 +1,228 @@
+{
+    "nav": {
+        "home": "Home",
+        "library": "Bibliotheek",
+        "recent": "Recent",
+        "unreleased": "Onuitgebracht",
+        "donate": "Doneren",
+        "settings": "Instellingen",
+        "about": "Over",
+        "getApp": "Download de app",
+        "parties": "Luisterparty's"
+    },
+    "sidebar": {
+        "label": "Hoofdmenu",
+        "home": "Monochrome-startpagina",
+        "expand": "Zijbalk uitklappen",
+        "collapse": "Zijbalk inklappen",
+        "closeMenu": "Menu sluiten",
+        "more": "Meer",
+        "pinned": "Vastgezet"
+    },
+    "header": {
+        "openMenu": "Menu openen",
+        "back": "Terug",
+        "forward": "Vooruit",
+        "account": "Account"
+    },
+    "search": {
+        "placeholder": "Zoek naar nummers, artiesten, albums…",
+        "recent": "Recente zoekopdrachten",
+        "suggestions": "Suggesties",
+        "removeHistory": "“{{query}}” verwijderen uit zoekgeschiedenis",
+        "clearHistory": "Hele geschiedenis wissen"
+    },
+    "notFound": {
+        "title": "Pagina niet gevonden",
+        "description": "Deze pagina bestaat niet of is verplaatst.",
+        "goHome": "Naar Home"
+    },
+    "routeError": {
+        "title": "Deze pagina is gecrasht",
+        "retry": "Probeer het opnieuw"
+    },
+    "update": {
+        "title": "Update beschikbaar",
+        "desktopDescription": "Monochrome {{version}} is beschikbaar.",
+        "webDescription": "Er is een nieuwe versie van Monochrome beschikbaar.",
+        "action": "Nu updaten",
+        "failed": "Update mislukt"
+    },
+    "ui": {
+        "explicit": {
+            "label": "Expliciet",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "Gepauzeerd",
+            "nowPlaying": "Wordt nu afgespeeld"
+        },
+        "media": {
+            "play": "{{title}} afspelen",
+            "pause": "{{title}} pauzeren"
+        },
+        "track": {
+            "select": "{{title}} selecteren",
+            "moreOptions": "Meer opties"
+        },
+        "shelf": {
+            "scrollBackward": "Naar links scrollen",
+            "scrollForward": "Naar rechts scrollen"
+        },
+        "skeleton": {
+            "page": "Laden",
+            "tracks": "Nummers laden"
+        },
+        "spinner": {
+            "loading": "Laden"
+        },
+        "search": {
+            "clear": "Zoekopdracht wissen"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "Meldingen",
+            "close": "Melding sluiten"
+        }
+    },
+    "palette": {
+        "label": "Opdrachtenpalet",
+        "placeholder": "Zoek opdrachten, muziek, instellingen…",
+        "searchSettings": "Instellingen zoeken…",
+        "empty": "Geen opdrachten gevonden",
+        "settingsGroup": "Instellingen • {{tab}}",
+        "footer": {
+            "navigate": "navigeren",
+            "select": "selecteren",
+            "close": "sluiten"
+        },
+        "groups": {
+            "navigation": "Navigatie",
+            "playback": "Afspelen",
+            "nowPlaying": "Wordt nu afgespeeld",
+            "view": "Weergave",
+            "queue": "Wachtrij",
+            "audio": "Audio",
+            "account": "Account",
+            "library": "Bibliotheek",
+            "theme": "Thema",
+            "system": "Systeem"
+        },
+        "nav": {
+            "goTo": "Naar {{page}}",
+            "home": "Home",
+            "library": "Bibliotheek",
+            "libraryKeywords": "favorieten playlists favoriet bibliotheek collectie",
+            "recent": "Recent afgespeeld",
+            "recentKeywords": "geschiedenis historie recent",
+            "unreleased": "Onuitgebracht",
+            "parties": "Luisterparty's",
+            "partiesKeywords": "party samen luisteren feest",
+            "settings": "Instellingen",
+            "settingsKeywords": "voorkeuren opties instellingen configuratie",
+            "about": "Over",
+            "donate": "Doneren",
+            "donateKeywords": "steunen donatie doneren bijdrage",
+            "download": "Download de app",
+            "downloadKeywords": "installeren desktop mobiel android ios app",
+            "account": "Account",
+            "accountKeywords": "profiel account gebruiker"
+        },
+        "quality": {
+            "lossless": "Lossless (FLAC)",
+            "high": "Hoog (AAC 320)",
+            "low": "Laag (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "Volgend nummer",
+            "previousTrack": "Vorig nummer",
+            "likeTrack": "Huidig nummer aan favorieten toevoegen",
+            "startRadio": "Oneindige radio starten",
+            "stopRadio": "Oneindige radio stoppen",
+            "openNowPlaying": "Afspeelscherm openen",
+            "shuffle": "Shuffle aan/uit",
+            "repeat": "Herhaalmodus wisselen",
+            "mute": "Dempen",
+            "unmute": "Dempen opheffen",
+            "volumeUp": "Volume omhoog",
+            "volumeDown": "Volume omlaag",
+            "showQueue": "Wachtrij weergeven",
+            "clearQueue": "Wachtrij wissen",
+            "showLyrics": "Songtekst weergeven",
+            "visualizerOn": "Visualizer aanzetten",
+            "visualizerOff": "Visualizer uitzetten",
+            "visualizerPreset": "Visualizer: {{preset}}",
+            "quality": "Streamingkwaliteit: {{quality}}",
+            "sleepTimer_one": "Slaaptimer: {{count}} minuut",
+            "sleepTimer_other": "Slaaptimer: {{count}} minuten",
+            "sleepTimerOff": "Slaaptimer uitzetten",
+            "signInDiscord": "Inloggen met Discord",
+            "createPlaylist": "Playlist maken",
+            "downloadTrack": "Huidig nummer downloaden",
+            "likeQueue": "Hele wachtrij aan favorieten toevoegen",
+            "downloadQueue": "Wachtrij downloaden",
+            "viewProfile": "Profiel bekijken",
+            "editProfile": "Profiel bewerken",
+            "createFolder": "Map maken",
+            "theme": "Thema: {{theme}}",
+            "clearCache": "Cache wissen",
+            "shortcuts": "Sneltoetsen bekijken",
+            "exportData": "Gegevens exporteren",
+            "searchSettings": "Instellingen zoeken…"
+        },
+        "keywords": {
+            "likeTrack": "favoriet favorieten hartje leuk like unlike verwijderen",
+            "radio": "automatisch afspelen vergelijkbaar radio autoplay",
+            "nowPlaying": "volledig scherm fullscreen hoes cover",
+            "volumeUp": "harder luider volume",
+            "volumeDown": "zachter stiller volume",
+            "visualizerPreset": "preset stijl visualizer visualisatie",
+            "quality": "kwaliteit bitrate flac geluid",
+            "sleepTimer": "slaaptimer timer stoppen slapen",
+            "createPlaylist": "nieuwe playlist afspeellijst",
+            "downloadTrack": "downloaden opslaan huidig nummer",
+            "likeQueue": "alles favoriet favorieten hartje leuk",
+            "downloadQueue": "downloaden opslaan alles wachtrij",
+            "viewProfile": "profiel account gebruiker ik",
+            "editProfile": "profiel bewerken gebruikersnaam avatar weergavenaam",
+            "createFolder": "map maken nieuw toevoegen ordenen",
+            "theme": "thema uiterlijk weergave {{theme}}",
+            "clearCache": "cache wissen resetten opschonen",
+            "shortcuts": "sneltoetsen toetsen toetsenbord shortcuts hotkeys",
+            "exportData": "exporteren back-up gegevens opslaan",
+            "searchSettings": "instelling zoeken vinden voorkeur optie configureren"
+        },
+        "toasts": {
+            "queueEmpty": "Wachtrij is leeg",
+            "profileFailed": "Kan profiel niet laden",
+            "themeSet": "Thema ingesteld op {{theme}}",
+            "cacheCleared": "Cache gewist"
+        }
+    },
+    "about": {
+        "title": "Over Monochrome",
+        "description": "Monochrome is een lichtgewicht, privacyvriendelijke muziekstreamingclient, gemaakt voor het afspelen van audio in hoge kwaliteit. Gebouwd met moderne webtechnologie, voor een strakke luisterervaring zonder afleiding.",
+        "support": {
+            "title": "Steun Monochrome",
+            "description": "Heb je iets aan Monochrome en kun je het missen? Overweeg dan een donatie.<br/>Daarmee betalen we de server en het domein, en je steunt ons ermee :)",
+            "donate": "Doneren aan Monochrome",
+            "star": "Ster geven op GitHub"
+        },
+        "credit": "gemaakt met <heart/> door <link>{{name}}</link>.",
+        "love": "liefde",
+        "commissions": "We nemen ook betaalde programmeeropdrachten aan (we werken niet gratis)! Neem contact op met een van ons voor details.",
+        "contributors": {
+            "title": "Bijdragers:",
+            "failed": "Kan lijst met bijdragers niet ophalen",
+            "loading": "Bijdragers laden",
+            "count_one": "Bijdragen: {{value}}",
+            "count_other": "Bijdragen: {{value}}"
+        },
+        "version": "Versie {{version}}",
+        "commit": "Commit",
+        "disclaimer": "Dit is een onafhankelijke client, niet gelieerd aan of goedgekeurd door welke muziekstreamingdienst dan ook.",
+        "legal": "Deze applicatie host, bewaart en verspreidt geen mediabestanden.<br/>Alle content die via deze app wordt weergegeven of geopend, wordt geleverd door diensten en API's van derden die openbaar beschikbaar zijn op internet.<br/>Wij beheren, exploiteren en onderhouden geen externe contentbronnen en zijn niet verantwoordelijk voor de juistheid, beschikbaarheid of rechtmatigheid van content die door derden wordt geleverd.<br/>Gebruikers zijn zelf verantwoordelijk voor hoe ze deze applicatie gebruiken en voor de naleving van de wetten en regels die in hun rechtsgebied gelden."
+    }
+}

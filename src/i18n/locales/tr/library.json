@@ -1,0 +1,150 @@
+{
+    "page": {
+        "sections": "Kitaplık bölümleri",
+        "filter": "Kitaplığı filtrele"
+    },
+    "tabs": {
+        "likedTracks": "Beğenilen parçalar",
+        "localFiles": "Yerel dosyalar",
+        "downloaded": "İndirilenler"
+    },
+    "myPlaylists": {
+        "title": "Çalma listelerim",
+        "newFolder": "Yeni klasör",
+        "newPlaylist": "Yeni çalma listesi",
+        "create": "Çalma listesi oluştur"
+    },
+    "folder": {
+        "type": "Klasör",
+        "moreOptions": "Diğer seçenekler: {{name}}",
+        "rename": "Klasörü yeniden adlandır",
+        "delete": "Klasörü sil",
+        "deleteConfirm": {
+            "title": "{{name}} silinsin mi?",
+            "description": "Klasör kaldırılacak. İçindeki çalma listeleri kitaplığında kalır."
+        },
+        "deleted": "{{name}} silindi",
+        "playlistAdded": "Çalma listesi klasöre eklendi",
+        "addFailed": "Çalma listesi eklenemedi",
+        "created": "Oluşturulma: {{date}}",
+        "notFoundDescription": "Silinmiş olabilir.",
+        "goToLibrary": "Kitaplığa git",
+        "empty": {
+            "title": "Bu klasör boş",
+            "missing": "Bazı çalma listeleri silinmiş olabilir.",
+            "description": "Buraya çalma listesi ekle veya Kitaplığındaki bir listeyi klasörün üzerine sürükle."
+        },
+        "manage": {
+            "label": "Çalma listelerini yönet",
+            "add": "Çalma listesi ekle",
+            "inFolder": "Bu klasördeki çalma listeleri",
+            "createFirst": "Önce bir çalma listesi oluştur",
+            "updateFailed": "Klasör güncellenemedi"
+        }
+    },
+    "local": {
+        "accessFailed": "Klasöre erişilemedi",
+        "listLabel": "Yerel dosyalar",
+        "noAudioFiles": "“{{folder}}” klasöründe ses dosyası yok",
+        "playFromDevice": "Cihazındaki dosyaları çal",
+        "selectDescription": "Yerel dosyaları çalmak için cihazında bir klasör seç. Meta veri okuma temel düzeydedir (FLAC/MP3 etiketleri).",
+        "loadFolder": "“{{folder}}” klasörünü yükle",
+        "changeFolder": "Klasörü değiştir",
+        "selectFolder": "Müzik klasörü seç",
+        "summary_one": "{{folder}} · {{count}} dosya",
+        "summary_other": "{{folder}} · {{count}} dosya",
+        "unsupported": {
+            "title": "Yerel dosyalar kullanılamıyor",
+            "brave": "Brave kullandığını tespit ettik; Brave, File System Access API'yi varsayılan olarak devre dışı bırakır. Adres çubuğuna {{flag}} yapıştır, değeri Enabled olarak değiştir ve tarayıcını yeniden başlat.",
+            "engine": "Firefox ve Safari File System Access API'yi desteklemediğinden Yerel dosyalar yalnızca Chromium tabanlı tarayıcılarda kullanılabilir. <link>Helium</link> öneriyoruz.",
+            "generic": "Tarayıcın, Yerel dosyalar için gereken File System Access API'yi desteklemiyor. <link>Helium</link> öneriyoruz."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "Henüz beğenilen parça yok",
+            "description": "Bir parçayı buraya kaydetmek için kalp simgesine dokun."
+        },
+        "view": "Görünüm",
+        "listView": "Liste",
+        "cardView": "Kart",
+        "listLabel": "Beğenilen parçalar"
+    },
+    "favorites": {
+        "emptyAlbums": "Henüz beğenilen albüm yok",
+        "emptyArtists": "Henüz beğenilen sanatçı yok",
+        "emptyPlaylists": "Henüz beğenilen çalma listesi veya mix yok"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "İndirilenler kaldırılsın mı?",
+            "description_one": "{{count}} parça ({{size}}) bu cihazdan kaldırılsın mı?",
+            "description_other": "{{count}} parçanın tümü ({{size}}) bu cihazdan kaldırılsın mı?"
+        },
+        "removeAll": "Tüm indirilenleri kaldır",
+        "listLabel": "İndirilen parçalar",
+        "empty": {
+            "title": "Henüz indirme yok",
+            "description": "Bir parçaya, albüme veya çalma listesine sağ tıklayıp “Çevrimdışı için indir” seçeneğini seç."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "Herkese açık çalma listesi",
+            "private": "Gizli çalma listesi"
+        },
+        "empty": {
+            "title": "Bu çalma listesi boş",
+            "description": "Herhangi bir parça menüsünden parça ekle veya aşağıdaki önerilerden seç."
+        },
+        "notFoundDescription": "Bu bir kullanıcı çalma listesiyse herkese açık olarak ayarlandığından emin ol.",
+        "searchTracks": "Parça ara",
+        "updateFailed": "Çalma listesi güncellenemedi",
+        "nowPublic": "Çalma listesi artık herkese açık",
+        "nowPrivate": "Çalma listesi artık gizli",
+        "moreOptions": "Diğer seçenekler: {{name}}",
+        "editDetails": "Ayrıntıları düzenle",
+        "deleted": "{{name}} silindi",
+        "deleteConfirm": {
+            "title": "{{name}} silinsin mi?",
+            "description": "Bu çalma listesi kitaplığından kalıcı olarak kaldırılacak."
+        },
+        "menu": {
+            "public": "Herkese açık çalma listesi",
+            "exportCsv": "CSV olarak dışa aktar",
+            "exportJson": "JSON olarak dışa aktar",
+            "delete": "Çalma listesini sil"
+        },
+        "sort": {
+            "label": "Parçaları sırala",
+            "by": "Sıralama ölçütü",
+            "custom": "Liste sırası",
+            "title": "Başlık (A-Z)",
+            "artist": "Sanatçı (A-Z)",
+            "album": "Albüm (A-Z)"
+        },
+        "recommended": {
+            "title": "Önerilen şarkılar",
+            "refresh": "Önerileri yenile",
+            "addTrack": "“{{title}}” parçasını “{{name}}” listesine ekle",
+            "added": "“{{name}}” listesine eklendi",
+            "addFailed": "Parça eklenemedi",
+            "loadFailed": "Öneriler yüklenemedi.",
+            "none": "Şu anda öneri yok."
+        }
+    },
+    "recent": {
+        "title": "Son çalınanlar",
+        "clear": "Geçmişi temizle",
+        "clearConfirm": {
+            "title": "Dinleme geçmişi temizlensin mi?",
+            "description": "Son çalınan tüm parçalar temizlensin mi? Bu işlem geri alınamaz.",
+            "confirm": "Temizle"
+        },
+        "cleared": "Geçmiş temizlendi",
+        "clearFailed": "Geçmiş temizlenemedi",
+        "empty": "Henüz hiç parça çalmadın.",
+        "today": "Bugün",
+        "yesterday": "Dün"
+    }
+}

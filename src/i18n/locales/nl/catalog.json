@@ -1,0 +1,185 @@
+{
+    "moreOptions": "Meer opties voor {{name}}",
+    "similarArtists": "Vergelijkbare artiesten",
+    "dmca": {
+        "title": "Niet beschikbaar",
+        "description": "Deze content is niet beschikbaar vanwege een DMCA-melding."
+    },
+    "mix": {
+        "title": "Mix niet beschikbaar",
+        "description": "Mixen zijn niet beschikbaar in de huidige catalogus."
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "Nummer",
+        "playTrack": "Nummer afspelen",
+        "moreFromAlbum": "Meer van dit album",
+        "similar": "Vergelijkbare nummers"
+    },
+    "trackInfo": {
+        "unreleased": "Onuitgebracht nummer",
+        "notes": "Notities",
+        "sourceUrl": "Bron-URL",
+        "lossless": "Lossless",
+        "yes": "Ja",
+        "fields": {
+            "artist": "Artiest",
+            "era": "Era",
+            "timeline": "Tijdlijn",
+            "category": "Categorie",
+            "trackNumber": "Tracknummer",
+            "duration": "Duur",
+            "quality": "Kwaliteit",
+            "availableLength": "Beschikbare lengte",
+            "album": "Album",
+            "releaseDate": "Releasedatum",
+            "discNumber": "Schijfnummer",
+            "version": "Versie",
+            "explicit": "Expliciet",
+            "isrc": "ISRC",
+            "label": "Label",
+            "copyright": "Copyright",
+            "trackId": "Nummer-ID",
+            "albumId": "Album-ID"
+        }
+    },
+    "album": {
+        "play": "Album afspelen",
+        "moreFrom": "Meer albums van {{name}}",
+        "epsFrom": "EP's en singles van {{name}}",
+        "similar": "Vergelijkbare albums",
+        "disc": "Schijf {{number}}",
+        "discLabel": "{{title}}, schijf {{number}}"
+    },
+    "artist": {
+        "radio": "Radio",
+        "downloadDiscography": "Discografie downloaden",
+        "noReleasesToDownload": "Geen releases om te downloaden",
+        "readMore": "Meer lezen",
+        "biography": "Biografie van artiest",
+        "inLibrary_one": "In je bibliotheek ({{count}})",
+        "inLibrary_other": "In je bibliotheek ({{count}})",
+        "hide": "Verbergen",
+        "show": "Weergeven",
+        "yourTracks": "Jouw nummers van {{name}}",
+        "popular": "Populaire nummers",
+        "popularBy": "Populaire nummers van {{name}}",
+        "noReleases": "Geen releases gevonden",
+        "epsAndSingles": "EP's en singles",
+        "compilations": "Compilaties",
+        "unreleased": {
+            "loading": "Laden…",
+            "failed": "Laden mislukt",
+            "none": "Geen onuitgebrachte projecten",
+            "load": "Onuitgebrachte projecten laden"
+        },
+        "socials": {
+            "label": "Links van {{name}}",
+            "website": "Website",
+            "websites": "Websites",
+            "moreLinks": "Meer links",
+            "moreLinksCount_one": "Meer links ({{count}})",
+            "moreLinksCount_other": "Meer links ({{count}})",
+            "groupLinks_one": "{{name}} ({{count}} link)",
+            "groupLinks_other": "{{name}} ({{count}} links)"
+        }
+    },
+    "podcasts": {
+        "browse": "Podcasts verkennen",
+        "search": "Podcasts zoeken",
+        "resultsFor": "Resultaten voor “{{query}}”",
+        "trending": "Trending",
+        "searchFailed": "Zoeken naar podcasts mislukt",
+        "trendingFailed": "Kan trending podcasts niet laden",
+        "noResults": "Geen podcasts gevonden.",
+        "noTrending": "Geen trending podcasts gevonden.",
+        "unknown": "Onbekende podcast",
+        "episodes": "Afleveringen",
+        "episodeCount_one": "{{count}} aflevering",
+        "episodeCount_other": "{{count}} afleveringen",
+        "episodesFailed": "Kan afleveringen niet laden",
+        "noEpisodes": "Nog geen afleveringen.",
+        "playLatest": "Nieuwste afspelen"
+    },
+    "unreleased": {
+        "title": "Onuitgebrachte muziek",
+        "song": "Onuitgebracht nummer",
+        "artist": "Onuitgebrachte artiest",
+        "project": "Onuitgebracht project",
+        "projectNoun": "Project",
+        "projects": "Projecten",
+        "byArtist": "Van <link>{{name}}</link>",
+        "fromProject": "Uit <link>{{name}}</link>",
+        "backTo": "Terug naar {{name}}",
+        "available_one": "{{count}} beschikbaar",
+        "available_other": "{{count}} beschikbaar",
+        "playProject": "Project afspelen",
+        "projectTracks": "Nummers van {{name}}",
+        "noTracks": "Geen nummers in dit project.",
+        "moreFrom": "Meer onuitgebracht werk van {{name}}",
+        "noArtistMatches": "Geen artiesten gevonden die overeenkomen met je zoekopdracht.",
+        "noData": "Geen gegevens over onuitgebrachte muziek beschikbaar.",
+        "credit": "Onuitgebrachte nummers en info geleverd door <link>ArtistGrid</link>. Overweeg hen met een donatie te steunen.",
+        "searchArtists": "Artiesten zoeken",
+        "loadFailed": "Kan onuitgebrachte muziek niet laden",
+        "searchResults_one": "Zoekresultaten ({{count}} nummer)",
+        "searchResults_other": "Zoekresultaten ({{count}} nummers)",
+        "searchResultsLabel": "Zoekresultaten",
+        "noSongs": "Geen nummers gevonden.",
+        "projectCount_one": "{{count}} onuitgebracht project",
+        "projectCount_other": "{{count}} onuitgebrachte projecten",
+        "shufflePlay": "Shuffle afspelen",
+        "searchSongs": "Alle onuitgebrachte nummers doorzoeken"
+    },
+    "home": {
+        "welcome": {
+            "title": "Welkom bij Monochrome",
+            "description": "Je hebt nog niets beluisterd. Zoek je favoriete nummers op om te beginnen!"
+        },
+        "tabs": {
+            "label": "Onderdelen van Home",
+            "explore": "Populair en nieuw",
+            "editorsPicks": "Keuze van de redactie"
+        },
+        "noEditorsPicks": "Geen keuzes van de redactie beschikbaar.",
+        "jumpBackIn": {
+            "title": "Verder luisteren",
+            "empty": "Nog geen recente items…",
+            "clearConfirm": "Recente activiteit wissen?",
+            "clear": "Wissen",
+            "clearLabel": "Recente activiteit wissen"
+        },
+        "refresh": "Vernieuwen",
+        "recommendedSongs": "Aanbevolen nummers",
+        "noSongs": "Geen aanbevolen nummers gevonden.",
+        "infiniteRadio": "Oneindige radio",
+        "recommendedAlbums": "Aanbevolen albums",
+        "albumsEmpty": "Vertel ons meer over wat je leuk vindt, dan kunnen we albums aanbevelen!",
+        "albumsFailed": "Kan albumaanbevelingen niet laden.",
+        "recommendedArtists": "Aanbevolen artiesten",
+        "artistsEmpty": "Luister naar meer muziek om aanbevelingen voor artiesten te krijgen.",
+        "artistsFailed": "Kan artiestenaanbevelingen niet laden.",
+        "explore": {
+            "newAndNoteworthy": "Nieuw en opvallend",
+            "trendingTracks": "Trending nummers",
+            "trendingAlbums": "Trending albums",
+            "genres": "Genres",
+            "genreEmpty": "Geen content beschikbaar voor dit genre.",
+            "empty": "Geen content om te verkennen."
+        }
+    },
+    "search": {
+        "documentTitle": "Zoeken: {{query}}",
+        "title": "Zoekresultaten voor “{{query}}”",
+        "tabsLabel": "Soorten zoekresultaten",
+        "podcasts": "Podcasts",
+        "failed": "Zoeken mislukt",
+        "tracksMatching": "Nummers die overeenkomen met {{query}}",
+        "empty": {
+            "tracks": "Geen nummers gevonden.",
+            "albums": "Geen albums gevonden.",
+            "artists": "Geen artiesten gevonden.",
+            "podcasts": "Geen podcasts gevonden."
+        }
+    }
+}

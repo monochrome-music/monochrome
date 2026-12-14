@@ -1,4 +1,5 @@
 import { useState, type ComponentType } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FONT_SOURCES, type FontSource } from '@/features/theme/fonts';
 import { useSetting } from '@/stores/settings';
 import { Select } from '@/ui';
@@ -17,16 +18,20 @@ const SOURCE_ROWS: Record<FontSource, ComponentType> = {
 };
 
 export function FontRows() {
+    const { t } = useTranslation();
     const { type } = useSetting('fontConfig');
     const [source, setSource] = useState<FontSource>(type);
     const SourceRow = SOURCE_ROWS[source];
     return (
         <>
-            <SettingRow label="Font" description="Choose from presets, Google Fonts, URLs, or upload your own">
+            <SettingRow
+                label={t('settings.appearance.font.label')}
+                description={t('settings.appearance.font.description')}
+            >
                 <Select
                     className={rowStyles.select}
-                    aria-label="Font source"
-                    options={FONT_SOURCES}
+                    aria-label={t('settings.appearance.font.sourceLabel')}
+                    options={FONT_SOURCES.map((option) => ({ value: option.value, label: t(option.label) }))}
                     value={source}
                     onValueChange={(value) => setSource(value as FontSource)}
                 />

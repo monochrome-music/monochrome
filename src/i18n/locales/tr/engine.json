@@ -1,0 +1,181 @@
+{
+    "format": {
+        "minutes": "{{minutes}} dk",
+        "hoursMinutes": "{{hours}} sa {{minutes}} dk",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "Bilinmeyen başlık",
+        "artist": "Bilinmeyen sanatçı",
+        "album": "Bilinmeyen albüm"
+    },
+    "errors": {
+        "contentBlocked": "Bu içerik kullanılamıyor.",
+        "trackUnavailable": "Bu parça kullanılamıyor"
+    },
+    "playback": {
+        "unavailable": "“{{title}}” şu anda hiçbir kaynaktan çalınamıyor.",
+        "unavailableUntitled": "Bu parça şu anda hiçbir kaynaktan çalınamıyor.",
+        "turnstile": "Çalmadan önce kısa bir doğrulama"
+    },
+    "party": {
+        "playbackNotReady": "Çalma, dinleme partileri için hazır değil.",
+        "guest": "Misafir",
+        "member": "Üye",
+        "defaultName": "{{owner}} ile dinleme partisi",
+        "defaultNameAnonymous": "Dinleme partisi",
+        "errors": {
+            "timeout": "Dinleme partisi isteği zaman aşımına uğradı.",
+            "notOpen": "Dinleme partisi bağlantısı açık değil.",
+            "connect": "Dinleme partisi sunucusuna bağlanılamadı.",
+            "closed": "Dinleme partisi bağlantısı kapandı.",
+            "failed": "Dinleme partisi isteği başarısız oldu.",
+            "unexpected": "Partiden beklenmeyen yanıt."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "Açılır pencere engellendi! Lütfen açılır pencerelere izin ver."
+    },
+    "donations": {
+        "reminderDiscord": "Hatırlatıcı ayarlandı. {{name}} hesabına DM gönderdik; istediğin zaman durdurmak için mesajdaki Abonelikten çık düğmesini kullanabilirsin.",
+        "reminderEmail": "Hatırlatıcı ayarlandı: {{name}}. Her e-postada abonelikten çıkma bağlantısı bulunur.",
+        "error": "Bir şeyler ters gitti. Tekrar dene.",
+        "status": {
+            "received": "Bağış alındı",
+            "receivedAmount": "Alınan: {{amount}}",
+            "thanks": "Monochrome'u desteklediğin için teşekkürler.",
+            "expired": "Ödemenin süresi doldu",
+            "expiredDetail": "Son tarihten önce hiçbir ödeme ulaşmadı.",
+            "failed": "Ödeme başarısız oldu",
+            "refunded": "Ödeme iade edildi",
+            "retry": "Tekrar denemek için yeni bir bağış başlat.",
+            "detected": "Ödeme algılandı",
+            "detectedAmount": "Algılanan: {{amount}}",
+            "confirming": "Ağ onayları bekleniyor. Bu sayfayı kapatıp istediğin zaman tekrar bakabilirsin.",
+            "waiting": "Ödemen bekleniyor",
+            "waitingDetail": "Ödeme ağda görüldüğünde bu sayfa kendiliğinden güncellenir."
+        },
+        "label": {
+            "received": "Alındı",
+            "failed": "Başarısız",
+            "refunded": "İade edildi",
+            "expired": "Süresi doldu",
+            "confirming": "Onaylanıyor",
+            "waiting": "Bekleniyor"
+        },
+        "goal": {
+            "target": "toplandı · hedef: {{goal}}",
+            "targetWithCount_one": "toplandı · hedef: {{goal}} · {{count}} bağış",
+            "targetWithCount_other": "toplandı · hedef: {{goal}} · {{count}} bağış"
+        }
+    },
+    "account": {
+        "defaultName": "Kullanıcı",
+        "validation": {
+            "credentials": "Lütfen e-posta adresini ve şifreni gir.",
+            "resetEmail": "Şifreni sıfırlamak için lütfen e-posta adresini gir.",
+            "passwordLength_one": "Şifre en az {{count}} karakter olmalı.",
+            "passwordLength_other": "Şifre en az {{count}} karakter olmalı.",
+            "passwordMismatch": "Şifreler eşleşmiyor."
+        },
+        "errors": {
+            "verification": "Doğrulama başarısız oldu",
+            "resetEmail": "Sıfırlama e-postası gönderilemedi",
+            "resetPassword": "Şifre sıfırlanamadı",
+            "server": "Kimlik doğrulama sunucusu hatası: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "Kaynak",
+        "auto": "Otomatik",
+        "format": "Biçim",
+        "bitDepth": "Bit derinliği",
+        "sampleRate": "Örnekleme hızı",
+        "bitrate": "Bit hızı",
+        "channels": "Kanallar",
+        "lossless": "{{format}} (kayıpsız)",
+        "lossy": "{{format}} (kayıplı)",
+        "bits": "{{value}} bit",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelCount_one": "{{count}} kanal",
+        "channelCount_other": "{{count}} kanal"
+    },
+    "speakers": {
+        "frontLeft": "Ön sol",
+        "frontRight": "Ön sağ",
+        "center": "Merkez",
+        "sub": "Sub",
+        "surroundLeft": "Çevre sol",
+        "surroundRight": "Çevre sağ",
+        "backLeft": "Arka sol",
+        "backRight": "Arka sağ"
+    },
+    "releases": {
+        "downloadApk": "APK indir",
+        "downloadIpa": "IPA indir",
+        "installer": "Yükleyici (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "LCD pikseller",
+        "particles": "Parçacıklar"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "İndirme, mevcut tüm kaynaklarda takıldı. Daha sonra tekrar dene.",
+            "conversion": "Dönüştürme başarısız oldu: {{message}}",
+            "notFound": "Bu parça sağlayıcıda bulunamadı",
+            "forbidden": "Bu parça indirilemez",
+            "rateLimited": "Çok fazla istek. Lütfen biraz bekleyip tekrar dene.",
+            "noStream": "Bu parça için kullanılabilir ses akışı yok",
+            "generic": "İndirme başarısız oldu. Lütfen tekrar dene."
+        },
+        "phase": {
+            "resolving": "Çözümleniyor",
+            "downloading": "İndiriliyor",
+            "converting": "Dönüştürülüyor",
+            "tagging": "Meta veri ekleniyor"
+        },
+        "progress": {
+            "queued": "Sırada",
+            "cancelled": "İptal edildi",
+            "starting": "Başlıyor",
+            "done": "Bitti",
+            "tracks_one": "{{current}}/{{count}} parça",
+            "tracks_other": "{{current}}/{{count}} parça",
+            "releases_one": "{{current}}/{{count}} yayın",
+            "releases_other": "{{current}}/{{count}} yayın"
+        },
+        "failedMore_one": "{{titles}} ve {{count}} parça daha",
+        "failedMore_other": "{{titles}} ve {{count}} parça daha"
+    },
+    "import": {
+        "unknownItem": "Bilinmeyen öğe",
+        "unknownTrack": "Bilinmeyen parça",
+        "importingTrack": "Parça içe aktarılıyor…",
+        "importingAlbum": "Albüm içe aktarılıyor…",
+        "importingArtist": "Sanatçı içe aktarılıyor…"
+    },
+    "library": {
+        "folderNotFound": "Klasör bulunamadı",
+        "playlistNotFound": "Çalma listesi bulunamadı"
+    },
+    "offline": {
+        "failed": "Çevrimdışı indirme başarısız oldu"
+    },
+    "lyrics": {
+        "offset": "{{value}} sn"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Discord RPC'yi devre dışı bırak",
+            "enableDiscord": "Discord RPC'yi etkinleştir",
+            "quit": "Çık"
+        }
+    }
+}

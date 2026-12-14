@@ -1,0 +1,77 @@
+{
+    "guest": "Tamu",
+    "chat": {
+        "youtube": "Video YouTube",
+        "gif": "GIF",
+        "title": "Chat",
+        "empty": "Belum ada pesan. Sapa yang lain!",
+        "placeholder": "Pesan",
+        "send": "Kirim",
+        "typingOne": "{{name}} sedang mengetik…",
+        "typingTwo": "{{first}} dan {{second}} sedang mengetik…",
+        "typingMany_other": "{{name}} dan {{count}} lainnya sedang mengetik…"
+    },
+    "ended": {
+        "title": "Party berakhir",
+        "description": "Host telah mengakhiri party."
+    },
+    "join": {
+        "title": "Gabung Party",
+        "confirm": "Kamu akan bergabung ke party dengar bersama. Semua orang di party akan melihat profilmu. Siap mendengarkan bersama?",
+        "action": "Gabung",
+        "pickNickname": "Pilih Nama Panggilan",
+        "asGuest": "Gabung sebagai Tamu",
+        "pickNicknameDescription": "Kamu belum punya profil. Pilih nama panggilan agar orang lain di party tahu siapa kamu.",
+        "guestDescription": "Masukkan nama panggilan untuk bergabung ke party!",
+        "nicknamePlaceholder": "Nama panggilanmu",
+        "joining": "Bergabung ke party",
+        "failed": "Gagal bergabung ke party. Mungkin party sudah berakhir."
+    },
+    "members": {
+        "title": "Pendengar",
+        "host": "Host",
+        "you": "Kamu"
+    },
+    "nowPlaying": {
+        "nothing": "Tidak ada yang diputar",
+        "hostHint": "Putar sesuatu untuk memulai party",
+        "guestHint": "Menunggu host memutar sesuatu",
+        "playing": "Sedang diputar",
+        "paused": "Dijeda"
+    },
+    "hero": {
+        "badge": "Party Dengar Bersama",
+        "copyInvite": "Salin undangan",
+        "leave": "Keluar",
+        "unknownHost": "Tidak diketahui",
+        "meta_other": "Host: {{host}} · {{count}} pendengar",
+        "endConfirm": {
+            "title": "Akhiri Party?",
+            "description": "Jika kamu keluar, party akan berakhir untuk semua orang. Yakin?",
+            "confirm": "Akhiri Party"
+        }
+    },
+    "requests": {
+        "title": "Permintaan",
+        "empty": "Belum ada permintaan. Klik kanan sebuah lagu lalu pilih Minta di party.",
+        "unknownTitle": "Judul tidak diketahui",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Anggota",
+        "queue": "Antrekan",
+        "added": "“{{title}}” ditambahkan ke antrean"
+    },
+    "landing": {
+        "title": "Party Dengar Bersama",
+        "lede": "Dengarkan musik bareng teman secara real-time. Host memegang kendali musik, semua orang menikmatinya.",
+        "unavailableTitle": "Untuk sementara tidak tersedia",
+        "unavailable": "Party tidak dapat terhubung ke server real-time. Coba lagi sebentar lagi.",
+        "guestHint": "Kamu bisa menjadi host sebagai tamu. Masuk untuk memakai nama dan avatar profilmu di chat.",
+        "signIn": "Masuk",
+        "alreadyIn": "Kamu sudah berada di sebuah party.",
+        "return": "Kembali ke Party",
+        "namePlaceholder": "Nama Party",
+        "nameLabel": "Nama party",
+        "create": "Buat Party Dengar Bersama",
+        "createFailed": "Tidak dapat membuat party"
+    }
+}

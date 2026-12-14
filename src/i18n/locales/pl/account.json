@@ -1,0 +1,199 @@
+{
+    "menu": {
+        "label": "Konto",
+        "labelWithName": "Konto: {{name}}",
+        "signedIn": "Zalogowano",
+        "myProfile": "Mój profil",
+        "connectWith": "Połącz przez",
+        "unavailable": "Niedostępne",
+        "email": "E-mail"
+    },
+    "signIn": {
+        "failed": "Logowanie nie powiodło się",
+        "description": "Załóż konto, aby synchronizować bibliotekę, playlisty i historię między urządzeniami.",
+        "continueWith": "Kontynuuj przez {{provider}}",
+        "providerUnavailable": "{{provider}} (niedostępne)",
+        "continueWithEmail": "Kontynuuj przez e-mail",
+        "privacy": "Przechowujemy wyłącznie Twoje dane muzyczne i losowy identyfikator. Gdy logujesz się przez zewnętrznego dostawcę, nigdy nie przekazuje on nam Twojego hasła."
+    },
+    "details": {
+        "label": "Twoje konto",
+        "loading": "Wczytywanie konta",
+        "noProfile": "Brak publicznego profilu",
+        "syncInfo": "Po zalogowaniu Twoja biblioteka synchronizuje się między urządzeniami.",
+        "syncError": "Problem z synchronizacją: {{error}}",
+        "profileFailed": "Nie udało się wczytać Twojego profilu.",
+        "viewProfile": "Wyświetl profil",
+        "dangerZone": "Strefa zagrożenia",
+        "dangerDescription": "Usuń zsynchronizowaną bibliotekę, playlisty, foldery i historię z chmury. Dane na tym urządzeniu zostaną zachowane.",
+        "deleteCloud": "Usuń dane z chmury",
+        "deleteConfirm": {
+            "title": "Usunąć dane z chmury?",
+            "description": "Czy na pewno chcesz usunąć WSZYSTKIE swoje dane z chmury? Tej operacji nie można cofnąć.",
+            "confirm": "Usuń wszystko"
+        },
+        "deleted": "Usunięto dane z chmury",
+        "deleteFailed": "Nie udało się usunąć danych z chmury"
+    },
+    "email": {
+        "email": "E-mail",
+        "emailPlaceholder": "ty@example.com",
+        "password": "Hasło",
+        "missingCredentials": "Podaj adres e-mail i hasło.",
+        "forgot": "Nie pamiętasz?",
+        "resetEmailMissing": "Podaj adres e-mail, aby zresetować hasło.",
+        "resetSent": "Wysłano e-mail do resetowania hasła na adres {{email}}",
+        "resetFailed": "Nie udało się wysłać e-maila resetującego: {{error}}",
+        "signIn": {
+            "title": "Zaloguj się przez e-mail",
+            "prompt": "Nie masz konta?",
+            "other": "Załóż konto"
+        },
+        "signUp": {
+            "title": "Załóż konto",
+            "submit": "Załóż konto",
+            "prompt": "Masz już konto?"
+        },
+        "verify": {
+            "title": "Sprawdź skrzynkę e-mail",
+            "description": "Jednorazowy krok potwierdzający, że ten adres należy do Ciebie.",
+            "lead": "Wpisz 6-cyfrowy kod wysłany na adres <strong>{{email}}</strong>.",
+            "code": "Kod",
+            "codeRequired": "Wpisz 6-cyfrowy kod.",
+            "submit": "Zweryfikuj",
+            "resend": "Wyślij nowy kod",
+            "resendIn_one": "Wyślij nowy kod ({{count}} s)",
+            "resendIn_few": "Wyślij nowy kod ({{count}} s)",
+            "resendIn_many": "Wyślij nowy kod ({{count}} s)",
+            "resendIn_other": "Wyślij nowy kod ({{count}} s)"
+        }
+    },
+    "resetPassword": {
+        "title": "Zresetuj hasło",
+        "invalidLink": "Nieprawidłowy lub brakujący link do resetowania hasła.",
+        "success": "Hasło zostało zresetowane. Otwieranie logowania…",
+        "newPassword": "Nowe hasło",
+        "confirmPassword": "Potwierdź nowe hasło",
+        "submit": "Zresetuj hasło",
+        "tooShort_one": "Hasło musi mieć co najmniej {{count}} znak.",
+        "tooShort_few": "Hasło musi mieć co najmniej {{count}} znaki.",
+        "tooShort_many": "Hasło musi mieć co najmniej {{count}} znaków.",
+        "tooShort_other": "Hasło musi mieć co najmniej {{count}} znaku.",
+        "mismatch": "Hasła nie są zgodne."
+    },
+    "profile": {
+        "noun": "Profil",
+        "user": "Użytkownik",
+        "notFound": "Nikt nie używa nazwy @{{name}}.",
+        "loading": "Wczytywanie profilu",
+        "edit": "Edytuj profil",
+        "create": "Utwórz profil",
+        "saved": "Zapisano profil",
+        "saveFailed": "Nie udało się zapisać profilu",
+        "song": "Utwór",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "Brak wyników",
+        "searchResults": "Wyniki wyszukiwania",
+        "publicPlaylists": "Publiczne playlisty",
+        "noPublicPlaylists": "Brak publicznych playlist",
+        "fields": {
+            "about": "O mnie",
+            "displayName": "Wyświetlana nazwa",
+            "avatarUrl": "URL awatara",
+            "bannerUrl": "URL banera",
+            "website": "Strona internetowa",
+            "lastfmUsername": "Nazwa użytkownika Last.fm",
+            "showPlaylists": "Pokazuj moje playlisty w profilu",
+            "showLastfm": "Pokazuj link do Last.fm w profilu"
+        },
+        "username": {
+            "label": "Nazwa użytkownika",
+            "empty": "Nazwa użytkownika nie może być pusta",
+            "invalid": "Używaj liter, cyfr, kropek, myślników lub podkreśleń",
+            "taken": "Ta nazwa użytkownika jest już zajęta",
+            "checking": "Sprawdzanie dostępności…",
+            "available": "Nazwa użytkownika jest dostępna",
+            "checkFailed": "Nie udało się sprawdzić dostępności"
+        },
+        "favorites": {
+            "title": "Ulubione albumy wszech czasów",
+            "limit_one": "Maksymalnie {{count}} album",
+            "limit_few": "Maksymalnie {{count}} albumy",
+            "limit_many": "Maksymalnie {{count}} albumów",
+            "limit_other": "Maksymalnie {{count}} albumu",
+            "remove": "Usuń „{{title}}”",
+            "whyPlaceholder": "Dlaczego to Twój ulubiony album?",
+            "whyLabel": "Dlaczego „{{title}}” to Twój ulubiony album",
+            "maxReached": "Osiągnięto limit",
+            "search": "Szukaj albumów do dodania"
+        },
+        "status": {
+            "listeningTo": "Słucha",
+            "listeningToText": "Słucha: {{text}}",
+            "hint": "Wybierz utwór lub album, który będzie widoczny w Twoim profilu",
+            "clear": "Wyczyść status",
+            "search": "Szukaj utworów lub albumów"
+        },
+        "lastfm": {
+            "recent": "Ostatnio scrobblowane",
+            "poweredBy": "Dane z Last.fm",
+            "topArtists": "Najczęściej słuchani wykonawcy",
+            "topAlbums": "Najczęściej słuchane albumy",
+            "topTracks": "Najczęściej słuchane utwory",
+            "nowPlaying": "Teraz scrobbluje",
+            "playedAt": "{{date}} {{time}}",
+            "plays_one": "{{formatted}} odtworzenie",
+            "plays_few": "{{formatted}} odtworzenia",
+            "plays_many": "{{formatted}} odtworzeń",
+            "plays_other": "{{formatted}} odtworzenia",
+            "lookupFailed": "Wyszukiwanie nie powiodło się",
+            "trackNotFound": "Nie znaleziono utworu",
+            "artistNotFound": "Nie znaleziono wykonawcy w bibliotece",
+            "albumNotFound": "Nie znaleziono albumu w bibliotece"
+        }
+    },
+    "donate": {
+        "title": "Wesprzyj",
+        "lede": "Monochrome nie ma reklam ani subskrypcji. Darowizny pokrywają koszty serwerów.",
+        "goal": "Cel zbiórki",
+        "progress": "Postęp zbiórki",
+        "raisedOf": "zebrano z {{goal}}",
+        "count_one": "{{count}} darowizna",
+        "count_few": "{{count}} darowizny",
+        "count_many": "{{count}} darowizn",
+        "count_other": "{{count}} darowizny",
+        "none": "Brak darowizn",
+        "thanks": "Dziękujemy: <b>{{names}}</b>",
+        "thanksMore_one": "Dziękujemy: <b>{{names}}</b> i {{count}} innej osobie",
+        "thanksMore_few": "Dziękujemy: <b>{{names}}</b> i {{count}} innym osobom",
+        "thanksMore_many": "Dziękujemy: <b>{{names}}</b> i {{count}} innym osobom",
+        "thanksMore_other": "Dziękujemy: <b>{{names}}</b> i {{count}} innej osoby",
+        "history": "Twoje darowizny",
+        "linkCopied": "Skopiowano link",
+        "copyFailed": "Nie udało się skopiować",
+        "otherWays": {
+            "title": "Inne sposoby wsparcia",
+            "star": "Daj gwiazdkę na GitHubie",
+            "discord": "Dołącz do Discorda",
+            "share": "Poleć Monochrome"
+        },
+        "methods": {
+            "crypto": "Krypto",
+            "card": "Karta podarunkowa"
+        },
+        "reminder": {
+            "title": "Comiesięczne przypomnienie",
+            "detail": "Jedna wiadomość w miesiącu, rezygnacja w każdej chwili.",
+            "method": "Metoda płatności w przypomnieniu",
+            "contact": "Nazwa użytkownika Discord, ID użytkownika lub e-mail",
+            "contactRequired": "Podaj nazwę użytkownika Discord, ID użytkownika lub e-mail.",
+            "set": "Ustaw przypomnienie",
+            "setting": "Ustawianie przypomnienia…"
+        },
+        "banner": {
+            "title": "Wesprzyj Monochrome",
+            "text": "Podoba Ci się muzyka? Monochrome jest darmowy, nie ma reklam i działa wyłącznie dzięki darowiznom.",
+            "later": "Może później"
+        }
+    }
+}

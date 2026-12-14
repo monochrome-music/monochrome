@@ -1,0 +1,158 @@
+{
+    "page": {
+        "sections": "أقسام المكتبة",
+        "filter": "تصفية المكتبة"
+    },
+    "tabs": {
+        "likedTracks": "الأغاني المفضلة",
+        "localFiles": "الملفات المحلية",
+        "downloaded": "التنزيلات"
+    },
+    "myPlaylists": {
+        "title": "قوائم التشغيل الخاصة بي",
+        "newFolder": "مجلد جديد",
+        "newPlaylist": "قائمة تشغيل جديدة",
+        "create": "إنشاء قائمة تشغيل"
+    },
+    "folder": {
+        "type": "مجلد",
+        "moreOptions": "المزيد من الخيارات لـ {{name}}",
+        "rename": "إعادة تسمية المجلد",
+        "delete": "حذف المجلد",
+        "deleteConfirm": {
+            "title": "حذف {{name}}؟",
+            "description": "ستتم إزالة المجلد. تبقى قوائم التشغيل الموجودة فيه في مكتبتك."
+        },
+        "deleted": "تم حذف {{name}}",
+        "playlistAdded": "تمت إضافة قائمة التشغيل إلى المجلد",
+        "addFailed": "تعذّرت إضافة قائمة التشغيل",
+        "created": "أُنشئ في {{date}}",
+        "notFoundDescription": "ربما تم حذفه.",
+        "goToLibrary": "الانتقال إلى المكتبة",
+        "empty": {
+            "title": "هذا المجلد فارغ",
+            "missing": "ربما تم حذف بعض قوائم التشغيل.",
+            "description": "أضف قوائم تشغيل هنا، أو اسحب قائمة إلى المجلد في مكتبتك."
+        },
+        "manage": {
+            "label": "إدارة قوائم التشغيل",
+            "add": "إضافة قوائم تشغيل",
+            "inFolder": "قوائم التشغيل في هذا المجلد",
+            "createFirst": "أنشئ قائمة تشغيل أولًا",
+            "updateFailed": "تعذّر تحديث المجلد"
+        }
+    },
+    "local": {
+        "accessFailed": "تعذّر الوصول إلى المجلد",
+        "listLabel": "الملفات المحلية",
+        "noAudioFiles": "لا توجد ملفات صوتية في «{{folder}}»",
+        "playFromDevice": "شغّل الملفات من جهازك",
+        "selectDescription": "اختر مجلدًا على جهازك لتشغيل الملفات المحلية. قراءة البيانات الوصفية أساسية (وسوم FLAC/MP3).",
+        "loadFolder": "تحميل «{{folder}}»",
+        "changeFolder": "تغيير المجلد",
+        "selectFolder": "اختيار مجلد الموسيقى",
+        "summary_zero": "{{folder}} · {{count}} ملف",
+        "summary_one": "{{folder}} · ملف واحد",
+        "summary_two": "{{folder}} · ملفان",
+        "summary_few": "{{folder}} · {{count}} ملفات",
+        "summary_many": "{{folder}} · {{count}} ملفًا",
+        "summary_other": "{{folder}} · {{count}} ملف",
+        "unsupported": {
+            "title": "الملفات المحلية غير متاحة",
+            "brave": "اكتشفنا أنك تستخدم Brave، الذي يعطّل File System Access API افتراضيًا. الصق {{flag}} في شريط العنوان، وغيّره إلى Enabled، ثم أعد تشغيل المتصفح.",
+            "engine": "الملفات المحلية متاحة فقط في المتصفحات المبنية على Chromium، لأن Firefox وSafari لا يدعمان File System Access API. ننصح بـ <link>Helium</link>.",
+            "generic": "متصفحك لا يدعم File System Access API اللازمة للملفات المحلية. ننصح بـ <link>Helium</link>."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "لا توجد أغانٍ مفضلة بعد",
+            "description": "اضغط على رمز القلب في أي أغنية لحفظها هنا."
+        },
+        "view": "العرض",
+        "listView": "قائمة",
+        "cardView": "بطاقات",
+        "listLabel": "الأغاني المفضلة"
+    },
+    "favorites": {
+        "emptyAlbums": "لا توجد ألبومات مفضلة بعد",
+        "emptyArtists": "لا يوجد فنانون مفضلون بعد",
+        "emptyPlaylists": "لا توجد قوائم تشغيل أو مزيجات مفضلة بعد"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "إزالة التنزيلات؟",
+            "description_zero": "إزالة {{count}} أغنية ({{size}}) من هذا الجهاز؟",
+            "description_one": "إزالة أغنية واحدة ({{size}}) من هذا الجهاز؟",
+            "description_two": "إزالة أغنيتين ({{size}}) من هذا الجهاز؟",
+            "description_few": "إزالة {{count}} أغانٍ ({{size}}) من هذا الجهاز؟",
+            "description_many": "إزالة {{count}} أغنية ({{size}}) من هذا الجهاز؟",
+            "description_other": "إزالة {{count}} أغنية ({{size}}) من هذا الجهاز؟"
+        },
+        "removeAll": "إزالة كل التنزيلات",
+        "listLabel": "الأغاني المنزَّلة",
+        "empty": {
+            "title": "لا توجد تنزيلات بعد",
+            "description": "انقر بزر الفأرة الأيمن على أغنية أو ألبوم أو قائمة تشغيل واختر «تنزيل للاستماع بلا اتصال»."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "قائمة تشغيل عامة",
+            "private": "قائمة تشغيل خاصة"
+        },
+        "empty": {
+            "title": "قائمة التشغيل هذه فارغة",
+            "description": "أضف أغاني من قائمة خيارات أي أغنية، أو اختر من الاقتراحات أدناه."
+        },
+        "notFoundDescription": "إذا كانت هذه قائمة تشغيل مخصصة، فتأكد من أنها مضبوطة على «عامة».",
+        "searchTracks": "البحث في الأغاني",
+        "updateFailed": "تعذّر تحديث قائمة التشغيل",
+        "nowPublic": "أصبحت قائمة التشغيل عامة",
+        "nowPrivate": "أصبحت قائمة التشغيل خاصة",
+        "moreOptions": "المزيد من الخيارات لـ {{name}}",
+        "editDetails": "تعديل التفاصيل",
+        "deleted": "تم حذف {{name}}",
+        "deleteConfirm": {
+            "title": "حذف {{name}}؟",
+            "description": "ستتم إزالة قائمة التشغيل هذه من مكتبتك نهائيًا."
+        },
+        "menu": {
+            "public": "قائمة تشغيل عامة",
+            "exportCsv": "تصدير بصيغة CSV",
+            "exportJson": "تصدير بصيغة JSON",
+            "delete": "حذف قائمة التشغيل"
+        },
+        "sort": {
+            "label": "ترتيب الأغاني",
+            "by": "الترتيب حسب",
+            "custom": "ترتيب قائمة التشغيل",
+            "title": "العنوان (أ-ي)",
+            "artist": "الفنان (أ-ي)",
+            "album": "الألبوم (أ-ي)"
+        },
+        "recommended": {
+            "title": "أغانٍ مقترحة",
+            "refresh": "تحديث الاقتراحات",
+            "addTrack": "إضافة {{title}} إلى {{name}}",
+            "added": "تمت الإضافة إلى {{name}}",
+            "addFailed": "تعذّرت إضافة الأغنية",
+            "loadFailed": "تعذّر تحميل الاقتراحات.",
+            "none": "لا توجد اقتراحات حاليًا."
+        }
+    },
+    "recent": {
+        "title": "تم تشغيلها مؤخرًا",
+        "clear": "مسح السجل",
+        "clearConfirm": {
+            "title": "مسح سجل الاستماع؟",
+            "description": "هل تريد مسح كل الأغاني التي شغّلتها مؤخرًا؟ لا يمكن التراجع عن هذا الإجراء.",
+            "confirm": "مسح"
+        },
+        "cleared": "تم مسح السجل",
+        "clearFailed": "تعذّر مسح السجل",
+        "empty": "لم تشغّل أي أغنية بعد.",
+        "today": "اليوم",
+        "yesterday": "أمس"
+    }
+}

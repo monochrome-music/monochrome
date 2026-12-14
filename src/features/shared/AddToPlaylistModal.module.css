@@ -60,7 +60,7 @@
     flex-shrink: 0;
     width: var(--icon-md);
     height: var(--icon-md);
-    margin-right: var(--space-2);
+    margin-inline-end: var(--space-2);
     color: var(--color-primary);
 }
 

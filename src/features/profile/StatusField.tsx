@@ -1,13 +1,15 @@
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Cover, Field, IconButton } from '@/ui';
 import { CatalogPicker } from './CatalogPicker';
 import styles from './EditProfile.module.css';
 import { parseStatus, statusFor } from './statusItem';
 
 export function StatusField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+    const { t } = useTranslation();
     const status = parseStatus(value);
     return (
-        <Field label="Listening to" hint="Pick a song or album to show on your profile">
+        <Field label={t('account.profile.status.listeningTo')} hint={t('account.profile.status.hint')}>
             {status ? (
                 <div className={styles.preview}>
                     {typeof status === 'string' ? (
@@ -22,7 +24,7 @@ export function StatusField({ value, onChange }: { value: string; onChange: (val
                         </>
                     )}
                     <IconButton
-                        label="Clear status"
+                        label={t('account.profile.status.clear')}
                         icon={<X />}
                         size="sm"
                         variant="ghost"
@@ -32,7 +34,7 @@ export function StatusField({ value, onChange }: { value: string; onChange: (val
             ) : (
                 <CatalogPicker
                     includeTracks
-                    placeholder="Search songs or albums"
+                    placeholder={t('account.profile.status.search')}
                     onPick={(item) => onChange(JSON.stringify(statusFor(item)))}
                 />
             )}

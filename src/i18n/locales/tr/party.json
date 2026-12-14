@@ -1,0 +1,79 @@
+{
+    "guest": "Misafir",
+    "chat": {
+        "youtube": "YouTube videosu",
+        "gif": "GIF",
+        "title": "Sohbet",
+        "empty": "Henüz mesaj yok. Bir merhaba de!",
+        "placeholder": "Mesaj",
+        "send": "Gönder",
+        "typingOne": "{{name}} yazıyor…",
+        "typingTwo": "{{first}} ve {{second}} yazıyor…",
+        "typingMany_one": "{{name}} ve {{count}} kişi daha yazıyor…",
+        "typingMany_other": "{{name}} ve {{count}} kişi daha yazıyor…"
+    },
+    "ended": {
+        "title": "Parti sona erdi",
+        "description": "Ev sahibi dinleme partisini sonlandırdı."
+    },
+    "join": {
+        "title": "Partiye katıl",
+        "confirm": "Bir dinleme partisine katılmak üzeresin. Partideki herkes profilini görebilecek. Birlikte dinlemeye hazır mısın?",
+        "action": "Partiye katıl",
+        "pickNickname": "Bir takma ad seç",
+        "asGuest": "Misafir olarak katıl",
+        "pickNicknameDescription": "Henüz bir profilin yok. Partideki diğer kişilerin seni tanıyabilmesi için bir takma ad seç.",
+        "guestDescription": "Partiye katılmak için bir takma ad gir!",
+        "nicknamePlaceholder": "Takma adın",
+        "joining": "Partiye katılınıyor",
+        "failed": "Partiye katılınamadı. Parti sona ermiş olabilir."
+    },
+    "members": {
+        "title": "Dinleyiciler",
+        "host": "Ev sahibi",
+        "you": "Sen"
+    },
+    "nowPlaying": {
+        "nothing": "Hiçbir şey çalmıyor",
+        "hostHint": "Partiyi başlatmak için bir şey çal",
+        "guestHint": "Ev sahibinin bir şey çalması bekleniyor",
+        "playing": "Şimdi çalıyor",
+        "paused": "Duraklatıldı"
+    },
+    "hero": {
+        "badge": "Dinleme partisi",
+        "copyInvite": "Daveti kopyala",
+        "leave": "Ayrıl",
+        "unknownHost": "Bilinmiyor",
+        "meta_one": "Ev sahibi: {{host}} · {{count}} kişi dinliyor",
+        "meta_other": "Ev sahibi: {{host}} · {{count}} kişi dinliyor",
+        "endConfirm": {
+            "title": "Parti sonlandırılsın mı?",
+            "description": "Ayrılırsan parti herkes için sona erer. Emin misin?",
+            "confirm": "Partiyi sonlandır"
+        }
+    },
+    "requests": {
+        "title": "İstekler",
+        "empty": "Henüz istek yok. Bir şarkıya sağ tıklayıp “Partide iste” seçeneğini seç.",
+        "unknownTitle": "Bilinmeyen başlık",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Üye",
+        "queue": "Sıraya ekle",
+        "added": "“{{title}}” sıraya eklendi"
+    },
+    "landing": {
+        "title": "Dinleme partileri",
+        "lede": "Arkadaşlarınla gerçek zamanlı olarak birlikte müzik dinle. Müziği ev sahibi yönetir, herkes keyfini çıkarır.",
+        "unavailableTitle": "Geçici olarak kullanılamıyor",
+        "unavailable": "Dinleme partileri gerçek zamanlı sunucuya bağlanamadı. Biraz sonra tekrar dene.",
+        "guestHint": "Misafir olarak da parti düzenleyebilirsin. Sohbette profil adını ve avatarını kullanmak için giriş yap.",
+        "signIn": "Giriş yap",
+        "alreadyIn": "Zaten bir dinleme partisindesin.",
+        "return": "Partiye dön",
+        "namePlaceholder": "Parti adı",
+        "nameLabel": "Parti adı",
+        "create": "Dinleme partisi oluştur",
+        "createFailed": "Parti oluşturulamadı"
+    }
+}

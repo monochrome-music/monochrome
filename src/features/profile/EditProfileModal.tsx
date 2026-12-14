@@ -1,9 +1,11 @@
 import { useId, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { updateProfile } from '@/engine/accounts/profile';
 import type { Profile } from '@/engine/types';
 import { invalidateQuery } from '@/features/shared';
 import { errorMessage } from '@/lib/error';
+import { i18n } from '@/i18n';
 import { useAuth } from '@/stores/auth';
 import { Button, Field, Input, Modal, Switch, Textarea, toast } from '@/ui';
 import { closeEditProfile, useEditProfile } from './editProfileStore';
@@ -12,6 +14,8 @@ import { FavoriteAlbumsField } from './FavoriteAlbumsField';
 import { StatusField } from './StatusField';
 import { UsernameField } from './UsernameField';
 import { useUsernameCheck, type UsernameCheck } from './useUsernameCheck';
+
+const URL_PLACEHOLDER = 'https://';
 
 const BLOCKING = new Set<UsernameCheck>(['empty', 'invalid', 'taken', 'checking']);
 
@@ -31,7 +35,7 @@ function TextField({ label, value, url, onChange }: TextFieldProps) {
             <Input
                 id={id}
                 type={url ? 'url' : undefined}
-                placeholder={url ? 'https://' : undefined}
+                placeholder={url ? URL_PLACEHOLDER : undefined}
                 value={value}
                 onChange={(event) => onChange(event.target.value)}
             />
@@ -40,9 +44,10 @@ function TextField({ label, value, url, onChange }: TextFieldProps) {
 }
 
 function AboutField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+    const { t } = useTranslation();
     const id = useId();
     return (
-        <Field label="About" htmlFor={id}>
+        <Field label={t('account.profile.fields.about')} htmlFor={id}>
             <Textarea id={id} rows={3} value={value} onChange={(event) => onChange(event.target.value)} />
         </Field>
     );
@@ -66,6 +71,7 @@ function PrivacyToggle({
 }
 
 function ProfileFields({ draft, check, set }: { draft: Profile; check: UsernameCheck; set: SetField }) {
+    const { t } = useTranslation();
     const setPrivacy = (key: keyof Profile['privacy'], shown: boolean) =>
         set('privacy', { ...draft.privacy, [key]: shown ? 'public' : 'private' });
 
@@ -74,20 +80,20 @@ function ProfileFields({ draft, check, set }: { draft: Profile; check: UsernameC
             <div className={styles.row}>
                 <UsernameField value={draft.username} check={check} onChange={(value) => set('username', value)} />
                 <TextField
-                    label="Display name"
+                    label={t('account.profile.fields.displayName')}
                     value={draft.displayName}
                     onChange={(value) => set('displayName', value)}
                 />
             </div>
             <div className={styles.row}>
                 <TextField
-                    label="Avatar URL"
+                    label={t('account.profile.fields.avatarUrl')}
                     url
                     value={draft.avatarUrl ?? ''}
                     onChange={(value) => set('avatarUrl', value)}
                 />
                 <TextField
-                    label="Banner URL"
+                    label={t('account.profile.fields.bannerUrl')}
                     url
                     value={draft.banner ?? ''}
                     onChange={(value) => set('banner', value)}
@@ -97,20 +103,25 @@ function ProfileFields({ draft, check, set }: { draft: Profile; check: UsernameC
             <AboutField value={draft.about} onChange={(value) => set('about', value)} />
             <FavoriteAlbumsField albums={draft.favoriteAlbums} onChange={(albums) => set('favoriteAlbums', albums)} />
             <div className={styles.row}>
-                <TextField label="Website" url value={draft.website} onChange={(value) => set('website', value)} />
                 <TextField
-                    label="Last.fm username"
+                    label={t('account.profile.fields.website')}
+                    url
+                    value={draft.website}
+                    onChange={(value) => set('website', value)}
+                />
+                <TextField
+                    label={t('account.profile.fields.lastfmUsername')}
                     value={draft.lastfmUsername ?? ''}
                     onChange={(value) => set('lastfmUsername', value)}
                 />
             </div>
             <PrivacyToggle
-                label="Show my playlists on my profile"
+                label={t('account.profile.fields.showPlaylists')}
                 shown={draft.privacy.playlists === 'public'}
                 onChange={(shown) => setPrivacy('playlists', shown)}
             />
             <PrivacyToggle
-                label="Show my Last.fm link on my profile"
+                label={t('account.profile.fields.showLastfm')}
                 shown={draft.privacy.lastfm === 'public'}
                 onChange={(shown) => setPrivacy('lastfm', shown)}
             />
@@ -129,6 +140,7 @@ const normalizeDraft = (draft: Profile): Profile => ({
 });
 
 function EditProfileForm({ initial, onSaved }: { initial: Profile; onSaved: ((profile: Profile) => void) | null }) {
+    const { t } = useTranslation();
     const [, navigate] = useLocation();
     const userId = useAuth((state) => state.user?.id);
     const [draft, setDraft] = useState(initial);
@@ -144,11 +156,11 @@ function EditProfileForm({ initial, onSaved }: { initial: Profile; onSaved: ((pr
             if (userId) invalidateQuery(`profile:${userId}`);
             invalidateQuery(`user:${saved.username.toLowerCase()}`);
             onSaved?.(saved);
-            toast.success('Profile saved');
+            toast.success(i18n.t('account.profile.saved'));
             closeEditProfile();
             navigate(`/user/@${saved.username}`, { replace: initial.username === saved.username });
         } catch (error) {
-            toast.error('Could not save profile', { description: errorMessage(error) });
+            toast.error(i18n.t('account.profile.saveFailed'), { description: errorMessage(error) });
             setSaving(false);
         }
     };
@@ -157,12 +169,12 @@ function EditProfileForm({ initial, onSaved }: { initial: Profile; onSaved: ((pr
         <Modal
             open
             onClose={closeEditProfile}
-            title={initial.username ? 'Edit profile' : 'Create profile'}
+            title={initial.username ? t('account.profile.edit') : t('account.profile.create')}
             size="lg"
             footer={
                 <>
                     <Button variant="ghost" onClick={closeEditProfile}>
-                        Cancel
+                        {t('common.actions.cancel')}
                     </Button>
                     <Button
                         variant="primary"
@@ -170,7 +182,7 @@ function EditProfileForm({ initial, onSaved }: { initial: Profile; onSaved: ((pr
                         disabled={BLOCKING.has(check)}
                         onClick={() => void submit()}
                     >
-                        Save
+                        {t('common.actions.save')}
                     </Button>
                 </>
             }

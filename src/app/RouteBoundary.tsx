@@ -1,8 +1,21 @@
 import { captureException } from '@sentry/browser';
 import { CircleAlert } from 'lucide-react';
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/ui/controls/Button';
 import { EmptyState } from '@/ui/display/EmptyState';
+
+function RouteError({ message, onRetry }: { message: string; onRetry: () => void }) {
+    const { t } = useTranslation();
+    return (
+        <EmptyState
+            icon={<CircleAlert />}
+            title={t('shell.routeError.title')}
+            description={message}
+            action={<Button onClick={onRetry}>{t('shell.routeError.retry')}</Button>}
+        />
+    );
+}
 
 interface RouteBoundaryProps {
     resetKey: string;
@@ -36,13 +49,6 @@ export class RouteBoundary extends Component<RouteBoundaryProps, RouteBoundarySt
     render() {
         const { error } = this.state;
         if (!error) return this.props.children;
-        return (
-            <EmptyState
-                icon={<CircleAlert />}
-                title="This page crashed"
-                description={error.message}
-                action={<Button onClick={() => this.setState({ error: null })}>Try again</Button>}
-            />
-        );
+        return <RouteError message={error.message} onRetry={() => this.setState({ error: null })} />;
     }
 }

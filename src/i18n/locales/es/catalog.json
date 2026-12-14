@@ -1,0 +1,192 @@
+{
+    "moreOptions": "Más opciones para {{name}}",
+    "similarArtists": "Artistas similares",
+    "dmca": {
+        "title": "No disponible",
+        "description": "Este contenido no está disponible debido a un aviso DMCA."
+    },
+    "mix": {
+        "title": "Mix no disponible",
+        "description": "Los mixes no están disponibles en el catálogo actual."
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "Canción",
+        "playTrack": "Reproducir canción",
+        "moreFromAlbum": "Más del álbum",
+        "similar": "Canciones similares"
+    },
+    "trackInfo": {
+        "unreleased": "Canción inédita",
+        "notes": "Notas",
+        "sourceUrl": "URL de origen",
+        "lossless": "Sin pérdida",
+        "yes": "Sí",
+        "fields": {
+            "artist": "Artista",
+            "era": "Era",
+            "timeline": "Cronología",
+            "category": "Categoría",
+            "trackNumber": "Número de pista",
+            "duration": "Duración",
+            "quality": "Calidad",
+            "availableLength": "Duración disponible",
+            "album": "Álbum",
+            "releaseDate": "Fecha de lanzamiento",
+            "discNumber": "Número de disco",
+            "version": "Versión",
+            "explicit": "Explícito",
+            "isrc": "ISRC",
+            "label": "Sello",
+            "copyright": "Copyright",
+            "trackId": "ID de la canción",
+            "albumId": "ID del álbum"
+        }
+    },
+    "album": {
+        "play": "Reproducir álbum",
+        "moreFrom": "Más álbumes de {{name}}",
+        "epsFrom": "EP y sencillos de {{name}}",
+        "similar": "Álbumes similares",
+        "disc": "Disco {{number}}",
+        "discLabel": "{{title}}, disco {{number}}"
+    },
+    "artist": {
+        "radio": "Radio",
+        "downloadDiscography": "Descargar discografía",
+        "noReleasesToDownload": "No hay lanzamientos para descargar",
+        "readMore": "Leer más",
+        "biography": "Biografía del artista",
+        "inLibrary_one": "En tu biblioteca ({{count}})",
+        "inLibrary_many": "En tu biblioteca ({{count}})",
+        "inLibrary_other": "En tu biblioteca ({{count}})",
+        "hide": "Ocultar",
+        "show": "Mostrar",
+        "yourTracks": "Tus canciones de {{name}}",
+        "popular": "Canciones populares",
+        "popularBy": "Canciones populares de {{name}}",
+        "noReleases": "No se encontraron lanzamientos",
+        "epsAndSingles": "EP y sencillos",
+        "compilations": "Recopilatorios",
+        "unreleased": {
+            "loading": "Cargando…",
+            "failed": "No se pudo cargar",
+            "none": "No hay proyectos inéditos",
+            "load": "Cargar proyectos inéditos"
+        },
+        "socials": {
+            "label": "Enlaces de {{name}}",
+            "website": "Sitio web",
+            "websites": "Sitios web",
+            "moreLinks": "Más enlaces",
+            "moreLinksCount_one": "Más enlaces ({{count}})",
+            "moreLinksCount_many": "Más enlaces ({{count}})",
+            "moreLinksCount_other": "Más enlaces ({{count}})",
+            "groupLinks_one": "{{name}} ({{count}} enlace)",
+            "groupLinks_many": "{{name}} ({{count}} de enlaces)",
+            "groupLinks_other": "{{name}} ({{count}} enlaces)"
+        }
+    },
+    "podcasts": {
+        "browse": "Explorar podcasts",
+        "search": "Buscar podcasts",
+        "resultsFor": "Resultados de “{{query}}”",
+        "trending": "Tendencias",
+        "searchFailed": "Falló la búsqueda de podcasts",
+        "trendingFailed": "No se pudieron cargar los podcasts en tendencia",
+        "noResults": "No se encontraron podcasts.",
+        "noTrending": "No se encontraron podcasts en tendencia.",
+        "unknown": "Podcast desconocido",
+        "episodes": "Episodios",
+        "episodeCount_one": "{{count}} episodio",
+        "episodeCount_many": "{{count}} de episodios",
+        "episodeCount_other": "{{count}} episodios",
+        "episodesFailed": "No se pudieron cargar los episodios",
+        "noEpisodes": "Aún no hay episodios.",
+        "playLatest": "Reproducir el último"
+    },
+    "unreleased": {
+        "title": "Música inédita",
+        "song": "Canción inédita",
+        "artist": "Artista · Música inédita",
+        "project": "Proyecto inédito",
+        "projectNoun": "Proyecto",
+        "projects": "Proyectos",
+        "byArtist": "De <link>{{name}}</link>",
+        "fromProject": "Del proyecto <link>{{name}}</link>",
+        "backTo": "Volver a {{name}}",
+        "available_one": "{{count}} disponible",
+        "available_many": "{{count}} disponibles",
+        "available_other": "{{count}} disponibles",
+        "playProject": "Reproducir proyecto",
+        "projectTracks": "Canciones de {{name}}",
+        "noTracks": "No hay canciones en este proyecto.",
+        "moreFrom": "Más canciones inéditas de {{name}}",
+        "noArtistMatches": "No se encontraron artistas que coincidan con tu búsqueda.",
+        "noData": "No hay datos de música inédita disponibles.",
+        "credit": "Canciones inéditas e información proporcionadas por <link>ArtistGrid</link>. Considera hacerles una donación.",
+        "searchArtists": "Buscar artistas",
+        "loadFailed": "No se pudo cargar la música inédita",
+        "searchResults_one": "Resultados de búsqueda ({{count}} canción)",
+        "searchResults_many": "Resultados de búsqueda ({{count}} de canciones)",
+        "searchResults_other": "Resultados de búsqueda ({{count}} canciones)",
+        "searchResultsLabel": "Resultados de búsqueda",
+        "noSongs": "No se encontraron canciones.",
+        "projectCount_one": "{{count}} proyecto inédito",
+        "projectCount_many": "{{count}} de proyectos inéditos",
+        "projectCount_other": "{{count}} proyectos inéditos",
+        "shufflePlay": "Reproducir en aleatorio",
+        "searchSongs": "Buscar en todas las canciones inéditas"
+    },
+    "home": {
+        "welcome": {
+            "title": "Te damos la bienvenida a Monochrome",
+            "description": "Aún no has escuchado nada. ¡Busca tus canciones favoritas para empezar!"
+        },
+        "tabs": {
+            "label": "Secciones de inicio",
+            "explore": "Novedades",
+            "editorsPicks": "Selección del editor"
+        },
+        "noEditorsPicks": "No hay selecciones del editor disponibles.",
+        "jumpBackIn": {
+            "title": "Vuelve a escuchar",
+            "empty": "Aún no hay elementos recientes…",
+            "clearConfirm": "¿Borrar la actividad reciente?",
+            "clear": "Borrar",
+            "clearLabel": "Borrar actividad reciente"
+        },
+        "refresh": "Actualizar",
+        "recommendedSongs": "Canciones recomendadas",
+        "noSongs": "No se encontraron canciones recomendadas.",
+        "infiniteRadio": "Radio infinita",
+        "recommendedAlbums": "Álbumes recomendados",
+        "albumsEmpty": "¡Cuéntanos más sobre lo que te gusta para que podamos recomendarte álbumes!",
+        "albumsFailed": "No se pudieron cargar las recomendaciones de álbumes.",
+        "recommendedArtists": "Artistas recomendados",
+        "artistsEmpty": "Escucha más música para recibir recomendaciones de artistas.",
+        "artistsFailed": "No se pudieron cargar las recomendaciones de artistas.",
+        "explore": {
+            "newAndNoteworthy": "Nuevo y destacado",
+            "trendingTracks": "Canciones en tendencia",
+            "trendingAlbums": "Álbumes en tendencia",
+            "genres": "Géneros",
+            "genreEmpty": "No hay contenido disponible para este género.",
+            "empty": "No hay contenido para explorar."
+        }
+    },
+    "search": {
+        "documentTitle": "Búsqueda: {{query}}",
+        "title": "Resultados de “{{query}}”",
+        "tabsLabel": "Tipos de resultados de búsqueda",
+        "podcasts": "Podcasts",
+        "failed": "Falló la búsqueda",
+        "tracksMatching": "Canciones que coinciden con {{query}}",
+        "empty": {
+            "tracks": "No se encontraron canciones.",
+            "albums": "No se encontraron álbumes.",
+            "artists": "No se encontraron artistas.",
+            "podcasts": "No se encontraron podcasts."
+        }
+    }
+}

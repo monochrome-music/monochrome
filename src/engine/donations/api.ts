@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 import { authBaseUrl } from '../accounts/config';
 import type { Coin, Donation, DonationGoal, DonationRequest, Reminder, ReminderMethod } from './types';
 
@@ -12,7 +13,7 @@ export class DonationError extends Error {
     readonly min?: number;
 
     constructor(body: ErrorBody) {
-        super(body.message || 'Something went wrong. Try again.');
+        super(body.message || i18n.t('engine.donations.error'));
         this.code = body.code;
         this.min = body.min;
     }

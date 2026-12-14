@@ -1,0 +1,211 @@
+{
+    "menu": {
+        "label": "الحساب",
+        "labelWithName": "الحساب: {{name}}",
+        "signedIn": "تم تسجيل الدخول",
+        "myProfile": "ملفي الشخصي",
+        "connectWith": "الاتصال عبر",
+        "unavailable": "غير متاح",
+        "email": "البريد الإلكتروني"
+    },
+    "signIn": {
+        "failed": "فشل تسجيل الدخول",
+        "description": "أنشئ حسابًا لمزامنة مكتبتك وقوائم التشغيل والسجل بين أجهزتك.",
+        "continueWith": "المتابعة باستخدام {{provider}}",
+        "providerUnavailable": "{{provider}} (غير متاح)",
+        "continueWithEmail": "المتابعة باستخدام البريد الإلكتروني",
+        "privacy": "نحن نخزّن بيانات الموسيقى الخاصة بك ومعرّفًا عشوائيًا فقط. عند استخدامك مزوّد تسجيل دخول، فإنه لا يشاركنا كلمة مرورك أبدًا."
+    },
+    "details": {
+        "label": "حسابك",
+        "loading": "جارٍ تحميل الحساب",
+        "noProfile": "لا يوجد ملف شخصي عام بعد",
+        "syncInfo": "تتم مزامنة مكتبتك بين الأجهزة طالما أنك مسجّل الدخول.",
+        "syncError": "مشكلة في المزامنة: {{error}}",
+        "profileFailed": "تعذّر تحميل ملفك الشخصي.",
+        "viewProfile": "عرض الملف الشخصي",
+        "dangerZone": "منطقة الخطر",
+        "dangerDescription": "أزل مكتبتك وقوائم التشغيل والمجلدات والسجل المتزامنة من السحابة. تُحفظ البيانات الموجودة على هذا الجهاز.",
+        "deleteCloud": "حذف البيانات السحابية",
+        "deleteConfirm": {
+            "title": "حذف البيانات السحابية؟",
+            "description": "هل أنت متأكد من أنك تريد حذف كل بياناتك من السحابة؟ لا يمكن التراجع عن هذا الإجراء.",
+            "confirm": "حذف كل شيء"
+        },
+        "deleted": "تم حذف البيانات السحابية",
+        "deleteFailed": "تعذّر حذف البيانات السحابية"
+    },
+    "email": {
+        "email": "البريد الإلكتروني",
+        "emailPlaceholder": "you@example.com",
+        "password": "كلمة المرور",
+        "missingCredentials": "يُرجى إدخال البريد الإلكتروني وكلمة المرور معًا.",
+        "forgot": "نسيتها؟",
+        "resetEmailMissing": "يُرجى إدخال بريدك الإلكتروني لإعادة تعيين كلمة المرور.",
+        "resetSent": "تم إرسال رسالة إعادة تعيين كلمة المرور إلى {{email}}",
+        "resetFailed": "تعذّر إرسال رسالة إعادة التعيين: {{error}}",
+        "signIn": {
+            "title": "تسجيل الدخول بالبريد الإلكتروني",
+            "prompt": "ليس لديك حساب؟",
+            "other": "أنشئ حسابًا"
+        },
+        "signUp": {
+            "title": "إنشاء حساب",
+            "submit": "إنشاء حساب",
+            "prompt": "لديك حساب؟"
+        },
+        "verify": {
+            "title": "تحقق من بريدك الإلكتروني",
+            "description": "خطوة لمرة واحدة لتأكيد أن هذا العنوان يخصك.",
+            "lead": "أدخل الرمز المكوّن من 6 أرقام المرسَل إلى <strong>{{email}}</strong>.",
+            "code": "الرمز",
+            "codeRequired": "أدخل الرمز المكوّن من 6 أرقام.",
+            "submit": "تأكيد",
+            "resend": "إرسال رمز جديد",
+            "resendIn_zero": "إرسال رمز جديد ({{count}} ث)",
+            "resendIn_one": "إرسال رمز جديد ({{count}} ث)",
+            "resendIn_two": "إرسال رمز جديد ({{count}} ث)",
+            "resendIn_few": "إرسال رمز جديد ({{count}} ث)",
+            "resendIn_many": "إرسال رمز جديد ({{count}} ث)",
+            "resendIn_other": "إرسال رمز جديد ({{count}} ث)"
+        }
+    },
+    "resetPassword": {
+        "title": "إعادة تعيين كلمة المرور",
+        "invalidLink": "رابط إعادة تعيين كلمة المرور غير صالح أو مفقود.",
+        "success": "تمت إعادة تعيين كلمة المرور بنجاح. جارٍ فتح صفحة تسجيل الدخول…",
+        "newPassword": "كلمة المرور الجديدة",
+        "confirmPassword": "تأكيد كلمة المرور الجديدة",
+        "submit": "إعادة تعيين كلمة المرور",
+        "tooShort_zero": "يجب أن تتكون كلمة المرور من {{count}} حرف على الأقل.",
+        "tooShort_one": "يجب أن تتكون كلمة المرور من حرف واحد على الأقل.",
+        "tooShort_two": "يجب أن تتكون كلمة المرور من حرفين على الأقل.",
+        "tooShort_few": "يجب أن تتكون كلمة المرور من {{count}} أحرف على الأقل.",
+        "tooShort_many": "يجب أن تتكون كلمة المرور من {{count}} حرفًا على الأقل.",
+        "tooShort_other": "يجب أن تتكون كلمة المرور من {{count}} حرف على الأقل.",
+        "mismatch": "كلمتا المرور غير متطابقتين."
+    },
+    "profile": {
+        "noun": "ملف شخصي",
+        "user": "مستخدم",
+        "notFound": "لا يوجد مستخدم باسم @{{name}}.",
+        "loading": "جارٍ تحميل الملف الشخصي",
+        "edit": "تعديل الملف الشخصي",
+        "create": "إنشاء ملف شخصي",
+        "saved": "تم حفظ الملف الشخصي",
+        "saveFailed": "تعذّر حفظ الملف الشخصي",
+        "song": "أغنية",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "لا توجد نتائج",
+        "searchResults": "نتائج البحث",
+        "publicPlaylists": "قوائم التشغيل العامة",
+        "noPublicPlaylists": "لا توجد قوائم تشغيل عامة",
+        "fields": {
+            "about": "نبذة",
+            "displayName": "الاسم المعروض",
+            "avatarUrl": "رابط الصورة الرمزية",
+            "bannerUrl": "رابط صورة الغلاف",
+            "website": "الموقع الإلكتروني",
+            "lastfmUsername": "اسم المستخدم في Last.fm",
+            "showPlaylists": "عرض قوائم التشغيل الخاصة بي في ملفي الشخصي",
+            "showLastfm": "عرض رابط Last.fm في ملفي الشخصي"
+        },
+        "username": {
+            "label": "اسم المستخدم",
+            "empty": "لا يمكن ترك اسم المستخدم فارغًا",
+            "invalid": "استخدم الحروف أو الأرقام أو النقاط أو الشرطات أو الشرطات السفلية",
+            "taken": "اسم المستخدم مستخدم بالفعل",
+            "checking": "جارٍ التحقق من التوفر…",
+            "available": "اسم المستخدم متاح",
+            "checkFailed": "تعذّر التحقق من التوفر"
+        },
+        "favorites": {
+            "title": "الألبومات المفضلة على الإطلاق",
+            "limit_zero": "حتى {{count}} ألبوم",
+            "limit_one": "حتى ألبوم واحد",
+            "limit_two": "حتى ألبومين",
+            "limit_few": "حتى {{count}} ألبومات",
+            "limit_many": "حتى {{count}} ألبومًا",
+            "limit_other": "حتى {{count}} ألبوم",
+            "remove": "إزالة {{title}}",
+            "whyPlaceholder": "لماذا هو مفضّل لديك؟",
+            "whyLabel": "لماذا {{title}} مفضّل لديك",
+            "maxReached": "تم بلوغ الحد الأقصى",
+            "search": "ابحث عن ألبومات لإضافتها"
+        },
+        "status": {
+            "listeningTo": "أستمع إلى",
+            "listeningToText": "أستمع إلى: {{text}}",
+            "hint": "اختر أغنية أو ألبومًا لعرضه في ملفك الشخصي",
+            "clear": "مسح الحالة",
+            "search": "ابحث عن أغانٍ أو ألبومات"
+        },
+        "lastfm": {
+            "recent": "آخر الاستماعات المسجّلة",
+            "poweredBy": "مدعوم من Last.fm",
+            "topArtists": "أبرز الفنانين",
+            "topAlbums": "أبرز الألبومات",
+            "topTracks": "أبرز الأغاني",
+            "nowPlaying": "قيد الاستماع الآن",
+            "playedAt": "{{date}} {{time}}",
+            "plays_zero": "{{formatted}} مرة تشغيل",
+            "plays_one": "مرة تشغيل واحدة",
+            "plays_two": "مرتا تشغيل",
+            "plays_few": "{{formatted}} مرات تشغيل",
+            "plays_many": "{{formatted}} مرة تشغيل",
+            "plays_other": "{{formatted}} مرة تشغيل",
+            "lookupFailed": "فشل البحث",
+            "trackNotFound": "لم يتم العثور على الأغنية",
+            "artistNotFound": "لم يتم العثور على الفنان في المكتبة",
+            "albumNotFound": "لم يتم العثور على الألبوم في المكتبة"
+        }
+    },
+    "donate": {
+        "title": "تبرّع",
+        "lede": "لا يحتوي Monochrome على إعلانات ولا اشتراكات. التبرعات تغطي تكاليف الخوادم.",
+        "goal": "هدف التبرعات",
+        "progress": "التقدّم نحو هدف التبرعات",
+        "raisedOf": "جُمعت من {{goal}}",
+        "count_zero": "{{count}} تبرع",
+        "count_one": "تبرع واحد",
+        "count_two": "تبرعان",
+        "count_few": "{{count}} تبرعات",
+        "count_many": "{{count}} تبرعًا",
+        "count_other": "{{count}} تبرع",
+        "none": "لا توجد تبرعات بعد",
+        "thanks": "شكرًا لـ <b>{{names}}</b>",
+        "thanksMore_zero": "شكرًا لـ <b>{{names}}</b> و{{count}} آخرين",
+        "thanksMore_one": "شكرًا لـ <b>{{names}}</b> وشخص آخر",
+        "thanksMore_two": "شكرًا لـ <b>{{names}}</b> وشخصين آخرين",
+        "thanksMore_few": "شكرًا لـ <b>{{names}}</b> و{{count}} أشخاص آخرين",
+        "thanksMore_many": "شكرًا لـ <b>{{names}}</b> و{{count}} شخصًا آخر",
+        "thanksMore_other": "شكرًا لـ <b>{{names}}</b> و{{count}} شخص آخر",
+        "history": "تبرعاتك",
+        "linkCopied": "تم نسخ الرابط",
+        "copyFailed": "فشل النسخ",
+        "otherWays": {
+            "title": "طرق أخرى للمساعدة",
+            "star": "أضف نجمة على GitHub",
+            "discord": "انضم إلى Discord",
+            "share": "شارك Monochrome"
+        },
+        "methods": {
+            "crypto": "عملات مشفرة",
+            "card": "بطاقة هدايا"
+        },
+        "reminder": {
+            "title": "تذكير شهري",
+            "detail": "رسالة واحدة شهريًا، ويمكنك إلغاء الاشتراك في أي وقت.",
+            "method": "طريقة الدفع للتذكير",
+            "contact": "اسم مستخدم Discord أو معرّف المستخدم أو البريد الإلكتروني",
+            "contactRequired": "أدخل اسم مستخدم Discord أو معرّف المستخدم أو البريد الإلكتروني.",
+            "set": "ضبط التذكير",
+            "setting": "جارٍ ضبط التذكير…"
+        },
+        "banner": {
+            "title": "ادعم Monochrome",
+            "text": "هل تستمتع بالموسيقى؟ Monochrome مجاني، وبلا إعلانات، ويعتمد بالكامل على التبرعات.",
+            "later": "لاحقًا"
+        }
+    }
+}

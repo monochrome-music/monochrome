@@ -1,0 +1,122 @@
+{
+    "engine": {
+        "format": {
+            "hoursMinutes": "Total duration, e.g. '2 hr 5 min'",
+            "minutes": "Durations and file sizes; keep unit abbreviations short",
+            "kilobytes": "Durations and file sizes; keep unit abbreviations short",
+            "megabytes": "Durations and file sizes; keep unit abbreviations short",
+            "gigabytes": "Durations and file sizes; keep unit abbreviations short"
+        },
+        "unknown": {
+            "title": "Fallbacks when metadata is missing",
+            "artist": "Fallbacks when metadata is missing",
+            "album": "Fallbacks when metadata is missing"
+        },
+        "playback": {
+            "turnstile": "Heading over an anti-bot check shown before playback starts"
+        },
+        "party": {
+            "guest": "Default display name for an anonymous listening party member",
+            "member": "Default display name for a signed-in member without a name",
+            "defaultName": "Default name of a listening party; {{owner}} is the host's name"
+        },
+        "donations": {
+            "label": {
+                "received": "Short status pill on a crypto donation (short)",
+                "failed": "Short status pill on a crypto donation (short)",
+                "refunded": "Short status pill on a crypto donation (short)",
+                "expired": "Short status pill on a crypto donation (short)",
+                "confirming": "Short status pill on a crypto donation (short)",
+                "waiting": "Short status pill on a crypto donation (short)"
+            },
+            "status": {
+                "detectedAmount": "{{amount}} is a crypto amount with coin code, e.g. '0.01 BTC'",
+                "receivedAmount": "{{amount}} is a crypto amount with coin code"
+            },
+            "goal": {
+                "target": "Follows a large dollar amount already raised; {{goal}} is the formatted target amount",
+                "targetWithCount": "Same as target, plus the number of donations"
+            }
+        },
+        "account": {
+            "defaultName": "Fallback user display name",
+            "errors": {
+                "server": "{{status}} is an HTTP status code"
+            }
+        },
+        "probe": {
+            "auto": "The source was picked automatically (short)",
+            "bits": "Audio bit depth, e.g. '24-bit'",
+            "channelCount": "Number of audio channels (short)",
+            "lossless": "{{format}} is a codec name such as FLAC",
+            "lossy": "{{format}} is a codec label such as AAC",
+            "source": "Rows in the stream details card: label then value",
+            "format": "Rows in the stream details card: label then value",
+            "bitDepth": "Rows in the stream details card: label then value",
+            "sampleRate": "Rows in the stream details card: label then value",
+            "bitrate": "Rows in the stream details card: label then value",
+            "channels": "Rows in the stream details card: label then value",
+            "kilohertz": "Rows in the stream details card: label then value",
+            "kilobits": "Rows in the stream details card: label then value",
+            "mono": "Rows in the stream details card: label then value",
+            "stereo": "Rows in the stream details card: label then value"
+        },
+        "speakers": {
+            "sub": "Subwoofer (LFE) channel (short)",
+            "surroundLeft": "Surround left speaker (short)",
+            "surroundRight": "Surround right speaker (short)",
+            "frontLeft": "Speaker channel names in the multichannel EQ selector; keep very short (short)",
+            "frontRight": "Speaker channel names in the multichannel EQ selector; keep very short (short)",
+            "center": "Speaker channel names in the multichannel EQ selector; keep very short (short)",
+            "backLeft": "Speaker channel names in the multichannel EQ selector; keep very short (short)",
+            "backRight": "Speaker channel names in the multichannel EQ selector; keep very short (short)"
+        },
+        "releases": {
+            "downloadApk": "Download buttons on the app download page; file extensions stay as is",
+            "downloadIpa": "Download buttons on the app download page; file extensions stay as is",
+            "installer": "Download buttons on the app download page; file extensions stay as is",
+            "appleSilicon": "Download buttons on the app download page; file extensions stay as is"
+        },
+        "visualizers": {
+            "lcd": "Visualizer preset names",
+            "particles": "Visualizer preset names"
+        },
+        "downloads": {
+            "phase": {
+                "resolving": "Current step of a track download (short)",
+                "downloading": "Current step of a track download (short)",
+                "converting": "Current step of a track download (short)",
+                "tagging": "Current step of a track download (short)"
+            },
+            "progress": {
+                "tracks": "{{current}} of {{count}} tracks done",
+                "releases": "{{current}} of {{count}} albums done in a discography download",
+                "queued": "Download job status (short)",
+                "cancelled": "Download job status (short)",
+                "starting": "Download job status (short)",
+                "done": "Download job status (short)"
+            },
+            "errors": {
+                "conversion": "{{message}} is a technical error from the audio converter"
+            },
+            "failedMore": "{{titles}} is a list of failed track names; {{count}} more were omitted"
+        },
+        "import": {
+            "unknownItem": "Progress text while importing a CSV library or playlist",
+            "unknownTrack": "Progress text while importing a CSV library or playlist",
+            "importingTrack": "Progress text while importing a CSV library or playlist",
+            "importingAlbum": "Progress text while importing a CSV library or playlist",
+            "importingArtist": "Progress text while importing a CSV library or playlist"
+        },
+        "lyrics": {
+            "offset": "Lyrics timing offset in seconds with sign, e.g. +0.5s (short)"
+        },
+        "desktop": {
+            "tray": {
+                "disableDiscord": "Desktop app system tray menu item; turns off Discord Rich Presence (showing what you listen to on Discord). Keep \"Discord\" and you may keep \"RPC\" or say \"Discord status\".",
+                "enableDiscord": "Tray menu item; turns Discord Rich Presence back on.",
+                "quit": "Tray menu item; quits the desktop app. Short."
+            }
+        }
+    }
+}

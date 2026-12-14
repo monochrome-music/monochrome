@@ -1,12 +1,9 @@
 import { Download, FileUp, Mic, Upload, Wand2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { EqBand } from '@/engine/audio/biquad';
-import {
-    SPEAKER_CHANNEL_LABELS,
-    SPEAKER_CONFIGS,
-    SPEAKER_SAMPLE_RATE,
-    isSpeakerConfig,
-} from '@/engine/audio/speaker-eq';
+import { SPEAKER_CONFIGS, SPEAKER_SAMPLE_RATE, isSpeakerConfig } from '@/engine/audio/speaker-eq';
+import type { MessageKey } from '@/i18n/keys';
 import { Button, Field, IconButton, Select, Tabs } from '@/ui';
 import { correctedCurve, normalizedMeasurement } from './autoeqCurves';
 import styles from './Eq.module.css';
@@ -16,11 +13,13 @@ import { ResponseGraph } from './ResponseGraph';
 import {
     autoEqActive,
     autoEqAll,
+    CHANNEL_LABELS,
     exportSpeakerJson,
     findTarget,
     importMeasurement,
     importSpeakerJson,
     measureChannels,
+    pointCount,
 } from './speakerActions';
 import { SpeakerOptions } from './SpeakerOptions';
 import { SpeakerProfiles } from './SpeakerProfiles';
@@ -28,10 +27,10 @@ import { applySpeakerChannel, useSpeakerEq } from './speakerStore';
 import { useEqualizer } from './useEq';
 import { useTargetCurves } from './useTargetCurves';
 
-const CONFIGS = [
-    { value: '2.0', label: '2.0 Stereo' },
-    { value: '5.1', label: '5.1 Surround' },
-    { value: '7.1', label: '7.1 Surround' },
+const CONFIGS: { value: string; label: MessageKey }[] = [
+    { value: '2.0', label: 'settings.eq.speaker.configs.stereo' },
+    { value: '5.1', label: 'settings.eq.speaker.configs.surround51' },
+    { value: '7.1', label: 'settings.eq.speaker.configs.surround71' },
 ];
 
 interface SpeakerBandListProps {
@@ -69,49 +68,64 @@ interface MeasurementBarProps {
 }
 
 function MeasurementBar({ status, busy, measured, onMeasure, onImport, onClear }: MeasurementBarProps) {
+    const { t } = useTranslation();
     return (
         <div className={styles.actions}>
             <span className={styles.meta} role="status" aria-live="polite">
                 {status}
             </span>
             <IconButton
-                label="Measure room with pink noise"
+                label={t('settings.eq.speaker.measure')}
                 icon={<Mic />}
                 size="sm"
                 disabled={busy}
                 onClick={onMeasure}
             />
-            <IconButton label="Import measurement file" icon={<FileUp />} size="sm" onClick={onImport} />
-            {measured && <IconButton label="Clear measurement" icon={<X />} size="sm" onClick={onClear} />}
+            <IconButton
+                label={t('settings.eq.speaker.importMeasurement')}
+                icon={<FileUp />}
+                size="sm"
+                onClick={onImport}
+            />
+            {measured && (
+                <IconButton
+                    label={t('settings.eq.speaker.clearMeasurement')}
+                    icon={<X />}
+                    size="sm"
+                    onClick={onClear}
+                />
+            )}
         </div>
     );
 }
 
 function SpeakerLayoutBar() {
+    const { t } = useTranslation();
     const config = useSpeakerEq((state) => state.config);
     const setConfig = useSpeakerEq((state) => state.setConfig);
     return (
         <div className={styles.toolbar}>
-            <Field label="Layout" htmlFor="speaker-config">
+            <Field label={t('settings.eq.speaker.layout')} htmlFor="speaker-config">
                 <Select
                     id="speaker-config"
-                    options={CONFIGS}
+                    options={CONFIGS.map((option) => ({ value: option.value, label: t(option.label) }))}
                     value={config}
                     onValueChange={(value) => isSpeakerConfig(value) && setConfig(value)}
                 />
             </Field>
             <span className={styles.grow} />
             <Button variant="secondary" icon={<Download />} onClick={exportSpeakerJson}>
-                Export JSON
+                {t('settings.eq.speaker.exportJson')}
             </Button>
             <Button variant="secondary" icon={<Upload />} onClick={() => void importSpeakerJson()}>
-                Import JSON
+                {t('settings.eq.speaker.importJson')}
             </Button>
         </div>
     );
 }
 
 export function SpeakerEqPanel() {
+    const { t } = useTranslation();
     const eq = useEqualizer();
     const state = useSpeakerEq();
     const { config, active, channels, bassCutoff, roomLimit, status } = state;
@@ -145,14 +159,19 @@ export function SpeakerEqPanel() {
         <div className={styles.panel}>
             <SpeakerLayoutBar />
             <Tabs
-                items={ids.map((id) => ({ value: id, label: SPEAKER_CHANNEL_LABELS[id] }))}
+                items={ids.map((id) => ({ value: id, label: t(CHANNEL_LABELS[id]) }))}
                 value={active}
                 onChange={state.selectChannel}
-                label="Speaker channel"
+                label={t('settings.eq.speaker.channel')}
                 variant="pill"
             />
             <MeasurementBar
-                status={measuring ?? (channel.measurement ? `${channel.measurement.length} pts` : 'No measurement')}
+                status={
+                    measuring ??
+                    (channel.measurement
+                        ? pointCount(channel.measurement.length)
+                        : t('settings.eq.speaker.noMeasurement'))
+                }
                 busy={busy}
                 measured={channel.measurement !== null}
                 onMeasure={() => void measure(false)}
@@ -174,13 +193,13 @@ export function SpeakerEqPanel() {
             <PreampSlider value={channel.preamp} onCommit={state.setPreamp} />
             <div className={styles.actions}>
                 <Button icon={<Wand2 />} disabled={!channel.measurement} onClick={() => autoEqActive(targets)}>
-                    AutoEQ
+                    {t('settings.eq.speaker.autoEq')}
                 </Button>
                 <Button variant="secondary" disabled={!anyMeasured} onClick={() => autoEqAll(targets)}>
-                    AutoEQ All
+                    {t('settings.eq.speaker.autoEqAll')}
                 </Button>
                 <Button variant="secondary" icon={<Mic />} disabled={busy} onClick={() => void measure(true)}>
-                    Measure All
+                    {t('settings.eq.speaker.measureAll')}
                 </Button>
                 <span className={styles.meta} role="status" aria-live="polite">
                     {status}

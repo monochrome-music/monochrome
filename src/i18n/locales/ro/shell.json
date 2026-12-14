@@ -1,0 +1,230 @@
+{
+    "nav": {
+        "home": "Acasă",
+        "library": "Bibliotecă",
+        "recent": "Recente",
+        "unreleased": "Nelansate",
+        "donate": "Donează",
+        "settings": "Setări",
+        "about": "Despre",
+        "getApp": "Aplicația",
+        "parties": "Sesiuni"
+    },
+    "sidebar": {
+        "label": "Principal",
+        "home": "Pagina principală Monochrome",
+        "expand": "Extinde bara laterală",
+        "collapse": "Restrânge bara laterală",
+        "closeMenu": "Închide meniul",
+        "more": "Mai mult",
+        "pinned": "Fixate"
+    },
+    "header": {
+        "openMenu": "Deschide meniul",
+        "back": "Înapoi",
+        "forward": "Înainte",
+        "account": "Cont"
+    },
+    "search": {
+        "placeholder": "Caută piese, artiști, albume…",
+        "recent": "Căutări recente",
+        "suggestions": "Sugestii",
+        "removeHistory": "Elimină {{query}} din istoric",
+        "clearHistory": "Șterge tot istoricul"
+    },
+    "notFound": {
+        "title": "Pagina nu a fost găsită",
+        "description": "Această pagină nu există sau a fost mutată.",
+        "goHome": "Mergi la pagina principală"
+    },
+    "routeError": {
+        "title": "Această pagină s-a blocat",
+        "retry": "Încearcă din nou"
+    },
+    "update": {
+        "title": "Actualizare disponibilă",
+        "desktopDescription": "Monochrome {{version}} este disponibil.",
+        "webDescription": "Este disponibilă o versiune nouă de Monochrome.",
+        "action": "Actualizează acum",
+        "failed": "Actualizarea a eșuat"
+    },
+    "ui": {
+        "explicit": {
+            "label": "Explicit",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "Pauză",
+            "nowPlaying": "Se redă acum"
+        },
+        "media": {
+            "play": "Redă {{title}}",
+            "pause": "Pune pauză la {{title}}"
+        },
+        "track": {
+            "select": "Selectează {{title}}",
+            "moreOptions": "Mai multe opțiuni"
+        },
+        "shelf": {
+            "scrollBackward": "Derulează la stânga",
+            "scrollForward": "Derulează la dreapta"
+        },
+        "skeleton": {
+            "page": "Se încarcă",
+            "tracks": "Se încarcă piesele"
+        },
+        "spinner": {
+            "loading": "Se încarcă"
+        },
+        "search": {
+            "clear": "Șterge căutarea"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "Notificări",
+            "close": "Închide notificarea"
+        }
+    },
+    "palette": {
+        "label": "Paletă de comenzi",
+        "placeholder": "Caută comenzi, muzică, setări…",
+        "searchSettings": "Caută în setări…",
+        "empty": "Nu s-au găsit comenzi",
+        "settingsGroup": "Setări • {{tab}}",
+        "footer": {
+            "navigate": "navighează",
+            "select": "selectează",
+            "close": "închide"
+        },
+        "groups": {
+            "navigation": "Navigare",
+            "playback": "Redare",
+            "nowPlaying": "Se redă acum",
+            "view": "Afișare",
+            "queue": "Coadă",
+            "audio": "Audio",
+            "account": "Cont",
+            "library": "Bibliotecă",
+            "theme": "Temă",
+            "system": "Sistem"
+        },
+        "nav": {
+            "goTo": "Mergi la {{page}}",
+            "home": "Acasă",
+            "library": "Bibliotecă",
+            "libraryKeywords": "favorite playlisturi apreciate aprecieri colecție favorites playlists liked",
+            "recent": "Redate recent",
+            "recentKeywords": "istoric recente ascultate history",
+            "unreleased": "Nelansate",
+            "parties": "Sesiuni de ascultare",
+            "partiesKeywords": "sesiune petrecere party împreună prieteni together",
+            "settings": "Setări",
+            "settingsKeywords": "preferințe opțiuni configurare settings preferences options",
+            "about": "Despre",
+            "donate": "Donează",
+            "donateKeywords": "susține sprijin donație donații support donation",
+            "download": "Descarcă aplicația",
+            "downloadKeywords": "instalează aplicație desktop mobil telefon android ios install",
+            "account": "Cont",
+            "accountKeywords": "profil utilizator profile"
+        },
+        "quality": {
+            "lossless": "Lossless (FLAC)",
+            "high": "Înaltă (AAC 320)",
+            "low": "Scăzută (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "Piesa următoare",
+            "previousTrack": "Piesa anterioară",
+            "likeTrack": "Apreciază piesa curentă",
+            "startRadio": "Pornește Radio infinit",
+            "stopRadio": "Oprește Radio infinit",
+            "openNowPlaying": "Deschide ecranul Se redă acum",
+            "shuffle": "Comută redarea aleatorie",
+            "repeat": "Schimbă modul de repetare",
+            "mute": "Dezactivează sunetul",
+            "unmute": "Activează sunetul",
+            "volumeUp": "Mărește volumul",
+            "volumeDown": "Micșorează volumul",
+            "showQueue": "Afișează coada",
+            "clearQueue": "Golește coada",
+            "showLyrics": "Afișează versurile",
+            "visualizerOn": "Activează vizualizatorul",
+            "visualizerOff": "Dezactivează vizualizatorul",
+            "visualizerPreset": "Vizualizator: {{preset}}",
+            "quality": "Calitate streaming: {{quality}}",
+            "sleepTimer_one": "Temporizator de oprire: {{count}} minut",
+            "sleepTimer_few": "Temporizator de oprire: {{count}} minute",
+            "sleepTimer_other": "Temporizator de oprire: {{count}} de minute",
+            "sleepTimerOff": "Dezactivează temporizatorul de oprire",
+            "signInDiscord": "Conectează-te cu Discord",
+            "createPlaylist": "Creează playlist",
+            "downloadTrack": "Descarcă piesa curentă",
+            "likeQueue": "Apreciază tot din coadă",
+            "downloadQueue": "Descarcă coada",
+            "viewProfile": "Vezi profilul",
+            "editProfile": "Editează profilul",
+            "createFolder": "Creează folder",
+            "theme": "Temă: {{theme}}",
+            "clearCache": "Golește memoria cache",
+            "shortcuts": "Vezi comenzile rapide de la tastatură",
+            "exportData": "Exportă datele",
+            "searchSettings": "Caută în setări…"
+        },
+        "keywords": {
+            "likeTrack": "apreciază favorit inimă aprecieri like heart favorite",
+            "radio": "redare automată similare radio autoplay",
+            "nowPlaying": "ecran complet copertă fullscreen cover",
+            "volumeUp": "mai tare volum sunet louder",
+            "volumeDown": "mai încet volum sunet quieter",
+            "visualizerPreset": "presetare vizualizator animație preset visualizer",
+            "quality": "calitate rată de biți bitrate flac",
+            "sleepTimer": "temporizator somn oprire cronometru sleep timer",
+            "createPlaylist": "playlist nou listă de redare creează new playlist",
+            "downloadTrack": "descarcă salvează curentă download",
+            "likeQueue": "apreciază tot favorit inimă like",
+            "downloadQueue": "descarcă salvează tot download",
+            "viewProfile": "profil cont utilizator eu profile account",
+            "editProfile": "editează profil nume de utilizator avatar nume afișat edit profile",
+            "createFolder": "creează folder nou dosar organizează folder",
+            "theme": "temă aspect culori theme {{theme}}",
+            "clearCache": "cache memorie golește resetează curăță clear",
+            "shortcuts": "comenzi rapide tastatură taste scurtături shortcuts hotkeys",
+            "exportData": "exportă copie de rezervă backup date salvează export",
+            "searchSettings": "setări caută găsește preferințe opțiuni configurare settings"
+        },
+        "toasts": {
+            "queueEmpty": "Coada este goală",
+            "profileFailed": "Profilul nu a putut fi încărcat",
+            "themeSet": "Tema a fost setată la {{theme}}",
+            "cacheCleared": "Memoria cache a fost golită"
+        }
+    },
+    "about": {
+        "title": "Despre Monochrome",
+        "description": "Monochrome este un client de streaming muzical ușor, axat pe confidențialitate, conceput pentru redare audio de înaltă fidelitate. Construit cu tehnologii web moderne, oferă o experiență de ascultare curată, fără distrageri.",
+        "support": {
+            "title": "Susține Monochrome",
+            "description": "Dacă Monochrome ți-a fost util și îți permiți, o donație ne-ar ajuta mult.<br/>Ne ajută să plătim serverul și domeniul, iar tu ne susții :)",
+            "donate": "Donează pentru Monochrome",
+            "star": "Dă o stea pe GitHub"
+        },
+        "credit": "creat cu <heart/> de <link>{{name}}</link>.",
+        "love": "dragoste",
+        "commissions": "Acceptăm și comenzi de programare plătite (nu lucrăm gratis)! Contactează-ne pe oricare dintre noi pentru detalii.",
+        "contributors": {
+            "title": "Lista contribuitorilor:",
+            "failed": "Lista contribuitorilor nu a putut fi încărcată",
+            "loading": "Se încarcă contribuitorii",
+            "count_one": "Contribuții: {{value}}",
+            "count_few": "Contribuții: {{value}}",
+            "count_other": "Contribuții: {{value}}"
+        },
+        "version": "Versiunea {{version}}",
+        "commit": "Commit",
+        "disclaimer": "Acesta este un client independent și nu este afiliat cu niciun serviciu de streaming muzical și nici susținut de vreunul.",
+        "legal": "Această aplicație nu găzduiește, nu stochează și nu distribuie fișiere media.<br/>Tot conținutul afișat sau accesat prin această aplicație este furnizat de servicii și API-uri terțe, disponibile public pe internet.<br/>Nu controlăm, nu operăm și nu întreținem surse de conținut externe și nu suntem responsabili pentru acuratețea, disponibilitatea sau legalitatea conținutului furnizat de terți.<br/>Utilizatorii sunt singurii responsabili pentru modul în care folosesc această aplicație și pentru a se asigura că utilizarea respectă legile și reglementările aplicabile în jurisdicția lor."
+    }
+}

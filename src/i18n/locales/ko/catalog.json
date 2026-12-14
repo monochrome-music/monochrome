@@ -1,0 +1,178 @@
+{
+    "moreOptions": "{{name}} 옵션 더 보기",
+    "similarArtists": "비슷한 아티스트",
+    "dmca": {
+        "title": "이용할 수 없음",
+        "description": "DMCA 신고로 인해 이용할 수 없는 콘텐츠예요."
+    },
+    "mix": {
+        "title": "믹스를 이용할 수 없음",
+        "description": "현재 카탈로그에서는 믹스를 이용할 수 없어요."
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "곡",
+        "playTrack": "곡 재생",
+        "moreFromAlbum": "이 앨범의 다른 곡",
+        "similar": "비슷한 곡"
+    },
+    "trackInfo": {
+        "unreleased": "미발매 곡",
+        "notes": "메모",
+        "sourceUrl": "소스 URL",
+        "lossless": "무손실",
+        "yes": "예",
+        "fields": {
+            "artist": "아티스트",
+            "era": "시기",
+            "timeline": "타임라인",
+            "category": "카테고리",
+            "trackNumber": "트랙 번호",
+            "duration": "재생 시간",
+            "quality": "음질",
+            "availableLength": "이용 가능 길이",
+            "album": "앨범",
+            "releaseDate": "발매일",
+            "discNumber": "디스크 번호",
+            "version": "버전",
+            "explicit": "19금",
+            "isrc": "ISRC",
+            "label": "레이블",
+            "copyright": "저작권",
+            "trackId": "곡 ID",
+            "albumId": "앨범 ID"
+        }
+    },
+    "album": {
+        "play": "앨범 재생",
+        "moreFrom": "{{name}}의 다른 앨범",
+        "epsFrom": "{{name}}의 EP 및 싱글",
+        "similar": "비슷한 앨범",
+        "disc": "디스크 {{number}}",
+        "discLabel": "{{title}}, 디스크 {{number}}"
+    },
+    "artist": {
+        "radio": "라디오",
+        "downloadDiscography": "디스코그래피 다운로드",
+        "noReleasesToDownload": "다운로드할 발매작이 없어요",
+        "readMore": "더 읽기",
+        "biography": "아티스트 소개",
+        "inLibrary_other": "내 보관함 ({{count}})",
+        "hide": "숨기기",
+        "show": "보기",
+        "yourTracks": "보관함에 있는 {{name}}의 곡",
+        "popular": "인기 곡",
+        "popularBy": "{{name}}의 인기 곡",
+        "noReleases": "발매작을 찾을 수 없어요",
+        "epsAndSingles": "EP 및 싱글",
+        "compilations": "컴필레이션",
+        "unreleased": {
+            "loading": "불러오는 중…",
+            "failed": "불러오지 못했어요",
+            "none": "미발매 프로젝트 없음",
+            "load": "미발매 프로젝트 불러오기"
+        },
+        "socials": {
+            "label": "{{name}} 링크",
+            "website": "웹사이트",
+            "websites": "웹사이트",
+            "moreLinks": "링크 더 보기",
+            "moreLinksCount_other": "링크 더 보기 ({{count}})",
+            "groupLinks_other": "{{name}} (링크 {{count}}개)"
+        }
+    },
+    "podcasts": {
+        "browse": "팟캐스트 둘러보기",
+        "search": "팟캐스트 검색",
+        "resultsFor": "“{{query}}” 검색 결과",
+        "trending": "인기",
+        "searchFailed": "팟캐스트를 검색하지 못했어요",
+        "trendingFailed": "인기 팟캐스트를 불러오지 못했어요",
+        "noResults": "팟캐스트를 찾을 수 없어요.",
+        "noTrending": "인기 팟캐스트를 찾을 수 없어요.",
+        "unknown": "알 수 없는 팟캐스트",
+        "episodes": "에피소드",
+        "episodeCount_other": "에피소드 {{count}}개",
+        "episodesFailed": "에피소드를 불러오지 못했어요",
+        "noEpisodes": "아직 에피소드가 없어요.",
+        "playLatest": "최신 에피소드 재생"
+    },
+    "unreleased": {
+        "title": "미발매 음악",
+        "song": "미발매 곡",
+        "artist": "미발매 아티스트",
+        "project": "미발매 프로젝트",
+        "projectNoun": "프로젝트",
+        "projects": "프로젝트",
+        "byArtist": "아티스트: <link>{{name}}</link>",
+        "fromProject": "프로젝트: <link>{{name}}</link>",
+        "backTo": "{{name}}(으)로 돌아가기",
+        "available_other": "{{count}}곡 재생 가능",
+        "playProject": "프로젝트 재생",
+        "projectTracks": "{{name}} 곡 목록",
+        "noTracks": "이 프로젝트에 곡이 없어요.",
+        "moreFrom": "{{name}}의 다른 미발매 프로젝트",
+        "noArtistMatches": "검색과 일치하는 아티스트가 없어요.",
+        "noData": "미발매 음악 데이터가 없어요.",
+        "credit": "미발매 곡과 정보는 <link>ArtistGrid</link>에서 제공해요. ArtistGrid 후원도 고려해 주세요.",
+        "searchArtists": "아티스트 검색",
+        "loadFailed": "미발매 음악을 불러오지 못했어요",
+        "searchResults_other": "검색 결과 ({{count}}곡)",
+        "searchResultsLabel": "검색 결과",
+        "noSongs": "곡을 찾을 수 없어요.",
+        "projectCount_other": "미발매 프로젝트 {{count}}개",
+        "shufflePlay": "셔플 재생",
+        "searchSongs": "모든 미발매 곡 검색"
+    },
+    "home": {
+        "welcome": {
+            "title": "Monochrome에 오신 것을 환영해요",
+            "description": "아직 들은 음악이 없어요. 좋아하는 곡을 검색해서 시작해 보세요!"
+        },
+        "tabs": {
+            "label": "홈 섹션",
+            "explore": "인기 & 신규",
+            "editorsPicks": "에디터 추천"
+        },
+        "noEditorsPicks": "에디터 추천이 없어요.",
+        "jumpBackIn": {
+            "title": "다시 듣기",
+            "empty": "아직 최근 항목이 없어요…",
+            "clearConfirm": "최근 활동을 지울까요?",
+            "clear": "지우기",
+            "clearLabel": "최근 활동 지우기"
+        },
+        "refresh": "새로고침",
+        "recommendedSongs": "추천 곡",
+        "noSongs": "추천할 곡을 찾지 못했어요.",
+        "infiniteRadio": "무한 라디오",
+        "recommendedAlbums": "추천 앨범",
+        "albumsEmpty": "좋아하는 음악을 더 알려 주시면 앨범을 추천해 드릴게요!",
+        "albumsFailed": "추천 앨범을 불러오지 못했어요.",
+        "recommendedArtists": "추천 아티스트",
+        "artistsEmpty": "음악을 더 들으면 아티스트를 추천받을 수 있어요.",
+        "artistsFailed": "추천 아티스트를 불러오지 못했어요.",
+        "explore": {
+            "newAndNoteworthy": "주목할 만한 신곡",
+            "trendingTracks": "인기 곡",
+            "trendingAlbums": "인기 앨범",
+            "genres": "장르",
+            "genreEmpty": "이 장르에 콘텐츠가 없어요.",
+            "empty": "둘러볼 콘텐츠가 없어요."
+        }
+    },
+    "search": {
+        "documentTitle": "검색: {{query}}",
+        "title": "“{{query}}” 검색 결과",
+        "tabsLabel": "검색 결과 유형",
+        "podcasts": "팟캐스트",
+        "failed": "검색에 실패했어요",
+        "tracksMatching": "“{{query}}”와(과) 일치하는 곡",
+        "empty": {
+            "tracks": "곡을 찾을 수 없어요.",
+            "albums": "앨범을 찾을 수 없어요.",
+            "artists": "아티스트를 찾을 수 없어요.",
+            "podcasts": "팟캐스트를 찾을 수 없어요."
+        }
+    }
+}

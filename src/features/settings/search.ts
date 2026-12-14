@@ -1,9 +1,13 @@
-import type { SettingGroup, SettingItem } from './types';
+import { translateLabel } from './label';
+import type { Label, SettingGroup, SettingItem } from './types';
 
 export const normalizeQuery = (query: string): string => query.trim().toLowerCase();
 
+const variants = (label: Label | undefined): string[] =>
+    label === undefined ? [] : [translateLabel(label), translateLabel(label, 'en')];
+
 const itemMatches = (item: SettingItem, query: string): boolean =>
-    [item.label, item.description, item.keywords].some((text) => text?.toLowerCase().includes(query));
+    [item.label, item.description, item.keywords].flatMap(variants).some((text) => text.toLowerCase().includes(query));
 
 export const filterGroups = (groups: readonly SettingGroup[], query: string): SettingGroup[] =>
     groups

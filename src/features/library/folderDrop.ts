@@ -1,5 +1,6 @@
 import type { DragEvent } from 'react';
 import type { Id } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { useLibrary } from '@/stores/library';
 import { toast } from '@/ui';
@@ -19,8 +20,8 @@ export const dropPlaylist = async (event: DragEvent, folderId: Id): Promise<void
     event.preventDefault();
     try {
         await useLibrary.getState().addPlaylistToFolder(folderId, playlistId);
-        toast.success('Playlist added to folder');
+        toast.success(i18n.t('library.folder.playlistAdded'));
     } catch (error) {
-        toast.error('Could not add playlist', { description: errorMessage(error) });
+        toast.error(i18n.t('library.folder.addFailed'), { description: errorMessage(error) });
     }
 };

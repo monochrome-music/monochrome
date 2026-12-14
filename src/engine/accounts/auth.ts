@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 import type { AuthUser } from '../types';
 import { authClient } from './client';
 import { authBaseUrl, getAuthToken, setAuthToken } from './config';
@@ -32,7 +33,10 @@ export const toUser = (raw: RawUser | null | undefined): AuthUser | null => {
     const email = typeof raw.email === 'string' && raw.email ? raw.email : null;
     return {
         id: String(raw.id),
-        name: typeof raw.name === 'string' && raw.name ? raw.name : (email?.split('@')[0] ?? 'User'),
+        name:
+            typeof raw.name === 'string' && raw.name
+                ? raw.name
+                : (email?.split('@')[0] ?? i18n.t('engine.account.defaultName')),
         email,
         image: typeof raw.image === 'string' && raw.image ? raw.image : null,
     };

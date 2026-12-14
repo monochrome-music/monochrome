@@ -1,5 +1,6 @@
 import { Compass } from 'lucide-react';
 import { lazy, Suspense } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, Route, Switch, useLocation } from 'wouter';
 import { EmptyState } from '@/ui/display/EmptyState';
 import { Spinner } from '@/ui/display/Spinner';
@@ -32,14 +33,15 @@ const ResetPassword = lazy(() => import('@/features/reset-password'));
 const Kitchen = import.meta.env.DEV ? lazy(() => import('./kitchen/Kitchen')) : null;
 
 function NotFound() {
+    const { t } = useTranslation();
     return (
         <EmptyState
             icon={<Compass />}
-            title="Page not found"
-            description="This page doesn't exist or has moved."
+            title={t('shell.notFound.title')}
+            description={t('shell.notFound.description')}
             action={
                 <Link href="/" className={styles.homeLink}>
-                    Go home
+                    {t('shell.notFound.goHome')}
                 </Link>
             }
         />

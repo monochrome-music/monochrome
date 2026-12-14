@@ -1,0 +1,178 @@
+{
+    "moreOptions": "{{name}} 的更多选项",
+    "similarArtists": "相似艺人",
+    "dmca": {
+        "title": "不可用",
+        "description": "由于 DMCA 通知，此内容不可用。"
+    },
+    "mix": {
+        "title": "混合歌单不可用",
+        "description": "当前曲库不提供混合歌单。"
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "歌曲",
+        "playTrack": "播放歌曲",
+        "moreFromAlbum": "专辑中的更多歌曲",
+        "similar": "相似歌曲"
+    },
+    "trackInfo": {
+        "unreleased": "未发行歌曲",
+        "notes": "备注",
+        "sourceUrl": "来源链接",
+        "lossless": "无损",
+        "yes": "是",
+        "fields": {
+            "artist": "艺人",
+            "era": "时期",
+            "timeline": "时间线",
+            "category": "类别",
+            "trackNumber": "曲目编号",
+            "duration": "时长",
+            "quality": "音质",
+            "availableLength": "可用时长",
+            "album": "专辑",
+            "releaseDate": "发行日期",
+            "discNumber": "碟片编号",
+            "version": "版本",
+            "explicit": "露骨内容",
+            "isrc": "ISRC",
+            "label": "唱片公司",
+            "copyright": "版权",
+            "trackId": "歌曲 ID",
+            "albumId": "专辑 ID"
+        }
+    },
+    "album": {
+        "play": "播放专辑",
+        "moreFrom": "{{name}} 的更多专辑",
+        "epsFrom": "{{name}} 的 EP 和单曲",
+        "similar": "相似专辑",
+        "disc": "碟片 {{number}}",
+        "discLabel": "{{title}}，碟片 {{number}}"
+    },
+    "artist": {
+        "radio": "电台",
+        "downloadDiscography": "下载全部作品",
+        "noReleasesToDownload": "没有可下载的作品",
+        "readMore": "阅读更多",
+        "biography": "艺人简介",
+        "inLibrary_other": "在你的音乐库中（{{count}}）",
+        "hide": "隐藏",
+        "show": "显示",
+        "yourTracks": "你音乐库中 {{name}} 的歌曲",
+        "popular": "热门歌曲",
+        "popularBy": "{{name}} 的热门歌曲",
+        "noReleases": "未找到作品",
+        "epsAndSingles": "EP 和单曲",
+        "compilations": "合辑",
+        "unreleased": {
+            "loading": "正在加载…",
+            "failed": "加载失败",
+            "none": "没有未发行项目",
+            "load": "加载未发行项目"
+        },
+        "socials": {
+            "label": "{{name}} 的链接",
+            "website": "网站",
+            "websites": "网站",
+            "moreLinks": "更多链接",
+            "moreLinksCount_other": "更多链接（{{count}}）",
+            "groupLinks_other": "{{name}}（{{count}} 个链接）"
+        }
+    },
+    "podcasts": {
+        "browse": "浏览播客",
+        "search": "搜索播客",
+        "resultsFor": "“{{query}}”的搜索结果",
+        "trending": "热门",
+        "searchFailed": "播客搜索失败",
+        "trendingFailed": "无法加载热门播客",
+        "noResults": "未找到播客。",
+        "noTrending": "未找到热门播客。",
+        "unknown": "未知播客",
+        "episodes": "单集",
+        "episodeCount_other": "{{count}} 集",
+        "episodesFailed": "无法加载单集",
+        "noEpisodes": "暂无单集。",
+        "playLatest": "播放最新一集"
+    },
+    "unreleased": {
+        "title": "未发行音乐",
+        "song": "未发行歌曲",
+        "artist": "未发行艺人",
+        "project": "未发行项目",
+        "projectNoun": "项目",
+        "projects": "项目",
+        "byArtist": "艺人：<link>{{name}}</link>",
+        "fromProject": "来自 <link>{{name}}</link>",
+        "backTo": "返回 {{name}}",
+        "available_other": "{{count}} 首可播放",
+        "playProject": "播放项目",
+        "projectTracks": "{{name}} 的歌曲",
+        "noTracks": "此项目中没有歌曲。",
+        "moreFrom": "{{name}} 的更多未发行作品",
+        "noArtistMatches": "未找到与搜索匹配的艺人。",
+        "noData": "暂无未发行音乐数据。",
+        "credit": "未发行歌曲及相关信息由 <link>ArtistGrid</link> 提供。欢迎考虑向他们捐助。",
+        "searchArtists": "搜索艺人",
+        "loadFailed": "无法加载未发行音乐",
+        "searchResults_other": "搜索结果（{{count}} 首歌曲）",
+        "searchResultsLabel": "搜索结果",
+        "noSongs": "未找到歌曲。",
+        "projectCount_other": "{{count}} 个未发行项目",
+        "shufflePlay": "随机播放",
+        "searchSongs": "搜索所有未发行歌曲"
+    },
+    "home": {
+        "welcome": {
+            "title": "欢迎使用 Monochrome",
+            "description": "你还没有听过任何内容。搜索你喜欢的歌曲，马上开始吧！"
+        },
+        "tabs": {
+            "label": "首页分区",
+            "explore": "热门与新歌",
+            "editorsPicks": "编辑精选"
+        },
+        "noEditorsPicks": "暂无编辑精选。",
+        "jumpBackIn": {
+            "title": "继续收听",
+            "empty": "暂无最近内容…",
+            "clearConfirm": "清空最近活动？",
+            "clear": "清空",
+            "clearLabel": "清空最近活动"
+        },
+        "refresh": "刷新",
+        "recommendedSongs": "推荐歌曲",
+        "noSongs": "未找到推荐歌曲。",
+        "infiniteRadio": "无限电台",
+        "recommendedAlbums": "推荐专辑",
+        "albumsEmpty": "多告诉我们一些你喜欢的音乐，我们就能为你推荐专辑！",
+        "albumsFailed": "无法加载推荐专辑。",
+        "recommendedArtists": "推荐艺人",
+        "artistsEmpty": "多听一些音乐即可获得艺人推荐。",
+        "artistsFailed": "无法加载推荐艺人。",
+        "explore": {
+            "newAndNoteworthy": "新歌速递",
+            "trendingTracks": "热门歌曲",
+            "trendingAlbums": "热门专辑",
+            "genres": "曲风",
+            "genreEmpty": "此曲风暂无内容。",
+            "empty": "暂无探索内容。"
+        }
+    },
+    "search": {
+        "documentTitle": "搜索：{{query}}",
+        "title": "“{{query}}”的搜索结果",
+        "tabsLabel": "搜索结果类型",
+        "podcasts": "播客",
+        "failed": "搜索失败",
+        "tracksMatching": "与 {{query}} 匹配的歌曲",
+        "empty": {
+            "tracks": "未找到歌曲。",
+            "albums": "未找到专辑。",
+            "artists": "未找到艺人。",
+            "podcasts": "未找到播客。"
+        }
+    }
+}

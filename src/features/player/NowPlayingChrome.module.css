@@ -88,7 +88,7 @@ button.artwork {
 .uiToggle {
     position: absolute;
     top: var(--space-4);
-    right: var(--space-4);
+    inset-inline-end: var(--space-4);
     z-index: var(--z-raised);
     transition: opacity var(--duration-normal) var(--ease-out);
 }

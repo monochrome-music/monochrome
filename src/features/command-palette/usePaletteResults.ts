@@ -1,10 +1,12 @@
 import Fuse from 'fuse.js';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { search } from '@/engine/api/search';
 import { useDebounced } from '@/features/profile/useDebounced';
 import { albumPath, artistPath, coverSrc, playTracksFrom, useQuery } from '@/features/shared';
 import { buildCommands, type Command } from './commands';
 import { settingsResults } from './settingsResults';
+import { i18n } from '@/i18n';
 
 export interface PaletteItem {
     id: string;
@@ -14,6 +16,7 @@ export interface PaletteItem {
     icon?: Command['icon'];
     cover?: string | null;
     hint?: string;
+    round?: boolean;
     keepOpen?: boolean;
     run: () => void;
 }
@@ -27,7 +30,9 @@ export function usePaletteResults(
     navigate: (path: string) => void,
     settingsMode: boolean
 ): { items: PaletteItem[]; searching: boolean } {
-    const commands = useMemo(() => buildCommands(navigate), [navigate]);
+    const { i18n: translator } = useTranslation();
+    const language = translator.language;
+    const commands = useMemo(() => buildCommands(navigate, language), [navigate, language]);
     const fuse = useMemo(
         () =>
             new Fuse(commands, {
@@ -58,7 +63,7 @@ export function usePaletteResults(
             id: `track:${track.id}`,
             label: track.title,
             detail: track.artist.name,
-            group: 'Tracks',
+            group: i18n.t('common.nouns.tracks'),
             cover: coverSrc(track.album?.cover, 160),
             run: () => void playTracksFrom([track]),
         })),
@@ -66,14 +71,15 @@ export function usePaletteResults(
             id: `album:${album.id}`,
             label: album.title,
             detail: album.artist?.name,
-            group: 'Albums',
+            group: i18n.t('common.nouns.albums'),
             cover: coverSrc(album.cover, 160),
             run: () => navigate(albumPath(album.id)),
         })),
         ...artists.slice(0, MUSIC_PER_KIND).map((artist) => ({
             id: `artist:${artist.id}`,
             label: artist.name,
-            group: 'Artists',
+            group: i18n.t('common.nouns.artists'),
+            round: true,
             cover: coverSrc(artist.picture, 160),
             run: () => navigate(artistPath(artist.id)),
         }))

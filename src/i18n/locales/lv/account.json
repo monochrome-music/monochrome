@@ -1,0 +1,193 @@
+{
+    "menu": {
+        "label": "Konts",
+        "labelWithName": "Konts: {{name}}",
+        "signedIn": "Pierakstīšanās veikta",
+        "myProfile": "Mans profils",
+        "connectWith": "Savienot ar",
+        "unavailable": "Nav pieejams",
+        "email": "E-pasts"
+    },
+    "signIn": {
+        "failed": "Pierakstīšanās neizdevās",
+        "description": "Izveido kontu, lai sinhronizētu bibliotēku, atskaņošanas sarakstus un vēsturi starp ierīcēm.",
+        "continueWith": "Turpināt ar {{provider}}",
+        "providerUnavailable": "{{provider}} (nav pieejams)",
+        "continueWithEmail": "Turpināt ar e-pastu",
+        "privacy": "Mēs glabājam tikai tavus mūzikas datus un nejauši ģenerētu ID. Ja izmanto pierakstīšanās pakalpojumu, tas nekad mums neatklāj tavu paroli."
+    },
+    "details": {
+        "label": "Tavs konts",
+        "loading": "Ielādē kontu",
+        "noProfile": "Vēl nav publiska profila",
+        "syncInfo": "Pēc pierakstīšanās tava bibliotēka tiek sinhronizēta visās ierīcēs.",
+        "syncError": "Sinhronizācijas problēma: {{error}}",
+        "profileFailed": "Neizdevās ielādēt tavu profilu.",
+        "viewProfile": "Skatīt profilu",
+        "dangerZone": "Bīstamā zona",
+        "dangerDescription": "Noņemt sinhronizēto bibliotēku, atskaņošanas sarakstus, mapes un vēsturi no mākoņa. Dati šajā ierīcē tiek saglabāti.",
+        "deleteCloud": "Dzēst mākoņa datus",
+        "deleteConfirm": {
+            "title": "Dzēst mākoņa datus?",
+            "description": "Vai tiešām vēlies dzēst VISUS savus datus no mākoņa? To nevar atsaukt.",
+            "confirm": "Dzēst visu"
+        },
+        "deleted": "Mākoņa dati izdzēsti",
+        "deleteFailed": "Neizdevās izdzēst mākoņa datus"
+    },
+    "email": {
+        "email": "E-pasts",
+        "emailPlaceholder": "tu@example.com",
+        "password": "Parole",
+        "missingCredentials": "Lūdzu, ievadi gan e-pastu, gan paroli.",
+        "forgot": "Aizmirsi?",
+        "resetEmailMissing": "Lūdzu, ievadi savu e-pasta adresi, lai atiestatītu paroli.",
+        "resetSent": "Paroles atiestatīšanas e-pasts nosūtīts uz {{email}}",
+        "resetFailed": "Neizdevās nosūtīt atiestatīšanas e-pastu: {{error}}",
+        "signIn": {
+            "title": "Pierakstīties ar e-pastu",
+            "prompt": "Nav konta?",
+            "other": "Izveidot"
+        },
+        "signUp": {
+            "title": "Izveidot kontu",
+            "submit": "Izveidot kontu",
+            "prompt": "Ir konts?"
+        },
+        "verify": {
+            "title": "Pārbaudi e-pastu",
+            "description": "Vienreizējs solis, lai apstiprinātu, ka šī adrese pieder tev.",
+            "lead": "Ievadi 6 ciparu kodu, kas nosūtīts uz <strong>{{email}}</strong>.",
+            "code": "Kods",
+            "codeRequired": "Ievadi 6 ciparu kodu.",
+            "submit": "Apstiprināt",
+            "resend": "Sūtīt jaunu kodu",
+            "resendIn_zero": "Sūtīt jaunu kodu ({{count}} s)",
+            "resendIn_one": "Sūtīt jaunu kodu ({{count}} s)",
+            "resendIn_other": "Sūtīt jaunu kodu ({{count}} s)"
+        }
+    },
+    "resetPassword": {
+        "title": "Atiestatīt paroli",
+        "invalidLink": "Paroles atiestatīšanas saite ir nederīga vai trūkst.",
+        "success": "Parole veiksmīgi atiestatīta. Atver pierakstīšanos…",
+        "newPassword": "Jaunā parole",
+        "confirmPassword": "Apstiprini jauno paroli",
+        "submit": "Atiestatīt paroli",
+        "tooShort_zero": "Parolē jābūt vismaz {{count}} rakstzīmēm.",
+        "tooShort_one": "Parolē jābūt vismaz {{count}} rakstzīmei.",
+        "tooShort_other": "Parolē jābūt vismaz {{count}} rakstzīmēm.",
+        "mismatch": "Paroles nesakrīt."
+    },
+    "profile": {
+        "noun": "Profils",
+        "user": "Lietotājs",
+        "notFound": "Nav neviena lietotāja ar vārdu @{{name}}.",
+        "loading": "Ielādē profilu",
+        "edit": "Rediģēt profilu",
+        "create": "Izveidot profilu",
+        "saved": "Profils saglabāts",
+        "saveFailed": "Neizdevās saglabāt profilu",
+        "song": "Dziesma",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "Nav rezultātu",
+        "searchResults": "Meklēšanas rezultāti",
+        "publicPlaylists": "Publiskie atskaņošanas saraksti",
+        "noPublicPlaylists": "Nav publisku atskaņošanas sarakstu",
+        "fields": {
+            "about": "Par mani",
+            "displayName": "Attēlojamais vārds",
+            "avatarUrl": "Avatāra URL",
+            "bannerUrl": "Galvenes attēla URL",
+            "website": "Tīmekļa vietne",
+            "lastfmUsername": "Last.fm lietotājvārds",
+            "showPlaylists": "Rādīt manus atskaņošanas sarakstus profilā",
+            "showLastfm": "Rādīt manu Last.fm saiti profilā"
+        },
+        "username": {
+            "label": "Lietotājvārds",
+            "empty": "Lietotājvārds nevar būt tukšs",
+            "invalid": "Izmanto burtus, ciparus, punktus, defises vai pasvītras",
+            "taken": "Lietotājvārds jau ir aizņemts",
+            "checking": "Pārbauda pieejamību…",
+            "available": "Lietotājvārds ir pieejams",
+            "checkFailed": "Neizdevās pārbaudīt pieejamību"
+        },
+        "favorites": {
+            "title": "Visu laiku mīļākie albumi",
+            "limit_zero": "Līdz {{count}} albumiem",
+            "limit_one": "Līdz {{count}} albumam",
+            "limit_other": "Līdz {{count}} albumiem",
+            "remove": "Noņemt: {{title}}",
+            "whyPlaceholder": "Kāpēc šis ir mīļākais?",
+            "whyLabel": "Kāpēc „{{title}}” ir mīļākais",
+            "maxReached": "Sasniegts maksimums",
+            "search": "Meklēt albumus, ko pievienot"
+        },
+        "status": {
+            "listeningTo": "Klausās",
+            "listeningToText": "Klausās: {{text}}",
+            "hint": "Izvēlies dziesmu vai albumu, ko rādīt profilā",
+            "clear": "Notīrīt statusu",
+            "search": "Meklēt dziesmas vai albumus"
+        },
+        "lastfm": {
+            "recent": "Nesen skroblētās",
+            "poweredBy": "Nodrošina Last.fm",
+            "topArtists": "Top izpildītāji",
+            "topAlbums": "Top albumi",
+            "topTracks": "Top dziesmas",
+            "nowPlaying": "Pašlaik skroblē",
+            "playedAt": "{{date}} {{time}}",
+            "plays_zero": "{{formatted}} atskaņojumi",
+            "plays_one": "{{formatted}} atskaņojums",
+            "plays_other": "{{formatted}} atskaņojumi",
+            "lookupFailed": "Meklēšana neizdevās",
+            "trackNotFound": "Dziesma nav atrasta",
+            "artistNotFound": "Izpildītājs bibliotēkā nav atrasts",
+            "albumNotFound": "Albums bibliotēkā nav atrasts"
+        }
+    },
+    "donate": {
+        "title": "Ziedot",
+        "lede": "Monochrome nav reklāmu vai abonementu. Ziedojumi sedz serveru izmaksas.",
+        "goal": "Ziedojumu mērķis",
+        "progress": "Ziedojumu mērķa progress",
+        "raisedOf": "savākts no {{goal}}",
+        "count_zero": "{{count}} ziedojumi",
+        "count_one": "{{count}} ziedojums",
+        "count_other": "{{count}} ziedojumi",
+        "none": "Vēl nav ziedojumu",
+        "thanks": "Paldies: <b>{{names}}</b>",
+        "thanksMore_zero": "Paldies: <b>{{names}}</b> un vēl {{count}}",
+        "thanksMore_one": "Paldies: <b>{{names}}</b> un vēl {{count}}",
+        "thanksMore_other": "Paldies: <b>{{names}}</b> un vēl {{count}}",
+        "history": "Tavi ziedojumi",
+        "linkCopied": "Saite nokopēta",
+        "copyFailed": "Neizdevās nokopēt",
+        "otherWays": {
+            "title": "Citi veidi, kā palīdzēt",
+            "star": "Atzīmēt ar zvaigzni GitHub",
+            "discord": "Pievienoties Discord serverim",
+            "share": "Kopīgot Monochrome"
+        },
+        "methods": {
+            "crypto": "Kripto",
+            "card": "Dāvanu karte"
+        },
+        "reminder": {
+            "title": "Ikmēneša atgādinājums",
+            "detail": "Viena ziņa mēnesī, atteikties var jebkurā laikā.",
+            "method": "Atgādinājuma maksājuma veids",
+            "contact": "Discord lietotājvārds, lietotāja ID vai e-pasts",
+            "contactRequired": "Ievadi savu Discord lietotājvārdu, lietotāja ID vai e-pastu.",
+            "set": "Iestatīt atgādinājumu",
+            "setting": "Iestata atgādinājumu…"
+        },
+        "banner": {
+            "title": "Atbalsti Monochrome",
+            "text": "Patīk mūzika? Monochrome ir bezmaksas, bez reklāmām un pastāv tikai no ziedojumiem.",
+            "later": "Varbūt vēlāk"
+        }
+    }
+}

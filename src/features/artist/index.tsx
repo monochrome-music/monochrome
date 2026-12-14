@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'wouter';
 import { getArtist } from '@/engine/api/catalog';
 import { filterTracks } from '@/engine/storage/content-blocking';
@@ -30,9 +31,10 @@ function ArtistView({ page }: { page: ArtistData }) {
 }
 
 export default function ArtistPage() {
+    const { t } = useTranslation();
     const { id = '' } = useParams<{ id: string }>();
     const { data, error, reload } = useQuery(`artist:${id}`, (signal) => getArtist(id, { signal }));
     if (data) return <ArtistView key={id} page={data} />;
-    if (error) return <LoadError error={error} what="Artist" onRetry={reload} />;
+    if (error) return <LoadError error={error} what={t('common.nouns.artist')} onRetry={reload} />;
     return <PageSkeleton round />;
 }

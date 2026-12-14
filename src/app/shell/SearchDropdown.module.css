@@ -1,8 +1,7 @@
 .dropdown {
     position: absolute;
     top: 100%;
-    right: 0;
-    left: 0;
+    inset-inline: 0;
     z-index: var(--z-panel);
     max-height: min(60vh, calc(var(--size-lg) * 8));
     margin-top: -1px;

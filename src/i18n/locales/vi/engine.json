@@ -1,0 +1,175 @@
+{
+    "format": {
+        "minutes": "{{minutes}} phút",
+        "hoursMinutes": "{{hours}} giờ {{minutes}} phút",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "Không rõ tên bài",
+        "artist": "Không rõ nghệ sĩ",
+        "album": "Không rõ album"
+    },
+    "errors": {
+        "contentBlocked": "Nội dung này không khả dụng.",
+        "trackUnavailable": "Bài hát này không khả dụng"
+    },
+    "playback": {
+        "unavailable": "Hiện không có nguồn nào phát được “{{title}}”.",
+        "unavailableUntitled": "Hiện không có nguồn nào phát được bài hát này.",
+        "turnstile": "Kiểm tra nhanh trước khi phát"
+    },
+    "party": {
+        "playbackNotReady": "Trình phát chưa sẵn sàng cho phòng nghe chung.",
+        "guest": "Khách",
+        "member": "Thành viên",
+        "defaultName": "Phòng của {{owner}}",
+        "defaultNameAnonymous": "Phòng nghe chung",
+        "errors": {
+            "timeout": "Yêu cầu tới phòng nghe chung đã hết thời gian chờ.",
+            "notOpen": "Kết nối tới phòng nghe chung chưa được mở.",
+            "connect": "Không thể kết nối tới máy chủ phòng nghe chung.",
+            "closed": "Kết nối tới phòng nghe chung đã đóng.",
+            "failed": "Yêu cầu tới phòng nghe chung thất bại.",
+            "unexpected": "Phản hồi từ phòng không hợp lệ."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "Cửa sổ bật lên đã bị chặn! Vui lòng cho phép cửa sổ bật lên."
+    },
+    "donations": {
+        "reminderDiscord": "Đã đặt lời nhắc. Chúng mình đã gửi tin nhắn riêng cho {{name}}, bạn có thể bấm nút Unsubscribe trong đó để hủy bất cứ lúc nào.",
+        "reminderEmail": "Đã đặt lời nhắc cho {{name}}. Mỗi email đều có liên kết hủy đăng ký.",
+        "error": "Đã xảy ra lỗi. Hãy thử lại.",
+        "status": {
+            "received": "Đã nhận khoản ủng hộ",
+            "receivedAmount": "Đã nhận {{amount}}",
+            "thanks": "Cảm ơn bạn đã ủng hộ Monochrome.",
+            "expired": "Thanh toán đã hết hạn",
+            "expiredDetail": "Không nhận được gì trước thời hạn.",
+            "failed": "Thanh toán thất bại",
+            "refunded": "Đã hoàn tiền",
+            "retry": "Hãy tạo khoản ủng hộ mới để thử lại.",
+            "detected": "Đã phát hiện thanh toán",
+            "detectedAmount": "Đã phát hiện {{amount}}",
+            "confirming": "Đang chờ mạng xác nhận. Bạn có thể đóng trang này và quay lại kiểm tra bất cứ lúc nào.",
+            "waiting": "Đang chờ thanh toán của bạn",
+            "waitingDetail": "Trang này sẽ tự cập nhật khi giao dịch xuất hiện trên mạng."
+        },
+        "label": {
+            "received": "Đã nhận",
+            "failed": "Thất bại",
+            "refunded": "Đã hoàn",
+            "expired": "Hết hạn",
+            "confirming": "Đang xác nhận",
+            "waiting": "Đang chờ"
+        },
+        "goal": {
+            "target": "đã quyên góp, mục tiêu {{goal}}",
+            "targetWithCount_other": "đã quyên góp, mục tiêu {{goal}} · {{count}} lượt ủng hộ"
+        }
+    },
+    "account": {
+        "defaultName": "Người dùng",
+        "validation": {
+            "credentials": "Vui lòng nhập cả email và mật khẩu.",
+            "resetEmail": "Vui lòng nhập địa chỉ email để đặt lại mật khẩu.",
+            "passwordLength_other": "Mật khẩu phải có ít nhất {{count}} ký tự.",
+            "passwordMismatch": "Mật khẩu không khớp."
+        },
+        "errors": {
+            "verification": "Xác minh thất bại",
+            "resetEmail": "Không thể gửi email đặt lại mật khẩu",
+            "resetPassword": "Không thể đặt lại mật khẩu",
+            "server": "Lỗi máy chủ xác thực: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "Nguồn",
+        "auto": "Tự động",
+        "format": "Định dạng",
+        "bitDepth": "Độ sâu bit",
+        "sampleRate": "Tần số lấy mẫu",
+        "bitrate": "Tốc độ bit",
+        "channels": "Kênh",
+        "lossless": "{{format}} (lossless)",
+        "lossy": "{{format}} (nén có tổn hao)",
+        "bits": "{{value}}-bit",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelCount_other": "{{count}} kênh"
+    },
+    "speakers": {
+        "frontLeft": "Trước T",
+        "frontRight": "Trước P",
+        "center": "Giữa",
+        "sub": "Sub",
+        "surroundLeft": "Vòm T",
+        "surroundRight": "Vòm P",
+        "backLeft": "Sau T",
+        "backRight": "Sau P"
+    },
+    "releases": {
+        "downloadApk": "Tải APK",
+        "downloadIpa": "Tải IPA",
+        "installer": "Trình cài đặt (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "Điểm ảnh LCD",
+        "particles": "Hạt"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "Tải xuống bị treo trên mọi nguồn hiện có. Hãy thử lại sau.",
+            "conversion": "Chuyển đổi thất bại: {{message}}",
+            "notFound": "Không tìm thấy bài hát này trên nhà cung cấp",
+            "forbidden": "Không thể tải xuống bài hát này",
+            "rateLimited": "Quá nhiều yêu cầu. Vui lòng đợi một lát rồi thử lại.",
+            "noStream": "Không có luồng âm thanh nào cho bài hát này",
+            "generic": "Tải xuống thất bại. Vui lòng thử lại."
+        },
+        "phase": {
+            "resolving": "Đang tìm nguồn",
+            "downloading": "Đang tải xuống",
+            "converting": "Đang chuyển đổi",
+            "tagging": "Đang thêm metadata"
+        },
+        "progress": {
+            "queued": "Đang chờ",
+            "cancelled": "Đã hủy",
+            "starting": "Đang bắt đầu",
+            "done": "Xong",
+            "tracks_other": "{{current}}/{{count}} bài hát",
+            "releases_other": "{{current}}/{{count}} bản phát hành"
+        },
+        "failedMore_other": "{{titles}} và {{count}} bài khác"
+    },
+    "import": {
+        "unknownItem": "Mục không rõ",
+        "unknownTrack": "Bài hát không rõ",
+        "importingTrack": "Đang nhập bài hát…",
+        "importingAlbum": "Đang nhập album…",
+        "importingArtist": "Đang nhập nghệ sĩ…"
+    },
+    "library": {
+        "folderNotFound": "Không tìm thấy thư mục",
+        "playlistNotFound": "Không tìm thấy danh sách phát"
+    },
+    "offline": {
+        "failed": "Tải xuống ngoại tuyến thất bại"
+    },
+    "lyrics": {
+        "offset": "{{value}}s"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Tắt Discord RPC",
+            "enableDiscord": "Bật Discord RPC",
+            "quit": "Thoát"
+        }
+    }
+}

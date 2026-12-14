@@ -1,0 +1,192 @@
+{
+    "moreOptions": "Citas iespējas: {{name}}",
+    "similarArtists": "Līdzīgi izpildītāji",
+    "dmca": {
+        "title": "Nav pieejams",
+        "description": "Šis saturs nav pieejams DMCA paziņojuma dēļ."
+    },
+    "mix": {
+        "title": "Mikss nav pieejams",
+        "description": "Pašreizējā katalogā miksi nav pieejami."
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "Dziesma",
+        "playTrack": "Atskaņot dziesmu",
+        "moreFromAlbum": "Vēl no albuma",
+        "similar": "Līdzīgas dziesmas"
+    },
+    "trackInfo": {
+        "unreleased": "Neizdota dziesma",
+        "notes": "Piezīmes",
+        "sourceUrl": "Avota URL",
+        "lossless": "Bezzudumu",
+        "yes": "Jā",
+        "fields": {
+            "artist": "Izpildītājs",
+            "era": "Ēra",
+            "timeline": "Laika posms",
+            "category": "Kategorija",
+            "trackNumber": "Dziesmas numurs",
+            "duration": "Ilgums",
+            "quality": "Kvalitāte",
+            "availableLength": "Pieejamais garums",
+            "album": "Albums",
+            "releaseDate": "Izdošanas datums",
+            "discNumber": "Diska numurs",
+            "version": "Versija",
+            "explicit": "Nepiedienīgs saturs",
+            "isrc": "ISRC",
+            "label": "Izdevniecība",
+            "copyright": "Autortiesības",
+            "trackId": "Dziesmas ID",
+            "albumId": "Albuma ID"
+        }
+    },
+    "album": {
+        "play": "Atskaņot albumu",
+        "moreFrom": "Vēl albumi: {{name}}",
+        "epsFrom": "EP un singli: {{name}}",
+        "similar": "Līdzīgi albumi",
+        "disc": "{{number}}. disks",
+        "discLabel": "{{title}}, {{number}}. disks"
+    },
+    "artist": {
+        "radio": "Radio",
+        "downloadDiscography": "Lejupielādēt diskogrāfiju",
+        "noReleasesToDownload": "Nav izdevumu, ko lejupielādēt",
+        "readMore": "Lasīt vairāk",
+        "biography": "Izpildītāja biogrāfija",
+        "inLibrary_zero": "Tavā bibliotēkā ({{count}})",
+        "inLibrary_one": "Tavā bibliotēkā ({{count}})",
+        "inLibrary_other": "Tavā bibliotēkā ({{count}})",
+        "hide": "Paslēpt",
+        "show": "Rādīt",
+        "yourTracks": "Tavas dziesmas: {{name}}",
+        "popular": "Populārākās dziesmas",
+        "popularBy": "Populārākās dziesmas: {{name}}",
+        "noReleases": "Nav atrasts neviens izdevums",
+        "epsAndSingles": "EP un singli",
+        "compilations": "Kompilācijas",
+        "unreleased": {
+            "loading": "Ielādē…",
+            "failed": "Neizdevās ielādēt",
+            "none": "Nav neizdotu projektu",
+            "load": "Ielādēt neizdotos projektus"
+        },
+        "socials": {
+            "label": "{{name}} saites",
+            "website": "Tīmekļa vietne",
+            "websites": "Tīmekļa vietnes",
+            "moreLinks": "Vairāk saišu",
+            "moreLinksCount_zero": "Vairāk saišu ({{count}})",
+            "moreLinksCount_one": "Vairāk saišu ({{count}})",
+            "moreLinksCount_other": "Vairāk saišu ({{count}})",
+            "groupLinks_zero": "{{name}} ({{count}} saites)",
+            "groupLinks_one": "{{name}} ({{count}} saite)",
+            "groupLinks_other": "{{name}} ({{count}} saites)"
+        }
+    },
+    "podcasts": {
+        "browse": "Pārlūkot aplādes",
+        "search": "Meklēt aplādes",
+        "resultsFor": "Rezultāti vaicājumam „{{query}}”",
+        "trending": "Pašlaik populāras",
+        "searchFailed": "Neizdevās meklēt aplādes",
+        "trendingFailed": "Neizdevās ielādēt populārās aplādes",
+        "noResults": "Aplādes netika atrastas.",
+        "noTrending": "Populāras aplādes netika atrastas.",
+        "unknown": "Nezināma aplāde",
+        "episodes": "Epizodes",
+        "episodeCount_zero": "{{count}} epizodes",
+        "episodeCount_one": "{{count}} epizode",
+        "episodeCount_other": "{{count}} epizodes",
+        "episodesFailed": "Neizdevās ielādēt epizodes",
+        "noEpisodes": "Vēl nav epizožu.",
+        "playLatest": "Atskaņot jaunāko"
+    },
+    "unreleased": {
+        "title": "Neizdotā mūzika",
+        "song": "Neizdota dziesma",
+        "artist": "Neizdotās mūzikas izpildītājs",
+        "project": "Neizdots projekts",
+        "projectNoun": "Projekts",
+        "projects": "Projekti",
+        "byArtist": "Izpildītājs: <link>{{name}}</link>",
+        "fromProject": "No projekta <link>{{name}}</link>",
+        "backTo": "Atpakaļ uz: {{name}}",
+        "available_zero": "Pieejamas {{count}}",
+        "available_one": "Pieejama {{count}}",
+        "available_other": "Pieejamas {{count}}",
+        "playProject": "Atskaņot projektu",
+        "projectTracks": "{{name}}: dziesmas",
+        "noTracks": "Šajā projektā nav dziesmu.",
+        "moreFrom": "Vēl neizdotā mūzika: {{name}}",
+        "noArtistMatches": "Meklēšanai neatbilst neviens izpildītājs.",
+        "noData": "Dati par neizdoto mūziku nav pieejami.",
+        "credit": "Neizdotās dziesmas un informāciju nodrošina <link>ArtistGrid</link>. Apsver iespēju viņus atbalstīt ar ziedojumu.",
+        "searchArtists": "Meklēt izpildītājus",
+        "loadFailed": "Neizdevās ielādēt neizdoto mūziku",
+        "searchResults_zero": "Meklēšanas rezultāti ({{count}} dziesmas)",
+        "searchResults_one": "Meklēšanas rezultāti ({{count}} dziesma)",
+        "searchResults_other": "Meklēšanas rezultāti ({{count}} dziesmas)",
+        "searchResultsLabel": "Meklēšanas rezultāti",
+        "noSongs": "Dziesmas netika atrastas.",
+        "projectCount_zero": "{{count}} neizdoti projekti",
+        "projectCount_one": "{{count}} neizdots projekts",
+        "projectCount_other": "{{count}} neizdoti projekti",
+        "shufflePlay": "Atskaņot jauktā secībā",
+        "searchSongs": "Meklēt visās neizdotajās dziesmās"
+    },
+    "home": {
+        "welcome": {
+            "title": "Laipni lūdzam Monochrome",
+            "description": "Klausīšanās vēsture vēl ir tukša. Lai sāktu, sameklē savas mīļākās dziesmas!"
+        },
+        "tabs": {
+            "label": "Sākuma sadaļas",
+            "explore": "Karstākais",
+            "editorsPicks": "Redaktoru izvēle"
+        },
+        "noEditorsPicks": "Redaktoru izvēle nav pieejama.",
+        "jumpBackIn": {
+            "title": "Turpini klausīties",
+            "empty": "Vēl nav nesenu vienumu…",
+            "clearConfirm": "Notīrīt neseno aktivitāti?",
+            "clear": "Notīrīt",
+            "clearLabel": "Notīrīt neseno aktivitāti"
+        },
+        "refresh": "Atsvaidzināt",
+        "recommendedSongs": "Ieteiktās dziesmas",
+        "noSongs": "Dziesmu ieteikumi netika atrasti.",
+        "infiniteRadio": "Bezgalīgais radio",
+        "recommendedAlbums": "Ieteiktie albumi",
+        "albumsEmpty": "Pastāsti mums vairāk par savu gaumi, lai varam ieteikt albumus!",
+        "albumsFailed": "Neizdevās ielādēt albumu ieteikumus.",
+        "recommendedArtists": "Ieteiktie izpildītāji",
+        "artistsEmpty": "Klausies vairāk mūzikas, lai saņemtu izpildītāju ieteikumus.",
+        "artistsFailed": "Neizdevās ielādēt izpildītāju ieteikumus.",
+        "explore": {
+            "newAndNoteworthy": "Ievērības cienīgi jaunumi",
+            "trendingTracks": "Populāras dziesmas",
+            "trendingAlbums": "Populāri albumi",
+            "genres": "Žanri",
+            "genreEmpty": "Šim žanram nav pieejama satura.",
+            "empty": "Nav pieejama satura."
+        }
+    },
+    "search": {
+        "documentTitle": "Meklēšana: {{query}}",
+        "title": "Meklēšanas rezultāti: „{{query}}”",
+        "tabsLabel": "Meklēšanas rezultātu veidi",
+        "podcasts": "Aplādes",
+        "failed": "Meklēšana neizdevās",
+        "tracksMatching": "Dziesmas, kas atbilst „{{query}}”",
+        "empty": {
+            "tracks": "Dziesmas netika atrastas.",
+            "albums": "Albumi netika atrasti.",
+            "artists": "Izpildītāji netika atrasti.",
+            "podcasts": "Aplādes netika atrastas."
+        }
+    }
+}

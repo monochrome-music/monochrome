@@ -1,0 +1,181 @@
+{
+    "menu": {
+        "label": "帳號",
+        "labelWithName": "帳號：{{name}}",
+        "signedIn": "已登入",
+        "myProfile": "我的個人檔案",
+        "connectWith": "使用以下方式連結",
+        "unavailable": "無法使用",
+        "email": "電子郵件"
+    },
+    "signIn": {
+        "failed": "登入失敗",
+        "description": "建立帳號，即可在不同裝置間同步你的音樂庫、播放清單和播放紀錄。",
+        "continueWith": "使用 {{provider}} 繼續",
+        "providerUnavailable": "{{provider}}（無法使用）",
+        "continueWithEmail": "使用電子郵件繼續",
+        "privacy": "我們只會儲存你的音樂資料和一組隨機 ID。使用第三方登入時，對方絕不會將你的密碼提供給我們。"
+    },
+    "details": {
+        "label": "你的帳號",
+        "loading": "正在載入帳號",
+        "noProfile": "尚未建立公開個人檔案",
+        "syncInfo": "登入期間，你的音樂庫會在各裝置間同步。",
+        "syncError": "同步發生問題：{{error}}",
+        "profileFailed": "無法載入你的個人檔案。",
+        "viewProfile": "查看個人檔案",
+        "dangerZone": "危險區域",
+        "dangerDescription": "從雲端移除已同步的音樂庫、播放清單、資料夾和播放紀錄。此裝置上的資料會保留。",
+        "deleteCloud": "刪除雲端資料",
+        "deleteConfirm": {
+            "title": "要刪除雲端資料嗎？",
+            "description": "確定要從雲端刪除你的「所有」資料嗎？此操作無法復原。",
+            "confirm": "全部刪除"
+        },
+        "deleted": "已刪除雲端資料",
+        "deleteFailed": "無法刪除雲端資料"
+    },
+    "email": {
+        "email": "電子郵件",
+        "emailPlaceholder": "you@example.com",
+        "password": "密碼",
+        "missingCredentials": "請輸入電子郵件和密碼。",
+        "forgot": "忘記密碼？",
+        "resetEmailMissing": "請輸入你的電子郵件地址以重設密碼。",
+        "resetSent": "已將密碼重設郵件寄至 {{email}}",
+        "resetFailed": "無法寄送重設郵件：{{error}}",
+        "signIn": {
+            "title": "使用電子郵件登入",
+            "prompt": "還沒有帳號？",
+            "other": "立即註冊"
+        },
+        "signUp": {
+            "title": "建立帳號",
+            "submit": "建立帳號",
+            "prompt": "已經有帳號了？"
+        },
+        "verify": {
+            "title": "請查看你的電子郵件",
+            "description": "只需一次，確認這個地址屬於你。",
+            "lead": "請輸入寄至 <strong>{{email}}</strong> 的 6 位數驗證碼。",
+            "code": "驗證碼",
+            "codeRequired": "請輸入 6 位數驗證碼。",
+            "submit": "驗證",
+            "resend": "傳送新的驗證碼",
+            "resendIn_other": "傳送新的驗證碼（{{count}} 秒）"
+        }
+    },
+    "resetPassword": {
+        "title": "重設密碼",
+        "invalidLink": "密碼重設連結無效或遺失。",
+        "success": "密碼已重設成功，正在開啟登入畫面…",
+        "newPassword": "新密碼",
+        "confirmPassword": "確認新密碼",
+        "submit": "重設密碼",
+        "tooShort_other": "密碼至少須包含 {{count}} 個字元。",
+        "mismatch": "兩次輸入的密碼不一致。"
+    },
+    "profile": {
+        "noun": "個人檔案",
+        "user": "使用者",
+        "notFound": "找不到名為 @{{name}} 的使用者。",
+        "loading": "正在載入個人檔案",
+        "edit": "編輯個人檔案",
+        "create": "建立個人檔案",
+        "saved": "已儲存個人檔案",
+        "saveFailed": "無法儲存個人檔案",
+        "song": "歌曲",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "沒有結果",
+        "searchResults": "搜尋結果",
+        "publicPlaylists": "公開播放清單",
+        "noPublicPlaylists": "沒有公開播放清單",
+        "fields": {
+            "about": "關於",
+            "displayName": "顯示名稱",
+            "avatarUrl": "大頭貼網址",
+            "bannerUrl": "橫幅網址",
+            "website": "網站",
+            "lastfmUsername": "Last.fm 使用者名稱",
+            "showPlaylists": "在個人檔案中顯示我的播放清單",
+            "showLastfm": "在個人檔案中顯示我的 Last.fm 連結"
+        },
+        "username": {
+            "label": "使用者名稱",
+            "empty": "使用者名稱不得為空白",
+            "invalid": "只能使用字母、數字、句點、連字號或底線",
+            "taken": "此使用者名稱已被使用",
+            "checking": "正在檢查是否可用…",
+            "available": "此使用者名稱可以使用",
+            "checkFailed": "無法檢查是否可用"
+        },
+        "favorites": {
+            "title": "心目中最愛的專輯",
+            "limit_other": "最多 {{count}} 張專輯",
+            "remove": "移除「{{title}}」",
+            "whyPlaceholder": "為什麼最愛這張專輯？",
+            "whyLabel": "最愛「{{title}}」的原因",
+            "maxReached": "已達上限",
+            "search": "搜尋要新增的專輯"
+        },
+        "status": {
+            "listeningTo": "正在聆聽",
+            "listeningToText": "正在聆聽：{{text}}",
+            "hint": "選擇一首歌曲或一張專輯，顯示在你的個人檔案上",
+            "clear": "清除狀態",
+            "search": "搜尋歌曲或專輯"
+        },
+        "lastfm": {
+            "recent": "最近的 Scrobble 紀錄",
+            "poweredBy": "由 Last.fm 提供",
+            "topArtists": "熱門藝人",
+            "topAlbums": "熱門專輯",
+            "topTracks": "熱門歌曲",
+            "nowPlaying": "正在 Scrobble",
+            "playedAt": "{{date}} {{time}}",
+            "plays_other": "{{formatted}} 次播放",
+            "lookupFailed": "查詢失敗",
+            "trackNotFound": "找不到歌曲",
+            "artistNotFound": "音樂庫中找不到該藝人",
+            "albumNotFound": "音樂庫中找不到該專輯"
+        }
+    },
+    "donate": {
+        "title": "贊助",
+        "lede": "Monochrome 沒有廣告，也不收訂閱費。贊助款項用於支付伺服器費用。",
+        "goal": "贊助目標",
+        "progress": "贊助目標進度",
+        "raisedOf": "已募得（目標 {{goal}}）",
+        "count_other": "{{count}} 筆贊助",
+        "none": "目前還沒有贊助",
+        "thanks": "感謝 <b>{{names}}</b>",
+        "thanksMore_other": "感謝 <b>{{names}}</b> 及另外 {{count}} 位",
+        "history": "你的贊助紀錄",
+        "linkCopied": "已複製連結",
+        "copyFailed": "複製失敗",
+        "otherWays": {
+            "title": "其他支持方式",
+            "star": "在 GitHub 上給我們星星",
+            "discord": "加入 Discord",
+            "share": "分享 Monochrome"
+        },
+        "methods": {
+            "crypto": "加密貨幣",
+            "card": "禮物卡"
+        },
+        "reminder": {
+            "title": "每月提醒",
+            "detail": "每月一則訊息，隨時可取消訂閱。",
+            "method": "提醒的付款方式",
+            "contact": "Discord 使用者名稱、使用者 ID 或電子郵件",
+            "contactRequired": "請輸入你的 Discord 使用者名稱、使用者 ID 或電子郵件。",
+            "set": "設定提醒",
+            "setting": "正在設定提醒…"
+        },
+        "banner": {
+            "title": "支持 Monochrome",
+            "text": "喜歡這裡的音樂嗎？Monochrome 完全免費、沒有廣告，全靠贊助營運。",
+            "later": "稍後再說"
+        }
+    }
+}

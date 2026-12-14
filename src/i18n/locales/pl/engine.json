@@ -1,0 +1,193 @@
+{
+    "format": {
+        "minutes": "{{minutes}} min",
+        "hoursMinutes": "{{hours}} godz. {{minutes}} min",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "Nieznany tytuł",
+        "artist": "Nieznany wykonawca",
+        "album": "Nieznany album"
+    },
+    "errors": {
+        "contentBlocked": "Ta zawartość jest niedostępna.",
+        "trackUnavailable": "Ten utwór jest niedostępny"
+    },
+    "playback": {
+        "unavailable": "Utwór „{{title}}” nie jest teraz dostępny w żadnym źródle.",
+        "unavailableUntitled": "Ten utwór nie jest teraz dostępny w żadnym źródle.",
+        "turnstile": "Szybka weryfikacja przed odtwarzaniem"
+    },
+    "party": {
+        "playbackNotReady": "Odtwarzanie nie jest gotowe do wspólnego słuchania.",
+        "guest": "Gość",
+        "member": "Uczestnik",
+        "defaultName": "Sesja użytkownika {{owner}}",
+        "defaultNameAnonymous": "Wspólne słuchanie",
+        "errors": {
+            "timeout": "Przekroczono limit czasu żądania sesji wspólnego słuchania.",
+            "notOpen": "Połączenie z sesją wspólnego słuchania nie jest otwarte.",
+            "connect": "Nie udało się połączyć z serwerem wspólnego słuchania.",
+            "closed": "Połączenie z sesją wspólnego słuchania zostało zamknięte.",
+            "failed": "Żądanie sesji wspólnego słuchania nie powiodło się.",
+            "unexpected": "Nieoczekiwana odpowiedź serwera sesji."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "Zablokowano wyskakujące okienko! Zezwól na wyskakujące okienka."
+    },
+    "donations": {
+        "reminderDiscord": "Ustawiono przypomnienie. Wysłaliśmy wiadomość prywatną do {{name}} – przycisk „Unsubscribe” w niej pozwala w każdej chwili zrezygnować.",
+        "reminderEmail": "Ustawiono przypomnienie dla {{name}}. Każdy e-mail zawiera link do rezygnacji z subskrypcji.",
+        "error": "Coś poszło nie tak. Spróbuj ponownie.",
+        "status": {
+            "received": "Otrzymano darowiznę",
+            "receivedAmount": "Otrzymano {{amount}}",
+            "thanks": "Dziękujemy za wspieranie Monochrome.",
+            "expired": "Płatność wygasła",
+            "expiredDetail": "Nic nie wpłynęło przed upływem terminu.",
+            "failed": "Płatność nie powiodła się",
+            "refunded": "Zwrócono płatność",
+            "retry": "Rozpocznij nową darowiznę, aby spróbować ponownie.",
+            "detected": "Wykryto płatność",
+            "detectedAmount": "Wykryto {{amount}}",
+            "confirming": "Oczekiwanie na potwierdzenia w sieci. Możesz zamknąć tę stronę i wrócić w dowolnym momencie.",
+            "waiting": "Oczekiwanie na płatność",
+            "waitingDetail": "Ta strona zaktualizuje się sama, gdy płatność pojawi się w sieci."
+        },
+        "label": {
+            "received": "Otrzymano",
+            "failed": "Nieudana",
+            "refunded": "Zwrócona",
+            "expired": "Wygasła",
+            "confirming": "Potwierdzanie",
+            "waiting": "Oczekuje"
+        },
+        "goal": {
+            "target": "zebrano z celu {{goal}}",
+            "targetWithCount_one": "zebrano z celu {{goal}} · {{count}} darowizna",
+            "targetWithCount_few": "zebrano z celu {{goal}} · {{count}} darowizny",
+            "targetWithCount_many": "zebrano z celu {{goal}} · {{count}} darowizn",
+            "targetWithCount_other": "zebrano z celu {{goal}} · {{count}} darowizny"
+        }
+    },
+    "account": {
+        "defaultName": "Użytkownik",
+        "validation": {
+            "credentials": "Podaj adres e-mail i hasło.",
+            "resetEmail": "Podaj adres e-mail, aby zresetować hasło.",
+            "passwordLength_one": "Hasło musi mieć co najmniej {{count}} znak.",
+            "passwordLength_few": "Hasło musi mieć co najmniej {{count}} znaki.",
+            "passwordLength_many": "Hasło musi mieć co najmniej {{count}} znaków.",
+            "passwordLength_other": "Hasło musi mieć co najmniej {{count}} znaku.",
+            "passwordMismatch": "Hasła nie są zgodne."
+        },
+        "errors": {
+            "verification": "Weryfikacja nie powiodła się",
+            "resetEmail": "Nie udało się wysłać e-maila resetującego",
+            "resetPassword": "Nie udało się zresetować hasła",
+            "server": "Błąd serwera uwierzytelniania: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "Źródło",
+        "auto": "Auto",
+        "format": "Format",
+        "bitDepth": "Głębia bitowa",
+        "sampleRate": "Częst. próbkowania",
+        "bitrate": "Bitrate",
+        "channels": "Kanały",
+        "lossless": "{{format}} (bezstratny)",
+        "lossy": "{{format}} (stratny)",
+        "bits": "{{value}} bit",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelCount_one": "{{count}} kan.",
+        "channelCount_few": "{{count}} kan.",
+        "channelCount_many": "{{count}} kan.",
+        "channelCount_other": "{{count}} kan."
+    },
+    "speakers": {
+        "frontLeft": "Przód L",
+        "frontRight": "Przód P",
+        "center": "Środek",
+        "sub": "Sub",
+        "surroundLeft": "Surr. L",
+        "surroundRight": "Surr. P",
+        "backLeft": "Tył L",
+        "backRight": "Tył P"
+    },
+    "releases": {
+        "downloadApk": "Pobierz APK",
+        "downloadIpa": "Pobierz IPA",
+        "installer": "Instalator (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "Piksele LCD",
+        "particles": "Cząsteczki"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "Pobieranie utknęło we wszystkich dostępnych źródłach. Spróbuj ponownie później.",
+            "conversion": "Konwersja nie powiodła się: {{message}}",
+            "notFound": "Nie znaleziono tego utworu u dostawcy",
+            "forbidden": "Tego utworu nie można pobrać",
+            "rateLimited": "Zbyt wiele żądań. Odczekaj chwilę i spróbuj ponownie.",
+            "noStream": "Brak dostępnego strumienia audio dla tego utworu",
+            "generic": "Pobieranie nie powiodło się. Spróbuj ponownie."
+        },
+        "phase": {
+            "resolving": "Wyszukiwanie",
+            "downloading": "Pobieranie",
+            "converting": "Konwertowanie",
+            "tagging": "Dodawanie metadanych"
+        },
+        "progress": {
+            "queued": "W kolejce",
+            "cancelled": "Anulowano",
+            "starting": "Rozpoczynanie",
+            "done": "Gotowe",
+            "tracks_one": "{{current}}/{{count}} utworu",
+            "tracks_few": "{{current}}/{{count}} utworów",
+            "tracks_many": "{{current}}/{{count}} utworów",
+            "tracks_other": "{{current}}/{{count}} utworu",
+            "releases_one": "{{current}}/{{count}} wydania",
+            "releases_few": "{{current}}/{{count}} wydań",
+            "releases_many": "{{current}}/{{count}} wydań",
+            "releases_other": "{{current}}/{{count}} wydania"
+        },
+        "failedMore_one": "{{titles}} i {{count}} inny",
+        "failedMore_few": "{{titles}} i {{count}} inne",
+        "failedMore_many": "{{titles}} i {{count}} innych",
+        "failedMore_other": "{{titles}} i {{count}} innego"
+    },
+    "import": {
+        "unknownItem": "Nieznany element",
+        "unknownTrack": "Nieznany utwór",
+        "importingTrack": "Importowanie utworu…",
+        "importingAlbum": "Importowanie albumu…",
+        "importingArtist": "Importowanie wykonawcy…"
+    },
+    "library": {
+        "folderNotFound": "Nie znaleziono folderu",
+        "playlistNotFound": "Nie znaleziono playlisty"
+    },
+    "offline": {
+        "failed": "Pobieranie offline nie powiodło się"
+    },
+    "lyrics": {
+        "offset": "{{value}} s"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Wyłącz Discord RPC",
+            "enableDiscord": "Włącz Discord RPC",
+            "quit": "Zakończ"
+        }
+    }
+}

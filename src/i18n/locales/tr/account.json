@@ -1,0 +1,187 @@
+{
+    "menu": {
+        "label": "Hesap",
+        "labelWithName": "Hesap: {{name}}",
+        "signedIn": "Giriş yapıldı",
+        "myProfile": "Profilim",
+        "connectWith": "Giriş seçenekleri",
+        "unavailable": "Kullanılamıyor",
+        "email": "E-posta"
+    },
+    "signIn": {
+        "failed": "Giriş başarısız oldu",
+        "description": "Kitaplığını, çalma listelerini ve geçmişini cihazlar arasında senkronize etmek için bir hesap oluştur.",
+        "continueWith": "{{provider}} ile devam et",
+        "providerUnavailable": "{{provider}} (kullanılamıyor)",
+        "continueWithEmail": "E-posta ile devam et",
+        "privacy": "Yalnızca müzik verilerini ve rastgele oluşturulmuş bir kimliği saklarız. Bir giriş sağlayıcısı kullandığında şifren asla bizimle paylaşılmaz."
+    },
+    "details": {
+        "label": "Hesabın",
+        "loading": "Hesap yükleniyor",
+        "noProfile": "Henüz herkese açık profil yok",
+        "syncInfo": "Giriş yaptığın sürece kitaplığın cihazlar arasında senkronize edilir.",
+        "syncError": "Senkronizasyon sorunu: {{error}}",
+        "profileFailed": "Profilin yüklenemedi.",
+        "viewProfile": "Profili görüntüle",
+        "dangerZone": "Tehlikeli bölge",
+        "dangerDescription": "Senkronize edilmiş kitaplığını, çalma listelerini, klasörlerini ve geçmişini buluttan kaldır. Bu cihazdaki veriler korunur.",
+        "deleteCloud": "Bulut verilerini sil",
+        "deleteConfirm": {
+            "title": "Bulut verileri silinsin mi?",
+            "description": "Buluttaki TÜM verilerini silmek istediğinden emin misin? Bu işlem geri alınamaz.",
+            "confirm": "Her şeyi sil"
+        },
+        "deleted": "Bulut verileri silindi",
+        "deleteFailed": "Bulut verileri silinemedi"
+    },
+    "email": {
+        "email": "E-posta",
+        "emailPlaceholder": "sen@ornek.com",
+        "password": "Şifre",
+        "missingCredentials": "Lütfen e-posta adresini ve şifreni gir.",
+        "forgot": "Unuttun mu?",
+        "resetEmailMissing": "Şifreni sıfırlamak için lütfen e-posta adresini gir.",
+        "resetSent": "Şifre sıfırlama e-postası gönderildi: {{email}}",
+        "resetFailed": "Sıfırlama e-postası gönderilemedi: {{error}}",
+        "signIn": {
+            "title": "E-posta ile giriş yap",
+            "prompt": "Hesabın yok mu?",
+            "other": "Hesap oluştur"
+        },
+        "signUp": {
+            "title": "Hesap oluştur",
+            "submit": "Hesap oluştur",
+            "prompt": "Hesabın var mı?"
+        },
+        "verify": {
+            "title": "E-postanı kontrol et",
+            "description": "Bu adresin sana ait olduğunu doğrulamak için tek seferlik bir adım.",
+            "lead": "<strong>{{email}}</strong> adresine gönderilen 6 haneli kodu gir.",
+            "code": "Kod",
+            "codeRequired": "6 haneli kodu gir.",
+            "submit": "Doğrula",
+            "resend": "Yeni kod gönder",
+            "resendIn_one": "Yeni kod gönder ({{count}} sn)",
+            "resendIn_other": "Yeni kod gönder ({{count}} sn)"
+        }
+    },
+    "resetPassword": {
+        "title": "Şifreni sıfırla",
+        "invalidLink": "Şifre sıfırlama bağlantısı geçersiz veya eksik.",
+        "success": "Şifre başarıyla sıfırlandı. Giriş açılıyor…",
+        "newPassword": "Yeni şifre",
+        "confirmPassword": "Yeni şifreyi onayla",
+        "submit": "Şifreyi sıfırla",
+        "tooShort_one": "Şifre en az {{count}} karakter olmalı.",
+        "tooShort_other": "Şifre en az {{count}} karakter olmalı.",
+        "mismatch": "Şifreler eşleşmiyor."
+    },
+    "profile": {
+        "noun": "Profil",
+        "user": "Kullanıcı",
+        "notFound": "@{{name}} adını kullanan kimse yok.",
+        "loading": "Profil yükleniyor",
+        "edit": "Profili düzenle",
+        "create": "Profil oluştur",
+        "saved": "Profil kaydedildi",
+        "saveFailed": "Profil kaydedilemedi",
+        "song": "Şarkı",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "Sonuç yok",
+        "searchResults": "Arama sonuçları",
+        "publicPlaylists": "Herkese açık çalma listeleri",
+        "noPublicPlaylists": "Herkese açık çalma listesi yok",
+        "fields": {
+            "about": "Hakkında",
+            "displayName": "Görünen ad",
+            "avatarUrl": "Avatar URL'si",
+            "bannerUrl": "Banner URL'si",
+            "website": "Web sitesi",
+            "lastfmUsername": "Last.fm kullanıcı adı",
+            "showPlaylists": "Çalma listelerimi profilimde göster",
+            "showLastfm": "Last.fm bağlantımı profilimde göster"
+        },
+        "username": {
+            "label": "Kullanıcı adı",
+            "empty": "Kullanıcı adı boş olamaz",
+            "invalid": "Harf, rakam, nokta, tire veya alt çizgi kullan",
+            "taken": "Bu kullanıcı adı zaten alınmış",
+            "checking": "Uygunluk kontrol ediliyor…",
+            "available": "Kullanıcı adı uygun",
+            "checkFailed": "Uygunluk kontrol edilemedi"
+        },
+        "favorites": {
+            "title": "Tüm zamanların favori albümleri",
+            "limit_one": "En fazla {{count}} albüm",
+            "limit_other": "En fazla {{count}} albüm",
+            "remove": "Kaldır: {{title}}",
+            "whyPlaceholder": "Neden favorin?",
+            "whyLabel": "Neden favori: {{title}}",
+            "maxReached": "Sınıra ulaşıldı",
+            "search": "Eklemek için albüm ara"
+        },
+        "status": {
+            "listeningTo": "Dinliyor",
+            "listeningToText": "Dinliyor: {{text}}",
+            "hint": "Profilinde göstermek için bir şarkı veya albüm seç",
+            "clear": "Durumu temizle",
+            "search": "Şarkı veya albüm ara"
+        },
+        "lastfm": {
+            "recent": "Son scrobble'lar",
+            "poweredBy": "Last.fm desteğiyle",
+            "topArtists": "En çok dinlenen sanatçılar",
+            "topAlbums": "En çok dinlenen albümler",
+            "topTracks": "En çok dinlenen parçalar",
+            "nowPlaying": "Şu anda scrobble ediliyor",
+            "playedAt": "{{date}} {{time}}",
+            "plays_one": "{{formatted}} dinlenme",
+            "plays_other": "{{formatted}} dinlenme",
+            "lookupFailed": "Arama başarısız oldu",
+            "trackNotFound": "Parça bulunamadı",
+            "artistNotFound": "Sanatçı kitaplıkta bulunamadı",
+            "albumNotFound": "Albüm kitaplıkta bulunamadı"
+        }
+    },
+    "donate": {
+        "title": "Bağış yap",
+        "lede": "Monochrome'da reklam veya abonelik yok. Sunucu masrafları bağışlarla karşılanıyor.",
+        "goal": "Bağış hedefi",
+        "progress": "Bağış hedefi ilerlemesi",
+        "raisedOf": "toplandı · hedef: {{goal}}",
+        "count_one": "{{count}} bağış",
+        "count_other": "{{count}} bağış",
+        "none": "Henüz bağış yok",
+        "thanks": "Teşekkürler: <b>{{names}}</b>",
+        "thanksMore_one": "Teşekkürler: <b>{{names}}</b> ve {{count}} kişi daha",
+        "thanksMore_other": "Teşekkürler: <b>{{names}}</b> ve {{count}} kişi daha",
+        "history": "Bağışların",
+        "linkCopied": "Bağlantı kopyalandı",
+        "copyFailed": "Kopyalanamadı",
+        "otherWays": {
+            "title": "Yardım etmenin diğer yolları",
+            "star": "GitHub'da yıldız ver",
+            "discord": "Discord'a katıl",
+            "share": "Monochrome'u paylaş"
+        },
+        "methods": {
+            "crypto": "Kripto",
+            "card": "Hediye kartı"
+        },
+        "reminder": {
+            "title": "Aylık hatırlatıcı",
+            "detail": "Ayda bir mesaj; istediğin zaman abonelikten çık.",
+            "method": "Hatırlatıcı ödeme yöntemi",
+            "contact": "Discord kullanıcı adı, kullanıcı kimliği veya e-posta",
+            "contactRequired": "Discord kullanıcı adını, kullanıcı kimliğini veya e-posta adresini gir.",
+            "set": "Hatırlatıcı ayarla",
+            "setting": "Hatırlatıcı ayarlanıyor…"
+        },
+        "banner": {
+            "title": "Monochrome'u destekle",
+            "text": "Müzikten keyif alıyor musun? Monochrome ücretsizdir, reklam içermez ve tamamen bağışlarla ayakta durur.",
+            "later": "Belki sonra"
+        }
+    }
+}

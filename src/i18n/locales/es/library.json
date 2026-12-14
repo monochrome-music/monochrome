@@ -1,0 +1,152 @@
+{
+    "page": {
+        "sections": "Secciones de la biblioteca",
+        "filter": "Filtrar biblioteca"
+    },
+    "tabs": {
+        "likedTracks": "Canciones que te gustan",
+        "localFiles": "Archivos locales",
+        "downloaded": "Descargadas"
+    },
+    "myPlaylists": {
+        "title": "Mis playlists",
+        "newFolder": "Nueva carpeta",
+        "newPlaylist": "Nueva playlist",
+        "create": "Crear playlist"
+    },
+    "folder": {
+        "type": "Carpeta",
+        "moreOptions": "Más opciones para {{name}}",
+        "rename": "Renombrar carpeta",
+        "delete": "Eliminar carpeta",
+        "deleteConfirm": {
+            "title": "¿Eliminar {{name}}?",
+            "description": "Se eliminará la carpeta. Las playlists que contiene se quedarán en tu biblioteca."
+        },
+        "deleted": "Se eliminó {{name}}",
+        "playlistAdded": "Playlist añadida a la carpeta",
+        "addFailed": "No se pudo añadir la playlist",
+        "created": "Creada el {{date}}",
+        "notFoundDescription": "Es posible que se haya eliminado.",
+        "goToLibrary": "Ir a la biblioteca",
+        "empty": {
+            "title": "Esta carpeta está vacía",
+            "missing": "Es posible que se hayan eliminado algunas playlists.",
+            "description": "Añade playlists aquí o arrastra una a la carpeta en tu biblioteca."
+        },
+        "manage": {
+            "label": "Administrar playlists",
+            "add": "Añadir playlists",
+            "inFolder": "Playlists en esta carpeta",
+            "createFirst": "Primero crea una playlist",
+            "updateFailed": "No se pudo actualizar la carpeta"
+        }
+    },
+    "local": {
+        "accessFailed": "No se pudo acceder a la carpeta",
+        "listLabel": "Archivos locales",
+        "noAudioFiles": "No hay archivos de audio en “{{folder}}”",
+        "playFromDevice": "Reproduce archivos de tu dispositivo",
+        "selectDescription": "Selecciona una carpeta de tu dispositivo para reproducir archivos locales. La lectura de metadatos es básica (etiquetas FLAC/MP3).",
+        "loadFolder": "Cargar “{{folder}}”",
+        "changeFolder": "Cambiar carpeta",
+        "selectFolder": "Elegir carpeta de música",
+        "summary_one": "{{folder}} · {{count}} archivo",
+        "summary_many": "{{folder}} · {{count}} de archivos",
+        "summary_other": "{{folder}} · {{count}} archivos",
+        "unsupported": {
+            "title": "Archivos locales no disponibles",
+            "brave": "Detectamos que usas Brave, que desactiva la API File System Access de forma predeterminada. Pega {{flag}} en la barra de direcciones, cámbialo a Enabled y reinicia el navegador.",
+            "engine": "Archivos locales solo está disponible en navegadores basados en Chromium, porque Firefox y Safari no son compatibles con la API File System Access. Te recomendamos <link>Helium</link>.",
+            "generic": "Tu navegador no es compatible con la API File System Access, que se necesita para Archivos locales. Te recomendamos <link>Helium</link>."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "Aún no hay canciones que te gusten",
+            "description": "Pulsa el corazón de cualquier canción para guardarla aquí."
+        },
+        "view": "Vista",
+        "listView": "Lista",
+        "cardView": "Tarjetas",
+        "listLabel": "Canciones que te gustan"
+    },
+    "favorites": {
+        "emptyAlbums": "Aún no hay álbumes en Me gusta",
+        "emptyArtists": "Aún no hay artistas en Me gusta",
+        "emptyPlaylists": "Aún no hay playlists ni mixes en Me gusta"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "¿Quitar las descargas?",
+            "description_one": "¿Quitar {{count}} canción ({{size}}) de este dispositivo?",
+            "description_many": "¿Quitar las {{count}} de canciones ({{size}}) de este dispositivo?",
+            "description_other": "¿Quitar las {{count}} canciones ({{size}}) de este dispositivo?"
+        },
+        "removeAll": "Quitar todas las descargas",
+        "listLabel": "Canciones descargadas",
+        "empty": {
+            "title": "Aún no hay descargas",
+            "description": "Haz clic derecho en una canción, un álbum o una playlist y elige “Descargar para escuchar sin conexión”."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "Playlist pública",
+            "private": "Playlist privada"
+        },
+        "empty": {
+            "title": "Esta playlist está vacía",
+            "description": "Añade canciones desde el menú de cualquier canción o elige entre las sugerencias de abajo."
+        },
+        "notFoundDescription": "Si es una playlist personalizada, asegúrate de que sea pública.",
+        "searchTracks": "Buscar canciones",
+        "updateFailed": "No se pudo actualizar la playlist",
+        "nowPublic": "La playlist ahora es pública",
+        "nowPrivate": "La playlist ahora es privada",
+        "moreOptions": "Más opciones para {{name}}",
+        "editDetails": "Editar detalles",
+        "deleted": "Se eliminó {{name}}",
+        "deleteConfirm": {
+            "title": "¿Eliminar {{name}}?",
+            "description": "Esta playlist se eliminará de tu biblioteca de forma permanente."
+        },
+        "menu": {
+            "public": "Playlist pública",
+            "exportCsv": "Exportar como CSV",
+            "exportJson": "Exportar como JSON",
+            "delete": "Eliminar playlist"
+        },
+        "sort": {
+            "label": "Ordenar canciones",
+            "by": "Ordenar por",
+            "custom": "Orden de la playlist",
+            "title": "Título (A-Z)",
+            "artist": "Artista (A-Z)",
+            "album": "Álbum (A-Z)"
+        },
+        "recommended": {
+            "title": "Canciones recomendadas",
+            "refresh": "Actualizar recomendaciones",
+            "addTrack": "Añadir {{title}} a {{name}}",
+            "added": "Se añadió a {{name}}",
+            "addFailed": "No se pudo añadir la canción",
+            "loadFailed": "No se pudieron cargar las recomendaciones.",
+            "none": "No hay recomendaciones en este momento."
+        }
+    },
+    "recent": {
+        "title": "Escuchado recientemente",
+        "clear": "Borrar historial",
+        "clearConfirm": {
+            "title": "¿Borrar el historial de escucha?",
+            "description": "¿Borrar todas las canciones escuchadas recientemente? Esta acción no se puede deshacer.",
+            "confirm": "Borrar"
+        },
+        "cleared": "Historial borrado",
+        "clearFailed": "No se pudo borrar el historial",
+        "empty": "Aún no has reproducido ninguna canción.",
+        "today": "Hoy",
+        "yesterday": "Ayer"
+    }
+}

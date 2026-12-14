@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { ChevronLeft, X } from 'lucide-react';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'wouter';
 import { useSettingState } from '@/stores/settings';
 import { IconButton } from '@/ui/controls/IconButton';
@@ -12,6 +13,7 @@ import styles from './Sidebar.module.css';
 import { SidebarNavList } from './SidebarNavList';
 
 export function Sidebar() {
+    const { t } = useTranslation();
     const [collapsed, setCollapsed] = useSettingState('sidebarCollapsed');
     const mobileOpen = useLayout((state) => state.mobileNavOpen);
     const setMobileNavOpen = useLayout((state) => state.setMobileNavOpen);
@@ -24,15 +26,15 @@ export function Sidebar() {
         <>
             <aside
                 className={clsx(styles.sidebar, collapsed && styles.collapsed, mobileOpen && styles.open)}
-                aria-label="Main"
+                aria-label={t('shell.sidebar.label')}
             >
                 <div className={styles.top}>
-                    <Link href="/" className={styles.brand} aria-label="Monochrome home">
+                    <Link href="/" className={styles.brand} aria-label={t('shell.sidebar.home')}>
                         <img src="/images/monochrome_logo.svg" alt="" className={styles.logo} />
                         <span className={styles.brandName}>Monochrome</span>
                     </Link>
                     <IconButton
-                        label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                        label={collapsed ? t('shell.sidebar.expand') : t('shell.sidebar.collapse')}
                         icon={<ChevronLeft />}
                         size="xs"
                         className={styles.collapse}
@@ -40,7 +42,7 @@ export function Sidebar() {
                         onClick={() => setCollapsed(!collapsed)}
                     />
                     <IconButton
-                        label="Close menu"
+                        label={t('shell.sidebar.closeMenu')}
                         icon={<X />}
                         size="sm"
                         className={styles.close}
@@ -51,7 +53,7 @@ export function Sidebar() {
                     <SidebarNavList items={PRIMARY_NAV} collapsed={collapsed} />
                 </nav>
                 <PinnedNav collapsed={collapsed} />
-                <nav className={styles.secondary} aria-label="More">
+                <nav className={styles.secondary} aria-label={t('shell.sidebar.more')}>
                     <SidebarNavList items={SECONDARY_NAV} collapsed={collapsed} />
                 </nav>
             </aside>

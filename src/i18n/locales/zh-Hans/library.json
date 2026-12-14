@@ -1,0 +1,148 @@
+{
+    "page": {
+        "sections": "音乐库分区",
+        "filter": "筛选音乐库"
+    },
+    "tabs": {
+        "likedTracks": "我喜欢的歌曲",
+        "localFiles": "本地文件",
+        "downloaded": "已下载"
+    },
+    "myPlaylists": {
+        "title": "我的歌单",
+        "newFolder": "新建文件夹",
+        "newPlaylist": "新建歌单",
+        "create": "创建歌单"
+    },
+    "folder": {
+        "type": "文件夹",
+        "moreOptions": "{{name}} 的更多选项",
+        "rename": "重命名文件夹",
+        "delete": "删除文件夹",
+        "deleteConfirm": {
+            "title": "删除 {{name}}？",
+            "description": "此文件夹将被删除，其中的歌单仍会保留在你的音乐库中。"
+        },
+        "deleted": "已删除 {{name}}",
+        "playlistAdded": "歌单已添加到文件夹",
+        "addFailed": "无法添加歌单",
+        "created": "创建于 {{date}}",
+        "notFoundDescription": "它可能已被删除。",
+        "goToLibrary": "前往音乐库",
+        "empty": {
+            "title": "此文件夹为空",
+            "missing": "部分歌单可能已被删除。",
+            "description": "在此添加歌单，或在音乐库中将歌单拖到此文件夹上。"
+        },
+        "manage": {
+            "label": "管理歌单",
+            "add": "添加歌单",
+            "inFolder": "此文件夹中的歌单",
+            "createFirst": "请先创建一个歌单",
+            "updateFailed": "无法更新文件夹"
+        }
+    },
+    "local": {
+        "accessFailed": "无法访问文件夹",
+        "listLabel": "本地文件",
+        "noAudioFiles": "“{{folder}}”中没有音频文件",
+        "playFromDevice": "播放设备上的文件",
+        "selectDescription": "选择设备上的一个文件夹来播放本地文件。仅支持基本的元数据读取（FLAC/MP3 标签）。",
+        "loadFolder": "加载“{{folder}}”",
+        "changeFolder": "更换文件夹",
+        "selectFolder": "选择音乐文件夹",
+        "summary_other": "{{folder}} · {{count}} 个文件",
+        "unsupported": {
+            "title": "本地文件不可用",
+            "brave": "检测到你正在使用 Brave，该浏览器默认禁用 File System Access API。请将 {{flag}} 粘贴到地址栏，将其改为 Enabled，然后重启浏览器。",
+            "engine": "本地文件仅支持基于 Chromium 的浏览器，因为 Firefox 和 Safari 不支持 File System Access API。我们推荐使用 <link>Helium</link>。",
+            "generic": "你的浏览器不支持本地文件所需的 File System Access API。我们推荐使用 <link>Helium</link>。"
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "还没有喜欢的歌曲",
+            "description": "点击任意歌曲上的爱心，即可将其保存到这里。"
+        },
+        "view": "视图",
+        "listView": "列表视图",
+        "cardView": "卡片视图",
+        "listLabel": "我喜欢的歌曲"
+    },
+    "favorites": {
+        "emptyAlbums": "还没有喜欢的专辑",
+        "emptyArtists": "还没有喜欢的艺人",
+        "emptyPlaylists": "还没有喜欢的歌单或混合歌单"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "移除下载？",
+            "description_other": "要从此设备中移除全部 {{count}} 首歌曲（{{size}}）吗？"
+        },
+        "removeAll": "移除所有下载",
+        "listLabel": "已下载的歌曲",
+        "empty": {
+            "title": "还没有下载",
+            "description": "右键点击歌曲、专辑或歌单，然后选择“下载以离线收听”。"
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "公开歌单",
+            "private": "私密歌单"
+        },
+        "empty": {
+            "title": "此歌单为空",
+            "description": "从任意歌曲菜单添加歌曲，或从下方推荐中挑选。"
+        },
+        "notFoundDescription": "如果这是自建歌单，请确保已将其设为公开。",
+        "searchTracks": "搜索歌曲",
+        "updateFailed": "无法更新歌单",
+        "nowPublic": "歌单已设为公开",
+        "nowPrivate": "歌单已设为私密",
+        "moreOptions": "{{name}} 的更多选项",
+        "editDetails": "编辑详情",
+        "deleted": "已删除 {{name}}",
+        "deleteConfirm": {
+            "title": "删除 {{name}}？",
+            "description": "此歌单将从你的音乐库中永久移除。"
+        },
+        "menu": {
+            "public": "公开歌单",
+            "exportCsv": "导出为 CSV",
+            "exportJson": "导出为 JSON",
+            "delete": "删除歌单"
+        },
+        "sort": {
+            "label": "歌曲排序",
+            "by": "排序方式",
+            "custom": "歌单顺序",
+            "title": "标题（A-Z）",
+            "artist": "艺人（A-Z）",
+            "album": "专辑（A-Z）"
+        },
+        "recommended": {
+            "title": "推荐歌曲",
+            "refresh": "刷新推荐",
+            "addTrack": "将 {{title}} 添加到 {{name}}",
+            "added": "已添加到 {{name}}",
+            "addFailed": "无法添加歌曲",
+            "loadFailed": "无法加载推荐。",
+            "none": "暂无推荐。"
+        }
+    },
+    "recent": {
+        "title": "最近播放",
+        "clear": "清空播放历史",
+        "clearConfirm": {
+            "title": "清空收听历史？",
+            "description": "要清空所有最近播放的歌曲吗？此操作无法撤销。",
+            "confirm": "清空"
+        },
+        "cleared": "播放历史已清空",
+        "clearFailed": "无法清空播放历史",
+        "empty": "你还没有播放过任何歌曲。",
+        "today": "今天",
+        "yesterday": "昨天"
+    }
+}

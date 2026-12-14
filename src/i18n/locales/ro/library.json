@@ -1,0 +1,152 @@
+{
+    "page": {
+        "sections": "Secțiuni bibliotecă",
+        "filter": "Filtrează biblioteca"
+    },
+    "tabs": {
+        "likedTracks": "Piese apreciate",
+        "localFiles": "Fișiere locale",
+        "downloaded": "Descărcate"
+    },
+    "myPlaylists": {
+        "title": "Playlisturile mele",
+        "newFolder": "Folder nou",
+        "newPlaylist": "Playlist nou",
+        "create": "Creează playlist"
+    },
+    "folder": {
+        "type": "Folder",
+        "moreOptions": "Mai multe opțiuni pentru {{name}}",
+        "rename": "Redenumește folderul",
+        "delete": "Șterge folderul",
+        "deleteConfirm": {
+            "title": "Ștergi {{name}}?",
+            "description": "Folderul va fi eliminat. Playlisturile din el rămân în biblioteca ta."
+        },
+        "deleted": "{{name}} a fost șters",
+        "playlistAdded": "Playlistul a fost adăugat în folder",
+        "addFailed": "Playlistul nu a putut fi adăugat",
+        "created": "Creat pe {{date}}",
+        "notFoundDescription": "Este posibil să fi fost șters.",
+        "goToLibrary": "Mergi la bibliotecă",
+        "empty": {
+            "title": "Acest folder este gol",
+            "missing": "Este posibil ca unele playlisturi să fi fost șterse.",
+            "description": "Adaugă playlisturi aici sau trage unul peste folder în bibliotecă."
+        },
+        "manage": {
+            "label": "Gestionează playlisturile",
+            "add": "Adaugă playlisturi",
+            "inFolder": "Playlisturi din acest folder",
+            "createFirst": "Creează mai întâi un playlist",
+            "updateFailed": "Folderul nu a putut fi actualizat"
+        }
+    },
+    "local": {
+        "accessFailed": "Accesul la folder a eșuat",
+        "listLabel": "Fișiere locale",
+        "noAudioFiles": "Niciun fișier audio în „{{folder}}”",
+        "playFromDevice": "Redă fișiere de pe dispozitivul tău",
+        "selectDescription": "Selectează un folder de pe dispozitiv pentru a reda fișiere locale. Citirea metadatelor este de bază (etichete FLAC/MP3).",
+        "loadFolder": "Încarcă „{{folder}}”",
+        "changeFolder": "Schimbă folderul",
+        "selectFolder": "Alege folderul cu muzică",
+        "summary_one": "{{folder}} · {{count}} fișier",
+        "summary_few": "{{folder}} · {{count}} fișiere",
+        "summary_other": "{{folder}} · {{count}} de fișiere",
+        "unsupported": {
+            "title": "Fișierele locale nu sunt disponibile",
+            "brave": "Am detectat că folosești Brave, care dezactivează implicit File System Access API. Lipește {{flag}} în bara de adrese, schimbă opțiunea la Enabled și repornește browserul.",
+            "engine": "Fișierele locale sunt disponibile doar în browserele bazate pe Chromium, deoarece Firefox și Safari nu acceptă File System Access API. Îți recomandăm <link>Helium</link>.",
+            "generic": "Browserul tău nu acceptă File System Access API, necesar pentru fișierele locale. Îți recomandăm <link>Helium</link>."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "Încă nu ai piese apreciate",
+            "description": "Apasă pe inima de lângă orice piesă ca s-o salvezi aici."
+        },
+        "view": "Vizualizare",
+        "listView": "Listă",
+        "cardView": "Carduri",
+        "listLabel": "Piese apreciate"
+    },
+    "favorites": {
+        "emptyAlbums": "Încă nu ai albume apreciate",
+        "emptyArtists": "Încă nu ai artiști apreciați",
+        "emptyPlaylists": "Încă nu ai playlisturi sau mixuri apreciate"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "Elimini descărcările?",
+            "description_one": "Elimini {{count}} piesă ({{size}}) de pe acest dispozitiv?",
+            "description_few": "Elimini toate cele {{count}} piese ({{size}}) de pe acest dispozitiv?",
+            "description_other": "Elimini toate cele {{count}} de piese ({{size}}) de pe acest dispozitiv?"
+        },
+        "removeAll": "Elimină toate descărcările",
+        "listLabel": "Piese descărcate",
+        "empty": {
+            "title": "Încă nu ai descărcări",
+            "description": "Dă clic dreapta pe o piesă, un album sau un playlist și alege Descarcă pentru offline."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "Playlist public",
+            "private": "Playlist privat"
+        },
+        "empty": {
+            "title": "Acest playlist este gol",
+            "description": "Adaugă piese din meniul oricărei piese sau alege din sugestiile de mai jos."
+        },
+        "notFoundDescription": "Dacă este un playlist personalizat, asigură-te că este setat ca public.",
+        "searchTracks": "Caută piese",
+        "updateFailed": "Playlistul nu a putut fi actualizat",
+        "nowPublic": "Playlistul este acum public",
+        "nowPrivate": "Playlistul este acum privat",
+        "moreOptions": "Mai multe opțiuni pentru {{name}}",
+        "editDetails": "Editează detaliile",
+        "deleted": "{{name}} a fost șters",
+        "deleteConfirm": {
+            "title": "Ștergi {{name}}?",
+            "description": "Acest playlist va fi eliminat definitiv din biblioteca ta."
+        },
+        "menu": {
+            "public": "Playlist public",
+            "exportCsv": "Exportă ca CSV",
+            "exportJson": "Exportă ca JSON",
+            "delete": "Șterge playlistul"
+        },
+        "sort": {
+            "label": "Sortează piesele",
+            "by": "Sortează după",
+            "custom": "Ordinea din playlist",
+            "title": "Titlu (A-Z)",
+            "artist": "Artist (A-Z)",
+            "album": "Album (A-Z)"
+        },
+        "recommended": {
+            "title": "Piese recomandate",
+            "refresh": "Reîmprospătează recomandările",
+            "addTrack": "Adaugă {{title}} în {{name}}",
+            "added": "Adăugată în {{name}}",
+            "addFailed": "Piesa nu a putut fi adăugată",
+            "loadFailed": "Recomandările nu au putut fi încărcate.",
+            "none": "Nicio recomandare momentan."
+        }
+    },
+    "recent": {
+        "title": "Redate recent",
+        "clear": "Șterge istoricul",
+        "clearConfirm": {
+            "title": "Ștergi istoricul de ascultare?",
+            "description": "Ștergi toate piesele redate recent? Acțiunea nu poate fi anulată.",
+            "confirm": "Șterge"
+        },
+        "cleared": "Istoricul a fost șters",
+        "clearFailed": "Istoricul nu a putut fi șters",
+        "empty": "Încă nu ai redat nicio piesă.",
+        "today": "Astăzi",
+        "yesterday": "Ieri"
+    }
+}

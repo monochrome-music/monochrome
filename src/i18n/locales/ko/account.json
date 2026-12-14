@@ -1,0 +1,181 @@
+{
+    "menu": {
+        "label": "계정",
+        "labelWithName": "계정: {{name}}",
+        "signedIn": "로그인됨",
+        "myProfile": "내 프로필",
+        "connectWith": "연결 방법",
+        "unavailable": "이용 불가",
+        "email": "이메일"
+    },
+    "signIn": {
+        "failed": "로그인에 실패했어요",
+        "description": "계정을 만들면 보관함, 플레이리스트, 기록을 여러 기기에서 동기화할 수 있어요.",
+        "continueWith": "{{provider}}(으)로 계속하기",
+        "providerUnavailable": "{{provider}} (이용 불가)",
+        "continueWithEmail": "이메일로 계속하기",
+        "privacy": "저희는 음악 데이터와 무작위 ID만 저장해요. 로그인 제공업체를 사용하더라도 비밀번호는 저희와 절대 공유되지 않아요."
+    },
+    "details": {
+        "label": "내 계정",
+        "loading": "계정 불러오는 중",
+        "noProfile": "아직 공개 프로필이 없어요",
+        "syncInfo": "로그인한 동안 보관함이 여러 기기에서 동기화돼요.",
+        "syncError": "동기화 문제: {{error}}",
+        "profileFailed": "프로필을 불러오지 못했어요.",
+        "viewProfile": "프로필 보기",
+        "dangerZone": "위험 구역",
+        "dangerDescription": "클라우드에서 동기화된 보관함, 플레이리스트, 폴더, 기록을 삭제해요. 이 기기의 데이터는 유지돼요.",
+        "deleteCloud": "클라우드 데이터 삭제",
+        "deleteConfirm": {
+            "title": "클라우드 데이터를 삭제할까요?",
+            "description": "클라우드에서 모든 데이터를 삭제할까요? 이 작업은 되돌릴 수 없어요.",
+            "confirm": "모두 삭제"
+        },
+        "deleted": "클라우드 데이터를 삭제했어요",
+        "deleteFailed": "클라우드 데이터를 삭제하지 못했어요"
+    },
+    "email": {
+        "email": "이메일",
+        "emailPlaceholder": "you@example.com",
+        "password": "비밀번호",
+        "missingCredentials": "이메일과 비밀번호를 모두 입력해 주세요.",
+        "forgot": "비밀번호 찾기",
+        "resetEmailMissing": "비밀번호를 재설정하려면 이메일 주소를 입력해 주세요.",
+        "resetSent": "{{email}} 주소로 비밀번호 재설정 이메일을 보냈어요",
+        "resetFailed": "재설정 이메일을 보내지 못했어요: {{error}}",
+        "signIn": {
+            "title": "이메일로 로그인",
+            "prompt": "계정이 없으신가요?",
+            "other": "가입하기"
+        },
+        "signUp": {
+            "title": "계정 만들기",
+            "submit": "계정 만들기",
+            "prompt": "이미 계정이 있으신가요?"
+        },
+        "verify": {
+            "title": "이메일을 확인하세요",
+            "description": "이 주소가 본인 것인지 확인하는 일회성 절차예요.",
+            "lead": "<strong>{{email}}</strong> 주소로 보낸 6자리 코드를 입력하세요.",
+            "code": "인증 코드",
+            "codeRequired": "6자리 코드를 입력하세요.",
+            "submit": "인증",
+            "resend": "새 코드 보내기",
+            "resendIn_other": "새 코드 보내기 ({{count}}초)"
+        }
+    },
+    "resetPassword": {
+        "title": "비밀번호 재설정",
+        "invalidLink": "비밀번호 재설정 링크가 잘못됐거나 없어요.",
+        "success": "비밀번호를 재설정했어요. 로그인 화면을 여는 중…",
+        "newPassword": "새 비밀번호",
+        "confirmPassword": "새 비밀번호 확인",
+        "submit": "비밀번호 재설정",
+        "tooShort_other": "비밀번호는 {{count}}자 이상이어야 해요.",
+        "mismatch": "비밀번호가 일치하지 않아요."
+    },
+    "profile": {
+        "noun": "프로필",
+        "user": "사용자",
+        "notFound": "@{{name}} 사용자를 찾을 수 없어요.",
+        "loading": "프로필 불러오는 중",
+        "edit": "프로필 편집",
+        "create": "프로필 만들기",
+        "saved": "프로필을 저장했어요",
+        "saveFailed": "프로필을 저장하지 못했어요",
+        "song": "곡",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "결과 없음",
+        "searchResults": "검색 결과",
+        "publicPlaylists": "공개 플레이리스트",
+        "noPublicPlaylists": "공개 플레이리스트 없음",
+        "fields": {
+            "about": "소개",
+            "displayName": "표시 이름",
+            "avatarUrl": "아바타 URL",
+            "bannerUrl": "배너 URL",
+            "website": "웹사이트",
+            "lastfmUsername": "Last.fm 사용자 이름",
+            "showPlaylists": "내 프로필에 플레이리스트 표시",
+            "showLastfm": "내 프로필에 Last.fm 링크 표시"
+        },
+        "username": {
+            "label": "사용자 이름",
+            "empty": "사용자 이름을 입력하세요",
+            "invalid": "영문, 숫자, 마침표, 하이픈, 밑줄만 사용할 수 있어요",
+            "taken": "이미 사용 중인 사용자 이름이에요",
+            "checking": "사용 가능 여부 확인 중…",
+            "available": "사용할 수 있는 사용자 이름이에요",
+            "checkFailed": "사용 가능 여부를 확인하지 못했어요"
+        },
+        "favorites": {
+            "title": "인생 앨범",
+            "limit_other": "앨범 최대 {{count}}개",
+            "remove": "‘{{title}}’ 제거",
+            "whyPlaceholder": "이 앨범을 좋아하는 이유는?",
+            "whyLabel": "‘{{title}}’을(를) 좋아하는 이유",
+            "maxReached": "최대 개수에 도달했어요",
+            "search": "추가할 앨범 검색"
+        },
+        "status": {
+            "listeningTo": "듣는 중",
+            "listeningToText": "듣는 중: {{text}}",
+            "hint": "프로필에 표시할 곡이나 앨범을 선택하세요",
+            "clear": "상태 지우기",
+            "search": "곡 또는 앨범 검색"
+        },
+        "lastfm": {
+            "recent": "최근 스크로블",
+            "poweredBy": "Powered by Last.fm",
+            "topArtists": "많이 들은 아티스트",
+            "topAlbums": "많이 들은 앨범",
+            "topTracks": "많이 들은 곡",
+            "nowPlaying": "지금 스크로블 중",
+            "playedAt": "{{date}} {{time}}",
+            "plays_other": "{{formatted}}회 재생",
+            "lookupFailed": "조회에 실패했어요",
+            "trackNotFound": "곡을 찾을 수 없어요",
+            "artistNotFound": "보관함에서 아티스트를 찾을 수 없어요",
+            "albumNotFound": "보관함에서 앨범을 찾을 수 없어요"
+        }
+    },
+    "donate": {
+        "title": "후원",
+        "lede": "Monochrome에는 광고나 구독이 없어요. 후원금은 서버 비용으로 쓰여요.",
+        "goal": "후원 목표",
+        "progress": "후원 목표 진행률",
+        "raisedOf": "모금 (목표 {{goal}})",
+        "count_other": "후원 {{count}}건",
+        "none": "아직 후원이 없어요",
+        "thanks": "<b>{{names}}</b>님께 감사드려요",
+        "thanksMore_other": "<b>{{names}}</b>님 외 {{count}}명께 감사드려요",
+        "history": "내 후원 내역",
+        "linkCopied": "링크를 복사했어요",
+        "copyFailed": "복사하지 못했어요",
+        "otherWays": {
+            "title": "다른 방법으로 돕기",
+            "star": "GitHub에서 스타 주기",
+            "discord": "Discord 참여하기",
+            "share": "Monochrome 공유하기"
+        },
+        "methods": {
+            "crypto": "암호화폐",
+            "card": "기프트 카드"
+        },
+        "reminder": {
+            "title": "월간 알림",
+            "detail": "한 달에 한 번 메시지를 보내요. 언제든 구독을 취소할 수 있어요.",
+            "method": "알림 결제 수단",
+            "contact": "Discord 사용자 이름, 사용자 ID 또는 이메일",
+            "contactRequired": "Discord 사용자 이름, 사용자 ID 또는 이메일을 입력하세요.",
+            "set": "알림 설정",
+            "setting": "알림 설정 중…"
+        },
+        "banner": {
+            "title": "Monochrome 후원하기",
+            "text": "음악을 즐기고 계신가요? Monochrome은 무료이고 광고가 없으며, 오직 후원으로 운영돼요.",
+            "later": "나중에"
+        }
+    }
+}

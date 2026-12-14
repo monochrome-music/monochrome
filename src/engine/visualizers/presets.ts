@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n';
+import type { MessageKey } from '@/i18n/keys';
 import type { VisualizerPreset, VisualizerPresetKey } from './types';
 
 export const VISUALIZER_PRESETS: readonly { readonly key: VisualizerPresetKey; readonly label: string }[] = [
@@ -7,6 +9,16 @@ export const VISUALIZER_PRESETS: readonly { readonly key: VisualizerPresetKey; r
     { key: 'butterchurn', label: 'Butterchurn (Milkdrop)' },
     { key: 'kawarp', label: 'Kawarp' },
 ];
+
+const PRESET_LABEL_KEYS: Partial<Record<VisualizerPresetKey, MessageKey>> = {
+    lcd: 'engine.visualizers.lcd',
+    particles: 'engine.visualizers.particles',
+};
+
+export const visualizerPresetLabel = (preset: (typeof VISUALIZER_PRESETS)[number]): string => {
+    const key = PRESET_LABEL_KEYS[preset.key];
+    return key ? i18n.t(key) : preset.label;
+};
 
 const LOADERS: Record<VisualizerPresetKey, () => Promise<VisualizerPreset>> = {
     lcd: async () => (await import('./lcd/lcd')).createLcdPreset(),

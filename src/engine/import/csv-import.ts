@@ -1,4 +1,6 @@
 import type { Album, Artist, Track } from '../types';
+import { i18n } from '@/i18n';
+import type { MessageKey } from '@/i18n/keys';
 import { isAbortError } from '@/lib/async';
 import { readCsvDocument, type CsvFormat, type CsvItem } from './csv';
 import { findBestMatch, isIsrcMatch } from './match';
@@ -17,6 +19,12 @@ export interface CsvImportResult {
 }
 
 type CsvOptions = ImportOptions & { onProgress?: ProgressHandler; search?: ImportSearch };
+
+const IMPORT_DETAILS: Record<CsvItem['type'], MessageKey> = {
+    track: 'engine.import.importingTrack',
+    album: 'engine.import.importingAlbum',
+    artist: 'engine.import.importingArtist',
+};
 
 const findTrack = async (item: CsvItem, search: ImportSearch, options: CsvOptions): Promise<Track | null> => {
     if (item.isrc) {
@@ -96,8 +104,8 @@ export const importCsv = async (text: string, options: CsvOptions = {}): Promise
         options.onProgress?.({
             current: index,
             total: items.length,
-            label: item.title || item.artist || item.album || 'Unknown item',
-            detail: `Importing ${item.type}...`,
+            label: item.title || item.artist || item.album || i18n.t('engine.import.unknownItem'),
+            detail: i18n.t(IMPORT_DETAILS[item.type]),
         });
         await rowPause(options);
         try {

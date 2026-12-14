@@ -1,0 +1,175 @@
+{
+    "format": {
+        "minutes": "{{minutes}}분",
+        "hoursMinutes": "{{hours}}시간 {{minutes}}분",
+        "kilobytes": "{{value}}KB",
+        "megabytes": "{{value}}MB",
+        "gigabytes": "{{value}}GB"
+    },
+    "unknown": {
+        "title": "알 수 없는 제목",
+        "artist": "알 수 없는 아티스트",
+        "album": "알 수 없는 앨범"
+    },
+    "errors": {
+        "contentBlocked": "이용할 수 없는 콘텐츠예요.",
+        "trackUnavailable": "이용할 수 없는 곡이에요"
+    },
+    "playback": {
+        "unavailable": "지금은 어떤 소스에서도 ‘{{title}}’을(를) 재생할 수 없어요.",
+        "unavailableUntitled": "지금은 어떤 소스에서도 이 곡을 재생할 수 없어요.",
+        "turnstile": "재생 전 간단한 확인"
+    },
+    "party": {
+        "playbackNotReady": "리스닝 파티를 위한 재생 준비가 되지 않았어요.",
+        "guest": "게스트",
+        "member": "멤버",
+        "defaultName": "{{owner}}님의 파티",
+        "defaultNameAnonymous": "리스닝 파티",
+        "errors": {
+            "timeout": "리스닝 파티 요청 시간이 초과됐어요.",
+            "notOpen": "리스닝 파티 연결이 열려 있지 않아요.",
+            "connect": "리스닝 파티 서버에 연결하지 못했어요.",
+            "closed": "리스닝 파티 연결이 종료됐어요.",
+            "failed": "리스닝 파티 요청에 실패했어요.",
+            "unexpected": "예상치 못한 파티 응답이에요."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "팝업이 차단됐어요! 팝업을 허용해 주세요."
+    },
+    "donations": {
+        "reminderDiscord": "알림을 설정했어요. {{name}}님에게 DM을 보냈어요. 언제든 DM의 구독 취소 버튼으로 중단할 수 있어요.",
+        "reminderEmail": "{{name}} 주소로 알림을 설정했어요. 모든 이메일에 구독 취소 링크가 있어요.",
+        "error": "문제가 발생했어요. 다시 시도해 주세요.",
+        "status": {
+            "received": "후원을 받았어요",
+            "receivedAmount": "{{amount}} 받음",
+            "thanks": "Monochrome을 후원해 주셔서 감사해요.",
+            "expired": "결제가 만료됐어요",
+            "expiredDetail": "기한 내에 입금이 확인되지 않았어요.",
+            "failed": "결제에 실패했어요",
+            "refunded": "결제가 환불됐어요",
+            "retry": "다시 시도하려면 새 후원을 시작하세요.",
+            "detected": "결제가 감지됐어요",
+            "detectedAmount": "{{amount}} 감지됨",
+            "confirming": "네트워크 컨펌을 기다리고 있어요. 이 페이지를 닫았다가 언제든 다시 확인할 수 있어요.",
+            "waiting": "결제를 기다리고 있어요",
+            "waitingDetail": "네트워크에서 결제가 확인되면 이 페이지가 자동으로 업데이트돼요."
+        },
+        "label": {
+            "received": "받음",
+            "failed": "실패",
+            "refunded": "환불됨",
+            "expired": "만료됨",
+            "confirming": "확인 중",
+            "waiting": "대기 중"
+        },
+        "goal": {
+            "target": "모금 (목표 {{goal}})",
+            "targetWithCount_other": "모금 (목표 {{goal}}) · 후원 {{count}}건"
+        }
+    },
+    "account": {
+        "defaultName": "사용자",
+        "validation": {
+            "credentials": "이메일과 비밀번호를 모두 입력해 주세요.",
+            "resetEmail": "비밀번호를 재설정하려면 이메일 주소를 입력해 주세요.",
+            "passwordLength_other": "비밀번호는 {{count}}자 이상이어야 해요.",
+            "passwordMismatch": "비밀번호가 일치하지 않아요."
+        },
+        "errors": {
+            "verification": "인증에 실패했어요",
+            "resetEmail": "재설정 이메일을 보내지 못했어요",
+            "resetPassword": "비밀번호를 재설정하지 못했어요",
+            "server": "인증 서버 오류: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "소스",
+        "auto": "자동",
+        "format": "포맷",
+        "bitDepth": "비트 심도",
+        "sampleRate": "샘플레이트",
+        "bitrate": "비트레이트",
+        "channels": "채널",
+        "lossless": "{{format}} (무손실)",
+        "lossy": "{{format}} (손실 압축)",
+        "bits": "{{value}}비트",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "모노",
+        "stereo": "스테레오",
+        "channelCount_other": "{{count}}ch"
+    },
+    "speakers": {
+        "frontLeft": "전면 L",
+        "frontRight": "전면 R",
+        "center": "센터",
+        "sub": "서브",
+        "surroundLeft": "서라운드 L",
+        "surroundRight": "서라운드 R",
+        "backLeft": "후면 L",
+        "backRight": "후면 R"
+    },
+    "releases": {
+        "downloadApk": "APK 다운로드",
+        "downloadIpa": "IPA 다운로드",
+        "installer": "설치 프로그램 (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "LCD 픽셀",
+        "particles": "파티클"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "사용 가능한 모든 소스에서 다운로드가 멈췄어요. 나중에 다시 시도해 주세요.",
+            "conversion": "변환 실패: {{message}}",
+            "notFound": "제공처에서 이 곡을 찾을 수 없어요",
+            "forbidden": "이 곡은 다운로드할 수 없어요",
+            "rateLimited": "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.",
+            "noStream": "이 곡에 사용할 수 있는 오디오 스트림이 없어요",
+            "generic": "다운로드에 실패했어요. 다시 시도해 주세요."
+        },
+        "phase": {
+            "resolving": "확인 중",
+            "downloading": "다운로드 중",
+            "converting": "변환 중",
+            "tagging": "메타데이터 추가 중"
+        },
+        "progress": {
+            "queued": "대기 중",
+            "cancelled": "취소됨",
+            "starting": "시작 중",
+            "done": "완료",
+            "tracks_other": "{{current}}/{{count}}곡",
+            "releases_other": "앨범 {{current}}/{{count}}개"
+        },
+        "failedMore_other": "{{titles}} 외 {{count}}곡"
+    },
+    "import": {
+        "unknownItem": "알 수 없는 항목",
+        "unknownTrack": "알 수 없는 곡",
+        "importingTrack": "곡 가져오는 중…",
+        "importingAlbum": "앨범 가져오는 중…",
+        "importingArtist": "아티스트 가져오는 중…"
+    },
+    "library": {
+        "folderNotFound": "폴더를 찾을 수 없어요",
+        "playlistNotFound": "플레이리스트를 찾을 수 없어요"
+    },
+    "offline": {
+        "failed": "오프라인 저장에 실패했어요"
+    },
+    "lyrics": {
+        "offset": "{{value}}초"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Discord 상태 표시 끄기",
+            "enableDiscord": "Discord 상태 표시 켜기",
+            "quit": "종료"
+        }
+    }
+}

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 import { authSocketUrl } from '../accounts/config';
 import type { ServerMessage } from './types';
 
@@ -51,7 +52,7 @@ export class PartySocket {
         const response = new Promise<ServerMessage>((resolve, reject) => {
             const timeout = setTimeout(() => {
                 this.pending.delete(requestId);
-                reject(new PartyConnectionError('Listening party request timed out.'));
+                reject(new PartyConnectionError(i18n.t('engine.party.errors.timeout')));
             }, REQUEST_TIMEOUT_MS);
             this.pending.set(requestId, { resolve, reject, timeout });
         });
@@ -71,7 +72,7 @@ export class PartySocket {
     private async ready(): Promise<WebSocket> {
         await this.connect();
         if (this.socket?.readyState !== WebSocket.OPEN) {
-            throw new PartyConnectionError('Listening party connection is not open.');
+            throw new PartyConnectionError(i18n.t('engine.party.errors.notOpen'));
         }
         return this.socket;
     }
@@ -88,7 +89,7 @@ export class PartySocket {
                 this.connecting = null;
                 this.socket = null;
                 if (socket.readyState !== WebSocket.CLOSED) socket.close();
-                reject(new PartyConnectionError('Could not connect to the listening party server.'));
+                reject(new PartyConnectionError(i18n.t('engine.party.errors.connect')));
             };
             const timer = setTimeout(fail, CONNECT_TIMEOUT_MS);
             socket.onopen = () => {
@@ -111,7 +112,7 @@ export class PartySocket {
     private rejectPending(): void {
         for (const { reject, timeout } of this.pending.values()) {
             clearTimeout(timeout);
-            reject(new PartyConnectionError('Listening party connection closed.'));
+            reject(new PartyConnectionError(i18n.t('engine.party.errors.closed')));
         }
         this.pending.clear();
     }
@@ -128,7 +129,7 @@ export class PartySocket {
             clearTimeout(pending.timeout);
             this.pending.delete(message.requestId);
             if (message.type === 'error') {
-                pending.reject(new PartyConnectionError(message.error || 'Listening party request failed.'));
+                pending.reject(new PartyConnectionError(message.error || i18n.t('engine.party.errors.failed')));
             } else pending.resolve(message);
         }
         for (const handler of this.handlers) handler(message);

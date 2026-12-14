@@ -1,6 +1,6 @@
 .banner {
     position: fixed;
-    right: var(--space-5);
+    inset-inline-end: var(--space-5);
     bottom: calc(var(--player-height) + var(--player-inset) * 2);
     z-index: var(--z-toast);
     display: flex;
@@ -41,8 +41,7 @@
 
 @media (max-width: 768px) {
     .banner {
-        right: var(--space-4);
-        left: var(--space-4);
+        inset-inline: var(--space-4);
         width: auto;
     }
 }

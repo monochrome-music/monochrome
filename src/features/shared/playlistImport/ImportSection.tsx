@@ -1,6 +1,8 @@
 import { ChevronDown, FileUp } from 'lucide-react';
 import { useRef, type ReactNode } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { IMPORT_ACCEPT } from '@/engine/import';
+import type { MessageKey } from '@/i18n/keys';
 import { Button, Switch, Tabs, TextLink } from '@/ui';
 import styles from './PlaylistImport.module.css';
 import type { ImportKind } from './runImport';
@@ -14,11 +16,11 @@ const KINDS: { value: ImportKind; label: string }[] = [
     { value: 'm3u', label: 'M3U' },
 ];
 
-const HINTS: Record<Exclude<ImportKind, 'csv'>, string> = {
-    jspf: 'JSON playlists, including MusicBrainz IDs.',
-    xspf: 'From VLC, Audacious, Clementine and others.',
-    xml: 'iTunes, Winamp and other XML playlists.',
-    m3u: 'Extended M3U / M3U8 files.',
+const HINTS: Record<Exclude<ImportKind, 'csv'>, MessageKey> = {
+    jspf: 'shared.import.hints.jspf',
+    xspf: 'shared.import.hints.xspf',
+    xml: 'shared.import.hints.xml',
+    m3u: 'shared.import.hints.m3u',
 };
 
 const CSV_SOURCES: { value: CsvSource; label: string }[] = [
@@ -28,22 +30,24 @@ const CSV_SOURCES: { value: CsvSource; label: string }[] = [
 
 const GUIDES: Record<CsvSource, ReactNode> = {
     spotify: (
-        <>
-            Export with{' '}
-            <TextLink external href="https://exportify.app/">
-                Exportify
-            </TextLink>
-            , then pick the .csv.
-        </>
+        <Trans
+            i18nKey="shared.import.guideSpotify"
+            components={{ link: <TextLink external href="https://exportify.app/" children={null} /> }}
+        />
     ),
     apple: (
-        <>
-            Export with{' '}
-            <TextLink external href="https://www.tunemymusic.com/transfer/spotify-to-apple-music">
-                TuneMyMusic
-            </TextLink>
-            , then pick the .csv. Apple Music exports match less reliably.
-        </>
+        <Trans
+            i18nKey="shared.import.guideApple"
+            components={{
+                link: (
+                    <TextLink
+                        external
+                        href="https://www.tunemymusic.com/transfer/spotify-to-apple-music"
+                        children={null}
+                    />
+                ),
+            }}
+        />
     ),
 };
 
@@ -62,6 +66,7 @@ interface FilePickerProps {
 
 function FilePicker({ kind, file, onPick, disabled }: FilePickerProps) {
     const input = useRef<HTMLInputElement>(null);
+    const { t } = useTranslation();
     return (
         <div className={styles.picker}>
             <input
@@ -72,9 +77,9 @@ function FilePicker({ kind, file, onPick, disabled }: FilePickerProps) {
                 onChange={(event) => onPick(event.target.files?.[0] ?? null)}
             />
             <Button size="sm" icon={<FileUp />} disabled={disabled} onClick={() => input.current?.click()}>
-                Choose file
+                {t('shared.import.chooseFile')}
             </Button>
-            <span className={styles.fileName}>{file?.name ?? 'No file selected'}</span>
+            <span className={styles.fileName}>{file?.name ?? t('shared.import.noFile')}</span>
         </div>
     );
 }
@@ -86,6 +91,7 @@ interface CsvOptionsProps {
 }
 
 function CsvOptions({ choice, update, picker }: CsvOptionsProps) {
+    const { t } = useTranslation();
     return (
         <>
             <div className={styles.sources}>
@@ -104,13 +110,13 @@ function CsvOptions({ choice, update, picker }: CsvOptionsProps) {
                 <>
                     <p className={styles.hint}>{GUIDES[choice.csvSource]}</p>
                     {picker}
-                    <p className={styles.hint}>CSV headers must be in English.</p>
+                    <p className={styles.hint}>{t('shared.import.csvEnglish')}</p>
                 </>
             )}
             <label className={styles.toggle}>
                 <span className={styles.toggleText}>
-                    <span>Strict album matching</span>
-                    <span className={styles.hint}>Only match tracks from the same album.</span>
+                    <span>{t('shared.import.strictAlbum')}</span>
+                    <span className={styles.hint}>{t('shared.import.strictAlbumHint')}</span>
                 </span>
                 <Switch
                     checked={choice.strictAlbumMatch}
@@ -122,6 +128,7 @@ function CsvOptions({ choice, update, picker }: CsvOptionsProps) {
 }
 
 export function ImportSection({ choice, onChange, disabled }: ImportSectionProps) {
+    const { t } = useTranslation();
     const update = (patch: Partial<ImportChoice>) => onChange({ ...choice, ...patch });
     const picker = (
         <FilePicker kind={choice.kind} file={choice.file} disabled={disabled} onPick={(file) => update({ file })} />
@@ -131,7 +138,7 @@ export function ImportSection({ choice, onChange, disabled }: ImportSectionProps
         <details className={styles.section}>
             <summary className={styles.summary}>
                 <FileUp />
-                <span>Import tracks from a file</span>
+                <span>{t('shared.import.title')}</span>
                 <ChevronDown className={styles.chevron} />
             </summary>
             <div className={styles.body}>
@@ -139,7 +146,7 @@ export function ImportSection({ choice, onChange, disabled }: ImportSectionProps
                     items={KINDS}
                     value={choice.kind}
                     onChange={(kind) => update({ kind, file: null })}
-                    label="Import format"
+                    label={t('shared.import.format')}
                     variant="pill"
                 />
                 {choice.kind === 'csv' ? (
@@ -147,10 +154,10 @@ export function ImportSection({ choice, onChange, disabled }: ImportSectionProps
                 ) : (
                     <>
                         {picker}
-                        <p className={styles.hint}>{HINTS[choice.kind]}</p>
+                        <p className={styles.hint}>{t(HINTS[choice.kind])}</p>
                     </>
                 )}
-                <p className={styles.warn}>Matching isn&apos;t perfect, so check the playlist after importing.</p>
+                <p className={styles.warn}>{t('shared.import.warning')}</p>
             </div>
         </details>
     );

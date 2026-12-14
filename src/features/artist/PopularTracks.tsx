@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Artist, Track } from '@/engine/types';
 import { ConnectedTrackList } from '@/features/shared';
 import { Button, Section } from '@/ui';
@@ -6,17 +7,18 @@ import { Button, Section } from '@/ui';
 const PREVIEW_COUNT = 10;
 
 export function PopularTracks({ artist, tracks }: { artist: Artist; tracks: readonly Track[] }) {
+    const { t } = useTranslation();
     const [expanded, setExpanded] = useState(false);
     if (!tracks.length) return null;
     const visible = expanded ? tracks : tracks.slice(0, PREVIEW_COUNT);
 
     return (
         <Section
-            title="Popular Tracks"
+            title={t('catalog.artist.popular')}
             actions={
                 tracks.length > PREVIEW_COUNT && (
                     <Button variant="ghost" size="sm" onClick={() => setExpanded(!expanded)}>
-                        {expanded ? 'Show less' : 'Show more'}
+                        {expanded ? t('common.actions.showLess') : t('common.actions.showMore')}
                     </Button>
                 )
             }
@@ -26,7 +28,7 @@ export function PopularTracks({ artist, tracks }: { artist: Artist; tracks: read
                 context={{ key: `artist:${artist.id}:top`, artistId: artist.id }}
                 showCover
                 columns={2}
-                label={`Popular tracks by ${artist.name}`}
+                label={t('catalog.artist.popularBy', { name: artist.name })}
             />
         </Section>
     );

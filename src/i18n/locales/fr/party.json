@@ -1,0 +1,81 @@
+{
+    "guest": "Invité",
+    "chat": {
+        "youtube": "Vidéo YouTube",
+        "gif": "GIF",
+        "title": "Chat",
+        "empty": "Aucun message pour l'instant. Dites bonjour !",
+        "placeholder": "Message",
+        "send": "Envoyer",
+        "typingOne": "{{name}} est en train d'écrire…",
+        "typingTwo": "{{first}} et {{second}} sont en train d'écrire…",
+        "typingMany_one": "{{name}} et {{count}} autre personne sont en train d'écrire…",
+        "typingMany_many": "{{name}} et {{count}} d'autres personnes sont en train d'écrire…",
+        "typingMany_other": "{{name}} et {{count}} autres personnes sont en train d'écrire…"
+    },
+    "ended": {
+        "title": "Session terminée",
+        "description": "L'hôte a mis fin à la session d'écoute."
+    },
+    "join": {
+        "title": "Rejoindre la session",
+        "confirm": "Vous êtes sur le point de rejoindre une session d'écoute. Tous les participants verront votre profil. Envie d'écouter ensemble ?",
+        "action": "Rejoindre",
+        "pickNickname": "Choisissez un pseudo",
+        "asGuest": "Rejoindre en tant qu'invité",
+        "pickNicknameDescription": "Vous n'avez pas encore de profil. Choisissez un pseudo pour que les autres participants sachent qui vous êtes.",
+        "guestDescription": "Saisissez un pseudo pour rejoindre la session !",
+        "nicknamePlaceholder": "Votre pseudo",
+        "joining": "Connexion à la session",
+        "failed": "Impossible de rejoindre la session. Elle est peut-être terminée."
+    },
+    "members": {
+        "title": "Auditeurs",
+        "host": "Hôte",
+        "you": "Vous"
+    },
+    "nowPlaying": {
+        "nothing": "Aucune lecture en cours",
+        "hostHint": "Lancez un titre pour démarrer la session",
+        "guestHint": "L'hôte n'a encore rien lancé",
+        "playing": "En lecture",
+        "paused": "En pause"
+    },
+    "hero": {
+        "badge": "Session d'écoute",
+        "copyInvite": "Copier l'invitation",
+        "leave": "Quitter",
+        "unknownHost": "Inconnu",
+        "meta_one": "Organisée par {{host}} · {{count}} auditeur",
+        "meta_many": "Organisée par {{host}} · {{count}} d'auditeurs",
+        "meta_other": "Organisée par {{host}} · {{count}} auditeurs",
+        "endConfirm": {
+            "title": "Mettre fin à la session ?",
+            "description": "Si vous partez, la session prendra fin pour tout le monde. Voulez-vous continuer ?",
+            "confirm": "Terminer la session"
+        }
+    },
+    "requests": {
+        "title": "Demandes",
+        "empty": "Aucune demande pour l'instant. Faites un clic droit sur un titre et choisissez Demander.",
+        "unknownTitle": "Titre inconnu",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Membre",
+        "queue": "Ajouter",
+        "added": "« {{title}} » ajouté à la file d'attente"
+    },
+    "landing": {
+        "title": "Sessions d'écoute",
+        "lede": "Écoutez de la musique avec vos amis en temps réel. L'hôte choisit la musique, tout le monde en profite.",
+        "unavailableTitle": "Temporairement indisponible",
+        "unavailable": "Les sessions d'écoute n'ont pas pu se connecter au serveur en temps réel. Réessayez dans un instant.",
+        "guestHint": "Vous pouvez organiser une session en tant qu'invité. Connectez-vous pour utiliser le nom et l'avatar de votre profil dans le chat.",
+        "signIn": "Se connecter",
+        "alreadyIn": "Vous participez déjà à une session d'écoute.",
+        "return": "Revenir à la session",
+        "namePlaceholder": "Nom de la session",
+        "nameLabel": "Nom de la session",
+        "create": "Créer une session d'écoute",
+        "createFailed": "Impossible de créer la session"
+    }
+}

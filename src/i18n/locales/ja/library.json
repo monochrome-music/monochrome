@@ -1,0 +1,148 @@
+{
+    "page": {
+        "sections": "ライブラリのセクション",
+        "filter": "ライブラリを絞り込む"
+    },
+    "tabs": {
+        "likedTracks": "お気に入りの曲",
+        "localFiles": "ローカルファイル",
+        "downloaded": "ダウンロード済み"
+    },
+    "myPlaylists": {
+        "title": "マイプレイリスト",
+        "newFolder": "新規フォルダ",
+        "newPlaylist": "新規プレイリスト",
+        "create": "プレイリストを作成"
+    },
+    "folder": {
+        "type": "フォルダ",
+        "moreOptions": "{{name}}のその他のオプション",
+        "rename": "フォルダ名を変更",
+        "delete": "フォルダを削除",
+        "deleteConfirm": {
+            "title": "{{name}}を削除しますか？",
+            "description": "フォルダは削除されます。中のプレイリストはライブラリに残ります。"
+        },
+        "deleted": "{{name}}を削除しました",
+        "playlistAdded": "プレイリストをフォルダに追加しました",
+        "addFailed": "プレイリストを追加できませんでした",
+        "created": "{{date}}に作成",
+        "notFoundDescription": "削除された可能性があります。",
+        "goToLibrary": "ライブラリへ移動",
+        "empty": {
+            "title": "このフォルダは空です",
+            "missing": "一部のプレイリストが削除された可能性があります。",
+            "description": "ここにプレイリストを追加するか、ライブラリでプレイリストをこのフォルダにドラッグしてください。"
+        },
+        "manage": {
+            "label": "プレイリストを管理",
+            "add": "プレイリストを追加",
+            "inFolder": "このフォルダ内のプレイリスト",
+            "createFirst": "先にプレイリストを作成してください",
+            "updateFailed": "フォルダを更新できませんでした"
+        }
+    },
+    "local": {
+        "accessFailed": "フォルダにアクセスできませんでした",
+        "listLabel": "ローカルファイル",
+        "noAudioFiles": "「{{folder}}」にオーディオファイルがありません",
+        "playFromDevice": "デバイス上のファイルを再生",
+        "selectDescription": "ローカルファイルを再生するには、デバイス上のフォルダを選択してください。メタデータの読み取りは基本的なもの（FLAC／MP3タグ）のみです。",
+        "loadFolder": "「{{folder}}」を読み込む",
+        "changeFolder": "フォルダを変更",
+        "selectFolder": "音楽フォルダを選択",
+        "summary_other": "{{folder}} · {{count}}ファイル",
+        "unsupported": {
+            "title": "ローカルファイルは利用できません",
+            "brave": "Braveをお使いのようです。BraveではFile System Access APIがデフォルトで無効になっています。アドレスバーに{{flag}}を貼り付けて「Enabled」に変更し、ブラウザを再起動してください。",
+            "engine": "FirefoxとSafariはFile System Access APIに対応していないため、ローカルファイルはChromiumベースのブラウザでのみ利用できます。<link>Helium</link>をおすすめします。",
+            "generic": "お使いのブラウザは、ローカルファイルに必要なFile System Access APIに対応していません。<link>Helium</link>をおすすめします。"
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "お気に入りの曲はまだありません",
+            "description": "曲のハートをタップすると、ここに保存されます。"
+        },
+        "view": "表示",
+        "listView": "リスト表示",
+        "cardView": "カード表示",
+        "listLabel": "お気に入りの曲"
+    },
+    "favorites": {
+        "emptyAlbums": "お気に入りのアルバムはまだありません",
+        "emptyArtists": "お気に入りのアーティストはまだいません",
+        "emptyPlaylists": "お気に入りのプレイリストやミックスはまだありません"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "ダウンロードを削除しますか？",
+            "description_other": "このデバイスから全{{count}}曲（{{size}}）を削除しますか？"
+        },
+        "removeAll": "すべてのダウンロードを削除",
+        "listLabel": "ダウンロード済みの曲",
+        "empty": {
+            "title": "ダウンロードはまだありません",
+            "description": "曲、アルバム、プレイリストを右クリックして「オフライン用にダウンロード」を選択してください。"
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "公開プレイリスト",
+            "private": "非公開プレイリスト"
+        },
+        "empty": {
+            "title": "このプレイリストは空です",
+            "description": "曲のメニューから追加するか、下のおすすめから選んでください。"
+        },
+        "notFoundDescription": "カスタムプレイリストの場合は、公開に設定されていることを確認してください。",
+        "searchTracks": "曲を検索",
+        "updateFailed": "プレイリストを更新できませんでした",
+        "nowPublic": "プレイリストを公開しました",
+        "nowPrivate": "プレイリストを非公開にしました",
+        "moreOptions": "{{name}}のその他のオプション",
+        "editDetails": "詳細を編集",
+        "deleted": "{{name}}を削除しました",
+        "deleteConfirm": {
+            "title": "{{name}}を削除しますか？",
+            "description": "このプレイリストはライブラリから完全に削除されます。"
+        },
+        "menu": {
+            "public": "公開プレイリスト",
+            "exportCsv": "CSVとしてエクスポート",
+            "exportJson": "JSONとしてエクスポート",
+            "delete": "プレイリストを削除"
+        },
+        "sort": {
+            "label": "曲を並べ替え",
+            "by": "並べ替え",
+            "custom": "プレイリストの順序",
+            "title": "タイトル（A-Z）",
+            "artist": "アーティスト（A-Z）",
+            "album": "アルバム（A-Z）"
+        },
+        "recommended": {
+            "title": "おすすめの曲",
+            "refresh": "おすすめを更新",
+            "addTrack": "{{title}}を{{name}}に追加",
+            "added": "{{name}}に追加しました",
+            "addFailed": "曲を追加できませんでした",
+            "loadFailed": "おすすめを読み込めませんでした。",
+            "none": "現在おすすめはありません。"
+        }
+    },
+    "recent": {
+        "title": "最近再生した項目",
+        "clear": "履歴を消去",
+        "clearConfirm": {
+            "title": "再生履歴を消去しますか？",
+            "description": "最近再生した曲をすべて消去しますか？この操作は元に戻せません。",
+            "confirm": "消去"
+        },
+        "cleared": "履歴を消去しました",
+        "clearFailed": "履歴を消去できませんでした",
+        "empty": "まだ曲を再生していません。",
+        "today": "今日",
+        "yesterday": "昨日"
+    }
+}

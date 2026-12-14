@@ -1,0 +1,77 @@
+{
+    "guest": "게스트",
+    "chat": {
+        "youtube": "YouTube 동영상",
+        "gif": "GIF",
+        "title": "채팅",
+        "empty": "아직 메시지가 없어요. 인사해 보세요!",
+        "placeholder": "메시지",
+        "send": "보내기",
+        "typingOne": "{{name}}님이 입력 중…",
+        "typingTwo": "{{first}}님과 {{second}}님이 입력 중…",
+        "typingMany_other": "{{name}}님 외 {{count}}명이 입력 중…"
+    },
+    "ended": {
+        "title": "파티 종료",
+        "description": "호스트가 리스닝 파티를 종료했어요."
+    },
+    "join": {
+        "title": "파티 참여",
+        "confirm": "리스닝 파티에 참여하려고 해요. 파티의 모든 참여자가 회원님의 프로필을 볼 수 있어요. 함께 들을 준비가 됐나요?",
+        "action": "파티 참여",
+        "pickNickname": "닉네임 정하기",
+        "asGuest": "게스트로 참여",
+        "pickNicknameDescription": "아직 프로필이 없어요. 파티의 다른 사람들이 회원님을 알아볼 수 있도록 닉네임을 정해 주세요.",
+        "guestDescription": "파티에 참여하려면 닉네임을 입력하세요!",
+        "nicknamePlaceholder": "닉네임",
+        "joining": "파티 참여 중",
+        "failed": "파티에 참여하지 못했어요. 파티가 종료됐을 수 있어요."
+    },
+    "members": {
+        "title": "청취자",
+        "host": "호스트",
+        "you": "나"
+    },
+    "nowPlaying": {
+        "nothing": "재생 중인 곡 없음",
+        "hostHint": "음악을 재생해 파티를 시작하세요",
+        "guestHint": "호스트가 음악을 재생하길 기다리는 중",
+        "playing": "재생 중",
+        "paused": "일시정지됨"
+    },
+    "hero": {
+        "badge": "리스닝 파티",
+        "copyInvite": "초대 링크 복사",
+        "leave": "나가기",
+        "unknownHost": "알 수 없음",
+        "meta_other": "호스트: {{host}} · {{count}}명 청취 중",
+        "endConfirm": {
+            "title": "파티를 종료할까요?",
+            "description": "나가면 모든 참여자의 파티가 종료돼요. 계속할까요?",
+            "confirm": "파티 종료"
+        }
+    },
+    "requests": {
+        "title": "신청곡",
+        "empty": "아직 신청곡이 없어요. 곡을 오른쪽 클릭하고 신청을 선택하세요.",
+        "unknownTitle": "알 수 없는 제목",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "멤버",
+        "queue": "대기열에 추가",
+        "added": "‘{{title}}’을(를) 대기열에 추가했어요"
+    },
+    "landing": {
+        "title": "리스닝 파티",
+        "lede": "친구들과 실시간으로 함께 음악을 들어 보세요. 호스트가 음악을 고르고 모두가 함께 즐겨요.",
+        "unavailableTitle": "일시적으로 이용할 수 없음",
+        "unavailable": "리스닝 파티 실시간 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.",
+        "guestHint": "게스트로도 파티를 열 수 있어요. 로그인하면 채팅에서 프로필 이름과 아바타를 사용할 수 있어요.",
+        "signIn": "로그인",
+        "alreadyIn": "이미 리스닝 파티에 참여 중이에요.",
+        "return": "파티로 돌아가기",
+        "namePlaceholder": "파티 이름",
+        "nameLabel": "파티 이름",
+        "create": "리스닝 파티 만들기",
+        "createFailed": "파티를 만들지 못했어요"
+    }
+}

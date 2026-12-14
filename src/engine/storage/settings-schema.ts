@@ -1,5 +1,6 @@
 import { QUALITY_PRIORITY, type Quality } from '@/lib/quality';
 import { bool, json, num, obfuscated, oneOf, str } from './codecs';
+import { LANGUAGE_CODES } from '@/i18n/languages';
 import { defineSetting, type SettingDef } from './settings';
 import { DEFAULT_SHORTCUTS, type Shortcut, type ShortcutAction } from './shortcuts-schema';
 import type { StoredTrack } from './stored';
@@ -131,6 +132,11 @@ const BINAURAL_DEFAULTS: BinauralConfig = {
 const FONT_DEFAULTS: FontConfig = { type: 'preset', family: 'Inter' };
 
 export const SETTINGS = {
+    language: defineSetting<string>({
+        key: 'monochrome-language',
+        codec: oneOf(['auto', ...LANGUAGE_CODES]),
+        fallback: 'auto',
+    }),
     volume: number('volume', 0.7, 0, 1),
     muted: flag('muted', false),
     playbackQuality: defineSetting<Quality>({

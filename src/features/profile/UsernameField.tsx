@@ -1,14 +1,16 @@
 import { useId } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Field, Input } from '@/ui';
+import type { MessageKey } from '@/i18n/keys';
 import type { UsernameCheck } from './useUsernameCheck';
 
-const MESSAGES: Partial<Record<UsernameCheck, { error?: string; hint?: string }>> = {
-    empty: { error: 'Username cannot be empty' },
-    invalid: { error: 'Use letters, numbers, dots, dashes or underscores' },
-    taken: { error: 'Username is already taken' },
-    checking: { hint: 'Checking availability…' },
-    available: { hint: 'Username is available' },
-    error: { hint: 'Could not check availability' },
+const MESSAGES: Partial<Record<UsernameCheck, { error?: MessageKey; hint?: MessageKey }>> = {
+    empty: { error: 'account.profile.username.empty' },
+    invalid: { error: 'account.profile.username.invalid' },
+    taken: { error: 'account.profile.username.taken' },
+    checking: { hint: 'account.profile.username.checking' },
+    available: { hint: 'account.profile.username.available' },
+    error: { hint: 'account.profile.username.checkFailed' },
 };
 
 interface UsernameFieldProps {
@@ -18,10 +20,16 @@ interface UsernameFieldProps {
 }
 
 export function UsernameField({ value, check, onChange }: UsernameFieldProps) {
+    const { t } = useTranslation();
     const id = useId();
     const message = MESSAGES[check];
     return (
-        <Field label="Username" htmlFor={id} error={message?.error} hint={message?.hint}>
+        <Field
+            label={t('account.profile.username.label')}
+            htmlFor={id}
+            error={message?.error && t(message.error)}
+            hint={message?.hint && t(message.hint)}
+        >
             <Input
                 id={id}
                 value={value}

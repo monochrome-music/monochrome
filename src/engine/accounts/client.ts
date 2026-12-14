@@ -1,4 +1,5 @@
 import { createAuthClient } from 'better-auth/client';
+import { i18n } from '@/i18n';
 import { ApiError } from '../api/errors';
 import { authBaseUrl, dataBaseUrl, getAuthToken } from './config';
 
@@ -20,7 +21,7 @@ const errorMessage = (data: unknown, text: string, status: number): string => {
         if (typeof message === 'string' && message) return message;
         if (typeof error === 'string' && error) return error;
     }
-    return text || `Auth server error: ${status}`;
+    return text || i18n.t('engine.account.errors.server', { status });
 };
 
 const call = async <T>(base: string, path: string, init: RequestInit = {}): Promise<T> => {

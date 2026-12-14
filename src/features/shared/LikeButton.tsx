@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { Heart } from 'lucide-react';
 import { m, type TargetAndTransition } from 'motion/react';
+import { useTranslation } from 'react-i18next';
 import type { FavoriteItems, FavoriteKind } from '@/engine/types';
 import { useIsFavorite } from '@/stores/library';
 import { IconButton, type IconButtonProps } from '@/ui';
@@ -29,9 +30,10 @@ export function LikeButton<K extends FavoriteKind>({
     onToggle,
 }: LikeButtonProps<K>) {
     const liked = useIsFavorite(kind, item.id);
+    const { t } = useTranslation();
     return (
         <IconButton
-            label={liked ? 'Remove from Liked' : 'Add to Liked'}
+            label={liked ? t('shared.like.remove') : t('shared.like.add')}
             icon={
                 <m.span className={styles.icon} initial={false} animate={liked ? POP : REST}>
                     <Heart className={clsx(liked && styles.filled)} />

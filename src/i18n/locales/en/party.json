@@ -1,0 +1,79 @@
+{
+    "guest": "Guest",
+    "chat": {
+        "youtube": "YouTube video",
+        "gif": "GIF",
+        "title": "Chat",
+        "empty": "No messages yet. Say hi!",
+        "placeholder": "Message",
+        "send": "Send",
+        "typingOne": "{{name}} is typing…",
+        "typingTwo": "{{first}} and {{second}} are typing…",
+        "typingMany_one": "{{name}} and {{count}} other are typing…",
+        "typingMany_other": "{{name}} and {{count}} others are typing…"
+    },
+    "ended": {
+        "title": "Party ended",
+        "description": "The host has ended the listening party."
+    },
+    "join": {
+        "title": "Join Party",
+        "confirm": "You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?",
+        "action": "Join Party",
+        "pickNickname": "Pick a Nickname",
+        "asGuest": "Join as Guest",
+        "pickNicknameDescription": "You don't have a profile yet. Pick a nickname so other people in the party can see who you are.",
+        "guestDescription": "Enter a nickname to join the party!",
+        "nicknamePlaceholder": "Your nickname",
+        "joining": "Joining party",
+        "failed": "Failed to join the party. It may have ended."
+    },
+    "members": {
+        "title": "Listeners",
+        "host": "Host",
+        "you": "You"
+    },
+    "nowPlaying": {
+        "nothing": "Nothing playing",
+        "hostHint": "Play something to start the party",
+        "guestHint": "Waiting for the host to play something",
+        "playing": "Now playing",
+        "paused": "Paused"
+    },
+    "hero": {
+        "badge": "Listening Party",
+        "copyInvite": "Copy invite",
+        "leave": "Leave",
+        "unknownHost": "Unknown",
+        "meta_one": "Hosted by {{host}} · {{count}} listening",
+        "meta_other": "Hosted by {{host}} · {{count}} listening",
+        "endConfirm": {
+            "title": "End Party?",
+            "description": "Leaving will end the party for everyone. Are you sure?",
+            "confirm": "End Party"
+        }
+    },
+    "requests": {
+        "title": "Requests",
+        "empty": "No requests yet. Right-click a song and choose Request.",
+        "unknownTitle": "Unknown title",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Member",
+        "queue": "Queue",
+        "added": "Added \"{{title}}\" to queue"
+    },
+    "landing": {
+        "title": "Listening Parties",
+        "lede": "Listen to music together with your friends in real time. Host controls the music, everyone enjoys it.",
+        "unavailableTitle": "Temporarily unavailable",
+        "unavailable": "Listening parties could not connect to the realtime server. Try again in a moment.",
+        "guestHint": "Hosting as a guest works. Sign in to use your profile name and avatar in chat.",
+        "signIn": "Sign In",
+        "alreadyIn": "You are already in a listening party.",
+        "return": "Return to Party",
+        "namePlaceholder": "Party Name",
+        "nameLabel": "Party name",
+        "create": "Create Listening Party",
+        "createFailed": "Could not create party"
+    }
+}

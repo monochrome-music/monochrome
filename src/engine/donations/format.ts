@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n';
+import { formatNumber } from '@/i18n/format';
 import type { DonationGoal, Supporter } from './types';
 
 const ICONS: Record<string, string> = {
@@ -32,15 +34,16 @@ export const formatCrypto = (value: number): string =>
         .toFixed(8)
         .replace(/\.?0+$/, '');
 
-export const formatUsd = (value: number): string =>
-    Number(value).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+export const formatUsd = (value: number): string => formatNumber(Number(value), { style: 'currency', currency: 'USD' });
 
 export const goalPercent = (goal: DonationGoal): number => Math.max(0, Math.min(100, Number(goal.percent) || 0));
 
 export const goalTarget = (goal: DonationGoal): string => {
     const count = Number(goal.count) || 0;
-    const suffix = count ? ` · ${count} donation${count === 1 ? '' : 's'}` : '';
-    return `raised of ${formatUsd(goal.goal)} goal${suffix}`;
+    const target = formatUsd(goal.goal);
+    return count
+        ? i18n.t('engine.donations.goal.targetWithCount', { goal: target, count })
+        : i18n.t('engine.donations.goal.target', { goal: target });
 };
 
 export const uniqueSupporters = (supporters: readonly Supporter[] = []): Supporter[] => {

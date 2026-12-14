@@ -9,7 +9,7 @@
     border-radius: var(--radius-md);
     color: var(--color-fg);
     font-size: var(--text-sm);
-    text-align: left;
+    text-align: start;
     transition:
         border-color var(--duration-fast) var(--ease-out),
         background-color var(--duration-fast) var(--ease-out),
@@ -192,7 +192,7 @@
 
 .coinIcon .coinNetwork {
     position: absolute;
-    right: calc(var(--space-1) * -1);
+    inset-inline-end: calc(var(--space-1) * -1);
     bottom: calc(var(--space-1) * -1);
     width: var(--text-xs);
     height: var(--text-xs);

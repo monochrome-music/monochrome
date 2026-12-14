@@ -1,0 +1,958 @@
+{
+    "tabs": {
+        "appearance": "Uiterlijk",
+        "interface": "Interface",
+        "audio": "Audio",
+        "scrobbling": "Scrobbelen",
+        "downloads": "Downloads",
+        "system": "Systeem"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "Thema",
+            "typography": "Typografie",
+            "effects": "Effecten",
+            "fullscreenPlayer": "Speler op volledig scherm",
+            "visualizer": "Visualizer"
+        },
+        "theme": {
+            "label": "Thema",
+            "keywords": "kleur donker licht palet aangepast thema color dark light",
+            "options": {
+                "system": "Systeem",
+                "monochrome": "Zwart",
+                "white": "Wit",
+                "dark": "Donker",
+                "ocean": "Oceaan",
+                "purple": "Paars",
+                "forest": "Bos",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "Aangepast"
+            },
+            "custom": {
+                "background": "Achtergrond",
+                "text": "Tekst",
+                "accent": "Accent",
+                "surface": "Oppervlak",
+                "border": "Rand"
+            }
+        },
+        "font": {
+            "label": "Lettertype",
+            "description": "Kies uit presets, Google Fonts, URL's of upload je eigen lettertype",
+            "keywords": "lettertype font letter typografie familie google uploaden",
+            "sourceLabel": "Bron van lettertype",
+            "google": {
+                "label": "Google Font",
+                "description": "Naam van lettertype of een link naar fonts.google.com"
+            },
+            "preset": {
+                "label": "Preset",
+                "description": "Ingebouwde lettertypen",
+                "ariaLabel": "Lettertypepreset"
+            },
+            "uploaded": {
+                "failed": "Uploaden van lettertype mislukt",
+                "deleteConfirm": "{{name}} verwijderen?",
+                "label": "Geüploade lettertypen",
+                "description": "WOFF-, WOFF2-, TTF- of OTF-bestanden op dit apparaat",
+                "upload": "Uploaden",
+                "delete": "{{name}} verwijderen"
+            },
+            "url": {
+                "label": "URL van lettertype",
+                "description": "Link naar een .woff-, .woff2-, .ttf- of .otf-bestand",
+                "nameLabel": "Naam van lettertype",
+                "namePlaceholder": "Naam (optioneel)"
+            },
+            "sources": {
+                "preset": "Preset",
+                "google": "Google Fonts",
+                "url": "URL",
+                "upload": "Uploaden"
+            },
+            "presets": {
+                "interDefault": "Inter (standaard)",
+                "systemUi": "Systeemlettertype",
+                "monospace": "Monospace"
+            }
+        },
+        "fontSize": {
+            "label": "Lettergrootte",
+            "description": "Basislettergrootte (50–200%)"
+        },
+        "dynamicColor": {
+            "label": "Dynamische kleuren",
+            "description": "Stem de accentkleur af op de huidige albumhoes"
+        },
+        "albumBackground": {
+            "label": "Albumhoes als achtergrond",
+            "description": "Gebruik een vervaagde albumhoes als achtergrond van de albumpagina"
+        },
+        "waveformSeekbar": {
+            "label": "Golfvorm in voortgangsbalk",
+            "description": "Toon de golfvorm van het nummer in de voortgangsbalk (experimenteel)"
+        },
+        "disableBlur": {
+            "label": "Vervagingseffecten uitschakelen",
+            "description": "Zet vervagingseffecten in de hele app uit"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "Actie bij klikken op hoes",
+            "description": "Wat er gebeurt als je op volledig scherm op de hoes klikt",
+            "options": {
+                "exit": "Volledig scherm sluiten",
+                "hideUi": "Interface verbergen",
+                "pauseResume": "Pauzeren/hervatten",
+                "next": "Volgend nummer",
+                "previous": "Vorig nummer",
+                "nothing": "Niets doen"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "Vierkante albumhoes",
+            "description": "Rond de albumhoes op volledig scherm niet af"
+        },
+        "cdAlbumCover": {
+            "label": "Albumhoes als cd",
+            "description": "Laat de albumhoes op volledig scherm draaien als een cd"
+        },
+        "visualizer": {
+            "label": "Visualizer op volledig scherm",
+            "description": "Toon de visualizer op volledig scherm"
+        },
+        "visualizerPreset": {
+            "label": "Visualizerstijl",
+            "description": "Stijl van de visualisatie",
+            "options": {
+                "lcd": "LCD-pixels",
+                "particles": "Deeltjes"
+            }
+        },
+        "visualizerMode": {
+            "label": "Visualizermodus",
+            "description": "Hoe de visualizer op volledig scherm wordt getekend",
+            "options": {
+                "solid": "Effen achtergrond",
+                "blended": "Gemengd met albumhoes"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "Slimme intensiteit",
+            "description": "Pas de intensiteit aan op de energie van het nummer"
+        },
+        "visualizerSensitivity": {
+            "label": "Gevoeligheid van visualizer",
+            "description": "Intensiteit van de visualizereffecten."
+        },
+        "visualizerDimAmount": {
+            "label": "Helderheid van visualizer",
+            "description": "Verlaag dit als de visualizer te fel is"
+        },
+        "butterchurnCycle": {
+            "label": "Presets wisselen",
+            "description": "Wissel automatisch van preset"
+        },
+        "butterchurnPreset": {
+            "label": "Butterchurn-preset",
+            "description": "Kies een specifieke preset",
+            "loading": "Laden…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "Wisselduur",
+            "description": "Seconden tussen presetwissels"
+        },
+        "butterchurnRandomize": {
+            "label": "Willekeurige presets",
+            "description": "Kies de volgende preset willekeurig"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "Taal",
+            "homePage": "Homepagina",
+            "cardsTracks": "Kaarten en nummers",
+            "nowPlaying": "Wordt nu afgespeeld",
+            "navigation": "Navigatie",
+            "sidebar": "Zijbalk",
+            "notifications": "Meldingen"
+        },
+        "homeRecommendedSongs": {
+            "label": "Aanbevolen nummers tonen",
+            "description": "Toon aanbevolen nummers op de homepagina"
+        },
+        "homeRecommendedAlbums": {
+            "label": "Aanbevolen albums tonen",
+            "description": "Toon aanbevolen albums op de homepagina"
+        },
+        "homeRecommendedArtists": {
+            "label": "Aanbevolen artiesten tonen",
+            "description": "Toon aanbevolen artiesten op de homepagina"
+        },
+        "homeJumpBackIn": {
+            "label": "Verder luisteren tonen",
+            "description": "Toon recente albums, playlists en mixen"
+        },
+        "homeEditorsPicks": {
+            "label": "Keuze van de redactie tonen",
+            "description": "Toon geselecteerde albumtips"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "Keuze van de redactie shufflen",
+            "description": "Willekeurige volgorde bij elke keer laden"
+        },
+        "editorsPicksSource": {
+            "label": "Bron van keuze van de redactie",
+            "description": "Welke lijst met keuzes van de redactie wordt getoond",
+            "current": "Huidig"
+        },
+        "compactArtistCards": {
+            "label": "Compacte artiesten",
+            "description": "Toon artiestenkaarten in een compacte horizontale indeling"
+        },
+        "compactAlbumCards": {
+            "label": "Compacte albums",
+            "description": "Toon albumkaarten in een compacte horizontale indeling"
+        },
+        "showQualityBadges": {
+            "label": "Kwaliteitslabels tonen",
+            "description": "Toon het afgespeelde formaat (bijv. FLAC 16/44.1)"
+        },
+        "useAlbumReleaseYear": {
+            "label": "Releasejaar van album",
+            "description": "Toon het oorspronkelijke jaar van het album in plaats van de datum van het nummer"
+        },
+        "likeAlbumTracks": {
+            "label": "Albumnummers aan favorieten toevoegen",
+            "description": "Voeg elk nummer toe aan Favoriete nummers als je een album aan favorieten toevoegt"
+        },
+        "nowPlayingMode": {
+            "label": "Actie bij klikken op albumhoes",
+            "description": "Wat er opent als je op de albumhoes in de speler klikt",
+            "options": {
+                "album": "Naar album",
+                "cover": "Volledig scherm",
+                "lyrics": "Songtekstpaneel"
+            }
+        },
+        "romaji": {
+            "label": "Songteksten in romaji",
+            "description": "Toon Japanse songteksten in Latijnse letters"
+        },
+        "closeModalsOnNavigation": {
+            "label": "Panelen sluiten bij navigeren",
+            "description": "Sluit vensters, songtekst en wachtrij als je van pagina wisselt"
+        },
+        "interceptBackToCloseModals": {
+            "label": "Terug sluit eerst panelen",
+            "description": "Op Terug drukken sluit open panelen voordat er wordt genavigeerd"
+        },
+        "sidebarItems": {
+            "label": "Items in zijbalk",
+            "description": "Kies welke links in de zijbalk staan en sleep om ze te herschikken",
+            "keywords": "home bibliotheek recent onuitgebracht doneren instellingen over discord party luisterparty github volgorde zijbalk",
+            "items": {
+                "recent": "Recent",
+                "unreleased": "Onuitgebracht",
+                "donate": "Doneren",
+                "about": "Over",
+                "parties": "Luisterparty's"
+            },
+            "show": "{{label}} tonen in zijbalk",
+            "move": "{{label}} verplaatsen (Alt + pijltjestoetsen)"
+        },
+        "donationPrompts": {
+            "label": "Donatieherinneringen",
+            "description": "Nodig je af en toe uit om Monochrome te steunen"
+        },
+        "language": {
+            "keywords": "taal language landinstelling vertaling"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "Afspelen",
+            "volume": "Volume",
+            "spatialAudio": "Ruimtelijk geluid",
+            "equalizer": "Equalizer"
+        },
+        "deviceSync": {
+            "label": "Synchroniseren tussen apparaten",
+            "description": "Spiegel het afspelen tussen je ingelogde apparaten en kies waar de muziek speelt. Zet dit uit om op elk apparaat andere nummers af te spelen.",
+            "keywords": "verbinden apparaten afstandsbediening overzetten connect"
+        },
+        "deviceName": {
+            "label": "Apparaatnaam",
+            "description": "Hoe dit apparaat op je andere apparaten wordt weergegeven",
+            "keywords": "verbinden apparaten connect"
+        },
+        "streamingQuality": {
+            "label": "Streamingkwaliteit",
+            "description": "Standaardkwaliteit voor streams",
+            "keywords": "lossless hoog laag kwaliteit bitrate"
+        },
+        "crossfade": {
+            "label": "Crossfade",
+            "description": "Laat het einde en begin van nummers overlappen"
+        },
+        "crossfadeDuration": {
+            "label": "Duur van crossfade",
+            "description": "Hoe lang nummers overlappen"
+        },
+        "silenceRemoval": {
+            "label": "Stilte verwijderen",
+            "description": "Sla stilte aan het begin en einde over"
+        },
+        "playbackSpeed": {
+            "label": "Afspeelsnelheid",
+            "description": "Afspeelsnelheid (0,01x–100x)",
+            "valueLabel": "Waarde van afspeelsnelheid",
+            "reset": "Afspeelsnelheid resetten"
+        },
+        "preservePitch": {
+            "label": "Toonhoogte behouden",
+            "description": "Behoud de oorspronkelijke toonhoogte als je de snelheid wijzigt"
+        },
+        "replayGainMode": {
+            "label": "ReplayGain-modus",
+            "description": "Normaliseer het volume tussen nummers",
+            "options": {
+                "off": "Uit",
+                "track": "Nummer",
+                "album": "Album"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "ReplayGain-voorversterking",
+            "description": "Extra versterking in dB"
+        },
+        "exponentialVolume": {
+            "label": "Exponentieel volume",
+            "description": "Fijnere regeling bij laag volume"
+        },
+        "monoAudio": {
+            "label": "Mono-audio",
+            "description": "Combineer linker- en rechterkanaal"
+        },
+        "binaural": {
+            "label": "Binaurale / ruimtelijke DSP",
+            "description": "HRTF-rendering voor 3D-audio, crossfeed voor stereo",
+            "keywords": "crossfeed hrtf stereobreedte koptelefoon ruimtelijk binauraal 3d",
+            "hrtfPresets": {
+                "intimate": "Intiem",
+                "studio": "Studio",
+                "wide": "Breed"
+            },
+            "crossfeedLevels": {
+                "low": "Laag",
+                "medium": "Middel",
+                "high": "Hoog"
+            },
+            "status": {
+                "idle": "Start met afspelen",
+                "multichannel_one": "Meerkanaals-HRTF ({{count}} kanaal)",
+                "multichannel_other": "Meerkanaals-HRTF ({{count}} kanalen)",
+                "stereo": "Stereo: crossfeed en breedte"
+            },
+            "hrtfOption": "{{name}} ({{angle}})",
+            "crossfeed": {
+                "label": "Crossfeed",
+                "description": "Simuleer luidsprekerweergave op een koptelefoon"
+            },
+            "crossfeedLevel": "Crossfeedniveau",
+            "hrtfPreset": {
+                "label": "HRTF-preset",
+                "description": "Virtuele luidsprekerhoek voor meerkanaalsweergave"
+            },
+            "stereoWidth": {
+                "label": "Stereobreedte",
+                "description": "Pas de ruimtelijke breedte aan (0 = mono, 1 = neutraal, 2 = breed)"
+            },
+            "widthAmount": "Mate van breedte"
+        },
+        "eqStudio": {
+            "label": "EQ-studio",
+            "description": "Grafisch, parametrisch en AutoEQ",
+            "keywords": "equalizer eq preset band voorversterking preamp koptelefoon autoeq parametrisch klassiek legacy"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "Scrobbelen"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "Scrobbledrempel",
+            "description": "Hoeveel van een nummer je moet afspelen voordat het telt"
+        },
+        "lastfmPassword": {
+            "label": "Inloggen bij Last.fm met wachtwoord",
+            "title": "Inloggen met wachtwoord",
+            "hint": "De autorisatie is niet voltooid. Log in plaats daarvan rechtstreeks in bij Last.fm.",
+            "usernameLabel": "Last.fm-gebruikersnaam",
+            "username": "Gebruikersnaam",
+            "passwordLabel": "Last.fm-wachtwoord",
+            "password": "Wachtwoord",
+            "signIn": "Inloggen"
+        },
+        "lastfmCredentials": {
+            "label": "Eigen API-gegevens",
+            "description": "Gebruik je eigen Last.fm-API-sleutel en -secret",
+            "hint": "Als je gegevens opslaat of wist, word je uitgelogd bij Last.fm.",
+            "apiKeyLabel": "Last.fm-API-sleutel",
+            "apiKey": "API-sleutel",
+            "apiSecretLabel": "Last.fm-API-secret",
+            "apiSecret": "API-secret",
+            "saved": "Last.fm-gegevens opgeslagen",
+            "clear": "Wissen"
+        },
+        "listenbrainz": {
+            "description": "Stuur je luisterbeurten naar ListenBrainz"
+        },
+        "listenbrainzToken": {
+            "label": "Gebruikerstoken",
+            "description": "Te vinden in je profielinstellingen bij ListenBrainz",
+            "placeholder": "Token"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "Eigen API-URL",
+            "description": "Voor zelf gehoste instanties; laat leeg voor listenbrainz.org"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "Love bij favoriet",
+            "description": "Geef nummers een love op ListenBrainz als je ze hier aan je favorieten toevoegt"
+        },
+        "maloja": {
+            "description": "Stuur scrobbles naar een zelf gehoste Maloja-server"
+        },
+        "malojaToken": {
+            "label": "API-sleutel",
+            "placeholder": "API-sleutel"
+        },
+        "malojaCustomUrl": {
+            "label": "Server-URL"
+        },
+        "connect": {
+            "keywords": "verbinden ontkoppelen love favoriet scrobbelen scrobble account koppelen",
+            "connected": "Verbonden",
+            "connectedAs": "Verbonden als {{username}}",
+            "opening": "Autorisatie openen…",
+            "waiting": "Wachten op autorisatie…",
+            "description": "Scrobbel wat je beluistert naar {{service}}",
+            "disconnect": "Ontkoppelen",
+            "connect": "Verbinden",
+            "enable": {
+                "label": "Scrobbelen inschakelen",
+                "description": "Stuur afgespeelde nummers naar {{service}}"
+            },
+            "loveOnLike": {
+                "label": "Love bij favoriet",
+                "description": "Geef nummers een love op {{service}} als je ze hier aan je favorieten toevoegt"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "Kwaliteit",
+            "bulkDownloads": "Bulkdownloads",
+            "fileNaming": "Bestandsnamen",
+            "metadataExtras": "Metadata en extra's",
+            "playlistFiles": "Playlistbestanden"
+        },
+        "downloadQuality": {
+            "label": "Downloadkwaliteit",
+            "description": "Kwaliteit voor gedownloade nummers",
+            "keywords": "mp3 ogg opus aac flac formaat kwaliteit bestandsformaat"
+        },
+        "losslessContainer": {
+            "label": "Lossless-container",
+            "description": "Containerformaat voor lossless downloads",
+            "keywords": "flac alac apple container formaat",
+            "options": {
+                "nochange": "Niet wijzigen"
+            }
+        },
+        "coverArtSize": {
+            "label": "Grootte van albumhoes",
+            "description": "Grootte van gedownloade en ingesloten albumhoezen"
+        },
+        "bulkMethod": {
+            "label": "Methode voor bulkdownloads",
+            "description": "Hoe meerdere nummers worden opgeslagen",
+            "keywords": "zip map lokaal los afzonderlijk bestanden",
+            "options": {
+                "zip": "ZIP-archief",
+                "folder": "Map kiezen",
+                "local": "Lokale mediamap",
+                "individual": "Afzonderlijke bestanden"
+            }
+        },
+        "rememberFolder": {
+            "label": "Laatste map onthouden",
+            "description": "Opgeslagen map resetten",
+            "toggleDescription": "Hergebruik de laatste map die je met Map kiezen hebt gekozen",
+            "reset": {
+                "label": "Opgeslagen map resetten",
+                "description": "Vergeet de onthouden map",
+                "done": "Opgeslagen map gewist",
+                "action": "Resetten"
+            }
+        },
+        "singlesToFolder": {
+            "label": "Losse downloads naar map",
+            "description": "Sla losse nummers op in de map in plaats van via de browser"
+        },
+        "forceZipBlob": {
+            "label": "ZIP als blob forceren",
+            "description": "Bouw ZIP-bestanden in het geheugen",
+            "toggleDescription": "Bouw ZIP-bestanden in het geheugen; gebruik dit als streamen mislukt"
+        },
+        "filenameTemplate": {
+            "label": "Sjabloon voor bestandsnaam",
+            "keywords": "tokens variabelen nummer tracknummer artiest titel bestandsnaam",
+            "tokens": "Tokens: {discNumber}, {trackNumber}, {artist}, {title}, {album}"
+        },
+        "folderTemplate": {
+            "label": "Sjabloon voor map",
+            "keywords": "tokens variabelen album artiest jaar map",
+            "tokens": "Tokens: {albumTitle}, {albumArtist}, {year}; gebruik / voor submappen"
+        },
+        "playlistSeparateDiscs": {
+            "label": "Schijven scheiden",
+            "description": "Zet releases met meerdere schijven in aparte Disc-mappen"
+        },
+        "writeArtistsSeparately": {
+            "label": "Artiesten apart schrijven",
+            "description": "Schrijf elke artiest als aparte tag",
+            "toggleDescription": "Schrijf elke artiest als aparte tag (speler moet dit ondersteunen)"
+        },
+        "lyricsWithDownloads": {
+            "label": "Songteksten downloaden",
+            "description": ".lrc-bestanden toevoegen"
+        },
+        "playlistIncludeCover": {
+            "label": "Hoesbestand toevoegen",
+            "description": "cover.jpg toevoegen"
+        },
+        "playlistGenerateM3u": {
+            "label": "M3U genereren",
+            "description": "Een M3U-playlist toevoegen"
+        },
+        "playlistGenerateM3u8": {
+            "label": "M3U8 genereren",
+            "description": "Een extended M3U8-playlist toevoegen"
+        },
+        "playlistGenerateCue": {
+            "label": "CUE genereren",
+            "description": "Een CUE-sheet voor albums toevoegen"
+        },
+        "playlistGenerateNfo": {
+            "label": "NFO genereren",
+            "description": "Een NFO-infobestand toevoegen"
+        },
+        "playlistGenerateJson": {
+            "label": "JSON genereren",
+            "description": "Een JSON-bestand met metadata toevoegen"
+        },
+        "playlistRelativePaths": {
+            "label": "Relatieve paden",
+            "description": "Gebruik relatieve paden in playlistbestanden"
+        },
+        "playlistFiles": {
+            "keywords": "zip archief playlist afspeellijst bestanden"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "Account",
+            "general": "Algemeen",
+            "data": "Gegevens",
+            "debug": "Foutopsporing",
+            "dangerZone": "Gevarenzone",
+            "about": "Over"
+        },
+        "account": {
+            "label": "Account",
+            "description": "Log in om je bibliotheek te synchroniseren",
+            "keywords": "inloggen uitloggen synchroniseren sync cloud account discord google github",
+            "signedOut": "Log in om je bibliotheek, playlists en geschiedenis te synchroniseren",
+            "signIn": "Inloggen",
+            "syncError": "Synchronisatiefout: {{error}}",
+            "signedIn": "Ingelogd",
+            "manage": "Beheren",
+            "signOut": "Uitloggen"
+        },
+        "shortcuts": {
+            "label": "Sneltoetsen",
+            "description": "Sneltoetsen bekijken en aanpassen",
+            "keywords": "toetsen sneltoetsen toetsenbord hotkeys shortcuts toetscombinaties",
+            "actions": {
+                "playPause": "Afspelen / pauzeren",
+                "seekForward": "10 s vooruitspoelen",
+                "seekBackward": "10 s terugspoelen",
+                "nextTrack": "Volgend nummer",
+                "previousTrack": "Vorig nummer",
+                "volumeUp": "Volume omhoog",
+                "volumeDown": "Volume omlaag",
+                "mute": "Dempen / dempen opheffen",
+                "shuffle": "Shuffle aan/uit",
+                "repeat": "Herhalen aan/uit",
+                "queue": "Wachtrij openen",
+                "lyrics": "Songtekst weergeven/verbergen",
+                "search": "Naar zoekveld",
+                "escape": "Vensters sluiten",
+                "visualizerNext": "Volgende visualizerpreset",
+                "visualizerPrev": "Vorige visualizerpreset",
+                "visualizerCycle": "Automatisch wisselen van visualizer aan/uit",
+                "multiSelectToggle": "Nummer selecteren/deselecteren (afzonderlijk)",
+                "multiSelectRange": "Reeks nummers selecteren"
+            },
+            "change": "Sneltoets wijzigen voor {{action}}",
+            "pressKeys": "Druk op toetsen…",
+            "resetOne": "{{action}} resetten",
+            "help": "Klik op een sneltoets en druk dan op de nieuwe toetscombinatie. Esc annuleert.",
+            "resetAll": "Alles resetten",
+            "customize": "Aanpassen"
+        },
+        "pwaAutoUpdate": {
+            "label": "App automatisch updaten",
+            "description": "Installeer nieuwe versies automatisch"
+        },
+        "analytics": {
+            "label": "Gebruiksstatistieken",
+            "description": "Stuur anonieme gebruiksgegevens om de app te helpen verbeteren"
+        },
+        "libraryBackup": {
+            "label": "Back-up van bibliotheek",
+            "description": "Exporteer of importeer je bibliotheek en geschiedenis als JSON",
+            "keywords": "exporteren importeren back-up backup",
+            "invalid": "Geen back-up van een bibliotheek",
+            "imported": "Bibliotheek geïmporteerd",
+            "nothingNew": "Niets nieuws om te importeren"
+        },
+        "settingsBackup": {
+            "label": "Back-up van instellingen",
+            "description": "Exporteer of importeer alle app-instellingen als JSON",
+            "keywords": "exporteren importeren back-up backup",
+            "invalid": "Geen back-up van instellingen"
+        },
+        "cache": {
+            "label": "Cache",
+            "description": "Slaat API-antwoorden op om minder verzoeken te doen",
+            "keywords": "cache wissen legen opschonen",
+            "cleared": "Cache gewist",
+            "clear": "Cache wissen"
+        },
+        "blockedContent": {
+            "label": "Geblokkeerde content",
+            "description": "Artiesten, albums en nummers die niet in aanbevelingen worden getoond",
+            "keywords": "blokkeren deblokkeren verbergen geblokkeerd",
+            "unknownArtist": "Artiest {{id}}",
+            "alwaysHidden": "Altijd verborgen",
+            "unblock": "{{name}} deblokkeren",
+            "clearConfirm": {
+                "title": "Alles deblokkeren?",
+                "description": "Alle geblokkeerde artiesten, albums en nummers worden weer getoond.",
+                "confirm": "Alles deblokkeren"
+            },
+            "summary_one": "Artiesten, albums en nummers die niet in aanbevelingen worden getoond ({{count}})",
+            "summary_other": "Artiesten, albums en nummers die niet in aanbevelingen worden getoond ({{count}})",
+            "manage": "Beheren",
+            "clearAll": "Alles wissen",
+            "artists_one": "Artiesten ({{count}})",
+            "artists_other": "Artiesten ({{count}})",
+            "albums_one": "Albums ({{count}})",
+            "albums_other": "Albums ({{count}})",
+            "tracks_one": "Nummers ({{count}})",
+            "tracks_other": "Nummers ({{count}})"
+        },
+        "sourceLock": {
+            "label": "Bron vastzetten",
+            "description": "Probeer maar één bron en geef een foutmelding als die het nummer niet heeft",
+            "options": {
+                "auto": "Automatisch"
+            }
+        },
+        "devMode": {
+            "label": "Ontwikkelaarsmodus",
+            "description": "Stuur alle API-verzoeken via een lokale catalogus-API-server"
+        },
+        "devModeUrl": {
+            "label": "API-URL voor ontwikkelaarsmodus",
+            "description": "URL van je lokale catalogus-API"
+        },
+        "resetLocalData": {
+            "label": "Lokale gegevens resetten",
+            "description": "Wis alle lokale opslag en cache",
+            "keywords": "wissen verwijderen leegmaken resetten",
+            "confirm": {
+                "title": "Lokale gegevens resetten?",
+                "description": "Hiermee worden je lokale bibliotheek, instellingen en cache op dit apparaat gewist. Cloudsynchronisatie blijft behouden.",
+                "descriptionOffline": "Hiermee worden je lokale bibliotheek, instellingen, cache en offline downloads op dit apparaat gewist. Cloudsynchronisatie blijft behouden.",
+                "confirm": "Resetten"
+            },
+            "rowDescription": "Wis alle lokale opslag en cache (cloudsynchronisatie blijft behouden)",
+            "action": "Resetten"
+        },
+        "clearCloudData": {
+            "label": "Cloudgegevens wissen",
+            "description": "Verwijder al je gegevens uit de cloud",
+            "keywords": "verwijderen account synchroniseren sync cloud",
+            "confirm": {
+                "title": "Cloudgegevens verwijderen?",
+                "description": "Hiermee wordt alles verwijderd wat met je account is gesynchroniseerd. Dit kan niet ongedaan worden gemaakt."
+            },
+            "done": "Cloudgegevens verwijderd",
+            "failed": "Kan cloudgegevens niet verwijderen",
+            "rowDescription": "Verwijder al je gegevens uit de cloud; kan niet ongedaan worden gemaakt",
+            "action": "Wissen"
+        },
+        "about": {
+            "label": "Over Monochrome",
+            "description": "Versie en broncode",
+            "keywords": "versie github broncode",
+            "version": "Versie {{version}}",
+            "source": "Broncode"
+        },
+        "importFailed": "Importeren mislukt"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "Lossless",
+        "high": "Hoog",
+        "low": "Laag"
+    },
+    "page": {
+        "search": "Instellingen zoeken",
+        "sections": "Onderdelen van instellingen",
+        "noResults": "Geen instellingen gevonden",
+        "noResultsDescription": "Niets gevonden voor “{{query}}”."
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "{{label}} resetten",
+    "eq": {
+        "studioDescription": "Grafisch, parametrisch, AutoEQ en ruimtecorrectie voor luidsprekers",
+        "modeLabel": "Equalizermodus",
+        "modes": {
+            "legacy": "Klassieke EQ",
+            "parametric": "Parametrische EQ",
+            "autoeq": "AutoEQ",
+            "speaker": "Luidspreker-EQ"
+        },
+        "howTo": {
+            "label": "Zo werkt het",
+            "legacy": {
+                "title": "Klassieke EQ – grafische equalizer",
+                "step1": "Stel bovenaan het aantal banden (3–32) en het frequentiebereik (Min/Max Hz) in om de indeling van de equalizer aan te passen.",
+                "step2": "Sleep de schuifregelaars om elke frequentieband te versterken of te verzwakken. De banden zijn logaritmisch over je bereik verdeeld.",
+                "step3": "Kies een preset (Basversterker, Rock, Stemversterker enz.) als startpunt – presets schalen automatisch mee met je aantal banden.",
+                "step4": "Gebruik de schuifregelaar voor voorversterking om het totale niveau te verhogen of te verlagen – verlaag hem als je vervorming hoort door grote versterkingen.",
+                "step5": "Sla je eigen presets op met een naam, zodat je ze later terug kunt halen.",
+                "step6": "Exporteren slaat de EQ op in EqualizerAPO-tekstformaat. APO exporteren slaat een GraphicEQ-configuratieregel op die je direct in config.txt van Equalizer APO kunt plakken.",
+                "step7": "Importeren laadt EQ-instellingen uit EqualizerAPO-tekstbestanden of eenvoudige CSV-bestanden met frequentie/versterking – punten worden automatisch aan je huidige banden gekoppeld.",
+                "step8": "Klik op Resetten om alle banden terug te zetten op 0 dB.",
+                "tip1": "Tip: verzwak probleemfrequenties in plaats van andere te versterken – dat klinkt schoner en voorkomt clipping."
+            },
+            "autoeq": {
+                "title": "AutoEQ – koptelefooncorrectie",
+                "step1": "Selecteer je koptelefoon door in de database te zoeken.",
+                "step2": "Kies een doelcurve – Harman is het populairst.",
+                "step3": "Stel het aantal filterbanden in (meer = fijnere correctie, 10 is een goede standaard).",
+                "step4": "Klik op AutoEQ uitvoeren – het algoritme maakt parametrische filters die de respons van je koptelefoon naar het doel bijsturen.",
+                "step5": "De gecorrigeerde curve in de grafiek toont het verwachte resultaat.",
+                "step6": "Sla het profiel op, zodat je direct tussen koptelefoons kunt wisselen.",
+                "tip1": "Tip: gebruik Automatische voorversterking om clipping door positieve EQ-versterking te voorkomen."
+            },
+            "parametric": {
+                "title": "Parametrische EQ – handmatige regeling",
+                "step1": "Elke band ondersteunt de filtertypen Piek, Low shelf en High shelf, met frequentie, versterking en Q (bandbreedte).",
+                "step2": "Zet elke band op Stereo, Mid of Side om te kiezen welk deel van het stereobeeld hij beïnvloedt.",
+                "step3": "Gebruik Band toevoegen en de verwijderknoppen om het aantal filters te wijzigen.",
+                "step4": "Importeer/exporteer instellingen in EqualizerAPO-formaat voor gebruik in andere apps.",
+                "tip1": "Tip: lagere Q = bredere curve, hogere Q = smallere, preciezere ingreep.",
+                "tip2": "Tips voor mid/side: zet een band op Mid om alleen het midden van het stereobeeld te bewerken (zang, bas, kick). Zet hem op Side om alleen de stereobreedte te bewerken (galm, ambiance, gepande instrumenten). Probeer op Side het laag onder 200 Hz te verzwakken voor strakkere, mono-compatibele bas – of versterk op Mid de presence rond 2–5 kHz om de zang naar voren te halen zonder de zijkanten aan te raken."
+            },
+            "speaker": {
+                "title": "Luidspreker-EQ – ruimtecorrectie",
+                "step1": "Selecteer je luidsprekeropstelling (2.0, 5.1 of 7.1).",
+                "step2": "Klik op een kanaaltab (Voor L, Voor R enz.) om aan één luidspreker tegelijk te werken.",
+                "step3": "Meten: klik op de microfoonknop – er klinkt 5 seconden roze ruis terwijl je microfoon de respons van de ruimte opneemt. Of importeer een meetbestand uit REW of een vergelijkbare tool.",
+                "step4": "Kies een doel – Harman In-Room wordt aanbevolen voor luidsprekers.",
+                "step5": "Stel de Baslimiet (geen EQ hieronder) en Ruimtelimiet (geen EQ hierboven) in – de lijnen in de grafiek tonen het actieve bereik.",
+                "step6": "Klik op AutoEQ om correctiefilters voor dat kanaal te maken.",
+                "step7": "Verfijn de filters in de bandenlijst hieronder.",
+                "step8": "Herhaal dit voor elk kanaal en kies dan JSON exporteren met alle kanalen.",
+                "tip1": "Tip: zet je microfoon op de luisterpositie. Meet elke luidspreker afzonderlijk voor het beste resultaat."
+            }
+        },
+        "target": "Doel",
+        "minHz": "Min Hz",
+        "maxHz": "Max Hz",
+        "preamp": "Voorversterking",
+        "autoeq": {
+            "loadFailed": "Kan meting niet laden",
+            "noCorrection": "Geen correctie nodig voor dit doel",
+            "applied_one": "{{count}} filter toegepast",
+            "applied_other": "{{count}} filters toegepast",
+            "selected": "Geselecteerd: {{name}}",
+            "filterBands": "Filterbanden",
+            "sampleRate": "Samplefrequentie",
+            "run": "AutoEQ uitvoeren",
+            "autoPreamp": "Automatische voorversterking",
+            "runToSave": "Voer AutoEQ uit om een profiel op te slaan",
+            "profileMeta_one": "{{target}} · {{count}} band",
+            "profileMeta_other": "{{target}} · {{count}} banden"
+        },
+        "profiles": {
+            "applied": "{{name}} toegepast",
+            "saved": "Profiel opgeslagen",
+            "name": "Naam van profiel",
+            "list": "Opgeslagen profielen",
+            "apply": "{{name}} toepassen",
+            "load": "{{name}} laden",
+            "delete": "{{name}} verwijderen",
+            "save": "Profiel opslaan",
+            "loaded": "“{{name}}” geladen",
+            "unnamed": "Naamloos"
+        },
+        "graphic": {
+            "bands": "Banden",
+            "importFailed": "Kan dat EQ-bestand niet lezen",
+            "imported": "EQ geïmporteerd",
+            "exportApo": "APO exporteren"
+        },
+        "headphones": {
+            "types": {
+                "all": "Alle typen",
+                "overEar": "Over-ear",
+                "inEar": "In-ear"
+            },
+            "search": "Koptelefoons zoeken",
+            "loadingDatabase": "Koptelefoondatabase laden…",
+            "searchCount_one": "{{count}} koptelefoon doorzoeken",
+            "searchCount_other": "{{count}} koptelefoons doorzoeken",
+            "type": "Type koptelefoon",
+            "label": "Koptelefoons",
+            "loading": "Laden",
+            "noResults": "Geen koptelefoons gevonden voor “{{query}}”."
+        },
+        "parametric": {
+            "types": {
+                "peaking": "Piek",
+                "lowShelf": "Low shelf",
+                "highShelf": "High shelf"
+            },
+            "channels": {
+                "stereo": "Stereo",
+                "mid": "Mid",
+                "side": "Side"
+            },
+            "bandType": "Type van band {{band}}",
+            "bandFrequency": "Frequentie van band {{band}} (Hz)",
+            "bandGain": "Versterking van band {{band}}",
+            "bandQ": "Q van band {{band}}",
+            "bandChannel": "Kanaal van band {{band}}",
+            "removeBand": "Band {{band}} verwijderen",
+            "addBand": "Band toevoegen"
+        },
+        "presets": {
+            "custom": "Aangepast",
+            "customItem": "★ {{name}}",
+            "nameRequired": "Vul een naam voor de preset in",
+            "saved": "Preset opgeslagen",
+            "label": "Preset",
+            "delete": "Preset verwijderen",
+            "newName": "Naam van nieuwe preset",
+            "name": "Naam van preset",
+            "flat": "Vlak",
+            "bassBoost": "Basversterker",
+            "bassReducer": "Basverminderaar",
+            "trebleBoost": "Hogetonenversterker",
+            "trebleReducer": "Hogetonenverminderaar",
+            "vocalBoost": "Stemversterker",
+            "loudness": "Loudness",
+            "rock": "Rock",
+            "pop": "Pop",
+            "classical": "Klassiek",
+            "jazz": "Jazz",
+            "electronic": "Elektronisch",
+            "hipHop": "Hiphop",
+            "rAndB": "R&B",
+            "acoustic": "Akoestisch",
+            "podcast": "Podcast / spraak"
+        },
+        "graph": {
+            "label": "Frequentierespons",
+            "original": "Origineel",
+            "corrected": "Gecorrigeerd"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "Voor L",
+                "fr": "Voor R",
+                "c": "Midden",
+                "lfe": "Sub",
+                "sl": "Surr L",
+                "sr": "Surr R",
+                "sbl": "Achter L",
+                "sbr": "Achter R"
+            },
+            "micDenied": "Microfoontoegang geweigerd",
+            "measureFailed": "Meten mislukt",
+            "points_one": "{{count}} punt",
+            "points_other": "{{count}} punten",
+            "requestingMic": "Microfoontoegang vragen…",
+            "measuring": "Meten… {{percent}}",
+            "measuringAll": "Alles meten… {{percent}}",
+            "measuredAll": "{{points}} → {{channels}}",
+            "channelCount_one": "{{count}} kanaal",
+            "channelCount_other": "{{count}} kanalen",
+            "measured": "{{points}} (gemeten)",
+            "measurementInvalid": "Kan die meting niet lezen",
+            "targetInvalid": "Kan dat doel niet lezen",
+            "optimized": "{{channel}} geoptimaliseerd",
+            "optimizedCount_one": "{{count}} kanaal geoptimaliseerd",
+            "optimizedCount_other": "{{count}} kanalen geoptimaliseerd",
+            "loaded_one": "Geladen: {{count}} kanaal",
+            "loaded_other": "Geladen: {{count}} kanalen",
+            "error": "Fout: {{message}}",
+            "invalidJson": "Ongeldig JSON-formaat",
+            "configs": {
+                "stereo": "2.0 stereo",
+                "surround51": "5.1 surround",
+                "surround71": "7.1 surround"
+            },
+            "measure": "Ruimte meten met roze ruis",
+            "importMeasurement": "Meetbestand importeren",
+            "clearMeasurement": "Meting wissen",
+            "layout": "Opstelling",
+            "exportJson": "JSON exporteren",
+            "importJson": "JSON importeren",
+            "channel": "Luidsprekerkanaal",
+            "noMeasurement": "Geen meting",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "AutoEQ (alle)",
+            "measureAll": "Alles meten",
+            "importTarget": "Doelcurve importeren",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "Baslimiet",
+            "roomLimit": "Ruimtelimiet",
+            "profilesSaveFailed": "Kan luidsprekerprofielen niet opslaan",
+            "defaultProfileName": "Luidspreker {{config}}",
+            "profileName": "Naam van luidsprekerprofiel",
+            "profiles": "Opgeslagen luidsprekerprofielen",
+            "profileMeta_one": "{{config}} · {{count}} kan.",
+            "profileMeta_other": "{{config}} · {{count}} kan."
+        }
+    }
+}

@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { Ellipsis, Square, SquareCheck } from 'lucide-react';
 import { useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ExplicitBadge } from '../display/Badge';
 import { Cover } from '../display/Cover';
 import { PlayingIndicator } from '../display/PlayingIndicator';
@@ -48,13 +49,14 @@ interface LeadIconProps {
 }
 
 function LeadIcon({ title, index, cover, active, playing, selected, selecting, onSelect }: LeadIconProps) {
+    const { t } = useTranslation();
     if (selecting) {
         return (
             <button
                 type="button"
                 role="checkbox"
                 aria-checked={selected}
-                aria-label={`Select ${title}`}
+                aria-label={t('shell.ui.track.select', { title })}
                 className={clsx(styles.check, selected && styles.checked)}
                 onClick={onSelect}
             >
@@ -68,6 +70,7 @@ function LeadIcon({ title, index, cover, active, playing, selected, selecting, o
 }
 
 function TrackLead({ play, ...icon }: LeadIconProps & { play?: () => void }) {
+    const { t } = useTranslation();
     const playing = icon.active && icon.playing;
     return (
         <div className={styles.lead}>
@@ -77,7 +80,11 @@ function TrackLead({ play, ...icon }: LeadIconProps & { play?: () => void }) {
                     type="button"
                     tabIndex={-1}
                     className={clsx(styles.leadPlay, icon.cover !== undefined && styles.onCover)}
-                    aria-label={playing ? `Pause ${icon.title}` : `Play ${icon.title}`}
+                    aria-label={
+                        playing
+                            ? t('shell.ui.media.pause', { title: icon.title })
+                            : t('shell.ui.media.play', { title: icon.title })
+                    }
                     onClick={play}
                 >
                     <PlayPauseIcon playing={playing} />
@@ -129,9 +136,10 @@ export function TrackRow({
     leading,
     menuButton = true,
     renderMenu,
-    menuLabel = 'More options',
+    menuLabel,
     className,
 }: TrackRowProps) {
+    const { t } = useTranslation();
     const [menuAnchor, setMenuAnchor] = useState<Anchor>(null);
     const pressHandlers = useRowPress({
         disabled: unavailable,
@@ -189,7 +197,7 @@ export function TrackRow({
                     <button
                         type="button"
                         className={styles.menuButton}
-                        aria-label={menuLabel}
+                        aria-label={menuLabel ?? t('shell.ui.track.moreOptions')}
                         aria-haspopup="menu"
                         aria-expanded={menuAnchor !== null}
                         onClick={(event) => setMenuAnchor(event.currentTarget)}
@@ -203,7 +211,7 @@ export function TrackRow({
                     open={menuAnchor !== null}
                     anchor={menuAnchor}
                     placement="bottom-end"
-                    label={menuLabel}
+                    label={menuLabel ?? t('shell.ui.track.moreOptions')}
                     onClose={() => setMenuAnchor(null)}
                 >
                     {renderMenu()}

@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
 import { formatTime } from '@/lib/format';
 import { usePlaybackPosition, usePlayer } from '@/stores/player';
 import { useSetting } from '@/stores/settings';
@@ -8,6 +9,7 @@ import { useWaveform } from './useWaveform';
 import { Waveform } from './Waveform';
 
 export function SeekBar({ className }: { className?: string }) {
+    const { t } = useTranslation();
     const { position, duration } = usePlaybackPosition();
     const seek = usePlayer((state) => state.seek);
     const track = usePlayer((state) => state.track);
@@ -19,7 +21,7 @@ export function SeekBar({ className }: { className?: string }) {
             <Slider
                 value={position}
                 max={duration || 1}
-                label="Seek"
+                label={t('player.seek')}
                 size="sm"
                 disabled={!duration}
                 loading={loading}

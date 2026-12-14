@@ -1,10 +1,32 @@
 import { Save, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { EQ, deleteCustomPreset, saveCustomPreset } from '@/engine/audio/eq-storage';
 import { presetsForBandCount } from '@/engine/audio/eq-presets';
+import { i18n } from '@/i18n';
+import type { MessageKey } from '@/i18n/keys';
 import { Button, IconButton, Input, Select, toast } from '@/ui';
 import { useDef } from '../useDef';
 import styles from './Eq.module.css';
+
+const BUILT_IN_NAMES: Record<string, MessageKey> = {
+    flat: 'settings.eq.presets.flat',
+    bass_boost: 'settings.eq.presets.bassBoost',
+    bass_reducer: 'settings.eq.presets.bassReducer',
+    treble_boost: 'settings.eq.presets.trebleBoost',
+    treble_reducer: 'settings.eq.presets.trebleReducer',
+    vocal_boost: 'settings.eq.presets.vocalBoost',
+    loudness: 'settings.eq.presets.loudness',
+    rock: 'settings.eq.presets.rock',
+    pop: 'settings.eq.presets.pop',
+    classical: 'settings.eq.presets.classical',
+    jazz: 'settings.eq.presets.jazz',
+    electronic: 'settings.eq.presets.electronic',
+    hip_hop: 'settings.eq.presets.hipHop',
+    r_and_b: 'settings.eq.presets.rAndB',
+    acoustic: 'settings.eq.presets.acoustic',
+    podcast: 'settings.eq.presets.podcast',
+};
 
 interface PresetPickerProps {
     bandCount: number;
@@ -14,13 +36,20 @@ interface PresetPickerProps {
 }
 
 export function PresetPicker({ bandCount, gains, value, onApply }: PresetPickerProps) {
+    const { t } = useTranslation();
     const [custom] = useDef(EQ.customPresets);
     const [name, setName] = useState('');
     const builtIn = presetsForBandCount(bandCount);
     const options = [
-        { value: '', label: 'Custom' },
-        ...Object.entries(builtIn).map(([key, preset]) => ({ value: key, label: preset.name })),
-        ...Object.entries(custom).map(([key, preset]) => ({ value: key, label: `★ ${preset.name}` })),
+        { value: '', label: t('settings.eq.presets.custom') },
+        ...Object.entries(builtIn).map(([key, preset]) => {
+            const nameKey = BUILT_IN_NAMES[key];
+            return { value: key, label: nameKey ? t(nameKey) : preset.name };
+        }),
+        ...Object.entries(custom).map(([key, preset]) => ({
+            value: key,
+            label: t('settings.eq.presets.customItem', { name: preset.name }),
+        })),
     ];
 
     const apply = (key: string) => {
@@ -30,16 +59,16 @@ export function PresetPicker({ bandCount, gains, value, onApply }: PresetPickerP
 
     const save = () => {
         const id = saveCustomPreset(name, gains);
-        if (!id) return toast.error('Enter a preset name');
+        if (!id) return toast.error(i18n.t('settings.eq.presets.nameRequired'));
         setName('');
         onApply(id, [...gains]);
-        toast.success('Preset saved');
+        toast.success(i18n.t('settings.eq.presets.saved'));
     };
 
     return (
         <div className={styles.toolbar}>
             <Select
-                aria-label="Preset"
+                aria-label={t('settings.eq.presets.label')}
                 wrapperClassName={styles.grow}
                 options={options}
                 value={value}
@@ -47,7 +76,7 @@ export function PresetPicker({ bandCount, gains, value, onApply }: PresetPickerP
             />
             {custom[value] && (
                 <IconButton
-                    label="Delete preset"
+                    label={t('settings.eq.presets.delete')}
                     icon={<Trash2 />}
                     onClick={() => {
                         deleteCustomPreset(value);
@@ -56,8 +85,8 @@ export function PresetPicker({ bandCount, gains, value, onApply }: PresetPickerP
                 />
             )}
             <Input
-                aria-label="New preset name"
-                placeholder="Preset name"
+                aria-label={t('settings.eq.presets.newName')}
+                placeholder={t('settings.eq.presets.name')}
                 wrapperClassName={styles.grow}
                 value={name}
                 maxLength={50}
@@ -65,7 +94,7 @@ export function PresetPicker({ bandCount, gains, value, onApply }: PresetPickerP
                 onKeyDown={(event) => event.key === 'Enter' && save()}
             />
             <Button variant="secondary" icon={<Save />} onClick={save} disabled={!name.trim()}>
-                Save
+                {t('common.actions.save')}
             </Button>
         </div>
     );

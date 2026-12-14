@@ -1,5 +1,6 @@
 import { Download, ListPlus, Shuffle } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button, IconButton, MoreMenu, PlayPauseIcon } from '@/ui';
 import type { PlayCollection } from './usePlayCollection';
 
@@ -35,10 +36,11 @@ export function CollectionActions({
     onAddToPlaylist,
     like,
     menu,
-    menuLabel = 'More options',
+    menuLabel,
     children,
     disabled = false,
 }: CollectionActionsProps) {
+    const { t } = useTranslation();
     return (
         <>
             <Button
@@ -48,11 +50,11 @@ export function CollectionActions({
                 icon={<PlayPauseIcon playing={playback.playing} />}
                 onClick={playback.toggle}
             >
-                {playback.playing ? 'Pause' : playLabel}
+                {playback.playing ? t('common.actions.pause') : playLabel}
             </Button>
             {shuffle && (
                 <GhostAction
-                    label="Shuffle"
+                    label={t('common.actions.shuffle')}
                     icon={<Shuffle />}
                     disabled={disabled}
                     onClick={() => void playback.play(true)}
@@ -60,11 +62,16 @@ export function CollectionActions({
             )}
             {children}
             {onDownload && (
-                <GhostAction label="Download" icon={<Download />} disabled={disabled} onClick={onDownload} />
+                <GhostAction
+                    label={t('common.actions.download')}
+                    icon={<Download />}
+                    disabled={disabled}
+                    onClick={onDownload}
+                />
             )}
             {onAddToPlaylist && (
                 <GhostAction
-                    label="Add to playlist"
+                    label={t('common.actions.addToPlaylist')}
                     icon={<ListPlus />}
                     disabled={disabled}
                     onClick={onAddToPlaylist}
@@ -72,7 +79,7 @@ export function CollectionActions({
             )}
             {like}
             {menu && (
-                <MoreMenu label={menuLabel} variant="ghost" round>
+                <MoreMenu label={menuLabel ?? t('shared.collection.moreOptions')} variant="ghost" round>
                     {menu}
                 </MoreMenu>
             )}

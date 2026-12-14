@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useConnect } from '@/stores/connect';
 import { Portal } from '@/ui/overlay/Portal';
 import { useAnchoredPosition } from '@/ui/overlay/useAnchoredPosition';
@@ -10,6 +11,7 @@ import { useConnectPopover } from './popoverStore';
 import { RemoteCard } from './RemoteCard';
 
 function PopoverSurface({ anchor }: { anchor: HTMLElement }) {
+    const { t } = useTranslation();
     const [surface, setSurface] = useState<HTMLDivElement | null>(null);
     const close = useConnectPopover((state) => state.close);
     useAnchoredPosition(surface, anchor, 'top-end', 8);
@@ -17,11 +19,11 @@ function PopoverSurface({ anchor }: { anchor: HTMLElement }) {
     useLayer(true, close);
     return (
         <Portal>
-            <div ref={setSurface} role="dialog" aria-label="Devices" className={styles.popover}>
-                <div className={styles.title}>Devices</div>
+            <div ref={setSurface} role="dialog" aria-label={t('player.connect.devices')} className={styles.popover}>
+                <div className={styles.title}>{t('player.connect.devices')}</div>
                 <RemoteCard />
                 <DeviceList />
-                <p className={styles.hint}>Turn off in Settings → Playback to play different songs on each device.</p>
+                <p className={styles.hint}>{t('player.connect.hint')}</p>
             </div>
         </Portal>
     );

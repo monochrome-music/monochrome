@@ -1,15 +1,18 @@
 import { FileUp } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { TargetCurve } from '@/engine/audio/autoeq-data';
+import { formatNumber } from '@/i18n/format';
 import { Field, IconButton, Select, Slider } from '@/ui';
+import { hertz } from '../format';
 import styles from './Eq.module.css';
 import { NumberSelectField } from './NumberSelectField';
 import { importTarget } from './speakerActions';
 import { useSpeakerEq } from './speakerStore';
 
-const BAND_COUNTS = [5, 10, 15].map((n) => ({ value: String(n), label: String(n) }));
-const hz = (value: number) => `${value} Hz`;
+const BAND_COUNTS = [5, 10, 15];
 
 export function SpeakerOptions({ targets }: { targets: readonly TargetCurve[] }) {
+    const { t } = useTranslation();
     const { channels, active, bandCount, bassCutoff, roomLimit, customTarget, patchChannel, setOptions } =
         useSpeakerEq();
     const options = [...targets, ...(customTarget ? [customTarget] : [])].map((curve) => ({
@@ -19,7 +22,7 @@ export function SpeakerOptions({ targets }: { targets: readonly TargetCurve[] })
 
     return (
         <div className={styles.toolbar}>
-            <Field label="Target" htmlFor="speaker-target">
+            <Field label={t('settings.eq.target')} htmlFor="speaker-target">
                 <div className={styles.inline}>
                     <Select
                         id="speaker-target"
@@ -28,7 +31,7 @@ export function SpeakerOptions({ targets }: { targets: readonly TargetCurve[] })
                         onValueChange={(targetId) => patchChannel(active, { targetId })}
                     />
                     <IconButton
-                        label="Import target curve"
+                        label={t('settings.eq.speaker.importTarget')}
                         icon={<FileUp />}
                         size="sm"
                         onClick={() => void importTarget()}
@@ -37,32 +40,42 @@ export function SpeakerOptions({ targets }: { targets: readonly TargetCurve[] })
             </Field>
             <NumberSelectField
                 id="speaker-bands"
-                label="Bands"
-                options={BAND_COUNTS}
+                label={t('settings.eq.graphic.bands')}
+                options={BAND_COUNTS.map((n) => ({ value: String(n), label: formatNumber(n) }))}
                 value={bandCount}
                 onChange={(count) => setOptions({ bandCount: count })}
             />
             <div className={styles.grow}>
-                <span className={styles.meta}>Bass Limit · {hz(bassCutoff)}</span>
+                <span className={styles.meta}>
+                    {t('settings.eq.speaker.limitValue', {
+                        label: t('settings.eq.speaker.bassLimit'),
+                        value: hertz(bassCutoff),
+                    })}
+                </span>
                 <Slider
-                    label="Bass Limit"
+                    label={t('settings.eq.speaker.bassLimit')}
                     value={bassCutoff}
                     min={20}
                     max={100}
                     step={5}
-                    formatValue={hz}
+                    formatValue={hertz}
                     onChange={(value) => setOptions({ bassCutoff: value })}
                 />
             </div>
             <div className={styles.grow}>
-                <span className={styles.meta}>Room Limit · {hz(roomLimit)}</span>
+                <span className={styles.meta}>
+                    {t('settings.eq.speaker.limitValue', {
+                        label: t('settings.eq.speaker.roomLimit'),
+                        value: hertz(roomLimit),
+                    })}
+                </span>
                 <Slider
-                    label="Room Limit"
+                    label={t('settings.eq.speaker.roomLimit')}
                     value={roomLimit}
                     min={100}
                     max={1000}
                     step={10}
-                    formatValue={hz}
+                    formatValue={hertz}
                     onChange={(value) => setOptions({ roomLimit: value })}
                 />
             </div>

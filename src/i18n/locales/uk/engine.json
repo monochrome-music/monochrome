@@ -1,0 +1,193 @@
+{
+    "format": {
+        "minutes": "{{minutes}} хв",
+        "hoursMinutes": "{{hours}} год {{minutes}} хв",
+        "kilobytes": "{{value}} КБ",
+        "megabytes": "{{value}} МБ",
+        "gigabytes": "{{value}} ГБ"
+    },
+    "unknown": {
+        "title": "Невідома назва",
+        "artist": "Невідомий виконавець",
+        "album": "Невідомий альбом"
+    },
+    "errors": {
+        "contentBlocked": "Цей вміст недоступний.",
+        "trackUnavailable": "Цей трек недоступний"
+    },
+    "playback": {
+        "unavailable": "Трек «{{title}}» зараз недоступний у жодному джерелі.",
+        "unavailableUntitled": "Цей трек зараз недоступний у жодному джерелі.",
+        "turnstile": "Швидка перевірка перед відтворенням"
+    },
+    "party": {
+        "playbackNotReady": "Відтворення ще не готове для музичних вечірок.",
+        "guest": "Гість",
+        "member": "Учасник",
+        "defaultName": "Вечірка: {{owner}}",
+        "defaultNameAnonymous": "Музична вечірка",
+        "errors": {
+            "timeout": "Час очікування запиту до вечірки минув.",
+            "notOpen": "З’єднання з вечіркою не відкрито.",
+            "connect": "Не вдалося підключитися до сервера вечірок.",
+            "closed": "З’єднання з вечіркою закрито.",
+            "failed": "Не вдалося виконати запит до вечірки.",
+            "unexpected": "Неочікувана відповідь сервера вечірок."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "Спливне вікно заблоковано! Дозвольте спливні вікна."
+    },
+    "donations": {
+        "reminderDiscord": "Нагадування встановлено. Ми надіслали {{name}} особисте повідомлення в Discord — відписатися можна будь-коли кнопкою в ньому.",
+        "reminderEmail": "Нагадування для {{name}} встановлено. У кожному листі є посилання для відписки.",
+        "error": "Щось пішло не так. Спробуйте ще раз.",
+        "status": {
+            "received": "Пожертву отримано",
+            "receivedAmount": "Отримано {{amount}}",
+            "thanks": "Дякуємо, що підтримуєте Monochrome.",
+            "expired": "Час на оплату минув",
+            "expiredDetail": "До кінцевого терміну нічого не надійшло.",
+            "failed": "Оплата не вдалася",
+            "refunded": "Оплату повернено",
+            "retry": "Почніть нову пожертву, щоб спробувати ще раз.",
+            "detected": "Оплату виявлено",
+            "detectedAmount": "Виявлено {{amount}}",
+            "confirming": "Очікуємо підтверджень у мережі. Можете закрити цю сторінку й повернутися будь-коли.",
+            "waiting": "Очікуємо на вашу оплату",
+            "waitingDetail": "Сторінка оновиться сама, щойно оплата з’явиться в мережі."
+        },
+        "label": {
+            "received": "Отримано",
+            "failed": "Помилка",
+            "refunded": "Повернено",
+            "expired": "Прострочено",
+            "confirming": "Підтвердження",
+            "waiting": "Очікування"
+        },
+        "goal": {
+            "target": "зібрано з {{goal}}",
+            "targetWithCount_one": "зібрано з {{goal}} · {{count}} пожертва",
+            "targetWithCount_few": "зібрано з {{goal}} · {{count}} пожертви",
+            "targetWithCount_many": "зібрано з {{goal}} · {{count}} пожертв",
+            "targetWithCount_other": "зібрано з {{goal}} · {{count}} пожертви"
+        }
+    },
+    "account": {
+        "defaultName": "Користувач",
+        "validation": {
+            "credentials": "Введіть електронну пошту й пароль.",
+            "resetEmail": "Введіть адресу електронної пошти, щоб скинути пароль.",
+            "passwordLength_one": "Пароль має містити щонайменше {{count}} символ.",
+            "passwordLength_few": "Пароль має містити щонайменше {{count}} символи.",
+            "passwordLength_many": "Пароль має містити щонайменше {{count}} символів.",
+            "passwordLength_other": "Пароль має містити щонайменше {{count}} символу.",
+            "passwordMismatch": "Паролі не збігаються."
+        },
+        "errors": {
+            "verification": "Не вдалося підтвердити",
+            "resetEmail": "Не вдалося надіслати лист для скидання",
+            "resetPassword": "Не вдалося скинути пароль",
+            "server": "Помилка сервера авторизації: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "Джерело",
+        "auto": "Авто",
+        "format": "Формат",
+        "bitDepth": "Розрядність",
+        "sampleRate": "Частота дискретизації",
+        "bitrate": "Бітрейт",
+        "channels": "Канали",
+        "lossless": "{{format}} (без втрат)",
+        "lossy": "{{format}} (зі втратами)",
+        "bits": "{{value}} біт",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "Моно",
+        "stereo": "Стерео",
+        "channelCount_one": "{{count}} кан.",
+        "channelCount_few": "{{count}} кан.",
+        "channelCount_many": "{{count}} кан.",
+        "channelCount_other": "{{count}} кан."
+    },
+    "speakers": {
+        "frontLeft": "Фронт. Л",
+        "frontRight": "Фронт. П",
+        "center": "Центр",
+        "sub": "Саб",
+        "surroundLeft": "Бок. Л",
+        "surroundRight": "Бок. П",
+        "backLeft": "Тил. Л",
+        "backRight": "Тил. П"
+    },
+    "releases": {
+        "downloadApk": "Завантажити APK",
+        "downloadIpa": "Завантажити IPA",
+        "installer": "Інсталятор (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "LCD-пікселі",
+        "particles": "Частинки"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "Завантаження зупинилося на всіх доступних джерелах. Спробуйте пізніше.",
+            "conversion": "Помилка конвертації: {{message}}",
+            "notFound": "Цей трек не знайдено в постачальника",
+            "forbidden": "Цей трек не можна завантажити",
+            "rateLimited": "Забагато запитів. Зачекайте трохи й спробуйте ще раз.",
+            "noStream": "Для цього треку немає доступного аудіопотоку",
+            "generic": "Не вдалося завантажити. Спробуйте ще раз."
+        },
+        "phase": {
+            "resolving": "Пошук джерела",
+            "downloading": "Завантаження",
+            "converting": "Конвертація",
+            "tagging": "Запис метаданих"
+        },
+        "progress": {
+            "queued": "У черзі",
+            "cancelled": "Скасовано",
+            "starting": "Запуск",
+            "done": "Готово",
+            "tracks_one": "Треки: {{current}}/{{count}}",
+            "tracks_few": "Треки: {{current}}/{{count}}",
+            "tracks_many": "Треки: {{current}}/{{count}}",
+            "tracks_other": "Треки: {{current}}/{{count}}",
+            "releases_one": "Релізи: {{current}}/{{count}}",
+            "releases_few": "Релізи: {{current}}/{{count}}",
+            "releases_many": "Релізи: {{current}}/{{count}}",
+            "releases_other": "Релізи: {{current}}/{{count}}"
+        },
+        "failedMore_one": "{{titles}} та ще {{count}}",
+        "failedMore_few": "{{titles}} та ще {{count}}",
+        "failedMore_many": "{{titles}} та ще {{count}}",
+        "failedMore_other": "{{titles}} та ще {{count}}"
+    },
+    "import": {
+        "unknownItem": "Невідомий елемент",
+        "unknownTrack": "Невідомий трек",
+        "importingTrack": "Імпорт треку…",
+        "importingAlbum": "Імпорт альбому…",
+        "importingArtist": "Імпорт виконавця…"
+    },
+    "library": {
+        "folderNotFound": "Папку не знайдено",
+        "playlistNotFound": "Плейлист не знайдено"
+    },
+    "offline": {
+        "failed": "Не вдалося завантажити для офлайну"
+    },
+    "lyrics": {
+        "offset": "{{value}} с"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Вимкнути Discord RPC",
+            "enableDiscord": "Увімкнути Discord RPC",
+            "quit": "Вийти"
+        }
+    }
+}

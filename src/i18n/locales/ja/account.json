@@ -1,0 +1,181 @@
+{
+    "menu": {
+        "label": "アカウント",
+        "labelWithName": "アカウント：{{name}}",
+        "signedIn": "ログイン中",
+        "myProfile": "マイプロフィール",
+        "connectWith": "次の方法でログイン",
+        "unavailable": "利用不可",
+        "email": "メール"
+    },
+    "signIn": {
+        "failed": "ログインに失敗しました",
+        "description": "アカウントを作成すると、ライブラリ、プレイリスト、履歴をデバイス間で同期できます。",
+        "continueWith": "{{provider}}で続ける",
+        "providerUnavailable": "{{provider}}（利用不可）",
+        "continueWithEmail": "メールアドレスで続ける",
+        "privacy": "保存するのは音楽データとランダムなIDのみです。ログインプロバイダーを利用する場合も、パスワードが私たちに共有されることはありません。"
+    },
+    "details": {
+        "label": "あなたのアカウント",
+        "loading": "アカウントを読み込み中",
+        "noProfile": "公開プロフィールはまだありません",
+        "syncInfo": "ログイン中は、ライブラリがデバイス間で同期されます。",
+        "syncError": "同期の問題：{{error}}",
+        "profileFailed": "プロフィールを読み込めませんでした。",
+        "viewProfile": "プロフィールを表示",
+        "dangerZone": "危険な操作",
+        "dangerDescription": "同期済みのライブラリ、プレイリスト、フォルダ、履歴をクラウドから削除します。このデバイス上のデータは残ります。",
+        "deleteCloud": "クラウドデータを削除",
+        "deleteConfirm": {
+            "title": "クラウドデータを削除しますか？",
+            "description": "クラウド上のすべてのデータを本当に削除しますか？この操作は元に戻せません。",
+            "confirm": "すべて削除"
+        },
+        "deleted": "クラウドデータを削除しました",
+        "deleteFailed": "クラウドデータを削除できませんでした"
+    },
+    "email": {
+        "email": "メールアドレス",
+        "emailPlaceholder": "you@example.com",
+        "password": "パスワード",
+        "missingCredentials": "メールアドレスとパスワードの両方を入力してください。",
+        "forgot": "お忘れですか？",
+        "resetEmailMissing": "パスワードをリセットするには、メールアドレスを入力してください。",
+        "resetSent": "パスワードリセット用のメールを{{email}}に送信しました",
+        "resetFailed": "リセット用メールを送信できませんでした：{{error}}",
+        "signIn": {
+            "title": "メールアドレスでログイン",
+            "prompt": "アカウントをお持ちでない場合",
+            "other": "新規登録"
+        },
+        "signUp": {
+            "title": "アカウントを作成",
+            "submit": "アカウントを作成",
+            "prompt": "アカウントをお持ちの場合"
+        },
+        "verify": {
+            "title": "メールを確認してください",
+            "description": "このメールアドレスがあなたのものであることを確認するための、1回限りの手続きです。",
+            "lead": "<strong>{{email}}</strong>に送信された6桁のコードを入力してください。",
+            "code": "コード",
+            "codeRequired": "6桁のコードを入力してください。",
+            "submit": "確認",
+            "resend": "新しいコードを送信",
+            "resendIn_other": "新しいコードを送信（{{count}}秒）"
+        }
+    },
+    "resetPassword": {
+        "title": "パスワードをリセット",
+        "invalidLink": "パスワードリセット用のリンクが無効か、見つかりません。",
+        "success": "パスワードをリセットしました。ログイン画面を開いています…",
+        "newPassword": "新しいパスワード",
+        "confirmPassword": "新しいパスワード（確認）",
+        "submit": "パスワードをリセット",
+        "tooShort_other": "パスワードは{{count}}文字以上にしてください。",
+        "mismatch": "パスワードが一致しません。"
+    },
+    "profile": {
+        "noun": "プロフィール",
+        "user": "ユーザー",
+        "notFound": "@{{name}}というユーザーは存在しません。",
+        "loading": "プロフィールを読み込み中",
+        "edit": "プロフィールを編集",
+        "create": "プロフィールを作成",
+        "saved": "プロフィールを保存しました",
+        "saveFailed": "プロフィールを保存できませんでした",
+        "song": "曲",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "結果がありません",
+        "searchResults": "検索結果",
+        "publicPlaylists": "公開プレイリスト",
+        "noPublicPlaylists": "公開プレイリストはありません",
+        "fields": {
+            "about": "自己紹介",
+            "displayName": "表示名",
+            "avatarUrl": "アバターのURL",
+            "bannerUrl": "バナーのURL",
+            "website": "ウェブサイト",
+            "lastfmUsername": "Last.fmのユーザー名",
+            "showPlaylists": "プロフィールにプレイリストを表示",
+            "showLastfm": "プロフィールにLast.fmのリンクを表示"
+        },
+        "username": {
+            "label": "ユーザー名",
+            "empty": "ユーザー名を入力してください",
+            "invalid": "英字、数字、ドット、ハイフン、アンダースコアを使用してください",
+            "taken": "このユーザー名はすでに使用されています",
+            "checking": "使用可能か確認中…",
+            "available": "このユーザー名は使用できます",
+            "checkFailed": "使用可能か確認できませんでした"
+        },
+        "favorites": {
+            "title": "人生のベストアルバム",
+            "limit_other": "最大{{count}}枚まで",
+            "remove": "{{title}}を削除",
+            "whyPlaceholder": "お気に入りの理由は？",
+            "whyLabel": "{{title}}がお気に入りの理由",
+            "maxReached": "上限に達しました",
+            "search": "追加するアルバムを検索"
+        },
+        "status": {
+            "listeningTo": "再生中",
+            "listeningToText": "再生中：{{text}}",
+            "hint": "プロフィールに表示する曲かアルバムを選んでください",
+            "clear": "ステータスを消去",
+            "search": "曲またはアルバムを検索"
+        },
+        "lastfm": {
+            "recent": "最近のScrobble",
+            "poweredBy": "Powered by Last.fm",
+            "topArtists": "トップアーティスト",
+            "topAlbums": "トップアルバム",
+            "topTracks": "トップトラック",
+            "nowPlaying": "現在Scrobble中",
+            "playedAt": "{{date}} {{time}}",
+            "plays_other": "{{formatted}}回再生",
+            "lookupFailed": "検索に失敗しました",
+            "trackNotFound": "曲が見つかりません",
+            "artistNotFound": "ライブラリにアーティストが見つかりません",
+            "albumNotFound": "ライブラリにアルバムが見つかりません"
+        }
+    },
+    "donate": {
+        "title": "寄付",
+        "lede": "Monochromeには広告もサブスクリプションもありません。寄付はサーバー費用に充てられます。",
+        "goal": "寄付の目標",
+        "progress": "寄付目標の達成状況",
+        "raisedOf": "が集まりました（目標：{{goal}}）",
+        "count_other": "寄付{{count}}件",
+        "none": "まだ寄付はありません",
+        "thanks": "ご支援ありがとうございます：<b>{{names}}</b>",
+        "thanksMore_other": "ご支援ありがとうございます：<b>{{names}}</b>、他{{count}}人",
+        "history": "あなたの寄付",
+        "linkCopied": "リンクをコピーしました",
+        "copyFailed": "コピーできませんでした",
+        "otherWays": {
+            "title": "その他の支援方法",
+            "star": "GitHubでスターを付ける",
+            "discord": "Discordに参加",
+            "share": "Monochromeを共有"
+        },
+        "methods": {
+            "crypto": "暗号資産",
+            "card": "ギフトカード"
+        },
+        "reminder": {
+            "title": "毎月のリマインダー",
+            "detail": "月に1回メッセージをお送りします。いつでも配信停止できます。",
+            "method": "リマインダーの支払い方法",
+            "contact": "Discordのユーザー名、ユーザーID、またはメールアドレス",
+            "contactRequired": "Discordのユーザー名、ユーザーID、またはメールアドレスを入力してください。",
+            "set": "リマインダーを設定",
+            "setting": "リマインダーを設定中…"
+        },
+        "banner": {
+            "title": "Monochromeを支援",
+            "text": "音楽を楽しんでいますか？Monochromeは無料で広告もなく、寄付だけで運営されています。",
+            "later": "後で"
+        }
+    }
+}

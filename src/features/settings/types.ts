@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import type { SettingName, Settings } from '@/engine/storage/settings-schema';
-import type { SelectOption } from '@/ui';
+import type { MessageKey } from '@/i18n/keys';
 
 type NamesOf<T> = { [K in SettingName]: Settings[K] extends T ? K : never }[SettingName];
 
@@ -10,6 +10,18 @@ export type StringSetting = NamesOf<string>;
 
 export type Condition = { [K in SettingName]: { setting: K; equals: Settings[K] } }[SettingName];
 
+export interface Literal {
+    text: string;
+}
+
+export type Label = MessageKey | Literal;
+
+export interface SettingOption {
+    value: string;
+    label: Label;
+    disabled?: boolean;
+}
+
 export interface RowFieldProps {
     label: string;
     description?: string;
@@ -17,16 +29,16 @@ export interface RowFieldProps {
 }
 
 interface ItemBase {
-    label: string;
-    description?: string;
-    keywords?: string;
+    label: Label;
+    description?: MessageKey;
+    keywords?: MessageKey;
     showWhen?: Condition[];
     disableWhen?: Condition[];
 }
 
 export type SettingItem =
     | (ItemBase & { kind: 'toggle'; setting: BoolSetting })
-    | (ItemBase & { kind: 'select'; setting: StringSetting; options: SelectOption[] })
+    | (ItemBase & { kind: 'select'; setting: StringSetting; options: readonly SettingOption[] })
     | (ItemBase & {
           kind: 'slider';
           setting: NumberSetting;
@@ -36,12 +48,19 @@ export type SettingItem =
           format: (value: number) => string;
           resettable?: boolean;
       })
-    | (ItemBase & { kind: 'number'; setting: NumberSetting; min?: number; max?: number; step?: number; unit?: string })
-    | (ItemBase & { kind: 'text'; setting: StringSetting; placeholder?: string; secret?: boolean })
+    | (ItemBase & {
+          kind: 'number';
+          setting: NumberSetting;
+          min?: number;
+          max?: number;
+          step?: number;
+          unit?: MessageKey;
+      })
+    | (ItemBase & { kind: 'text'; setting: StringSetting; placeholder?: Label; secret?: boolean })
     | (ItemBase & { kind: 'custom'; Component: ComponentType });
 
 export interface SettingGroup {
-    title: string;
+    title: Label;
     items: readonly SettingItem[];
 }
 
@@ -50,6 +69,6 @@ export type TabId = (typeof TAB_IDS)[number];
 
 export interface SettingsTab {
     id: TabId;
-    label: string;
+    label: MessageKey;
     groups: readonly SettingGroup[];
 }

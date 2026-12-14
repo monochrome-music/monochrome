@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 import { authClient } from './client';
 import { AuthError, toUser, type AuthSession, type RawUser } from './auth';
 import { setAuthToken } from './config';
@@ -33,7 +34,7 @@ export const verifyEmailCode = async (email: string, password: string, otp: stri
             method: 'POST',
             body: { email, password, otp },
         }),
-        'Verification failed'
+        i18n.t('engine.account.errors.verification')
     );
 
 export const requestPasswordReset = async (email: string): Promise<void> => {
@@ -41,10 +42,10 @@ export const requestPasswordReset = async (email: string): Promise<void> => {
         email,
         redirectTo: `${window.location.origin}/reset-password`,
     });
-    if (error) throw new AuthError(error.message || 'Could not send reset email');
+    if (error) throw new AuthError(error.message || i18n.t('engine.account.errors.resetEmail'));
 };
 
 export const resetPassword = async (token: string, newPassword: string): Promise<void> => {
     const { error } = await authClient().resetPassword({ newPassword, token });
-    if (error) throw new AuthError(error.message || 'Could not reset password');
+    if (error) throw new AuthError(error.message || i18n.t('engine.account.errors.resetPassword'));
 };

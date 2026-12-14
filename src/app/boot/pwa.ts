@@ -1,5 +1,6 @@
 import { registerSW } from 'virtual:pwa-register';
 import { checkDesktopUpdate, installDesktopUpdate, isDesktop, setDesktopAutoUpdate } from '@/engine/desktop';
+import { i18n } from '@/i18n';
 import { subscribeSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
 import { getSettingValue } from '@/stores/settings';
@@ -14,13 +15,13 @@ const registerDesktop = (): void => {
     if (auto || import.meta.env.DEV) return;
     void checkDesktopUpdate().then((version) => {
         if (!version) return;
-        toast('Update Available', {
+        toast(i18n.t('shell.update.title'), {
             id: UPDATE_TOAST,
-            description: `Monochrome ${version} is available.`,
+            description: i18n.t('shell.update.desktopDescription', { version }),
             duration: 0,
             action: {
-                label: 'Update Now',
-                onClick: () => void installDesktopUpdate().catch(() => toast.error('Update failed')),
+                label: i18n.t('shell.update.action'),
+                onClick: () => void installDesktopUpdate().catch(() => toast.error(i18n.t('shell.update.failed'))),
             },
         });
     });
@@ -38,11 +39,11 @@ export const registerPwa = (): void => {
                 void updateSW(true);
                 return;
             }
-            toast('Update Available', {
+            toast(i18n.t('shell.update.title'), {
                 id: UPDATE_TOAST,
-                description: 'A new version of Monochrome is available.',
+                description: i18n.t('shell.update.webDescription'),
                 duration: 0,
-                action: { label: 'Update Now', onClick: () => void updateSW(true) },
+                action: { label: i18n.t('shell.update.action'), onClick: () => void updateSW(true) },
             });
         },
     });

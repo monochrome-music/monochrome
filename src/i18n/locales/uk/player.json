@@ -1,0 +1,140 @@
+{
+    "bar": {
+        "label": "Плеєр"
+    },
+    "nowPlaying": {
+        "label": "Зараз грає",
+        "close": "Закрити «Зараз грає»",
+        "upNext": "Далі",
+        "showLyrics": "Показати текст",
+        "hideLyrics": "Сховати текст",
+        "showUi": "Показати інтерфейс",
+        "hideUi": "Сховати інтерфейс",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Закрити «Зараз грає»",
+        "hideUi": "Показати/сховати інтерфейс",
+        "pauseResume": "Відтворення/пауза",
+        "next": "Наступний трек",
+        "previous": "Попередній трек",
+        "toggleLyrics": "Показати/сховати текст",
+        "openNowPlaying": "Відкрити «Зараз грає»"
+    },
+    "partyButton": {
+        "defaultName": "Музична вечірка",
+        "summary_one": "{{name}} ({{count}} слухач)",
+        "summary_few": "{{name}} ({{count}} слухачі)",
+        "summary_many": "{{name}} ({{count}} слухачів)",
+        "summary_other": "{{name}} ({{count}} слухача)",
+        "open": "Відкрити музичну вечірку: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Сховати чергу",
+        "hideLyrics": "Сховати текст",
+        "noLyrics": "Тексту немає"
+    },
+    "download": {
+        "file": "Завантажити файл"
+    },
+    "radio": {
+        "loading": "Шукаємо для вас ще пісні…"
+    },
+    "seek": "Перемотування",
+    "sleep": {
+        "title": "Таймер сну",
+        "titleActive": "Таймер сну (увімк.)",
+        "endOfTrack": "Наприкінці треку",
+        "extend": "+{{duration}}",
+        "off": "Вимкнути",
+        "customMinutes": "Свій час у хвилинах",
+        "customPlaceholder": "Хвилини",
+        "start": "Почати",
+        "stopAfterTrack": "Відтворення зупиниться після цього треку",
+        "set_one": "Таймер сну встановлено на {{count}} хвилину",
+        "set_few": "Таймер сну встановлено на {{count}} хвилини",
+        "set_many": "Таймер сну встановлено на {{count}} хвилин",
+        "set_other": "Таймер сну встановлено на {{count}} хвилини",
+        "turnedOff": "Таймер сну вимкнено"
+    },
+    "transport": {
+        "enableShuffle": "Увімкнути перемішування",
+        "disableShuffle": "Вимкнути перемішування",
+        "repeatOff": "Повтор вимкнено",
+        "repeatAll": "Повторювати все",
+        "repeatOne": "Повторювати трек"
+    },
+    "volume": {
+        "label": "Гучність",
+        "mute": "Вимкнути звук",
+        "unmute": "Увімкнути звук"
+    },
+    "notices": {
+        "report": "Повідомити про проблему"
+    },
+    "queue": {
+        "clearConfirm": "Очистити чергу?",
+        "clearConfirmLabel": "Очистити",
+        "startRadio": "Запустити нескінченне радіо",
+        "stopRadio": "Зупинити нескінченне радіо",
+        "titleWithCount": "Черга · {{total}}",
+        "download": "Завантажити чергу",
+        "likeAll": "Вподобати все",
+        "addToPlaylist": "Додати чергу до плейлиста",
+        "clear": "Очистити чергу",
+        "empty": "Черга порожня.",
+        "blocked": "Заблоковано: {{reason}}",
+        "reorder": "Змінити порядок: «{{title}}». Переміщуйте клавішами Alt + стрілки",
+        "remove": "Прибрати «{{title}}» з черги"
+    },
+    "lyrics": {
+        "options": "Параметри тексту",
+        "syncOffset": "Зсув синхронізації: {{offset}}",
+        "earlier": "Раніше на {{step}}",
+        "later": "Пізніше на {{step}}",
+        "resetOffset": "Скинути зсув",
+        "romajiMode": "Замінити японський текст на ромадзі",
+        "downloadLrc": "Завантажити LRC",
+        "downloadTtml": "Завантажити TTML",
+        "downloadText": "Завантажити текст",
+        "romanization": "Латиницею",
+        "translate": "Перекласти англійською",
+        "nothingPlaying": "Нічого не грає",
+        "nothingPlayingHint": "Увімкніть трек, щоб побачити його текст."
+    },
+    "visualizer": {
+        "label": "Візуалізатор",
+        "show": "Показати візуалізатор",
+        "preset": "Пресет",
+        "autoCycle": "Автоматично змінювати пресети",
+        "autoCycleOn": "Автозміну пресетів увімкнено",
+        "autoCycleOff": "Автозміну пресетів вимкнено",
+        "warning": {
+            "title": "Попередження про світлочутливість",
+            "description": "Візуалізатор містить спалахи світла та швидкі рухомі візерунки, які можуть спричинити напади в людей зі світлочутливою епілепсією. Будьте обережні.",
+            "confirm": "Продовжити й більше не показувати"
+        },
+        "presets": {
+            "lcd": "LCD-пікселі",
+            "particles": "Частинки",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Попередній пресет",
+        "nextPreset": "Наступний пресет"
+    },
+    "connect": {
+        "playingOn": "Відтворюється на: {{device}}",
+        "playingTrackOn": "{{track}} · Відтворюється на: {{device}}",
+        "connect": "Підключитися до пристрою",
+        "moved": "Відтворення перенесено на: {{device}}",
+        "movedElsewhere": "Відтворення перенесено на інший пристрій",
+        "devices": "Пристрої",
+        "hint": "Вимкніть це в розділі «Налаштування → Відтворення», щоб слухати різні пісні на кожному пристрої.",
+        "thisDevice": "{{name}} (цей пристрій)",
+        "playing": "Грає",
+        "remoteProgress": "Прогрес на іншому пристрої",
+        "playHere": "Слухати тут"
+    }
+}

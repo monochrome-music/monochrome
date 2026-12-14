@@ -1,0 +1,230 @@
+{
+    "nav": {
+        "home": "Home",
+        "library": "Libreria",
+        "recent": "Recenti",
+        "unreleased": "Inediti",
+        "donate": "Dona",
+        "settings": "Impostazioni",
+        "about": "Info",
+        "getApp": "Scarica l'app",
+        "parties": "Party"
+    },
+    "sidebar": {
+        "label": "Principale",
+        "home": "Home di Monochrome",
+        "expand": "Espandi barra laterale",
+        "collapse": "Comprimi barra laterale",
+        "closeMenu": "Chiudi menu",
+        "more": "Altro",
+        "pinned": "Fissati"
+    },
+    "header": {
+        "openMenu": "Apri menu",
+        "back": "Indietro",
+        "forward": "Avanti",
+        "account": "Account"
+    },
+    "search": {
+        "placeholder": "Cerca brani, artisti, album…",
+        "recent": "Ricerche recenti",
+        "suggestions": "Suggerimenti",
+        "removeHistory": "Rimuovi «{{query}}» dalla cronologia",
+        "clearHistory": "Cancella tutta la cronologia"
+    },
+    "notFound": {
+        "title": "Pagina non trovata",
+        "description": "Questa pagina non esiste o è stata spostata.",
+        "goHome": "Torna alla home"
+    },
+    "routeError": {
+        "title": "Si è verificato un errore in questa pagina",
+        "retry": "Riprova"
+    },
+    "update": {
+        "title": "Aggiornamento disponibile",
+        "desktopDescription": "È disponibile Monochrome {{version}}.",
+        "webDescription": "È disponibile una nuova versione di Monochrome.",
+        "action": "Aggiorna ora",
+        "failed": "Aggiornamento non riuscito"
+    },
+    "ui": {
+        "explicit": {
+            "label": "Esplicito",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "In pausa",
+            "nowPlaying": "In riproduzione"
+        },
+        "media": {
+            "play": "Riproduci {{title}}",
+            "pause": "Metti in pausa {{title}}"
+        },
+        "track": {
+            "select": "Seleziona {{title}}",
+            "moreOptions": "Altre opzioni"
+        },
+        "shelf": {
+            "scrollBackward": "Scorri indietro",
+            "scrollForward": "Scorri avanti"
+        },
+        "skeleton": {
+            "page": "Caricamento",
+            "tracks": "Caricamento dei brani"
+        },
+        "spinner": {
+            "loading": "Caricamento"
+        },
+        "search": {
+            "clear": "Cancella ricerca"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "Notifiche",
+            "close": "Chiudi notifica"
+        }
+    },
+    "palette": {
+        "label": "Palette dei comandi",
+        "placeholder": "Cerca comandi, musica, impostazioni…",
+        "searchSettings": "Cerca nelle impostazioni…",
+        "empty": "Nessun comando trovato",
+        "settingsGroup": "Impostazioni • {{tab}}",
+        "footer": {
+            "navigate": "naviga",
+            "select": "seleziona",
+            "close": "chiudi"
+        },
+        "groups": {
+            "navigation": "Navigazione",
+            "playback": "Riproduzione",
+            "nowPlaying": "In riproduzione",
+            "view": "Vista",
+            "queue": "Coda",
+            "audio": "Audio",
+            "account": "Account",
+            "library": "Libreria",
+            "theme": "Tema",
+            "system": "Sistema"
+        },
+        "nav": {
+            "goTo": "Vai a {{page}}",
+            "home": "Home",
+            "library": "Libreria",
+            "libraryKeywords": "preferiti playlist mi piace raccolta salvati favorites liked",
+            "recent": "Ascoltati di recente",
+            "recentKeywords": "cronologia recenti ascolti history",
+            "unreleased": "Inediti",
+            "parties": "Party d'ascolto",
+            "partiesKeywords": "party insieme gruppo ascolto condiviso amici",
+            "settings": "Impostazioni",
+            "settingsKeywords": "preferenze opzioni configurazione",
+            "about": "Info",
+            "donate": "Dona",
+            "donateKeywords": "supporto sostieni donazione donare",
+            "download": "Scarica l'app",
+            "downloadKeywords": "installa desktop mobile cellulare telefono android ios app",
+            "account": "Account",
+            "accountKeywords": "profilo utente"
+        },
+        "quality": {
+            "lossless": "Lossless (FLAC)",
+            "high": "Alta (AAC 320)",
+            "low": "Bassa (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "Brano successivo",
+            "previousTrack": "Brano precedente",
+            "likeTrack": "Aggiungi il brano attuale ai Preferiti",
+            "startRadio": "Avvia Radio infinita",
+            "stopRadio": "Interrompi Radio infinita",
+            "openNowPlaying": "Apri In riproduzione",
+            "shuffle": "Attiva/disattiva riproduzione casuale",
+            "repeat": "Cambia modalità di ripetizione",
+            "mute": "Disattiva audio",
+            "unmute": "Riattiva audio",
+            "volumeUp": "Alza il volume",
+            "volumeDown": "Abbassa il volume",
+            "showQueue": "Mostra coda",
+            "clearQueue": "Svuota coda",
+            "showLyrics": "Mostra testo",
+            "visualizerOn": "Attiva visualizzatore",
+            "visualizerOff": "Disattiva visualizzatore",
+            "visualizerPreset": "Visualizzatore: {{preset}}",
+            "quality": "Qualità di streaming: {{quality}}",
+            "sleepTimer_one": "Timer di spegnimento: {{count}} minuto",
+            "sleepTimer_many": "Timer di spegnimento: {{count}} minuti",
+            "sleepTimer_other": "Timer di spegnimento: {{count}} minuti",
+            "sleepTimerOff": "Disattiva timer di spegnimento",
+            "signInDiscord": "Accedi con Discord",
+            "createPlaylist": "Crea playlist",
+            "downloadTrack": "Scarica il brano attuale",
+            "likeQueue": "Aggiungi tutta la coda ai Preferiti",
+            "downloadQueue": "Scarica coda",
+            "viewProfile": "Visualizza profilo",
+            "editProfile": "Modifica profilo",
+            "createFolder": "Crea cartella",
+            "theme": "Tema: {{theme}}",
+            "clearCache": "Svuota cache",
+            "shortcuts": "Visualizza scorciatoie da tastiera",
+            "exportData": "Esporta dati",
+            "searchSettings": "Cerca nelle impostazioni…"
+        },
+        "keywords": {
+            "likeTrack": "preferiti mi piace cuore salva rimuovi favorite like",
+            "radio": "riproduzione automatica simili radio autoplay",
+            "nowPlaying": "schermo intero copertina fullscreen",
+            "volumeUp": "più forte alza aumenta",
+            "volumeDown": "più piano abbassa diminuisci",
+            "visualizerPreset": "preset stile visualizzatore",
+            "quality": "qualità bitrate flac lossless",
+            "sleepTimer": "timer spegnimento sonno stop dormire",
+            "createPlaylist": "nuova playlist crea",
+            "downloadTrack": "scarica salva download attuale",
+            "likeQueue": "tutti preferiti mi piace cuore",
+            "downloadQueue": "scarica salva tutto download",
+            "viewProfile": "profilo account utente io",
+            "editProfile": "modifica profilo nome utente avatar nome visualizzato",
+            "createFolder": "crea nuova cartella aggiungi organizza",
+            "theme": "tema aspetto colori {{theme}}",
+            "clearCache": "cache svuota cancella pulisci reimposta",
+            "shortcuts": "scorciatoie tastiera tasti tasti rapidi combinazioni hotkey",
+            "exportData": "esporta backup dati salva",
+            "searchSettings": "impostazioni trova cerca preferenze opzioni configura"
+        },
+        "toasts": {
+            "queueEmpty": "La coda è vuota",
+            "profileFailed": "Impossibile caricare il profilo",
+            "themeSet": "Tema impostato: {{theme}}",
+            "cacheCleared": "Cache svuotata"
+        }
+    },
+    "about": {
+        "title": "Info su Monochrome",
+        "description": "Monochrome è un client di streaming musicale leggero e attento alla privacy, pensato per la riproduzione audio ad alta fedeltà. Realizzato con tecnologie web moderne, offre un'esperienza d'ascolto pulita e senza distrazioni.",
+        "support": {
+            "title": "Sostieni Monochrome",
+            "description": "Se Monochrome ti è stato utile e puoi permettertelo, valuta di fare una donazione.<br/>Ci aiuta a pagare il server e il dominio, e in più ci sostieni :)",
+            "donate": "Dona a Monochrome",
+            "star": "Metti una stella su GitHub"
+        },
+        "credit": "realizzato con <heart/> da <link>{{name}}</link>.",
+        "love": "amore",
+        "commissions": "Accettiamo anche lavori di programmazione su commissione a pagamento (non lavoriamo gratis)! Contatta uno di noi per i dettagli.",
+        "contributors": {
+            "title": "Elenco dei contributori:",
+            "failed": "Impossibile recuperare l'elenco dei contributori",
+            "loading": "Caricamento dei contributori",
+            "count_one": "Contributi: {{value}}",
+            "count_many": "Contributi: {{value}}",
+            "count_other": "Contributi: {{value}}"
+        },
+        "version": "Versione {{version}}",
+        "commit": "Commit",
+        "disclaimer": "Questo è un client indipendente, non affiliato ad alcun servizio di streaming musicale né approvato da alcuno di essi.",
+        "legal": "Questa applicazione non ospita, memorizza né distribuisce alcun file multimediale.<br/>Tutti i contenuti visualizzati o accessibili tramite questa app sono forniti da servizi e API di terze parti disponibili pubblicamente su internet.<br/>Non controlliamo, gestiamo né manteniamo alcuna fonte di contenuti esterna e non siamo responsabili dell'accuratezza, della disponibilità o della legalità dei contenuti forniti da terze parti.<br/>Gli utenti sono gli unici responsabili dell'uso che fanno di questa applicazione e del rispetto delle leggi e dei regolamenti applicabili nella propria giurisdizione."
+    }
+}

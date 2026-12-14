@@ -1,0 +1,205 @@
+{
+    "format": {
+        "minutes": "{{minutes}} د",
+        "hoursMinutes": "{{hours}} س {{minutes}} د",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "عنوان غير معروف",
+        "artist": "فنان غير معروف",
+        "album": "ألبوم غير معروف"
+    },
+    "errors": {
+        "contentBlocked": "هذا المحتوى غير متاح.",
+        "trackUnavailable": "هذه الأغنية غير متاحة"
+    },
+    "playback": {
+        "unavailable": "«{{title}}» غير متاحة من أي مصدر حاليًا.",
+        "unavailableUntitled": "هذه الأغنية غير متاحة من أي مصدر حاليًا.",
+        "turnstile": "تحقق سريع قبل التشغيل"
+    },
+    "party": {
+        "playbackNotReady": "التشغيل غير جاهز لحفلات الاستماع.",
+        "guest": "ضيف",
+        "member": "عضو",
+        "defaultName": "حفلة {{owner}}",
+        "defaultNameAnonymous": "حفلة استماع",
+        "errors": {
+            "timeout": "انتهت مهلة طلب حفلة الاستماع.",
+            "notOpen": "اتصال حفلة الاستماع غير مفتوح.",
+            "connect": "تعذّر الاتصال بخادم حفلات الاستماع.",
+            "closed": "أُغلق اتصال حفلة الاستماع.",
+            "failed": "فشل طلب حفلة الاستماع.",
+            "unexpected": "استجابة غير متوقعة من الحفلة."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "تم حظر النافذة المنبثقة! يُرجى السماح بالنوافذ المنبثقة."
+    },
+    "donations": {
+        "reminderDiscord": "تم ضبط التذكير. أرسلنا رسالة خاصة إلى {{name}}، استخدم زر إلغاء الاشتراك فيها لإيقافه في أي وقت.",
+        "reminderEmail": "تم ضبط التذكير لـ {{name}}. تحتوي كل رسالة على رابط لإلغاء الاشتراك.",
+        "error": "حدث خطأ ما. حاول مرة أخرى.",
+        "status": {
+            "received": "تم استلام التبرع",
+            "receivedAmount": "تم استلام {{amount}}",
+            "thanks": "شكرًا لدعمك Monochrome.",
+            "expired": "انتهت صلاحية الدفع",
+            "expiredDetail": "لم يصل أي مبلغ قبل الموعد النهائي.",
+            "failed": "فشل الدفع",
+            "refunded": "تم استرداد المبلغ",
+            "retry": "ابدأ تبرعًا جديدًا للمحاولة مرة أخرى.",
+            "detected": "تم رصد الدفعة",
+            "detectedAmount": "تم رصد {{amount}}",
+            "confirming": "في انتظار تأكيدات الشبكة. يمكنك إغلاق هذه الصفحة والعودة إليها في أي وقت.",
+            "waiting": "في انتظار دفعتك",
+            "waitingDetail": "تتحدّث هذه الصفحة تلقائيًا بمجرد ظهور الدفعة على الشبكة."
+        },
+        "label": {
+            "received": "مستلَم",
+            "failed": "فشل",
+            "refunded": "مسترَد",
+            "expired": "منتهٍ",
+            "confirming": "قيد التأكيد",
+            "waiting": "قيد الانتظار"
+        },
+        "goal": {
+            "target": "جُمعت من هدف قدره {{goal}}",
+            "targetWithCount_zero": "جُمعت من هدف قدره {{goal}} · {{count}} تبرع",
+            "targetWithCount_one": "جُمعت من هدف قدره {{goal}} · تبرع واحد",
+            "targetWithCount_two": "جُمعت من هدف قدره {{goal}} · تبرعان",
+            "targetWithCount_few": "جُمعت من هدف قدره {{goal}} · {{count}} تبرعات",
+            "targetWithCount_many": "جُمعت من هدف قدره {{goal}} · {{count}} تبرعًا",
+            "targetWithCount_other": "جُمعت من هدف قدره {{goal}} · {{count}} تبرع"
+        }
+    },
+    "account": {
+        "defaultName": "مستخدم",
+        "validation": {
+            "credentials": "يُرجى إدخال البريد الإلكتروني وكلمة المرور معًا.",
+            "resetEmail": "يُرجى إدخال بريدك الإلكتروني لإعادة تعيين كلمة المرور.",
+            "passwordLength_zero": "يجب أن تتكون كلمة المرور من {{count}} حرف على الأقل.",
+            "passwordLength_one": "يجب أن تتكون كلمة المرور من حرف واحد على الأقل.",
+            "passwordLength_two": "يجب أن تتكون كلمة المرور من حرفين على الأقل.",
+            "passwordLength_few": "يجب أن تتكون كلمة المرور من {{count}} أحرف على الأقل.",
+            "passwordLength_many": "يجب أن تتكون كلمة المرور من {{count}} حرفًا على الأقل.",
+            "passwordLength_other": "يجب أن تتكون كلمة المرور من {{count}} حرف على الأقل.",
+            "passwordMismatch": "كلمتا المرور غير متطابقتين."
+        },
+        "errors": {
+            "verification": "فشل التحقق",
+            "resetEmail": "تعذّر إرسال رسالة إعادة التعيين",
+            "resetPassword": "تعذّرت إعادة تعيين كلمة المرور",
+            "server": "خطأ في خادم المصادقة: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "المصدر",
+        "auto": "تلقائي",
+        "format": "الصيغة",
+        "bitDepth": "عمق البت",
+        "sampleRate": "معدل العينة",
+        "bitrate": "معدل البت",
+        "channels": "القنوات",
+        "lossless": "{{format}} (بلا فقدان)",
+        "lossy": "{{format}} (مع فقدان)",
+        "bits": "{{value}} بت",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "أحادي",
+        "stereo": "ستيريو",
+        "channelCount_zero": "{{count}} قناة",
+        "channelCount_one": "{{count}} قناة",
+        "channelCount_two": "{{count}} قناة",
+        "channelCount_few": "{{count}} قناة",
+        "channelCount_many": "{{count}} قناة",
+        "channelCount_other": "{{count}} قناة"
+    },
+    "speakers": {
+        "frontLeft": "أمامي يسار",
+        "frontRight": "أمامي يمين",
+        "center": "وسط",
+        "sub": "مضخم الجهير",
+        "surroundLeft": "محيطي يسار",
+        "surroundRight": "محيطي يمين",
+        "backLeft": "خلفي يسار",
+        "backRight": "خلفي يمين"
+    },
+    "releases": {
+        "downloadApk": "تنزيل APK",
+        "downloadIpa": "تنزيل IPA",
+        "installer": "المثبّت (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "بكسلات LCD",
+        "particles": "جسيمات"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "توقف التنزيل على كل المصادر المتاحة. حاول مرة أخرى لاحقًا.",
+            "conversion": "فشل التحويل: {{message}}",
+            "notFound": "لم يتم العثور على هذه الأغنية لدى المزوّد",
+            "forbidden": "لا يمكن تنزيل هذه الأغنية",
+            "rateLimited": "طلبات كثيرة جدًا. يُرجى الانتظار قليلًا ثم المحاولة مرة أخرى.",
+            "noStream": "لا يتوفر بث صوتي لهذه الأغنية",
+            "generic": "فشل التنزيل. يُرجى المحاولة مرة أخرى."
+        },
+        "phase": {
+            "resolving": "جارٍ تحديد المصدر",
+            "downloading": "جارٍ التنزيل",
+            "converting": "جارٍ التحويل",
+            "tagging": "جارٍ إضافة البيانات الوصفية"
+        },
+        "progress": {
+            "queued": "في الانتظار",
+            "cancelled": "مُلغى",
+            "starting": "جارٍ البدء",
+            "done": "اكتمل",
+            "tracks_zero": "{{current}}/{{count}} أغنية",
+            "tracks_one": "{{current}}/{{count}} أغنية",
+            "tracks_two": "{{current}}/{{count}} أغنية",
+            "tracks_few": "{{current}}/{{count}} أغنية",
+            "tracks_many": "{{current}}/{{count}} أغنية",
+            "tracks_other": "{{current}}/{{count}} أغنية",
+            "releases_zero": "{{current}}/{{count}} إصدار",
+            "releases_one": "{{current}}/{{count}} إصدار",
+            "releases_two": "{{current}}/{{count}} إصدار",
+            "releases_few": "{{current}}/{{count}} إصدار",
+            "releases_many": "{{current}}/{{count}} إصدار",
+            "releases_other": "{{current}}/{{count}} إصدار"
+        },
+        "failedMore_zero": "{{titles}} و{{count}} غيرها",
+        "failedMore_one": "{{titles}} وأغنية أخرى",
+        "failedMore_two": "{{titles}} وأغنيتان أخريان",
+        "failedMore_few": "{{titles}} و{{count}} أخرى",
+        "failedMore_many": "{{titles}} و{{count}} غيرها",
+        "failedMore_other": "{{titles}} و{{count}} غيرها"
+    },
+    "import": {
+        "unknownItem": "عنصر غير معروف",
+        "unknownTrack": "أغنية غير معروفة",
+        "importingTrack": "جارٍ استيراد الأغنية…",
+        "importingAlbum": "جارٍ استيراد الألبوم…",
+        "importingArtist": "جارٍ استيراد الفنان…"
+    },
+    "library": {
+        "folderNotFound": "المجلد غير موجود",
+        "playlistNotFound": "قائمة التشغيل غير موجودة"
+    },
+    "offline": {
+        "failed": "فشل التنزيل للاستماع بلا اتصال"
+    },
+    "lyrics": {
+        "offset": "{{value}} ث"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "تعطيل حالة Discord",
+            "enableDiscord": "تفعيل حالة Discord",
+            "quit": "إنهاء"
+        }
+    }
+}

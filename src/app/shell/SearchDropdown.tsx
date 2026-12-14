@@ -1,7 +1,9 @@
 import clsx from 'clsx';
 import { Clock, Search, X } from 'lucide-react';
 import type { MouseEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { coverSrc, trackArtists } from '@/features/shared/paths';
+import { formatList } from '@/i18n/format';
 import styles from './SearchDropdown.module.css';
 import { optionId, type SearchOption } from './searchOptions';
 
@@ -13,6 +15,8 @@ interface SearchDropdownProps {
     onRemove: (query: string) => void;
     onClear: () => void;
 }
+
+const ARTIST_LIST: Intl.ListFormatOptions = { style: 'short', type: 'unit' };
 
 const keepFocus = (event: MouseEvent) => event.preventDefault();
 
@@ -33,9 +37,10 @@ function OptionBody({ option }: { option: SearchOption }) {
             <span className={styles.text}>
                 <span className={styles.title}>{track.title}</span>
                 <span className={styles.subtitle}>
-                    {trackArtists(track)
-                        .map((artist) => artist.name)
-                        .join(', ')}
+                    {formatList(
+                        trackArtists(track).map((artist) => artist.name),
+                        ARTIST_LIST
+                    )}
                 </span>
             </span>
         </>
@@ -43,10 +48,11 @@ function OptionBody({ option }: { option: SearchOption }) {
 }
 
 export function SearchDropdown({ id, options, activeIndex, onSelect, onRemove, onClear }: SearchDropdownProps) {
+    const { t } = useTranslation();
     const history = options[0]?.kind === 'history';
     return (
         <div className={styles.dropdown} onMouseDown={keepFocus}>
-            <div id={id} role="listbox" aria-label={history ? 'Recent searches' : 'Suggestions'}>
+            <div id={id} role="listbox" aria-label={history ? t('shell.search.recent') : t('shell.search.suggestions')}>
                 {options.map((option, index) => (
                     <div
                         key={option.kind === 'track' ? `t${option.track.id}` : `${option.kind}${option.query}`}
@@ -61,7 +67,7 @@ export function SearchDropdown({ id, options, activeIndex, onSelect, onRemove, o
                             <button
                                 type="button"
                                 className={styles.remove}
-                                aria-label={`Remove ${option.query} from history`}
+                                aria-label={t('shell.search.removeHistory', { query: option.query })}
                                 onClick={(event) => {
                                     event.stopPropagation();
                                     onRemove(option.query);
@@ -75,7 +81,7 @@ export function SearchDropdown({ id, options, activeIndex, onSelect, onRemove, o
             </div>
             {history && (
                 <button type="button" className={styles.clear} onClick={onClear}>
-                    Clear all history
+                    {t('shell.search.clearHistory')}
                 </button>
             )}
         </div>

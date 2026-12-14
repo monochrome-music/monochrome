@@ -1,0 +1,83 @@
+{
+    "guest": "Gość",
+    "chat": {
+        "youtube": "Film z YouTube",
+        "gif": "GIF",
+        "title": "Czat",
+        "empty": "Brak wiadomości. Przywitaj się!",
+        "placeholder": "Wiadomość",
+        "send": "Wyślij",
+        "typingOne": "{{name}} pisze…",
+        "typingTwo": "{{first}} i {{second}} piszą…",
+        "typingMany_one": "{{name}} i {{count}} inna osoba piszą…",
+        "typingMany_few": "{{name}} i {{count}} inne osoby piszą…",
+        "typingMany_many": "{{name}} i {{count}} innych osób piszą…",
+        "typingMany_other": "{{name}} i {{count}} innej osoby piszą…"
+    },
+    "ended": {
+        "title": "Sesja zakończona",
+        "description": "Gospodarz zakończył sesję wspólnego słuchania."
+    },
+    "join": {
+        "title": "Dołącz do sesji",
+        "confirm": "Za chwilę dołączysz do sesji wspólnego słuchania. Wszyscy uczestnicy zobaczą Twój profil. Zaczynamy wspólne słuchanie?",
+        "action": "Dołącz",
+        "pickNickname": "Wybierz pseudonim",
+        "asGuest": "Dołącz jako gość",
+        "pickNicknameDescription": "Nie masz jeszcze profilu. Wybierz pseudonim, aby inni uczestnicy sesji wiedzieli, kim jesteś.",
+        "guestDescription": "Wpisz pseudonim, aby dołączyć do sesji!",
+        "nicknamePlaceholder": "Twój pseudonim",
+        "joining": "Dołączanie do sesji",
+        "failed": "Nie udało się dołączyć do sesji. Mogła się już zakończyć."
+    },
+    "members": {
+        "title": "Słuchacze",
+        "host": "Gospodarz",
+        "you": "Ty"
+    },
+    "nowPlaying": {
+        "nothing": "Nic nie jest odtwarzane",
+        "hostHint": "Odtwórz coś, aby rozpocząć sesję",
+        "guestHint": "Czekamy, aż gospodarz coś odtworzy",
+        "playing": "Teraz odtwarzane",
+        "paused": "Wstrzymano"
+    },
+    "hero": {
+        "badge": "Wspólne słuchanie",
+        "copyInvite": "Kopiuj zaproszenie",
+        "leave": "Opuść",
+        "unknownHost": "Nieznany",
+        "meta_one": "Gospodarz: {{host}} · {{count}} słuchacz",
+        "meta_few": "Gospodarz: {{host}} · {{count}} słuchaczy",
+        "meta_many": "Gospodarz: {{host}} · {{count}} słuchaczy",
+        "meta_other": "Gospodarz: {{host}} · {{count}} słuchacza",
+        "endConfirm": {
+            "title": "Zakończyć sesję?",
+            "description": "Wyjście zakończy sesję dla wszystkich. Czy na pewno?",
+            "confirm": "Zakończ sesję"
+        }
+    },
+    "requests": {
+        "title": "Prośby",
+        "empty": "Brak próśb. Kliknij utwór prawym przyciskiem i wybierz „Poproś w sesji”.",
+        "unknownTitle": "Nieznany tytuł",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Uczestnik",
+        "queue": "Do kolejki",
+        "added": "Dodano „{{title}}” do kolejki"
+    },
+    "landing": {
+        "title": "Wspólne słuchanie",
+        "lede": "Słuchaj muzyki razem ze znajomymi w czasie rzeczywistym. Gospodarz wybiera muzykę, a wszyscy się nią cieszą.",
+        "unavailableTitle": "Chwilowo niedostępne",
+        "unavailable": "Nie udało się połączyć z serwerem wspólnego słuchania. Spróbuj ponownie za chwilę.",
+        "guestHint": "Możesz prowadzić sesję jako gość. Zaloguj się, aby w czacie używać nazwy i awatara z profilu.",
+        "signIn": "Zaloguj się",
+        "alreadyIn": "Już uczestniczysz w sesji wspólnego słuchania.",
+        "return": "Wróć do sesji",
+        "namePlaceholder": "Nazwa sesji",
+        "nameLabel": "Nazwa sesji",
+        "create": "Utwórz sesję wspólnego słuchania",
+        "createFailed": "Nie udało się utworzyć sesji"
+    }
+}

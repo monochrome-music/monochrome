@@ -1,9 +1,11 @@
 import { ListMusic } from 'lucide-react';
 import { useEffect, useEffectEvent, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams } from 'wouter';
 import { readJson, writeJson } from '@/engine/storage/local';
 import type { Id, Track } from '@/engine/types';
 import { ConnectedTrackList, LoadError, NoMatches, NotFound } from '@/features/shared';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { useLibrary } from '@/stores/library';
 import { EmptyState, PageFilter, PageSkeleton, toast } from '@/ui';
@@ -33,17 +35,19 @@ const move = (tracks: readonly Track[], from: number, to: number): Track[] => {
 };
 
 function EmptyPlaylist({ owned }: { owned: boolean }) {
+    const { t } = useTranslation();
     return (
         <EmptyState
             icon={<ListMusic />}
-            title="This playlist is empty"
-            description={owned ? 'Add tracks from any track menu, or pick from the suggestions below.' : undefined}
+            title={t('library.userPlaylist.empty.title')}
+            description={owned ? t('library.userPlaylist.empty.description') : undefined}
             compact
         />
     );
 }
 
 export default function UserPlaylistPage() {
+    const { t } = useTranslation();
     const { id = '' } = useParams<{ id: string }>();
     const [data, replace, retry] = usePlaylistData(id);
     const [sort, setSort] = useStoredSort(id);
@@ -61,9 +65,11 @@ export default function UserPlaylistPage() {
     }, [readyId]);
 
     if (data.status === 'loading') return <PageSkeleton />;
-    if (data.status === 'error') return <LoadError error={data.error} what="Playlist" onRetry={retry} />;
+    if (data.status === 'error') return <LoadError error={data.error} what={t('common.nouns.playlist')} onRetry={retry} />;
     if (data.status === 'missing')
-        return <NotFound what="Playlist" description="If this is a custom playlist, make sure it is set to public." />;
+        return (
+            <NotFound what={t('common.nouns.playlist')} description={t('library.userPlaylist.notFoundDescription')} />
+        );
 
     const { playlist, owned } = data;
     const tracks = sortTracks(playlist.tracks, sort);
@@ -75,7 +81,7 @@ export default function UserPlaylistPage() {
             .getState()
             .updatePlaylist(playlist.id, { tracks: next })
             .catch((error: unknown) => {
-                toast.error('Could not update playlist', { description: errorMessage(error) });
+                toast.error(i18n.t('library.userPlaylist.updateFailed'), { description: errorMessage(error) });
                 retry();
             });
     };
@@ -87,7 +93,7 @@ export default function UserPlaylistPage() {
     return (
         <>
             <PlaylistHero playlist={playlist} tracks={tracks} owned={owned} sort={sort} onSortChange={setSort} />
-            {tracks.length > 0 && <PageFilter value={query} onValueChange={setQuery} label="Search tracks" />}
+            {tracks.length > 0 && <PageFilter value={query} onValueChange={setQuery} label={t('library.userPlaylist.searchTracks')} />}
             {tracks.length > 0 && !visible.length && <NoMatches />}
             {tracks.length ? (
                 <ConnectedTrackList

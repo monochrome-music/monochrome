@@ -1,0 +1,148 @@
+{
+    "page": {
+        "sections": "보관함 섹션",
+        "filter": "보관함 필터"
+    },
+    "tabs": {
+        "likedTracks": "좋아요 표시한 곡",
+        "localFiles": "로컬 파일",
+        "downloaded": "오프라인 저장"
+    },
+    "myPlaylists": {
+        "title": "내 플레이리스트",
+        "newFolder": "새 폴더",
+        "newPlaylist": "새 플레이리스트",
+        "create": "플레이리스트 만들기"
+    },
+    "folder": {
+        "type": "폴더",
+        "moreOptions": "{{name}} 옵션 더 보기",
+        "rename": "폴더 이름 변경",
+        "delete": "폴더 삭제",
+        "deleteConfirm": {
+            "title": "‘{{name}}’을(를) 삭제할까요?",
+            "description": "폴더가 삭제돼요. 폴더 안의 플레이리스트는 보관함에 그대로 남아요."
+        },
+        "deleted": "‘{{name}}’을(를) 삭제했어요",
+        "playlistAdded": "플레이리스트를 폴더에 추가했어요",
+        "addFailed": "플레이리스트를 추가하지 못했어요",
+        "created": "{{date}} 생성",
+        "notFoundDescription": "삭제됐을 수 있어요.",
+        "goToLibrary": "보관함으로 이동",
+        "empty": {
+            "title": "폴더가 비어 있어요",
+            "missing": "일부 플레이리스트가 삭제됐을 수 있어요.",
+            "description": "여기에 플레이리스트를 추가하거나, 보관함에서 플레이리스트를 이 폴더로 끌어다 놓으세요."
+        },
+        "manage": {
+            "label": "플레이리스트 관리",
+            "add": "플레이리스트 추가",
+            "inFolder": "이 폴더의 플레이리스트",
+            "createFirst": "먼저 플레이리스트를 만드세요",
+            "updateFailed": "폴더를 업데이트하지 못했어요"
+        }
+    },
+    "local": {
+        "accessFailed": "폴더에 접근하지 못했어요",
+        "listLabel": "로컬 파일",
+        "noAudioFiles": "‘{{folder}}’에 오디오 파일이 없어요",
+        "playFromDevice": "기기의 파일 재생",
+        "selectDescription": "로컬 파일을 재생하려면 기기에서 폴더를 선택하세요. 메타데이터는 기본적인 수준(FLAC/MP3 태그)으로만 읽어요.",
+        "loadFolder": "‘{{folder}}’ 불러오기",
+        "changeFolder": "폴더 변경",
+        "selectFolder": "음악 폴더 선택",
+        "summary_other": "{{folder}} · 파일 {{count}}개",
+        "unsupported": {
+            "title": "로컬 파일을 이용할 수 없음",
+            "brave": "Brave 브라우저를 사용 중이에요. Brave는 기본적으로 File System Access API를 사용하지 않아요. 주소창에 {{flag}}을(를) 붙여 넣고 Enabled로 변경한 다음 브라우저를 다시 시작하세요.",
+            "engine": "Firefox와 Safari는 File System Access API를 지원하지 않기 때문에 로컬 파일은 Chromium 기반 브라우저에서만 이용할 수 있어요. <link>Helium</link>을 추천해요.",
+            "generic": "사용 중인 브라우저가 로컬 파일에 필요한 File System Access API를 지원하지 않아요. <link>Helium</link>을 추천해요."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "아직 좋아요 표시한 곡이 없어요",
+            "description": "곡의 하트를 탭하면 여기에 저장돼요."
+        },
+        "view": "보기",
+        "listView": "목록 보기",
+        "cardView": "카드 보기",
+        "listLabel": "좋아요 표시한 곡"
+    },
+    "favorites": {
+        "emptyAlbums": "아직 좋아요 표시한 앨범이 없어요",
+        "emptyArtists": "아직 좋아요 표시한 아티스트가 없어요",
+        "emptyPlaylists": "아직 좋아요 표시한 플레이리스트나 믹스가 없어요"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "오프라인 저장을 삭제할까요?",
+            "description_other": "이 기기에서 {{count}}곡({{size}})을 모두 삭제할까요?"
+        },
+        "removeAll": "오프라인 저장 모두 삭제",
+        "listLabel": "오프라인 저장한 곡",
+        "empty": {
+            "title": "아직 오프라인 저장한 곡이 없어요",
+            "description": "곡, 앨범 또는 플레이리스트를 오른쪽 클릭하고 오프라인 저장을 선택하세요."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "공개 플레이리스트",
+            "private": "비공개 플레이리스트"
+        },
+        "empty": {
+            "title": "플레이리스트가 비어 있어요",
+            "description": "곡 메뉴에서 곡을 추가하거나 아래 추천 곡에서 골라 보세요."
+        },
+        "notFoundDescription": "직접 만든 플레이리스트라면 공개로 설정되어 있는지 확인하세요.",
+        "searchTracks": "곡 검색",
+        "updateFailed": "플레이리스트를 업데이트하지 못했어요",
+        "nowPublic": "플레이리스트를 공개했어요",
+        "nowPrivate": "플레이리스트를 비공개로 전환했어요",
+        "moreOptions": "{{name}} 옵션 더 보기",
+        "editDetails": "세부 정보 편집",
+        "deleted": "‘{{name}}’을(를) 삭제했어요",
+        "deleteConfirm": {
+            "title": "‘{{name}}’을(를) 삭제할까요?",
+            "description": "이 플레이리스트가 보관함에서 영구적으로 삭제돼요."
+        },
+        "menu": {
+            "public": "공개 플레이리스트",
+            "exportCsv": "CSV로 내보내기",
+            "exportJson": "JSON으로 내보내기",
+            "delete": "플레이리스트 삭제"
+        },
+        "sort": {
+            "label": "곡 정렬",
+            "by": "정렬 기준",
+            "custom": "플레이리스트 순서",
+            "title": "제목 (가나다순)",
+            "artist": "아티스트 (가나다순)",
+            "album": "앨범 (가나다순)"
+        },
+        "recommended": {
+            "title": "추천 곡",
+            "refresh": "추천 새로고침",
+            "addTrack": "‘{{name}}’에 ‘{{title}}’ 추가",
+            "added": "‘{{name}}’에 추가했어요",
+            "addFailed": "곡을 추가하지 못했어요",
+            "loadFailed": "추천을 불러오지 못했어요.",
+            "none": "지금은 추천할 곡이 없어요."
+        }
+    },
+    "recent": {
+        "title": "최근 재생",
+        "clear": "기록 지우기",
+        "clearConfirm": {
+            "title": "감상 기록을 지울까요?",
+            "description": "최근 재생한 곡을 모두 지울까요? 이 작업은 되돌릴 수 없어요.",
+            "confirm": "지우기"
+        },
+        "cleared": "기록을 지웠어요",
+        "clearFailed": "기록을 지우지 못했어요",
+        "empty": "아직 재생한 곡이 없어요.",
+        "today": "오늘",
+        "yesterday": "어제"
+    }
+}

@@ -1,0 +1,199 @@
+{
+    "moreOptions": "Інші дії: {{name}}",
+    "similarArtists": "Схожі виконавці",
+    "dmca": {
+        "title": "Недоступно",
+        "description": "Цей вміст недоступний через скаргу відповідно до DMCA."
+    },
+    "mix": {
+        "title": "Мікс недоступний",
+        "description": "Мікси недоступні в поточному каталозі."
+    },
+    "track": {
+        "documentTitle": "{{title}} — {{artist}}",
+        "type": "Пісня",
+        "playTrack": "Відтворити трек",
+        "moreFromAlbum": "Ще з альбому",
+        "similar": "Схожі треки"
+    },
+    "trackInfo": {
+        "unreleased": "Невиданий трек",
+        "notes": "Примітки",
+        "sourceUrl": "URL джерела",
+        "lossless": "Без втрат",
+        "yes": "Так",
+        "fields": {
+            "artist": "Виконавець",
+            "era": "Ера",
+            "timeline": "Хронологія",
+            "category": "Категорія",
+            "trackNumber": "Номер треку",
+            "duration": "Тривалість",
+            "quality": "Якість",
+            "availableLength": "Доступна тривалість",
+            "album": "Альбом",
+            "releaseDate": "Дата випуску",
+            "discNumber": "Номер диска",
+            "version": "Версія",
+            "explicit": "Відвертий вміст",
+            "isrc": "ISRC",
+            "label": "Лейбл",
+            "copyright": "Авторське право",
+            "trackId": "ID треку",
+            "albumId": "ID альбому"
+        }
+    },
+    "album": {
+        "play": "Відтворити альбом",
+        "moreFrom": "Інші альбоми: {{name}}",
+        "epsFrom": "EP і сингли: {{name}}",
+        "similar": "Схожі альбоми",
+        "disc": "Диск {{number}}",
+        "discLabel": "{{title}}, диск {{number}}"
+    },
+    "artist": {
+        "radio": "Радіо",
+        "downloadDiscography": "Завантажити дискографію",
+        "noReleasesToDownload": "Немає релізів для завантаження",
+        "readMore": "Докладніше",
+        "biography": "Біографія виконавця",
+        "inLibrary_one": "У вашій медіатеці ({{count}})",
+        "inLibrary_few": "У вашій медіатеці ({{count}})",
+        "inLibrary_many": "У вашій медіатеці ({{count}})",
+        "inLibrary_other": "У вашій медіатеці ({{count}})",
+        "hide": "Сховати",
+        "show": "Показати",
+        "yourTracks": "Ваші треки: {{name}}",
+        "popular": "Популярні треки",
+        "popularBy": "Популярні треки: {{name}}",
+        "noReleases": "Релізів не знайдено",
+        "epsAndSingles": "EP і сингли",
+        "compilations": "Збірки",
+        "unreleased": {
+            "loading": "Завантаження…",
+            "failed": "Не вдалося завантажити",
+            "none": "Невиданих проєктів немає",
+            "load": "Завантажити невидані проєкти"
+        },
+        "socials": {
+            "label": "Посилання: {{name}}",
+            "website": "Вебсайт",
+            "websites": "Вебсайти",
+            "moreLinks": "Інші посилання",
+            "moreLinksCount_one": "Інші посилання ({{count}})",
+            "moreLinksCount_few": "Інші посилання ({{count}})",
+            "moreLinksCount_many": "Інші посилання ({{count}})",
+            "moreLinksCount_other": "Інші посилання ({{count}})",
+            "groupLinks_one": "{{name}} ({{count}} посилання)",
+            "groupLinks_few": "{{name}} ({{count}} посилання)",
+            "groupLinks_many": "{{name}} ({{count}} посилань)",
+            "groupLinks_other": "{{name}} ({{count}} посилання)"
+        }
+    },
+    "podcasts": {
+        "browse": "Огляд подкастів",
+        "search": "Пошук подкастів",
+        "resultsFor": "Результати за запитом «{{query}}»",
+        "trending": "У тренді",
+        "searchFailed": "Не вдалося знайти подкасти",
+        "trendingFailed": "Не вдалося завантажити популярні подкасти",
+        "noResults": "Подкастів не знайдено.",
+        "noTrending": "Популярних подкастів не знайдено.",
+        "unknown": "Невідомий подкаст",
+        "episodes": "Епізоди",
+        "episodeCount_one": "{{count}} епізод",
+        "episodeCount_few": "{{count}} епізоди",
+        "episodeCount_many": "{{count}} епізодів",
+        "episodeCount_other": "{{count}} епізоду",
+        "episodesFailed": "Не вдалося завантажити епізоди",
+        "noEpisodes": "Епізодів ще немає.",
+        "playLatest": "Відтворити останній"
+    },
+    "unreleased": {
+        "title": "Невидана музика",
+        "song": "Невидана пісня",
+        "artist": "Виконавець · невидане",
+        "project": "Невиданий проєкт",
+        "projectNoun": "Проєкт",
+        "projects": "Проєкти",
+        "byArtist": "Виконавець: <link>{{name}}</link>",
+        "fromProject": "З проєкту <link>{{name}}</link>",
+        "backTo": "Назад: {{name}}",
+        "available_one": "Доступно: {{count}}",
+        "available_few": "Доступно: {{count}}",
+        "available_many": "Доступно: {{count}}",
+        "available_other": "Доступно: {{count}}",
+        "playProject": "Відтворити проєкт",
+        "projectTracks": "Треки: {{name}}",
+        "noTracks": "У цьому проєкті немає треків.",
+        "moreFrom": "Ще невидане: {{name}}",
+        "noArtistMatches": "Не знайдено виконавців за вашим запитом.",
+        "noData": "Даних про невидану музику немає.",
+        "credit": "Невидані пісні та інформацію надає <link>ArtistGrid</link>. Підтримайте їх пожертвою.",
+        "searchArtists": "Пошук виконавців",
+        "loadFailed": "Не вдалося завантажити невидану музику",
+        "searchResults_one": "Результати пошуку ({{count}} пісня)",
+        "searchResults_few": "Результати пошуку ({{count}} пісні)",
+        "searchResults_many": "Результати пошуку ({{count}} пісень)",
+        "searchResults_other": "Результати пошуку ({{count}} пісні)",
+        "searchResultsLabel": "Результати пошуку",
+        "noSongs": "Пісень не знайдено.",
+        "projectCount_one": "{{count}} невиданий проєкт",
+        "projectCount_few": "{{count}} невидані проєкти",
+        "projectCount_many": "{{count}} невиданих проєктів",
+        "projectCount_other": "{{count}} невиданого проєкту",
+        "shufflePlay": "Перемішати",
+        "searchSongs": "Пошук серед усіх невиданих пісень"
+    },
+    "home": {
+        "welcome": {
+            "title": "Вітаємо в Monochrome",
+            "description": "Ви ще нічого не слухали. Знайдіть улюблені пісні, щоб почати!"
+        },
+        "tabs": {
+            "label": "Розділи головної",
+            "explore": "Популярне й нове",
+            "editorsPicks": "Вибір редакції"
+        },
+        "noEditorsPicks": "Вибору редакції наразі немає.",
+        "jumpBackIn": {
+            "title": "Продовжити слухати",
+            "empty": "Нещодавніх елементів ще немає…",
+            "clearConfirm": "Очистити нещодавню активність?",
+            "clear": "Очистити",
+            "clearLabel": "Очистити нещодавню активність"
+        },
+        "refresh": "Оновити",
+        "recommendedSongs": "Рекомендовані пісні",
+        "noSongs": "Рекомендацій пісень не знайдено.",
+        "infiniteRadio": "Нескінченне радіо",
+        "recommendedAlbums": "Рекомендовані альбоми",
+        "albumsEmpty": "Розкажіть більше про свої вподобання, щоб ми могли рекомендувати альбоми!",
+        "albumsFailed": "Не вдалося завантажити рекомендації альбомів.",
+        "recommendedArtists": "Рекомендовані виконавці",
+        "artistsEmpty": "Слухайте більше музики, щоб отримувати рекомендації виконавців.",
+        "artistsFailed": "Не вдалося завантажити рекомендації виконавців.",
+        "explore": {
+            "newAndNoteworthy": "Нове й варте уваги",
+            "trendingTracks": "Треки в тренді",
+            "trendingAlbums": "Альбоми в тренді",
+            "genres": "Жанри",
+            "genreEmpty": "Для цього жанру немає вмісту.",
+            "empty": "Немає вмісту для огляду."
+        }
+    },
+    "search": {
+        "documentTitle": "Пошук: {{query}}",
+        "title": "Результати пошуку за запитом «{{query}}»",
+        "tabsLabel": "Типи результатів пошуку",
+        "podcasts": "Подкасти",
+        "failed": "Помилка пошуку",
+        "tracksMatching": "Треки за запитом «{{query}}»",
+        "empty": {
+            "tracks": "Треків не знайдено.",
+            "albums": "Альбомів не знайдено.",
+            "artists": "Виконавців не знайдено.",
+            "podcasts": "Подкастів не знайдено."
+        }
+    }
+}

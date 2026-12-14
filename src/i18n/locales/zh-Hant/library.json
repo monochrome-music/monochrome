@@ -1,0 +1,148 @@
+{
+    "page": {
+        "sections": "音樂庫分區",
+        "filter": "篩選音樂庫"
+    },
+    "tabs": {
+        "likedTracks": "喜歡的歌曲",
+        "localFiles": "本機檔案",
+        "downloaded": "已下載"
+    },
+    "myPlaylists": {
+        "title": "我的播放清單",
+        "newFolder": "新增資料夾",
+        "newPlaylist": "新增播放清單",
+        "create": "建立播放清單"
+    },
+    "folder": {
+        "type": "資料夾",
+        "moreOptions": "「{{name}}」的更多選項",
+        "rename": "重新命名資料夾",
+        "delete": "刪除資料夾",
+        "deleteConfirm": {
+            "title": "要刪除「{{name}}」嗎？",
+            "description": "這個資料夾將被移除，其中的播放清單會保留在你的音樂庫中。"
+        },
+        "deleted": "已刪除「{{name}}」",
+        "playlistAdded": "已將播放清單加入資料夾",
+        "addFailed": "無法加入播放清單",
+        "created": "建立於 {{date}}",
+        "notFoundDescription": "它可能已被刪除。",
+        "goToLibrary": "前往音樂庫",
+        "empty": {
+            "title": "這個資料夾是空的",
+            "missing": "部分播放清單可能已被刪除。",
+            "description": "在這裡新增播放清單，或在音樂庫中將播放清單拖曳到這個資料夾上。"
+        },
+        "manage": {
+            "label": "管理播放清單",
+            "add": "加入播放清單",
+            "inFolder": "此資料夾中的播放清單",
+            "createFirst": "請先建立播放清單",
+            "updateFailed": "無法更新資料夾"
+        }
+    },
+    "local": {
+        "accessFailed": "無法存取資料夾",
+        "listLabel": "本機檔案",
+        "noAudioFiles": "「{{folder}}」中沒有音訊檔案",
+        "playFromDevice": "播放裝置上的檔案",
+        "selectDescription": "選擇裝置上的資料夾以播放本機檔案。僅支援基本的中繼資料讀取（FLAC/MP3 標籤）。",
+        "loadFolder": "載入「{{folder}}」",
+        "changeFolder": "變更資料夾",
+        "selectFolder": "選擇音樂資料夾",
+        "summary_other": "{{folder}} · {{count}} 個檔案",
+        "unsupported": {
+            "title": "無法使用本機檔案",
+            "brave": "偵測到你正在使用 Brave，它預設會停用 File System Access API。請將 {{flag}} 貼到網址列，將其改為「Enabled」，然後重新啟動瀏覽器。",
+            "engine": "本機檔案功能僅適用於 Chromium 核心的瀏覽器，因為 Firefox 和 Safari 不支援 File System Access API。我們推薦使用 <link>Helium</link>。",
+            "generic": "你的瀏覽器不支援本機檔案功能所需的 File System Access API。我們推薦使用 <link>Helium</link>。"
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "還沒有喜歡的歌曲",
+            "description": "點一下任何歌曲上的愛心，即可將歌曲儲存到這裡。"
+        },
+        "view": "檢視",
+        "listView": "清單檢視",
+        "cardView": "卡片檢視",
+        "listLabel": "喜歡的歌曲"
+    },
+    "favorites": {
+        "emptyAlbums": "還沒有喜歡的專輯",
+        "emptyArtists": "還沒有喜歡的藝人",
+        "emptyPlaylists": "還沒有喜歡的播放清單或混合歌單"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "要移除下載項目嗎？",
+            "description_other": "要從此裝置移除全部 {{count}} 首歌曲（{{size}}）嗎？"
+        },
+        "removeAll": "移除所有下載項目",
+        "listLabel": "已下載的歌曲",
+        "empty": {
+            "title": "還沒有下載項目",
+            "description": "在歌曲、專輯或播放清單上按一下右鍵，然後選擇「下載以供離線收聽」。"
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "公開播放清單",
+            "private": "私人播放清單"
+        },
+        "empty": {
+            "title": "這個播放清單是空的",
+            "description": "從任何歌曲選單新增歌曲，或從下方的推薦中挑選。"
+        },
+        "notFoundDescription": "如果這是自訂播放清單，請確認已設為公開。",
+        "searchTracks": "搜尋歌曲",
+        "updateFailed": "無法更新播放清單",
+        "nowPublic": "播放清單已設為公開",
+        "nowPrivate": "播放清單已設為私人",
+        "moreOptions": "「{{name}}」的更多選項",
+        "editDetails": "編輯詳細資料",
+        "deleted": "已刪除「{{name}}」",
+        "deleteConfirm": {
+            "title": "要刪除「{{name}}」嗎？",
+            "description": "這個播放清單將從你的音樂庫中永久移除。"
+        },
+        "menu": {
+            "public": "公開播放清單",
+            "exportCsv": "匯出為 CSV",
+            "exportJson": "匯出為 JSON",
+            "delete": "刪除播放清單"
+        },
+        "sort": {
+            "label": "排序歌曲",
+            "by": "排序方式",
+            "custom": "播放清單順序",
+            "title": "標題（A-Z）",
+            "artist": "藝人（A-Z）",
+            "album": "專輯（A-Z）"
+        },
+        "recommended": {
+            "title": "推薦歌曲",
+            "refresh": "重新整理推薦",
+            "addTrack": "將「{{title}}」加入「{{name}}」",
+            "added": "已加入「{{name}}」",
+            "addFailed": "無法新增歌曲",
+            "loadFailed": "無法載入推薦。",
+            "none": "目前沒有推薦。"
+        }
+    },
+    "recent": {
+        "title": "最近播放",
+        "clear": "清除播放紀錄",
+        "clearConfirm": {
+            "title": "要清除聆聽紀錄嗎？",
+            "description": "要清除所有最近播放的歌曲嗎？此操作無法復原。",
+            "confirm": "清除"
+        },
+        "cleared": "已清除播放紀錄",
+        "clearFailed": "無法清除播放紀錄",
+        "empty": "你還沒有播放過任何歌曲。",
+        "today": "今天",
+        "yesterday": "昨天"
+    }
+}

@@ -1,0 +1,181 @@
+{
+    "format": {
+        "minutes": "{{minutes}} Min.",
+        "hoursMinutes": "{{hours}} Std. {{minutes}} Min.",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "Unbekannter Titel",
+        "artist": "Unbekannter Künstler",
+        "album": "Unbekanntes Album"
+    },
+    "errors": {
+        "contentBlocked": "Dieser Inhalt ist nicht verfügbar.",
+        "trackUnavailable": "Dieser Titel ist nicht verfügbar"
+    },
+    "playback": {
+        "unavailable": "„{{title}}“ ist gerade von keiner Quelle verfügbar.",
+        "unavailableUntitled": "Dieser Titel ist gerade von keiner Quelle verfügbar.",
+        "turnstile": "Kurze Prüfung vor der Wiedergabe"
+    },
+    "party": {
+        "playbackNotReady": "Die Wiedergabe ist noch nicht für Listening-Partys bereit.",
+        "guest": "Gast",
+        "member": "Mitglied",
+        "defaultName": "Party von {{owner}}",
+        "defaultNameAnonymous": "Listening-Party",
+        "errors": {
+            "timeout": "Zeitüberschreitung bei der Anfrage an die Listening-Party.",
+            "notOpen": "Die Verbindung zur Listening-Party ist nicht offen.",
+            "connect": "Verbindung zum Listening-Party-Server nicht möglich.",
+            "closed": "Verbindung zur Listening-Party getrennt.",
+            "failed": "Anfrage an die Listening-Party fehlgeschlagen.",
+            "unexpected": "Unerwartete Antwort der Party."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "Pop-up blockiert! Bitte erlaube Pop-ups."
+    },
+    "donations": {
+        "reminderDiscord": "Erinnerung eingerichtet. Wir haben {{name}} eine DM geschickt – über den Abmelden-Button darin kannst du sie jederzeit beenden.",
+        "reminderEmail": "Erinnerung für {{name}} eingerichtet. Jede E-Mail enthält einen Abmeldelink.",
+        "error": "Etwas ist schiefgelaufen. Versuch es erneut.",
+        "status": {
+            "received": "Spende erhalten",
+            "receivedAmount": "{{amount}} erhalten",
+            "thanks": "Danke, dass du Monochrome unterstützt.",
+            "expired": "Zahlung abgelaufen",
+            "expiredDetail": "Vor Ablauf der Frist ist nichts eingegangen.",
+            "failed": "Zahlung fehlgeschlagen",
+            "refunded": "Zahlung erstattet",
+            "retry": "Starte eine neue Spende, um es erneut zu versuchen.",
+            "detected": "Zahlung erkannt",
+            "detectedAmount": "{{amount}} erkannt",
+            "confirming": "Warte auf Bestätigungen im Netzwerk. Du kannst diese Seite schließen und jederzeit wiederkommen.",
+            "waiting": "Warte auf deine Zahlung",
+            "waitingDetail": "Diese Seite aktualisiert sich automatisch, sobald die Zahlung im Netzwerk sichtbar ist."
+        },
+        "label": {
+            "received": "Erhalten",
+            "failed": "Fehlgeschlagen",
+            "refunded": "Erstattet",
+            "expired": "Abgelaufen",
+            "confirming": "Wird bestätigt",
+            "waiting": "Ausstehend"
+        },
+        "goal": {
+            "target": "gesammelt · Ziel: {{goal}}",
+            "targetWithCount_one": "gesammelt · Ziel: {{goal}} · {{count}} Spende",
+            "targetWithCount_other": "gesammelt · Ziel: {{goal}} · {{count}} Spenden"
+        }
+    },
+    "account": {
+        "defaultName": "Nutzer",
+        "validation": {
+            "credentials": "Bitte gib E-Mail und Passwort ein.",
+            "resetEmail": "Bitte gib deine E-Mail-Adresse ein, um dein Passwort zurückzusetzen.",
+            "passwordLength_one": "Das Passwort muss mindestens {{count}} Zeichen lang sein.",
+            "passwordLength_other": "Das Passwort muss mindestens {{count}} Zeichen lang sein.",
+            "passwordMismatch": "Die Passwörter stimmen nicht überein."
+        },
+        "errors": {
+            "verification": "Bestätigung fehlgeschlagen",
+            "resetEmail": "E-Mail zum Zurücksetzen konnte nicht gesendet werden",
+            "resetPassword": "Passwort konnte nicht zurückgesetzt werden",
+            "server": "Fehler des Anmeldeservers: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "Quelle",
+        "auto": "Auto",
+        "format": "Format",
+        "bitDepth": "Bittiefe",
+        "sampleRate": "Abtastrate",
+        "bitrate": "Bitrate",
+        "channels": "Kanäle",
+        "lossless": "{{format}} (verlustfrei)",
+        "lossy": "{{format}} (verlustbehaftet)",
+        "bits": "{{value}} Bit",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelCount_one": "{{count}} Kan.",
+        "channelCount_other": "{{count}} Kan."
+    },
+    "speakers": {
+        "frontLeft": "Front L",
+        "frontRight": "Front R",
+        "center": "Center",
+        "sub": "Sub",
+        "surroundLeft": "Surr. L",
+        "surroundRight": "Surr. R",
+        "backLeft": "Hinten L",
+        "backRight": "Hinten R"
+    },
+    "releases": {
+        "downloadApk": "APK herunterladen",
+        "downloadIpa": "IPA herunterladen",
+        "installer": "Installer (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "LCD-Pixel",
+        "particles": "Partikel"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "Der Download ist bei allen verfügbaren Quellen hängen geblieben. Versuch es später erneut.",
+            "conversion": "Konvertierung fehlgeschlagen: {{message}}",
+            "notFound": "Dieser Titel wurde beim Anbieter nicht gefunden",
+            "forbidden": "Dieser Titel kann nicht heruntergeladen werden",
+            "rateLimited": "Zu viele Anfragen. Bitte warte einen Moment und versuch es erneut.",
+            "noStream": "Für diesen Titel ist kein Audiostream verfügbar",
+            "generic": "Download fehlgeschlagen. Bitte versuch es erneut."
+        },
+        "phase": {
+            "resolving": "Wird ermittelt",
+            "downloading": "Wird heruntergeladen",
+            "converting": "Wird konvertiert",
+            "tagging": "Metadaten werden ergänzt"
+        },
+        "progress": {
+            "queued": "In Warteschlange",
+            "cancelled": "Abgebrochen",
+            "starting": "Wird gestartet",
+            "done": "Fertig",
+            "tracks_one": "{{current}}/{{count}} Titel",
+            "tracks_other": "{{current}}/{{count}} Titel",
+            "releases_one": "{{current}}/{{count}} Veröffentlichung",
+            "releases_other": "{{current}}/{{count}} Veröffentlichungen"
+        },
+        "failedMore_one": "{{titles}} und {{count}} weiterer Titel",
+        "failedMore_other": "{{titles}} und {{count}} weitere Titel"
+    },
+    "import": {
+        "unknownItem": "Unbekanntes Element",
+        "unknownTrack": "Unbekannter Titel",
+        "importingTrack": "Titel wird importiert…",
+        "importingAlbum": "Album wird importiert…",
+        "importingArtist": "Künstler wird importiert…"
+    },
+    "library": {
+        "folderNotFound": "Ordner nicht gefunden",
+        "playlistNotFound": "Playlist nicht gefunden"
+    },
+    "offline": {
+        "failed": "Offline-Download fehlgeschlagen"
+    },
+    "lyrics": {
+        "offset": "{{value}} s"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Discord-Status deaktivieren",
+            "enableDiscord": "Discord-Status aktivieren",
+            "quit": "Beenden"
+        }
+    }
+}

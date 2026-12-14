@@ -2,6 +2,7 @@ import { imageUrl } from '@/engine/api/images';
 import type { Player } from '@/engine/playback/player';
 import type { PlayerEvents } from '@/engine/playback/types';
 import type { Unsubscribe } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
 
 type Invoke = (cmd: string, args?: Record<string, unknown>) => Promise<unknown>;
@@ -28,8 +29,8 @@ export const attachDiscordPresence = (player: Player): Unsubscribe => {
         const duration = Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration || 0;
         void invoke('discord_update_song', {
             song: {
-                title: getTrackTitle(track) || 'Unknown Title',
-                artist: getTrackArtists(track) || 'Unknown Artist',
+                title: getTrackTitle(track) || i18n.t('engine.unknown.title'),
+                artist: getTrackArtists(track) || i18n.t('engine.unknown.artist'),
                 album: track.album?.title ?? null,
                 artwork: track.album?.cover ? imageUrl(track.album.cover, 640) : '',
                 url: `https://monochrome.st/track/${track.id}`,
@@ -49,6 +50,20 @@ export const attachDiscordPresence = (player: Player): Unsubscribe => {
         offs.forEach((off) => off());
         void invoke('discord_clear').catch(() => undefined);
     };
+};
+
+export const attachDesktopTray = (): Unsubscribe => {
+    const invoke = tauri();
+    if (!invoke) return () => undefined;
+    const send = () =>
+        void invoke('tray_labels', {
+            disable: i18n.t('engine.desktop.tray.disableDiscord'),
+            enable: i18n.t('engine.desktop.tray.enableDiscord'),
+            quit: i18n.t('engine.desktop.tray.quit'),
+        }).catch(() => undefined);
+    send();
+    i18n.on('languageChanged', send);
+    return () => i18n.off('languageChanged', send);
 };
 
 export const setDesktopAutoUpdate = (enabled: boolean): void => {

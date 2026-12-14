@@ -2,6 +2,7 @@ import { Dialog } from '@base-ui/react/dialog';
 import clsx from 'clsx';
 import { X } from 'lucide-react';
 import { useRef, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { IconButton } from '../controls/IconButton';
 import styles from './Modal.module.css';
 
@@ -27,6 +28,7 @@ export function DialogFrame({
     children,
     onClose,
 }: DialogFrameProps & { onClose: () => void }) {
+    const { t } = useTranslation();
     const popupRef = useRef<HTMLDivElement>(null);
     const initialFocus = () => popupRef.current?.querySelector<HTMLElement>('[data-autofocus]') ?? true;
 
@@ -52,7 +54,7 @@ export function DialogFrame({
                             </div>
                             {!hideClose && (
                                 <IconButton
-                                    label="Close"
+                                    label={t('common.actions.close')}
                                     icon={<X />}
                                     size="sm"
                                     round

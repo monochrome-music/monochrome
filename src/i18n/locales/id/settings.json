@@ -1,0 +1,945 @@
+{
+    "tabs": {
+        "appearance": "Tampilan",
+        "interface": "Antarmuka",
+        "audio": "Audio",
+        "scrobbling": "Scrobbling",
+        "downloads": "Unduhan",
+        "system": "Sistem"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "Tema",
+            "typography": "Tipografi",
+            "effects": "Efek",
+            "fullscreenPlayer": "Pemutar Layar Penuh",
+            "visualizer": "Visualizer"
+        },
+        "theme": {
+            "label": "Tema",
+            "keywords": "tema warna gelap terang palet kustom mode malam dark light",
+            "options": {
+                "system": "Sistem",
+                "monochrome": "Hitam",
+                "white": "Putih",
+                "dark": "Gelap",
+                "ocean": "Samudra",
+                "purple": "Ungu",
+                "forest": "Hutan",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "Kustom"
+            },
+            "custom": {
+                "background": "Latar Belakang",
+                "text": "Teks",
+                "accent": "Aksen",
+                "surface": "Permukaan",
+                "border": "Garis Tepi"
+            }
+        },
+        "font": {
+            "label": "Font",
+            "description": "Pilih dari preset, Google Fonts, URL, atau unggah font sendiri",
+            "keywords": "font huruf jenis huruf typeface family google unggah upload",
+            "sourceLabel": "Sumber font",
+            "google": {
+                "label": "Google Font",
+                "description": "Nama font atau link fonts.google.com"
+            },
+            "preset": {
+                "label": "Preset",
+                "description": "Pilihan font bawaan",
+                "ariaLabel": "Preset font"
+            },
+            "uploaded": {
+                "failed": "Gagal mengunggah font",
+                "deleteConfirm": "Hapus {{name}}?",
+                "label": "Font yang Diunggah",
+                "description": "File WOFF, WOFF2, TTF, atau OTF yang disimpan di perangkat ini",
+                "upload": "Unggah",
+                "delete": "Hapus {{name}}"
+            },
+            "url": {
+                "label": "URL Font",
+                "description": "Link ke file .woff, .woff2, .ttf, atau .otf",
+                "nameLabel": "Nama font",
+                "namePlaceholder": "Nama (opsional)"
+            },
+            "sources": {
+                "preset": "Preset",
+                "google": "Google Fonts",
+                "url": "URL",
+                "upload": "Unggah"
+            },
+            "presets": {
+                "interDefault": "Inter (Default)",
+                "systemUi": "UI Sistem",
+                "monospace": "Monospace"
+            }
+        },
+        "fontSize": {
+            "label": "Ukuran Font",
+            "description": "Ukuran font dasar (50–200%)"
+        },
+        "dynamicColor": {
+            "label": "Warna Dinamis",
+            "description": "Sesuaikan warna aksen dengan sampul album yang sedang diputar"
+        },
+        "albumBackground": {
+            "label": "Latar Sampul Album",
+            "description": "Gunakan sampul album yang diburamkan sebagai latar halaman album"
+        },
+        "waveformSeekbar": {
+            "label": "Seekbar Gelombang",
+            "description": "Tampilkan bentuk gelombang lagu di bilah progres (eksperimental)"
+        },
+        "disableBlur": {
+            "label": "Nonaktifkan Efek Blur",
+            "description": "Matikan efek blur di seluruh aplikasi"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "Aksi Klik Sampul",
+            "description": "Yang terjadi saat kamu mengeklik sampul dalam mode layar penuh",
+            "options": {
+                "exit": "Keluar dari layar penuh",
+                "hideUi": "Sembunyikan UI",
+                "pauseResume": "Jeda/lanjutkan",
+                "next": "Lagu berikutnya",
+                "previous": "Lagu sebelumnya",
+                "nothing": "Tidak ada aksi"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "Sampul Album Persegi",
+            "description": "Jangan bulatkan sudut sampul album dalam mode layar penuh"
+        },
+        "cdAlbumCover": {
+            "label": "Sampul Album CD",
+            "description": "Putar sampul album seperti CD dalam mode layar penuh"
+        },
+        "visualizer": {
+            "label": "Visualizer Layar Penuh",
+            "description": "Tampilkan visualizer dalam mode layar penuh"
+        },
+        "visualizerPreset": {
+            "label": "Gaya Visualizer",
+            "description": "Gaya visualisasi",
+            "options": {
+                "lcd": "Piksel LCD",
+                "particles": "Partikel"
+            }
+        },
+        "visualizerMode": {
+            "label": "Mode Visualizer",
+            "description": "Cara visualizer digambar dalam mode layar penuh",
+            "options": {
+                "solid": "Latar Polos",
+                "blended": "Menyatu dengan Sampul"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "Intensitas Pintar",
+            "description": "Sesuaikan intensitas dengan energi lagu"
+        },
+        "visualizerSensitivity": {
+            "label": "Sensitivitas Visualizer",
+            "description": "Intensitas efek visualizer."
+        },
+        "visualizerDimAmount": {
+            "label": "Kecerahan Visualizer",
+            "description": "Turunkan jika visualizer terlalu terang"
+        },
+        "butterchurnCycle": {
+            "label": "Ganti Preset Bergiliran",
+            "description": "Ganti preset secara otomatis"
+        },
+        "butterchurnPreset": {
+            "label": "Preset Butterchurn",
+            "description": "Pilih preset tertentu",
+            "loading": "Memuat…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "Durasi Giliran",
+            "description": "Jeda dalam detik antar pergantian preset"
+        },
+        "butterchurnRandomize": {
+            "label": "Acak Preset",
+            "description": "Pilih preset berikutnya secara acak"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "Bahasa",
+            "homePage": "Halaman Beranda",
+            "cardsTracks": "Kartu & Lagu",
+            "nowPlaying": "Sedang Diputar",
+            "navigation": "Navigasi",
+            "sidebar": "Sidebar",
+            "notifications": "Notifikasi"
+        },
+        "homeRecommendedSongs": {
+            "label": "Tampilkan Lagu Rekomendasi",
+            "description": "Tampilkan lagu rekomendasi di beranda"
+        },
+        "homeRecommendedAlbums": {
+            "label": "Tampilkan Album Rekomendasi",
+            "description": "Tampilkan album rekomendasi di beranda"
+        },
+        "homeRecommendedArtists": {
+            "label": "Tampilkan Artis Rekomendasi",
+            "description": "Tampilkan artis rekomendasi di beranda"
+        },
+        "homeJumpBackIn": {
+            "label": "Tampilkan Lanjutkan Lagi",
+            "description": "Tampilkan album, playlist, dan mix terbaru"
+        },
+        "homeEditorsPicks": {
+            "label": "Tampilkan Pilihan Editor",
+            "description": "Tampilkan album pilihan kurator"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "Acak Pilihan Editor",
+            "description": "Acak urutan setiap kali dimuat"
+        },
+        "editorsPicksSource": {
+            "label": "Sumber Pilihan Editor",
+            "description": "Daftar pilihan editor yang ditampilkan",
+            "current": "Terkini"
+        },
+        "compactArtistCards": {
+            "label": "Artis Ringkas",
+            "description": "Tampilkan kartu artis dalam tata letak horizontal yang ringkas"
+        },
+        "compactAlbumCards": {
+            "label": "Album Ringkas",
+            "description": "Tampilkan kartu album dalam tata letak horizontal yang ringkas"
+        },
+        "showQualityBadges": {
+            "label": "Tampilkan Lencana Kualitas",
+            "description": "Tampilkan format yang sedang diputar (mis. FLAC 16/44.1)"
+        },
+        "useAlbumReleaseYear": {
+            "label": "Tahun Rilis Album",
+            "description": "Tampilkan tahun asli album, bukan tanggal lagu"
+        },
+        "likeAlbumTracks": {
+            "label": "Sukai Lagu Album",
+            "description": "Tambahkan setiap lagu ke Lagu Disukai saat kamu menyukai album"
+        },
+        "nowPlayingMode": {
+            "label": "Aksi Klik Sampul Album",
+            "description": "Yang terbuka saat kamu mengeklik sampul album di pemutar",
+            "options": {
+                "album": "Buka Album",
+                "cover": "Mode Layar Penuh",
+                "lyrics": "Panel Lirik"
+            }
+        },
+        "romaji": {
+            "label": "Lirik Romaji",
+            "description": "Tampilkan lirik bahasa Jepang dalam huruf Latin"
+        },
+        "closeModalsOnNavigation": {
+            "label": "Tutup Panel saat Berpindah Halaman",
+            "description": "Tutup modal, lirik, dan antrean saat berganti halaman"
+        },
+        "interceptBackToCloseModals": {
+            "label": "Tombol Kembali Menutup Panel Dulu",
+            "description": "Tombol Kembali menutup panel yang terbuka sebelum berpindah halaman"
+        },
+        "sidebarItems": {
+            "label": "Item Sidebar",
+            "description": "Pilih link yang muncul di sidebar dan seret untuk mengubah urutannya",
+            "keywords": "beranda koleksi terbaru belum dirilis donasi pengaturan tentang discord party github urutan sidebar menu",
+            "items": {
+                "recent": "Terbaru",
+                "unreleased": "Belum Dirilis",
+                "donate": "Donasi",
+                "about": "Tentang",
+                "parties": "Party"
+            },
+            "show": "Tampilkan {{label}} di Sidebar",
+            "move": "Pindahkan {{label}} (Alt + tombol panah)"
+        },
+        "donationPrompts": {
+            "label": "Pengingat Donasi",
+            "description": "Sesekali mengajakmu mendukung Monochrome"
+        },
+        "language": {
+            "keywords": "bahasa language lokal terjemahan translation"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "Pemutaran",
+            "volume": "Volume",
+            "spatialAudio": "Audio Spasial",
+            "equalizer": "Equalizer"
+        },
+        "deviceSync": {
+            "label": "Sinkronkan Antarperangkat",
+            "description": "Samakan pemutaran di semua perangkat tempat kamu masuk dan pilih di mana musik diputar. Nonaktifkan untuk memutar lagu berbeda di setiap perangkat.",
+            "keywords": "connect hubungkan perangkat jarak jauh remote pindahkan transfer sinkron"
+        },
+        "deviceName": {
+            "label": "Nama Perangkat",
+            "description": "Nama perangkat ini saat muncul di perangkat kamu yang lain",
+            "keywords": "connect hubungkan perangkat nama"
+        },
+        "streamingQuality": {
+            "label": "Kualitas Streaming",
+            "description": "Kualitas default untuk streaming",
+            "keywords": "lossless tinggi rendah kualitas bitrate"
+        },
+        "crossfade": {
+            "label": "Crossfade",
+            "description": "Tumpang-tindihkan akhir lagu dengan awal lagu berikutnya"
+        },
+        "crossfadeDuration": {
+            "label": "Durasi Crossfade",
+            "description": "Lama waktu lagu saling tumpang tindih"
+        },
+        "silenceRemoval": {
+            "label": "Hapus Bagian Hening",
+            "description": "Lewati bagian hening di awal dan akhir lagu"
+        },
+        "playbackSpeed": {
+            "label": "Kecepatan Pemutaran",
+            "description": "Laju pemutaran (0,01x–100x)",
+            "valueLabel": "Nilai kecepatan pemutaran",
+            "reset": "Reset Kecepatan Pemutaran"
+        },
+        "preservePitch": {
+            "label": "Pertahankan Nada",
+            "description": "Pertahankan nada asli saat mengubah kecepatan"
+        },
+        "replayGainMode": {
+            "label": "Mode ReplayGain",
+            "description": "Samakan volume antarlagu",
+            "options": {
+                "off": "Nonaktif",
+                "track": "Lagu",
+                "album": "Album"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "Pre-Amp ReplayGain",
+            "description": "Gain tambahan dalam dB"
+        },
+        "exponentialVolume": {
+            "label": "Volume Eksponensial",
+            "description": "Kontrol lebih halus di volume rendah"
+        },
+        "monoAudio": {
+            "label": "Audio Mono",
+            "description": "Gabungkan kanal kiri dan kanan"
+        },
+        "binaural": {
+            "label": "Binaural / DSP Spasial",
+            "description": "Rendering HRTF untuk audio 3D, crossfeed untuk stereo",
+            "keywords": "crossfeed hrtf lebar stereo headphone headset earphone spasial 3d",
+            "hrtfPresets": {
+                "intimate": "Intim",
+                "studio": "Studio",
+                "wide": "Lebar"
+            },
+            "crossfeedLevels": {
+                "low": "Rendah",
+                "medium": "Sedang",
+                "high": "Tinggi"
+            },
+            "status": {
+                "idle": "Dimulai bersama pemutaran",
+                "multichannel_other": "HRTF multikanal ({{count}} kanal)",
+                "stereo": "Stereo: crossfeed dan lebar"
+            },
+            "hrtfOption": "{{name}} ({{angle}})",
+            "crossfeed": {
+                "label": "Crossfeed",
+                "description": "Simulasikan penyajian speaker di headphone"
+            },
+            "crossfeedLevel": "Tingkat Crossfeed",
+            "hrtfPreset": {
+                "label": "Preset HRTF",
+                "description": "Sudut speaker virtual untuk rendering multikanal"
+            },
+            "stereoWidth": {
+                "label": "Lebar Stereo",
+                "description": "Atur lebar spasial (0 = mono, 1 = netral, 2 = lebar)"
+            },
+            "widthAmount": "Tingkat Lebar"
+        },
+        "eqStudio": {
+            "label": "EQ Studio",
+            "description": "Grafis, parametrik, dan AutoEQ",
+            "keywords": "equalizer eq ekualiser preset band preamp headphone autoeq parametrik legacy bass treble"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "Scrobbling"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "Ambang Scrobble",
+            "description": "Seberapa banyak lagu yang harus diputar sebelum dihitung"
+        },
+        "lastfmPassword": {
+            "label": "Masuk Last.fm dengan kata sandi",
+            "title": "Masuk dengan kata sandi",
+            "hint": "Otorisasi tidak selesai. Masuk langsung ke Last.fm sebagai gantinya.",
+            "usernameLabel": "Nama pengguna Last.fm",
+            "username": "Nama pengguna",
+            "passwordLabel": "Kata sandi Last.fm",
+            "password": "Kata sandi",
+            "signIn": "Masuk"
+        },
+        "lastfmCredentials": {
+            "label": "Kredensial API Kustom",
+            "description": "Gunakan API key dan secret Last.fm milikmu sendiri",
+            "hint": "Menyimpan atau menghapus kredensial akan mengeluarkanmu dari Last.fm.",
+            "apiKeyLabel": "API key Last.fm",
+            "apiKey": "API key",
+            "apiSecretLabel": "API secret Last.fm",
+            "apiSecret": "API secret",
+            "saved": "Kredensial Last.fm disimpan",
+            "clear": "Hapus"
+        },
+        "listenbrainz": {
+            "description": "Kirim riwayat dengar ke ListenBrainz"
+        },
+        "listenbrainzToken": {
+            "label": "Token Pengguna",
+            "description": "Ada di pengaturan profil ListenBrainz kamu",
+            "placeholder": "Token"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "URL API Kustom",
+            "description": "Untuk instance self-hosted; kosongkan untuk listenbrainz.org"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "Love saat Menyukai",
+            "description": "Beri love pada lagu di ListenBrainz saat kamu menyukainya di sini"
+        },
+        "maloja": {
+            "description": "Kirim scrobble ke server Maloja self-hosted"
+        },
+        "malojaToken": {
+            "label": "API Key",
+            "placeholder": "API key"
+        },
+        "malojaCustomUrl": {
+            "label": "URL Server"
+        },
+        "connect": {
+            "keywords": "hubungkan putuskan connect disconnect love suka like scrobble akun",
+            "connected": "Terhubung",
+            "connectedAs": "Terhubung sebagai {{username}}",
+            "opening": "Membuka otorisasi…",
+            "waiting": "Menunggu otorisasi…",
+            "description": "Scrobble lagu yang kamu dengarkan ke {{service}}",
+            "disconnect": "Putuskan",
+            "connect": "Hubungkan",
+            "enable": {
+                "label": "Aktifkan Scrobbling",
+                "description": "Kirim riwayat putar ke {{service}}"
+            },
+            "loveOnLike": {
+                "label": "Love saat Menyukai",
+                "description": "Beri love pada lagu di {{service}} saat kamu menyukainya di sini"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "Kualitas",
+            "bulkDownloads": "Unduhan Massal",
+            "fileNaming": "Penamaan File",
+            "metadataExtras": "Metadata & Tambahan",
+            "playlistFiles": "File Playlist"
+        },
+        "downloadQuality": {
+            "label": "Kualitas Unduhan",
+            "description": "Kualitas untuk lagu yang diunduh",
+            "keywords": "mp3 ogg opus aac flac format kualitas unduh"
+        },
+        "losslessContainer": {
+            "label": "Kontainer Lossless",
+            "description": "Format kontainer untuk unduhan lossless",
+            "keywords": "flac alac apple kontainer format",
+            "options": {
+                "nochange": "Jangan ubah"
+            }
+        },
+        "coverArtSize": {
+            "label": "Ukuran Sampul",
+            "description": "Ukuran sampul yang diunduh dan disematkan"
+        },
+        "bulkMethod": {
+            "label": "Metode Unduhan Massal",
+            "description": "Cara menyimpan banyak lagu sekaligus",
+            "keywords": "zip folder lokal satu per satu terpisah massal",
+            "options": {
+                "zip": "Arsip ZIP",
+                "folder": "Pemilih Folder",
+                "local": "Folder Media Lokal",
+                "individual": "File Terpisah"
+            }
+        },
+        "rememberFolder": {
+            "label": "Ingat Folder Terakhir",
+            "description": "Reset folder tersimpan",
+            "toggleDescription": "Gunakan lagi folder terakhir yang dipilih lewat Pemilih Folder",
+            "reset": {
+                "label": "Reset Folder Tersimpan",
+                "description": "Lupakan folder yang diingat",
+                "done": "Folder tersimpan dihapus",
+                "action": "Reset"
+            }
+        },
+        "singlesToFolder": {
+            "label": "Unduhan Tunggal ke Folder",
+            "description": "Simpan lagu tunggal ke folder, bukan lewat browser"
+        },
+        "forceZipBlob": {
+            "label": "Paksa ZIP sebagai Blob",
+            "description": "Buat ZIP di memori",
+            "toggleDescription": "Buat ZIP di memori; gunakan jika streaming gagal"
+        },
+        "filenameTemplate": {
+            "label": "Template Nama File",
+            "keywords": "token nomor lagu artis judul nama file",
+            "tokens": "Token: {discNumber}, {trackNumber}, {artist}, {title}, {album}"
+        },
+        "folderTemplate": {
+            "label": "Template Folder",
+            "keywords": "token album artis tahun folder",
+            "tokens": "Token: {albumTitle}, {albumArtist}, {year}; gunakan / untuk subfolder"
+        },
+        "playlistSeparateDiscs": {
+            "label": "Pisahkan Disk",
+            "description": "Simpan rilisan multi-disk ke folder Disk terpisah"
+        },
+        "writeArtistsSeparately": {
+            "label": "Tulis Artis Terpisah",
+            "description": "Tulis setiap artis sebagai tag tersendiri",
+            "toggleDescription": "Tulis setiap artis sebagai tag tersendiri (perlu dukungan pemutar)"
+        },
+        "lyricsWithDownloads": {
+            "label": "Unduh Lirik",
+            "description": "Sertakan file .lrc"
+        },
+        "playlistIncludeCover": {
+            "label": "Sertakan File Sampul",
+            "description": "Sertakan cover.jpg"
+        },
+        "playlistGenerateM3u": {
+            "label": "Buat M3U",
+            "description": "Sertakan playlist M3U"
+        },
+        "playlistGenerateM3u8": {
+            "label": "Buat M3U8",
+            "description": "Sertakan playlist M3U8 extended"
+        },
+        "playlistGenerateCue": {
+            "label": "Buat CUE",
+            "description": "Sertakan CUE sheet untuk album"
+        },
+        "playlistGenerateNfo": {
+            "label": "Buat NFO",
+            "description": "Sertakan file info NFO"
+        },
+        "playlistGenerateJson": {
+            "label": "Buat JSON",
+            "description": "Sertakan file metadata JSON"
+        },
+        "playlistRelativePaths": {
+            "label": "Path Relatif",
+            "description": "Gunakan path relatif di file playlist"
+        },
+        "playlistFiles": {
+            "keywords": "zip arsip playlist file"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "Akun",
+            "general": "Umum",
+            "data": "Data",
+            "debug": "Debug",
+            "dangerZone": "Zona Berbahaya",
+            "about": "Tentang"
+        },
+        "account": {
+            "label": "Akun",
+            "description": "Masuk untuk menyinkronkan koleksimu",
+            "keywords": "masuk keluar login logout sinkron cloud akun discord google github",
+            "signedOut": "Masuk untuk menyinkronkan koleksi, playlist, dan riwayatmu",
+            "signIn": "Masuk",
+            "syncError": "Error sinkronisasi: {{error}}",
+            "signedIn": "Sudah masuk",
+            "manage": "Kelola",
+            "signOut": "Keluar"
+        },
+        "shortcuts": {
+            "label": "Pintasan Keyboard",
+            "description": "Lihat dan sesuaikan pintasan keyboard",
+            "keywords": "pintasan tombol shortcut hotkey keyboard",
+            "actions": {
+                "playPause": "Putar / Jeda",
+                "seekForward": "Maju 10 dtk",
+                "seekBackward": "Mundur 10 dtk",
+                "nextTrack": "Lagu berikutnya",
+                "previousTrack": "Lagu sebelumnya",
+                "volumeUp": "Naikkan volume",
+                "volumeDown": "Turunkan volume",
+                "mute": "Bisukan / Bunyikan",
+                "shuffle": "Aktifkan/nonaktifkan acak",
+                "repeat": "Aktifkan/nonaktifkan ulangi",
+                "queue": "Buka antrean",
+                "lyrics": "Tampilkan/sembunyikan lirik",
+                "search": "Fokus ke pencarian",
+                "escape": "Tutup modal",
+                "visualizerNext": "Preset visualizer berikutnya",
+                "visualizerPrev": "Preset visualizer sebelumnya",
+                "visualizerCycle": "Aktifkan/nonaktifkan ganti preset otomatis",
+                "multiSelectToggle": "Pilih/batal pilih lagu (satu per satu)",
+                "multiSelectRange": "Pilih rentang lagu"
+            },
+            "change": "Ubah pintasan untuk {{action}}",
+            "pressKeys": "Tekan tombol…",
+            "resetOne": "Reset {{action}}",
+            "help": "Klik pintasan, lalu tekan kombinasi tombol baru. Esc untuk membatalkan.",
+            "resetAll": "Reset Semua",
+            "customize": "Sesuaikan"
+        },
+        "pwaAutoUpdate": {
+            "label": "Perbarui Aplikasi Otomatis",
+            "description": "Instal versi baru secara otomatis"
+        },
+        "analytics": {
+            "label": "Analitik",
+            "description": "Kirim data penggunaan anonim untuk membantu menyempurnakan aplikasi"
+        },
+        "libraryBackup": {
+            "label": "Cadangan Koleksi",
+            "description": "Ekspor atau impor koleksi dan riwayatmu sebagai JSON",
+            "keywords": "ekspor impor cadangan backup pulihkan restore export import",
+            "invalid": "Bukan file cadangan koleksi",
+            "imported": "Koleksi diimpor",
+            "nothingNew": "Tidak ada yang baru untuk diimpor"
+        },
+        "settingsBackup": {
+            "label": "Cadangan Pengaturan",
+            "description": "Ekspor atau impor semua pengaturan aplikasi sebagai JSON",
+            "keywords": "ekspor impor cadangan backup pulihkan restore export import",
+            "invalid": "Bukan file cadangan pengaturan"
+        },
+        "cache": {
+            "label": "Cache",
+            "description": "Menyimpan respons API untuk mengurangi permintaan",
+            "keywords": "hapus bersihkan cache clear",
+            "cleared": "Cache dihapus",
+            "clear": "Hapus Cache"
+        },
+        "blockedContent": {
+            "label": "Konten Diblokir",
+            "description": "Artis, album, dan lagu yang disembunyikan dari rekomendasi",
+            "keywords": "blokir buka blokir sembunyikan block unblock hide",
+            "unknownArtist": "Artis {{id}}",
+            "alwaysHidden": "Selalu disembunyikan",
+            "unblock": "Buka blokir {{name}}",
+            "clearConfirm": {
+                "title": "Buka semua blokir?",
+                "description": "Semua artis, album, dan lagu yang diblokir akan muncul lagi.",
+                "confirm": "Buka Semua Blokir"
+            },
+            "summary_other": "Artis, album, dan lagu yang disembunyikan dari rekomendasi ({{count}})",
+            "manage": "Kelola",
+            "clearAll": "Hapus Semua",
+            "artists_other": "Artis ({{count}})",
+            "albums_other": "Album ({{count}})",
+            "tracks_other": "Lagu ({{count}})"
+        },
+        "sourceLock": {
+            "label": "Kunci Sumber",
+            "description": "Hanya coba satu sumber dan gagal jika lagu tidak tersedia di sana",
+            "options": {
+                "auto": "Otomatis"
+            }
+        },
+        "devMode": {
+            "label": "Mode Developer",
+            "description": "Arahkan semua permintaan API melalui server API katalog lokal"
+        },
+        "devModeUrl": {
+            "label": "URL API Mode Developer",
+            "description": "URL API katalog lokal kamu"
+        },
+        "resetLocalData": {
+            "label": "Reset Data Lokal",
+            "description": "Hapus semua penyimpanan lokal dan cache",
+            "keywords": "hapus bersihkan reset wipe clear delete",
+            "confirm": {
+                "title": "Reset data lokal?",
+                "description": "Ini akan menghapus koleksi lokal, pengaturan, dan cache di perangkat ini. Data yang tersinkron di cloud tetap aman.",
+                "descriptionOffline": "Ini akan menghapus koleksi lokal, pengaturan, cache, dan unduhan offline di perangkat ini. Data yang tersinkron di cloud tetap aman.",
+                "confirm": "Reset"
+            },
+            "rowDescription": "Hapus semua penyimpanan lokal dan cache (data yang tersinkron di cloud tetap aman)",
+            "action": "Reset"
+        },
+        "clearCloudData": {
+            "label": "Hapus Data Cloud",
+            "description": "Hapus semua datamu dari cloud",
+            "keywords": "hapus akun sinkron cloud delete account sync",
+            "confirm": {
+                "title": "Hapus data cloud?",
+                "description": "Ini akan menghapus semua yang tersinkron ke akunmu. Tindakan ini tidak dapat diurungkan."
+            },
+            "done": "Data cloud dihapus",
+            "failed": "Tidak dapat menghapus data cloud",
+            "rowDescription": "Hapus semua datamu dari cloud; tidak dapat diurungkan",
+            "action": "Hapus"
+        },
+        "about": {
+            "label": "Tentang Monochrome",
+            "description": "Versi dan kode sumber",
+            "keywords": "versi version github tentang kode sumber",
+            "version": "Versi {{version}}",
+            "source": "Sumber"
+        },
+        "importFailed": "Impor gagal"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "Lossless",
+        "high": "Tinggi",
+        "low": "Rendah"
+    },
+    "page": {
+        "search": "Cari pengaturan",
+        "sections": "Bagian pengaturan",
+        "noResults": "Pengaturan tidak ditemukan",
+        "noResultsDescription": "Tidak ada yang cocok dengan “{{query}}”."
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "Reset {{label}}",
+    "eq": {
+        "studioDescription": "Grafis, parametrik, AutoEQ, dan koreksi ruangan untuk speaker",
+        "modeLabel": "Mode equalizer",
+        "modes": {
+            "legacy": "EQ Klasik",
+            "parametric": "EQ Parametrik",
+            "autoeq": "AutoEQ",
+            "speaker": "EQ Speaker"
+        },
+        "howTo": {
+            "label": "Cara penggunaan",
+            "legacy": {
+                "title": "EQ Klasik - Equalizer Grafis",
+                "step1": "Atur jumlah band (3-32) dan rentang frekuensi (Min/Maks Hz) di bagian atas untuk menyesuaikan tata letak equalizer.",
+                "step2": "Geser slider untuk menaikkan atau menurunkan setiap band frekuensi. Band disebar secara logaritmik di sepanjang rentangmu.",
+                "step3": "Pilih preset (Bass Boost, Rock, Vokal, dll.) sebagai titik awal - preset menyesuaikan otomatis dengan jumlah band-mu.",
+                "step4": "Atur slider preamp untuk menaikkan atau menurunkan level keseluruhan - kurangi jika terdengar distorsi akibat boost yang besar.",
+                "step5": "Simpan preset kustommu sendiri dengan nama agar bisa dipanggil lagi nanti.",
+                "step6": "Ekspor menyimpan EQ dalam format teks EqualizerAPO. Ekspor APO menyimpan satu baris konfigurasi GraphicEQ yang bisa langsung kamu tempel ke config.txt Equalizer APO.",
+                "step7": "Impor memuat pengaturan EQ dari file teks EqualizerAPO atau file CSV frekuensi/gain sederhana - titik-titiknya otomatis dipetakan ke band yang sedang kamu pakai.",
+                "step8": "Klik Reset untuk meratakan semua band kembali ke 0 dB.",
+                "tip1": "Tips: Potong frekuensi yang bermasalah alih-alih menaikkan yang lain - hasilnya lebih bersih dan menghindari clipping."
+            },
+            "autoeq": {
+                "title": "AutoEQ - Koreksi Headphone",
+                "step1": "Pilih headphone-mu dengan mencarinya di database.",
+                "step2": "Pilih kurva target - Harman adalah yang paling populer.",
+                "step3": "Atur jumlah band filter (lebih banyak = koreksi lebih halus, 10 adalah nilai default yang baik).",
+                "step4": "Klik Jalankan AutoEQ - algoritmanya membuat filter parametrik yang membentuk respons headphone-mu mendekati target.",
+                "step5": "Kurva terkoreksi pada grafik menunjukkan perkiraan hasilnya.",
+                "step6": "Simpan profil agar kamu bisa berganti headphone secara instan.",
+                "tip1": "Tips: Gunakan Preamp Otomatis untuk mencegah clipping akibat gain EQ positif."
+            },
+            "parametric": {
+                "title": "EQ Parametrik - Kontrol Manual",
+                "step1": "Setiap band mendukung jenis filter Peak, Low Shelf, dan High Shelf dengan frekuensi, gain, dan Q (lebar band).",
+                "step2": "Atur setiap band ke Stereo, Mid, atau Side untuk memilih bagian citra stereo yang terpengaruh.",
+                "step3": "Gunakan Tambah Band dan tombol hapus untuk mengubah jumlah filter.",
+                "step4": "Impor/Ekspor pengaturan dalam format EqualizerAPO untuk dipakai di aplikasi lain.",
+                "tip1": "Tips: Q lebih rendah = kurva lebih lebar, Q lebih tinggi = potongan lebih sempit dan presisi.",
+                "tip2": "Tips Mid/Side: Atur band ke Mid untuk meng-EQ hanya bagian tengah (vokal, bass, kick). Atur ke Side untuk meng-EQ hanya lebar stereo (reverb, ambience, instrumen yang di-pan). Coba potong frekuensi rendah di Side di bawah 200 Hz agar bass lebih padat dan kompatibel mono - atau naikkan presence di Mid sekitar 2-5 kHz agar vokal lebih menonjol tanpa menyentuh sisi."
+            },
+            "speaker": {
+                "title": "EQ Speaker - Koreksi Ruangan",
+                "step1": "Pilih konfigurasi speaker (2.0, 5.1, atau 7.1).",
+                "step2": "Klik tab kanal (Depan Ki, Depan Ka, dll.) untuk mengatur satu speaker dalam satu waktu.",
+                "step3": "Ukur: klik tombol mikrofon - pink noise diputar selama 5 detik sementara mikrofonmu merekam respons ruangan. Atau impor file pengukuran dari REW atau aplikasi serupa.",
+                "step4": "Pilih target - Harman In-Room direkomendasikan untuk speaker.",
+                "step5": "Atur Batas Bass (tidak di-EQ di bawah nilai ini) dan Batas Ruangan (tidak di-EQ di atas nilai ini) - garis pada grafik menunjukkan rentang aktif.",
+                "step6": "Klik AutoEQ untuk membuat filter koreksi bagi kanal tersebut.",
+                "step7": "Sempurnakan filter di daftar band di bawah.",
+                "step8": "Ulangi untuk setiap kanal, lalu Ekspor JSON dengan semua kanal.",
+                "tip1": "Tips: Letakkan mikrofon di posisi mendengarkan. Ukur setiap speaker secara terpisah untuk hasil terbaik."
+            }
+        },
+        "target": "Target",
+        "minHz": "Min Hz",
+        "maxHz": "Maks Hz",
+        "preamp": "Preamp",
+        "autoeq": {
+            "loadFailed": "Tidak dapat memuat pengukuran",
+            "noCorrection": "Tidak perlu koreksi untuk target ini",
+            "applied_other": "{{count}} filter diterapkan",
+            "selected": "Dipilih: {{name}}",
+            "filterBands": "Band Filter",
+            "sampleRate": "Sample Rate",
+            "run": "Jalankan AutoEQ",
+            "autoPreamp": "Preamp Otomatis",
+            "runToSave": "Jalankan AutoEQ untuk menyimpan profil",
+            "profileMeta_other": "{{target}} · {{count}} band"
+        },
+        "profiles": {
+            "applied": "{{name}} diterapkan",
+            "saved": "Profil disimpan",
+            "name": "Nama profil",
+            "list": "Profil tersimpan",
+            "apply": "Terapkan {{name}}",
+            "load": "Muat {{name}}",
+            "delete": "Hapus {{name}}",
+            "save": "Simpan Profil",
+            "loaded": "“{{name}}” dimuat",
+            "unnamed": "Tanpa nama"
+        },
+        "graphic": {
+            "bands": "Band",
+            "importFailed": "Tidak dapat membaca file EQ tersebut",
+            "imported": "EQ diimpor",
+            "exportApo": "Ekspor APO"
+        },
+        "headphones": {
+            "types": {
+                "all": "Semua jenis",
+                "overEar": "Over-ear",
+                "inEar": "In-ear"
+            },
+            "search": "Cari headphone",
+            "loadingDatabase": "Memuat database headphone…",
+            "searchCount_other": "Cari di antara {{count}} headphone",
+            "type": "Jenis headphone",
+            "label": "Headphone",
+            "loading": "Memuat",
+            "noResults": "Tidak ada headphone yang cocok dengan “{{query}}”."
+        },
+        "parametric": {
+            "types": {
+                "peaking": "Peak",
+                "lowShelf": "Low Shelf",
+                "highShelf": "High Shelf"
+            },
+            "channels": {
+                "stereo": "Stereo",
+                "mid": "Mid",
+                "side": "Side"
+            },
+            "bandType": "Jenis band {{band}}",
+            "bandFrequency": "Frekuensi band {{band}} (Hz)",
+            "bandGain": "Gain band {{band}}",
+            "bandQ": "Q band {{band}}",
+            "bandChannel": "Kanal band {{band}}",
+            "removeBand": "Hapus Band {{band}}",
+            "addBand": "Tambah Band"
+        },
+        "presets": {
+            "custom": "Kustom",
+            "customItem": "★ {{name}}",
+            "nameRequired": "Masukkan nama preset",
+            "saved": "Preset disimpan",
+            "label": "Preset",
+            "delete": "Hapus preset",
+            "newName": "Nama preset baru",
+            "name": "Nama preset",
+            "flat": "Datar",
+            "bassBoost": "Bass Boost",
+            "bassReducer": "Kurangi Bass",
+            "trebleBoost": "Treble Boost",
+            "trebleReducer": "Kurangi Treble",
+            "vocalBoost": "Vocal Boost",
+            "loudness": "Loudness",
+            "rock": "Rock",
+            "pop": "Pop",
+            "classical": "Klasik",
+            "jazz": "Jazz",
+            "electronic": "Elektronik",
+            "hipHop": "Hip-Hop",
+            "rAndB": "R&B",
+            "acoustic": "Akustik",
+            "podcast": "Podcast / Suara"
+        },
+        "graph": {
+            "label": "Respons frekuensi",
+            "original": "Asli",
+            "corrected": "Terkoreksi"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "Depan Ki",
+                "fr": "Depan Ka",
+                "c": "Tengah",
+                "lfe": "Sub",
+                "sl": "Surr Ki",
+                "sr": "Surr Ka",
+                "sbl": "Blkg Ki",
+                "sbr": "Blkg Ka"
+            },
+            "micDenied": "Akses mikrofon ditolak",
+            "measureFailed": "Pengukuran gagal",
+            "points_other": "{{count}} titik",
+            "requestingMic": "Meminta akses mikrofon…",
+            "measuring": "Mengukur… {{percent}}",
+            "measuringAll": "Mengukur semua… {{percent}}",
+            "measuredAll": "{{points}} → {{channels}}",
+            "channelCount_other": "{{count}} kanal",
+            "measured": "{{points}} (terukur)",
+            "measurementInvalid": "Tidak dapat membaca pengukuran tersebut",
+            "targetInvalid": "Tidak dapat membaca target tersebut",
+            "optimized": "{{channel}} dioptimalkan",
+            "optimizedCount_other": "{{count}} kanal dioptimalkan",
+            "loaded_other": "Dimuat: {{count}} kanal",
+            "error": "Error: {{message}}",
+            "invalidJson": "Format JSON tidak valid",
+            "configs": {
+                "stereo": "2.0 Stereo",
+                "surround51": "5.1 Surround",
+                "surround71": "7.1 Surround"
+            },
+            "measure": "Ukur ruangan dengan pink noise",
+            "importMeasurement": "Impor file pengukuran",
+            "clearMeasurement": "Hapus pengukuran",
+            "layout": "Tata letak",
+            "exportJson": "Ekspor JSON",
+            "importJson": "Impor JSON",
+            "channel": "Kanal speaker",
+            "noMeasurement": "Belum ada pengukuran",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "AutoEQ Semua",
+            "measureAll": "Ukur Semua",
+            "importTarget": "Impor kurva target",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "Batas Bass",
+            "roomLimit": "Batas Ruangan",
+            "profilesSaveFailed": "Tidak dapat menyimpan profil speaker",
+            "defaultProfileName": "Speaker {{config}}",
+            "profileName": "Nama profil speaker",
+            "profiles": "Profil speaker tersimpan",
+            "profileMeta_other": "{{config}} · {{count}} ch"
+        }
+    }
+}

@@ -1,0 +1,81 @@
+{
+    "guest": "Invitado",
+    "chat": {
+        "youtube": "Video de YouTube",
+        "gif": "GIF",
+        "title": "Chat",
+        "empty": "Aún no hay mensajes. ¡Saluda!",
+        "placeholder": "Mensaje",
+        "send": "Enviar",
+        "typingOne": "{{name}} está escribiendo…",
+        "typingTwo": "{{first}} y {{second}} están escribiendo…",
+        "typingMany_one": "{{name}} y {{count}} persona más están escribiendo…",
+        "typingMany_many": "{{name}} y {{count}} de personas más están escribiendo…",
+        "typingMany_other": "{{name}} y {{count}} personas más están escribiendo…"
+    },
+    "ended": {
+        "title": "Sesión finalizada",
+        "description": "El anfitrión finalizó la sesión de escucha."
+    },
+    "join": {
+        "title": "Unirse a la sesión",
+        "confirm": "Estás a punto de unirte a una sesión de escucha. Todos los participantes verán tu perfil. ¿Todo listo para escuchar en grupo?",
+        "action": "Unirse",
+        "pickNickname": "Elige un apodo",
+        "asGuest": "Unirse como invitado",
+        "pickNicknameDescription": "Aún no tienes perfil. Elige un apodo para que los demás participantes sepan quién eres.",
+        "guestDescription": "¡Escribe un apodo para unirte a la sesión!",
+        "nicknamePlaceholder": "Tu apodo",
+        "joining": "Uniéndote a la sesión",
+        "failed": "No se pudo acceder a la sesión. Puede que haya terminado."
+    },
+    "members": {
+        "title": "Oyentes",
+        "host": "Anfitrión",
+        "you": "Tú"
+    },
+    "nowPlaying": {
+        "nothing": "No se está reproduciendo nada",
+        "hostHint": "Reproduce algo para empezar la sesión",
+        "guestHint": "Esperando a que el anfitrión reproduzca algo",
+        "playing": "Reproduciendo",
+        "paused": "En pausa"
+    },
+    "hero": {
+        "badge": "Sesión de escucha",
+        "copyInvite": "Copiar invitación",
+        "leave": "Salir",
+        "unknownHost": "Desconocido",
+        "meta_one": "Anfitrión: {{host}} · {{count}} oyente",
+        "meta_many": "Anfitrión: {{host}} · {{count}} de oyentes",
+        "meta_other": "Anfitrión: {{host}} · {{count}} oyentes",
+        "endConfirm": {
+            "title": "¿Finalizar la sesión?",
+            "description": "Si sales, la sesión terminará para todos. ¿Seguro?",
+            "confirm": "Finalizar sesión"
+        }
+    },
+    "requests": {
+        "title": "Peticiones",
+        "empty": "Aún no hay peticiones. Haz clic derecho en una canción y elige “Pedir en la sesión”.",
+        "unknownTitle": "Título desconocido",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Miembro",
+        "queue": "A la cola",
+        "added": "Se añadió “{{title}}” a la cola"
+    },
+    "landing": {
+        "title": "Sesiones de escucha",
+        "lede": "Escucha música con tus amigos en tiempo real. El anfitrión controla la música y todos la disfrutan.",
+        "unavailableTitle": "No disponible temporalmente",
+        "unavailable": "Las sesiones de escucha no pudieron conectarse al servidor en tiempo real. Inténtalo de nuevo en un momento.",
+        "guestHint": "Puedes crear una sesión como invitado. Inicia sesión para usar el nombre y el avatar de tu perfil en el chat.",
+        "signIn": "Iniciar sesión",
+        "alreadyIn": "Ya estás en una sesión de escucha.",
+        "return": "Volver a la sesión",
+        "namePlaceholder": "Nombre de la sesión",
+        "nameLabel": "Nombre de la sesión",
+        "create": "Crear sesión de escucha",
+        "createFailed": "No se pudo crear la sesión"
+    }
+}

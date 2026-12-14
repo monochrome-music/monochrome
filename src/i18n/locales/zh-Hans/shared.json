@@ -1,0 +1,270 @@
+{
+    "artistSeparator": "、",
+    "actions": {
+        "playNextOne": "下一首将播放“{{title}}”",
+        "playNextMany_other": "接下来将播放 {{count}} 首歌曲",
+        "addedToQueueOne": "已将“{{title}}”添加到播放队列",
+        "addedToQueueMany_other": "已将 {{count}} 首歌曲添加到播放队列",
+        "radioStarted": "无限电台已开启",
+        "radioBasedOn": "基于 {{title}}",
+        "linkCopied": "链接已复制到剪贴板！",
+        "likedOne": "已喜欢“{{title}}”",
+        "likedMany_other": "已喜欢 {{count}} 首歌曲",
+        "likeAlbumFailed": "无法喜欢此专辑中的歌曲",
+        "alreadyLiked": "已在“我喜欢”中",
+        "signInToShare": "登录后即可分享歌单。公开链接仅适用于已同步的歌单。",
+        "nothingToPlay": "没有可播放的内容",
+        "playFailed": "无法播放"
+    },
+    "like": {
+        "add": "添加到“我喜欢”",
+        "remove": "从“我喜欢”中移除"
+    },
+    "blocking": {
+        "blockedItem": "已屏蔽“{{title}}”",
+        "unblockedItem": "已取消屏蔽“{{title}}”",
+        "blockedArtist": "已屏蔽 {{name}}",
+        "unblockedArtist": "已取消屏蔽 {{name}}",
+        "reasonTrack": "歌曲已屏蔽",
+        "reasonArtist": "艺人已屏蔽",
+        "reasonAlbum": "专辑已屏蔽"
+    },
+    "addToPlaylist": {
+        "alreadyAdded": "已添加",
+        "newPlaylist": "新建歌单",
+        "filter": "筛选歌单",
+        "noMatches": "没有匹配的歌单",
+        "added_other": "已将 {{count}} 首歌曲添加到 {{playlist}}",
+        "alreadyIn": "已在 {{playlist}} 中"
+    },
+    "cards": {
+        "moreOptionsFor": "{{name}} 的更多选项",
+        "mix": "混合歌单",
+        "yearPrefix": "{{year}} · ",
+        "artistsYear": "{{artists}} • {{year}}"
+    },
+    "collection": {
+        "moreOptions": "更多选项"
+    },
+    "menu": {
+        "shufflePlay": "随机播放",
+        "startRadio": "开启电台",
+        "startInfiniteRadio": "开启无限电台",
+        "noTracks": "未找到歌曲",
+        "loadFailed": "无法加载歌曲",
+        "saveToLibrary": "保存到音乐库",
+        "removeFromLibrary": "从音乐库中移除",
+        "pin": "固定到侧边栏",
+        "unpin": "取消固定",
+        "openInHarmony": "在 Harmony 中打开",
+        "harmonyFailed": "无法打开 Harmony",
+        "editDetails": "编辑详情",
+        "deletePlaylist": "删除歌单",
+        "deleteConfirm": {
+            "title": "删除 {{name}}？",
+            "description": "此歌单将从你的音乐库中永久移除。"
+        },
+        "deleted": "已删除 {{name}}",
+        "openInNewTab": "在新标签页中打开",
+        "blockTrack": "屏蔽歌曲",
+        "unblockTrack": "取消屏蔽歌曲",
+        "blockAlbum": "屏蔽专辑",
+        "unblockAlbum": "取消屏蔽专辑",
+        "blockArtist": "屏蔽艺人",
+        "unblockArtist": "取消屏蔽艺人",
+        "removeFromPlaylist": "从歌单中移除",
+        "requestInParty": "在派对中点歌",
+        "requested": "已点歌“{{title}}”",
+        "goToPodcast": "前往播客",
+        "goToProject": "前往项目",
+        "trackInfo": "歌曲信息",
+        "openOriginalUrl": "打开原始链接",
+        "likeAll": "全部喜欢"
+    },
+    "track": {
+        "unavailable": "此歌曲目前不可用",
+        "blocked": "已屏蔽：{{reason}}",
+        "reorder": "调整 {{title}} 的顺序。按 Alt 加方向键移动"
+    },
+    "selection": {
+        "label": "已选歌曲",
+        "count_other": "已选 {{count}} 首",
+        "clear": "清除"
+    },
+    "clipboard": {
+        "pasted_other": "已将 {{count}} 首歌曲粘贴到 {{playlist}}",
+        "copied_other": "已复制 {{count}} 首歌曲"
+    },
+    "pageStates": {
+        "notFound": "未找到{{what}}",
+        "notFoundDescription": "此{{whatLower}}不存在或已不可用。",
+        "goHome": "返回首页",
+        "loadFailed": "无法加载此{{whatLower}}",
+        "tryAgain": "重试",
+        "unavailable": "不可用",
+        "noMatches": "无匹配结果"
+    },
+    "form": {
+        "name": "名称",
+        "optional": "可选"
+    },
+    "folderForm": {
+        "updated": "文件夹已更新",
+        "created": "已创建 {{name}}",
+        "saveFailed": "无法保存文件夹",
+        "editTitle": "编辑文件夹",
+        "createTitle": "创建文件夹",
+        "namePlaceholder": "我的文件夹",
+        "coverUrl": "封面图片链接"
+    },
+    "cover": {
+        "label": "封面图片",
+        "placeholder": "粘贴图片链接，或留空以使用拼贴封面",
+        "upload": "上传",
+        "uploaded": "封面已上传",
+        "uploadFailed": "封面上传失败，请尝试使用链接",
+        "notImage": "请选择图片文件",
+        "tooLarge": "文件超过 10 MB",
+        "failedStatus": "上传失败：{{status}}"
+    },
+    "playlistForm": {
+        "editTitle": "编辑歌单",
+        "createTitle": "创建歌单",
+        "namePlaceholder": "歌单名称",
+        "description": "简介",
+        "descriptionPlaceholder": "添加简介（可选）",
+        "public": "公开歌单",
+        "publicHint": "任何拥有链接的人都可以收听",
+        "publicSignIn": "登录后即可公开并分享歌单",
+        "tracksAdded_other": "将添加 {{count}} 首歌曲",
+        "created": "已创建 {{name}}",
+        "updated": "歌单已更新",
+        "saveFailed": "无法保存歌单",
+        "noValidTracks": "文件中未找到有效歌曲"
+    },
+    "import": {
+        "title": "从文件导入歌曲",
+        "format": "导入格式",
+        "chooseFile": "选择文件",
+        "noFile": "未选择文件",
+        "hints": {
+            "jspf": "JSON 播放列表，包含 MusicBrainz ID。",
+            "xspf": "来自 VLC、Audacious、Clementine 等。",
+            "xml": "iTunes、Winamp 及其他 XML 播放列表。",
+            "m3u": "扩展 M3U / M3U8 文件。"
+        },
+        "guideSpotify": "使用 <link>Exportify</link> 导出，然后选择 .csv 文件。",
+        "guideApple": "使用 <link>TuneMyMusic</link> 导出，然后选择 .csv 文件。Apple Music 导出的匹配准确度较低。",
+        "csvEnglish": "CSV 表头必须为英文。",
+        "strictAlbum": "严格匹配专辑",
+        "strictAlbumHint": "仅匹配同一专辑中的歌曲。",
+        "warning": "匹配并非完全准确，导入后请检查歌单。",
+        "progress": "导入进度",
+        "progressCount": "{{current}} / {{total}}",
+        "reading": "正在读取 {{format}} 文件…",
+        "addingToLibrary": "正在添加到音乐库…",
+        "creatingPlaylist": "正在创建歌单：{{item}}",
+        "addingTrack": "正在添加歌曲：{{item}}",
+        "addingAlbum": "正在添加专辑：{{item}}",
+        "addingArtist": "正在添加艺人：{{item}}",
+        "librarySummary": "已导入到音乐库：{{items}}。",
+        "librarySummaryMissing_other": "已导入到音乐库：{{items}}。有 {{count}} 项未能找到。",
+        "nothingNew": "没有新内容",
+        "missing": {
+            "title": "部分歌曲未能添加",
+            "description": "这可能是导入时出现的问题，请尝试搜索这些歌曲并手动添加。也可能 Monochrome 没有收录它们。",
+            "copyFailed": "无法复制到剪贴板",
+            "copied": "已复制！",
+            "copy": "复制到剪贴板",
+            "exportCsv": "导出为 CSV",
+            "ok": "确定",
+            "listLabel_other": "{{count}} 首缺失歌曲"
+        }
+    },
+    "quality": {
+        "tiers": {
+            "hires": "Hi-Res 无损",
+            "lossless": "无损",
+            "lossy": "有损"
+        },
+        "level": "音质等级 {{level}}/{{max}}",
+        "bitDepth": "{{value}} 位",
+        "sampleRate": "{{value}} kHz",
+        "bitrate": "{{value}} kbps",
+        "mono": "单声道",
+        "stereo": "立体声",
+        "channels": "{{count}} 声道",
+        "via": "来自 {{source}}",
+        "pcmVia": "{{kbps}} kbps · 来自 {{source}}",
+        "auto": "自动"
+    },
+    "downloads": {
+        "title": "下载",
+        "activeLabel_other": "下载，{{count}} 项进行中",
+        "failed": "下载失败",
+        "inProgress_other": "{{count}} 项进行中",
+        "inProgressSpeed_other": "{{count}} 项进行中 · {{speed}}/s",
+        "allDone": "全部完成",
+        "nothingSaved": "未保存任何内容",
+        "nothingYet": "暂无内容",
+        "groupActive": "进行中",
+        "groupFinished": "已完成",
+        "clear": "清空",
+        "empty": "没有下载",
+        "emptyDescription": "你下载的专辑、歌单和歌曲会显示在这里。",
+        "converting": "转换中",
+        "progressLabel": "{{title}} 进度",
+        "showTracks": "显示歌曲",
+        "hideTracks": "隐藏歌曲",
+        "retry": "重试 {{title}}",
+        "cancel": "取消 {{title}}",
+        "remove": "移除 {{title}}",
+        "detail": {
+            "waiting": "等待开始",
+            "sizeOf": "{{received}} / {{total}}",
+            "countOf": "{{current}} / {{total}}",
+            "downloading": "下载中",
+            "failedCount_other": "{{count}} 项失败",
+            "speed": "{{speed}}/s",
+            "cancelled": "已取消",
+            "failed": "失败",
+            "partial": "{{total}} 项中有 {{failed}} 项失败",
+            "partialNames": "{{total}} 项中有 {{failed}} 项失败 · {{names}}",
+            "savedMany_other": "已保存 {{count}} 首歌曲",
+            "saved": "已保存"
+        }
+    },
+    "appDownload": {
+        "title": "下载应用",
+        "intro": "在手机和电脑上使用 Monochrome。登录即可同步音乐库，并在设备之间切换播放。",
+        "olderVersions": "旧版本和更新说明：<mobile>移动版</mobile> · <desktop>桌面版</desktop>",
+        "viewOnGithub": "在 GitHub 上查看",
+        "addToAltStore": "添加到 AltStore",
+        "addToSideStore": "添加到 SideStore",
+        "yourDevice": "你的设备",
+        "version": "v{{version}}",
+        "notes": {
+            "android": "安装 APK。你可能需要允许通过浏览器安装应用。",
+            "ios": "未签名的 IPA。请使用 AltStore、SideStore 或类似工具侧载安装。",
+            "windows": "Windows 10 和 11，64 位。",
+            "macos": "搭载 Apple 芯片的 Mac。",
+            "linux": "64 位。AppImage 可在大多数发行版上运行。"
+        }
+    },
+    "offline": {
+        "downloaded": "已下载",
+        "removeDownload": "移除下载",
+        "downloading": "正在下载以离线收听…",
+        "download": "下载以离线收听",
+        "removedFromCollection_other": "已从 {{name}} 中移除 {{count}} 个下载",
+        "nothingEligible": "此处没有可下载以离线收听的内容",
+        "removedOne": "已移除下载：{{name}}",
+        "removed_other": "已移除 {{count}} 个下载",
+        "downloadingOne": "正在下载 {{name}} 以离线收听",
+        "downloadingMany_other": "正在下载 {{count}} 首歌曲以离线收听",
+        "failed": "{{total}} 项离线下载中有 {{failed}} 项失败",
+        "available": "{{name}} 已可离线收听",
+        "availableMany_other": "{{name}} 已可离线收听（{{count}} 首歌曲）",
+        "notice": "你已离线，部分功能可能无法使用。"
+    }
+}

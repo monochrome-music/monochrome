@@ -1,0 +1,134 @@
+{
+    "bar": {
+        "label": "플레이어"
+    },
+    "nowPlaying": {
+        "label": "현재 재생 중",
+        "close": "현재 재생 중 화면 닫기",
+        "upNext": "다음 곡",
+        "showLyrics": "가사 보기",
+        "hideLyrics": "가사 숨기기",
+        "showUi": "UI 보기",
+        "hideUi": "UI 숨기기",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "현재 재생 중 화면 닫기",
+        "hideUi": "인터페이스 표시/숨기기",
+        "pauseResume": "재생 또는 일시정지",
+        "next": "다음 곡",
+        "previous": "이전 곡",
+        "toggleLyrics": "가사 표시/숨기기",
+        "openNowPlaying": "현재 재생 중 화면 열기"
+    },
+    "partyButton": {
+        "defaultName": "리스닝 파티",
+        "summary_other": "{{name}} (청취자 {{count}}명)",
+        "open": "리스닝 파티 열기: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "대기열 숨기기",
+        "hideLyrics": "가사 숨기기",
+        "noLyrics": "가사 없음"
+    },
+    "download": {
+        "file": "파일 다운로드"
+    },
+    "radio": {
+        "loading": "회원님을 위한 곡을 더 찾고 있어요…"
+    },
+    "seek": "재생 위치",
+    "sleep": {
+        "title": "수면 타이머",
+        "titleActive": "수면 타이머 (켜짐)",
+        "endOfTrack": "현재 곡이 끝나면",
+        "extend": "+{{duration}}",
+        "off": "끄기",
+        "customMinutes": "직접 입력(분)",
+        "customPlaceholder": "분 입력",
+        "start": "시작",
+        "stopAfterTrack": "이 곡이 끝나면 재생이 멈춰요",
+        "set_other": "수면 타이머를 {{count}}분으로 설정했어요",
+        "turnedOff": "수면 타이머를 껐어요"
+    },
+    "transport": {
+        "enableShuffle": "셔플 켜기",
+        "disableShuffle": "셔플 끄기",
+        "repeatOff": "반복 끔",
+        "repeatAll": "전체 반복",
+        "repeatOne": "한 곡 반복"
+    },
+    "volume": {
+        "label": "볼륨",
+        "mute": "음소거",
+        "unmute": "음소거 해제"
+    },
+    "notices": {
+        "report": "이 문제 신고하기"
+    },
+    "queue": {
+        "clearConfirm": "대기열을 비울까요?",
+        "clearConfirmLabel": "비우기",
+        "startRadio": "무한 라디오 시작",
+        "stopRadio": "무한 라디오 중지",
+        "titleWithCount": "대기열 · {{total}}",
+        "download": "대기열 다운로드",
+        "likeAll": "모두 좋아요",
+        "addToPlaylist": "대기열을 플레이리스트에 추가",
+        "clear": "대기열 비우기",
+        "empty": "대기열이 비어 있어요.",
+        "blocked": "차단됨: {{reason}}",
+        "reorder": "‘{{title}}’ 순서 변경. Alt + 화살표 키로 옮길 수 있어요",
+        "remove": "대기열에서 ‘{{title}}’ 제거"
+    },
+    "lyrics": {
+        "options": "가사 옵션",
+        "syncOffset": "싱크 오프셋: {{offset}}",
+        "earlier": "{{step}} 앞당기기",
+        "later": "{{step}} 늦추기",
+        "resetOffset": "오프셋 초기화",
+        "romajiMode": "일본어를 로마자로 표시",
+        "downloadLrc": "LRC 다운로드",
+        "downloadTtml": "TTML 다운로드",
+        "downloadText": "텍스트 다운로드",
+        "romanization": "로마자 표기",
+        "translate": "영어로 번역",
+        "nothingPlaying": "재생 중인 곡 없음",
+        "nothingPlayingHint": "곡을 재생하면 가사를 볼 수 있어요."
+    },
+    "visualizer": {
+        "label": "비주얼라이저",
+        "show": "비주얼라이저 보기",
+        "preset": "프리셋",
+        "autoCycle": "프리셋 자동 전환",
+        "autoCycleOn": "프리셋 자동 전환 켜짐",
+        "autoCycleOff": "프리셋 자동 전환 꺼짐",
+        "warning": {
+            "title": "광과민성 경고",
+            "description": "비주얼라이저에는 깜박이는 빛과 빠르게 움직이는 패턴이 포함되어 있어 광과민성 뇌전증이 있는 분에게 발작을 일으킬 수 있어요. 시청에 주의해 주세요.",
+            "confirm": "계속하고 다시 보지 않기"
+        },
+        "presets": {
+            "lcd": "LCD 픽셀",
+            "particles": "파티클",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "이전 프리셋",
+        "nextPreset": "다음 프리셋"
+    },
+    "connect": {
+        "playingOn": "{{device}}에서 재생 중",
+        "playingTrackOn": "{{track}} · {{device}}에서 재생 중",
+        "connect": "기기에 연결",
+        "moved": "{{device}}(으)로 재생을 옮겼어요",
+        "movedElsewhere": "재생이 다른 기기로 옮겨졌어요",
+        "devices": "기기",
+        "hint": "기기마다 다른 곡을 재생하려면 설정 → 재생에서 끄세요.",
+        "thisDevice": "{{name}} (이 기기)",
+        "playing": "재생 중",
+        "remoteProgress": "원격 재생 위치",
+        "playHere": "여기서 재생"
+    }
+}

@@ -1,5 +1,6 @@
 import { Shuffle } from 'lucide-react';
 import { useDeferredValue, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Track } from '@/engine/types';
 import { ConnectedTrackList, LoadError, playTracksFrom } from '@/features/shared';
 import { Button, EmptyState, MediaGrid, PageFilter, PageHeader, PageSkeleton, Section } from '@/ui';
@@ -7,28 +8,30 @@ import { EraCard } from './EraCard';
 import { availableTracks, useTrackerProject } from './tracker';
 
 function SearchResults({ sheetId, needle, results }: { sheetId: string; needle: string; results: Track[] }) {
+    const { t } = useTranslation();
     return (
-        <Section title={`Search Results (${results.length} song${results.length === 1 ? '' : 's'})`}>
+        <Section title={t('catalog.unreleased.searchResults', { count: results.length })}>
             {results.length ? (
                 <ConnectedTrackList
                     tracks={results}
                     context={{ key: `tracker:${sheetId}:search:${needle}` }}
                     showCover
-                    label="Search results"
+                    label={t('catalog.unreleased.searchResultsLabel')}
                 />
             ) : (
-                <EmptyState compact title="No songs found." />
+                <EmptyState compact title={t('catalog.unreleased.noSongs')} />
             )}
         </Section>
     );
 }
 
 export function TrackerArtistPage({ sheetId }: { sheetId: string }) {
+    const { t } = useTranslation();
     const { data, error, reload } = useTrackerProject(sheetId);
     const [query, setQuery] = useState('');
     const needle = useDeferredValue(query.trim().toLowerCase());
 
-    if (error && !data) return <LoadError error={error} what="Artist" onRetry={reload} />;
+    if (error && !data) return <LoadError error={error} what={t('common.nouns.artist')} onRetry={reload} />;
     if (!data) return <PageSkeleton round body="cards" />;
 
     const eras = data.eras.filter((era) => era.tracks.length > 0);
@@ -45,21 +48,21 @@ export function TrackerArtistPage({ sheetId }: { sheetId: string }) {
         <>
             <PageHeader
                 title={data.artist.name}
-                type="Unreleased Artist"
+                type={t('catalog.unreleased.artist')}
                 cover={data.artist.image}
                 round
-                meta={[`${eras.length} unreleased project${eras.length === 1 ? '' : 's'}`]}
+                meta={[t('catalog.unreleased.projectCount', { count: eras.length })]}
                 actions={
                     <Button variant="primary" pill icon={<Shuffle />} onClick={shuffle} disabled={!playable.length}>
-                        Shuffle Play
+                        {t('catalog.unreleased.shufflePlay')}
                     </Button>
                 }
             />
-            <PageFilter value={query} onValueChange={setQuery} label="Search all unreleased songs" />
+            <PageFilter value={query} onValueChange={setQuery} label={t('catalog.unreleased.searchSongs')} />
             {needle ? (
                 <SearchResults sheetId={sheetId} needle={needle} results={results} />
             ) : (
-                <Section title="Projects">
+                <Section title={t('catalog.unreleased.projects')}>
                     <MediaGrid>
                         {eras.map((era) => (
                             <EraCard key={era.name} sheetId={sheetId} era={era} fallbackCover={data.artist.image} />

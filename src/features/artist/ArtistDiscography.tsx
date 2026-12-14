@@ -1,9 +1,11 @@
+import { useTranslation } from 'react-i18next';
 import { similarArtists } from '@/engine/api/similar-artists';
 import { filterAlbums, filterArtists } from '@/engine/storage/content-blocking';
 import type { Album, ArtistPage } from '@/engine/types';
 import { AlbumCard, CardShelf, renderArtist, useQuery } from '@/features/shared';
 import { yearOf } from '@/lib/format';
 import { EmptyState, Shelf } from '@/ui';
+import { releaseTypeLabel } from '../album/releaseType';
 import { ArtistUnreleased } from './ArtistUnreleased';
 
 const releaseYear = (album: Album) => yearOf(album.releaseDate) ?? '';
@@ -13,13 +15,14 @@ function ReleaseShelf({ title, albums }: { title: string; albums: Album[] }) {
     return (
         <Shelf title={title}>
             {albums.map((album) => (
-                <AlbumCard key={album.id} album={album} subtitle={releaseYear(album) || album.type} />
+                <AlbumCard key={album.id} album={album} subtitle={releaseYear(album) || releaseTypeLabel(album.type)} />
             ))}
         </Shelf>
     );
 }
 
 export function ArtistDiscography({ page }: { page: ArtistPage }) {
+    const { t } = useTranslation();
     const { artist } = page;
     const similar = useQuery(`similar-artists:${artist.name}`, async () =>
         filterArtists(await similarArtists([artist.name]))
@@ -30,12 +33,14 @@ export function ArtistDiscography({ page }: { page: ArtistPage }) {
 
     return (
         <>
-            {!albums.length && !eps.length && !compilations.length && <EmptyState compact title="No releases found" />}
-            <ReleaseShelf title="Albums" albums={albums} />
-            <ReleaseShelf title="EPs and Singles" albums={eps} />
-            <ReleaseShelf title="Compilations" albums={compilations} />
+            {!albums.length && !eps.length && !compilations.length && (
+                <EmptyState compact title={t('catalog.artist.noReleases')} />
+            )}
+            <ReleaseShelf title={t('common.nouns.albums')} albums={albums} />
+            <ReleaseShelf title={t('catalog.artist.epsAndSingles')} albums={eps} />
+            <ReleaseShelf title={t('catalog.artist.compilations')} albums={compilations} />
             <ArtistUnreleased name={artist.name} />
-            <CardShelf title="Similar Artists" query={similar} render={renderArtist} round />
+            <CardShelf title={t('catalog.similarArtists')} query={similar} render={renderArtist} round />
         </>
     );
 }

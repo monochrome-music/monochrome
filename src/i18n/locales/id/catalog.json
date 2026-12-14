@@ -1,0 +1,178 @@
+{
+    "moreOptions": "Opsi lainnya untuk {{name}}",
+    "similarArtists": "Artis Serupa",
+    "dmca": {
+        "title": "Tidak tersedia",
+        "description": "Konten ini tidak tersedia karena pemberitahuan DMCA."
+    },
+    "mix": {
+        "title": "Mix tidak tersedia",
+        "description": "Mix tidak tersedia dari katalog saat ini."
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "Lagu",
+        "playTrack": "Putar Lagu",
+        "moreFromAlbum": "Lainnya dari Album",
+        "similar": "Lagu Serupa"
+    },
+    "trackInfo": {
+        "unreleased": "Lagu Belum Dirilis",
+        "notes": "Catatan",
+        "sourceUrl": "URL Sumber",
+        "lossless": "Lossless",
+        "yes": "Ya",
+        "fields": {
+            "artist": "Artis",
+            "era": "Era",
+            "timeline": "Linimasa",
+            "category": "Kategori",
+            "trackNumber": "Nomor Lagu",
+            "duration": "Durasi",
+            "quality": "Kualitas",
+            "availableLength": "Durasi Tersedia",
+            "album": "Album",
+            "releaseDate": "Tanggal Rilis",
+            "discNumber": "Nomor Disk",
+            "version": "Versi",
+            "explicit": "Eksplisit",
+            "isrc": "ISRC",
+            "label": "Label",
+            "copyright": "Hak Cipta",
+            "trackId": "ID Lagu",
+            "albumId": "ID Album"
+        }
+    },
+    "album": {
+        "play": "Putar Album",
+        "moreFrom": "Album lain dari {{name}}",
+        "epsFrom": "EP dan Single dari {{name}}",
+        "similar": "Album Serupa",
+        "disc": "Disk {{number}}",
+        "discLabel": "{{title}}, disk {{number}}"
+    },
+    "artist": {
+        "radio": "Radio",
+        "downloadDiscography": "Unduh diskografi",
+        "noReleasesToDownload": "Tidak ada rilisan untuk diunduh",
+        "readMore": "Selengkapnya",
+        "biography": "Biografi Artis",
+        "inLibrary_other": "Di koleksimu ({{count}})",
+        "hide": "Sembunyikan",
+        "show": "Tampilkan",
+        "yourTracks": "Lagu {{name}} di koleksimu",
+        "popular": "Lagu Populer",
+        "popularBy": "Lagu populer dari {{name}}",
+        "noReleases": "Rilisan tidak ditemukan",
+        "epsAndSingles": "EP dan Single",
+        "compilations": "Kompilasi",
+        "unreleased": {
+            "loading": "Memuat…",
+            "failed": "Gagal memuat",
+            "none": "Tidak ada proyek yang belum dirilis",
+            "load": "Muat Proyek Belum Dirilis"
+        },
+        "socials": {
+            "label": "Link {{name}}",
+            "website": "Situs web",
+            "websites": "Situs web",
+            "moreLinks": "Link lainnya",
+            "moreLinksCount_other": "Link lainnya ({{count}})",
+            "groupLinks_other": "{{name}} ({{count}} link)"
+        }
+    },
+    "podcasts": {
+        "browse": "Jelajahi Podcast",
+        "search": "Cari podcast",
+        "resultsFor": "Hasil untuk “{{query}}”",
+        "trending": "Trending",
+        "searchFailed": "Gagal mencari podcast",
+        "trendingFailed": "Gagal memuat podcast trending",
+        "noResults": "Podcast tidak ditemukan.",
+        "noTrending": "Tidak ada podcast trending.",
+        "unknown": "Podcast Tidak Diketahui",
+        "episodes": "Episode",
+        "episodeCount_other": "{{count}} episode",
+        "episodesFailed": "Gagal memuat episode",
+        "noEpisodes": "Belum ada episode.",
+        "playLatest": "Putar Terbaru"
+    },
+    "unreleased": {
+        "title": "Musik Belum Dirilis",
+        "song": "Lagu Belum Dirilis",
+        "artist": "Artis Belum Dirilis",
+        "project": "Proyek Belum Dirilis",
+        "projectNoun": "Proyek",
+        "projects": "Proyek",
+        "byArtist": "Oleh <link>{{name}}</link>",
+        "fromProject": "Dari <link>{{name}}</link>",
+        "backTo": "Kembali ke {{name}}",
+        "available_other": "{{count}} tersedia",
+        "playProject": "Putar Proyek",
+        "projectTracks": "Lagu {{name}}",
+        "noTracks": "Tidak ada lagu di proyek ini.",
+        "moreFrom": "Lagu belum dirilis lainnya dari {{name}}",
+        "noArtistMatches": "Tidak ada artis yang cocok dengan pencarianmu.",
+        "noData": "Data musik belum dirilis tidak tersedia.",
+        "credit": "Lagu dan info yang belum dirilis disediakan oleh <link>ArtistGrid</link>. Pertimbangkan untuk berdonasi kepada mereka.",
+        "searchArtists": "Cari artis",
+        "loadFailed": "Tidak dapat memuat musik yang belum dirilis",
+        "searchResults_other": "Hasil Pencarian ({{count}} lagu)",
+        "searchResultsLabel": "Hasil pencarian",
+        "noSongs": "Lagu tidak ditemukan.",
+        "projectCount_other": "{{count}} proyek belum dirilis",
+        "shufflePlay": "Putar Acak",
+        "searchSongs": "Cari semua lagu yang belum dirilis"
+    },
+    "home": {
+        "welcome": {
+            "title": "Selamat datang di Monochrome",
+            "description": "Kamu belum mendengarkan apa pun. Cari lagu favoritmu untuk memulai!"
+        },
+        "tabs": {
+            "label": "Bagian beranda",
+            "explore": "Hits & Terbaru",
+            "editorsPicks": "Pilihan Editor"
+        },
+        "noEditorsPicks": "Belum ada pilihan editor.",
+        "jumpBackIn": {
+            "title": "Lanjutkan Lagi",
+            "empty": "Belum ada item terbaru…",
+            "clearConfirm": "Hapus aktivitas terbaru?",
+            "clear": "Hapus",
+            "clearLabel": "Hapus aktivitas terbaru"
+        },
+        "refresh": "Muat ulang",
+        "recommendedSongs": "Lagu Rekomendasi",
+        "noSongs": "Rekomendasi lagu tidak ditemukan.",
+        "infiniteRadio": "Radio Tanpa Batas",
+        "recommendedAlbums": "Album Rekomendasi",
+        "albumsEmpty": "Ceritakan lebih banyak tentang selera musikmu agar kami bisa merekomendasikan album!",
+        "albumsFailed": "Gagal memuat rekomendasi album.",
+        "recommendedArtists": "Artis Rekomendasi",
+        "artistsEmpty": "Dengarkan lebih banyak musik untuk mendapatkan rekomendasi artis.",
+        "artistsFailed": "Gagal memuat rekomendasi artis.",
+        "explore": {
+            "newAndNoteworthy": "Baru & Patut Didengar",
+            "trendingTracks": "Lagu Trending",
+            "trendingAlbums": "Album Trending",
+            "genres": "Genre",
+            "genreEmpty": "Tidak ada konten untuk genre ini.",
+            "empty": "Tidak ada konten jelajah."
+        }
+    },
+    "search": {
+        "documentTitle": "Cari: {{query}}",
+        "title": "Hasil Pencarian untuk “{{query}}”",
+        "tabsLabel": "Jenis hasil pencarian",
+        "podcasts": "Podcast",
+        "failed": "Pencarian gagal",
+        "tracksMatching": "Lagu yang cocok dengan {{query}}",
+        "empty": {
+            "tracks": "Lagu tidak ditemukan.",
+            "albums": "Album tidak ditemukan.",
+            "artists": "Artis tidak ditemukan.",
+            "podcasts": "Podcast tidak ditemukan."
+        }
+    }
+}

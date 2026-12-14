@@ -1,4 +1,5 @@
 import { type KeyboardEvent, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation, useRoute } from 'wouter';
 import {
     addToSearchHistory,
@@ -63,6 +64,7 @@ const useSearchNavigation = (routeQuery: string) => {
 };
 
 export function HeaderSearch() {
+    const { t } = useTranslation();
     const [onSearch, params] = useRoute<{ query: string }>('/search/:query');
     const routeQuery = onSearch ? decodeURIComponent(params.query) : '';
     const [value, setValue] = useState(routeQuery);
@@ -148,8 +150,8 @@ export function HeaderSearch() {
                 }}
                 onClick={() => setDismissed(false)}
                 onKeyDown={onKeyDown}
-                placeholder="Search for tracks, artists, albums..."
-                aria-label="Search"
+                placeholder={t('shell.search.placeholder')}
+                aria-label={t('common.actions.search')}
                 role="combobox"
                 aria-autocomplete="list"
                 aria-expanded={open}

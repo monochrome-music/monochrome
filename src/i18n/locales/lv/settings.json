@@ -1,0 +1,971 @@
+{
+    "tabs": {
+        "appearance": "Izskats",
+        "interface": "Saskarne",
+        "audio": "Audio",
+        "scrobbling": "Skroblēšana",
+        "downloads": "Lejupielādes",
+        "system": "Sistēma"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "Motīvs",
+            "typography": "Tipogrāfija",
+            "effects": "Efekti",
+            "fullscreenPlayer": "Pilnekrāna atskaņotājs",
+            "visualizer": "Vizualizētājs"
+        },
+        "theme": {
+            "label": "Motīvs",
+            "keywords": "krāsa tumšs gaišs palete pielāgots tēma krāsas",
+            "options": {
+                "system": "Sistēmas",
+                "monochrome": "Melns",
+                "white": "Balts",
+                "dark": "Tumšs",
+                "ocean": "Okeāns",
+                "purple": "Violets",
+                "forest": "Mežs",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "Pielāgots"
+            },
+            "custom": {
+                "background": "Fons",
+                "text": "Teksts",
+                "accent": "Akcents",
+                "surface": "Virsma",
+                "border": "Apmale"
+            }
+        },
+        "font": {
+            "label": "Fonts",
+            "description": "Izvēlies no priekšiestatījumiem, Google Fonts, URL vai augšupielādē savu",
+            "keywords": "burtveidols šrifts fontu saime google augšupielādēt",
+            "sourceLabel": "Fonta avots",
+            "google": {
+                "label": "Google fonts",
+                "description": "Fonta nosaukums vai fonts.google.com saite"
+            },
+            "preset": {
+                "label": "Priekšiestatījums",
+                "description": "Iebūvētās fontu izvēles",
+                "ariaLabel": "Fonta priekšiestatījums"
+            },
+            "uploaded": {
+                "failed": "Neizdevās augšupielādēt fontu",
+                "deleteConfirm": "Dzēst „{{name}}”?",
+                "label": "Augšupielādētie fonti",
+                "description": "WOFF, WOFF2, TTF vai OTF faili, kas saglabāti šajā ierīcē",
+                "upload": "Augšupielādēt",
+                "delete": "Dzēst: {{name}}"
+            },
+            "url": {
+                "label": "Fonta URL",
+                "description": "Saite uz .woff, .woff2, .ttf vai .otf failu",
+                "nameLabel": "Fonta nosaukums",
+                "namePlaceholder": "Nosaukums (neobligāti)"
+            },
+            "sources": {
+                "preset": "Priekšiestatījums",
+                "google": "Google Fonts",
+                "url": "URL",
+                "upload": "Augšupielāde"
+            },
+            "presets": {
+                "interDefault": "Inter (noklusējums)",
+                "systemUi": "Sistēmas fonts",
+                "monospace": "Vienplatuma"
+            }
+        },
+        "fontSize": {
+            "label": "Fonta lielums",
+            "description": "Pamata fonta lielums (50–200%)"
+        },
+        "dynamicColor": {
+            "label": "Dinamiskās krāsas",
+            "description": "Pielāgot akcenta krāsu pašreizējā albuma vāciņam"
+        },
+        "albumBackground": {
+            "label": "Albuma vāciņš kā fons",
+            "description": "Izmantot aizmiglotu albuma vāciņu kā albuma lapas fonu"
+        },
+        "waveformSeekbar": {
+            "label": "Viļņu formas progresa josla",
+            "description": "Rādīt dziesmas viļņu formu progresa joslā (eksperimentāli)"
+        },
+        "disableBlur": {
+            "label": "Atspējot aizmiglojumu",
+            "description": "Izslēgt aizmiglojuma efektus visā lietotnē"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "Klikšķis uz vāciņa",
+            "description": "Kas notiek, noklikšķinot uz vāciņa pilnekrāna režīmā",
+            "options": {
+                "exit": "Iziet no pilnekrāna režīma",
+                "hideUi": "Paslēpt saskarni",
+                "pauseResume": "Pauzēt/turpināt",
+                "next": "Nākamā dziesma",
+                "previous": "Iepriekšējā dziesma",
+                "nothing": "Neko nedarīt"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "Kvadrātveida albuma vāciņš",
+            "description": "Nenoapaļot albuma vāciņa stūrus pilnekrāna režīmā"
+        },
+        "cdAlbumCover": {
+            "label": "CD albuma vāciņš",
+            "description": "Griezt albuma vāciņu kā CD pilnekrāna režīmā"
+        },
+        "visualizer": {
+            "label": "Pilnekrāna vizualizētājs",
+            "description": "Rādīt vizualizētāju pilnekrāna režīmā"
+        },
+        "visualizerPreset": {
+            "label": "Vizualizētāja stils",
+            "description": "Vizualizācijas stils",
+            "options": {
+                "lcd": "LCD pikseļi",
+                "particles": "Daļiņas"
+            }
+        },
+        "visualizerMode": {
+            "label": "Vizualizētāja režīms",
+            "description": "Kā vizualizētājs tiek zīmēts pilnekrāna režīmā",
+            "options": {
+                "solid": "Vienkrāsains fons",
+                "blended": "Sapludināts ar vāciņu"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "Viedā intensitāte",
+            "description": "Pielāgot intensitāti dziesmas enerģijai"
+        },
+        "visualizerSensitivity": {
+            "label": "Vizualizētāja jutība",
+            "description": "Vizualizētāja efektu intensitāte."
+        },
+        "visualizerDimAmount": {
+            "label": "Vizualizētāja spilgtums",
+            "description": "Samazini, ja vizualizētājs ir pārāk spilgts"
+        },
+        "butterchurnCycle": {
+            "label": "Mainīt stilus",
+            "description": "Automātiski mainīt stilus"
+        },
+        "butterchurnPreset": {
+            "label": "Butterchurn stils",
+            "description": "Izvēlēties konkrētu stilu",
+            "loading": "Ielādē…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "Maiņas intervāls",
+            "description": "Sekundes starp stilu maiņām"
+        },
+        "butterchurnRandomize": {
+            "label": "Nejauša secība",
+            "description": "Izvēlēties nākamo stilu nejauši"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "Valoda",
+            "homePage": "Sākumlapa",
+            "cardsTracks": "Kartītes un dziesmas",
+            "nowPlaying": "Tagad skan",
+            "navigation": "Navigācija",
+            "sidebar": "Sānjosla",
+            "notifications": "Paziņojumi"
+        },
+        "homeRecommendedSongs": {
+            "label": "Rādīt ieteiktās dziesmas",
+            "description": "Rādīt ieteiktās dziesmas sākumlapā"
+        },
+        "homeRecommendedAlbums": {
+            "label": "Rādīt ieteiktos albumus",
+            "description": "Rādīt ieteiktos albumus sākumlapā"
+        },
+        "homeRecommendedArtists": {
+            "label": "Rādīt ieteiktos izpildītājus",
+            "description": "Rādīt ieteiktos izpildītājus sākumlapā"
+        },
+        "homeJumpBackIn": {
+            "label": "Rādīt „Turpini klausīties”",
+            "description": "Rādīt nesenos albumus, atskaņošanas sarakstus un miksus"
+        },
+        "homeEditorsPicks": {
+            "label": "Rādīt redaktoru izvēli",
+            "description": "Rādīt atlasītus albumus"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "Jaukt redaktoru izvēli",
+            "description": "Jaukt secību katrā ielādē"
+        },
+        "editorsPicksSource": {
+            "label": "Redaktoru izvēles avots",
+            "description": "Kuru redaktoru izvēles sarakstu rādīt",
+            "current": "Pašreizējā"
+        },
+        "compactArtistCards": {
+            "label": "Kompakti izpildītāji",
+            "description": "Rādīt izpildītāju kartītes kompaktā horizontālā izkārtojumā"
+        },
+        "compactAlbumCards": {
+            "label": "Kompakti albumi",
+            "description": "Rādīt albumu kartītes kompaktā horizontālā izkārtojumā"
+        },
+        "showQualityBadges": {
+            "label": "Rādīt kvalitātes emblēmas",
+            "description": "Rādīt atskaņoto formātu (piem., FLAC 16/44.1)"
+        },
+        "useAlbumReleaseYear": {
+            "label": "Albuma izdošanas gads",
+            "description": "Rādīt albuma sākotnējo gadu, nevis dziesmas datumu"
+        },
+        "likeAlbumTracks": {
+            "label": "Iecienīt albuma dziesmas",
+            "description": "Iecienot albumu, pievienot visas tā dziesmas sadaļai „Iecienītās dziesmas”"
+        },
+        "nowPlayingMode": {
+            "label": "Klikšķis uz albuma vāciņa",
+            "description": "Kas atveras, noklikšķinot uz albuma vāciņa atskaņotājā",
+            "options": {
+                "album": "Doties uz albumu",
+                "cover": "Pilnekrāna režīms",
+                "lyrics": "Dziesmas vārdu panelis"
+            }
+        },
+        "romaji": {
+            "label": "Romadzi dziesmu vārdi",
+            "description": "Rādīt japāņu dziesmu vārdus latīņu burtiem"
+        },
+        "closeModalsOnNavigation": {
+            "label": "Aizvērt paneļus, pārejot uz citu lapu",
+            "description": "Aizvērt modālos logus, dziesmas vārdus un rindu, mainot lapu"
+        },
+        "interceptBackToCloseModals": {
+            "label": "„Atpakaļ” vispirms aizver paneļus",
+            "description": "Nospiežot „Atpakaļ”, vispirms tiek aizvērti atvērtie paneļi"
+        },
+        "sidebarItems": {
+            "label": "Sānjoslas vienumi",
+            "description": "Izvēlies, kuras saites rādīt sānjoslā, un velc, lai mainītu secību",
+            "keywords": "sākums bibliotēka nesen neizdotā ziedot iestatījumi par discord ballītes github secība",
+            "items": {
+                "recent": "Nesen",
+                "unreleased": "Neizdotā",
+                "donate": "Ziedot",
+                "about": "Par lietotni",
+                "parties": "Ballītes"
+            },
+            "show": "Rādīt sānjoslā: {{label}}",
+            "move": "Pārvietot: {{label}} (Alt + bulttaustiņi)"
+        },
+        "donationPrompts": {
+            "label": "Ziedojumu atgādinājumi",
+            "description": "Laiku pa laikam aicināt atbalstīt Monochrome"
+        },
+        "language": {
+            "keywords": "valoda lokalizācija tulkojums language"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "Atskaņošana",
+            "volume": "Skaļums",
+            "spatialAudio": "Telpiskais audio",
+            "equalizer": "Ekvalaizers"
+        },
+        "deviceSync": {
+            "label": "Sinhronizēt ierīcēs",
+            "description": "Spoguļot atskaņošanu starp ierīcēm ar tavu kontu un pārslēgt, kur skan mūzika. Izslēdz, lai katrā ierīcē atskaņotu citas dziesmas.",
+            "keywords": "savienot ierīces tālvadība pārsūtīt connect"
+        },
+        "deviceName": {
+            "label": "Ierīces nosaukums",
+            "description": "Kā šī ierīce tiek rādīta citās tavās ierīcēs",
+            "keywords": "savienot ierīces connect"
+        },
+        "streamingQuality": {
+            "label": "Straumēšanas kvalitāte",
+            "description": "Noklusējuma straumju kvalitāte",
+            "keywords": "bezzudumu augsta zema kvalitāte lossless"
+        },
+        "crossfade": {
+            "label": "Plūstoša pāreja",
+            "description": "Pārklāt dziesmu beigas un sākumu"
+        },
+        "crossfadeDuration": {
+            "label": "Pārejas ilgums",
+            "description": "Cik ilgi dziesmas pārklājas"
+        },
+        "silenceRemoval": {
+            "label": "Noņemt klusumu",
+            "description": "Izlaist klusumu dziesmas sākumā un beigās"
+        },
+        "playbackSpeed": {
+            "label": "Atskaņošanas ātrums",
+            "description": "Atskaņošanas ātrums (0,01x–100x)",
+            "valueLabel": "Atskaņošanas ātruma vērtība",
+            "reset": "Atiestatīt atskaņošanas ātrumu"
+        },
+        "preservePitch": {
+            "label": "Saglabāt toņa augstumu",
+            "description": "Saglabāt sākotnējo toņa augstumu, mainot ātrumu"
+        },
+        "replayGainMode": {
+            "label": "ReplayGain režīms",
+            "description": "Izlīdzināt skaļumu starp dziesmām",
+            "options": {
+                "off": "Izslēgts",
+                "track": "Dziesma",
+                "album": "Albums"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "ReplayGain priekšpastiprinājums",
+            "description": "Papildu pastiprinājums dB"
+        },
+        "exponentialVolume": {
+            "label": "Eksponenciāls skaļums",
+            "description": "Precīzāka regulēšana zemā skaļumā"
+        },
+        "monoAudio": {
+            "label": "Mono audio",
+            "description": "Apvienot kreiso un labo kanālu"
+        },
+        "binaural": {
+            "label": "Binaurālais / telpiskais DSP",
+            "description": "HRTF renderēšana 3D audio, crossfeed stereo signālam",
+            "keywords": "crossfeed hrtf stereo platums austiņas telpiskais binaurāls",
+            "hrtfPresets": {
+                "intimate": "Intīms",
+                "studio": "Studija",
+                "wide": "Plats"
+            },
+            "crossfeedLevels": {
+                "low": "Zems",
+                "medium": "Vidējs",
+                "high": "Augsts"
+            },
+            "status": {
+                "idle": "Sākas ar atskaņošanu",
+                "multichannel_zero": "Daudzkanālu HRTF ({{count}} kanāli)",
+                "multichannel_one": "Daudzkanālu HRTF ({{count}} kanāls)",
+                "multichannel_other": "Daudzkanālu HRTF ({{count}} kanāli)",
+                "stereo": "Stereo: crossfeed un platums"
+            },
+            "hrtfOption": "{{name}} ({{angle}})",
+            "crossfeed": {
+                "label": "Crossfeed",
+                "description": "Imitēt skaļruņu skanējumu austiņās"
+            },
+            "crossfeedLevel": "Crossfeed līmenis",
+            "hrtfPreset": {
+                "label": "HRTF priekšiestatījums",
+                "description": "Virtuālo skaļruņu leņķis daudzkanālu renderēšanai"
+            },
+            "stereoWidth": {
+                "label": "Stereo platums",
+                "description": "Pielāgot telpisko platumu (0 = mono, 1 = neitrāls, 2 = plats)"
+            },
+            "widthAmount": "Platuma lielums"
+        },
+        "eqStudio": {
+            "label": "EQ studija",
+            "description": "Grafiskais, parametriskais un AutoEQ",
+            "keywords": "ekvalaizers eq priekšiestatījums josla priekšpastiprinājums austiņas autoeq parametriskais klasiskais equalizer"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "Skroblēšana"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "Skroblēšanas slieksnis",
+            "description": "Cik daudz no dziesmas jānoklausās, lai tā tiktu ieskaitīta"
+        },
+        "lastfmPassword": {
+            "label": "Last.fm pierakstīšanās ar paroli",
+            "title": "Pierakstīties ar paroli",
+            "hint": "Autorizācija netika pabeigta. Tā vietā pieraksties tieši savā Last.fm kontā.",
+            "usernameLabel": "Last.fm lietotājvārds",
+            "username": "Lietotājvārds",
+            "passwordLabel": "Last.fm parole",
+            "password": "Parole",
+            "signIn": "Pierakstīties"
+        },
+        "lastfmCredentials": {
+            "label": "Pielāgoti API akreditācijas dati",
+            "description": "Izmantot savu Last.fm API atslēgu un noslēpumu",
+            "hint": "Saglabājot vai notīrot akreditācijas datus, notiks izrakstīšanās no Last.fm.",
+            "apiKeyLabel": "Last.fm API atslēga",
+            "apiKey": "API atslēga",
+            "apiSecretLabel": "Last.fm API noslēpums",
+            "apiSecret": "API noslēpums",
+            "saved": "Last.fm akreditācijas dati saglabāti",
+            "clear": "Notīrīt"
+        },
+        "listenbrainz": {
+            "description": "Sūtīt noklausītās dziesmas uz ListenBrainz"
+        },
+        "listenbrainzToken": {
+            "label": "Lietotāja marķieris",
+            "description": "Atrodams tava ListenBrainz profila iestatījumos",
+            "placeholder": "Marķieris"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "Pielāgots API URL",
+            "description": "Pašizvietotām instancēm; atstāj tukšu, lai izmantotu listenbrainz.org"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "Iemīļot, iecienot",
+            "description": "Atzīmēt dziesmas kā iemīļotas ListenBrainz, kad tās iecienī šeit"
+        },
+        "maloja": {
+            "description": "Sūtīt skroblējumus uz pašizvietotu Maloja serveri"
+        },
+        "malojaToken": {
+            "label": "API atslēga",
+            "placeholder": "API atslēga"
+        },
+        "malojaCustomUrl": {
+            "label": "Servera URL"
+        },
+        "connect": {
+            "keywords": "savienot atvienot iemīļot iecienīt skroblēt konts scrobble",
+            "connected": "Savienots",
+            "connectedAs": "Savienots kā {{username}}",
+            "opening": "Atver autorizāciju…",
+            "waiting": "Gaida autorizāciju…",
+            "description": "Skroblēt klausīto mūziku pakalpojumā {{service}}",
+            "disconnect": "Atvienot",
+            "connect": "Savienot",
+            "enable": {
+                "label": "Iespējot skroblēšanu",
+                "description": "Sūtīt atskaņojumus uz {{service}}"
+            },
+            "loveOnLike": {
+                "label": "Iemīļot, iecienot",
+                "description": "Atzīmēt dziesmas kā iemīļotas pakalpojumā {{service}}, kad tās iecienī šeit"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "Kvalitāte",
+            "bulkDownloads": "Masveida lejupielādes",
+            "fileNaming": "Failu nosaukumi",
+            "metadataExtras": "Metadati un papildu faili",
+            "playlistFiles": "Atskaņošanas sarakstu faili"
+        },
+        "downloadQuality": {
+            "label": "Lejupielādes kvalitāte",
+            "description": "Dziesmu lejupielāžu kvalitāte",
+            "keywords": "mp3 ogg opus aac flac formāts kvalitāte"
+        },
+        "losslessContainer": {
+            "label": "Bezzudumu konteiners",
+            "description": "Konteinera formāts bezzudumu lejupielādēm",
+            "keywords": "flac alac apple konteiners",
+            "options": {
+                "nochange": "Nemainīt"
+            }
+        },
+        "coverArtSize": {
+            "label": "Vāciņa attēla izmērs",
+            "description": "Lejupielādētā un iegultā vāciņa attēla izmērs"
+        },
+        "bulkMethod": {
+            "label": "Masveida lejupielādes veids",
+            "description": "Kā tiek saglabātas vairākas dziesmas",
+            "keywords": "zip mape lokāli atsevišķi arhīvs",
+            "options": {
+                "zip": "ZIP arhīvs",
+                "folder": "Mapes izvēle",
+                "local": "Lokālā multivides mape",
+                "individual": "Atsevišķi faili"
+            }
+        },
+        "rememberFolder": {
+            "label": "Atcerēties pēdējo mapi",
+            "description": "Atiestatīt saglabāto mapi",
+            "toggleDescription": "Atkārtoti izmantot pēdējo mapi, kas izvēlēta ar mapes izvēli",
+            "reset": {
+                "label": "Atiestatīt saglabāto mapi",
+                "description": "Aizmirst atcerēto mapi",
+                "done": "Saglabātā mape notīrīta",
+                "action": "Atiestatīt"
+            }
+        },
+        "singlesToFolder": {
+            "label": "Atsevišķu dziesmu lejupielāde mapē",
+            "description": "Saglabāt atsevišķas dziesmas mapē, nevis caur pārlūku"
+        },
+        "forceZipBlob": {
+            "label": "Piespiedu ZIP kā Blob",
+            "description": "Veidot ZIP atmiņā",
+            "toggleDescription": "Veidot ZIP atmiņā; izmanto, ja straumēšana neizdodas"
+        },
+        "filenameTemplate": {
+            "label": "Faila nosaukuma veidne",
+            "keywords": "marķieri dziesmas numurs izpildītājs nosaukums veidne",
+            "tokens": "Marķieri: {discNumber}, {trackNumber}, {artist}, {title}, {album}"
+        },
+        "folderTemplate": {
+            "label": "Mapes veidne",
+            "keywords": "marķieri albums izpildītājs gads veidne",
+            "tokens": "Marķieri: {albumTitle}, {albumArtist}, {year}; izmanto / apakšmapēm"
+        },
+        "playlistSeparateDiscs": {
+            "label": "Atsevišķi diski",
+            "description": "Vairāku disku izdevumus likt atsevišķās disku mapēs"
+        },
+        "writeArtistsSeparately": {
+            "label": "Rakstīt izpildītājus atsevišķi",
+            "description": "Rakstīt katru izpildītāju atsevišķā tagā",
+            "toggleDescription": "Rakstīt katru izpildītāju atsevišķā tagā (nepieciešams atskaņotāja atbalsts)"
+        },
+        "lyricsWithDownloads": {
+            "label": "Lejupielādēt dziesmu vārdus",
+            "description": "Pievienot .lrc failus"
+        },
+        "playlistIncludeCover": {
+            "label": "Pievienot vāciņa failu",
+            "description": "Pievienot cover.jpg"
+        },
+        "playlistGenerateM3u": {
+            "label": "Ģenerēt M3U",
+            "description": "Pievienot M3U atskaņošanas sarakstu"
+        },
+        "playlistGenerateM3u8": {
+            "label": "Ģenerēt M3U8",
+            "description": "Pievienot paplašinātu M3U8 atskaņošanas sarakstu"
+        },
+        "playlistGenerateCue": {
+            "label": "Ģenerēt CUE",
+            "description": "Pievienot CUE lapu albumiem"
+        },
+        "playlistGenerateNfo": {
+            "label": "Ģenerēt NFO",
+            "description": "Pievienot NFO informācijas failu"
+        },
+        "playlistGenerateJson": {
+            "label": "Ģenerēt JSON",
+            "description": "Pievienot JSON metadatu failu"
+        },
+        "playlistRelativePaths": {
+            "label": "Relatīvie ceļi",
+            "description": "Izmantot relatīvos ceļus atskaņošanas sarakstu failos"
+        },
+        "playlistFiles": {
+            "keywords": "zip arhīvs atskaņošanas saraksts playlist m3u"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "Konts",
+            "general": "Vispārīgi",
+            "data": "Dati",
+            "debug": "Atkļūdošana",
+            "dangerZone": "Bīstamā zona",
+            "about": "Par lietotni"
+        },
+        "account": {
+            "label": "Konts",
+            "description": "Pieraksties, lai sinhronizētu bibliotēku",
+            "keywords": "pierakstīties izrakstīties sinhronizēt mākonis konts discord google github",
+            "signedOut": "Pieraksties, lai sinhronizētu bibliotēku, atskaņošanas sarakstus un vēsturi",
+            "signIn": "Pierakstīties",
+            "syncError": "Sinhronizācijas kļūda: {{error}}",
+            "signedIn": "Pierakstīšanās veikta",
+            "manage": "Pārvaldīt",
+            "signOut": "Izrakstīties"
+        },
+        "shortcuts": {
+            "label": "Īsinājumtaustiņi",
+            "description": "Skatīt un pielāgot īsinājumtaustiņus",
+            "keywords": "taustiņi karstie taustiņi saīsnes kombinācijas hotkeys",
+            "actions": {
+                "playPause": "Atskaņot / pauzēt",
+                "seekForward": "Pārtīt uz priekšu 10 s",
+                "seekBackward": "Pārtīt atpakaļ 10 s",
+                "nextTrack": "Nākamā dziesma",
+                "previousTrack": "Iepriekšējā dziesma",
+                "volumeUp": "Palielināt skaļumu",
+                "volumeDown": "Samazināt skaļumu",
+                "mute": "Izslēgt / ieslēgt skaņu",
+                "shuffle": "Pārslēgt jaukšanu",
+                "repeat": "Pārslēgt atkārtošanu",
+                "queue": "Atvērt rindu",
+                "lyrics": "Pārslēgt dziesmas vārdus",
+                "search": "Pāriet uz meklēšanu",
+                "escape": "Aizvērt modālos logus",
+                "visualizerNext": "Nākamais vizualizētāja stils",
+                "visualizerPrev": "Iepriekšējais vizualizētāja stils",
+                "visualizerCycle": "Pārslēgt vizualizētāja automātisko stilu maiņu",
+                "multiSelectToggle": "Pārslēgt dziesmas atlasi (pa vienai)",
+                "multiSelectRange": "Atlasīt dziesmu diapazonu"
+            },
+            "change": "Mainīt īsinājumtaustiņu: {{action}}",
+            "pressKeys": "Nospied taustiņus…",
+            "resetOne": "Atiestatīt: {{action}}",
+            "help": "Noklikšķini uz īsinājumtaustiņa un nospied jauno taustiņu kombināciju. Esc atceļ.",
+            "resetAll": "Atiestatīt visus",
+            "customize": "Pielāgot"
+        },
+        "pwaAutoUpdate": {
+            "label": "Automātiski atjaunināt lietotni",
+            "description": "Automātiski instalēt jaunas versijas"
+        },
+        "analytics": {
+            "label": "Analītika",
+            "description": "Sūtīt anonīmus lietojuma datus, lai palīdzētu uzlabot lietotni"
+        },
+        "libraryBackup": {
+            "label": "Bibliotēkas dublējums",
+            "description": "Eksportēt vai importēt bibliotēku un vēsturi kā JSON",
+            "keywords": "eksportēt importēt dublējums rezerves kopija",
+            "invalid": "Tas nav bibliotēkas dublējums",
+            "imported": "Bibliotēka importēta",
+            "nothingNew": "Nav nekā jauna, ko importēt"
+        },
+        "settingsBackup": {
+            "label": "Iestatījumu dublējums",
+            "description": "Eksportēt vai importēt visus lietotnes iestatījumus kā JSON",
+            "keywords": "eksportēt importēt dublējums rezerves kopija",
+            "invalid": "Tas nav iestatījumu dublējums"
+        },
+        "cache": {
+            "label": "Kešatmiņa",
+            "description": "Saglabā API atbildes, lai samazinātu pieprasījumu skaitu",
+            "keywords": "notīrīt kešatmiņa cache",
+            "cleared": "Kešatmiņa notīrīta",
+            "clear": "Notīrīt kešatmiņu"
+        },
+        "blockedContent": {
+            "label": "Bloķētais saturs",
+            "description": "Izpildītāji, albumi un dziesmas, kas paslēpti no ieteikumiem",
+            "keywords": "bloķēt atbloķēt paslēpt slēpt",
+            "unknownArtist": "Izpildītājs {{id}}",
+            "alwaysHidden": "Vienmēr paslēpts",
+            "unblock": "Atbloķēt: {{name}}",
+            "clearConfirm": {
+                "title": "Atbloķēt visu?",
+                "description": "Visi bloķētie izpildītāji, albumi un dziesmas atkal būs redzami.",
+                "confirm": "Atbloķēt visu"
+            },
+            "summary_zero": "Izpildītāji, albumi un dziesmas, kas paslēpti no ieteikumiem ({{count}})",
+            "summary_one": "Izpildītāji, albumi un dziesmas, kas paslēpti no ieteikumiem ({{count}})",
+            "summary_other": "Izpildītāji, albumi un dziesmas, kas paslēpti no ieteikumiem ({{count}})",
+            "manage": "Pārvaldīt",
+            "clearAll": "Notīrīt visu",
+            "artists_zero": "Izpildītāji ({{count}})",
+            "artists_one": "Izpildītāji ({{count}})",
+            "artists_other": "Izpildītāji ({{count}})",
+            "albums_zero": "Albumi ({{count}})",
+            "albums_one": "Albumi ({{count}})",
+            "albums_other": "Albumi ({{count}})",
+            "tracks_zero": "Dziesmas ({{count}})",
+            "tracks_one": "Dziesmas ({{count}})",
+            "tracks_other": "Dziesmas ({{count}})"
+        },
+        "sourceLock": {
+            "label": "Fiksēt avotu",
+            "description": "Mēģināt tikai vienu avotu un ziņot par kļūdu, ja tajā nav dziesmas",
+            "options": {
+                "auto": "Automātiski"
+            }
+        },
+        "devMode": {
+            "label": "Izstrādātāja režīms",
+            "description": "Novirzīt visus API pieprasījumus caur lokālu kataloga API serveri"
+        },
+        "devModeUrl": {
+            "label": "Izstrādātāja režīma API URL",
+            "description": "Tava lokālā kataloga API URL"
+        },
+        "resetLocalData": {
+            "label": "Atiestatīt lokālos datus",
+            "description": "Notīrīt visu lokālo krātuvi un kešatmiņu",
+            "keywords": "notīrīt dzēst izdzēst atiestatīt",
+            "confirm": {
+                "title": "Atiestatīt lokālos datus?",
+                "description": "Tiks notīrīta tava lokālā bibliotēka, iestatījumi un kešatmiņa šajā ierīcē. Mākoņa sinhronizācija tiek saglabāta.",
+                "descriptionOffline": "Tiks notīrīta tava lokālā bibliotēka, iestatījumi, kešatmiņa un bezsaistes lejupielādes šajā ierīcē. Mākoņa sinhronizācija tiek saglabāta.",
+                "confirm": "Atiestatīt"
+            },
+            "rowDescription": "Notīrīt visu lokālo krātuvi un kešatmiņu (mākoņa sinhronizācija tiek saglabāta)",
+            "action": "Atiestatīt"
+        },
+        "clearCloudData": {
+            "label": "Notīrīt mākoņa datus",
+            "description": "Dzēst visus savus datus no mākoņa",
+            "keywords": "dzēst konts sinhronizācija mākonis",
+            "confirm": {
+                "title": "Dzēst mākoņa datus?",
+                "description": "Tiks izdzēsts viss, kas sinhronizēts ar tavu kontu. To nevar atsaukt."
+            },
+            "done": "Mākoņa dati izdzēsti",
+            "failed": "Neizdevās izdzēst mākoņa datus",
+            "rowDescription": "Dzēst visus savus datus no mākoņa; to nevar atsaukt",
+            "action": "Notīrīt"
+        },
+        "about": {
+            "label": "Par Monochrome",
+            "description": "Versija un pirmkods",
+            "keywords": "versija github pirmkods",
+            "version": "Versija {{version}}",
+            "source": "Pirmkods"
+        },
+        "importFailed": "Importēšana neizdevās"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "Bezzudumu",
+        "high": "Augsta",
+        "low": "Zema"
+    },
+    "page": {
+        "search": "Meklēt iestatījumos",
+        "sections": "Iestatījumu sadaļas",
+        "noResults": "Iestatījumi nav atrasti",
+        "noResultsDescription": "Vaicājumam „{{query}}” nekas neatbilst."
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "Atiestatīt: {{label}}",
+    "eq": {
+        "studioDescription": "Grafiskais, parametriskais, AutoEQ un skaļruņu telpas korekcija",
+        "modeLabel": "Ekvalaizera režīms",
+        "modes": {
+            "legacy": "Klasiskais EQ",
+            "parametric": "Parametriskais EQ",
+            "autoeq": "AutoEQ",
+            "speaker": "Skaļruņu EQ"
+        },
+        "howTo": {
+            "label": "Kā lietot",
+            "legacy": {
+                "title": "Klasiskais EQ — grafiskais ekvalaizers",
+                "step1": "Augšpusē iestati joslu skaitu (3–32) un frekvenču diapazonu (Min/Max Hz), lai pielāgotu ekvalaizera izkārtojumu.",
+                "step2": "Velc slīdņus, lai pastiprinātu vai samazinātu katru frekvenču joslu. Joslas ir izvietotas logaritmiski visā diapazonā.",
+                "step3": "Kā sākumpunktu izvēlies priekšiestatījumu (basu pastiprinājums, roks, vokāls utt.) — priekšiestatījumi automātiski pielāgojas joslu skaitam.",
+                "step4": "Ar priekšpastiprinājuma slīdni paaugstini vai pazemini kopējo līmeni — samazini to, ja lielu pastiprinājumu dēļ dzirdi kropļojumus.",
+                "step5": "Saglabā savus priekšiestatījumus ar nosaukumu, lai vēlāk tos varētu atkal izmantot.",
+                "step6": "Eksportēšana saglabā EQ EqualizerAPO teksta formātā. „Eksportēt APO” saglabā GraphicEQ konfigurācijas rindu, ko var ielīmēt tieši Equalizer APO failā config.txt.",
+                "step7": "Importēšana ielādē EQ iestatījumus no EqualizerAPO teksta failiem vai vienkāršiem frekvences/pastiprinājuma CSV failiem — punkti automātiski tiek piesaistīti pašreizējām joslām.",
+                "step8": "Noklikšķini „Atiestatīt”, lai visas joslas atgrieztu uz 0 dB.",
+                "tip1": "Padoms: samazini problemātiskās frekvences, nevis pastiprini citas — tas skan tīrāk un novērš pārslodzi."
+            },
+            "autoeq": {
+                "title": "AutoEQ — austiņu korekcija",
+                "step1": "Atrodi savas austiņas, meklējot datubāzē.",
+                "step2": "Izvēlies mērķa līkni — populārākā ir Harman.",
+                "step3": "Pielāgo filtru joslas (vairāk = smalkāka korekcija, 10 ir labs noklusējums).",
+                "step4": "Noklikšķini „Palaist AutoEQ” — algoritms ģenerē parametriskos filtrus, kas tuvina tavu austiņu frekvenču raksturlīkni mērķim.",
+                "step5": "Koriģētā līkne grafikā rāda paredzamo rezultātu.",
+                "step6": "Saglabā profilu, lai varētu uzreiz pārslēgties starp austiņām.",
+                "tip1": "Padoms: izmanto „Automātisks priekšpastiprinājums”, lai novērstu pārslodzi no pozitīviem EQ pastiprinājumiem."
+            },
+            "parametric": {
+                "title": "Parametriskais EQ — manuāla vadība",
+                "step1": "Katra josla atbalsta filtru tipus „Pīķis”, „Zemais plaukts” un „Augstais plaukts” ar frekvenci, pastiprinājumu un Q (joslas platumu).",
+                "step2": "Iestati katru joslu uz Stereo, Mid vai Side, lai izvēlētos, kuru stereo attēla daļu tā ietekmē.",
+                "step3": "Izmanto „Pievienot joslu” un noņemšanas pogas, lai mainītu filtru skaitu.",
+                "step4": "Importē/eksportē iestatījumus EqualizerAPO formātā, lai tos izmantotu citās lietotnēs.",
+                "tip1": "Padoms: zemāks Q = platāka līkne, augstāks Q = šaurāks, precīzs griezums.",
+                "tip2": "Mid/Side padomi: iestati joslu uz Mid, lai ekvalizētu tikai centrālo attēlu (vokāls, bass, lielā bunga). Iestati to uz Side, lai ekvalizētu tikai stereo platumu (atbalss, telpas akustika, panoramēti instrumenti). Pamēģini Side kanālā samazināt zemās frekvences zem 200 Hz, lai iegūtu stingrāku, ar mono saderīgu basu, vai pastiprināt klātbūtni Mid kanālā ap 2–5 kHz, lai izceltu vokālu, neaizskarot malas."
+            },
+            "speaker": {
+                "title": "Skaļruņu EQ — telpas korekcija",
+                "step1": "Izvēlies skaļruņu konfigurāciju (2.0, 5.1 vai 7.1).",
+                "step2": "Noklikšķini uz kanāla cilnes (Priekšā K, Priekšā L utt.), lai strādātu ar vienu skaļruni vienlaikus.",
+                "step3": "Mērīšana: noklikšķini uz mikrofona pogas — 5 sekundes skan rozā troksnis, kamēr mikrofons uztver telpas reakciju. Vai importē mērījuma failu no REW vai līdzīgas programmas.",
+                "step4": "Izvēlies mērķi — skaļruņiem ieteicams Harman In-Room.",
+                "step5": "Iestati basu robežu (zem tās EQ netiek lietots) un telpas robežu (virs tās EQ netiek lietots) — līnijas grafikā rāda aktīvo diapazonu.",
+                "step6": "Noklikšķini „AutoEQ”, lai ģenerētu korekcijas filtrus šim kanālam.",
+                "step7": "Precīzi noregulē filtrus joslu sarakstā zemāk.",
+                "step8": "Atkārto katram kanālam, pēc tam eksportē JSON ar visiem kanāliem.",
+                "tip1": "Padoms: novieto mikrofonu klausīšanās vietā. Labākam rezultātam mēri katru skaļruni atsevišķi."
+            }
+        },
+        "target": "Mērķis",
+        "minHz": "Min Hz",
+        "maxHz": "Max Hz",
+        "preamp": "Priekšpastiprinājums",
+        "autoeq": {
+            "loadFailed": "Neizdevās ielādēt mērījumu",
+            "noCorrection": "Šim mērķim korekcija nav nepieciešama",
+            "applied_zero": "Lietoti {{count}} filtri",
+            "applied_one": "Lietots {{count}} filtrs",
+            "applied_other": "Lietoti {{count}} filtri",
+            "selected": "Izvēlēts: {{name}}",
+            "filterBands": "Filtru joslas",
+            "sampleRate": "Iztveršanas frekvence",
+            "run": "Palaist AutoEQ",
+            "autoPreamp": "Automātisks priekšpastiprinājums",
+            "runToSave": "Palaid AutoEQ, lai saglabātu profilu",
+            "profileMeta_zero": "{{target}} · {{count}} joslas",
+            "profileMeta_one": "{{target}} · {{count}} josla",
+            "profileMeta_other": "{{target}} · {{count}} joslas"
+        },
+        "profiles": {
+            "applied": "Lietots: {{name}}",
+            "saved": "Profils saglabāts",
+            "name": "Profila nosaukums",
+            "list": "Saglabātie profili",
+            "apply": "Lietot: {{name}}",
+            "load": "Ielādēt: {{name}}",
+            "delete": "Dzēst: {{name}}",
+            "save": "Saglabāt profilu",
+            "loaded": "Ielādēts: „{{name}}”",
+            "unnamed": "Bez nosaukuma"
+        },
+        "graphic": {
+            "bands": "Joslas",
+            "importFailed": "Neizdevās nolasīt šo EQ failu",
+            "imported": "EQ importēts",
+            "exportApo": "Eksportēt APO"
+        },
+        "headphones": {
+            "types": {
+                "all": "Visi veidi",
+                "overEar": "Aptverošās",
+                "inEar": "Ieliekamās"
+            },
+            "search": "Meklēt austiņas",
+            "loadingDatabase": "Ielādē austiņu datubāzi…",
+            "searchCount_zero": "Meklēt starp {{count}} austiņām",
+            "searchCount_one": "Meklēt starp {{count}} austiņām",
+            "searchCount_other": "Meklēt starp {{count}} austiņām",
+            "type": "Austiņu veids",
+            "label": "Austiņas",
+            "loading": "Ielādē",
+            "noResults": "Vaicājumam „{{query}}” neatbilst nevienas austiņas."
+        },
+        "parametric": {
+            "types": {
+                "peaking": "Pīķis",
+                "lowShelf": "Zemais plaukts",
+                "highShelf": "Augstais plaukts"
+            },
+            "channels": {
+                "stereo": "Stereo",
+                "mid": "Mid",
+                "side": "Side"
+            },
+            "bandType": "{{band}}. joslas tips",
+            "bandFrequency": "{{band}}. joslas frekvence (Hz)",
+            "bandGain": "{{band}}. joslas pastiprinājums",
+            "bandQ": "{{band}}. joslas Q",
+            "bandChannel": "{{band}}. joslas kanāls",
+            "removeBand": "Noņemt {{band}}. joslu",
+            "addBand": "Pievienot joslu"
+        },
+        "presets": {
+            "custom": "Pielāgots",
+            "customItem": "★ {{name}}",
+            "nameRequired": "Ievadi priekšiestatījuma nosaukumu",
+            "saved": "Priekšiestatījums saglabāts",
+            "label": "Priekšiestatījums",
+            "delete": "Dzēst priekšiestatījumu",
+            "newName": "Jaunā priekšiestatījuma nosaukums",
+            "name": "Priekšiestatījuma nosaukums",
+            "flat": "Plakans",
+            "bassBoost": "Basu pastiprinājums",
+            "bassReducer": "Basu samazinājums",
+            "trebleBoost": "Augsto pastiprinājums",
+            "trebleReducer": "Augsto samazinājums",
+            "vocalBoost": "Vokāla pastiprinājums",
+            "loudness": "Skaļuma kompensācija",
+            "rock": "Roks",
+            "pop": "Pops",
+            "classical": "Klasika",
+            "jazz": "Džezs",
+            "electronic": "Elektronika",
+            "hipHop": "Hiphops",
+            "rAndB": "R&B",
+            "acoustic": "Akustika",
+            "podcast": "Aplāde / runa"
+        },
+        "graph": {
+            "label": "Frekvenču raksturlīkne",
+            "original": "Sākotnējā",
+            "corrected": "Koriģētā"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "Priekšā K",
+                "fr": "Priekšā L",
+                "c": "Centrs",
+                "lfe": "Sab.",
+                "sl": "Telp. K",
+                "sr": "Telp. L",
+                "sbl": "Aizm. K",
+                "sbr": "Aizm. L"
+            },
+            "micDenied": "Piekļuve mikrofonam liegta",
+            "measureFailed": "Mērīšana neizdevās",
+            "points_zero": "{{count}} punkti",
+            "points_one": "{{count}} punkts",
+            "points_other": "{{count}} punkti",
+            "requestingMic": "Pieprasa mikrofonu…",
+            "measuring": "Mēra… {{percent}}",
+            "measuringAll": "Mēra visus… {{percent}}",
+            "measuredAll": "{{points}} → {{channels}}",
+            "channelCount_zero": "{{count}} kanāli",
+            "channelCount_one": "{{count}} kanāls",
+            "channelCount_other": "{{count}} kanāli",
+            "measured": "{{points}} (mērījums)",
+            "measurementInvalid": "Neizdevās nolasīt šo mērījumu",
+            "targetInvalid": "Neizdevās nolasīt šo mērķi",
+            "optimized": "Optimizēts: {{channel}}",
+            "optimizedCount_zero": "Optimizēti {{count}} kanāli",
+            "optimizedCount_one": "Optimizēts {{count}} kanāls",
+            "optimizedCount_other": "Optimizēti {{count}} kanāli",
+            "loaded_zero": "Ielādēti: {{count}} kanāli",
+            "loaded_one": "Ielādēts: {{count}} kanāls",
+            "loaded_other": "Ielādēti: {{count}} kanāli",
+            "error": "Kļūda: {{message}}",
+            "invalidJson": "Nederīgs JSON formāts",
+            "configs": {
+                "stereo": "2.0 stereo",
+                "surround51": "5.1 telpiskā skaņa",
+                "surround71": "7.1 telpiskā skaņa"
+            },
+            "measure": "Mērīt telpu ar rozā troksni",
+            "importMeasurement": "Importēt mērījuma failu",
+            "clearMeasurement": "Notīrīt mērījumu",
+            "layout": "Izkārtojums",
+            "exportJson": "Eksportēt JSON",
+            "importJson": "Importēt JSON",
+            "channel": "Skaļruņa kanāls",
+            "noMeasurement": "Nav mērījuma",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "AutoEQ visiem",
+            "measureAll": "Mērīt visus",
+            "importTarget": "Importēt mērķa līkni",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "Basu robeža",
+            "roomLimit": "Telpas robeža",
+            "profilesSaveFailed": "Neizdevās saglabāt skaļruņu profilus",
+            "defaultProfileName": "Skaļruņi {{config}}",
+            "profileName": "Skaļruņu profila nosaukums",
+            "profiles": "Saglabātie skaļruņu profili",
+            "profileMeta_zero": "{{config}} · {{count}} kan.",
+            "profileMeta_one": "{{config}} · {{count}} kan.",
+            "profileMeta_other": "{{config}} · {{count}} kan."
+        }
+    }
+}

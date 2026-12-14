@@ -1,0 +1,79 @@
+{
+    "guest": "Gast",
+    "chat": {
+        "youtube": "YouTube-Video",
+        "gif": "GIF",
+        "title": "Chat",
+        "empty": "Noch keine Nachrichten. Sag Hallo!",
+        "placeholder": "Nachricht",
+        "send": "Senden",
+        "typingOne": "{{name}} schreibt…",
+        "typingTwo": "{{first}} und {{second}} schreiben…",
+        "typingMany_one": "{{name}} und {{count}} weitere Person schreiben…",
+        "typingMany_other": "{{name}} und {{count}} weitere schreiben…"
+    },
+    "ended": {
+        "title": "Party beendet",
+        "description": "Der Host hat die Listening-Party beendet."
+    },
+    "join": {
+        "title": "Party beitreten",
+        "confirm": "Du trittst gleich einer Listening-Party bei. Alle in der Party sehen dein Profil. Bereit, gemeinsam zu hören?",
+        "action": "Beitreten",
+        "pickNickname": "Wähle einen Spitznamen",
+        "asGuest": "Als Gast beitreten",
+        "pickNicknameDescription": "Du hast noch kein Profil. Wähle einen Spitznamen, damit die anderen in der Party sehen, wer du bist.",
+        "guestDescription": "Gib einen Spitznamen ein, um der Party beizutreten!",
+        "nicknamePlaceholder": "Dein Spitzname",
+        "joining": "Beitritt zur Party läuft",
+        "failed": "Beitritt zur Party fehlgeschlagen. Sie wurde möglicherweise beendet."
+    },
+    "members": {
+        "title": "Zuhörer",
+        "host": "Host",
+        "you": "Du"
+    },
+    "nowPlaying": {
+        "nothing": "Keine Wiedergabe",
+        "hostHint": "Spiel etwas ab, um die Party zu starten",
+        "guestHint": "Warte darauf, dass der Host etwas abspielt",
+        "playing": "Läuft",
+        "paused": "Pausiert"
+    },
+    "hero": {
+        "badge": "Listening-Party",
+        "copyInvite": "Einladung kopieren",
+        "leave": "Verlassen",
+        "unknownHost": "Unbekannt",
+        "meta_one": "Host: {{host}} · {{count}} hört zu",
+        "meta_other": "Host: {{host}} · {{count}} hören zu",
+        "endConfirm": {
+            "title": "Party beenden?",
+            "description": "Wenn du gehst, endet die Party für alle. Bist du sicher?",
+            "confirm": "Party beenden"
+        }
+    },
+    "requests": {
+        "title": "Wünsche",
+        "empty": "Noch keine Wünsche. Klicke mit der rechten Maustaste auf einen Song und wähle „In der Party wünschen“.",
+        "unknownTitle": "Unbekannter Titel",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Mitglied",
+        "queue": "Einreihen",
+        "added": "„{{title}}“ zur Warteschlange hinzugefügt"
+    },
+    "landing": {
+        "title": "Listening-Partys",
+        "lede": "Hör Musik gemeinsam mit deinen Freunden in Echtzeit. Der Host steuert die Musik, alle genießen sie.",
+        "unavailableTitle": "Vorübergehend nicht verfügbar",
+        "unavailable": "Listening-Partys konnten keine Verbindung zum Echtzeit-Server herstellen. Versuch es gleich noch einmal.",
+        "guestHint": "Du kannst auch als Gast hosten. Melde dich an, um deinen Profilnamen und Avatar im Chat zu verwenden.",
+        "signIn": "Anmelden",
+        "alreadyIn": "Du bist bereits in einer Listening-Party.",
+        "return": "Zurück zur Party",
+        "namePlaceholder": "Name der Party",
+        "nameLabel": "Name der Party",
+        "create": "Listening-Party erstellen",
+        "createFailed": "Party konnte nicht erstellt werden"
+    }
+}

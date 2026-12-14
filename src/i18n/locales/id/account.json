@@ -1,0 +1,181 @@
+{
+    "menu": {
+        "label": "Akun",
+        "labelWithName": "Akun: {{name}}",
+        "signedIn": "Sudah masuk",
+        "myProfile": "Profil saya",
+        "connectWith": "Hubungkan dengan",
+        "unavailable": "Tidak tersedia",
+        "email": "Email"
+    },
+    "signIn": {
+        "failed": "Gagal masuk",
+        "description": "Buat akun untuk menyinkronkan koleksi, playlist, dan riwayatmu antarperangkat.",
+        "continueWith": "Lanjutkan dengan {{provider}}",
+        "providerUnavailable": "{{provider}} (tidak tersedia)",
+        "continueWithEmail": "Lanjutkan dengan email",
+        "privacy": "Kami hanya menyimpan data musikmu dan ID acak. Saat kamu masuk lewat penyedia login, kata sandimu tidak pernah dibagikan kepada kami."
+    },
+    "details": {
+        "label": "Akunmu",
+        "loading": "Memuat akun",
+        "noProfile": "Belum ada profil publik",
+        "syncInfo": "Koleksimu tersinkron di semua perangkat selama kamu masuk.",
+        "syncError": "Masalah sinkronisasi: {{error}}",
+        "profileFailed": "Tidak dapat memuat profilmu.",
+        "viewProfile": "Lihat profil",
+        "dangerZone": "Zona berbahaya",
+        "dangerDescription": "Hapus koleksi, playlist, folder, dan riwayat yang tersinkron dari cloud. Data di perangkat ini tetap disimpan.",
+        "deleteCloud": "Hapus data cloud",
+        "deleteConfirm": {
+            "title": "Hapus data cloud?",
+            "description": "Yakin ingin menghapus SEMUA datamu dari cloud? Tindakan ini tidak dapat diurungkan.",
+            "confirm": "Hapus semuanya"
+        },
+        "deleted": "Data cloud dihapus",
+        "deleteFailed": "Tidak dapat menghapus data cloud"
+    },
+    "email": {
+        "email": "Email",
+        "emailPlaceholder": "kamu@contoh.com",
+        "password": "Kata sandi",
+        "missingCredentials": "Masukkan email dan kata sandi.",
+        "forgot": "Lupa?",
+        "resetEmailMissing": "Masukkan alamat email untuk mereset kata sandi.",
+        "resetSent": "Email reset kata sandi dikirim ke {{email}}",
+        "resetFailed": "Gagal mengirim email reset: {{error}}",
+        "signIn": {
+            "title": "Masuk dengan email",
+            "prompt": "Belum punya akun?",
+            "other": "Buat akun"
+        },
+        "signUp": {
+            "title": "Buat akun",
+            "submit": "Buat akun",
+            "prompt": "Sudah punya akun?"
+        },
+        "verify": {
+            "title": "Periksa email kamu",
+            "description": "Langkah satu kali untuk memastikan alamat ini milikmu.",
+            "lead": "Masukkan kode 6 digit yang dikirim ke <strong>{{email}}</strong>.",
+            "code": "Kode",
+            "codeRequired": "Masukkan kode 6 digit.",
+            "submit": "Verifikasi",
+            "resend": "Kirim kode baru",
+            "resendIn_other": "Kirim kode baru ({{count}} dtk)"
+        }
+    },
+    "resetPassword": {
+        "title": "Reset kata sandi",
+        "invalidLink": "Link reset kata sandi tidak valid atau tidak ada.",
+        "success": "Kata sandi berhasil direset. Membuka halaman masuk…",
+        "newPassword": "Kata sandi baru",
+        "confirmPassword": "Konfirmasi kata sandi baru",
+        "submit": "Reset kata sandi",
+        "tooShort_other": "Kata sandi minimal {{count}} karakter.",
+        "mismatch": "Kata sandi tidak cocok."
+    },
+    "profile": {
+        "noun": "Profil",
+        "user": "Pengguna",
+        "notFound": "Tidak ada pengguna dengan nama @{{name}}.",
+        "loading": "Memuat profil",
+        "edit": "Edit profil",
+        "create": "Buat profil",
+        "saved": "Profil disimpan",
+        "saveFailed": "Tidak dapat menyimpan profil",
+        "song": "Lagu",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "Tidak ada hasil",
+        "searchResults": "Hasil pencarian",
+        "publicPlaylists": "Playlist publik",
+        "noPublicPlaylists": "Tidak ada playlist publik",
+        "fields": {
+            "about": "Tentang",
+            "displayName": "Nama tampilan",
+            "avatarUrl": "URL avatar",
+            "bannerUrl": "URL banner",
+            "website": "Situs web",
+            "lastfmUsername": "Nama pengguna Last.fm",
+            "showPlaylists": "Tampilkan playlist saya di profil",
+            "showLastfm": "Tampilkan link Last.fm saya di profil"
+        },
+        "username": {
+            "label": "Nama pengguna",
+            "empty": "Nama pengguna tidak boleh kosong",
+            "invalid": "Gunakan huruf, angka, titik, tanda hubung, atau garis bawah",
+            "taken": "Nama pengguna sudah dipakai",
+            "checking": "Memeriksa ketersediaan…",
+            "available": "Nama pengguna tersedia",
+            "checkFailed": "Tidak dapat memeriksa ketersediaan"
+        },
+        "favorites": {
+            "title": "Album favorit sepanjang masa",
+            "limit_other": "Maksimal {{count}} album",
+            "remove": "Hapus {{title}}",
+            "whyPlaceholder": "Kenapa ini jadi favoritmu?",
+            "whyLabel": "Alasan {{title}} jadi favorit",
+            "maxReached": "Batas maksimal tercapai",
+            "search": "Cari album untuk ditambahkan"
+        },
+        "status": {
+            "listeningTo": "Sedang mendengarkan",
+            "listeningToText": "Sedang mendengarkan: {{text}}",
+            "hint": "Pilih lagu atau album untuk ditampilkan di profilmu",
+            "clear": "Hapus status",
+            "search": "Cari lagu atau album"
+        },
+        "lastfm": {
+            "recent": "Scrobble Terbaru",
+            "poweredBy": "Didukung oleh Last.fm",
+            "topArtists": "Artis Teratas",
+            "topAlbums": "Album Teratas",
+            "topTracks": "Lagu Teratas",
+            "nowPlaying": "Sedang di-scrobble",
+            "playedAt": "{{date}} {{time}}",
+            "plays_other": "{{formatted}} kali diputar",
+            "lookupFailed": "Pencarian gagal",
+            "trackNotFound": "Lagu tidak ditemukan",
+            "artistNotFound": "Artis tidak ditemukan di koleksi",
+            "albumNotFound": "Album tidak ditemukan di koleksi"
+        }
+    },
+    "donate": {
+        "title": "Donasi",
+        "lede": "Monochrome tanpa iklan dan langganan. Donasi dipakai untuk membiayai server.",
+        "goal": "Target donasi",
+        "progress": "Progres target donasi",
+        "raisedOf": "terkumpul dari {{goal}}",
+        "count_other": "{{count}} donasi",
+        "none": "Belum ada donasi",
+        "thanks": "Terima kasih kepada <b>{{names}}</b>",
+        "thanksMore_other": "Terima kasih kepada <b>{{names}}</b> dan {{count}} lainnya",
+        "history": "Donasimu",
+        "linkCopied": "Link disalin",
+        "copyFailed": "Gagal menyalin",
+        "otherWays": {
+            "title": "Cara lain untuk membantu",
+            "star": "Beri bintang di GitHub",
+            "discord": "Gabung ke Discord",
+            "share": "Bagikan Monochrome"
+        },
+        "methods": {
+            "crypto": "Kripto",
+            "card": "Kartu hadiah"
+        },
+        "reminder": {
+            "title": "Pengingat bulanan",
+            "detail": "Satu pesan per bulan, bisa berhenti berlangganan kapan saja.",
+            "method": "Metode pembayaran pengingat",
+            "contact": "Nama pengguna Discord, ID pengguna, atau email",
+            "contactRequired": "Masukkan nama pengguna Discord, ID pengguna, atau email.",
+            "set": "Atur pengingat",
+            "setting": "Mengatur pengingat…"
+        },
+        "banner": {
+            "title": "Dukung Monochrome",
+            "text": "Suka musiknya? Monochrome gratis, tanpa iklan, dan sepenuhnya berjalan dari donasi.",
+            "later": "Nanti Saja"
+        }
+    }
+}

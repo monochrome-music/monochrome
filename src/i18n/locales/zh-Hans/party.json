@@ -1,0 +1,77 @@
+{
+    "guest": "访客",
+    "chat": {
+        "youtube": "YouTube 视频",
+        "gif": "GIF",
+        "title": "聊天",
+        "empty": "还没有消息，打个招呼吧！",
+        "placeholder": "发送消息",
+        "send": "发送",
+        "typingOne": "{{name}} 正在输入…",
+        "typingTwo": "{{first}} 和 {{second}} 正在输入…",
+        "typingMany_other": "{{name}} 和另外 {{count}} 人正在输入…"
+    },
+    "ended": {
+        "title": "派对已结束",
+        "description": "房主已结束此一起听派对。"
+    },
+    "join": {
+        "title": "加入派对",
+        "confirm": "你即将加入一个一起听派对。派对中的所有人都能看到你的个人主页。准备好一起听了吗？",
+        "action": "加入派对",
+        "pickNickname": "设置昵称",
+        "asGuest": "以访客身份加入",
+        "pickNicknameDescription": "你还没有个人主页。请设置一个昵称，让派对中的其他人知道你是谁。",
+        "guestDescription": "输入昵称即可加入派对！",
+        "nicknamePlaceholder": "你的昵称",
+        "joining": "正在加入派对",
+        "failed": "无法加入派对，派对可能已结束。"
+    },
+    "members": {
+        "title": "听众",
+        "host": "房主",
+        "you": "你"
+    },
+    "nowPlaying": {
+        "nothing": "未在播放",
+        "hostHint": "播放点什么来开始派对吧",
+        "guestHint": "正在等待房主播放",
+        "playing": "正在播放",
+        "paused": "已暂停"
+    },
+    "hero": {
+        "badge": "一起听派对",
+        "copyInvite": "复制邀请链接",
+        "leave": "离开",
+        "unknownHost": "未知",
+        "meta_other": "房主：{{host}} · {{count}} 人正在收听",
+        "endConfirm": {
+            "title": "结束派对？",
+            "description": "离开将为所有人结束此派对。确定要离开吗？",
+            "confirm": "结束派对"
+        }
+    },
+    "requests": {
+        "title": "点歌",
+        "empty": "还没有点歌。右键点击一首歌曲并选择“在派对中点歌”。",
+        "unknownTitle": "未知标题",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "成员",
+        "queue": "加入队列",
+        "added": "已将“{{title}}”添加到播放队列"
+    },
+    "landing": {
+        "title": "一起听",
+        "lede": "与好友实时一起听音乐。房主控制播放，大家一起享受。",
+        "unavailableTitle": "暂时不可用",
+        "unavailable": "一起听无法连接到实时服务器，请稍后再试。",
+        "guestHint": "以访客身份也能创建派对。登录后即可在聊天中使用你的个人主页名称和头像。",
+        "signIn": "登录",
+        "alreadyIn": "你已在一个一起听派对中。",
+        "return": "返回派对",
+        "namePlaceholder": "派对名称",
+        "nameLabel": "派对名称",
+        "create": "创建一起听派对",
+        "createFailed": "无法创建派对"
+    }
+}

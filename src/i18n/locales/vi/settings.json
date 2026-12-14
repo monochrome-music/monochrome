@@ -1,0 +1,945 @@
+{
+    "tabs": {
+        "appearance": "Giao diện",
+        "interface": "Bố cục",
+        "audio": "Âm thanh",
+        "scrobbling": "Scrobble",
+        "downloads": "Tải xuống",
+        "system": "Hệ thống"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "Chủ đề",
+            "typography": "Kiểu chữ",
+            "effects": "Hiệu ứng",
+            "fullscreenPlayer": "Trình phát toàn màn hình",
+            "visualizer": "Hiệu ứng hình ảnh"
+        },
+        "theme": {
+            "label": "Chủ đề",
+            "keywords": "chủ đề màu sắc tối sáng bảng màu tùy chỉnh giao diện color dark light palette custom",
+            "options": {
+                "system": "Hệ thống",
+                "monochrome": "Đen",
+                "white": "Trắng",
+                "dark": "Tối",
+                "ocean": "Đại dương",
+                "purple": "Tím",
+                "forest": "Rừng xanh",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "Tùy chỉnh"
+            },
+            "custom": {
+                "background": "Nền",
+                "text": "Chữ",
+                "accent": "Màu nhấn",
+                "surface": "Bề mặt",
+                "border": "Viền"
+            }
+        },
+        "font": {
+            "label": "Phông chữ",
+            "description": "Chọn từ phông có sẵn, Google Fonts, URL hoặc tải lên phông của riêng bạn",
+            "keywords": "phông chữ font kiểu chữ tải lên typeface family google upload",
+            "sourceLabel": "Nguồn phông chữ",
+            "google": {
+                "label": "Google Font",
+                "description": "Tên phông hoặc liên kết fonts.google.com"
+            },
+            "preset": {
+                "label": "Phông có sẵn",
+                "description": "Các phông chữ tích hợp sẵn",
+                "ariaLabel": "Phông chữ có sẵn"
+            },
+            "uploaded": {
+                "failed": "Không thể tải phông chữ lên",
+                "deleteConfirm": "Xóa {{name}}?",
+                "label": "Phông chữ đã tải lên",
+                "description": "Tệp WOFF, WOFF2, TTF hoặc OTF lưu trên thiết bị này",
+                "upload": "Tải lên",
+                "delete": "Xóa {{name}}"
+            },
+            "url": {
+                "label": "URL phông chữ",
+                "description": "Liên kết tới tệp .woff, .woff2, .ttf hoặc .otf",
+                "nameLabel": "Tên phông chữ",
+                "namePlaceholder": "Tên (không bắt buộc)"
+            },
+            "sources": {
+                "preset": "Có sẵn",
+                "google": "Google Fonts",
+                "url": "URL",
+                "upload": "Tải lên"
+            },
+            "presets": {
+                "interDefault": "Inter (mặc định)",
+                "systemUi": "Phông hệ thống",
+                "monospace": "Monospace"
+            }
+        },
+        "fontSize": {
+            "label": "Cỡ chữ",
+            "description": "Cỡ chữ cơ bản (50–200%)"
+        },
+        "dynamicColor": {
+            "label": "Màu động",
+            "description": "Đổi màu nhấn theo ảnh bìa album đang phát"
+        },
+        "albumBackground": {
+            "label": "Nền ảnh bìa album",
+            "description": "Dùng ảnh bìa album làm mờ làm nền trang album"
+        },
+        "waveformSeekbar": {
+            "label": "Thanh tua dạng sóng",
+            "description": "Hiện dạng sóng của bài hát trên thanh tiến trình (thử nghiệm)"
+        },
+        "disableBlur": {
+            "label": "Tắt hiệu ứng mờ",
+            "description": "Tắt hiệu ứng mờ trong toàn bộ ứng dụng"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "Khi nhấp vào ảnh bìa",
+            "description": "Thao tác khi bạn nhấp vào ảnh bìa ở chế độ toàn màn hình",
+            "options": {
+                "exit": "Thoát toàn màn hình",
+                "hideUi": "Ẩn giao diện",
+                "pauseResume": "Tạm dừng/tiếp tục",
+                "next": "Bài tiếp theo",
+                "previous": "Bài trước",
+                "nothing": "Không làm gì"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "Ảnh bìa vuông",
+            "description": "Không bo góc ảnh bìa ở chế độ toàn màn hình"
+        },
+        "cdAlbumCover": {
+            "label": "Ảnh bìa kiểu CD",
+            "description": "Xoay ảnh bìa như đĩa CD ở chế độ toàn màn hình"
+        },
+        "visualizer": {
+            "label": "Hiệu ứng hình ảnh toàn màn hình",
+            "description": "Hiện hiệu ứng hình ảnh ở chế độ toàn màn hình"
+        },
+        "visualizerPreset": {
+            "label": "Kiểu hiệu ứng hình ảnh",
+            "description": "Kiểu hiển thị hiệu ứng",
+            "options": {
+                "lcd": "Điểm ảnh LCD",
+                "particles": "Hạt"
+            }
+        },
+        "visualizerMode": {
+            "label": "Chế độ hiệu ứng hình ảnh",
+            "description": "Cách vẽ hiệu ứng hình ảnh ở chế độ toàn màn hình",
+            "options": {
+                "solid": "Nền đặc",
+                "blended": "Hòa trộn trên ảnh bìa"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "Cường độ thông minh",
+            "description": "Điều chỉnh cường độ theo năng lượng của bài hát"
+        },
+        "visualizerSensitivity": {
+            "label": "Độ nhạy hiệu ứng hình ảnh",
+            "description": "Cường độ của hiệu ứng hình ảnh."
+        },
+        "visualizerDimAmount": {
+            "label": "Độ sáng hiệu ứng hình ảnh",
+            "description": "Giảm mức này nếu hiệu ứng hình ảnh quá sáng"
+        },
+        "butterchurnCycle": {
+            "label": "Tự động đổi cài đặt sẵn",
+            "description": "Tự động thay đổi cài đặt sẵn"
+        },
+        "butterchurnPreset": {
+            "label": "Cài đặt sẵn Butterchurn",
+            "description": "Chọn một cài đặt sẵn cụ thể",
+            "loading": "Đang tải…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "Thời gian mỗi lần đổi",
+            "description": "Số giây giữa các lần đổi cài đặt sẵn"
+        },
+        "butterchurnRandomize": {
+            "label": "Chọn cài đặt sẵn ngẫu nhiên",
+            "description": "Chọn ngẫu nhiên cài đặt sẵn tiếp theo"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "Ngôn ngữ",
+            "homePage": "Trang chủ",
+            "cardsTracks": "Thẻ & bài hát",
+            "nowPlaying": "Đang phát",
+            "navigation": "Điều hướng",
+            "sidebar": "Thanh bên",
+            "notifications": "Thông báo"
+        },
+        "homeRecommendedSongs": {
+            "label": "Hiện bài hát đề xuất",
+            "description": "Hiện bài hát đề xuất trên trang chủ"
+        },
+        "homeRecommendedAlbums": {
+            "label": "Hiện album đề xuất",
+            "description": "Hiện album đề xuất trên trang chủ"
+        },
+        "homeRecommendedArtists": {
+            "label": "Hiện nghệ sĩ đề xuất",
+            "description": "Hiện nghệ sĩ đề xuất trên trang chủ"
+        },
+        "homeJumpBackIn": {
+            "label": "Hiện mục Nghe lại",
+            "description": "Hiện album, danh sách phát và mix gần đây"
+        },
+        "homeEditorsPicks": {
+            "label": "Hiện mục Biên tập viên chọn",
+            "description": "Hiện các album được tuyển chọn"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "Trộn mục Biên tập viên chọn",
+            "description": "Xáo trộn thứ tự mỗi lần tải"
+        },
+        "editorsPicksSource": {
+            "label": "Nguồn Biên tập viên chọn",
+            "description": "Danh sách Biên tập viên chọn sẽ hiển thị",
+            "current": "Hiện tại"
+        },
+        "compactArtistCards": {
+            "label": "Thẻ nghệ sĩ thu gọn",
+            "description": "Hiện thẻ nghệ sĩ theo bố cục ngang thu gọn"
+        },
+        "compactAlbumCards": {
+            "label": "Thẻ album thu gọn",
+            "description": "Hiện thẻ album theo bố cục ngang thu gọn"
+        },
+        "showQualityBadges": {
+            "label": "Hiện nhãn chất lượng",
+            "description": "Hiện định dạng đang phát (ví dụ: FLAC 16/44.1)"
+        },
+        "useAlbumReleaseYear": {
+            "label": "Năm phát hành album",
+            "description": "Hiện năm gốc của album thay vì ngày của bài hát"
+        },
+        "likeAlbumTracks": {
+            "label": "Thích các bài trong album",
+            "description": "Thêm mọi bài hát vào Bài hát đã thích khi bạn thích một album"
+        },
+        "nowPlayingMode": {
+            "label": "Khi nhấp vào ảnh bìa",
+            "description": "Mục sẽ mở khi bạn nhấp vào ảnh bìa trên trình phát",
+            "options": {
+                "album": "Đi tới album",
+                "cover": "Chế độ toàn màn hình",
+                "lyrics": "Bảng lời bài hát"
+            }
+        },
+        "romaji": {
+            "label": "Lời bài hát romaji",
+            "description": "Hiện lời bài hát tiếng Nhật bằng chữ Latinh"
+        },
+        "closeModalsOnNavigation": {
+            "label": "Đóng bảng khi chuyển trang",
+            "description": "Đóng hộp thoại, lời bài hát và danh sách chờ khi chuyển trang"
+        },
+        "interceptBackToCloseModals": {
+            "label": "Nút Quay lại đóng bảng trước",
+            "description": "Nhấn Quay lại sẽ đóng các bảng đang mở trước khi chuyển trang"
+        },
+        "sidebarItems": {
+            "label": "Mục trên thanh bên",
+            "description": "Chọn liên kết hiển thị trên thanh bên và kéo để sắp xếp lại",
+            "keywords": "trang chủ thư viện gần đây chưa phát hành ủng hộ cài đặt giới thiệu nghe chung thứ tự sắp xếp home library recent unreleased donate settings about discord parties github order",
+            "items": {
+                "recent": "Gần đây",
+                "unreleased": "Chưa phát hành",
+                "donate": "Ủng hộ",
+                "about": "Giới thiệu",
+                "parties": "Nghe chung"
+            },
+            "show": "Hiện {{label}} trên thanh bên",
+            "move": "Di chuyển {{label}} (Alt + phím mũi tên)"
+        },
+        "donationPrompts": {
+            "label": "Lời nhắc ủng hộ",
+            "description": "Thỉnh thoảng mời bạn ủng hộ Monochrome"
+        },
+        "language": {
+            "keywords": "ngôn ngữ tiếng việt bản dịch dịch thuật language locale translation"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "Phát nhạc",
+            "volume": "Âm lượng",
+            "spatialAudio": "Âm thanh không gian",
+            "equalizer": "Bộ chỉnh âm"
+        },
+        "deviceSync": {
+            "label": "Đồng bộ giữa các thiết bị",
+            "description": "Đồng bộ phát nhạc giữa các thiết bị đã đăng nhập và chọn nơi phát nhạc. Tắt để phát các bài khác nhau trên mỗi thiết bị.",
+            "keywords": "kết nối thiết bị điều khiển từ xa chuyển connect devices remote transfer"
+        },
+        "deviceName": {
+            "label": "Tên thiết bị",
+            "description": "Tên của thiết bị này khi hiển thị trên các thiết bị khác của bạn",
+            "keywords": "kết nối thiết bị connect devices"
+        },
+        "streamingQuality": {
+            "label": "Chất lượng phát trực tuyến",
+            "description": "Chất lượng mặc định khi phát trực tuyến",
+            "keywords": "chất lượng cao thấp lossless high low"
+        },
+        "crossfade": {
+            "label": "Chuyển tiếp mượt",
+            "description": "Chồng đoạn cuối bài này lên đoạn đầu bài tiếp theo"
+        },
+        "crossfadeDuration": {
+            "label": "Thời lượng chuyển tiếp",
+            "description": "Thời gian hai bài chồng lên nhau"
+        },
+        "silenceRemoval": {
+            "label": "Bỏ khoảng lặng",
+            "description": "Bỏ qua khoảng lặng ở đầu và cuối bài"
+        },
+        "playbackSpeed": {
+            "label": "Tốc độ phát",
+            "description": "Tốc độ phát (0.01x–100x)",
+            "valueLabel": "Giá trị tốc độ phát",
+            "reset": "Đặt lại tốc độ phát"
+        },
+        "preservePitch": {
+            "label": "Giữ cao độ",
+            "description": "Giữ nguyên cao độ gốc khi thay đổi tốc độ"
+        },
+        "replayGainMode": {
+            "label": "Chế độ ReplayGain",
+            "description": "Cân bằng âm lượng giữa các bài",
+            "options": {
+                "off": "Tắt",
+                "track": "Theo bài",
+                "album": "Theo album"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "Tiền khuếch đại ReplayGain",
+            "description": "Mức tăng thêm tính bằng dB"
+        },
+        "exponentialVolume": {
+            "label": "Âm lượng hàm mũ",
+            "description": "Điều chỉnh tinh hơn ở mức âm lượng thấp"
+        },
+        "monoAudio": {
+            "label": "Âm thanh mono",
+            "description": "Gộp kênh trái và phải"
+        },
+        "binaural": {
+            "label": "Binaural / DSP không gian",
+            "description": "Kết xuất HRTF cho âm thanh 3D, crossfeed cho stereo",
+            "keywords": "âm thanh không gian tai nghe độ rộng stereo crossfeed hrtf stereo width headphones",
+            "hrtfPresets": {
+                "intimate": "Gần gũi",
+                "studio": "Phòng thu",
+                "wide": "Rộng"
+            },
+            "crossfeedLevels": {
+                "low": "Thấp",
+                "medium": "Vừa",
+                "high": "Cao"
+            },
+            "status": {
+                "idle": "Bắt đầu khi phát nhạc",
+                "multichannel_other": "HRTF đa kênh ({{count}} kênh)",
+                "stereo": "Stereo: crossfeed và độ rộng"
+            },
+            "hrtfOption": "{{name}} ({{angle}})",
+            "crossfeed": {
+                "label": "Crossfeed",
+                "description": "Mô phỏng cách nghe loa trên tai nghe"
+            },
+            "crossfeedLevel": "Mức crossfeed",
+            "hrtfPreset": {
+                "label": "Cài đặt sẵn HRTF",
+                "description": "Góc loa ảo khi kết xuất đa kênh"
+            },
+            "stereoWidth": {
+                "label": "Độ rộng stereo",
+                "description": "Điều chỉnh độ rộng không gian (0 = mono, 1 = trung tính, 2 = rộng)"
+            },
+            "widthAmount": "Mức độ rộng"
+        },
+        "eqStudio": {
+            "label": "EQ Studio",
+            "description": "EQ đồ họa, EQ tham số và AutoEQ",
+            "keywords": "bộ chỉnh âm cân bằng âm thanh dải tần tiền khuếch đại tai nghe equalizer eq preset band preamp headphone autoeq parametric legacy"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "Scrobble"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "Ngưỡng scrobble",
+            "description": "Cần phát bao nhiêu phần của bài hát thì mới được tính"
+        },
+        "lastfmPassword": {
+            "label": "Đăng nhập Last.fm bằng mật khẩu",
+            "title": "Đăng nhập bằng mật khẩu",
+            "hint": "Quá trình cấp quyền chưa hoàn tất. Hãy đăng nhập trực tiếp vào Last.fm.",
+            "usernameLabel": "Tên người dùng Last.fm",
+            "username": "Tên người dùng",
+            "passwordLabel": "Mật khẩu Last.fm",
+            "password": "Mật khẩu",
+            "signIn": "Đăng nhập"
+        },
+        "lastfmCredentials": {
+            "label": "Thông tin API tùy chỉnh",
+            "description": "Dùng khóa API và secret Last.fm của riêng bạn",
+            "hint": "Lưu hoặc xóa thông tin xác thực sẽ đăng xuất bạn khỏi Last.fm.",
+            "apiKeyLabel": "Khóa API Last.fm",
+            "apiKey": "Khóa API",
+            "apiSecretLabel": "API secret Last.fm",
+            "apiSecret": "API secret",
+            "saved": "Đã lưu thông tin xác thực Last.fm",
+            "clear": "Xóa"
+        },
+        "listenbrainz": {
+            "description": "Gửi lượt nghe tới ListenBrainz"
+        },
+        "listenbrainzToken": {
+            "label": "Token người dùng",
+            "description": "Có trong phần cài đặt hồ sơ ListenBrainz của bạn",
+            "placeholder": "Token"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "URL API tùy chỉnh",
+            "description": "Dành cho máy chủ tự lưu trữ; để trống để dùng listenbrainz.org"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "Love khi thích",
+            "description": "Đánh dấu Love trên ListenBrainz khi bạn thích bài hát tại đây"
+        },
+        "maloja": {
+            "description": "Gửi scrobble tới máy chủ Maloja tự lưu trữ"
+        },
+        "malojaToken": {
+            "label": "Khóa API",
+            "placeholder": "Khóa API"
+        },
+        "malojaCustomUrl": {
+            "label": "URL máy chủ"
+        },
+        "connect": {
+            "keywords": "kết nối ngắt kết nối thích tài khoản connect disconnect love like scrobble account",
+            "connected": "Đã kết nối",
+            "connectedAs": "Đã kết nối với tên {{username}}",
+            "opening": "Đang mở trang cấp quyền…",
+            "waiting": "Đang chờ cấp quyền…",
+            "description": "Scrobble những gì bạn nghe lên {{service}}",
+            "disconnect": "Ngắt kết nối",
+            "connect": "Kết nối",
+            "enable": {
+                "label": "Bật scrobble",
+                "description": "Gửi lượt phát tới {{service}}"
+            },
+            "loveOnLike": {
+                "label": "Love khi thích",
+                "description": "Đánh dấu Love trên {{service}} khi bạn thích bài hát tại đây"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "Chất lượng",
+            "bulkDownloads": "Tải xuống hàng loạt",
+            "fileNaming": "Đặt tên tệp",
+            "metadataExtras": "Metadata & bổ sung",
+            "playlistFiles": "Tệp danh sách phát"
+        },
+        "downloadQuality": {
+            "label": "Chất lượng tải xuống",
+            "description": "Chất lượng khi tải bài hát xuống",
+            "keywords": "chất lượng định dạng mp3 ogg opus aac flac format"
+        },
+        "losslessContainer": {
+            "label": "Định dạng chứa lossless",
+            "description": "Định dạng chứa cho bản tải xuống lossless",
+            "keywords": "định dạng flac alac apple",
+            "options": {
+                "nochange": "Không thay đổi"
+            }
+        },
+        "coverArtSize": {
+            "label": "Kích thước ảnh bìa",
+            "description": "Kích thước ảnh bìa được tải xuống và nhúng vào tệp"
+        },
+        "bulkMethod": {
+            "label": "Cách tải xuống hàng loạt",
+            "description": "Cách lưu nhiều bài hát cùng lúc",
+            "keywords": "nén thư mục riêng lẻ zip folder local individual",
+            "options": {
+                "zip": "Tệp nén ZIP",
+                "folder": "Chọn thư mục",
+                "local": "Thư mục nhạc trên máy",
+                "individual": "Từng tệp riêng"
+            }
+        },
+        "rememberFolder": {
+            "label": "Nhớ thư mục gần nhất",
+            "description": "Đặt lại thư mục đã lưu",
+            "toggleDescription": "Dùng lại thư mục đã chọn lần trước bằng Chọn thư mục",
+            "reset": {
+                "label": "Đặt lại thư mục đã lưu",
+                "description": "Quên thư mục đã ghi nhớ",
+                "done": "Đã xóa thư mục đã lưu",
+                "action": "Đặt lại"
+            }
+        },
+        "singlesToFolder": {
+            "label": "Tải bài lẻ vào thư mục",
+            "description": "Lưu từng bài hát vào thư mục thay vì qua trình duyệt"
+        },
+        "forceZipBlob": {
+            "label": "Buộc tạo ZIP dạng Blob",
+            "description": "Tạo tệp ZIP trong bộ nhớ",
+            "toggleDescription": "Tạo tệp ZIP trong bộ nhớ; dùng khi ghi luồng thất bại"
+        },
+        "filenameTemplate": {
+            "label": "Mẫu tên tệp",
+            "keywords": "mẫu biến số bài nghệ sĩ tên bài tokens track number artist title",
+            "tokens": "Biến: {discNumber}, {trackNumber}, {artist}, {title}, {album}"
+        },
+        "folderTemplate": {
+            "label": "Mẫu thư mục",
+            "keywords": "mẫu biến album nghệ sĩ năm tokens album artist year",
+            "tokens": "Biến: {albumTitle}, {albumArtist}, {year}; dùng / để tạo thư mục con"
+        },
+        "playlistSeparateDiscs": {
+            "label": "Tách đĩa",
+            "description": "Đặt bản phát hành nhiều đĩa vào các thư mục Disc riêng"
+        },
+        "writeArtistsSeparately": {
+            "label": "Ghi nghệ sĩ riêng biệt",
+            "description": "Ghi mỗi nghệ sĩ thành một thẻ riêng",
+            "toggleDescription": "Ghi mỗi nghệ sĩ thành một thẻ riêng (cần trình phát hỗ trợ)"
+        },
+        "lyricsWithDownloads": {
+            "label": "Tải lời bài hát",
+            "description": "Kèm tệp .lrc"
+        },
+        "playlistIncludeCover": {
+            "label": "Kèm tệp ảnh bìa",
+            "description": "Kèm cover.jpg"
+        },
+        "playlistGenerateM3u": {
+            "label": "Tạo M3U",
+            "description": "Kèm danh sách phát M3U"
+        },
+        "playlistGenerateM3u8": {
+            "label": "Tạo M3U8",
+            "description": "Kèm danh sách phát M3U8 mở rộng"
+        },
+        "playlistGenerateCue": {
+            "label": "Tạo CUE",
+            "description": "Kèm tệp CUE cho album"
+        },
+        "playlistGenerateNfo": {
+            "label": "Tạo NFO",
+            "description": "Kèm tệp thông tin NFO"
+        },
+        "playlistGenerateJson": {
+            "label": "Tạo JSON",
+            "description": "Kèm tệp metadata JSON"
+        },
+        "playlistRelativePaths": {
+            "label": "Đường dẫn tương đối",
+            "description": "Dùng đường dẫn tương đối trong tệp danh sách phát"
+        },
+        "playlistFiles": {
+            "keywords": "tệp nén danh sách phát zip archive playlist"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "Tài khoản",
+            "general": "Chung",
+            "data": "Dữ liệu",
+            "debug": "Gỡ lỗi",
+            "dangerZone": "Vùng nguy hiểm",
+            "about": "Giới thiệu"
+        },
+        "account": {
+            "label": "Tài khoản",
+            "description": "Đăng nhập để đồng bộ thư viện",
+            "keywords": "đăng nhập đăng xuất đồng bộ đám mây tài khoản sign in out sync cloud discord google github",
+            "signedOut": "Đăng nhập để đồng bộ thư viện, danh sách phát và lịch sử",
+            "signIn": "Đăng nhập",
+            "syncError": "Lỗi đồng bộ: {{error}}",
+            "signedIn": "Đã đăng nhập",
+            "manage": "Quản lý",
+            "signOut": "Đăng xuất"
+        },
+        "shortcuts": {
+            "label": "Phím tắt",
+            "description": "Xem và tùy chỉnh phím tắt",
+            "keywords": "phím tắt bàn phím tổ hợp phím keys hotkeys bindings",
+            "actions": {
+                "playPause": "Phát / Tạm dừng",
+                "seekForward": "Tua tới 10 giây",
+                "seekBackward": "Tua lùi 10 giây",
+                "nextTrack": "Bài tiếp theo",
+                "previousTrack": "Bài trước",
+                "volumeUp": "Tăng âm lượng",
+                "volumeDown": "Giảm âm lượng",
+                "mute": "Tắt / bật tiếng",
+                "shuffle": "Bật/tắt trộn bài",
+                "repeat": "Bật/tắt lặp lại",
+                "queue": "Mở danh sách chờ",
+                "lyrics": "Ẩn/hiện lời bài hát",
+                "search": "Chuyển đến ô tìm kiếm",
+                "escape": "Đóng hộp thoại",
+                "visualizerNext": "Cài đặt sẵn hiệu ứng tiếp theo",
+                "visualizerPrev": "Cài đặt sẵn hiệu ứng trước",
+                "visualizerCycle": "Bật/tắt tự động đổi hiệu ứng",
+                "multiSelectToggle": "Chọn/bỏ chọn bài hát (từng bài)",
+                "multiSelectRange": "Chọn một dải bài hát"
+            },
+            "change": "Đổi phím tắt cho {{action}}",
+            "pressKeys": "Nhấn phím…",
+            "resetOne": "Đặt lại {{action}}",
+            "help": "Nhấp vào một phím tắt, rồi nhấn tổ hợp phím mới. Esc để hủy.",
+            "resetAll": "Đặt lại tất cả",
+            "customize": "Tùy chỉnh"
+        },
+        "pwaAutoUpdate": {
+            "label": "Tự động cập nhật ứng dụng",
+            "description": "Tự động cài đặt phiên bản mới"
+        },
+        "analytics": {
+            "label": "Phân tích",
+            "description": "Gửi dữ liệu sử dụng ẩn danh để giúp cải thiện ứng dụng"
+        },
+        "libraryBackup": {
+            "label": "Sao lưu thư viện",
+            "description": "Xuất hoặc nhập thư viện và lịch sử dưới dạng JSON",
+            "keywords": "sao lưu khôi phục xuất nhập export import",
+            "invalid": "Không phải tệp sao lưu thư viện",
+            "imported": "Đã nhập thư viện",
+            "nothingNew": "Không có gì mới để nhập"
+        },
+        "settingsBackup": {
+            "label": "Sao lưu cài đặt",
+            "description": "Xuất hoặc nhập toàn bộ cài đặt ứng dụng dưới dạng JSON",
+            "keywords": "sao lưu khôi phục xuất nhập export import",
+            "invalid": "Không phải tệp sao lưu cài đặt"
+        },
+        "cache": {
+            "label": "Bộ nhớ đệm",
+            "description": "Lưu phản hồi API để giảm số lượng yêu cầu",
+            "keywords": "bộ nhớ đệm xóa dọn dẹp clear cache",
+            "cleared": "Đã xóa bộ nhớ đệm",
+            "clear": "Xóa bộ nhớ đệm"
+        },
+        "blockedContent": {
+            "label": "Nội dung bị chặn",
+            "description": "Nghệ sĩ, album và bài hát bị ẩn khỏi đề xuất",
+            "keywords": "chặn bỏ chặn ẩn block unblock hide",
+            "unknownArtist": "Nghệ sĩ {{id}}",
+            "alwaysHidden": "Luôn ẩn",
+            "unblock": "Bỏ chặn {{name}}",
+            "clearConfirm": {
+                "title": "Bỏ chặn tất cả?",
+                "description": "Tất cả nghệ sĩ, album và bài hát bị chặn sẽ hiện lại.",
+                "confirm": "Bỏ chặn tất cả"
+            },
+            "summary_other": "Nghệ sĩ, album và bài hát bị ẩn khỏi đề xuất ({{count}})",
+            "manage": "Quản lý",
+            "clearAll": "Xóa tất cả",
+            "artists_other": "Nghệ sĩ ({{count}})",
+            "albums_other": "Album ({{count}})",
+            "tracks_other": "Bài hát ({{count}})"
+        },
+        "sourceLock": {
+            "label": "Khóa nguồn",
+            "description": "Chỉ thử một nguồn và báo lỗi nếu nguồn đó không có bài hát",
+            "options": {
+                "auto": "Tự động"
+            }
+        },
+        "devMode": {
+            "label": "Chế độ nhà phát triển",
+            "description": "Chuyển mọi yêu cầu API qua một máy chủ API danh mục cục bộ"
+        },
+        "devModeUrl": {
+            "label": "URL API chế độ nhà phát triển",
+            "description": "URL của API danh mục cục bộ"
+        },
+        "resetLocalData": {
+            "label": "Đặt lại dữ liệu cục bộ",
+            "description": "Xóa toàn bộ bộ nhớ cục bộ và bộ nhớ đệm",
+            "keywords": "xóa dọn sạch đặt lại clear delete wipe",
+            "confirm": {
+                "title": "Đặt lại dữ liệu cục bộ?",
+                "description": "Thao tác này xóa thư viện, cài đặt và bộ nhớ đệm cục bộ trên thiết bị này. Dữ liệu đồng bộ trên đám mây vẫn được giữ lại.",
+                "descriptionOffline": "Thao tác này xóa thư viện, cài đặt, bộ nhớ đệm và bản tải xuống ngoại tuyến trên thiết bị này. Dữ liệu đồng bộ trên đám mây vẫn được giữ lại.",
+                "confirm": "Đặt lại"
+            },
+            "rowDescription": "Xóa toàn bộ bộ nhớ cục bộ và bộ nhớ đệm (dữ liệu đồng bộ trên đám mây vẫn được giữ lại)",
+            "action": "Đặt lại"
+        },
+        "clearCloudData": {
+            "label": "Xóa dữ liệu đám mây",
+            "description": "Xóa toàn bộ dữ liệu của bạn khỏi đám mây",
+            "keywords": "xóa tài khoản đồng bộ đám mây delete account sync",
+            "confirm": {
+                "title": "Xóa dữ liệu đám mây?",
+                "description": "Thao tác này xóa mọi dữ liệu đã đồng bộ với tài khoản của bạn. Không thể hoàn tác."
+            },
+            "done": "Đã xóa dữ liệu đám mây",
+            "failed": "Không thể xóa dữ liệu đám mây",
+            "rowDescription": "Xóa toàn bộ dữ liệu của bạn khỏi đám mây; không thể hoàn tác",
+            "action": "Xóa"
+        },
+        "about": {
+            "label": "Giới thiệu Monochrome",
+            "description": "Phiên bản và mã nguồn",
+            "keywords": "phiên bản mã nguồn version github",
+            "version": "Phiên bản {{version}}",
+            "source": "Mã nguồn"
+        },
+        "importFailed": "Nhập thất bại"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "Lossless",
+        "high": "Cao",
+        "low": "Thấp"
+    },
+    "page": {
+        "search": "Tìm cài đặt",
+        "sections": "Các mục cài đặt",
+        "noResults": "Không tìm thấy cài đặt nào",
+        "noResultsDescription": "Không có kết quả nào khớp với “{{query}}”."
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "Đặt lại {{label}}",
+    "eq": {
+        "studioDescription": "EQ đồ họa, EQ tham số, AutoEQ và hiệu chỉnh phòng cho loa",
+        "modeLabel": "Chế độ bộ chỉnh âm",
+        "modes": {
+            "legacy": "EQ cổ điển",
+            "parametric": "EQ tham số",
+            "autoeq": "AutoEQ",
+            "speaker": "EQ loa"
+        },
+        "howTo": {
+            "label": "Cách sử dụng",
+            "legacy": {
+                "title": "EQ cổ điển – Bộ chỉnh âm đồ họa",
+                "step1": "Đặt số dải tần (3-32) và khoảng tần số (Min/Max Hz) ở phía trên để tùy chỉnh bố cục bộ chỉnh âm.",
+                "step2": "Kéo các thanh trượt để tăng hoặc giảm từng dải tần. Các dải tần được chia theo thang logarit trên khoảng tần số bạn chọn.",
+                "step3": "Chọn một cài đặt sẵn (Tăng bass, Rock, Giọng hát, v.v.) làm điểm khởi đầu – cài đặt sẵn tự điều chỉnh theo số dải tần của bạn.",
+                "step4": "Chỉnh thanh tiền khuếch đại để tăng hoặc giảm mức âm lượng tổng – hãy giảm nếu bạn nghe thấy méo tiếng do tăng quá nhiều.",
+                "step5": "Lưu cài đặt sẵn tùy chỉnh của riêng bạn kèm tên để dùng lại sau.",
+                "step6": "Xuất sẽ lưu EQ ở định dạng văn bản EqualizerAPO. Xuất APO lưu một dòng cấu hình GraphicEQ mà bạn có thể dán trực tiếp vào config.txt của Equalizer APO.",
+                "step7": "Nhập sẽ tải cài đặt EQ từ tệp văn bản EqualizerAPO hoặc tệp CSV tần số/mức tăng đơn giản – các điểm được tự động ánh xạ vào các dải tần hiện tại.",
+                "step8": "Nhấp Đặt lại để đưa mọi dải tần về 0 dB.",
+                "tip1": "Mẹo: Hãy giảm các tần số gây khó chịu thay vì tăng các tần số khác – âm thanh sẽ sạch hơn và tránh bị clipping."
+            },
+            "autoeq": {
+                "title": "AutoEQ – Hiệu chỉnh tai nghe",
+                "step1": "Chọn tai nghe của bạn bằng cách tìm trong cơ sở dữ liệu.",
+                "step2": "Chọn một đường cong mục tiêu – Harman là phổ biến nhất.",
+                "step3": "Điều chỉnh số dải lọc (càng nhiều thì hiệu chỉnh càng tinh, 10 là mức mặc định tốt).",
+                "step4": "Nhấp Chạy AutoEQ – thuật toán sẽ tạo các bộ lọc tham số để định hình đáp tuyến tai nghe theo mục tiêu.",
+                "step5": "Đường cong đã hiệu chỉnh trên biểu đồ cho thấy kết quả dự kiến.",
+                "step6": "Lưu hồ sơ để chuyển đổi giữa các tai nghe ngay lập tức.",
+                "tip1": "Mẹo: Dùng Tự động tiền khuếch đại để tránh clipping khi EQ có mức tăng dương."
+            },
+            "parametric": {
+                "title": "EQ tham số – Điều khiển thủ công",
+                "step1": "Mỗi dải tần hỗ trợ các loại bộ lọc Đỉnh, Kệ thấp và Kệ cao với tần số, mức tăng và Q (băng thông).",
+                "step2": "Đặt mỗi dải tần ở Stereo, Mid hoặc Side để chọn phần nào của hình ảnh stereo chịu tác động.",
+                "step3": "Dùng Thêm dải tần và các nút xóa để thay đổi số lượng bộ lọc.",
+                "step4": "Nhập/xuất cài đặt ở định dạng EqualizerAPO để dùng trong ứng dụng khác.",
+                "tip1": "Mẹo: Q thấp = đường cong rộng hơn, Q cao = cắt hẹp và chính xác hơn.",
+                "tip2": "Mẹo Mid/Side: Đặt một dải tần ở Mid để chỉ EQ phần trung tâm (giọng hát, bass, trống kick). Đặt ở Side để chỉ EQ độ rộng stereo (vang, không khí, nhạc cụ được pan). Thử cắt dải trầm ở Side dưới 200 Hz để bass chắc hơn và tương thích mono – hoặc tăng độ hiện diện ở Mid quanh 2-5 kHz để đưa giọng hát lên trước mà không ảnh hưởng hai bên."
+            },
+            "speaker": {
+                "title": "EQ loa – Hiệu chỉnh phòng",
+                "step1": "Chọn cấu hình loa của bạn (2.0, 5.1 hoặc 7.1).",
+                "step2": "Nhấp vào thẻ kênh (Trước T, Trước P, v.v.) để làm việc với từng loa một.",
+                "step3": "Đo: nhấp nút micro – nhiễu hồng sẽ phát trong 5 giây trong khi micro ghi lại đáp tuyến của phòng. Hoặc nhập tệp đo từ REW hay công cụ tương tự.",
+                "step4": "Chọn mục tiêu – nên dùng Harman In-Room cho loa.",
+                "step5": "Đặt Giới hạn bass (không EQ dưới mức này) và Giới hạn phòng (không EQ trên mức này) – các đường trên biểu đồ cho thấy khoảng đang áp dụng.",
+                "step6": "Nhấp AutoEQ để tạo bộ lọc hiệu chỉnh cho kênh đó.",
+                "step7": "Tinh chỉnh các bộ lọc trong danh sách dải tần bên dưới.",
+                "step8": "Lặp lại cho từng kênh, rồi Xuất JSON chứa tất cả các kênh.",
+                "tip1": "Mẹo: Đặt micro tại vị trí nghe. Đo riêng từng loa để có kết quả tốt nhất."
+            }
+        },
+        "target": "Mục tiêu",
+        "minHz": "Min Hz",
+        "maxHz": "Max Hz",
+        "preamp": "Tiền khuếch đại",
+        "autoeq": {
+            "loadFailed": "Không thể tải dữ liệu đo",
+            "noCorrection": "Không cần hiệu chỉnh cho mục tiêu này",
+            "applied_other": "Đã áp dụng {{count}} bộ lọc",
+            "selected": "Đã chọn: {{name}}",
+            "filterBands": "Dải lọc",
+            "sampleRate": "Tần số lấy mẫu",
+            "run": "Chạy AutoEQ",
+            "autoPreamp": "Tự động tiền khuếch đại",
+            "runToSave": "Chạy AutoEQ để lưu hồ sơ",
+            "profileMeta_other": "{{target}} · {{count}} dải tần"
+        },
+        "profiles": {
+            "applied": "Đã áp dụng {{name}}",
+            "saved": "Đã lưu hồ sơ",
+            "name": "Tên hồ sơ",
+            "list": "Hồ sơ đã lưu",
+            "apply": "Áp dụng {{name}}",
+            "load": "Tải {{name}}",
+            "delete": "Xóa {{name}}",
+            "save": "Lưu hồ sơ",
+            "loaded": "Đã tải “{{name}}”",
+            "unnamed": "Chưa đặt tên"
+        },
+        "graphic": {
+            "bands": "Dải tần",
+            "importFailed": "Không thể đọc tệp EQ đó",
+            "imported": "Đã nhập EQ",
+            "exportApo": "Xuất APO"
+        },
+        "headphones": {
+            "types": {
+                "all": "Tất cả loại",
+                "overEar": "Chụp tai",
+                "inEar": "Nhét tai"
+            },
+            "search": "Tìm tai nghe",
+            "loadingDatabase": "Đang tải cơ sở dữ liệu tai nghe…",
+            "searchCount_other": "Tìm trong {{count}} tai nghe",
+            "type": "Loại tai nghe",
+            "label": "Tai nghe",
+            "loading": "Đang tải",
+            "noResults": "Không có tai nghe nào khớp với “{{query}}”."
+        },
+        "parametric": {
+            "types": {
+                "peaking": "Đỉnh",
+                "lowShelf": "Kệ thấp",
+                "highShelf": "Kệ cao"
+            },
+            "channels": {
+                "stereo": "Stereo",
+                "mid": "Mid",
+                "side": "Side"
+            },
+            "bandType": "Loại dải tần {{band}}",
+            "bandFrequency": "Tần số dải {{band}} (Hz)",
+            "bandGain": "Mức tăng dải {{band}}",
+            "bandQ": "Q dải {{band}}",
+            "bandChannel": "Kênh dải {{band}}",
+            "removeBand": "Xóa dải tần {{band}}",
+            "addBand": "Thêm dải tần"
+        },
+        "presets": {
+            "custom": "Tùy chỉnh",
+            "customItem": "★ {{name}}",
+            "nameRequired": "Nhập tên cài đặt sẵn",
+            "saved": "Đã lưu cài đặt sẵn",
+            "label": "Cài đặt sẵn",
+            "delete": "Xóa cài đặt sẵn",
+            "newName": "Tên cài đặt sẵn mới",
+            "name": "Tên cài đặt sẵn",
+            "flat": "Phẳng",
+            "bassBoost": "Tăng bass",
+            "bassReducer": "Giảm bass",
+            "trebleBoost": "Tăng treble",
+            "trebleReducer": "Giảm treble",
+            "vocalBoost": "Tăng giọng hát",
+            "loudness": "Loudness",
+            "rock": "Rock",
+            "pop": "Pop",
+            "classical": "Cổ điển",
+            "jazz": "Jazz",
+            "electronic": "Điện tử",
+            "hipHop": "Hip-Hop",
+            "rAndB": "R&B",
+            "acoustic": "Acoustic",
+            "podcast": "Podcast / Giọng nói"
+        },
+        "graph": {
+            "label": "Đáp tuyến tần số",
+            "original": "Gốc",
+            "corrected": "Đã hiệu chỉnh"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "Trước T",
+                "fr": "Trước P",
+                "c": "Giữa",
+                "lfe": "Sub",
+                "sl": "Vòm T",
+                "sr": "Vòm P",
+                "sbl": "Sau T",
+                "sbr": "Sau P"
+            },
+            "micDenied": "Bị từ chối quyền micro",
+            "measureFailed": "Đo thất bại",
+            "points_other": "{{count}} điểm",
+            "requestingMic": "Đang yêu cầu quyền micro…",
+            "measuring": "Đang đo… {{percent}}",
+            "measuringAll": "Đang đo tất cả… {{percent}}",
+            "measuredAll": "{{points}} → {{channels}}",
+            "channelCount_other": "{{count}} kênh",
+            "measured": "{{points}} (đã đo)",
+            "measurementInvalid": "Không thể đọc dữ liệu đo đó",
+            "targetInvalid": "Không thể đọc mục tiêu đó",
+            "optimized": "Đã tối ưu {{channel}}",
+            "optimizedCount_other": "Đã tối ưu {{count}} kênh",
+            "loaded_other": "Đã tải: {{count}} kênh",
+            "error": "Lỗi: {{message}}",
+            "invalidJson": "Định dạng JSON không hợp lệ",
+            "configs": {
+                "stereo": "2.0 Stereo",
+                "surround51": "5.1 Vòm",
+                "surround71": "7.1 Vòm"
+            },
+            "measure": "Đo phòng bằng nhiễu hồng",
+            "importMeasurement": "Nhập tệp đo",
+            "clearMeasurement": "Xóa dữ liệu đo",
+            "layout": "Bố trí",
+            "exportJson": "Xuất JSON",
+            "importJson": "Nhập JSON",
+            "channel": "Kênh loa",
+            "noMeasurement": "Chưa đo",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "AutoEQ tất cả",
+            "measureAll": "Đo tất cả",
+            "importTarget": "Nhập đường cong mục tiêu",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "Giới hạn bass",
+            "roomLimit": "Giới hạn phòng",
+            "profilesSaveFailed": "Không thể lưu hồ sơ loa",
+            "defaultProfileName": "Loa {{config}}",
+            "profileName": "Tên hồ sơ loa",
+            "profiles": "Hồ sơ loa đã lưu",
+            "profileMeta_other": "{{config}} · {{count}} kênh"
+        }
+    }
+}

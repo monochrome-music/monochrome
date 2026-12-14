@@ -35,7 +35,7 @@
 
 .aside {
     flex-shrink: 0;
-    margin-left: auto;
+    margin-inline-start: auto;
     align-self: center;
 }
 

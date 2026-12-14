@@ -18,6 +18,8 @@ interface PageHeaderProps {
     className?: string;
 }
 
+const SEPARATOR = '•';
+
 export function PageHeader({
     title,
     type,
@@ -55,7 +57,7 @@ export function PageHeader({
                     <div className={styles.meta}>
                         {items.map((item, index) => (
                             <Fragment key={index}>
-                                {index > 0 && <span aria-hidden="true">•</span>}
+                                {index > 0 && <span aria-hidden="true">{SEPARATOR}</span>}
                                 <span className={styles.metaItem}>{item}</span>
                             </Fragment>
                         ))}

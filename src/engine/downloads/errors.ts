@@ -1,3 +1,5 @@
+import { NoSourceError } from '@/engine/api/errors';
+import { i18n } from '@/i18n';
 export class DownloadStallError extends Error {
     readonly code = 'DOWNLOAD_STALLED';
     readonly idleMs: number;
@@ -44,13 +46,12 @@ export const abortError = (): DOMException => new DOMException('Download cancell
 const UNAVAILABLE = /Could not resolve audio stream|unavailable|NO_SOURCE/i;
 
 export const describeDownloadError = (error: unknown): string => {
-    if (isInterruptedDownload(error)) return 'Download stalled on every available source. Try again later.';
-    if (error instanceof FfmpegError) return `Conversion failed: ${error.message}`;
+    if (isInterruptedDownload(error)) return i18n.t('engine.downloads.errors.stalled');
+    if (error instanceof FfmpegError) return i18n.t('engine.downloads.errors.conversion', { message: error.message });
     const message = error instanceof Error ? error.message : String(error ?? '');
-    if (/status 404/.test(message)) return 'This track was not found on the provider';
-    if (/status 422/.test(message)) return 'This track cannot be downloaded';
-    if (/(?:status|failed:) 429|Too Many Requests/i.test(message))
-        return 'Too Many Requests. Please wait a moment and try again.';
-    if (UNAVAILABLE.test(message)) return 'No audio stream is available for this track';
-    return 'Download failed. Please try again.';
+    if (/status 404/.test(message)) return i18n.t('engine.downloads.errors.notFound');
+    if (/status 422/.test(message)) return i18n.t('engine.downloads.errors.forbidden');
+    if (/(?:status|failed:) 429|Too Many Requests/i.test(message)) return i18n.t('engine.downloads.errors.rateLimited');
+    if (UNAVAILABLE.test(message) || error instanceof NoSourceError) return i18n.t('engine.downloads.errors.noStream');
+    return i18n.t('engine.downloads.errors.generic');
 };

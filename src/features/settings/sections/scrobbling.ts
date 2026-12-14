@@ -2,22 +2,23 @@ import { LastfmConnect, LibrefmConnect, SonosphereConnect } from '../panels/Conn
 import { LastfmCredentials } from '../panels/LastfmCredentials';
 import { LastfmPasswordLogin } from '../panels/LastfmPasswordLogin';
 import { wholePercent } from '../format';
+import { literal } from '../label';
 import type { SettingsTab } from '../types';
 
-const connectKeywords = 'connect disconnect love like scrobble account';
+const connectKeywords = 'settings.scrobbling.connect.keywords';
 
 export const scrobblingTab: SettingsTab = {
     id: 'scrobbling',
-    label: 'Scrobbling',
+    label: 'settings.tabs.scrobbling',
     groups: [
         {
-            title: 'Scrobbling',
+            title: 'settings.scrobbling.groups.scrobbling',
             items: [
                 {
                     kind: 'slider',
                     setting: 'lastfmScrobblePercentage',
-                    label: 'Scrobble Threshold',
-                    description: 'How much of a track to play before it counts',
+                    label: 'settings.scrobbling.lastfmScrobblePercentage.label',
+                    description: 'settings.scrobbling.lastfmScrobblePercentage.description',
                     min: 1,
                     max: 100,
                     step: 1,
@@ -26,83 +27,92 @@ export const scrobblingTab: SettingsTab = {
             ],
         },
         {
-            title: 'Sonosphere',
-            items: [{ kind: 'custom', label: 'Sonosphere', keywords: connectKeywords, Component: SonosphereConnect }],
-        },
-        {
-            title: 'Last.fm',
+            title: literal('Sonosphere'),
             items: [
-                { kind: 'custom', label: 'Last.fm', keywords: connectKeywords, Component: LastfmConnect },
-                { kind: 'custom', label: 'Last.fm password sign in', Component: LastfmPasswordLogin },
                 {
                     kind: 'custom',
-                    label: 'Custom API Credentials',
-                    description: 'Use your own Last.fm API key and secret',
+                    label: literal('Sonosphere'),
+                    keywords: connectKeywords,
+                    Component: SonosphereConnect,
+                },
+            ],
+        },
+        {
+            title: literal('Last.fm'),
+            items: [
+                { kind: 'custom', label: literal('Last.fm'), keywords: connectKeywords, Component: LastfmConnect },
+                { kind: 'custom', label: 'settings.scrobbling.lastfmPassword.label', Component: LastfmPasswordLogin },
+                {
+                    kind: 'custom',
+                    label: 'settings.scrobbling.lastfmCredentials.label',
+                    description: 'settings.scrobbling.lastfmCredentials.description',
                     Component: LastfmCredentials,
                 },
             ],
         },
         {
-            title: 'Libre.fm',
-            items: [{ kind: 'custom', label: 'Libre.fm', keywords: connectKeywords, Component: LibrefmConnect }],
+            title: literal('Libre.fm'),
+            items: [
+                { kind: 'custom', label: literal('Libre.fm'), keywords: connectKeywords, Component: LibrefmConnect },
+            ],
         },
         {
-            title: 'ListenBrainz',
+            title: literal('ListenBrainz'),
             items: [
                 {
                     kind: 'toggle',
                     setting: 'listenbrainz',
-                    label: 'ListenBrainz',
-                    description: 'Submit listens to ListenBrainz',
+                    label: literal('ListenBrainz'),
+                    description: 'settings.scrobbling.listenbrainz.description',
                 },
                 {
                     kind: 'text',
                     setting: 'listenbrainzToken',
-                    label: 'User Token',
-                    description: 'Found in your ListenBrainz profile settings',
-                    placeholder: 'Token',
+                    label: 'settings.scrobbling.listenbrainzToken.label',
+                    description: 'settings.scrobbling.listenbrainzToken.description',
+                    placeholder: 'settings.scrobbling.listenbrainzToken.placeholder',
                     secret: true,
                     showWhen: [{ setting: 'listenbrainz', equals: true }],
                 },
                 {
                     kind: 'text',
                     setting: 'listenbrainzCustomUrl',
-                    label: 'Custom API URL',
-                    description: 'For self-hosted instances; leave empty for listenbrainz.org',
-                    placeholder: 'https://api.listenbrainz.org',
+                    label: 'settings.scrobbling.listenbrainzCustomUrl.label',
+                    description: 'settings.scrobbling.listenbrainzCustomUrl.description',
+                    placeholder: literal('https://api.listenbrainz.org'),
                     showWhen: [{ setting: 'listenbrainz', equals: true }],
                 },
                 {
                     kind: 'toggle',
                     setting: 'listenbrainzLoveOnLike',
-                    label: 'Love on Like',
-                    description: 'Love tracks on ListenBrainz when you like them here',
+                    label: 'settings.scrobbling.listenbrainzLoveOnLike.label',
+                    description: 'settings.scrobbling.listenbrainzLoveOnLike.description',
                     showWhen: [{ setting: 'listenbrainz', equals: true }],
                 },
             ],
         },
         {
-            title: 'Maloja',
+            title: literal('Maloja'),
             items: [
                 {
                     kind: 'toggle',
                     setting: 'maloja',
-                    label: 'Maloja',
-                    description: 'Submit scrobbles to a self-hosted Maloja server',
+                    label: literal('Maloja'),
+                    description: 'settings.scrobbling.maloja.description',
                 },
                 {
                     kind: 'text',
                     setting: 'malojaToken',
-                    label: 'API Key',
-                    placeholder: 'API key',
+                    label: 'settings.scrobbling.malojaToken.label',
+                    placeholder: 'settings.scrobbling.malojaToken.placeholder',
                     secret: true,
                     showWhen: [{ setting: 'maloja', equals: true }],
                 },
                 {
                     kind: 'text',
                     setting: 'malojaCustomUrl',
-                    label: 'Server URL',
-                    placeholder: 'https://maloja.example.com',
+                    label: 'settings.scrobbling.malojaCustomUrl.label',
+                    placeholder: literal('https://maloja.example.com'),
                     showWhen: [{ setting: 'maloja', equals: true }],
                 },
             ],

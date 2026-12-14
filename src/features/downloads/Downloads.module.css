@@ -5,7 +5,7 @@
     flex-shrink: 0;
     width: calc(var(--size-sm) + var(--space-1));
     height: calc(var(--size-sm) + var(--space-1));
-    margin-right: var(--space-2);
+    margin-inline-end: var(--space-2);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
     color: var(--color-fg);
@@ -77,7 +77,7 @@
 .count {
     position: absolute;
     top: calc(var(--space-1) * -1);
-    right: calc(var(--space-1) * -1);
+    inset-inline-end: calc(var(--space-1) * -1);
     display: grid;
     place-items: center;
     min-width: var(--icon-md);
@@ -220,7 +220,7 @@
 
 .badge {
     position: absolute;
-    right: -5px;
+    inset-inline-end: -5px;
     bottom: -5px;
     display: grid;
     place-items: center;
@@ -329,6 +329,11 @@
     transition: transform 300ms var(--ease-out);
 }
 
+[dir='rtl'] .bar::after,
+[dir='rtl'] .trackBar::after {
+    transform-origin: right;
+}
+
 .bar[data-queued]::after {
     width: 30%;
     opacity: 0.5;
@@ -343,6 +348,20 @@
 
     to {
         transform: translateX(340%);
+    }
+}
+
+[dir='rtl'] .bar[data-queued]::after {
+    animation-name: slide-rtl;
+}
+
+@keyframes slide-rtl {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(-340%);
     }
 }
 

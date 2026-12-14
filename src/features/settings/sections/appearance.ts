@@ -1,39 +1,51 @@
-import { VISUALIZER_PRESETS } from '@/engine/visualizers';
+import { VISUALIZER_PRESETS, type VisualizerPresetKey } from '@/engine/visualizers';
+import type { MessageKey } from '@/i18n/keys';
 import { percent, seconds, wholePercent } from '../format';
 import { FontRows } from '../panels/fonts/FontRows';
 import { ThemePicker } from '../panels/ThemePicker';
 import { ButterchurnPresetRow } from '../panels/ButterchurnPresetRow';
 import { VisualizerToggle } from '../panels/VisualizerToggle';
+import { literal } from '../label';
 import type { Condition, SettingsTab } from '../types';
+
+const PRESET_LABELS: Partial<Record<VisualizerPresetKey, MessageKey>> = {
+    lcd: 'settings.appearance.visualizerPreset.options.lcd',
+    particles: 'settings.appearance.visualizerPreset.options.particles',
+};
 
 const visualizerOn: Condition = { setting: 'visualizer', equals: true };
 const butterchurn: Condition[] = [visualizerOn, { setting: 'visualizerPreset', equals: 'butterchurn' }];
 
 export const appearanceTab: SettingsTab = {
     id: 'appearance',
-    label: 'Appearance',
+    label: 'settings.tabs.appearance',
     groups: [
         {
-            title: 'Theme',
-            items: [
-                { kind: 'custom', label: 'Theme', keywords: 'color dark light palette custom', Component: ThemePicker },
-            ],
-        },
-        {
-            title: 'Typography',
+            title: 'settings.appearance.groups.theme',
             items: [
                 {
                     kind: 'custom',
-                    label: 'Font',
-                    description: 'Choose from presets, Google Fonts, URLs, or upload your own',
-                    keywords: 'typeface family google upload',
+                    label: 'settings.appearance.theme.label',
+                    keywords: 'settings.appearance.theme.keywords',
+                    Component: ThemePicker,
+                },
+            ],
+        },
+        {
+            title: 'settings.appearance.groups.typography',
+            items: [
+                {
+                    kind: 'custom',
+                    label: 'settings.appearance.font.label',
+                    description: 'settings.appearance.font.description',
+                    keywords: 'settings.appearance.font.keywords',
                     Component: FontRows,
                 },
                 {
                     kind: 'slider',
                     setting: 'fontSize',
-                    label: 'Font Size',
-                    description: 'Base font size (50–200%)',
+                    label: 'settings.appearance.fontSize.label',
+                    description: 'settings.appearance.fontSize.description',
                     min: 50,
                     max: 200,
                     step: 5,
@@ -43,105 +55,111 @@ export const appearanceTab: SettingsTab = {
             ],
         },
         {
-            title: 'Effects',
+            title: 'settings.appearance.groups.effects',
             items: [
                 {
                     kind: 'toggle',
                     setting: 'dynamicColor',
-                    label: 'Dynamic Colors',
-                    description: 'Match the accent color to the current album art',
+                    label: 'settings.appearance.dynamicColor.label',
+                    description: 'settings.appearance.dynamicColor.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'albumBackground',
-                    label: 'Album Cover Background',
-                    description: 'Use a blurred album cover as the album page background',
+                    label: 'settings.appearance.albumBackground.label',
+                    description: 'settings.appearance.albumBackground.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'waveformSeekbar',
-                    label: 'Waveform Seekbar',
-                    description: 'Show the track waveform in the progress bar (experimental)',
+                    label: 'settings.appearance.waveformSeekbar.label',
+                    description: 'settings.appearance.waveformSeekbar.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'disableBlur',
-                    label: 'Disable Blur Effects',
-                    description: 'Turn off blur effects throughout the app',
+                    label: 'settings.appearance.disableBlur.label',
+                    description: 'settings.appearance.disableBlur.description',
                 },
             ],
         },
         {
-            title: 'Fullscreen Player',
+            title: 'settings.appearance.groups.fullscreenPlayer',
             items: [
                 {
                     kind: 'select',
                     setting: 'fullscreenCoverClickAction',
-                    label: 'Cover Click Action',
-                    description: 'What happens when you click the cover in fullscreen',
+                    label: 'settings.appearance.fullscreenCoverClickAction.label',
+                    description: 'settings.appearance.fullscreenCoverClickAction.description',
                     options: [
-                        { value: 'exit', label: 'Exit fullscreen' },
-                        { value: 'hide-ui', label: 'Hide UI' },
-                        { value: 'pause-resume', label: 'Pause/resume' },
-                        { value: 'next', label: 'Next track' },
-                        { value: 'previous', label: 'Previous track' },
-                        { value: 'nothing', label: 'Do nothing' },
+                        { value: 'exit', label: 'settings.appearance.fullscreenCoverClickAction.options.exit' },
+                        { value: 'hide-ui', label: 'settings.appearance.fullscreenCoverClickAction.options.hideUi' },
+                        {
+                            value: 'pause-resume',
+                            label: 'settings.appearance.fullscreenCoverClickAction.options.pauseResume',
+                        },
+                        { value: 'next', label: 'settings.appearance.fullscreenCoverClickAction.options.next' },
+                        { value: 'previous', label: 'settings.appearance.fullscreenCoverClickAction.options.previous' },
+                        { value: 'nothing', label: 'settings.appearance.fullscreenCoverClickAction.options.nothing' },
                     ],
                 },
                 {
                     kind: 'toggle',
                     setting: 'fullscreenCoverNoRound',
-                    label: 'Square Album Cover',
-                    description: "Don't round the album cover in fullscreen",
+                    label: 'settings.appearance.fullscreenCoverNoRound.label',
+                    description: 'settings.appearance.fullscreenCoverNoRound.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'cdAlbumCover',
-                    label: 'CD Album Cover',
-                    description: 'Spin the album cover like a CD in fullscreen',
+                    label: 'settings.appearance.cdAlbumCover.label',
+                    description: 'settings.appearance.cdAlbumCover.description',
                 },
             ],
         },
         {
-            title: 'Visualizer',
+            title: 'settings.appearance.groups.visualizer',
             items: [
                 {
                     kind: 'custom',
-                    label: 'Fullscreen Visualizer',
-                    description: 'Show the visualizer in fullscreen',
+                    label: 'settings.appearance.visualizer.label',
+                    description: 'settings.appearance.visualizer.description',
                     Component: VisualizerToggle,
                 },
                 {
                     kind: 'select',
                     setting: 'visualizerPreset',
-                    label: 'Visualizer Style',
-                    description: 'Visualization style',
+                    label: 'settings.appearance.visualizerPreset.label',
+                    description: 'settings.appearance.visualizerPreset.description',
                     showWhen: [visualizerOn],
-                    options: VISUALIZER_PRESETS.map((preset) => ({ value: preset.key, label: preset.label })),
+                    options: VISUALIZER_PRESETS.map((preset) => ({
+                        value: preset.key,
+                        label: PRESET_LABELS[preset.key] ?? literal(preset.label),
+                    })),
                 },
                 {
                     kind: 'select',
                     setting: 'visualizerMode',
-                    label: 'Visualizer Mode',
-                    description: 'How the visualizer is drawn in fullscreen',
+                    label: 'settings.appearance.visualizerMode.label',
+                    description: 'settings.appearance.visualizerMode.description',
                     showWhen: [visualizerOn],
                     options: [
-                        { value: 'solid', label: 'Solid Background' },
-                        { value: 'blended', label: 'Blended on Cover Art' },
+                        { value: 'solid', label: 'settings.appearance.visualizerMode.options.solid' },
+                        { value: 'blended', label: 'settings.appearance.visualizerMode.options.blended' },
                     ],
                 },
                 {
                     kind: 'toggle',
                     setting: 'visualizerSmartIntensity',
-                    label: 'Smart Intensity',
-                    description: "Adjust intensity to the song's energy",
+                    label: 'settings.appearance.visualizerSmartIntensity.label',
+                    description: 'settings.appearance.visualizerSmartIntensity.description',
                     showWhen: [visualizerOn],
                 },
                 {
                     kind: 'slider',
                     setting: 'visualizerSensitivity',
-                    label: 'Visualizer Sensitivity',
-                    description: 'Intensity of visualizer effects.',
+                    label: 'settings.appearance.visualizerSensitivity.label',
+                    description: 'settings.appearance.visualizerSensitivity.description',
                     min: 0.1,
                     max: 2,
                     step: 0.1,
@@ -152,8 +170,8 @@ export const appearanceTab: SettingsTab = {
                 {
                     kind: 'slider',
                     setting: 'visualizerDimAmount',
-                    label: 'Visualizer Brightness',
-                    description: 'Lower this if the visualizer is too bright',
+                    label: 'settings.appearance.visualizerDimAmount.label',
+                    description: 'settings.appearance.visualizerDimAmount.description',
                     min: 0.1,
                     max: 1,
                     step: 0.05,
@@ -163,22 +181,22 @@ export const appearanceTab: SettingsTab = {
                 {
                     kind: 'toggle',
                     setting: 'butterchurnCycle',
-                    label: 'Cycle Presets',
-                    description: 'Change presets automatically',
+                    label: 'settings.appearance.butterchurnCycle.label',
+                    description: 'settings.appearance.butterchurnCycle.description',
                     showWhen: butterchurn,
                 },
                 {
                     kind: 'custom',
-                    label: 'Butterchurn Preset',
-                    description: 'Select a specific preset',
+                    label: 'settings.appearance.butterchurnPreset.label',
+                    description: 'settings.appearance.butterchurnPreset.description',
                     showWhen: butterchurn,
                     Component: ButterchurnPresetRow,
                 },
                 {
                     kind: 'slider',
                     setting: 'butterchurnCycleDuration',
-                    label: 'Cycle Duration',
-                    description: 'Seconds between preset changes',
+                    label: 'settings.appearance.butterchurnCycleDuration.label',
+                    description: 'settings.appearance.butterchurnCycleDuration.description',
                     min: 5,
                     max: 300,
                     step: 5,
@@ -188,8 +206,8 @@ export const appearanceTab: SettingsTab = {
                 {
                     kind: 'toggle',
                     setting: 'butterchurnRandomize',
-                    label: 'Randomize Presets',
-                    description: 'Pick the next preset at random',
+                    label: 'settings.appearance.butterchurnRandomize.label',
+                    description: 'settings.appearance.butterchurnRandomize.description',
                     showWhen: [...butterchurn, { setting: 'butterchurnCycle', equals: true }],
                 },
             ],

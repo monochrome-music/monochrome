@@ -9,9 +9,23 @@ import {
     runSpeakerAutoEq,
     type SpeakerChannelId,
 } from '@/engine/audio/speaker-eq';
+import { i18n } from '@/i18n';
+import { formatNumber } from '@/i18n/format';
+import type { MessageKey } from '@/i18n/keys';
 import { toast } from '@/ui';
 import { downloadFile, pickFile, pickTextFile, today } from '../files';
 import { applySpeakerChannel, useSpeakerEq } from './speakerStore';
+
+export const CHANNEL_LABELS: Record<SpeakerChannelId, MessageKey> = {
+    FL: 'settings.eq.speaker.channels.fl',
+    FR: 'settings.eq.speaker.channels.fr',
+    C: 'settings.eq.speaker.channels.c',
+    LFE: 'settings.eq.speaker.channels.lfe',
+    SL: 'settings.eq.speaker.channels.sl',
+    SR: 'settings.eq.speaker.channels.sr',
+    SBL: 'settings.eq.speaker.channels.sbl',
+    SBR: 'settings.eq.speaker.channels.sbr',
+};
 
 const CUSTOM_TARGET_ID = 'custom_speaker_target';
 const STATUS_CLEAR_MS = 2000;
@@ -27,19 +41,37 @@ export const findTarget = (targets: readonly TargetCurve[], id: string): TargetC
     id === CUSTOM_TARGET_ID ? (useSpeakerEq.getState().customTarget ?? undefined) : targets.find((t) => t.id === id);
 
 const measureError = (error: unknown) =>
-    error instanceof DOMException && error.name === 'NotAllowedError' ? 'Mic denied' : 'Measure failed';
+    error instanceof DOMException && error.name === 'NotAllowedError'
+        ? i18n.t('settings.eq.speaker.micDenied')
+        : i18n.t('settings.eq.speaker.measureFailed');
+
+export const pointCount = (count: number): string => i18n.t('settings.eq.speaker.points', { count });
 
 export const measureChannels = async (
     ids: readonly SpeakerChannelId[],
     onStatus: (status: string | null) => void
 ): Promise<void> => {
-    onStatus('Requesting mic...');
+    onStatus(i18n.t('settings.eq.speaker.requestingMic'));
     const all = ids.length > 1;
     try {
-        const points = await measureRoom((pct) => onStatus(`Measuring${all ? ' all' : ''}... ${pct}%`));
+        const points = await measureRoom((pct) => {
+            const percent = formatNumber(pct / 100, { style: 'percent', maximumFractionDigits: 0 });
+            onStatus(
+                all
+                    ? i18n.t('settings.eq.speaker.measuringAll', { percent })
+                    : i18n.t('settings.eq.speaker.measuring', { percent })
+            );
+        });
         const { patchChannel } = useSpeakerEq.getState();
         ids.forEach((id) => patchChannel(id, { measurement: points }));
-        onStatus(all ? `${points.length} pts → ${ids.length} channels` : `${points.length} pts (measured)`);
+        onStatus(
+            all
+                ? i18n.t('settings.eq.speaker.measuredAll', {
+                      points: pointCount(points.length),
+                      channels: i18n.t('settings.eq.speaker.channelCount', { count: ids.length }),
+                  })
+                : i18n.t('settings.eq.speaker.measured', { points: pointCount(points.length) })
+        );
     } catch (error) {
         onStatus(measureError(error));
     }
@@ -49,7 +81,7 @@ export const importMeasurement = async (id: SpeakerChannelId): Promise<void> => 
     const text = await pickTextFile('.txt,.csv');
     if (text === null) return;
     const data = parseRawData(text);
-    if (!data.length) return void toast.error('Could not read that measurement');
+    if (!data.length) return void toast.error(i18n.t('settings.eq.speaker.measurementInvalid'));
     useSpeakerEq.getState().patchChannel(id, { measurement: data });
 };
 
@@ -57,7 +89,7 @@ export const importTarget = async (): Promise<void> => {
     const file = await pickFile('.txt,.csv');
     if (!file) return;
     const data = parseRawData(await file.text().catch(() => ''));
-    if (!data.length) return void toast.error('Could not read that target');
+    if (!data.length) return void toast.error(i18n.t('settings.eq.speaker.targetInvalid'));
     const state = useSpeakerEq.getState();
     state.setCustomTarget({ id: CUSTOM_TARGET_ID, label: file.name.replace(/\.(txt|csv)$/i, ''), data });
     state.patchChannel(state.active, { targetId: CUSTOM_TARGET_ID });
@@ -82,7 +114,7 @@ export const autoEqActive = (targets: readonly TargetCurve[]): void => {
     const { active } = useSpeakerEq.getState();
     if (!optimize(targets, active)) return;
     applySpeakerChannel(useSpeakerEq.getState().channels[active]);
-    flash(`${active} optimized`);
+    flash(i18n.t('settings.eq.speaker.optimized', { channel: i18n.t(CHANNEL_LABELS[active]) }));
 };
 
 export const autoEqAll = (targets: readonly TargetCurve[]): void => {
@@ -91,7 +123,7 @@ export const autoEqAll = (targets: readonly TargetCurve[]): void => {
     if (!done.length) return;
     const state = useSpeakerEq.getState();
     applySpeakerChannel(state.channels[state.active]);
-    flash(`${done.length} channels optimized`);
+    flash(i18n.t('settings.eq.speaker.optimizedCount', { count: done.length }));
 };
 
 export const exportSpeakerJson = (): void => {
@@ -107,8 +139,9 @@ export const importSpeakerJson = async (): Promise<void> => {
         const state = useSpeakerEq.getState();
         const result = importSpeakerEq(text, state.channels);
         state.loadChannels(result.config, result.channels);
-        flash(`Loaded: ${result.loaded} channels`);
+        flash(i18n.t('settings.eq.speaker.loaded', { count: result.loaded }));
     } catch (error) {
-        flash(`Error: ${error instanceof Error ? error.message : 'Invalid JSON format'}`);
+        const message = error instanceof Error ? error.message : i18n.t('settings.eq.speaker.invalidJson');
+        flash(i18n.t('settings.eq.speaker.error', { message }));
     }
 };

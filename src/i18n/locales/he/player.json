@@ -1,0 +1,138 @@
+{
+    "bar": {
+        "label": "נגן"
+    },
+    "nowPlaying": {
+        "label": "מתנגן עכשיו",
+        "close": "סגירת ״מתנגן עכשיו״",
+        "upNext": "הבא בתור",
+        "showLyrics": "הצגת המילים",
+        "hideLyrics": "הסתרת המילים",
+        "showUi": "הצגת הממשק",
+        "hideUi": "הסתרת הממשק",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "סגירת ״מתנגן עכשיו״",
+        "hideUi": "הצגה/הסתרה של הממשק",
+        "pauseResume": "ניגון או השהיה",
+        "next": "השיר הבא",
+        "previous": "השיר הקודם",
+        "toggleLyrics": "הצגה/הסתרה של המילים",
+        "openNowPlaying": "פתיחת ״מתנגן עכשיו״"
+    },
+    "partyButton": {
+        "defaultName": "מסיבת האזנה",
+        "summary_one": "{{name}} (מאזין אחד)",
+        "summary_two": "{{name}} (שני מאזינים)",
+        "summary_other": "{{name}} ({{count}} מאזינים)",
+        "open": "פתיחת מסיבת ההאזנה: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "הסתרת התור",
+        "hideLyrics": "הסתרת המילים",
+        "noLyrics": "אין מילים"
+    },
+    "download": {
+        "file": "הורדת קובץ"
+    },
+    "radio": {
+        "loading": "מחפשים לך עוד שירים…"
+    },
+    "seek": "מיקום בשיר",
+    "sleep": {
+        "title": "טיימר שינה",
+        "titleActive": "טיימר שינה (פועל)",
+        "endOfTrack": "בסוף השיר",
+        "extend": "+{{duration}}",
+        "off": "כיבוי",
+        "customMinutes": "מספר דקות מותאם",
+        "customPlaceholder": "דקות",
+        "start": "הפעלה",
+        "stopAfterTrack": "הניגון ייעצר אחרי השיר הזה",
+        "set_one": "טיימר השינה הוגדר לדקה אחת",
+        "set_two": "טיימר השינה הוגדר לשתי דקות",
+        "set_other": "טיימר השינה הוגדר ל־{{count}} דקות",
+        "turnedOff": "טיימר השינה כובה"
+    },
+    "transport": {
+        "enableShuffle": "הפעלת ערבוב",
+        "disableShuffle": "כיבוי ערבוב",
+        "repeatOff": "חזרה כבויה",
+        "repeatAll": "חזרה על הכול",
+        "repeatOne": "חזרה על השיר"
+    },
+    "volume": {
+        "label": "עוצמת שמע",
+        "mute": "השתקה",
+        "unmute": "ביטול השתקה"
+    },
+    "notices": {
+        "report": "דיווח על הבעיה"
+    },
+    "queue": {
+        "clearConfirm": "לנקות את התור?",
+        "clearConfirmLabel": "ניקוי",
+        "startRadio": "הפעלת רדיו אינסופי",
+        "stopRadio": "עצירת רדיו אינסופי",
+        "titleWithCount": "תור · {{total}}",
+        "download": "הורדת התור",
+        "likeAll": "הוספת הכול לאהובים",
+        "addToPlaylist": "הוספת התור לפלייליסט",
+        "clear": "ניקוי התור",
+        "empty": "התור ריק.",
+        "blocked": "חסום: {{reason}}",
+        "reorder": "שינוי המיקום של {{title}}. אפשר להזיז עם Alt ומקשי החיצים",
+        "remove": "הסרת {{title}} מהתור"
+    },
+    "lyrics": {
+        "options": "אפשרויות מילים",
+        "syncOffset": "היסט סנכרון: {{offset}}",
+        "earlier": "הקדמה ב־{{step}}",
+        "later": "איחור ב־{{step}}",
+        "resetOffset": "איפוס ההיסט",
+        "romajiMode": "החלפת יפנית ברומאג׳י",
+        "downloadLrc": "הורדת LRC",
+        "downloadTtml": "הורדת TTML",
+        "downloadText": "הורדת טקסט",
+        "romanization": "תעתיק לטיני",
+        "translate": "תרגום לאנגלית",
+        "nothingPlaying": "שום דבר לא מתנגן",
+        "nothingPlayingHint": "אפשר לנגן שיר כדי לראות את המילים שלו."
+    },
+    "visualizer": {
+        "label": "ויזואלייזר",
+        "show": "הצגת הוויזואלייזר",
+        "preset": "סגנון",
+        "autoCycle": "החלפת סגנונות אוטומטית",
+        "autoCycleOn": "החלפת סגנונות אוטומטית מופעלת",
+        "autoCycleOff": "החלפת סגנונות אוטומטית כבויה",
+        "warning": {
+            "title": "אזהרת רגישות לאור",
+            "description": "הוויזואלייזר כולל אורות מהבהבים ודפוסים שזזים במהירות, שעלולים לעורר התקפים אצל אנשים עם אפילפסיה רגישה לאור. מומלץ לצפות בזהירות.",
+            "confirm": "הבנתי, לא להציג שוב"
+        },
+        "presets": {
+            "lcd": "פיקסלי LCD",
+            "particles": "חלקיקים",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "הסגנון הקודם",
+        "nextPreset": "הסגנון הבא"
+    },
+    "connect": {
+        "playingOn": "מתנגן ב־{{device}}",
+        "playingTrackOn": "{{track}} · מתנגן ב־{{device}}",
+        "connect": "חיבור למכשיר",
+        "moved": "הניגון הועבר אל {{device}}",
+        "movedElsewhere": "הניגון הועבר למכשיר אחר",
+        "devices": "מכשירים",
+        "hint": "כדי לנגן שירים שונים בכל מכשיר, יש לכבות את האפשרות בהגדרות ← ניגון.",
+        "thisDevice": "{{name}} (המכשיר הזה)",
+        "playing": "מתנגן",
+        "remoteProgress": "התקדמות מרחוק",
+        "playHere": "ניגון כאן"
+    }
+}

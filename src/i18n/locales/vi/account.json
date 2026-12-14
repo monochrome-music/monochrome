@@ -1,0 +1,181 @@
+{
+    "menu": {
+        "label": "Tài khoản",
+        "labelWithName": "Tài khoản: {{name}}",
+        "signedIn": "Đã đăng nhập",
+        "myProfile": "Hồ sơ của tôi",
+        "connectWith": "Kết nối với",
+        "unavailable": "Không khả dụng",
+        "email": "Email"
+    },
+    "signIn": {
+        "failed": "Đăng nhập thất bại",
+        "description": "Tạo tài khoản để đồng bộ thư viện, danh sách phát và lịch sử giữa các thiết bị.",
+        "continueWith": "Tiếp tục với {{provider}}",
+        "providerUnavailable": "{{provider}} (không khả dụng)",
+        "continueWithEmail": "Tiếp tục với email",
+        "privacy": "Chúng mình chỉ lưu dữ liệu nghe nhạc của bạn và một ID ngẫu nhiên. Khi bạn đăng nhập qua nhà cung cấp, mật khẩu của bạn không bao giờ được chia sẻ với chúng mình."
+    },
+    "details": {
+        "label": "Tài khoản của bạn",
+        "loading": "Đang tải tài khoản",
+        "noProfile": "Chưa có hồ sơ công khai",
+        "syncInfo": "Thư viện của bạn được đồng bộ giữa các thiết bị khi bạn đăng nhập.",
+        "syncError": "Lỗi đồng bộ: {{error}}",
+        "profileFailed": "Không thể tải hồ sơ của bạn.",
+        "viewProfile": "Xem hồ sơ",
+        "dangerZone": "Vùng nguy hiểm",
+        "dangerDescription": "Xóa thư viện, danh sách phát, thư mục và lịch sử đã đồng bộ khỏi đám mây. Dữ liệu trên thiết bị này vẫn được giữ lại.",
+        "deleteCloud": "Xóa dữ liệu đám mây",
+        "deleteConfirm": {
+            "title": "Xóa dữ liệu đám mây?",
+            "description": "Bạn có chắc muốn xóa TOÀN BỘ dữ liệu của mình khỏi đám mây? Không thể hoàn tác thao tác này.",
+            "confirm": "Xóa tất cả"
+        },
+        "deleted": "Đã xóa dữ liệu đám mây",
+        "deleteFailed": "Không thể xóa dữ liệu đám mây"
+    },
+    "email": {
+        "email": "Email",
+        "emailPlaceholder": "ban@example.com",
+        "password": "Mật khẩu",
+        "missingCredentials": "Vui lòng nhập cả email và mật khẩu.",
+        "forgot": "Quên mật khẩu?",
+        "resetEmailMissing": "Vui lòng nhập địa chỉ email để đặt lại mật khẩu.",
+        "resetSent": "Đã gửi email đặt lại mật khẩu tới {{email}}",
+        "resetFailed": "Không thể gửi email đặt lại mật khẩu: {{error}}",
+        "signIn": {
+            "title": "Đăng nhập bằng email",
+            "prompt": "Chưa có tài khoản?",
+            "other": "Tạo tài khoản"
+        },
+        "signUp": {
+            "title": "Tạo tài khoản",
+            "submit": "Tạo tài khoản",
+            "prompt": "Đã có tài khoản?"
+        },
+        "verify": {
+            "title": "Kiểm tra email của bạn",
+            "description": "Chỉ cần xác nhận một lần rằng địa chỉ này là của bạn.",
+            "lead": "Nhập mã 6 chữ số đã gửi tới <strong>{{email}}</strong>.",
+            "code": "Mã",
+            "codeRequired": "Nhập mã 6 chữ số.",
+            "submit": "Xác minh",
+            "resend": "Gửi mã mới",
+            "resendIn_other": "Gửi mã mới ({{count}}s)"
+        }
+    },
+    "resetPassword": {
+        "title": "Đặt lại mật khẩu",
+        "invalidLink": "Liên kết đặt lại mật khẩu không hợp lệ hoặc bị thiếu.",
+        "success": "Đặt lại mật khẩu thành công. Đang mở trang đăng nhập…",
+        "newPassword": "Mật khẩu mới",
+        "confirmPassword": "Xác nhận mật khẩu mới",
+        "submit": "Đặt lại mật khẩu",
+        "tooShort_other": "Mật khẩu phải có ít nhất {{count}} ký tự.",
+        "mismatch": "Mật khẩu không khớp."
+    },
+    "profile": {
+        "noun": "Hồ sơ",
+        "user": "Người dùng",
+        "notFound": "Không có ai dùng tên @{{name}}.",
+        "loading": "Đang tải hồ sơ",
+        "edit": "Sửa hồ sơ",
+        "create": "Tạo hồ sơ",
+        "saved": "Đã lưu hồ sơ",
+        "saveFailed": "Không thể lưu hồ sơ",
+        "song": "Bài hát",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "Không có kết quả",
+        "searchResults": "Kết quả tìm kiếm",
+        "publicPlaylists": "Danh sách phát công khai",
+        "noPublicPlaylists": "Không có danh sách phát công khai",
+        "fields": {
+            "about": "Giới thiệu",
+            "displayName": "Tên hiển thị",
+            "avatarUrl": "URL ảnh đại diện",
+            "bannerUrl": "URL ảnh bìa hồ sơ",
+            "website": "Trang web",
+            "lastfmUsername": "Tên người dùng Last.fm",
+            "showPlaylists": "Hiện danh sách phát của tôi trên hồ sơ",
+            "showLastfm": "Hiện liên kết Last.fm của tôi trên hồ sơ"
+        },
+        "username": {
+            "label": "Tên người dùng",
+            "empty": "Tên người dùng không được để trống",
+            "invalid": "Chỉ dùng chữ cái, số, dấu chấm, dấu gạch ngang hoặc gạch dưới",
+            "taken": "Tên người dùng này đã được sử dụng",
+            "checking": "Đang kiểm tra…",
+            "available": "Có thể dùng tên người dùng này",
+            "checkFailed": "Không thể kiểm tra tên người dùng"
+        },
+        "favorites": {
+            "title": "Album yêu thích mọi thời đại",
+            "limit_other": "Tối đa {{count}} album",
+            "remove": "Xóa {{title}}",
+            "whyPlaceholder": "Vì sao bạn yêu thích album này?",
+            "whyLabel": "Vì sao bạn yêu thích {{title}}",
+            "maxReached": "Đã đạt tối đa",
+            "search": "Tìm album để thêm"
+        },
+        "status": {
+            "listeningTo": "Đang nghe",
+            "listeningToText": "Đang nghe: {{text}}",
+            "hint": "Chọn một bài hát hoặc album để hiện trên hồ sơ",
+            "clear": "Xóa trạng thái",
+            "search": "Tìm bài hát hoặc album"
+        },
+        "lastfm": {
+            "recent": "Scrobble gần đây",
+            "poweredBy": "Dữ liệu từ Last.fm",
+            "topArtists": "Nghệ sĩ hàng đầu",
+            "topAlbums": "Album hàng đầu",
+            "topTracks": "Bài hát hàng đầu",
+            "nowPlaying": "Đang scrobble",
+            "playedAt": "{{date}} {{time}}",
+            "plays_other": "{{formatted}} lượt phát",
+            "lookupFailed": "Tra cứu thất bại",
+            "trackNotFound": "Không tìm thấy bài hát",
+            "artistNotFound": "Không tìm thấy nghệ sĩ trong thư viện",
+            "albumNotFound": "Không tìm thấy album trong thư viện"
+        }
+    },
+    "donate": {
+        "title": "Ủng hộ",
+        "lede": "Monochrome không có quảng cáo hay gói đăng ký. Các khoản ủng hộ dùng để chi trả máy chủ.",
+        "goal": "Mục tiêu quyên góp",
+        "progress": "Tiến độ mục tiêu quyên góp",
+        "raisedOf": "đã quyên góp trên {{goal}}",
+        "count_other": "{{count}} lượt ủng hộ",
+        "none": "Chưa có khoản ủng hộ nào",
+        "thanks": "Cảm ơn <b>{{names}}</b>",
+        "thanksMore_other": "Cảm ơn <b>{{names}}</b> và {{count}} người khác",
+        "history": "Các khoản ủng hộ của bạn",
+        "linkCopied": "Đã sao chép liên kết",
+        "copyFailed": "Không thể sao chép",
+        "otherWays": {
+            "title": "Những cách khác để giúp đỡ",
+            "star": "Gắn sao trên GitHub",
+            "discord": "Tham gia Discord",
+            "share": "Chia sẻ Monochrome"
+        },
+        "methods": {
+            "crypto": "Tiền mã hóa",
+            "card": "Thẻ quà tặng"
+        },
+        "reminder": {
+            "title": "Lời nhắc hằng tháng",
+            "detail": "Mỗi tháng một tin nhắn, hủy đăng ký bất cứ lúc nào.",
+            "method": "Phương thức thanh toán cho lời nhắc",
+            "contact": "Tên người dùng Discord, ID người dùng hoặc email",
+            "contactRequired": "Nhập tên người dùng Discord, ID người dùng hoặc email của bạn.",
+            "set": "Đặt lời nhắc",
+            "setting": "Đang đặt lời nhắc…"
+        },
+        "banner": {
+            "title": "Ủng hộ Monochrome",
+            "text": "Bạn thích nghe nhạc ở đây? Monochrome miễn phí, không quảng cáo và hoạt động hoàn toàn nhờ các khoản ủng hộ.",
+            "later": "Để sau"
+        }
+    }
+}

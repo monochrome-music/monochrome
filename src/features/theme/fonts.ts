@@ -1,19 +1,20 @@
 import type { FontConfig, UploadedFont } from '@/engine/storage/settings-schema';
+import type { MessageKey } from '@/i18n/keys';
 
 export type FontSource = FontConfig['type'];
 
-export const FONT_SOURCES: { value: FontSource; label: string }[] = [
-    { value: 'preset', label: 'Preset' },
-    { value: 'google', label: 'Google Fonts' },
-    { value: 'url', label: 'URL' },
-    { value: 'uploaded', label: 'Upload' },
+export const FONT_SOURCES: { value: FontSource; label: MessageKey }[] = [
+    { value: 'preset', label: 'settings.appearance.font.sources.preset' },
+    { value: 'google', label: 'settings.appearance.font.sources.google' },
+    { value: 'url', label: 'settings.appearance.font.sources.url' },
+    { value: 'uploaded', label: 'settings.appearance.font.sources.upload' },
 ];
 
 const SYSTEM_STACK =
     "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue'";
 
-export const FONT_PRESETS = [
-    { value: 'Inter', label: 'Inter (Default)' },
+export const FONT_PRESETS: { value: string; label: string; labelKey?: MessageKey }[] = [
+    { value: 'Inter', label: 'Inter', labelKey: 'settings.appearance.font.presets.interDefault' },
     { value: 'Apple Music', label: 'Apple Music' },
     { value: 'IBM Plex Mono', label: 'IBM Plex Mono' },
     { value: 'Roboto', label: 'Roboto' },
@@ -21,8 +22,8 @@ export const FONT_PRESETS = [
     { value: 'Lato', label: 'Lato' },
     { value: 'Montserrat', label: 'Montserrat' },
     { value: 'Poppins', label: 'Poppins' },
-    { value: SYSTEM_STACK, label: 'System UI' },
-    { value: 'monospace', label: 'Monospace' },
+    { value: SYSTEM_STACK, label: 'System UI', labelKey: 'settings.appearance.font.presets.systemUi' },
+    { value: 'monospace', label: 'Monospace', labelKey: 'settings.appearance.font.presets.monospace' },
 ];
 
 const FORMATS: Record<string, string> = { woff2: 'woff2', woff: 'woff', ttf: 'truetype', otf: 'opentype' };

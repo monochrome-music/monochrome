@@ -1,0 +1,134 @@
+{
+    "bar": {
+        "label": "Trình phát"
+    },
+    "nowPlaying": {
+        "label": "Đang phát",
+        "close": "Đóng màn hình Đang phát",
+        "upNext": "Tiếp theo",
+        "showLyrics": "Hiện lời bài hát",
+        "hideLyrics": "Ẩn lời bài hát",
+        "showUi": "Hiện giao diện",
+        "hideUi": "Ẩn giao diện",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Đóng màn hình Đang phát",
+        "hideUi": "Ẩn/hiện giao diện",
+        "pauseResume": "Phát hoặc tạm dừng",
+        "next": "Bài tiếp theo",
+        "previous": "Bài trước",
+        "toggleLyrics": "Ẩn/hiện lời bài hát",
+        "openNowPlaying": "Mở màn hình Đang phát"
+    },
+    "partyButton": {
+        "defaultName": "Phòng nghe chung",
+        "summary_other": "{{name}} ({{count}} người nghe)",
+        "open": "Mở phòng nghe chung: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Ẩn danh sách chờ",
+        "hideLyrics": "Ẩn lời bài hát",
+        "noLyrics": "Không có lời bài hát"
+    },
+    "download": {
+        "file": "Tải xuống tệp"
+    },
+    "radio": {
+        "loading": "Đang tìm thêm bài hát cho bạn…"
+    },
+    "seek": "Tua",
+    "sleep": {
+        "title": "Hẹn giờ tắt",
+        "titleActive": "Hẹn giờ tắt (đang bật)",
+        "endOfTrack": "Khi hết bài",
+        "extend": "+{{duration}}",
+        "off": "Tắt",
+        "customMinutes": "Số phút tùy chỉnh",
+        "customPlaceholder": "Số phút",
+        "start": "Bắt đầu",
+        "stopAfterTrack": "Nhạc sẽ dừng sau bài này",
+        "set_other": "Đã hẹn giờ tắt sau {{count}} phút",
+        "turnedOff": "Đã tắt hẹn giờ tắt"
+    },
+    "transport": {
+        "enableShuffle": "Bật trộn bài",
+        "disableShuffle": "Tắt trộn bài",
+        "repeatOff": "Tắt lặp lại",
+        "repeatAll": "Lặp lại tất cả",
+        "repeatOne": "Lặp lại một bài"
+    },
+    "volume": {
+        "label": "Âm lượng",
+        "mute": "Tắt tiếng",
+        "unmute": "Bật tiếng"
+    },
+    "notices": {
+        "report": "Báo cáo sự cố này"
+    },
+    "queue": {
+        "clearConfirm": "Xóa danh sách chờ?",
+        "clearConfirmLabel": "Xóa",
+        "startRadio": "Bật Radio vô tận",
+        "stopRadio": "Tắt Radio vô tận",
+        "titleWithCount": "Danh sách chờ · {{total}}",
+        "download": "Tải xuống danh sách chờ",
+        "likeAll": "Thích tất cả",
+        "addToPlaylist": "Thêm danh sách chờ vào danh sách phát",
+        "clear": "Xóa danh sách chờ",
+        "empty": "Danh sách chờ trống.",
+        "blocked": "Đã chặn: {{reason}}",
+        "reorder": "Sắp xếp lại {{title}}. Dùng Alt + phím mũi tên để di chuyển",
+        "remove": "Xóa {{title}} khỏi danh sách chờ"
+    },
+    "lyrics": {
+        "options": "Tùy chọn lời bài hát",
+        "syncOffset": "Độ lệch đồng bộ: {{offset}}",
+        "earlier": "Sớm hơn {{step}}",
+        "later": "Muộn hơn {{step}}",
+        "resetOffset": "Đặt lại độ lệch",
+        "romajiMode": "Thay tiếng Nhật bằng romaji",
+        "downloadLrc": "Tải xuống LRC",
+        "downloadTtml": "Tải xuống TTML",
+        "downloadText": "Tải xuống văn bản",
+        "romanization": "Phiên âm Latinh",
+        "translate": "Dịch sang tiếng Anh",
+        "nothingPlaying": "Không có gì đang phát",
+        "nothingPlayingHint": "Hãy phát một bài hát để xem lời."
+    },
+    "visualizer": {
+        "label": "Hiệu ứng hình ảnh",
+        "show": "Hiện hiệu ứng hình ảnh",
+        "preset": "Cài đặt sẵn",
+        "autoCycle": "Tự động đổi cài đặt sẵn",
+        "autoCycleOn": "Đã bật tự động đổi cài đặt sẵn",
+        "autoCycleOff": "Đã tắt tự động đổi cài đặt sẵn",
+        "warning": {
+            "title": "Cảnh báo nhạy cảm với ánh sáng",
+            "description": "Hiệu ứng hình ảnh có ánh sáng nhấp nháy và họa tiết chuyển động nhanh, có thể gây co giật ở người mắc chứng động kinh nhạy cảm với ánh sáng. Hãy cân nhắc trước khi xem.",
+            "confirm": "Tiếp tục & không hiện lại"
+        },
+        "presets": {
+            "lcd": "Điểm ảnh LCD",
+            "particles": "Hạt",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Cài đặt sẵn trước",
+        "nextPreset": "Cài đặt sẵn tiếp theo"
+    },
+    "connect": {
+        "playingOn": "Đang phát trên {{device}}",
+        "playingTrackOn": "{{track}} · Đang phát trên {{device}}",
+        "connect": "Kết nối thiết bị",
+        "moved": "Đã chuyển phát nhạc sang {{device}}",
+        "movedElsewhere": "Đã chuyển phát nhạc sang thiết bị khác",
+        "devices": "Thiết bị",
+        "hint": "Tắt trong Cài đặt → Phát nhạc để phát các bài khác nhau trên mỗi thiết bị.",
+        "thisDevice": "{{name}} (thiết bị này)",
+        "playing": "Đang phát",
+        "remoteProgress": "Tiến trình từ xa",
+        "playHere": "Phát tại đây"
+    }
+}

@@ -1,0 +1,175 @@
+{
+    "format": {
+        "minutes": "{{minutes}}分",
+        "hoursMinutes": "{{hours}}時間{{minutes}}分",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "不明なタイトル",
+        "artist": "不明なアーティスト",
+        "album": "不明なアルバム"
+    },
+    "errors": {
+        "contentBlocked": "このコンテンツは利用できません。",
+        "trackUnavailable": "この曲は利用できません"
+    },
+    "playback": {
+        "unavailable": "「{{title}}」は現在どのソースからも利用できません。",
+        "unavailableUntitled": "この曲は現在どのソースからも利用できません。",
+        "turnstile": "再生前の確認"
+    },
+    "party": {
+        "playbackNotReady": "リスニングパーティーの再生準備ができていません。",
+        "guest": "ゲスト",
+        "member": "メンバー",
+        "defaultName": "{{owner}}のパーティー",
+        "defaultNameAnonymous": "リスニングパーティー",
+        "errors": {
+            "timeout": "リスニングパーティーのリクエストがタイムアウトしました。",
+            "notOpen": "リスニングパーティーに接続されていません。",
+            "connect": "リスニングパーティーのサーバーに接続できませんでした。",
+            "closed": "リスニングパーティーの接続が切断されました。",
+            "failed": "リスニングパーティーのリクエストに失敗しました。",
+            "unexpected": "パーティーから予期しない応答がありました。"
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "ポップアップがブロックされました。ポップアップを許可してください。"
+    },
+    "donations": {
+        "reminderDiscord": "リマインダーを設定しました。{{name}}にDMを送信しました。DM内の配信停止ボタンからいつでも停止できます。",
+        "reminderEmail": "{{name}}宛てにリマインダーを設定しました。すべてのメールに配信停止リンクが含まれています。",
+        "error": "問題が発生しました。もう一度お試しください。",
+        "status": {
+            "received": "寄付を受け取りました",
+            "receivedAmount": "{{amount}}を受け取りました",
+            "thanks": "Monochromeを支援していただきありがとうございます。",
+            "expired": "支払いの期限が切れました",
+            "expiredDetail": "期限までに入金が確認できませんでした。",
+            "failed": "支払いに失敗しました",
+            "refunded": "支払いが返金されました",
+            "retry": "もう一度お試しいただくには、新しく寄付を開始してください。",
+            "detected": "支払いを検出しました",
+            "detectedAmount": "{{amount}}を検出しました",
+            "confirming": "ネットワークの承認を待っています。このページを閉じて、後でいつでも確認できます。",
+            "waiting": "お支払いを待っています",
+            "waitingDetail": "ネットワーク上で支払いが確認されると、このページは自動的に更新されます。"
+        },
+        "label": {
+            "received": "受領済み",
+            "failed": "失敗",
+            "refunded": "返金済み",
+            "expired": "期限切れ",
+            "confirming": "承認中",
+            "waiting": "待機中"
+        },
+        "goal": {
+            "target": "が集まりました（目標：{{goal}}）",
+            "targetWithCount_other": "が集まりました（目標：{{goal}}） · 寄付{{count}}件"
+        }
+    },
+    "account": {
+        "defaultName": "ユーザー",
+        "validation": {
+            "credentials": "メールアドレスとパスワードの両方を入力してください。",
+            "resetEmail": "パスワードをリセットするには、メールアドレスを入力してください。",
+            "passwordLength_other": "パスワードは{{count}}文字以上にしてください。",
+            "passwordMismatch": "パスワードが一致しません。"
+        },
+        "errors": {
+            "verification": "確認に失敗しました",
+            "resetEmail": "リセット用メールを送信できませんでした",
+            "resetPassword": "パスワードをリセットできませんでした",
+            "server": "認証サーバーエラー：{{status}}"
+        }
+    },
+    "probe": {
+        "source": "ソース",
+        "auto": "自動",
+        "format": "フォーマット",
+        "bitDepth": "ビット深度",
+        "sampleRate": "サンプルレート",
+        "bitrate": "ビットレート",
+        "channels": "チャンネル",
+        "lossless": "{{format}}（ロスレス）",
+        "lossy": "{{format}}（非可逆）",
+        "bits": "{{value}}ビット",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "モノラル",
+        "stereo": "ステレオ",
+        "channelCount_other": "{{count}}ch"
+    },
+    "speakers": {
+        "frontLeft": "前方L",
+        "frontRight": "前方R",
+        "center": "センター",
+        "sub": "サブ",
+        "surroundLeft": "サラウンドL",
+        "surroundRight": "サラウンドR",
+        "backLeft": "後方L",
+        "backRight": "後方R"
+    },
+    "releases": {
+        "downloadApk": "APKをダウンロード",
+        "downloadIpa": "IPAをダウンロード",
+        "installer": "インストーラー（.exe）",
+        "appleSilicon": "Appleシリコン（.dmg）"
+    },
+    "visualizers": {
+        "lcd": "LCDピクセル",
+        "particles": "パーティクル"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "利用可能なすべてのソースでダウンロードが停止しました。しばらくしてからもう一度お試しください。",
+            "conversion": "変換に失敗しました：{{message}}",
+            "notFound": "この曲はプロバイダー上に見つかりませんでした",
+            "forbidden": "この曲はダウンロードできません",
+            "rateLimited": "リクエストが多すぎます。しばらく待ってからもう一度お試しください。",
+            "noStream": "この曲に利用できる音声ストリームがありません",
+            "generic": "ダウンロードに失敗しました。もう一度お試しください。"
+        },
+        "phase": {
+            "resolving": "準備中",
+            "downloading": "ダウンロード中",
+            "converting": "変換中",
+            "tagging": "メタデータを追加中"
+        },
+        "progress": {
+            "queued": "待機中",
+            "cancelled": "キャンセル済み",
+            "starting": "開始中",
+            "done": "完了",
+            "tracks_other": "{{current}}/{{count}}曲",
+            "releases_other": "{{current}}/{{count}}作品"
+        },
+        "failedMore_other": "{{titles}}、他{{count}}件"
+    },
+    "import": {
+        "unknownItem": "不明な項目",
+        "unknownTrack": "不明な曲",
+        "importingTrack": "曲をインポート中…",
+        "importingAlbum": "アルバムをインポート中…",
+        "importingArtist": "アーティストをインポート中…"
+    },
+    "library": {
+        "folderNotFound": "フォルダが見つかりません",
+        "playlistNotFound": "プレイリストが見つかりません"
+    },
+    "offline": {
+        "failed": "オフライン用のダウンロードに失敗しました"
+    },
+    "lyrics": {
+        "offset": "{{value}}秒"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Discord RPCを無効化",
+            "enableDiscord": "Discord RPCを有効化",
+            "quit": "終了"
+        }
+    }
+}

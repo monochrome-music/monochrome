@@ -1,0 +1,193 @@
+{
+    "menu": {
+        "label": "Cont",
+        "labelWithName": "Cont: {{name}}",
+        "signedIn": "Conectat",
+        "myProfile": "Profilul meu",
+        "connectWith": "Conectează-te cu",
+        "unavailable": "Indisponibil",
+        "email": "E-mail"
+    },
+    "signIn": {
+        "failed": "Conectarea a eșuat",
+        "description": "Creează un cont ca să-ți sincronizezi biblioteca, playlisturile și istoricul între dispozitive.",
+        "continueWith": "Continuă cu {{provider}}",
+        "providerUnavailable": "{{provider}} (indisponibil)",
+        "continueWithEmail": "Continuă cu e-mail",
+        "privacy": "Stocăm doar datele tale muzicale și un ID aleatoriu. Când folosești un furnizor de conectare, acesta nu ne transmite niciodată parola ta."
+    },
+    "details": {
+        "label": "Contul tău",
+        "loading": "Se încarcă contul",
+        "noProfile": "Încă nu ai un profil public",
+        "syncInfo": "Biblioteca ta se sincronizează între dispozitive cât timp ești conectat.",
+        "syncError": "Problemă de sincronizare: {{error}}",
+        "profileFailed": "Profilul nu a putut fi încărcat.",
+        "viewProfile": "Vezi profilul",
+        "dangerZone": "Zonă periculoasă",
+        "dangerDescription": "Elimină din cloud biblioteca, playlisturile, folderele și istoricul sincronizate. Datele de pe acest dispozitiv se păstrează.",
+        "deleteCloud": "Șterge datele din cloud",
+        "deleteConfirm": {
+            "title": "Ștergi datele din cloud?",
+            "description": "Sigur vrei să ștergi TOATE datele tale din cloud? Acțiunea nu poate fi anulată.",
+            "confirm": "Șterge tot"
+        },
+        "deleted": "Datele din cloud au fost șterse",
+        "deleteFailed": "Datele din cloud nu au putut fi șterse"
+    },
+    "email": {
+        "email": "E-mail",
+        "emailPlaceholder": "tu@exemplu.ro",
+        "password": "Parolă",
+        "missingCredentials": "Introdu atât adresa de e-mail, cât și parola.",
+        "forgot": "Ai uitat parola?",
+        "resetEmailMissing": "Introdu adresa de e-mail ca să-ți resetezi parola.",
+        "resetSent": "E-mailul de resetare a parolei a fost trimis la {{email}}",
+        "resetFailed": "E-mailul de resetare nu a putut fi trimis: {{error}}",
+        "signIn": {
+            "title": "Conectează-te cu e-mail",
+            "prompt": "Nu ai cont?",
+            "other": "Creează unul"
+        },
+        "signUp": {
+            "title": "Creează un cont",
+            "submit": "Creează contul",
+            "prompt": "Ai deja cont?"
+        },
+        "verify": {
+            "title": "Verifică-ți e-mailul",
+            "description": "Un pas unic pentru a confirma că adresa îți aparține.",
+            "lead": "Introdu codul de 6 cifre trimis la <strong>{{email}}</strong>.",
+            "code": "Cod",
+            "codeRequired": "Introdu codul de 6 cifre.",
+            "submit": "Verifică",
+            "resend": "Trimite un cod nou",
+            "resendIn_one": "Trimite un cod nou ({{count}} s)",
+            "resendIn_few": "Trimite un cod nou ({{count}} s)",
+            "resendIn_other": "Trimite un cod nou ({{count}} s)"
+        }
+    },
+    "resetPassword": {
+        "title": "Resetează-ți parola",
+        "invalidLink": "Link de resetare a parolei nevalid sau lipsă.",
+        "success": "Parola a fost resetată. Se deschide conectarea…",
+        "newPassword": "Parolă nouă",
+        "confirmPassword": "Confirmă parola nouă",
+        "submit": "Resetează parola",
+        "tooShort_one": "Parola trebuie să aibă cel puțin {{count}} caracter.",
+        "tooShort_few": "Parola trebuie să aibă cel puțin {{count}} caractere.",
+        "tooShort_other": "Parola trebuie să aibă cel puțin {{count}} de caractere.",
+        "mismatch": "Parolele nu se potrivesc."
+    },
+    "profile": {
+        "noun": "Profil",
+        "user": "Utilizator",
+        "notFound": "Nu există nimeni cu numele @{{name}}.",
+        "loading": "Se încarcă profilul",
+        "edit": "Editează profilul",
+        "create": "Creează profilul",
+        "saved": "Profil salvat",
+        "saveFailed": "Profilul nu a putut fi salvat",
+        "song": "Piesă",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "Niciun rezultat",
+        "searchResults": "Rezultatele căutării",
+        "publicPlaylists": "Playlisturi publice",
+        "noPublicPlaylists": "Niciun playlist public",
+        "fields": {
+            "about": "Despre",
+            "displayName": "Nume afișat",
+            "avatarUrl": "URL avatar",
+            "bannerUrl": "URL banner",
+            "website": "Site web",
+            "lastfmUsername": "Nume de utilizator Last.fm",
+            "showPlaylists": "Afișează playlisturile mele pe profil",
+            "showLastfm": "Afișează linkul meu Last.fm pe profil"
+        },
+        "username": {
+            "label": "Nume de utilizator",
+            "empty": "Numele de utilizator nu poate fi gol",
+            "invalid": "Folosește litere, cifre, puncte, cratime sau liniuțe de subliniere",
+            "taken": "Numele de utilizator este deja folosit",
+            "checking": "Se verifică disponibilitatea…",
+            "available": "Numele de utilizator este disponibil",
+            "checkFailed": "Disponibilitatea nu a putut fi verificată"
+        },
+        "favorites": {
+            "title": "Albumele preferate din toate timpurile",
+            "limit_one": "Cel mult {{count}} album",
+            "limit_few": "Cel mult {{count}} albume",
+            "limit_other": "Cel mult {{count}} de albume",
+            "remove": "Elimină {{title}}",
+            "whyPlaceholder": "De ce e preferatul tău?",
+            "whyLabel": "De ce {{title}} este preferat",
+            "maxReached": "Ai atins maximul",
+            "search": "Caută albume de adăugat"
+        },
+        "status": {
+            "listeningTo": "Ascultă",
+            "listeningToText": "Ascultă: {{text}}",
+            "hint": "Alege o piesă sau un album de afișat pe profil",
+            "clear": "Șterge statusul",
+            "search": "Caută piese sau albume"
+        },
+        "lastfm": {
+            "recent": "Scrobble-uri recente",
+            "poweredBy": "Oferit de Last.fm",
+            "topArtists": "Top artiști",
+            "topAlbums": "Top albume",
+            "topTracks": "Top piese",
+            "nowPlaying": "Scrobbling acum",
+            "playedAt": "{{date}}, {{time}}",
+            "plays_one": "{{formatted}} redare",
+            "plays_few": "{{formatted}} redări",
+            "plays_other": "{{formatted}} de redări",
+            "lookupFailed": "Căutarea a eșuat",
+            "trackNotFound": "Piesa nu a fost găsită",
+            "artistNotFound": "Artistul nu a fost găsit în bibliotecă",
+            "albumNotFound": "Albumul nu a fost găsit în bibliotecă"
+        }
+    },
+    "donate": {
+        "title": "Donează",
+        "lede": "Monochrome nu are reclame sau abonamente. Donațiile plătesc serverele.",
+        "goal": "Obiectiv de donații",
+        "progress": "Progresul obiectivului de donații",
+        "raisedOf": "strânși din {{goal}}",
+        "count_one": "{{count}} donație",
+        "count_few": "{{count}} donații",
+        "count_other": "{{count}} de donații",
+        "none": "Încă nu există donații",
+        "thanks": "Mulțumim: <b>{{names}}</b>",
+        "thanksMore_one": "Mulțumim: <b>{{names}}</b> și încă {{count}} persoană",
+        "thanksMore_few": "Mulțumim: <b>{{names}}</b> și încă {{count}} persoane",
+        "thanksMore_other": "Mulțumim: <b>{{names}}</b> și încă {{count}} de persoane",
+        "history": "Donațiile tale",
+        "linkCopied": "Link copiat",
+        "copyFailed": "Copierea a eșuat",
+        "otherWays": {
+            "title": "Alte moduri de a ajuta",
+            "star": "Dă o stea pe GitHub",
+            "discord": "Intră pe Discord",
+            "share": "Distribuie Monochrome"
+        },
+        "methods": {
+            "crypto": "Cripto",
+            "card": "Card cadou"
+        },
+        "reminder": {
+            "title": "Memento lunar",
+            "detail": "Un mesaj pe lună, te poți dezabona oricând.",
+            "method": "Metodă de plată pentru memento",
+            "contact": "Nume de utilizator Discord, ID de utilizator sau e-mail",
+            "contactRequired": "Introdu numele de utilizator Discord, ID-ul de utilizator sau adresa de e-mail.",
+            "set": "Setează mementoul",
+            "setting": "Se setează mementoul…"
+        },
+        "banner": {
+            "title": "Susține Monochrome",
+            "text": "Îți place muzica? Monochrome este gratuit, nu are reclame și funcționează exclusiv din donații.",
+            "later": "Poate mai târziu"
+        }
+    }
+}

@@ -1,0 +1,134 @@
+{
+    "bar": {
+        "label": "播放器"
+    },
+    "nowPlaying": {
+        "label": "正在播放",
+        "close": "关闭正在播放",
+        "upNext": "即将播放",
+        "showLyrics": "显示歌词",
+        "hideLyrics": "隐藏歌词",
+        "showUi": "显示界面",
+        "hideUi": "隐藏界面",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "关闭正在播放",
+        "hideUi": "显示/隐藏界面",
+        "pauseResume": "播放或暂停",
+        "next": "下一首",
+        "previous": "上一首",
+        "toggleLyrics": "显示/隐藏歌词",
+        "openNowPlaying": "打开正在播放"
+    },
+    "partyButton": {
+        "defaultName": "一起听派对",
+        "summary_other": "{{name}}（{{count}} 位听众）",
+        "open": "打开一起听派对：{{summary}}"
+    },
+    "panels": {
+        "hideQueue": "隐藏播放队列",
+        "hideLyrics": "隐藏歌词",
+        "noLyrics": "暂无歌词"
+    },
+    "download": {
+        "file": "下载文件"
+    },
+    "radio": {
+        "loading": "正在为你寻找更多歌曲…"
+    },
+    "seek": "播放进度",
+    "sleep": {
+        "title": "睡眠定时",
+        "titleActive": "睡眠定时（已开启）",
+        "endOfTrack": "播完本曲",
+        "extend": "+{{duration}}",
+        "off": "关闭",
+        "customMinutes": "自定义分钟数",
+        "customPlaceholder": "分钟",
+        "start": "开始",
+        "stopAfterTrack": "将在本曲播放完毕后停止",
+        "set_other": "睡眠定时已设为 {{count}} 分钟",
+        "turnedOff": "睡眠定时已关闭"
+    },
+    "transport": {
+        "enableShuffle": "开启随机播放",
+        "disableShuffle": "关闭随机播放",
+        "repeatOff": "关闭循环",
+        "repeatAll": "列表循环",
+        "repeatOne": "单曲循环"
+    },
+    "volume": {
+        "label": "音量",
+        "mute": "静音",
+        "unmute": "取消静音"
+    },
+    "notices": {
+        "report": "报告此问题"
+    },
+    "queue": {
+        "clearConfirm": "清空播放队列？",
+        "clearConfirmLabel": "清空",
+        "startRadio": "开启无限电台",
+        "stopRadio": "停止无限电台",
+        "titleWithCount": "播放队列 · {{total}}",
+        "download": "下载播放队列",
+        "likeAll": "全部喜欢",
+        "addToPlaylist": "将播放队列添加到歌单",
+        "clear": "清空播放队列",
+        "empty": "播放队列为空。",
+        "blocked": "已屏蔽：{{reason}}",
+        "reorder": "调整 {{title}} 的顺序。按 Alt 加方向键移动",
+        "remove": "从播放队列中移除 {{title}}"
+    },
+    "lyrics": {
+        "options": "歌词选项",
+        "syncOffset": "同步偏移：{{offset}}",
+        "earlier": "提前 {{step}}",
+        "later": "延后 {{step}}",
+        "resetOffset": "重置偏移",
+        "romajiMode": "将日语替换为罗马音",
+        "downloadLrc": "下载 LRC",
+        "downloadTtml": "下载 TTML",
+        "downloadText": "下载文本",
+        "romanization": "罗马字转写",
+        "translate": "翻译为英语",
+        "nothingPlaying": "未在播放",
+        "nothingPlayingHint": "播放一首歌曲即可查看歌词。"
+    },
+    "visualizer": {
+        "label": "可视化效果",
+        "show": "显示可视化效果",
+        "preset": "预设",
+        "autoCycle": "自动轮换预设",
+        "autoCycleOn": "预设自动轮换已开启",
+        "autoCycleOff": "预设自动轮换已关闭",
+        "warning": {
+            "title": "光敏性癫痫警告",
+            "description": "可视化效果包含闪烁的灯光和快速移动的图案，可能会诱发光敏性癫痫患者癫痫发作。请谨慎观看。",
+            "confirm": "继续，不再提示"
+        },
+        "presets": {
+            "lcd": "LCD 像素",
+            "particles": "粒子",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "上一个预设",
+        "nextPreset": "下一个预设"
+    },
+    "connect": {
+        "playingOn": "正在 {{device}} 上播放",
+        "playingTrackOn": "{{track}} · 正在 {{device}} 上播放",
+        "connect": "连接设备",
+        "moved": "已切换到 {{device}} 播放",
+        "movedElsewhere": "已切换到其他设备播放",
+        "devices": "设备",
+        "hint": "在“设置 → 播放”中关闭此功能，即可在每台设备上播放不同的歌曲。",
+        "thisDevice": "{{name}}（本设备）",
+        "playing": "播放中",
+        "remoteProgress": "远程播放进度",
+        "playHere": "在此播放"
+    }
+}

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { i18n } from '@/i18n';
 import { createReminder } from '@/engine/donations/api';
 import { claimReminderPrompt, readReminderContact, writeReminderContact } from '@/engine/donations/storage';
 import type { ReminderMethod } from '@/engine/donations/types';
@@ -29,7 +30,7 @@ export const useDonationReminder = create<DonationReminderState>()((set) => ({
         writeReminderContact(contact);
         set({ contact });
         return reminder.channel === 'discord'
-            ? `Reminder set. We sent ${reminder.name} a DM, use its Unsubscribe button to stop anytime.`
-            : `Reminder set for ${reminder.name}. Every email has an unsubscribe link.`;
+            ? i18n.t('engine.donations.reminderDiscord', { name: reminder.name })
+            : i18n.t('engine.donations.reminderEmail', { name: reminder.name });
     },
 }));

@@ -1,7 +1,9 @@
 import { Check, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { getPlaylists } from '@/engine/storage/playlists';
 import type { Track, UserPlaylist } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { useLibrary } from '@/stores/library';
 import { Cover, EmptyState, Modal, SearchInput, toast } from '@/ui';
 import styles from './AddToPlaylistModal.module.css';
@@ -19,24 +21,27 @@ interface PlaylistOptionProps {
     onPick: (playlist: UserPlaylist) => void;
 }
 
-const PlaylistOption = ({ playlist, added, onPick }: PlaylistOptionProps) => (
-    <li>
-        <button type="button" className={styles.option} aria-pressed={added} onClick={() => onPick(playlist)}>
-            <Cover
-                src={coverSrc(playlist.cover, 160)}
-                collage={playlist.images.map((image) => coverSrc(image, 160))}
-                size="sm"
-            />
-            <span className={styles.meta}>
-                <span className={styles.name}>{playlist.name}</span>
-                <span className={styles.count}>
-                    {playlist.numberOfTracks} {playlist.numberOfTracks === 1 ? 'track' : 'tracks'}
+function PlaylistOption({ playlist, added, onPick }: PlaylistOptionProps) {
+    const { t } = useTranslation();
+    return (
+        <li>
+            <button type="button" className={styles.option} aria-pressed={added} onClick={() => onPick(playlist)}>
+                <Cover
+                    src={coverSrc(playlist.cover, 160)}
+                    collage={playlist.images.map((image) => coverSrc(image, 160))}
+                    size="sm"
+                />
+                <span className={styles.meta}>
+                    <span className={styles.name}>{playlist.name}</span>
+                    <span className={styles.count}>
+                        {t('common.entities.track', { count: playlist.numberOfTracks })}
+                    </span>
                 </span>
-            </span>
-            {added && <Check className={styles.added} aria-label="Already added" />}
-        </button>
-    </li>
-);
+                {added && <Check className={styles.added} aria-label={t('shared.addToPlaylist.alreadyAdded')} />}
+            </button>
+        </li>
+    );
+}
 
 const useAddedPlaylistIds = (tracks: readonly Track[] | null): ReadonlySet<string> => {
     const [added, setAdded] = useState<ReadonlySet<string>>(new Set());
@@ -58,6 +63,7 @@ const useAddedPlaylistIds = (tracks: readonly Track[] | null): ReadonlySet<strin
 };
 
 function CreatePlaylistOption({ autoFocus, onCreate }: { autoFocus: boolean; onCreate: () => void }) {
+    const { t } = useTranslation();
     return (
         <li>
             <button
@@ -69,13 +75,14 @@ function CreatePlaylistOption({ autoFocus, onCreate }: { autoFocus: boolean; onC
                 <span className={styles.createArt}>
                     <Plus />
                 </span>
-                <span className={styles.name}>New playlist</span>
+                <span className={styles.name}>{t('shared.addToPlaylist.newPlaylist')}</span>
             </button>
         </li>
     );
 }
 
 export function AddToPlaylistModal() {
+    const { t } = useTranslation();
     const tracks = useModals((state) => state.addTracks);
     const playlists = useLibrary((state) => state.playlists);
     const [filter, setFilter] = useState('');
@@ -94,16 +101,18 @@ export function AddToPlaylistModal() {
         const before = playlist.numberOfTracks;
         const updated = await useLibrary.getState().addTracksToPlaylist(playlist.id, tracks);
         const count = updated.tracks.length - before;
-        if (count) toast.success(`Added ${count === 1 ? '1 track' : `${count} tracks`} to ${playlist.name}`);
-        else toast(`Already in ${playlist.name}`);
+        if (count) toast.success(i18n.t('shared.addToPlaylist.added', { count, playlist: playlist.name }));
+        else toast(i18n.t('shared.addToPlaylist.alreadyIn', { playlist: playlist.name }));
     };
 
     return (
         <Modal
             open={tracks !== null}
             onClose={close}
-            title="Add to playlist"
-            description={tracks?.length === 1 ? tracks[0]?.title : `${tracks?.length ?? 0} tracks`}
+            title={t('common.actions.addToPlaylist')}
+            description={
+                tracks?.length === 1 ? tracks[0]?.title : t('common.entities.track', { count: tracks?.length ?? 0 })
+            }
             size="sm"
         >
             <div className={styles.body}>
@@ -111,7 +120,7 @@ export function AddToPlaylistModal() {
                     <SearchInput
                         value={filter}
                         onValueChange={setFilter}
-                        placeholder="Filter playlists"
+                        placeholder={t('shared.addToPlaylist.filter')}
                         data-autofocus
                     />
                 )}
@@ -132,7 +141,7 @@ export function AddToPlaylistModal() {
                         />
                     ))}
                 </ul>
-                {!visible.length && filter && <EmptyState compact title="No matching playlists" />}
+                {!visible.length && filter && <EmptyState compact title={t('shared.addToPlaylist.noMatches')} />}
             </div>
         </Modal>
     );

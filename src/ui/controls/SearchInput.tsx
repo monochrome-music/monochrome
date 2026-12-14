@@ -1,5 +1,6 @@
 import { Search, X } from 'lucide-react';
 import type { FormEvent, Ref } from 'react';
+import { useTranslation } from 'react-i18next';
 import { IconButton } from './IconButton';
 import { Input, type InputProps } from './Input';
 
@@ -18,11 +19,12 @@ export function SearchInput({
     value,
     onValueChange,
     onSubmit,
-    clearLabel = 'Clear search',
+    clearLabel,
     size = 'md',
     wrapperClassName,
     ...rest
 }: SearchInputProps) {
+    const { t } = useTranslation();
     const submit = (event: FormEvent) => {
         event.preventDefault();
         onSubmit?.(value);
@@ -42,7 +44,12 @@ export function SearchInput({
                 spellCheck={false}
                 end={
                     value ? (
-                        <IconButton label={clearLabel} icon={<X />} size="sm" onClick={() => onValueChange('')} />
+                        <IconButton
+                            label={clearLabel ?? t('shell.ui.search.clear')}
+                            icon={<X />}
+                            size="sm"
+                            onClick={() => onValueChange('')}
+                        />
                     ) : undefined
                 }
                 {...rest}

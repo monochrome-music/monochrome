@@ -1,4 +1,5 @@
 import { ArrowUpDown, FileJson, FileSpreadsheet, Globe, Pencil, Share2, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { playlistPlan } from '@/engine/downloads';
 import { offlineSupported } from '@/engine/offline/files';
@@ -13,6 +14,7 @@ import {
     usePlayCollection,
     userPlaylistPath,
 } from '@/features/shared';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { useAuth } from '@/stores/auth';
 import { useDownloads } from '@/stores/downloads';
@@ -38,9 +40,9 @@ const setPublic = async (playlist: UserPlaylist, isPublic: boolean) => {
     }
     try {
         await useLibrary.getState().updatePlaylist(playlist.id, { isPublic });
-        toast.success(isPublic ? 'Playlist is now public' : 'Playlist is now private');
+        toast.success(i18n.t(isPublic ? 'library.userPlaylist.nowPublic' : 'library.userPlaylist.nowPrivate'));
     } catch (error) {
-        toast.error('Could not update playlist', { description: errorMessage(error) });
+        toast.error(i18n.t('library.userPlaylist.updateFailed'), { description: errorMessage(error) });
     }
 };
 
@@ -51,6 +53,7 @@ interface OwnerMenuItemsProps {
 }
 
 function OwnerMenuItems({ playlist, empty, onDelete }: OwnerMenuItemsProps) {
+    const { t } = useTranslation();
     return (
         <>
             <MenuItem
@@ -58,39 +61,46 @@ function OwnerMenuItems({ playlist, empty, onDelete }: OwnerMenuItemsProps) {
                 checked={playlist.isPublic}
                 onSelect={() => void setPublic(playlist, !playlist.isPublic)}
             >
-                Public playlist
+                {t('library.userPlaylist.menu.public')}
             </MenuItem>
             <MenuSeparator />
             <MenuItem icon={<FileSpreadsheet />} disabled={empty} onSelect={() => exportPlaylist(playlist, 'csv')}>
-                Export as CSV
+                {t('library.userPlaylist.menu.exportCsv')}
             </MenuItem>
             <MenuItem icon={<FileJson />} disabled={empty} onSelect={() => exportPlaylist(playlist, 'json')}>
-                Export as JSON
+                {t('library.userPlaylist.menu.exportJson')}
             </MenuItem>
             <MenuSeparator />
             <MenuItem icon={<Trash2 />} danger onSelect={onDelete}>
-                Delete playlist
+                {t('library.userPlaylist.menu.delete')}
             </MenuItem>
         </>
     );
 }
 
 function SortMenu({ sort, onSortChange }: Pick<PlaylistActionsProps, 'sort' | 'onSortChange'>) {
+    const { t } = useTranslation();
     return (
         <Menu
-            label="Sort tracks"
+            label={t('library.userPlaylist.sort.label')}
             trigger={(props) => (
-                <IconButton {...props} label="Sort tracks" icon={<ArrowUpDown />} variant="ghost" round />
+                <IconButton
+                    {...props}
+                    label={t('library.userPlaylist.sort.label')}
+                    icon={<ArrowUpDown />}
+                    variant="ghost"
+                    round
+                />
             )}
         >
-            <MenuLabel>Sort by</MenuLabel>
+            <MenuLabel>{t('library.userPlaylist.sort.by')}</MenuLabel>
             {SORT_OPTIONS.map((option) => (
                 <MenuItem
                     key={option.value}
                     checked={sort === option.value}
                     onSelect={() => onSortChange(option.value)}
                 >
-                    {option.label}
+                    {t(option.label)}
                 </MenuItem>
             ))}
         </Menu>
@@ -98,6 +108,7 @@ function SortMenu({ sort, onSortChange }: Pick<PlaylistActionsProps, 'sort' | 'o
 }
 
 export function PlaylistActions({ playlist, tracks, owned, sort, onSortChange }: PlaylistActionsProps) {
+    const { t } = useTranslation();
     const [, navigate] = useLocation();
     const source = { key: `userplaylist:${playlist.id}` };
     const playback = usePlayCollection(source, () => tracks);
@@ -106,21 +117,21 @@ export function PlaylistActions({ playlist, tracks, owned, sort, onSortChange }:
 
     const remove = async () => {
         const confirmed = await confirm({
-            title: `Delete ${playlist.name}?`,
-            description: 'This playlist will be permanently removed from your library.',
-            confirmLabel: 'Delete',
+            title: t('library.userPlaylist.deleteConfirm.title', { name: playlist.name }),
+            description: t('library.userPlaylist.deleteConfirm.description'),
+            confirmLabel: t('common.actions.delete'),
             danger: true,
         });
         if (!confirmed) return;
         await useLibrary.getState().deletePlaylist(playlist.id);
-        toast(`Deleted ${playlist.name}`);
+        toast(t('library.userPlaylist.deleted', { name: playlist.name }));
         navigate('/library');
     };
 
     return (
         <CollectionActions
             playback={playback}
-            playLabel="Play"
+            playLabel={t('common.actions.play')}
             disabled={empty}
             onDownload={() =>
                 void useDownloads
@@ -138,12 +149,12 @@ export function PlaylistActions({ playlist, tracks, owned, sort, onSortChange }:
                     </>
                 )
             }
-            menuLabel={`More options for ${playlist.name}`}
+            menuLabel={t('library.userPlaylist.moreOptions', { name: playlist.name })}
         >
             <SortMenu sort={sort} onSortChange={onSortChange} />
             {(!owned || playlist.isPublic) && (
                 <IconButton
-                    label="Share"
+                    label={t('common.actions.share')}
                     icon={<Share2 />}
                     variant="ghost"
                     round
@@ -154,7 +165,7 @@ export function PlaylistActions({ playlist, tracks, owned, sort, onSortChange }:
             )}
             {owned && (
                 <IconButton
-                    label="Edit details"
+                    label={t('library.userPlaylist.editDetails')}
                     icon={<Pencil />}
                     variant="ghost"
                     round

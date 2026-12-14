@@ -1,4 +1,5 @@
 import { Download, FileCode, RotateCcw, Upload } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { MAX_BANDS, MIN_BANDS } from '@/engine/audio/eq-storage';
 import {
     formatGraphicEqApo,
@@ -6,6 +7,7 @@ import {
     mapPointsToBands,
     parseGraphicEqImport,
 } from '@/engine/audio/graphic-eq-text';
+import { i18n } from '@/i18n';
 import { Button, toast } from '@/ui';
 import { downloadFile, pickTextFile } from '../files';
 import { BandSlider } from './BandSlider';
@@ -23,24 +25,25 @@ interface GraphicRangeBarProps {
 }
 
 function GraphicRangeBar({ bandCount, freqRange }: GraphicRangeBarProps) {
+    const { t } = useTranslation();
     return (
         <div className={styles.toolbar}>
             <CommitInput
-                label="Bands"
+                label={t('settings.eq.graphic.bands')}
                 value={bandCount}
                 min={MIN_BANDS}
                 max={MAX_BANDS}
                 onCommit={(count) => graphicEq.setBandCount(count)}
             />
             <CommitInput
-                label="Min Hz"
+                label={t('settings.eq.minHz')}
                 value={freqRange.min}
                 min={10}
                 max={freqRange.max}
                 onCommit={(min) => graphicEq.setFreqRange(min, freqRange.max)}
             />
             <CommitInput
-                label="Max Hz"
+                label={t('settings.eq.maxHz')}
                 value={freqRange.max}
                 min={freqRange.min}
                 max={96000}
@@ -51,6 +54,7 @@ function GraphicRangeBar({ bandCount, freqRange }: GraphicRangeBarProps) {
 }
 
 export function GraphicEqPanel() {
+    const { t } = useTranslation();
     const eq = useGraphicEq();
 
     const exportText = () =>
@@ -63,13 +67,13 @@ export function GraphicEqPanel() {
         const text = await pickTextFile('.txt,.csv');
         if (text === null) return;
         const parsed = parseGraphicEqImport(text);
-        if (!parsed.points.length) return toast.error('Could not read that EQ file');
+        if (!parsed.points.length) return toast.error(i18n.t('settings.eq.graphic.importFailed'));
         graphicEq.applyPreset(
             '',
             mapPointsToBands(parsed.points, eq.frequencies, { min: -BAND_RANGE, max: BAND_RANGE })
         );
         if (parsed.preamp !== null) graphicEq.setPreamp(parsed.preamp);
-        toast.success('EQ imported');
+        toast.success(i18n.t('settings.eq.graphic.imported'));
     };
 
     return (
@@ -99,16 +103,16 @@ export function GraphicEqPanel() {
                     icon={<RotateCcw />}
                     onClick={() => graphicEq.applyPreset('flat', new Array<number>(eq.bandCount).fill(0))}
                 >
-                    Reset
+                    {t('common.actions.reset')}
                 </Button>
                 <Button variant="secondary" icon={<Upload />} onClick={() => void importText()}>
-                    Import
+                    {t('common.actions.import')}
                 </Button>
                 <Button variant="secondary" icon={<Download />} onClick={exportText}>
-                    Export
+                    {t('common.actions.export')}
                 </Button>
                 <Button variant="secondary" icon={<FileCode />} onClick={exportApo}>
-                    Export APO
+                    {t('settings.eq.graphic.exportApo')}
                 </Button>
             </div>
         </div>

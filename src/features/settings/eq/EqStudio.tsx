@@ -1,5 +1,7 @@
 import { CircleHelp } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { MessageKey } from '@/i18n/keys';
 import { setSettingValue, useSetting } from '@/stores/settings';
 import { IconButton, Tabs } from '@/ui';
 import { SwitchRow } from '../rows/SwitchRow';
@@ -11,14 +13,15 @@ import { ParametricPanel } from './ParametricPanel';
 import { SpeakerEqPanel } from './SpeakerEqPanel';
 import { applyEqMode, useEqualizer, useGraphicEq, type EqMode } from './useEq';
 
-const MODES: { value: EqMode; label: string }[] = [
-    { value: 'legacy', label: 'Legacy EQ' },
-    { value: 'parametric', label: 'Parametric EQ' },
-    { value: 'autoeq', label: 'AutoEQ' },
-    { value: 'speaker', label: 'Speaker EQ' },
+const MODES: { value: EqMode; label: MessageKey }[] = [
+    { value: 'legacy', label: 'settings.eq.modes.legacy' },
+    { value: 'parametric', label: 'settings.eq.modes.parametric' },
+    { value: 'autoeq', label: 'settings.eq.modes.autoeq' },
+    { value: 'speaker', label: 'settings.eq.modes.speaker' },
 ];
 
 export function EqStudio() {
+    const { t } = useTranslation();
     const mode = useSetting('eqActiveMode');
     const parametric = useEqualizer();
     const graphic = useGraphicEq();
@@ -33,16 +36,22 @@ export function EqStudio() {
     return (
         <>
             <SwitchRow
-                label="EQ Studio"
-                description="Graphic, parametric, AutoEQ and speaker room correction"
+                label={t('settings.audio.eqStudio.label')}
+                description={t('settings.eq.studioDescription')}
                 checked={enabled}
                 onCheckedChange={(next) => applyEqMode(mode, next)}
             />
             <div className={styles.studio}>
                 <div className={styles.modeRow}>
-                    <Tabs items={MODES} value={mode} onChange={selectMode} label="Equalizer mode" variant="pill" />
+                    <Tabs
+                        items={MODES.map((item) => ({ value: item.value, label: t(item.label) }))}
+                        value={mode}
+                        onChange={selectMode}
+                        label={t('settings.eq.modeLabel')}
+                        variant="pill"
+                    />
                     <IconButton
-                        label="How to use"
+                        label={t('settings.eq.howTo.label')}
                         icon={<CircleHelp />}
                         size="sm"
                         active={howTo}

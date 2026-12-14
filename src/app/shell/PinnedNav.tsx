@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'wouter';
 import type { PinnedItem } from '@/engine/types';
 import { coverSrc } from '@/features/shared';
@@ -30,11 +31,12 @@ function PinnedLink({ item, collapsed }: { item: PinnedItem; collapsed: boolean 
 }
 
 export function PinnedNav({ collapsed }: { collapsed: boolean }) {
+    const { t } = useTranslation();
     const pinned = useLibrary((state) => state.pinned);
     if (!pinned.length) return null;
     return (
-        <nav className={styles.pinned} aria-label="Pinned">
-            <h4 className={styles.pinnedHeader}>Pinned</h4>
+        <nav className={styles.pinned} aria-label={t('shell.sidebar.pinned')}>
+            <h4 className={styles.pinnedHeader}>{t('shell.sidebar.pinned')}</h4>
             <ul className={styles.list}>
                 {pinned.map((item) => (
                     <li key={`${item.type}:${item.id}`}>

@@ -1,12 +1,21 @@
 import clsx from 'clsx';
 import { useId, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { resetPassword } from '@/engine/accounts/email';
-import { MIN_PASSWORD_LENGTH, newPasswordError } from '@/engine/accounts/validation';
+import { MIN_PASSWORD_LENGTH } from '@/engine/accounts/validation';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { Button, Field, Input } from '@/ui';
 import styles from './ResetPassword.module.css';
 
+const passwordError = (password: string, confirm: string): string | null => {
+    if (password.length < MIN_PASSWORD_LENGTH)
+        return i18n.t('account.resetPassword.tooShort', { count: MIN_PASSWORD_LENGTH });
+    return password === confirm ? null : i18n.t('account.resetPassword.mismatch');
+};
+
 export function ResetPasswordForm({ token, onDone }: { token: string; onDone: () => void }) {
+    const { t } = useTranslation();
     const passwordId = useId();
     const confirmId = useId();
     const [password, setPassword] = useState('');
@@ -16,7 +25,7 @@ export function ResetPasswordForm({ token, onDone }: { token: string; onDone: ()
 
     const submit = async (event: FormEvent) => {
         event.preventDefault();
-        const invalid = newPasswordError(password, confirm);
+        const invalid = passwordError(password, confirm);
         if (invalid) return setError(invalid);
         setError(null);
         setPending(true);
@@ -31,7 +40,7 @@ export function ResetPasswordForm({ token, onDone }: { token: string; onDone: ()
 
     return (
         <form className={styles.form} onSubmit={(event) => void submit(event)} noValidate>
-            <Field label="New password" htmlFor={passwordId}>
+            <Field label={t('account.resetPassword.newPassword')} htmlFor={passwordId}>
                 <Input
                     id={passwordId}
                     type="password"
@@ -42,7 +51,7 @@ export function ResetPasswordForm({ token, onDone }: { token: string; onDone: ()
                     autoFocus
                 />
             </Field>
-            <Field label="Confirm new password" htmlFor={confirmId}>
+            <Field label={t('account.resetPassword.confirmPassword')} htmlFor={confirmId}>
                 <Input
                     id={confirmId}
                     type="password"
@@ -58,7 +67,7 @@ export function ResetPasswordForm({ token, onDone }: { token: string; onDone: ()
                 </p>
             )}
             <Button type="submit" variant="primary" size="lg" fullWidth loading={pending}>
-                Reset password
+                {t('account.resetPassword.submit')}
             </Button>
         </form>
     );

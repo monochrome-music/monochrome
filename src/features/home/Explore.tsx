@@ -1,5 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { explore, getGenres, type ExploreResults, type Genre } from '@/engine/api/recommendations/explore';
 import { filterAlbums, filterTracks } from '@/engine/storage/content-blocking';
 import type { Album } from '@/engine/types';
@@ -21,6 +22,7 @@ function AlbumGrid({ title, albums }: { title: string; albums: Album[] }) {
 }
 
 function ExploreSections({ genreId, emptyText }: { genreId: number; emptyText: string }) {
+    const { t } = useTranslation();
     const { data, error, reload } = useQuery(`explore:${genreId}`, async (): Promise<ExploreResults> => {
         const found = await explore(genreId);
         return {
@@ -35,27 +37,28 @@ function ExploreSections({ genreId, emptyText }: { genreId: number; emptyText: s
         return <EmptyState compact title={emptyText} />;
     return (
         <>
-            <AlbumGrid title="New & Noteworthy" albums={data.newAlbums} />
+            <AlbumGrid title={t('catalog.home.explore.newAndNoteworthy')} albums={data.newAlbums} />
             {data.tracks.length > 0 && (
-                <Section title="Trending Tracks">
+                <Section title={t('catalog.home.explore.trendingTracks')}>
                     <ConnectedTrackList
                         tracks={data.tracks}
                         context={{ key: `explore:${genreId}:tracks` }}
                         showCover
-                        label="Trending Tracks"
+                        label={t('catalog.home.explore.trendingTracks')}
                     />
                 </Section>
             )}
-            <AlbumGrid title="Trending Albums" albums={data.albums} />
+            <AlbumGrid title={t('catalog.home.explore.trendingAlbums')} albums={data.albums} />
         </>
     );
 }
 
 function Genres({ onSelect }: { onSelect: (genre: Genre) => void }) {
+    const { t } = useTranslation();
     const { data } = useQuery('explore:genres', () => getGenres());
     if (!data?.length) return null;
     return (
-        <Section title="Genres">
+        <Section title={t('catalog.home.explore.genres')}>
             <div className={styles.genres}>
                 {data.map((genre) => (
                     <Button key={genre.id} variant="secondary" size="sm" onClick={() => onSelect(genre)}>
@@ -68,23 +71,28 @@ function Genres({ onSelect }: { onSelect: (genre: Genre) => void }) {
 }
 
 export function Explore() {
+    const { t } = useTranslation();
     const [genre, setGenre] = useState<Genre | null>(null);
     if (genre)
         return (
             <>
                 <div className={styles.genreHeader}>
-                    <Button variant="secondary" icon={<ArrowLeft />} onClick={() => setGenre(null)}>
-                        Back
+                    <Button
+                        variant="secondary"
+                        icon={<ArrowLeft className="rtl-mirror" />}
+                        onClick={() => setGenre(null)}
+                    >
+                        {t('common.actions.back')}
                     </Button>
                     <h2 className={styles.genreTitle}>{genre.name}</h2>
                 </div>
-                <ExploreSections key={genre.id} genreId={genre.id} emptyText="No content available for this genre." />
+                <ExploreSections key={genre.id} genreId={genre.id} emptyText={t('catalog.home.explore.genreEmpty')} />
             </>
         );
     return (
         <>
             <Genres onSelect={setGenre} />
-            <ExploreSections genreId={0} emptyText="No explore content available." />
+            <ExploreSections genreId={0} emptyText={t('catalog.home.explore.empty')} />
         </>
     );
 }

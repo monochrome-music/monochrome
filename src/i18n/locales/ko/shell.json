@@ -1,0 +1,226 @@
+{
+    "nav": {
+        "home": "홈",
+        "library": "보관함",
+        "recent": "최근",
+        "unreleased": "미발매",
+        "donate": "후원",
+        "settings": "설정",
+        "about": "정보",
+        "getApp": "앱 받기",
+        "parties": "파티"
+    },
+    "sidebar": {
+        "label": "메인",
+        "home": "Monochrome 홈",
+        "expand": "사이드바 펼치기",
+        "collapse": "사이드바 접기",
+        "closeMenu": "메뉴 닫기",
+        "more": "더 보기",
+        "pinned": "고정됨"
+    },
+    "header": {
+        "openMenu": "메뉴 열기",
+        "back": "뒤로 가기",
+        "forward": "앞으로 가기",
+        "account": "계정"
+    },
+    "search": {
+        "placeholder": "곡, 아티스트, 앨범 검색…",
+        "recent": "최근 검색",
+        "suggestions": "추천 검색어",
+        "removeHistory": "검색 기록에서 ‘{{query}}’ 삭제",
+        "clearHistory": "검색 기록 모두 지우기"
+    },
+    "notFound": {
+        "title": "페이지를 찾을 수 없어요",
+        "description": "존재하지 않거나 이동된 페이지예요.",
+        "goHome": "홈으로 가기"
+    },
+    "routeError": {
+        "title": "페이지에 오류가 발생했어요",
+        "retry": "다시 시도"
+    },
+    "update": {
+        "title": "업데이트 가능",
+        "desktopDescription": "Monochrome {{version}} 버전을 사용할 수 있어요.",
+        "webDescription": "Monochrome의 새 버전을 사용할 수 있어요.",
+        "action": "지금 업데이트",
+        "failed": "업데이트하지 못했어요"
+    },
+    "ui": {
+        "explicit": {
+            "label": "19금",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "일시정지됨",
+            "nowPlaying": "현재 재생 중"
+        },
+        "media": {
+            "play": "{{title}} 재생",
+            "pause": "{{title}} 일시정지"
+        },
+        "track": {
+            "select": "{{title}} 선택",
+            "moreOptions": "옵션 더 보기"
+        },
+        "shelf": {
+            "scrollBackward": "왼쪽으로 스크롤",
+            "scrollForward": "오른쪽으로 스크롤"
+        },
+        "skeleton": {
+            "page": "불러오는 중",
+            "tracks": "곡 불러오는 중"
+        },
+        "spinner": {
+            "loading": "불러오는 중"
+        },
+        "search": {
+            "clear": "검색어 지우기"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "알림",
+            "close": "알림 닫기"
+        }
+    },
+    "palette": {
+        "label": "명령 팔레트",
+        "placeholder": "명령, 음악, 설정 검색…",
+        "searchSettings": "설정 검색…",
+        "empty": "명령을 찾을 수 없어요",
+        "settingsGroup": "설정 • {{tab}}",
+        "footer": {
+            "navigate": "이동",
+            "select": "선택",
+            "close": "닫기"
+        },
+        "groups": {
+            "navigation": "탐색",
+            "playback": "재생",
+            "nowPlaying": "현재 재생 중",
+            "view": "보기",
+            "queue": "대기열",
+            "audio": "오디오",
+            "account": "계정",
+            "library": "보관함",
+            "theme": "테마",
+            "system": "시스템"
+        },
+        "nav": {
+            "goTo": "{{page}}(으)로 이동",
+            "home": "홈",
+            "library": "보관함",
+            "libraryKeywords": "보관함 라이브러리 즐겨찾기 플레이리스트 좋아요 favorites playlists liked",
+            "recent": "최근 재생",
+            "recentKeywords": "기록 히스토리 최근 history",
+            "unreleased": "미발매",
+            "parties": "리스닝 파티",
+            "partiesKeywords": "파티 함께 같이 듣기 party together",
+            "settings": "설정",
+            "settingsKeywords": "환경설정 옵션 설정 preferences options",
+            "about": "정보",
+            "donate": "후원",
+            "donateKeywords": "후원 기부 지원 support donation",
+            "download": "앱 받기",
+            "downloadKeywords": "설치 데스크톱 모바일 앱 안드로이드 아이폰 install desktop mobile android ios",
+            "account": "계정",
+            "accountKeywords": "프로필 계정 profile"
+        },
+        "quality": {
+            "lossless": "무손실 (FLAC)",
+            "high": "높음 (AAC 320)",
+            "low": "낮음 (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "다음 곡",
+            "previousTrack": "이전 곡",
+            "likeTrack": "현재 곡 좋아요",
+            "startRadio": "무한 라디오 시작",
+            "stopRadio": "무한 라디오 중지",
+            "openNowPlaying": "현재 재생 중 화면 열기",
+            "shuffle": "셔플 켜기/끄기",
+            "repeat": "반복 모드 전환",
+            "mute": "음소거",
+            "unmute": "음소거 해제",
+            "volumeUp": "볼륨 높이기",
+            "volumeDown": "볼륨 낮추기",
+            "showQueue": "대기열 보기",
+            "clearQueue": "대기열 비우기",
+            "showLyrics": "가사 보기",
+            "visualizerOn": "비주얼라이저 켜기",
+            "visualizerOff": "비주얼라이저 끄기",
+            "visualizerPreset": "비주얼라이저: {{preset}}",
+            "quality": "스트리밍 음질: {{quality}}",
+            "sleepTimer_other": "수면 타이머: {{count}}분",
+            "sleepTimerOff": "수면 타이머 끄기",
+            "signInDiscord": "Discord로 로그인",
+            "createPlaylist": "플레이리스트 만들기",
+            "downloadTrack": "현재 곡 다운로드",
+            "likeQueue": "대기열 전체 좋아요",
+            "downloadQueue": "대기열 다운로드",
+            "viewProfile": "프로필 보기",
+            "editProfile": "프로필 편집",
+            "createFolder": "폴더 만들기",
+            "theme": "테마: {{theme}}",
+            "clearCache": "캐시 지우기",
+            "shortcuts": "키보드 단축키 보기",
+            "exportData": "데이터 내보내기",
+            "searchSettings": "설정 검색…"
+        },
+        "keywords": {
+            "likeTrack": "좋아요 하트 즐겨찾기 취소 favorite unlike heart",
+            "radio": "라디오 자동 재생 비슷한 유사 autoplay similar",
+            "nowPlaying": "전체 화면 커버 재생 중 fullscreen cover",
+            "volumeUp": "볼륨 크게 소리 키우기 louder",
+            "volumeDown": "볼륨 작게 소리 줄이기 quieter softer",
+            "visualizerPreset": "프리셋 비주얼라이저 시각화 preset visualizer",
+            "quality": "음질 품질 비트레이트 무손실 quality bitrate flac",
+            "sleepTimer": "수면 타이머 취침 종료 정지 sleep timer stop",
+            "createPlaylist": "새 플레이리스트 만들기 new playlist",
+            "downloadTrack": "다운로드 저장 현재 곡 download save current",
+            "likeQueue": "모두 좋아요 하트 즐겨찾기 like all favorite heart",
+            "downloadQueue": "다운로드 모두 저장 download save all",
+            "viewProfile": "프로필 계정 사용자 내 정보 profile account user me",
+            "editProfile": "프로필 편집 사용자 이름 아바타 표시 이름 edit profile username avatar display name",
+            "createFolder": "폴더 만들기 새 폴더 추가 정리 create new folder add organize",
+            "theme": "테마 모양 외관 {{theme}} theme appearance",
+            "clearCache": "캐시 지우기 초기화 정리 cache clear reset clean",
+            "shortcuts": "키보드 단축키 키 핫키 keyboard shortcuts keys hotkeys bindings",
+            "exportData": "내보내기 백업 데이터 저장 export backup data save",
+            "searchSettings": "설정 찾기 검색 환경설정 옵션 구성 setting find search preference option configure"
+        },
+        "toasts": {
+            "queueEmpty": "대기열이 비어 있어요",
+            "profileFailed": "프로필을 불러오지 못했어요",
+            "themeSet": "테마를 {{theme}}(으)로 설정했어요",
+            "cacheCleared": "캐시를 지웠어요"
+        }
+    },
+    "about": {
+        "title": "Monochrome 정보",
+        "description": "Monochrome은 고음질 오디오 재생을 위해 설계된 가볍고 개인정보 보호 중심의 음악 스트리밍 클라이언트예요. 최신 웹 기술로 만들어져 깔끔하고 방해 없는 감상 환경을 제공해요.",
+        "support": {
+            "title": "Monochrome 후원하기",
+            "description": "Monochrome이 유용했고 여유가 있다면 후원을 고려해 주세요.<br/>서버와 도메인 비용을 내는 데 도움이 되고, 저희를 응원할 수도 있어요 :)",
+            "donate": "Monochrome 후원하기",
+            "star": "GitHub에서 스타 주기"
+        },
+        "credit": "<link>{{name}}</link>이(가) <heart/>을 담아 만들었어요.",
+        "love": "사랑",
+        "commissions": "유료 코드 의뢰도 받고 있어요(무료로는 일하지 않아요)! 자세한 내용은 저희 중 누구에게나 문의하세요.",
+        "contributors": {
+            "title": "기여자 목록:",
+            "failed": "기여자 목록을 불러오지 못했어요",
+            "loading": "기여자 불러오는 중",
+            "count_other": "기여: {{value}}회"
+        },
+        "version": "버전 {{version}}",
+        "commit": "커밋",
+        "disclaimer": "이 앱은 독립 클라이언트이며 어떤 음악 스트리밍 서비스와도 제휴하거나 보증을 받지 않았어요.",
+        "legal": "이 애플리케이션은 미디어 파일을 호스팅, 저장 또는 배포하지 않아요.<br/>이 앱을 통해 표시되거나 접근하는 모든 콘텐츠는 인터넷에 공개된 제3자 서비스와 API가 제공해요.<br/>저희는 외부 콘텐츠 소스를 통제, 운영 또는 관리하지 않으며, 제3자가 제공하는 콘텐츠의 정확성, 가용성 또는 적법성에 대해 책임지지 않아요.<br/>이 애플리케이션을 어떻게 사용할지, 그리고 그 사용이 해당 지역의 관련 법률과 규정을 준수하는지에 대한 책임은 전적으로 사용자에게 있어요."
+    }
+}

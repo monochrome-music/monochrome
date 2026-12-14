@@ -1,0 +1,193 @@
+{
+    "format": {
+        "minutes": "{{minutes}} мин",
+        "hoursMinutes": "{{hours}} ч {{minutes}} мин",
+        "kilobytes": "{{value}} КБ",
+        "megabytes": "{{value}} МБ",
+        "gigabytes": "{{value}} ГБ"
+    },
+    "unknown": {
+        "title": "Без названия",
+        "artist": "Неизвестный исполнитель",
+        "album": "Неизвестный альбом"
+    },
+    "errors": {
+        "contentBlocked": "Этот контент недоступен.",
+        "trackUnavailable": "Этот трек недоступен"
+    },
+    "playback": {
+        "unavailable": "Трек «{{title}}» сейчас недоступен ни в одном источнике.",
+        "unavailableUntitled": "Этот трек сейчас недоступен ни в одном источнике.",
+        "turnstile": "Быстрая проверка перед воспроизведением"
+    },
+    "party": {
+        "playbackNotReady": "Воспроизведение пока не готово для совместного прослушивания.",
+        "guest": "Гость",
+        "member": "Участник",
+        "defaultName": "Вечеринка: {{owner}}",
+        "defaultNameAnonymous": "Совместное прослушивание",
+        "errors": {
+            "timeout": "Сервер совместного прослушивания не ответил вовремя.",
+            "notOpen": "Соединение для совместного прослушивания не установлено.",
+            "connect": "Не удалось подключиться к серверу совместного прослушивания.",
+            "closed": "Соединение для совместного прослушивания закрыто.",
+            "failed": "Не удалось выполнить запрос совместного прослушивания.",
+            "unexpected": "Неожиданный ответ сервера вечеринки."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "Всплывающее окно заблокировано! Разрешите всплывающие окна."
+    },
+    "donations": {
+        "reminderDiscord": "Напоминание установлено. Мы отправили {{name}} личное сообщение — нажмите в нём кнопку «Unsubscribe», чтобы отписаться в любой момент.",
+        "reminderEmail": "Напоминание для {{name}} установлено. В каждом письме есть ссылка для отписки.",
+        "error": "Что-то пошло не так. Попробуйте ещё раз.",
+        "status": {
+            "received": "Пожертвование получено",
+            "receivedAmount": "Получено: {{amount}}",
+            "thanks": "Спасибо за поддержку Monochrome.",
+            "expired": "Срок оплаты истёк",
+            "expiredDetail": "До окончания срока ничего не поступило.",
+            "failed": "Ошибка оплаты",
+            "refunded": "Платёж возвращён",
+            "retry": "Чтобы попробовать снова, начните новое пожертвование.",
+            "detected": "Платёж обнаружен",
+            "detectedAmount": "Обнаружено: {{amount}}",
+            "confirming": "Ожидаем подтверждений в сети. Можно закрыть страницу и вернуться позже.",
+            "waiting": "Ожидаем ваш платёж",
+            "waitingDetail": "Страница обновится сама, как только платёж появится в сети."
+        },
+        "label": {
+            "received": "Получено",
+            "failed": "Ошибка",
+            "refunded": "Возвращено",
+            "expired": "Истекло",
+            "confirming": "Подтверждение",
+            "waiting": "Ожидание"
+        },
+        "goal": {
+            "target": "собрано из {{goal}}",
+            "targetWithCount_one": "собрано из {{goal}} · {{count}} пожертвование",
+            "targetWithCount_few": "собрано из {{goal}} · {{count}} пожертвования",
+            "targetWithCount_many": "собрано из {{goal}} · {{count}} пожертвований",
+            "targetWithCount_other": "собрано из {{goal}} · {{count}} пожертвования"
+        }
+    },
+    "account": {
+        "defaultName": "Пользователь",
+        "validation": {
+            "credentials": "Введите email и пароль.",
+            "resetEmail": "Введите email, чтобы сбросить пароль.",
+            "passwordLength_one": "Пароль должен содержать не менее {{count}} символа.",
+            "passwordLength_few": "Пароль должен содержать не менее {{count}} символов.",
+            "passwordLength_many": "Пароль должен содержать не менее {{count}} символов.",
+            "passwordLength_other": "Пароль должен содержать не менее {{count}} символа.",
+            "passwordMismatch": "Пароли не совпадают."
+        },
+        "errors": {
+            "verification": "Не удалось подтвердить",
+            "resetEmail": "Не удалось отправить письмо для сброса",
+            "resetPassword": "Не удалось сбросить пароль",
+            "server": "Ошибка сервера авторизации: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "Источник",
+        "auto": "Авто",
+        "format": "Формат",
+        "bitDepth": "Разрядность",
+        "sampleRate": "Частота дискретизации",
+        "bitrate": "Битрейт",
+        "channels": "Каналы",
+        "lossless": "{{format}} (без потерь)",
+        "lossy": "{{format}} (с потерями)",
+        "bits": "{{value}} бит",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "Моно",
+        "stereo": "Стерео",
+        "channelCount_one": "{{count}} кан.",
+        "channelCount_few": "{{count}} кан.",
+        "channelCount_many": "{{count}} кан.",
+        "channelCount_other": "{{count}} кан."
+    },
+    "speakers": {
+        "frontLeft": "Фронт Л",
+        "frontRight": "Фронт П",
+        "center": "Центр",
+        "sub": "Саб",
+        "surroundLeft": "Окр. Л",
+        "surroundRight": "Окр. П",
+        "backLeft": "Тыл Л",
+        "backRight": "Тыл П"
+    },
+    "releases": {
+        "downloadApk": "Скачать APK",
+        "downloadIpa": "Скачать IPA",
+        "installer": "Установщик (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "ЖК-пиксели",
+        "particles": "Частицы"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "Скачивание зависло на всех доступных источниках. Попробуйте позже.",
+            "conversion": "Ошибка конвертации: {{message}}",
+            "notFound": "Этот трек не найден у провайдера",
+            "forbidden": "Этот трек нельзя скачать",
+            "rateLimited": "Слишком много запросов. Подождите немного и попробуйте снова.",
+            "noStream": "Для этого трека нет доступного аудиопотока",
+            "generic": "Не удалось скачать. Попробуйте ещё раз."
+        },
+        "phase": {
+            "resolving": "Поиск",
+            "downloading": "Скачивание",
+            "converting": "Конвертация",
+            "tagging": "Запись метаданных"
+        },
+        "progress": {
+            "queued": "В очереди",
+            "cancelled": "Отменено",
+            "starting": "Запуск",
+            "done": "Готово",
+            "tracks_one": "{{current}}/{{count}} трек",
+            "tracks_few": "{{current}}/{{count}} трека",
+            "tracks_many": "{{current}}/{{count}} треков",
+            "tracks_other": "{{current}}/{{count}} трека",
+            "releases_one": "{{current}}/{{count}} релиз",
+            "releases_few": "{{current}}/{{count}} релиза",
+            "releases_many": "{{current}}/{{count}} релизов",
+            "releases_other": "{{current}}/{{count}} релиза"
+        },
+        "failedMore_one": "{{titles}} и ещё {{count}}",
+        "failedMore_few": "{{titles}} и ещё {{count}}",
+        "failedMore_many": "{{titles}} и ещё {{count}}",
+        "failedMore_other": "{{titles}} и ещё {{count}}"
+    },
+    "import": {
+        "unknownItem": "Неизвестный элемент",
+        "unknownTrack": "Неизвестный трек",
+        "importingTrack": "Импорт трека…",
+        "importingAlbum": "Импорт альбома…",
+        "importingArtist": "Импорт исполнителя…"
+    },
+    "library": {
+        "folderNotFound": "Папка не найдена",
+        "playlistNotFound": "Плейлист не найден"
+    },
+    "offline": {
+        "failed": "Не удалось скачать для офлайн-прослушивания"
+    },
+    "lyrics": {
+        "offset": "{{value}} с"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Отключить Discord RPC",
+            "enableDiscord": "Включить Discord RPC",
+            "quit": "Выход"
+        }
+    }
+}

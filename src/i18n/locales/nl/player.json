@@ -1,0 +1,136 @@
+{
+    "bar": {
+        "label": "Speler"
+    },
+    "nowPlaying": {
+        "label": "Wordt nu afgespeeld",
+        "close": "Afspeelscherm sluiten",
+        "upNext": "Hierna",
+        "showLyrics": "Songtekst weergeven",
+        "hideLyrics": "Songtekst verbergen",
+        "showUi": "Interface weergeven",
+        "hideUi": "Interface verbergen",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Afspeelscherm sluiten",
+        "hideUi": "Interface weergeven/verbergen",
+        "pauseResume": "Afspelen of pauzeren",
+        "next": "Volgend nummer",
+        "previous": "Vorig nummer",
+        "toggleLyrics": "Songtekst weergeven/verbergen",
+        "openNowPlaying": "Afspeelscherm openen"
+    },
+    "partyButton": {
+        "defaultName": "Luisterparty",
+        "summary_one": "{{name}} ({{count}} luisteraar)",
+        "summary_other": "{{name}} ({{count}} luisteraars)",
+        "open": "Luisterparty openen: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Wachtrij verbergen",
+        "hideLyrics": "Songtekst verbergen",
+        "noLyrics": "Geen songtekst"
+    },
+    "download": {
+        "file": "Bestand downloaden"
+    },
+    "radio": {
+        "loading": "Meer nummers voor je zoeken…"
+    },
+    "seek": "Afspeelpositie",
+    "sleep": {
+        "title": "Slaaptimer",
+        "titleActive": "Slaaptimer (aan)",
+        "endOfTrack": "Einde van nummer",
+        "extend": "+{{duration}}",
+        "off": "Uit",
+        "customMinutes": "Aangepast aantal minuten",
+        "customPlaceholder": "Min.",
+        "start": "Starten",
+        "stopAfterTrack": "Afspelen stopt na dit nummer",
+        "set_one": "Slaaptimer ingesteld op {{count}} minuut",
+        "set_other": "Slaaptimer ingesteld op {{count}} minuten",
+        "turnedOff": "Slaaptimer uitgezet"
+    },
+    "transport": {
+        "enableShuffle": "Shuffle aanzetten",
+        "disableShuffle": "Shuffle uitzetten",
+        "repeatOff": "Herhalen uit",
+        "repeatAll": "Alles herhalen",
+        "repeatOne": "Eén herhalen"
+    },
+    "volume": {
+        "label": "Volume",
+        "mute": "Dempen",
+        "unmute": "Dempen opheffen"
+    },
+    "notices": {
+        "report": "Dit probleem melden"
+    },
+    "queue": {
+        "clearConfirm": "Wachtrij wissen?",
+        "clearConfirmLabel": "Wissen",
+        "startRadio": "Oneindige radio starten",
+        "stopRadio": "Oneindige radio stoppen",
+        "titleWithCount": "Wachtrij · {{total}}",
+        "download": "Wachtrij downloaden",
+        "likeAll": "Alles aan favorieten toevoegen",
+        "addToPlaylist": "Wachtrij toevoegen aan playlist",
+        "clear": "Wachtrij wissen",
+        "empty": "Wachtrij is leeg.",
+        "blocked": "Geblokkeerd: {{reason}}",
+        "reorder": "{{title}} verplaatsen. Gebruik Alt + pijltjestoetsen",
+        "remove": "{{title}} verwijderen uit wachtrij"
+    },
+    "lyrics": {
+        "options": "Songtekstopties",
+        "syncOffset": "Synchronisatie-offset: {{offset}}",
+        "earlier": "{{step}} eerder",
+        "later": "{{step}} later",
+        "resetOffset": "Offset resetten",
+        "romajiMode": "Japans vervangen door romaji",
+        "downloadLrc": "LRC downloaden",
+        "downloadTtml": "TTML downloaden",
+        "downloadText": "Tekst downloaden",
+        "romanization": "Romanisering",
+        "translate": "Naar Engels vertalen",
+        "nothingPlaying": "Er wordt niets afgespeeld",
+        "nothingPlayingHint": "Speel een nummer af om de songtekst te zien."
+    },
+    "visualizer": {
+        "label": "Visualizer",
+        "show": "Visualizer weergeven",
+        "preset": "Preset",
+        "autoCycle": "Presets automatisch wisselen",
+        "autoCycleOn": "Presets automatisch wisselen aan",
+        "autoCycleOff": "Presets automatisch wisselen uit",
+        "warning": {
+            "title": "Waarschuwing voor lichtgevoeligheid",
+            "description": "De visualizer bevat flitsende lichten en snel bewegende patronen die bij mensen met fotosensitieve epilepsie aanvallen kunnen veroorzaken. Wees voorzichtig bij het kijken.",
+            "confirm": "Doorgaan en niet meer tonen"
+        },
+        "presets": {
+            "lcd": "LCD-pixels",
+            "particles": "Deeltjes",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Vorige preset",
+        "nextPreset": "Volgende preset"
+    },
+    "connect": {
+        "playingOn": "Wordt afgespeeld op {{device}}",
+        "playingTrackOn": "{{track}} · Wordt afgespeeld op {{device}}",
+        "connect": "Verbinden met een apparaat",
+        "moved": "Afspelen verplaatst naar {{device}}",
+        "movedElsewhere": "Afspelen verplaatst naar een ander apparaat",
+        "devices": "Apparaten",
+        "hint": "Zet dit uit via Instellingen → Afspelen om op elk apparaat andere nummers af te spelen.",
+        "thisDevice": "{{name}} (dit apparaat)",
+        "playing": "Speelt af",
+        "remoteProgress": "Voortgang op afstand",
+        "playHere": "Hier afspelen"
+    }
+}

@@ -1,0 +1,270 @@
+{
+    "artistSeparator": ", ",
+    "actions": {
+        "playNextOne": "“{{title}}” akan diputar berikutnya",
+        "playNextMany_other": "{{count}} lagu akan diputar berikutnya",
+        "addedToQueueOne": "“{{title}}” ditambahkan ke antrean",
+        "addedToQueueMany_other": "{{count}} lagu ditambahkan ke antrean",
+        "radioStarted": "Radio tanpa batas dimulai",
+        "radioBasedOn": "Berdasarkan {{title}}",
+        "linkCopied": "Link disalin ke papan klip!",
+        "likedOne": "“{{title}}” disukai",
+        "likedMany_other": "{{count}} lagu disukai",
+        "likeAlbumFailed": "Tidak dapat menyukai lagu-lagu album ini",
+        "alreadyLiked": "Sudah ada di Disukai",
+        "signInToShare": "Masuk untuk membagikan playlist. Link publik hanya berfungsi untuk playlist yang disinkronkan.",
+        "nothingToPlay": "Tidak ada yang bisa diputar",
+        "playFailed": "Tidak dapat memutar"
+    },
+    "like": {
+        "add": "Tambahkan ke Disukai",
+        "remove": "Hapus dari Disukai"
+    },
+    "blocking": {
+        "blockedItem": "“{{title}}” diblokir",
+        "unblockedItem": "“{{title}}” tidak lagi diblokir",
+        "blockedArtist": "{{name}} diblokir",
+        "unblockedArtist": "{{name}} tidak lagi diblokir",
+        "reasonTrack": "Lagu diblokir",
+        "reasonArtist": "Artis diblokir",
+        "reasonAlbum": "Album diblokir"
+    },
+    "addToPlaylist": {
+        "alreadyAdded": "Sudah ditambahkan",
+        "newPlaylist": "Playlist baru",
+        "filter": "Filter playlist",
+        "noMatches": "Tidak ada playlist yang cocok",
+        "added_other": "{{count}} lagu ditambahkan ke {{playlist}}",
+        "alreadyIn": "Sudah ada di {{playlist}}"
+    },
+    "cards": {
+        "moreOptionsFor": "Opsi lainnya untuk {{name}}",
+        "mix": "Mix",
+        "yearPrefix": "{{year}} · ",
+        "artistsYear": "{{artists}} • {{year}}"
+    },
+    "collection": {
+        "moreOptions": "Opsi lainnya"
+    },
+    "menu": {
+        "shufflePlay": "Putar acak",
+        "startRadio": "Mulai radio",
+        "startInfiniteRadio": "Mulai Radio Tanpa Batas",
+        "noTracks": "Lagu tidak ditemukan",
+        "loadFailed": "Tidak dapat memuat lagu",
+        "saveToLibrary": "Simpan ke Koleksi",
+        "removeFromLibrary": "Hapus dari Koleksi",
+        "pin": "Sematkan ke sidebar",
+        "unpin": "Lepas sematan",
+        "openInHarmony": "Buka di Harmony",
+        "harmonyFailed": "Tidak dapat membuka Harmony",
+        "editDetails": "Edit detail",
+        "deletePlaylist": "Hapus playlist",
+        "deleteConfirm": {
+            "title": "Hapus {{name}}?",
+            "description": "Playlist ini akan dihapus permanen dari koleksimu."
+        },
+        "deleted": "{{name}} dihapus",
+        "openInNewTab": "Buka di tab baru",
+        "blockTrack": "Blokir lagu",
+        "unblockTrack": "Buka blokir lagu",
+        "blockAlbum": "Blokir album",
+        "unblockAlbum": "Buka blokir album",
+        "blockArtist": "Blokir artis",
+        "unblockArtist": "Buka blokir artis",
+        "removeFromPlaylist": "Hapus dari playlist",
+        "requestInParty": "Minta di party",
+        "requested": "“{{title}}” diminta",
+        "goToPodcast": "Buka podcast",
+        "goToProject": "Buka proyek",
+        "trackInfo": "Info lagu",
+        "openOriginalUrl": "Buka URL asli",
+        "likeAll": "Sukai semua"
+    },
+    "track": {
+        "unavailable": "Lagu ini sedang tidak tersedia",
+        "blocked": "Diblokir: {{reason}}",
+        "reorder": "Ubah urutan {{title}}. Tekan Alt + tombol panah untuk memindahkannya"
+    },
+    "selection": {
+        "label": "Lagu terpilih",
+        "count_other": "{{count}} dipilih",
+        "clear": "Hapus pilihan"
+    },
+    "clipboard": {
+        "pasted_other": "{{count}} lagu ditempel ke {{playlist}}",
+        "copied_other": "{{count}} lagu disalin"
+    },
+    "pageStates": {
+        "notFound": "{{what}} tidak ditemukan",
+        "notFoundDescription": "{{what}} ini tidak ada atau sudah tidak tersedia.",
+        "goHome": "Ke Beranda",
+        "loadFailed": "Tidak dapat memuat {{whatLower}} ini",
+        "tryAgain": "Coba lagi",
+        "unavailable": "Tidak tersedia",
+        "noMatches": "Tidak ada yang cocok"
+    },
+    "form": {
+        "name": "Nama",
+        "optional": "Opsional"
+    },
+    "folderForm": {
+        "updated": "Folder diperbarui",
+        "created": "{{name}} dibuat",
+        "saveFailed": "Tidak dapat menyimpan folder",
+        "editTitle": "Edit folder",
+        "createTitle": "Buat folder",
+        "namePlaceholder": "Folder saya",
+        "coverUrl": "URL gambar sampul"
+    },
+    "cover": {
+        "label": "Gambar sampul",
+        "placeholder": "Tempel URL gambar, atau kosongkan untuk kolase",
+        "upload": "Unggah",
+        "uploaded": "Sampul diunggah",
+        "uploadFailed": "Gagal mengunggah sampul - coba pakai URL",
+        "notImage": "Pilih file gambar",
+        "tooLarge": "File melebihi 10MB",
+        "failedStatus": "Unggahan gagal: {{status}}"
+    },
+    "playlistForm": {
+        "editTitle": "Edit playlist",
+        "createTitle": "Buat playlist",
+        "namePlaceholder": "Nama playlist",
+        "description": "Deskripsi",
+        "descriptionPlaceholder": "Tambahkan deskripsi (opsional)",
+        "public": "Playlist publik",
+        "publicHint": "Siapa pun yang punya link bisa mendengarkan",
+        "publicSignIn": "Masuk untuk menjadikan playlist publik dan membagikannya",
+        "tracksAdded_other": "{{count}} lagu akan ditambahkan",
+        "created": "{{name}} dibuat",
+        "updated": "Playlist diperbarui",
+        "saveFailed": "Tidak dapat menyimpan playlist",
+        "noValidTracks": "Tidak ada lagu valid di dalam file"
+    },
+    "import": {
+        "title": "Impor lagu dari file",
+        "format": "Format impor",
+        "chooseFile": "Pilih file",
+        "noFile": "Belum ada file yang dipilih",
+        "hints": {
+            "jspf": "Playlist JSON, termasuk ID MusicBrainz.",
+            "xspf": "Dari VLC, Audacious, Clementine, dan lainnya.",
+            "xml": "Playlist XML dari iTunes, Winamp, dan lainnya.",
+            "m3u": "File Extended M3U / M3U8."
+        },
+        "guideSpotify": "Ekspor dengan <link>Exportify</link>, lalu pilih file .csv-nya.",
+        "guideApple": "Ekspor dengan <link>TuneMyMusic</link>, lalu pilih file .csv-nya. Hasil ekspor Apple Music lebih sering tidak cocok.",
+        "csvEnglish": "Header CSV harus dalam bahasa Inggris.",
+        "strictAlbum": "Pencocokan album ketat",
+        "strictAlbumHint": "Hanya cocokkan lagu dari album yang sama.",
+        "warning": "Pencocokan tidak selalu sempurna, jadi periksa playlist setelah impor.",
+        "progress": "Progres impor",
+        "progressCount": "{{current}} / {{total}}",
+        "reading": "Membaca file {{format}}…",
+        "addingToLibrary": "Menambahkan ke koleksi…",
+        "creatingPlaylist": "Membuat playlist: {{item}}",
+        "addingTrack": "Menambahkan lagu: {{item}}",
+        "addingAlbum": "Menambahkan album: {{item}}",
+        "addingArtist": "Menambahkan artis: {{item}}",
+        "librarySummary": "Diimpor ke koleksi: {{items}}.",
+        "librarySummaryMissing_other": "Diimpor ke koleksi: {{items}}. {{count}} item tidak ditemukan.",
+        "nothingNew": "tidak ada yang baru",
+        "missing": {
+            "title": "Beberapa lagu tidak ditambahkan",
+            "description": "Mungkin ada masalah saat impor, jadi coba cari dan tambahkan sendiri lagu-lagu tersebut. Bisa juga Monochrome memang tidak memilikinya.",
+            "copyFailed": "Tidak dapat menyalin ke papan klip",
+            "copied": "Disalin!",
+            "copy": "Salin ke papan klip",
+            "exportCsv": "Ekspor sebagai CSV",
+            "ok": "OK",
+            "listLabel_other": "{{count}} lagu tidak ditemukan"
+        }
+    },
+    "quality": {
+        "tiers": {
+            "hires": "Hi-Res Lossless",
+            "lossless": "Lossless",
+            "lossy": "Lossy"
+        },
+        "level": "Tingkat kualitas {{level}} dari {{max}}",
+        "bitDepth": "{{value}} bit",
+        "sampleRate": "{{value}} kHz",
+        "bitrate": "{{value}} kbps",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channels": "{{count}} ch",
+        "via": "via {{source}}",
+        "pcmVia": "{{kbps}} kbps · via {{source}}",
+        "auto": "otomatis"
+    },
+    "downloads": {
+        "title": "Unduhan",
+        "activeLabel_other": "Unduhan, {{count}} aktif",
+        "failed": "Unduhan gagal",
+        "inProgress_other": "{{count}} sedang berjalan",
+        "inProgressSpeed_other": "{{count}} sedang berjalan · {{speed}}/dtk",
+        "allDone": "Semua selesai",
+        "nothingSaved": "Tidak ada yang disimpan",
+        "nothingYet": "Belum ada",
+        "groupActive": "Berjalan",
+        "groupFinished": "Selesai",
+        "clear": "Bersihkan",
+        "empty": "Tidak ada unduhan",
+        "emptyDescription": "Album, playlist, dan lagu yang kamu unduh akan muncul di sini.",
+        "converting": "Mengonversi",
+        "progressLabel": "Progres {{title}}",
+        "showTracks": "Tampilkan lagu",
+        "hideTracks": "Sembunyikan lagu",
+        "retry": "Coba lagi {{title}}",
+        "cancel": "Batalkan {{title}}",
+        "remove": "Hapus {{title}}",
+        "detail": {
+            "waiting": "Menunggu dimulai",
+            "sizeOf": "{{received}} dari {{total}}",
+            "countOf": "{{current}} dari {{total}}",
+            "downloading": "Mengunduh",
+            "failedCount_other": "{{count}} gagal",
+            "speed": "{{speed}}/dtk",
+            "cancelled": "Dibatalkan",
+            "failed": "Gagal",
+            "partial": "{{failed}} dari {{total}} gagal",
+            "partialNames": "{{failed}} dari {{total}} gagal · {{names}}",
+            "savedMany_other": "{{count}} lagu disimpan",
+            "saved": "Disimpan"
+        }
+    },
+    "appDownload": {
+        "title": "Unduh Aplikasi",
+        "intro": "Monochrome di ponsel dan desktop. Masuk agar koleksimu tetap tersinkron dan kamu bisa memindahkan pemutaran antarperangkat.",
+        "olderVersions": "Versi lama dan catatan rilis: <mobile>mobile</mobile> · <desktop>desktop</desktop>",
+        "viewOnGithub": "Lihat di GitHub",
+        "addToAltStore": "Tambahkan ke AltStore",
+        "addToSideStore": "Tambahkan ke SideStore",
+        "yourDevice": "Perangkatmu",
+        "version": "v{{version}}",
+        "notes": {
+            "android": "Instal APK-nya. Kamu mungkin perlu mengizinkan instalasi dari browser.",
+            "ios": "IPA tanpa tanda tangan. Sideload dengan AltStore, SideStore, atau alat serupa.",
+            "windows": "Windows 10 dan 11, 64-bit.",
+            "macos": "Mac dengan Apple Silicon.",
+            "linux": "64-bit. AppImage berjalan di sebagian besar distribusi."
+        }
+    },
+    "offline": {
+        "downloaded": "Diunduh",
+        "removeDownload": "Hapus unduhan",
+        "downloading": "Mengunduh untuk offline…",
+        "download": "Unduh untuk offline",
+        "removedFromCollection_other": "{{count}} unduhan dihapus dari {{name}}",
+        "nothingEligible": "Tidak ada yang bisa diunduh untuk didengarkan offline di sini",
+        "removedOne": "Unduhan dihapus: {{name}}",
+        "removed_other": "{{count}} unduhan dihapus",
+        "downloadingOne": "Mengunduh {{name}} untuk offline",
+        "downloadingMany_other": "Mengunduh {{count}} lagu untuk offline",
+        "failed": "{{failed}} dari {{total}} unduhan offline gagal",
+        "available": "{{name}} tersedia offline",
+        "availableMany_other": "{{name}} tersedia offline ({{count}} lagu)",
+        "notice": "Kamu sedang offline. Beberapa fitur mungkin tidak berfungsi."
+    }
+}

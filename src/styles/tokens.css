@@ -1,8 +1,8 @@
 :root {
     --font-sans:
         'Inter', 'Noto Sans', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Arabic',
-        'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', roboto,
-        sans-serif;
+        'Noto Sans Hebrew', 'Noto Sans Devanagari', 'Noto Sans Thai', 'Noto Sans CJK SC', 'PingFang SC',
+        'Hiragino Sans', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
     --font-apple: 'SF Pro Display', var(--font-sans);
     --font-mono: ui-monospace, 'SF Mono', menlo, consolas, monospace;
     --font-family: var(--font-sans);

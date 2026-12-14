@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import {
     detectPlatform,
     fetchAllReleases,
@@ -14,6 +15,7 @@ import { PlatformCard } from './PlatformCard';
 export default function DownloadPage() {
     const [mine] = useState(detectPlatform);
     const [releases, setReleases] = useState<Record<RepoKey, Release | null> | null>(null);
+    const { t } = useTranslation();
 
     useEffect(() => {
         let active = true;
@@ -27,11 +29,8 @@ export default function DownloadPage() {
 
     return (
         <div className={styles.page}>
-            <h1 className={styles.heading}>Get the App</h1>
-            <p className={styles.intro}>
-                Monochrome on your phone and desktop. Sign in to keep your library in sync and switch playback between
-                devices.
-            </p>
+            <h1 className={styles.heading}>{t('shared.appDownload.title')}</h1>
+            <p className={styles.intro}>{t('shared.appDownload.intro')}</p>
             <div className={styles.grid}>
                 {orderPlatforms(mine).map((platform) => (
                     <PlatformCard
@@ -43,14 +42,13 @@ export default function DownloadPage() {
                 ))}
             </div>
             <p className={styles.footer}>
-                Older versions and release notes:{' '}
-                <TextLink href={releasesPageUrl('mobile')} external tone="muted">
-                    mobile
-                </TextLink>{' '}
-                ·{' '}
-                <TextLink href={releasesPageUrl('desktop')} external tone="muted">
-                    desktop
-                </TextLink>
+                <Trans
+                    i18nKey="shared.appDownload.olderVersions"
+                    components={{
+                        mobile: <TextLink href={releasesPageUrl('mobile')} external tone="muted" children={null} />,
+                        desktop: <TextLink href={releasesPageUrl('desktop')} external tone="muted" children={null} />,
+                    }}
+                />
             </p>
         </div>
     );

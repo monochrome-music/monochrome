@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { ChevronDown, MicVocal } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Track } from '@/engine/types';
 import { setLyricsAvailability, useLyricsAvailable } from '@/features/lyrics/lyricsAvailability';
 import { LyricsView } from '@/features/lyrics/LyricsView';
@@ -26,6 +27,7 @@ import { useIdle } from './useIdle';
 import { VolumeControl } from './VolumeControl';
 
 function UpNext({ className }: { className: string }) {
+    const { t } = useTranslation();
     const next = useQueue((state) => state.items[state.index + 1]?.track);
     if (!next) return null;
     return (
@@ -37,9 +39,9 @@ function UpNext({ className }: { className: string }) {
         >
             <Cover src={coverSrc(next.album?.cover, 160)} size="xs" />
             <span className={styles.upNextText}>
-                <span className={styles.upNextLabel}>Up next</span>
+                <span className={styles.upNextLabel}>{t('player.nowPlaying.upNext')}</span>
                 <span className={styles.upNextTitle}>
-                    {next.title} · {next.artist.name}
+                    {t('player.nowPlaying.upNextTrack', { title: next.title, artist: next.artist.name })}
                 </span>
             </span>
         </button>
@@ -53,12 +55,19 @@ interface TopActionsProps {
 }
 
 function TopActions({ lyricsAvailable, showLyrics, onClose }: TopActionsProps) {
+    const { t } = useTranslation();
     return (
         <>
-            <IconButton label="Close now playing" icon={<ChevronDown />} variant="glass" round onClick={onClose} />
+            <IconButton
+                label={t('player.nowPlaying.close')}
+                icon={<ChevronDown />}
+                variant="glass"
+                round
+                onClick={onClose}
+            />
             {lyricsAvailable && (
                 <IconButton
-                    label={showLyrics ? 'Hide lyrics' : 'Show lyrics'}
+                    label={showLyrics ? t('player.nowPlaying.hideLyrics') : t('player.nowPlaying.showLyrics')}
                     icon={<MicVocal />}
                     variant="glass"
                     round
@@ -108,6 +117,7 @@ function MediaSection({ track, cover, className, controlsClassName, idle, onExit
 }
 
 function NowPlayingView({ track }: { track: Track }) {
+    const { t } = useTranslation();
     const close = useFullscreenHistory();
     const overlay = useRef<HTMLDivElement>(null);
     const layout = useRef<HTMLDivElement>(null);
@@ -139,7 +149,7 @@ function NowPlayingView({ track }: { track: Track }) {
             className={clsx(styles.overlay, showLyrics && styles.withLyrics, idle && chrome.idleCursor)}
             role="dialog"
             aria-modal="true"
-            aria-label="Now playing"
+            aria-label={t('player.nowPlaying.label')}
             style={cover ? ({ '--np-cover': `url("${cover}")` } as CSSProperties) : undefined}
         >
             <div className={styles.backdrop} aria-hidden="true" />
@@ -161,7 +171,7 @@ function NowPlayingView({ track }: { track: Track }) {
                 {wantsLyrics && lyricsKnown !== false && (
                     <section
                         className={clsx(styles.lyrics, fade, !lyricsAvailable && chrome.lyricsUnavailable)}
-                        aria-label="Lyrics"
+                        aria-label={t('common.nouns.lyrics')}
                     >
                         <LyricsView
                             track={track}

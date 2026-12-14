@@ -1,8 +1,10 @@
 import { Disc3, Mic2, Music, Podcast as PodcastIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { searchPodcasts } from '@/engine/api/podcasts';
 import type { Album, Artist, Track } from '@/engine/types';
 import { AlbumCard, ArtistCard, ConnectedTrackList, SectionError, useQuery } from '@/features/shared';
+import type { MessageKey } from '@/i18n/keys';
 import { CardGridSkeleton, EmptyState, MediaCard, MediaGrid, TrackListSkeleton } from '@/ui';
 import { playFromSearch } from './playFromSearch';
 
@@ -22,18 +24,22 @@ interface SearchPaneProps {
     onRetry: () => void;
 }
 
-const EMPTY: Record<SearchTab, { icon: ReactNode; title: string }> = {
-    tracks: { icon: <Music />, title: 'No tracks found.' },
-    albums: { icon: <Disc3 />, title: 'No albums found.' },
-    artists: { icon: <Mic2 />, title: 'No artists found.' },
-    podcasts: { icon: <PodcastIcon />, title: 'No podcasts found.' },
+const EMPTY: Record<SearchTab, { icon: ReactNode; title: MessageKey }> = {
+    tracks: { icon: <Music />, title: 'catalog.search.empty.tracks' },
+    albums: { icon: <Disc3 />, title: 'catalog.search.empty.albums' },
+    artists: { icon: <Mic2 />, title: 'catalog.search.empty.artists' },
+    podcasts: { icon: <PodcastIcon />, title: 'catalog.search.empty.podcasts' },
 };
 
-const Empty = ({ tab }: { tab: SearchTab }) => <EmptyState compact {...EMPTY[tab]} />;
+function Empty({ tab }: { tab: SearchTab }) {
+    const { t } = useTranslation();
+    return <EmptyState compact icon={EMPTY[tab].icon} title={t(EMPTY[tab].title)} />;
+}
 
 function PodcastResults({ query }: { query: string }) {
+    const { t } = useTranslation();
     const { data, error, reload } = useQuery(`podcasts:search:${query}`, (signal) => searchPodcasts(query, { signal }));
-    if (error) return <SectionError error={error} title="Search failed" onRetry={reload} />;
+    if (error) return <SectionError error={error} title={t('catalog.search.failed')} onRetry={reload} />;
     if (!data) return <CardGridSkeleton count={6} round />;
     if (!data.length) return <Empty tab="podcasts" />;
     return (
@@ -60,6 +66,7 @@ function CatalogResults({
     query: string;
     results: SearchResultSet;
 }) {
+    const { t } = useTranslation();
     if (!results[tab].length) return <Empty tab={tab} />;
     switch (tab) {
         case 'tracks':
@@ -70,7 +77,7 @@ function CatalogResults({
                     playTrack={(track) => void playFromSearch(track)}
                     showCover
                     showAlbum
-                    label={`Tracks matching ${query}`}
+                    label={t('catalog.search.tracksMatching', { query })}
                 />
             );
         case 'albums':
@@ -93,9 +100,10 @@ function CatalogResults({
 }
 
 export function SearchPane({ tab, query, results, error, onRetry }: SearchPaneProps) {
+    const { t } = useTranslation();
     if (tab === 'podcasts') return <PodcastResults query={query} />;
     if (results) return <CatalogResults tab={tab} query={query} results={results} />;
-    if (error) return <SectionError error={error} title="Search failed" onRetry={onRetry} />;
+    if (error) return <SectionError error={error} title={t('catalog.search.failed')} onRetry={onRetry} />;
     if (tab === 'tracks') return <TrackListSkeleton count={8} showAlbum />;
     return <CardGridSkeleton count={6} round={tab === 'artists'} />;
 }

@@ -1,153 +1,171 @@
 import { EditorsPicksSourceRow } from '../panels/EditorsPicksSourceRow';
 import { RomajiRow } from '../panels/RomajiRow';
 import { SidebarItems } from '../panels/SidebarItems';
+import { LANGUAGES } from '@/i18n/languages';
+import { literal } from '../label';
 import type { SettingsTab } from '../types';
 
 export const interfaceTab: SettingsTab = {
     id: 'interface',
-    label: 'Interface',
+    label: 'settings.tabs.interface',
     groups: [
         {
-            title: 'Home Page',
+            title: 'settings.interface.groups.language',
+            items: [
+                {
+                    kind: 'select',
+                    setting: 'language',
+                    label: 'common.language.label',
+                    description: 'common.language.description',
+                    keywords: 'settings.interface.language.keywords',
+                    options: [
+                        { value: 'auto', label: 'common.language.auto' },
+                        ...LANGUAGES.map((language) => ({ value: language.code, label: literal(language.name) })),
+                    ],
+                },
+            ],
+        },
+        {
+            title: 'settings.interface.groups.homePage',
             items: [
                 {
                     kind: 'toggle',
                     setting: 'homeRecommendedSongs',
-                    label: 'Show Recommended Songs',
-                    description: 'Show recommended songs on the home page',
+                    label: 'settings.interface.homeRecommendedSongs.label',
+                    description: 'settings.interface.homeRecommendedSongs.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'homeRecommendedAlbums',
-                    label: 'Show Recommended Albums',
-                    description: 'Show recommended albums on the home page',
+                    label: 'settings.interface.homeRecommendedAlbums.label',
+                    description: 'settings.interface.homeRecommendedAlbums.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'homeRecommendedArtists',
-                    label: 'Show Recommended Artists',
-                    description: 'Show recommended artists on the home page',
+                    label: 'settings.interface.homeRecommendedArtists.label',
+                    description: 'settings.interface.homeRecommendedArtists.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'homeJumpBackIn',
-                    label: 'Show Jump Back In',
-                    description: 'Show recent albums, playlists and mixes',
+                    label: 'settings.interface.homeJumpBackIn.label',
+                    description: 'settings.interface.homeJumpBackIn.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'homeEditorsPicks',
-                    label: "Show Editor's Picks",
-                    description: 'Show curated album picks',
+                    label: 'settings.interface.homeEditorsPicks.label',
+                    description: 'settings.interface.homeEditorsPicks.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'homeShuffleEditorsPicks',
-                    label: "Shuffle Editor's Picks",
-                    description: 'Randomize the order on each load',
+                    label: 'settings.interface.homeShuffleEditorsPicks.label',
+                    description: 'settings.interface.homeShuffleEditorsPicks.description',
                 },
                 {
                     kind: 'custom',
-                    label: "Editor's Picks Source",
-                    description: "Which editor's picks list to show",
+                    label: 'settings.interface.editorsPicksSource.label',
+                    description: 'settings.interface.editorsPicksSource.description',
                     Component: EditorsPicksSourceRow,
                 },
             ],
         },
         {
-            title: 'Cards & Tracks',
+            title: 'settings.interface.groups.cardsTracks',
             items: [
                 {
                     kind: 'toggle',
                     setting: 'compactArtistCards',
-                    label: 'Compact Artists',
-                    description: 'Show artist cards in a compact horizontal layout',
+                    label: 'settings.interface.compactArtistCards.label',
+                    description: 'settings.interface.compactArtistCards.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'compactAlbumCards',
-                    label: 'Compact Albums',
-                    description: 'Show album cards in a compact horizontal layout',
+                    label: 'settings.interface.compactAlbumCards.label',
+                    description: 'settings.interface.compactAlbumCards.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'showQualityBadges',
-                    label: 'Show Quality Badges',
-                    description: 'Show the playing format (e.g. FLAC 16/44.1)',
+                    label: 'settings.interface.showQualityBadges.label',
+                    description: 'settings.interface.showQualityBadges.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'useAlbumReleaseYear',
-                    label: 'Album Release Year',
-                    description: 'Show the original album year instead of the track date',
+                    label: 'settings.interface.useAlbumReleaseYear.label',
+                    description: 'settings.interface.useAlbumReleaseYear.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'likeAlbumTracks',
-                    label: 'Like Album Tracks',
-                    description: 'Add every song to Liked Songs when you like an album',
+                    label: 'settings.interface.likeAlbumTracks.label',
+                    description: 'settings.interface.likeAlbumTracks.description',
                 },
             ],
         },
         {
-            title: 'Now Playing',
+            title: 'settings.interface.groups.nowPlaying',
             items: [
                 {
                     kind: 'select',
                     setting: 'nowPlayingMode',
-                    label: 'Album Art Click Action',
-                    description: 'What opens when you click the player album art',
+                    label: 'settings.interface.nowPlayingMode.label',
+                    description: 'settings.interface.nowPlayingMode.description',
                     options: [
-                        { value: 'album', label: 'Go to Album' },
-                        { value: 'cover', label: 'Fullscreen Mode' },
-                        { value: 'lyrics', label: 'Lyrics Panel' },
+                        { value: 'album', label: 'settings.interface.nowPlayingMode.options.album' },
+                        { value: 'cover', label: 'settings.interface.nowPlayingMode.options.cover' },
+                        { value: 'lyrics', label: 'settings.interface.nowPlayingMode.options.lyrics' },
                     ],
                 },
                 {
                     kind: 'custom',
-                    label: 'Romaji Lyrics',
-                    description: 'Show Japanese lyrics in Latin characters',
+                    label: 'settings.interface.romaji.label',
+                    description: 'settings.interface.romaji.description',
                     Component: RomajiRow,
                 },
             ],
         },
         {
-            title: 'Navigation',
+            title: 'settings.interface.groups.navigation',
             items: [
                 {
                     kind: 'toggle',
                     setting: 'closeModalsOnNavigation',
-                    label: 'Close Panels on Navigation',
-                    description: 'Close modals, lyrics and queue when changing pages',
+                    label: 'settings.interface.closeModalsOnNavigation.label',
+                    description: 'settings.interface.closeModalsOnNavigation.description',
                 },
                 {
                     kind: 'toggle',
                     setting: 'interceptBackToCloseModals',
-                    label: 'Back Closes Panels First',
-                    description: 'Pressing back closes open panels before navigating',
+                    label: 'settings.interface.interceptBackToCloseModals.label',
+                    description: 'settings.interface.interceptBackToCloseModals.description',
                 },
             ],
         },
         {
-            title: 'Sidebar',
+            title: 'settings.interface.groups.sidebar',
             items: [
                 {
                     kind: 'custom',
-                    label: 'Sidebar Items',
-                    description: 'Choose which links show in the sidebar and drag to reorder them',
-                    keywords: 'home library recent unreleased donate settings about discord parties github order',
+                    label: 'settings.interface.sidebarItems.label',
+                    description: 'settings.interface.sidebarItems.description',
+                    keywords: 'settings.interface.sidebarItems.keywords',
                     Component: SidebarItems,
                 },
             ],
         },
         {
-            title: 'Notifications',
+            title: 'settings.interface.groups.notifications',
             items: [
                 {
                     kind: 'toggle',
                     setting: 'donationPrompts',
-                    label: 'Donation Reminders',
-                    description: 'Occasionally invite you to support Monochrome',
+                    label: 'settings.interface.donationPrompts.label',
+                    description: 'settings.interface.donationPrompts.description',
                 },
             ],
         },

@@ -1,0 +1,31 @@
+{
+    "party": {
+        "guest": "Default display name for a listening party member who did not sign in (short)",
+        "chat": {
+            "gif": "Button that opens the GIF picker (short)",
+            "send": "Button: verb (short)",
+            "placeholder": "Placeholder of the chat message input"
+        },
+        "members": {
+            "host": "Tag next to the party host's name (short)",
+            "you": "Tag next to the current user's name (short)"
+        },
+        "hero": {
+            "badge": "Badge on the listening party page header (short)",
+            "leave": "Button: verb, leave the party (short)",
+            "meta_one": "{{host}} is the host's display name",
+            "meta_other": "{{host}} is the host's display name"
+        },
+        "requests": {
+            "queue": "Button: verb, adds a song request to the queue (short)",
+            "byline": "{{artists}} is a list of artist names, {{requester}} the name of the member who requested it"
+        },
+        "nowPlaying": {
+            "playing": "Status badge (short)",
+            "paused": "Status badge (short)"
+        },
+        "join": {
+            "action": "Button: verb, join the party (short)"
+        }
+    }
+}

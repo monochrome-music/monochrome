@@ -1,0 +1,226 @@
+{
+    "nav": {
+        "home": "Beranda",
+        "library": "Koleksi",
+        "recent": "Terbaru",
+        "unreleased": "Belum Dirilis",
+        "donate": "Donasi",
+        "settings": "Pengaturan",
+        "about": "Tentang",
+        "getApp": "Unduh Aplikasi",
+        "parties": "Party"
+    },
+    "sidebar": {
+        "label": "Utama",
+        "home": "Beranda Monochrome",
+        "expand": "Lebarkan sidebar",
+        "collapse": "Ciutkan sidebar",
+        "closeMenu": "Tutup menu",
+        "more": "Lainnya",
+        "pinned": "Disematkan"
+    },
+    "header": {
+        "openMenu": "Buka menu",
+        "back": "Kembali",
+        "forward": "Maju",
+        "account": "Akun"
+    },
+    "search": {
+        "placeholder": "Cari lagu, artis, album…",
+        "recent": "Pencarian terbaru",
+        "suggestions": "Saran",
+        "removeHistory": "Hapus {{query}} dari riwayat",
+        "clearHistory": "Hapus semua riwayat"
+    },
+    "notFound": {
+        "title": "Halaman tidak ditemukan",
+        "description": "Halaman ini tidak ada atau sudah dipindahkan.",
+        "goHome": "Ke Beranda"
+    },
+    "routeError": {
+        "title": "Halaman ini mengalami error",
+        "retry": "Coba lagi"
+    },
+    "update": {
+        "title": "Pembaruan Tersedia",
+        "desktopDescription": "Monochrome {{version}} sudah tersedia.",
+        "webDescription": "Versi baru Monochrome sudah tersedia.",
+        "action": "Perbarui Sekarang",
+        "failed": "Pembaruan gagal"
+    },
+    "ui": {
+        "explicit": {
+            "label": "Eksplisit",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "Dijeda",
+            "nowPlaying": "Sedang diputar"
+        },
+        "media": {
+            "play": "Putar {{title}}",
+            "pause": "Jeda {{title}}"
+        },
+        "track": {
+            "select": "Pilih {{title}}",
+            "moreOptions": "Opsi lainnya"
+        },
+        "shelf": {
+            "scrollBackward": "Gulir ke kiri",
+            "scrollForward": "Gulir ke kanan"
+        },
+        "skeleton": {
+            "page": "Memuat",
+            "tracks": "Memuat lagu"
+        },
+        "spinner": {
+            "loading": "Memuat"
+        },
+        "search": {
+            "clear": "Hapus pencarian"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "Notifikasi",
+            "close": "Tutup notifikasi"
+        }
+    },
+    "palette": {
+        "label": "Palet perintah",
+        "placeholder": "Cari perintah, musik, pengaturan…",
+        "searchSettings": "Cari pengaturan…",
+        "empty": "Perintah tidak ditemukan",
+        "settingsGroup": "Pengaturan • {{tab}}",
+        "footer": {
+            "navigate": "navigasi",
+            "select": "pilih",
+            "close": "tutup"
+        },
+        "groups": {
+            "navigation": "Navigasi",
+            "playback": "Pemutaran",
+            "nowPlaying": "Sedang diputar",
+            "view": "Tampilan",
+            "queue": "Antrean",
+            "audio": "Audio",
+            "account": "Akun",
+            "library": "Koleksi",
+            "theme": "Tema",
+            "system": "Sistem"
+        },
+        "nav": {
+            "goTo": "Buka {{page}}",
+            "home": "Beranda",
+            "library": "Koleksi",
+            "libraryKeywords": "koleksi favorit playlist disukai suka library",
+            "recent": "Baru diputar",
+            "recentKeywords": "riwayat histori terakhir",
+            "unreleased": "Belum Dirilis",
+            "parties": "Party dengar bersama",
+            "partiesKeywords": "party bareng bersama dengar teman",
+            "settings": "Pengaturan",
+            "settingsKeywords": "preferensi opsi setelan konfigurasi",
+            "about": "Tentang",
+            "donate": "Donasi",
+            "donateKeywords": "dukung dukungan donasi sumbangan",
+            "download": "Unduh Aplikasi",
+            "downloadKeywords": "instal pasang unduh desktop mobile ponsel android ios",
+            "account": "Akun",
+            "accountKeywords": "profil akun pengguna"
+        },
+        "quality": {
+            "lossless": "Lossless (FLAC)",
+            "high": "Tinggi (AAC 320)",
+            "low": "Rendah (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "Lagu berikutnya",
+            "previousTrack": "Lagu sebelumnya",
+            "likeTrack": "Sukai lagu saat ini",
+            "startRadio": "Mulai Radio Tanpa Batas",
+            "stopRadio": "Hentikan Radio Tanpa Batas",
+            "openNowPlaying": "Buka Sedang Diputar",
+            "shuffle": "Aktifkan/nonaktifkan acak",
+            "repeat": "Ganti mode ulangi",
+            "mute": "Bisukan",
+            "unmute": "Bunyikan",
+            "volumeUp": "Naikkan volume",
+            "volumeDown": "Turunkan volume",
+            "showQueue": "Tampilkan antrean",
+            "clearQueue": "Kosongkan antrean",
+            "showLyrics": "Tampilkan lirik",
+            "visualizerOn": "Nyalakan visualizer",
+            "visualizerOff": "Matikan visualizer",
+            "visualizerPreset": "Visualizer: {{preset}}",
+            "quality": "Kualitas streaming: {{quality}}",
+            "sleepTimer_other": "Timer tidur: {{count}} menit",
+            "sleepTimerOff": "Matikan timer tidur",
+            "signInDiscord": "Masuk dengan Discord",
+            "createPlaylist": "Buat playlist",
+            "downloadTrack": "Unduh lagu saat ini",
+            "likeQueue": "Sukai semua di antrean",
+            "downloadQueue": "Unduh antrean",
+            "viewProfile": "Lihat profil",
+            "editProfile": "Edit profil",
+            "createFolder": "Buat folder",
+            "theme": "Tema: {{theme}}",
+            "clearCache": "Hapus cache",
+            "shortcuts": "Lihat pintasan keyboard",
+            "exportData": "Ekspor data",
+            "searchSettings": "Cari pengaturan…"
+        },
+        "keywords": {
+            "likeTrack": "sukai suka favorit hati batal like",
+            "radio": "putar otomatis mirip serupa radio autoplay",
+            "nowPlaying": "layar penuh sampul fullscreen cover",
+            "volumeUp": "keraskan lebih keras volume",
+            "volumeDown": "pelankan lebih pelan kecilkan volume",
+            "visualizerPreset": "preset visualizer visualisasi",
+            "quality": "kualitas bitrate flac audio",
+            "sleepTimer": "timer tidur berhenti hentikan pengatur waktu",
+            "createPlaylist": "playlist baru buat",
+            "downloadTrack": "unduh simpan download lagu saat ini",
+            "likeQueue": "sukai semua favorit hati like",
+            "downloadQueue": "unduh simpan semua download",
+            "viewProfile": "profil akun pengguna saya",
+            "editProfile": "edit ubah profil nama pengguna avatar foto nama tampilan",
+            "createFolder": "buat folder baru tambah atur kelompokkan",
+            "theme": "tema tampilan warna {{theme}}",
+            "clearCache": "cache hapus reset bersihkan",
+            "shortcuts": "pintasan keyboard tombol shortcut hotkey",
+            "exportData": "ekspor cadangkan backup data simpan",
+            "searchSettings": "pengaturan cari temukan preferensi opsi konfigurasi setelan"
+        },
+        "toasts": {
+            "queueEmpty": "Antrean kosong",
+            "profileFailed": "Tidak dapat memuat profil",
+            "themeSet": "Tema diubah ke {{theme}}",
+            "cacheCleared": "Cache dihapus"
+        }
+    },
+    "about": {
+        "title": "Tentang Monochrome",
+        "description": "Monochrome adalah klien streaming musik yang ringan dan mengutamakan privasi, dirancang untuk pemutaran audio berkualitas tinggi. Dibangun dengan teknologi web modern, Monochrome menghadirkan pengalaman mendengarkan yang bersih dan bebas gangguan.",
+        "support": {
+            "title": "Dukung Monochrome",
+            "description": "Kalau Monochrome bermanfaat buat kamu dan kamu mampu, pertimbangkan untuk berdonasi.<br/>Donasi membantu membayar server dan domain, sekaligus mendukung kami :)",
+            "donate": "Donasi ke Monochrome",
+            "star": "Beri bintang di GitHub"
+        },
+        "credit": "dibuat dengan <heart/> oleh <link>{{name}}</link>.",
+        "love": "cinta",
+        "commissions": "Kami juga menerima pesanan kode berbayar (kami tidak bekerja gratis)! Hubungi salah satu dari kami untuk detailnya.",
+        "contributors": {
+            "title": "Daftar Kontributor:",
+            "failed": "Gagal Mengambil Daftar Kontributor",
+            "loading": "Memuat kontributor",
+            "count_other": "Kontribusi: {{value}}"
+        },
+        "version": "Versi {{version}}",
+        "commit": "Commit",
+        "disclaimer": "Ini adalah klien independen dan tidak berafiliasi dengan atau didukung oleh layanan streaming musik mana pun.",
+        "legal": "Aplikasi ini tidak meng-hosting, menyimpan, atau mendistribusikan file media apa pun.<br/>Semua konten yang ditampilkan atau diakses melalui aplikasi ini disediakan oleh layanan dan API pihak ketiga yang tersedia secara publik di internet.<br/>Kami tidak mengontrol, mengoperasikan, atau memelihara sumber konten eksternal mana pun dan tidak bertanggung jawab atas keakuratan, ketersediaan, atau legalitas konten apa pun yang disediakan oleh pihak ketiga.<br/>Pengguna sepenuhnya bertanggung jawab atas cara mereka menggunakan aplikasi ini dan untuk memastikan bahwa penggunaannya mematuhi hukum dan peraturan yang berlaku di yurisdiksi mereka."
+    }
+}

@@ -1,5 +1,7 @@
 import { siDiscord, siGithub } from 'simple-icons';
 import { Share2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { i18n } from '@/i18n';
 import { copyText } from '@/lib/url';
 import { BrandIcon, toast } from '@/ui';
 import styles from './Donate.module.css';
@@ -14,15 +16,16 @@ const share = async () => {
         }
         return;
     }
-    if (await copyText(url)) toast.success('Link copied');
-    else toast.error('Failed to copy');
+    if (await copyText(url)) toast.success(i18n.t('account.donate.linkCopied'));
+    else toast.error(i18n.t('account.donate.copyFailed'));
 };
 
 export function OtherWays() {
+    const { t } = useTranslation();
     return (
         <section className={styles.card} aria-labelledby="donate-other-ways">
             <h2 className={styles.cardTitle} id="donate-other-ways">
-                Other ways to help
+                {t('account.donate.otherWays.title')}
             </h2>
             <div className={styles.ways}>
                 <a
@@ -32,15 +35,15 @@ export function OtherWays() {
                     rel="noreferrer"
                 >
                     <BrandIcon icon={siGithub} size={16} />
-                    Star on GitHub
+                    {t('account.donate.otherWays.star')}
                 </a>
                 <a className={styles.way} href="https://discord.gg/bSC5EJYVgp" target="_blank" rel="noreferrer">
                     <BrandIcon icon={siDiscord} size={16} />
-                    Join the Discord
+                    {t('account.donate.otherWays.discord')}
                 </a>
                 <button type="button" className={styles.way} onClick={() => void share()}>
                     <Share2 aria-hidden="true" />
-                    Share Monochrome
+                    {t('account.donate.otherWays.share')}
                 </button>
             </div>
         </section>

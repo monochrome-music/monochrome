@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { Track } from '@/engine/types';
 import { coverSrc, playTracksFrom, type PlaySource } from '@/features/shared';
 import { formatTime } from '@/lib/format';
@@ -11,6 +12,7 @@ interface LocalTrackListProps {
 }
 
 export function LocalTrackList({ tracks, source }: LocalTrackListProps) {
+    const { t } = useTranslation();
     const currentId = usePlayer((state) => state.track?.id ?? null);
     const playing = usePlayer((state) => state.status === 'playing' || state.status === 'loading');
 
@@ -20,7 +22,7 @@ export function LocalTrackList({ tracks, source }: LocalTrackListProps) {
     };
 
     return (
-        <TrackList showAlbum label="Local files">
+        <TrackList showAlbum label={t('library.local.listLabel')}>
             {tracks.map((track, index) => (
                 <TrackRow
                     key={track.id}

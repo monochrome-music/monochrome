@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { JoinPrompt } from '@/engine/party/profile';
 import { useAuth } from '@/stores/auth';
 import { Button, Input, Modal } from '@/ui';
@@ -11,6 +12,7 @@ interface JoinModalProps {
 }
 
 export function JoinModal({ prompt, onJoin, onCancel }: JoinModalProps) {
+    const { t } = useTranslation();
     const signedIn = useAuth((state) => state.user !== null);
     const [nickname, setNickname] = useState(prompt.kind === 'nickname' ? prompt.suggested : '');
 
@@ -20,15 +22,15 @@ export function JoinModal({ prompt, onJoin, onCancel }: JoinModalProps) {
                 open
                 onClose={onCancel}
                 size="sm"
-                title="Join Party"
-                description="You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?"
+                title={t('party.join.title')}
+                description={t('party.join.confirm')}
                 footer={
                     <>
                         <Button variant="ghost" onClick={onCancel}>
-                            Cancel
+                            {t('common.actions.cancel')}
                         </Button>
                         <Button variant="primary" onClick={() => onJoin()}>
-                            Join Party
+                            {t('party.join.action')}
                         </Button>
                     </>
                 }
@@ -38,7 +40,7 @@ export function JoinModal({ prompt, onJoin, onCancel }: JoinModalProps) {
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
-        onJoin(nickname.trim() || 'Guest');
+        onJoin(nickname.trim() || t('party.guest'));
     };
 
     return (
@@ -46,28 +48,24 @@ export function JoinModal({ prompt, onJoin, onCancel }: JoinModalProps) {
             open
             onClose={onCancel}
             size="sm"
-            title={signedIn ? 'Pick a Nickname' : 'Join as Guest'}
-            description={
-                signedIn
-                    ? "You don't have a profile yet. Pick a nickname so other people in the party can see who you are."
-                    : 'Enter a nickname to join the party!'
-            }
+            title={signedIn ? t('party.join.pickNickname') : t('party.join.asGuest')}
+            description={signedIn ? t('party.join.pickNicknameDescription') : t('party.join.guestDescription')}
         >
             <form className={styles.nicknameForm} onSubmit={submit}>
                 <Input
                     value={nickname}
                     onChange={(event) => setNickname(event.target.value)}
-                    placeholder="Your nickname"
-                    aria-label="Your nickname"
+                    placeholder={t('party.join.nicknamePlaceholder')}
+                    aria-label={t('party.join.nicknamePlaceholder')}
                     maxLength={40}
                     data-autofocus
                 />
                 <div className={styles.nicknameActions}>
                     <Button variant="ghost" onClick={onCancel}>
-                        Cancel
+                        {t('common.actions.cancel')}
                     </Button>
                     <Button type="submit" variant="primary">
-                        Join Party
+                        {t('party.join.action')}
                     </Button>
                 </div>
             </form>

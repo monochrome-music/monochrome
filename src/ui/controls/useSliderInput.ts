@@ -14,6 +14,9 @@ const FINE_STEPS = 10_000;
 const KEY_STEPS = 100;
 const PAGE_STEPS = 10;
 const ARROWS: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 };
+const HORIZONTAL = new Set(['ArrowRight', 'ArrowLeft']);
+
+const isRtl = (element: Element | null) => !!element && getComputedStyle(element).direction === 'rtl';
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
@@ -30,9 +33,11 @@ export function useSliderInput({ value, min, max, step, onChange, onCommit }: Sl
     };
 
     const valueAt = (clientX: number) => {
-        const rect = trackRef.current?.getBoundingClientRect();
+        const track = trackRef.current;
+        const rect = track?.getBoundingClientRect();
         if (!rect || rect.width === 0) return shown;
-        return snap(min + ((clientX - rect.left) / rect.width) * range);
+        const offset = isRtl(track) ? rect.right - clientX : clientX - rect.left;
+        return snap(min + (offset / rect.width) * range);
     };
 
     const onValueChange = (next: number | readonly number[], details: BaseSlider.Root.ChangeEventDetails) => {
@@ -48,8 +53,9 @@ export function useSliderInput({ value, min, max, step, onChange, onCommit }: Sl
     };
 
     const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-        const direction = ARROWS[event.key];
-        if (step !== undefined || direction === undefined || event.shiftKey) return;
+        const arrow = ARROWS[event.key];
+        if (step !== undefined || arrow === undefined || event.shiftKey) return;
+        const direction = HORIZONTAL.has(event.key) && isRtl(event.currentTarget) ? -arrow : arrow;
         event.preventDefault();
         event.stopPropagation();
         const next = clamp(shown + (direction * range) / KEY_STEPS, min, max);

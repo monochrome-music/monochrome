@@ -1,0 +1,144 @@
+{
+    "bar": {
+        "label": "المشغّل"
+    },
+    "nowPlaying": {
+        "label": "قيد التشغيل الآن",
+        "close": "إغلاق «قيد التشغيل الآن»",
+        "upNext": "التالي",
+        "showLyrics": "عرض الكلمات",
+        "hideLyrics": "إخفاء الكلمات",
+        "showUi": "إظهار الواجهة",
+        "hideUi": "إخفاء الواجهة",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "إغلاق «قيد التشغيل الآن»",
+        "hideUi": "إظهار/إخفاء الواجهة",
+        "pauseResume": "تشغيل أو إيقاف مؤقت",
+        "next": "الأغنية التالية",
+        "previous": "الأغنية السابقة",
+        "toggleLyrics": "إظهار/إخفاء الكلمات",
+        "openNowPlaying": "فتح «قيد التشغيل الآن»"
+    },
+    "partyButton": {
+        "defaultName": "حفلة استماع",
+        "summary_zero": "{{name}} ({{count}} مستمع)",
+        "summary_one": "{{name}} (مستمع واحد)",
+        "summary_two": "{{name}} (مستمعان)",
+        "summary_few": "{{name}} ({{count}} مستمعين)",
+        "summary_many": "{{name}} ({{count}} مستمعًا)",
+        "summary_other": "{{name}} ({{count}} مستمع)",
+        "open": "فتح حفلة الاستماع: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "إخفاء قائمة الانتظار",
+        "hideLyrics": "إخفاء الكلمات",
+        "noLyrics": "لا توجد كلمات"
+    },
+    "download": {
+        "file": "تنزيل الملف"
+    },
+    "radio": {
+        "loading": "جارٍ البحث عن مزيد من الأغاني لك…"
+    },
+    "seek": "موضع التشغيل",
+    "sleep": {
+        "title": "مؤقت النوم",
+        "titleActive": "مؤقت النوم (مفعّل)",
+        "endOfTrack": "نهاية الأغنية",
+        "extend": "+{{duration}}",
+        "off": "إيقاف",
+        "customMinutes": "دقائق مخصصة",
+        "customPlaceholder": "دقائق",
+        "start": "بدء",
+        "stopAfterTrack": "سيتوقف التشغيل بعد هذه الأغنية",
+        "set_zero": "تم ضبط مؤقت النوم على {{count}} دقيقة",
+        "set_one": "تم ضبط مؤقت النوم على دقيقة واحدة",
+        "set_two": "تم ضبط مؤقت النوم على دقيقتين",
+        "set_few": "تم ضبط مؤقت النوم على {{count}} دقائق",
+        "set_many": "تم ضبط مؤقت النوم على {{count}} دقيقة",
+        "set_other": "تم ضبط مؤقت النوم على {{count}} دقيقة",
+        "turnedOff": "تم إيقاف مؤقت النوم"
+    },
+    "transport": {
+        "enableShuffle": "تفعيل التشغيل العشوائي",
+        "disableShuffle": "تعطيل التشغيل العشوائي",
+        "repeatOff": "التكرار متوقف",
+        "repeatAll": "تكرار الكل",
+        "repeatOne": "تكرار الأغنية"
+    },
+    "volume": {
+        "label": "مستوى الصوت",
+        "mute": "كتم",
+        "unmute": "إلغاء الكتم"
+    },
+    "notices": {
+        "report": "الإبلاغ عن هذه المشكلة"
+    },
+    "queue": {
+        "clearConfirm": "مسح قائمة الانتظار؟",
+        "clearConfirmLabel": "مسح",
+        "startRadio": "تشغيل الراديو اللانهائي",
+        "stopRadio": "إيقاف الراديو اللانهائي",
+        "titleWithCount": "قائمة الانتظار · {{total}}",
+        "download": "تنزيل قائمة الانتظار",
+        "likeAll": "إضافة الكل إلى المفضلة",
+        "addToPlaylist": "إضافة قائمة الانتظار إلى قائمة تشغيل",
+        "clear": "مسح قائمة الانتظار",
+        "empty": "قائمة الانتظار فارغة.",
+        "blocked": "محظور: {{reason}}",
+        "reorder": "إعادة ترتيب {{title}}. استخدم Alt مع مفاتيح الأسهم لنقلها",
+        "remove": "إزالة {{title}} من قائمة الانتظار"
+    },
+    "lyrics": {
+        "options": "خيارات الكلمات",
+        "syncOffset": "إزاحة المزامنة: {{offset}}",
+        "earlier": "تقديم {{step}}",
+        "later": "تأخير {{step}}",
+        "resetOffset": "إعادة تعيين الإزاحة",
+        "romajiMode": "استبدال اليابانية بالروماجي",
+        "downloadLrc": "تنزيل LRC",
+        "downloadTtml": "تنزيل TTML",
+        "downloadText": "تنزيل النص",
+        "romanization": "حروف لاتينية",
+        "translate": "ترجمة إلى الإنجليزية",
+        "nothingPlaying": "لا شيء قيد التشغيل",
+        "nothingPlayingHint": "شغّل أغنية لعرض كلماتها."
+    },
+    "visualizer": {
+        "label": "المؤثرات المرئية",
+        "show": "عرض المؤثرات المرئية",
+        "preset": "النمط",
+        "autoCycle": "التبديل التلقائي بين الأنماط",
+        "autoCycleOn": "التبديل التلقائي بين الأنماط مفعّل",
+        "autoCycleOff": "التبديل التلقائي بين الأنماط متوقف",
+        "warning": {
+            "title": "تحذير من الحساسية للضوء",
+            "description": "تحتوي المؤثرات المرئية على أضواء وامضة وأنماط سريعة الحركة قد تسبب نوبات لدى المصابين بالصرع الحساس للضوء. يُنصح بتوخي الحذر عند المشاهدة.",
+            "confirm": "متابعة وعدم الإظهار مجددًا"
+        },
+        "presets": {
+            "lcd": "بكسلات LCD",
+            "particles": "جسيمات",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "النمط السابق",
+        "nextPreset": "النمط التالي"
+    },
+    "connect": {
+        "playingOn": "يتم التشغيل على {{device}}",
+        "playingTrackOn": "{{track}} · يتم التشغيل على {{device}}",
+        "connect": "الاتصال بجهاز",
+        "moved": "انتقل التشغيل إلى {{device}}",
+        "movedElsewhere": "انتقل التشغيل إلى جهاز آخر",
+        "devices": "الأجهزة",
+        "hint": "أوقف هذا الخيار من الإعدادات ← التشغيل لتشغيل أغانٍ مختلفة على كل جهاز.",
+        "thisDevice": "{{name}} (هذا الجهاز)",
+        "playing": "قيد التشغيل",
+        "remoteProgress": "التقدّم عن بُعد",
+        "playHere": "التشغيل هنا"
+    }
+}

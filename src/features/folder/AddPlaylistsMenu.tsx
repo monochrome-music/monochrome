@@ -1,5 +1,7 @@
 import { ListPlus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { UserFolder, UserPlaylist } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { useLibrary } from '@/stores/library';
 import { Button, Menu, MenuItem, MenuLabel, toast } from '@/ui';
@@ -10,22 +12,23 @@ const toggle = async (folder: UserFolder, playlist: UserPlaylist, inside: boolea
         if (inside) await library.removePlaylistFromFolder(folder.id, playlist.id);
         else await library.addPlaylistToFolder(folder.id, playlist.id);
     } catch (error) {
-        toast.error('Could not update folder', { description: errorMessage(error) });
+        toast.error(i18n.t('library.folder.manage.updateFailed'), { description: errorMessage(error) });
     }
 };
 
 export function AddPlaylistsMenu({ folder }: { folder: UserFolder }) {
+    const { t } = useTranslation();
     const playlists = useLibrary((state) => state.playlists);
     return (
         <Menu
-            label="Manage playlists"
+            label={t('library.folder.manage.label')}
             trigger={(props) => (
                 <Button {...props} variant="primary" pill icon={<ListPlus />}>
-                    Add playlists
+                    {t('library.folder.manage.add')}
                 </Button>
             )}
         >
-            <MenuLabel>Playlists in this folder</MenuLabel>
+            <MenuLabel>{t('library.folder.manage.inFolder')}</MenuLabel>
             {playlists.length ? (
                 playlists.map((playlist) => {
                     const inside = folder.playlists.includes(playlist.id);
@@ -41,7 +44,7 @@ export function AddPlaylistsMenu({ folder }: { folder: UserFolder }) {
                     );
                 })
             ) : (
-                <MenuItem disabled>Create a playlist first</MenuItem>
+                <MenuItem disabled>{t('library.folder.manage.createFirst')}</MenuItem>
             )}
         </Menu>
     );

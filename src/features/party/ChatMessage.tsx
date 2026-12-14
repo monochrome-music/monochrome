@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
 import { parseChatContent, type ChatSegment } from '@/engine/party/chat';
 import type { PartyMessage } from '@/engine/party/types';
 import styles from './Chat.module.css';
@@ -18,6 +19,7 @@ function ChatLink({ url }: { url: string }) {
 }
 
 function Segment({ segment }: { segment: ChatSegment }) {
+    const { t } = useTranslation();
     switch (segment.kind) {
         case 'text':
             return segment.text;
@@ -46,7 +48,7 @@ function Segment({ segment }: { segment: ChatSegment }) {
                     <iframe
                         className={clsx(styles.media, styles.embed)}
                         src={`https://www.youtube.com/embed/${segment.videoId}`}
-                        title="YouTube video"
+                        title={t('party.chat.youtube')}
                         allowFullScreen
                     />
                 </>
@@ -65,7 +67,7 @@ function Segment({ segment }: { segment: ChatSegment }) {
                     <iframe
                         className={clsx(styles.media, styles.tenor)}
                         src={`https://tenor.com/embed/${segment.postId}`}
-                        title="GIF"
+                        title={t('party.chat.gif')}
                     />
                 </>
             );
@@ -73,9 +75,10 @@ function Segment({ segment }: { segment: ChatSegment }) {
 }
 
 export function ChatMessage({ message, mine, grouped }: ChatMessageProps) {
+    const { t } = useTranslation();
     return (
         <div className={styles.message} data-mine={mine ? '' : undefined} data-grouped={grouped ? '' : undefined}>
-            {!grouped && !mine && <div className={styles.sender}>{message.senderName || 'Guest'}</div>}
+            {!grouped && !mine && <div className={styles.sender}>{message.senderName || t('party.guest')}</div>}
             <div className={styles.bubble}>
                 {parseChatContent(message.content).map((segment, index) => (
                     <Segment key={index} segment={segment} />

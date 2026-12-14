@@ -1,5 +1,6 @@
 import { CircleAlert, SearchX, ShieldAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { NotFoundError } from '@/engine/api/errors';
 import { Button, ButtonLink, EmptyState } from '@/ui';
 
@@ -10,12 +11,15 @@ interface NotFoundProps {
 }
 
 export function NotFound({ what, description, action }: NotFoundProps) {
+    const { t } = useTranslation();
     return (
         <EmptyState
             icon={<SearchX />}
-            title={`${what} not found`}
-            description={description ?? `This ${what.toLowerCase()} doesn't exist or is no longer available.`}
-            action={action ?? <ButtonLink href="/">Go home</ButtonLink>}
+            title={t('shared.pageStates.notFound', { what })}
+            description={
+                description ?? t('shared.pageStates.notFoundDescription', { what, whatLower: what.toLowerCase() })
+            }
+            action={action ?? <ButtonLink href="/">{t('shared.pageStates.goHome')}</ButtonLink>}
         />
     );
 }
@@ -27,27 +31,29 @@ interface LoadErrorProps {
 }
 
 export function LoadError({ error, what, onRetry }: LoadErrorProps) {
+    const { t } = useTranslation();
     if (error instanceof NotFoundError) return <NotFound what={what} />;
     return (
         <EmptyState
             icon={<CircleAlert />}
-            title={`Couldn't load this ${what.toLowerCase()}`}
+            title={t('shared.pageStates.loadFailed', { what, whatLower: what.toLowerCase() })}
             description={error.message}
-            action={<Button onClick={onRetry}>Try again</Button>}
+            action={<Button onClick={onRetry}>{t('shared.pageStates.tryAgain')}</Button>}
         />
     );
 }
 
 export function SectionError({ error, title, onRetry }: { error: Error; title?: string; onRetry: () => void }) {
+    const { t } = useTranslation();
     return (
         <EmptyState
             compact
             icon={<CircleAlert />}
-            title={title ?? 'Something went wrong'}
+            title={title ?? t('common.state.error')}
             description={error.message}
             action={
                 <Button size="sm" onClick={onRetry}>
-                    Try again
+                    {t('shared.pageStates.tryAgain')}
                 </Button>
             }
         />
@@ -55,16 +61,18 @@ export function SectionError({ error, title, onRetry }: { error: Error; title?: 
 }
 
 export function Unavailable({ description }: { description: ReactNode }) {
+    const { t } = useTranslation();
     return (
         <EmptyState
             icon={<ShieldAlert />}
-            title="Unavailable"
+            title={t('shared.pageStates.unavailable')}
             description={description}
-            action={<ButtonLink href="/">Go home</ButtonLink>}
+            action={<ButtonLink href="/">{t('shared.pageStates.goHome')}</ButtonLink>}
         />
     );
 }
 
 export function NoMatches({ description }: { description?: ReactNode }) {
-    return <EmptyState compact icon={<SearchX />} title="No matches" description={description} />;
+    const { t } = useTranslation();
+    return <EmptyState compact icon={<SearchX />} title={t('shared.pageStates.noMatches')} description={description} />;
 }

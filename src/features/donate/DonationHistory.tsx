@@ -1,7 +1,9 @@
 import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
 import { formatCrypto } from '@/engine/donations/format';
 import { donationHeadline, donationLabel } from '@/engine/donations/status';
 import type { Donation } from '@/engine/donations/types';
+import { formatDate } from '@/i18n/format';
 import { useDonations } from '@/stores/donations';
 import { CoinIcon } from './CoinIcon';
 import donate from './Donate.module.css';
@@ -23,7 +25,7 @@ function HistoryRow({ donation, current, onOpen }: { donation: Donation; current
                 <span className={styles.historyAmount}>
                     {amount} {donation.coin.toUpperCase()}
                 </span>
-                <span className={styles.historyWhen}>{new Date(donation.created).toLocaleString([], WHEN)}</span>
+                <span className={styles.historyWhen}>{formatDate(donation.created, WHEN)}</span>
             </span>
             <span className={styles.pill} data-kind={donationHeadline(donation).kind}>
                 {donationLabel(donation)}
@@ -33,6 +35,7 @@ function HistoryRow({ donation, current, onOpen }: { donation: Donation; current
 }
 
 export function DonationHistory({ current, onOpen }: { current?: string; onOpen: (id: string) => void }) {
+    const { t } = useTranslation();
     const history = useDonations((state) => state.history);
     const donations = useDonations((state) => state.donations);
     const rows = history.flatMap((id) => donations[id] ?? []);
@@ -40,7 +43,7 @@ export function DonationHistory({ current, onOpen }: { current?: string; onOpen:
     return (
         <section className={donate.card} aria-labelledby="donate-history">
             <h2 className={donate.cardTitle} id="donate-history">
-                Your donations
+                {t('account.donate.history')}
             </h2>
             {rows.map((donation) => (
                 <HistoryRow

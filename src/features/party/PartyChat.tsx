@@ -1,4 +1,5 @@
 import { SendHorizontal } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { isOwnMessage, senderKey } from '@/engine/party/chat';
 import type { PartyState } from '@/engine/party/types';
@@ -10,7 +11,8 @@ import styles from './Chat.module.css';
 const NEAR_BOTTOM = 80;
 
 function MessageList({ messages, members, memberId }: Pick<PartyState, 'messages' | 'members' | 'memberId'>) {
-    if (messages.length === 0) return <p className={styles.empty}>No messages yet. Say hi!</p>;
+    const { t } = useTranslation();
+    if (messages.length === 0) return <p className={styles.empty}>{t('party.chat.empty')}</p>;
     return messages.map((message, index) => {
         const previous = messages[index - 1];
         return (
@@ -25,6 +27,7 @@ function MessageList({ messages, members, memberId }: Pick<PartyState, 'messages
 }
 
 export function PartyChat({ state }: { state: PartyState }) {
+    const { t } = useTranslation();
     const { messages, members, memberId } = state;
     const [draft, setDraft] = useState('');
     const listRef = useRef<HTMLDivElement>(null);
@@ -58,9 +61,9 @@ export function PartyChat({ state }: { state: PartyState }) {
     };
 
     return (
-        <aside className={styles.chat} aria-label="Chat">
+        <aside className={styles.chat} aria-label={t('party.chat.title')}>
             <header className={styles.head}>
-                <h2>Chat</h2>
+                <h2>{t('party.chat.title')}</h2>
             </header>
             <div ref={listRef} className={styles.messages} onScroll={onScroll} aria-live="polite">
                 <MessageList messages={messages} members={members} memberId={memberId} />
@@ -71,12 +74,17 @@ export function PartyChat({ state }: { state: PartyState }) {
                     className={styles.input}
                     value={draft}
                     onChange={(event) => onChange(event.target.value)}
-                    placeholder="Message"
-                    aria-label="Message"
+                    placeholder={t('party.chat.placeholder')}
+                    aria-label={t('party.chat.placeholder')}
                     autoComplete="off"
                     maxLength={500}
                 />
-                <button type="submit" className={styles.send} aria-label="Send" disabled={!draft.trim()}>
+                <button
+                    type="submit"
+                    className={styles.send}
+                    aria-label={t('party.chat.send')}
+                    disabled={!draft.trim()}
+                >
                     <SendHorizontal />
                 </button>
             </form>

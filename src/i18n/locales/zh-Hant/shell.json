@@ -1,0 +1,226 @@
+{
+    "nav": {
+        "home": "首頁",
+        "library": "音樂庫",
+        "recent": "最近播放",
+        "unreleased": "未發行",
+        "donate": "贊助",
+        "settings": "設定",
+        "about": "關於",
+        "getApp": "下載應用程式",
+        "parties": "派對"
+    },
+    "sidebar": {
+        "label": "主要",
+        "home": "Monochrome 首頁",
+        "expand": "展開側邊欄",
+        "collapse": "收合側邊欄",
+        "closeMenu": "關閉選單",
+        "more": "更多",
+        "pinned": "已釘選"
+    },
+    "header": {
+        "openMenu": "開啟選單",
+        "back": "上一頁",
+        "forward": "下一頁",
+        "account": "帳號"
+    },
+    "search": {
+        "placeholder": "搜尋歌曲、藝人、專輯…",
+        "recent": "最近的搜尋",
+        "suggestions": "建議",
+        "removeHistory": "從搜尋紀錄中移除「{{query}}」",
+        "clearHistory": "清除所有搜尋紀錄"
+    },
+    "notFound": {
+        "title": "找不到頁面",
+        "description": "此頁面不存在或已移動。",
+        "goHome": "返回首頁"
+    },
+    "routeError": {
+        "title": "此頁面發生錯誤",
+        "retry": "再試一次"
+    },
+    "update": {
+        "title": "有可用的更新",
+        "desktopDescription": "Monochrome {{version}} 現已推出。",
+        "webDescription": "Monochrome 有新版本可用。",
+        "action": "立即更新",
+        "failed": "更新失敗"
+    },
+    "ui": {
+        "explicit": {
+            "label": "兒少不宜",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "已暫停",
+            "nowPlaying": "正在播放"
+        },
+        "media": {
+            "play": "播放「{{title}}」",
+            "pause": "暫停「{{title}}」"
+        },
+        "track": {
+            "select": "選取「{{title}}」",
+            "moreOptions": "更多選項"
+        },
+        "shelf": {
+            "scrollBackward": "向左捲動",
+            "scrollForward": "向右捲動"
+        },
+        "skeleton": {
+            "page": "載入中",
+            "tracks": "正在載入歌曲"
+        },
+        "spinner": {
+            "loading": "載入中"
+        },
+        "search": {
+            "clear": "清除搜尋"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "通知",
+            "close": "關閉通知"
+        }
+    },
+    "palette": {
+        "label": "命令面板",
+        "placeholder": "搜尋指令、音樂、設定…",
+        "searchSettings": "搜尋設定…",
+        "empty": "找不到指令",
+        "settingsGroup": "設定 • {{tab}}",
+        "footer": {
+            "navigate": "瀏覽",
+            "select": "選取",
+            "close": "關閉"
+        },
+        "groups": {
+            "navigation": "導覽",
+            "playback": "播放",
+            "nowPlaying": "正在播放",
+            "view": "檢視",
+            "queue": "播放佇列",
+            "audio": "音訊",
+            "account": "帳號",
+            "library": "音樂庫",
+            "theme": "主題",
+            "system": "系統"
+        },
+        "nav": {
+            "goTo": "前往{{page}}",
+            "home": "首頁",
+            "library": "音樂庫",
+            "libraryKeywords": "收藏 最愛 播放清單 喜歡 歌單 favorites playlists liked",
+            "recent": "最近播放",
+            "recentKeywords": "紀錄 記錄 歷史 播放紀錄 history",
+            "unreleased": "未發行",
+            "parties": "聆聽派對",
+            "partiesKeywords": "派對 一起聽 共同聆聽 party",
+            "settings": "設定",
+            "settingsKeywords": "偏好設定 選項 設置 preferences",
+            "about": "關於",
+            "donate": "贊助",
+            "donateKeywords": "支持 捐款 捐贈 贊助 donate",
+            "download": "下載應用程式",
+            "downloadKeywords": "安裝 桌面版 電腦版 行動版 手機 app android ios",
+            "account": "帳號",
+            "accountKeywords": "個人檔案 帳戶 使用者 profile"
+        },
+        "quality": {
+            "lossless": "無損（FLAC）",
+            "high": "高（AAC 320）",
+            "low": "低（AAC 96）"
+        },
+        "commands": {
+            "nextTrack": "下一首",
+            "previousTrack": "上一首",
+            "likeTrack": "將目前歌曲加入「喜歡」",
+            "startRadio": "開始無限電台",
+            "stopRadio": "停止無限電台",
+            "openNowPlaying": "開啟「正在播放」",
+            "shuffle": "切換隨機播放",
+            "repeat": "切換重複播放模式",
+            "mute": "靜音",
+            "unmute": "取消靜音",
+            "volumeUp": "提高音量",
+            "volumeDown": "降低音量",
+            "showQueue": "顯示播放佇列",
+            "clearQueue": "清除播放佇列",
+            "showLyrics": "顯示歌詞",
+            "visualizerOn": "開啟視覺效果",
+            "visualizerOff": "關閉視覺效果",
+            "visualizerPreset": "視覺效果：{{preset}}",
+            "quality": "串流音質：{{quality}}",
+            "sleepTimer_other": "睡眠定時器：{{count}} 分鐘",
+            "sleepTimerOff": "關閉睡眠定時器",
+            "signInDiscord": "使用 Discord 登入",
+            "createPlaylist": "建立播放清單",
+            "downloadTrack": "下載目前歌曲",
+            "likeQueue": "將播放佇列全部加入「喜歡」",
+            "downloadQueue": "下載播放佇列",
+            "viewProfile": "查看個人檔案",
+            "editProfile": "編輯個人檔案",
+            "createFolder": "建立資料夾",
+            "theme": "主題：{{theme}}",
+            "clearCache": "清除快取",
+            "shortcuts": "查看鍵盤快速鍵",
+            "exportData": "匯出資料",
+            "searchSettings": "搜尋設定…"
+        },
+        "keywords": {
+            "likeTrack": "喜歡 收藏 最愛 愛心 取消喜歡 favorite heart",
+            "radio": "自動播放 相似 類似 電台 radio",
+            "nowPlaying": "全螢幕 封面 正在播放",
+            "volumeUp": "大聲 調高 增加音量",
+            "volumeDown": "小聲 調低 降低音量",
+            "visualizerPreset": "樣式 視覺效果 視覺化 預設",
+            "quality": "音質 品質 位元率 無損 flac",
+            "sleepTimer": "睡眠 定時 計時器 停止",
+            "createPlaylist": "新增 建立 播放清單 歌單",
+            "downloadTrack": "下載 儲存 目前歌曲",
+            "likeQueue": "全部喜歡 收藏 最愛 愛心",
+            "downloadQueue": "下載 儲存 全部",
+            "viewProfile": "個人檔案 帳號 使用者 我",
+            "editProfile": "編輯 個人檔案 使用者名稱 大頭貼 顯示名稱",
+            "createFolder": "建立 新增 資料夾 整理 分類",
+            "theme": "主題 外觀 佈景 {{theme}}",
+            "clearCache": "快取 清除 重設 清理",
+            "shortcuts": "鍵盤 快速鍵 快捷鍵 按鍵 熱鍵",
+            "exportData": "匯出 備份 資料 儲存",
+            "searchSettings": "設定 尋找 搜尋 偏好 選項 設置"
+        },
+        "toasts": {
+            "queueEmpty": "播放佇列是空的",
+            "profileFailed": "無法載入個人檔案",
+            "themeSet": "主題已設為 {{theme}}",
+            "cacheCleared": "已清除快取"
+        }
+    },
+    "about": {
+        "title": "關於 Monochrome",
+        "description": "Monochrome 是一款輕量、注重隱私的音樂串流用戶端，專為高傳真音訊播放而設計。採用現代網頁技術打造，提供簡潔、不受干擾的聆聽體驗。",
+        "support": {
+            "title": "支持 Monochrome",
+            "description": "如果 Monochrome 對你有幫助，而且你也有能力，請考慮贊助我們。<br/>贊助款項可以幫忙支付伺服器和網域的費用，也是對我們的支持 :)",
+            "donate": "贊助 Monochrome",
+            "star": "在 GitHub 上給我們星星"
+        },
+        "credit": "由 <link>{{name}}</link> 用 <heart/> 打造。",
+        "love": "愛",
+        "commissions": "我們也承接付費程式開發委託（我們不做免費工作）！詳情請聯絡我們任何一位成員。",
+        "contributors": {
+            "title": "貢獻者名單：",
+            "failed": "無法取得貢獻者名單",
+            "loading": "正在載入貢獻者",
+            "count_other": "貢獻次數：{{value}}"
+        },
+        "version": "版本 {{version}}",
+        "commit": "Commit",
+        "disclaimer": "本程式為獨立用戶端，與任何音樂串流服務均無關聯，亦未獲其背書。",
+        "legal": "本應用程式不託管、儲存或散布任何媒體檔案。<br/>透過本應用程式顯示或存取的所有內容，皆由網際網路上公開提供的第三方服務及 API 所提供。<br/>我們不控制、營運或維護任何外部內容來源，對第三方所提供內容的準確性、可用性或合法性概不負責。<br/>使用者須自行對使用本應用程式的方式負責，並確保其使用符合所在司法管轄區的相關法律與法規。"
+    }
+}

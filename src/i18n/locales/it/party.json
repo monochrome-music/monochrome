@@ -1,0 +1,81 @@
+{
+    "guest": "Ospite",
+    "chat": {
+        "youtube": "Video di YouTube",
+        "gif": "GIF",
+        "title": "Chat",
+        "empty": "Ancora nessun messaggio. Saluta!",
+        "placeholder": "Messaggio",
+        "send": "Invia",
+        "typingOne": "{{name}} sta scrivendo…",
+        "typingTwo": "{{first}} e {{second}} stanno scrivendo…",
+        "typingMany_one": "{{name}} e un'altra persona stanno scrivendo…",
+        "typingMany_many": "{{name}} e altre {{count}} persone stanno scrivendo…",
+        "typingMany_other": "{{name}} e altre {{count}} persone stanno scrivendo…"
+    },
+    "ended": {
+        "title": "Party terminato",
+        "description": "L'host ha terminato il party d'ascolto."
+    },
+    "join": {
+        "title": "Unisciti al party",
+        "confirm": "Stai per unirti a un party d'ascolto. Tutti i partecipanti vedranno il tuo profilo. Vuoi ascoltare insieme a loro?",
+        "action": "Unisciti",
+        "pickNickname": "Scegli un nickname",
+        "asGuest": "Unisciti come ospite",
+        "pickNicknameDescription": "Non hai ancora un profilo. Scegli un nickname così gli altri partecipanti al party sapranno chi sei.",
+        "guestDescription": "Inserisci un nickname per unirti al party!",
+        "nicknamePlaceholder": "Il tuo nickname",
+        "joining": "Accesso al party in corso",
+        "failed": "Impossibile unirsi al party. Potrebbe essere terminato."
+    },
+    "members": {
+        "title": "Ascoltatori",
+        "host": "Host",
+        "you": "Tu"
+    },
+    "nowPlaying": {
+        "nothing": "Nessuna riproduzione",
+        "hostHint": "Riproduci qualcosa per avviare il party",
+        "guestHint": "In attesa che l'host riproduca qualcosa",
+        "playing": "In riproduzione",
+        "paused": "In pausa"
+    },
+    "hero": {
+        "badge": "Party d'ascolto",
+        "copyInvite": "Copia invito",
+        "leave": "Esci",
+        "unknownHost": "Sconosciuto",
+        "meta_one": "Organizzato da {{host}} · {{count}} in ascolto",
+        "meta_many": "Organizzato da {{host}} · {{count}} in ascolto",
+        "meta_other": "Organizzato da {{host}} · {{count}} in ascolto",
+        "endConfirm": {
+            "title": "Terminare il party?",
+            "description": "Se esci, il party terminerà per tutti. Vuoi continuare?",
+            "confirm": "Termina party"
+        }
+    },
+    "requests": {
+        "title": "Richieste",
+        "empty": "Ancora nessuna richiesta. Fai clic destro su un brano e scegli «Richiedi nel party».",
+        "unknownTitle": "Titolo sconosciuto",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Membro",
+        "queue": "Accoda",
+        "added": "Aggiunto alla coda: «{{title}}»"
+    },
+    "landing": {
+        "title": "Party d'ascolto",
+        "lede": "Ascolta musica insieme ai tuoi amici in tempo reale. L'host sceglie la musica, tutti se la godono.",
+        "unavailableTitle": "Temporaneamente non disponibile",
+        "unavailable": "I party d'ascolto non sono riusciti a connettersi al server in tempo reale. Riprova tra poco.",
+        "guestHint": "Puoi organizzare un party anche come ospite. Accedi per usare il nome e l'avatar del tuo profilo nella chat.",
+        "signIn": "Accedi",
+        "alreadyIn": "Sei già in un party d'ascolto.",
+        "return": "Torna al party",
+        "namePlaceholder": "Nome del party",
+        "nameLabel": "Nome del party",
+        "create": "Crea party d'ascolto",
+        "createFailed": "Impossibile creare il party"
+    }
+}

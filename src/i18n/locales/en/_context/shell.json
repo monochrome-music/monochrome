@@ -1,0 +1,97 @@
+{
+    "shell": {
+        "nav": {
+            "recent": "Recently played items (short)",
+            "unreleased": "Unreleased songs catalog, not upcoming releases (short)",
+            "getApp": "Link to the desktop/mobile app download page (short)",
+            "parties": "Listening parties: shared real-time listening sessions (short)",
+            "home": "Sidebar and mobile navigation items (short)",
+            "library": "Sidebar and mobile navigation items (short)",
+            "donate": "Sidebar and mobile navigation items (short)",
+            "settings": "Sidebar and mobile navigation items (short)",
+            "about": "Sidebar and mobile navigation items (short)"
+        },
+        "sidebar": {
+            "label": "Accessible name of the main navigation landmark",
+            "more": "Overflow button that reveals more navigation items (short)",
+            "pinned": "Section heading for items the user pinned to the sidebar (short)",
+            "expand": "Accessible label of the button that widens the sidebar",
+            "collapse": "Accessible label of the button that narrows the sidebar"
+        },
+        "header": {
+            "back": "Browser-style history back button",
+            "forward": "Browser-style history forward button"
+        },
+        "search": {
+            "removeHistory": "Accessible label; {{query}} is a past search term"
+        },
+        "ui": {
+            "explicit": {
+                "badge": "One-letter explicit-content badge shown next to track titles; keep to one character",
+                "label": "Accessible label for the explicit badge"
+            },
+            "toaster": {
+                "label": "Accessible name of the notifications region",
+                "close": "Close button on a notification toast"
+            },
+            "shelf": {
+                "scrollBackward": "Scroll a horizontal row toward its start. In right-to-left languages this scrolls right; translate by meaning (previous items)",
+                "scrollForward": "Scroll a horizontal row toward its end. In right-to-left languages this scrolls left; translate by meaning (next items)"
+            },
+            "filter": {
+                "placeholder": "Placeholder of a filter field; {{label}} is an already translated noun such as 'Filter tracks', followed by an ellipsis"
+            },
+            "media": {
+                "play": "Accessible label; {{title}} is a track, album or playlist name",
+                "pause": "Accessible label; {{title}} is a track, album or playlist name"
+            }
+        },
+        "palette": {
+            "groups": {
+                "navigation": "Group headings in the command palette (short)",
+                "playback": "Group headings in the command palette (short)",
+                "nowPlaying": "Group headings in the command palette (short)",
+                "view": "Group headings in the command palette (short)",
+                "queue": "Group headings in the command palette (short)",
+                "audio": "Group headings in the command palette (short)",
+                "account": "Group headings in the command palette (short)",
+                "library": "Group headings in the command palette (short)",
+                "theme": "Group headings in the command palette (short)",
+                "system": "Group headings in the command palette (short)"
+            },
+            "footer": {
+                "navigate": "Keyboard hint after arrow keys in the command palette footer (short)",
+                "select": "Keyboard hint after the Enter key (short)",
+                "close": "Keyboard hint after the Esc key (short)"
+            },
+            "keywords": {
+                "likeTrack": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "radio": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "nowPlaying": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "volumeUp": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "volumeDown": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "visualizerPreset": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "quality": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "sleepTimer": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "createPlaylist": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "downloadTrack": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "likeQueue": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "downloadQueue": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "viewProfile": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "editProfile": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "createFolder": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "theme": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "clearCache": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "shortcuts": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "exportData": "Hidden search synonyms, space separated; translate freely and add local synonyms",
+                "searchSettings": "Hidden search synonyms, space separated; translate freely and add local synonyms"
+            },
+            "settingsGroup": "Command palette group heading; {{tab}} is a translated settings tab name"
+        },
+        "about": {
+            "commit": "Label for the git commit hash of the build (short)",
+            "love": "Accessible label for a heart icon in 'made with love by'",
+            "legal": "Legal disclaimer; <br/> is a line break"
+        }
+    }
+}

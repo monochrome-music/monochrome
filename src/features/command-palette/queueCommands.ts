@@ -1,6 +1,7 @@
 import { Download, Heart, ListMusic } from 'lucide-react';
 import type { Track } from '@/engine/types';
 import { downloadTracks, likeTracks } from '@/features/shared';
+import { i18n } from '@/i18n';
 import { useQueue } from '@/stores/queue';
 import { toast } from '@/ui';
 import type { Command } from './commands';
@@ -10,7 +11,7 @@ const queueTracks = (): Track[] => useQueue.getState().items.map((entry) => entr
 
 const withQueue = (action: (tracks: Track[]) => Promise<void>) => () => {
     const tracks = queueTracks();
-    if (tracks.length === 0) toast('Queue is empty');
+    if (tracks.length === 0) toast(i18n.t('shell.palette.toasts.queueEmpty'));
     else void action(tracks);
 };
 
@@ -19,9 +20,9 @@ export const queueCommands = (track: Track | null): Command[] => [
         ? [
               {
                   id: 'play:download',
-                  label: 'Download current track',
-                  group: 'Now playing',
-                  keywords: 'download save current',
+                  label: i18n.t('shell.palette.commands.downloadTrack'),
+                  group: i18n.t('shell.palette.groups.nowPlaying'),
+                  keywords: i18n.t('shell.palette.keywords.downloadTrack'),
                   icon: icon(Download),
                   run: () => void downloadTracks([track]),
               },
@@ -29,17 +30,17 @@ export const queueCommands = (track: Track | null): Command[] => [
         : []),
     {
         id: 'queue:like-all',
-        label: 'Like all in queue',
-        group: 'Queue',
-        keywords: 'like all favorite heart',
+        label: i18n.t('shell.palette.commands.likeQueue'),
+        group: i18n.t('shell.palette.groups.queue'),
+        keywords: i18n.t('shell.palette.keywords.likeQueue'),
         icon: icon(Heart),
         run: withQueue(likeTracks),
     },
     {
         id: 'queue:download',
-        label: 'Download queue',
-        group: 'Queue',
-        keywords: 'download save all',
+        label: i18n.t('shell.palette.commands.downloadQueue'),
+        group: i18n.t('shell.palette.groups.queue'),
+        keywords: i18n.t('shell.palette.keywords.downloadQueue'),
         icon: icon(ListMusic),
         run: withQueue(downloadTracks),
     },

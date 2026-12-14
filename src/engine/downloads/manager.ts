@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n';
+import { formatList } from '@/i18n/format';
 import { isAbortError } from '@/lib/async';
 import { uuid } from '@/lib/id';
 import { describeDownloadError } from './errors';
@@ -26,9 +28,9 @@ interface JobOutcome {
 
 export const describeFailedTracks = (titles: readonly string[] | undefined, limit = 3): string => {
     if (!titles?.length) return '';
-    const shown = titles.slice(0, limit).join(', ');
+    const shown = formatList(titles.slice(0, limit), { type: 'unit' });
     const rest = titles.length - limit;
-    return rest > 0 ? `${shown} and ${rest} more` : shown;
+    return rest > 0 ? i18n.t('engine.downloads.failedMore', { titles: shown, count: rest }) : shown;
 };
 
 interface JobSpec {
@@ -108,7 +110,7 @@ export class DownloadManager {
                 status: 'queued',
                 progress: {
                     fraction: null,
-                    label: 'Queued',
+                    label: i18n.t('engine.downloads.progress.queued'),
                     current: 0,
                     total: spec.total,
                     failed: 0,
@@ -130,7 +132,7 @@ export class DownloadManager {
         this.controllers.get(id)?.abort();
         this.update(id, {
             status: 'cancelled',
-            progress: { ...job.progress, label: 'Cancelled', ...IDLE },
+            progress: { ...job.progress, label: i18n.t('engine.downloads.progress.cancelled'), ...IDLE },
         });
         this.pump();
     }
@@ -142,7 +144,14 @@ export class DownloadManager {
             status: 'queued',
             error: null,
             outcome: null,
-            progress: { ...job.progress, fraction: null, label: 'Queued', current: 0, failed: 0, ...IDLE },
+            progress: {
+                ...job.progress,
+                fraction: null,
+                label: i18n.t('engine.downloads.progress.queued'),
+                current: 0,
+                failed: 0,
+                ...IDLE,
+            },
         });
         this.pump();
     }
@@ -191,7 +200,7 @@ export class DownloadManager {
             }
         };
         this.update(id, { status: 'running' });
-        report({ label: 'Starting' });
+        report({ label: i18n.t('engine.downloads.progress.starting') });
         try {
             const outcome = (await spec.run({ signal: controller.signal, report })) ?? null;
             if (controller.signal.aborted) return;
@@ -201,7 +210,16 @@ export class DownloadManager {
                 status,
                 outcome,
                 error: status === 'failed' ? (outcome?.firstError ?? null) : null,
-                ...(progress ? { progress: { ...progress, fraction: 1, label: 'Done', ...IDLE } } : {}),
+                ...(progress
+                    ? {
+                          progress: {
+                              ...progress,
+                              fraction: 1,
+                              label: i18n.t('engine.downloads.progress.done'),
+                              ...IDLE,
+                          },
+                      }
+                    : {}),
             });
         } catch (error) {
             if (controller.signal.aborted) return;

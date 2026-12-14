@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import {
     getLastfmRecentTracks,
@@ -8,6 +9,7 @@ import {
 } from '@/engine/scrobble/lastfm-profile';
 import type { RequestOptions } from '@/engine/api/http';
 import { albumPath, artistPath, coverSrc, playTracksFrom, useQuery } from '@/features/shared';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { MediaCard, MediaGrid, Section, toast, TrackList, TrackRow } from '@/ui';
 import {
@@ -33,12 +35,14 @@ const useImage = (kind: LastfmKind, entry: LastfmEntry): string | null => {
 };
 
 const run = (task: () => Promise<unknown>) => () =>
-    void task().catch((error: unknown) => toast.error('Lookup failed', { description: errorMessage(error) }));
+    void task().catch((error: unknown) =>
+        toast.error(i18n.t('account.profile.lastfm.lookupFailed'), { description: errorMessage(error) })
+    );
 
 const playEntry = async (entry: LastfmEntry) => {
     const track = await findCatalogTrack(entry);
     if (track) await playTracksFrom([track]);
-    else toast.warning('Track not found');
+    else toast.warning(i18n.t('account.profile.lastfm.trackNotFound'));
 };
 
 function LastfmTrackRow({ entry, aside }: { entry: LastfmEntry; aside: string }) {
@@ -61,7 +65,12 @@ function LastfmCard({ kind, entry }: { kind: Exclude<LastfmKind, 'track'>; entry
     const open = run(async () => {
         const id = kind === 'artist' ? await findCatalogArtistId(entry) : await findCatalogAlbumId(entry);
         if (id) navigate(kind === 'artist' ? artistPath(id) : albumPath(id));
-        else toast.warning(`${kind === 'artist' ? 'Artist' : 'Album'} not found in library`);
+        else
+            toast.warning(
+                kind === 'artist'
+                    ? i18n.t('account.profile.lastfm.artistNotFound')
+                    : i18n.t('account.profile.lastfm.albumNotFound')
+            );
     });
     return (
         <MediaCard
@@ -110,16 +119,22 @@ const CardSection = ({ title, kind, entries }: CardSectionProps) =>
     );
 
 export function LastfmSections({ user }: { user: string }) {
+    const { t } = useTranslation();
     const recent = useLastfmList('recent', user, getLastfmRecentTracks);
     const artists = useLastfmList('artists', user, getLastfmTopArtists);
     const albums = useLastfmList('albums', user, getLastfmTopAlbums);
     const tracks = useLastfmList('tracks', user, getLastfmTopTracks);
     return (
         <>
-            <TrackSection title="Recent Scrobbling" entries={recent} aside={scrobbleTime} note="Powered by Last.fm" />
-            <CardSection title="Top Artists" kind="artist" entries={artists} />
-            <CardSection title="Top Albums" kind="album" entries={albums} />
-            <TrackSection title="Top Tracks" entries={tracks} aside={plays} />
+            <TrackSection
+                title={t('account.profile.lastfm.recent')}
+                entries={recent}
+                aside={scrobbleTime}
+                note={t('account.profile.lastfm.poweredBy')}
+            />
+            <CardSection title={t('account.profile.lastfm.topArtists')} kind="artist" entries={artists} />
+            <CardSection title={t('account.profile.lastfm.topAlbums')} kind="album" entries={albums} />
+            <TrackSection title={t('account.profile.lastfm.topTracks')} entries={tracks} aside={plays} />
         </>
     );
 }

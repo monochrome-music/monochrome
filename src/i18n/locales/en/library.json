@@ -1,0 +1,150 @@
+{
+    "page": {
+        "sections": "Library sections",
+        "filter": "Filter library"
+    },
+    "tabs": {
+        "likedTracks": "Liked Tracks",
+        "localFiles": "Local Files",
+        "downloaded": "Downloaded"
+    },
+    "myPlaylists": {
+        "title": "My Playlists",
+        "newFolder": "New folder",
+        "newPlaylist": "New playlist",
+        "create": "Create playlist"
+    },
+    "folder": {
+        "type": "Folder",
+        "moreOptions": "More options for {{name}}",
+        "rename": "Rename folder",
+        "delete": "Delete folder",
+        "deleteConfirm": {
+            "title": "Delete {{name}}?",
+            "description": "The folder will be removed. Playlists inside it stay in your library."
+        },
+        "deleted": "Deleted {{name}}",
+        "playlistAdded": "Playlist added to folder",
+        "addFailed": "Could not add playlist",
+        "created": "Created {{date}}",
+        "notFoundDescription": "It may have been deleted.",
+        "goToLibrary": "Go to Library",
+        "empty": {
+            "title": "This folder is empty",
+            "missing": "Some playlists may have been deleted.",
+            "description": "Add playlists here, or drag one onto the folder in your Library."
+        },
+        "manage": {
+            "label": "Manage playlists",
+            "add": "Add playlists",
+            "inFolder": "Playlists in this folder",
+            "createFirst": "Create a playlist first",
+            "updateFailed": "Could not update folder"
+        }
+    },
+    "local": {
+        "accessFailed": "Failed to access folder",
+        "listLabel": "Local files",
+        "noAudioFiles": "No audio files in \"{{folder}}\"",
+        "playFromDevice": "Play files from your device",
+        "selectDescription": "Select a folder on your device to play local files. Metadata reading is basic (FLAC/MP3 tags).",
+        "loadFolder": "Load \"{{folder}}\"",
+        "changeFolder": "Change Folder",
+        "selectFolder": "Select Music Folder",
+        "summary_one": "{{folder}} · {{count}} file",
+        "summary_other": "{{folder}} · {{count}} files",
+        "unsupported": {
+            "title": "Local Files unavailable",
+            "brave": "We've detected you're on Brave, which disables the File System Access API by default. Paste {{flag}} into your address bar, change it to Enabled, and relaunch your browser.",
+            "engine": "Local Files is only available on Chromium-based browsers because Firefox and Safari do not support the File System Access API. We recommend <link>Helium</link>.",
+            "generic": "Your browser doesn't support the File System Access API, which is required for Local Files. We recommend <link>Helium</link>."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "No liked tracks yet",
+            "description": "Tap the heart on any track to save it here."
+        },
+        "view": "View",
+        "listView": "List view",
+        "cardView": "Card view",
+        "listLabel": "Liked tracks"
+    },
+    "favorites": {
+        "emptyAlbums": "No liked albums yet",
+        "emptyArtists": "No liked artists yet",
+        "emptyPlaylists": "No liked playlists or mixes yet"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "Remove downloads?",
+            "description_one": "Remove all {{count}} track ({{size}}) from this device?",
+            "description_other": "Remove all {{count}} tracks ({{size}}) from this device?"
+        },
+        "removeAll": "Remove all downloads",
+        "listLabel": "Downloaded tracks",
+        "empty": {
+            "title": "No downloads yet",
+            "description": "Right-click a track, album or playlist and choose Download for offline."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "Public playlist",
+            "private": "Private playlist"
+        },
+        "empty": {
+            "title": "This playlist is empty",
+            "description": "Add tracks from any track menu, or pick from the suggestions below."
+        },
+        "notFoundDescription": "If this is a custom playlist, make sure it is set to public.",
+        "searchTracks": "Search tracks",
+        "updateFailed": "Could not update playlist",
+        "nowPublic": "Playlist is now public",
+        "nowPrivate": "Playlist is now private",
+        "moreOptions": "More options for {{name}}",
+        "editDetails": "Edit details",
+        "deleted": "Deleted {{name}}",
+        "deleteConfirm": {
+            "title": "Delete {{name}}?",
+            "description": "This playlist will be permanently removed from your library."
+        },
+        "menu": {
+            "public": "Public playlist",
+            "exportCsv": "Export as CSV",
+            "exportJson": "Export as JSON",
+            "delete": "Delete playlist"
+        },
+        "sort": {
+            "label": "Sort tracks",
+            "by": "Sort by",
+            "custom": "Playlist order",
+            "title": "Title (A-Z)",
+            "artist": "Artist (A-Z)",
+            "album": "Album (A-Z)"
+        },
+        "recommended": {
+            "title": "Recommended songs",
+            "refresh": "Refresh recommendations",
+            "addTrack": "Add {{title}} to {{name}}",
+            "added": "Added to {{name}}",
+            "addFailed": "Could not add track",
+            "loadFailed": "Could not load recommendations.",
+            "none": "No recommendations right now."
+        }
+    },
+    "recent": {
+        "title": "Recently played",
+        "clear": "Clear history",
+        "clearConfirm": {
+            "title": "Clear listening history?",
+            "description": "Clear all recently played tracks? This cannot be undone.",
+            "confirm": "Clear"
+        },
+        "cleared": "History cleared",
+        "clearFailed": "Could not clear history",
+        "empty": "You haven't played any tracks yet.",
+        "today": "Today",
+        "yesterday": "Yesterday"
+    }
+}

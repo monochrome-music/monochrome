@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 import type { StreamProbe } from '../types';
 
 type HeadInfo = Pick<StreamProbe, 'codec' | 'lossless'> &
@@ -74,18 +75,22 @@ export const servedLabel = (info: StreamProbe | null): string => {
 };
 
 export const servedDetails = (info: StreamProbe): [label: string, value: string][] => {
-    const rows: [string, string][] = [['Source', info.source || 'Auto']];
+    const t = i18n.t;
+    const rows: [string, string][] = [[t('engine.probe.source'), info.source || t('engine.probe.auto')]];
     if (info.lossless) {
-        rows.push(['Format', 'FLAC (lossless)']);
-        if (info.bitDepth) rows.push(['Bit depth', `${info.bitDepth}-bit`]);
-        if (info.sampleRateHz) rows.push(['Sample rate', `${khz(info.sampleRateHz)} kHz`]);
+        rows.push([t('engine.probe.format'), t('engine.probe.lossless', { format: 'FLAC' })]);
+        if (info.bitDepth) rows.push([t('engine.probe.bitDepth'), t('engine.probe.bits', { value: info.bitDepth })]);
+        if (info.sampleRateHz)
+            rows.push([t('engine.probe.sampleRate'), t('engine.probe.kilohertz', { value: khz(info.sampleRateHz) })]);
     } else {
-        rows.push(['Format', `${servedLabel({ ...info, bitrateKbps: null })} (lossy)`]);
-        if (info.bitrateKbps) rows.push(['Bitrate', `${info.bitrateKbps} kbps`]);
+        rows.push([
+            t('engine.probe.format'),
+            t('engine.probe.lossy', { format: servedLabel({ ...info, bitrateKbps: null }) }),
+        ]);
+        if (info.bitrateKbps)
+            rows.push([t('engine.probe.bitrate'), t('engine.probe.kilobits', { value: info.bitrateKbps })]);
     }
-    if (info.channels) {
-        rows.push(['Channels', info.channels === 2 ? 'Stereo' : info.channels === 1 ? 'Mono' : String(info.channels)]);
-    }
+    if (info.channels) rows.push([t('engine.probe.channels'), channelLabel(info.channels) ?? '']);
     return rows;
 };
 
@@ -98,9 +103,9 @@ export const qualityTier = (info: StreamProbe): QualityTier => {
 
 export const channelLabel = (channels: number | null): string | null => {
     if (!channels) return null;
-    if (channels === 1) return 'Mono';
-    if (channels === 2) return 'Stereo';
-    return `${channels} ch`;
+    if (channels === 1) return i18n.t('engine.probe.mono');
+    if (channels === 2) return i18n.t('engine.probe.stereo');
+    return i18n.t('engine.probe.channelCount', { count: channels });
 };
 
 export const pcmKbps = (info: StreamProbe): number | null =>

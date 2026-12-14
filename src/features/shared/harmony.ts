@@ -1,5 +1,6 @@
 import { getAlbum } from '@/engine/api/catalog';
 import type { Album } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { toast } from '@/ui';
 
@@ -13,6 +14,6 @@ export const openInHarmony = async (album: Album): Promise<void> => {
         if (tab) tab.location.href = harmonyUrl(gtin);
     } catch (error) {
         tab?.close();
-        toast.error('Could not open Harmony', { description: errorMessage(error) });
+        toast.error(i18n.t('shared.menu.harmonyFailed'), { description: errorMessage(error) });
     }
 };

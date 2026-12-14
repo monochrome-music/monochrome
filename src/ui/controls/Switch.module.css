@@ -23,7 +23,7 @@
 .thumb {
     position: absolute;
     top: var(--pad);
-    left: var(--pad);
+    inset-inline-start: var(--pad);
     width: var(--thumb);
     height: var(--thumb);
     border-radius: var(--radius-full);
@@ -41,6 +41,10 @@
 .thumb[data-checked] {
     transform: translateX(calc(var(--track-w) - var(--thumb) - var(--pad) * 2));
     background: var(--color-on-primary);
+}
+
+[dir='rtl'] .thumb[data-checked] {
+    transform: translateX(calc((var(--track-w) - var(--thumb) - var(--pad) * 2) * -1));
 }
 
 .switch[data-disabled] {

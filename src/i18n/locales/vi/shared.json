@@ -1,0 +1,270 @@
+{
+    "artistSeparator": ", ",
+    "actions": {
+        "playNextOne": "Sẽ phát “{{title}}” tiếp theo",
+        "playNextMany_other": "Sẽ phát {{count}} bài hát tiếp theo",
+        "addedToQueueOne": "Đã thêm “{{title}}” vào danh sách chờ",
+        "addedToQueueMany_other": "Đã thêm {{count}} bài hát vào danh sách chờ",
+        "radioStarted": "Đã bật Radio vô tận",
+        "radioBasedOn": "Dựa trên {{title}}",
+        "linkCopied": "Đã sao chép liên kết vào bộ nhớ tạm!",
+        "likedOne": "Đã thích “{{title}}”",
+        "likedMany_other": "Đã thích {{count}} bài hát",
+        "likeAlbumFailed": "Không thể thích các bài hát của album",
+        "alreadyLiked": "Đã có trong mục Đã thích",
+        "signInToShare": "Đăng nhập để chia sẻ danh sách phát. Liên kết công khai chỉ hoạt động với danh sách phát đã đồng bộ.",
+        "nothingToPlay": "Không có gì để phát",
+        "playFailed": "Không thể phát"
+    },
+    "like": {
+        "add": "Thêm vào Đã thích",
+        "remove": "Xóa khỏi Đã thích"
+    },
+    "blocking": {
+        "blockedItem": "Đã chặn “{{title}}”",
+        "unblockedItem": "Đã bỏ chặn “{{title}}”",
+        "blockedArtist": "Đã chặn {{name}}",
+        "unblockedArtist": "Đã bỏ chặn {{name}}",
+        "reasonTrack": "Bài hát bị chặn",
+        "reasonArtist": "Nghệ sĩ bị chặn",
+        "reasonAlbum": "Album bị chặn"
+    },
+    "addToPlaylist": {
+        "alreadyAdded": "Đã có",
+        "newPlaylist": "Danh sách phát mới",
+        "filter": "Lọc danh sách phát",
+        "noMatches": "Không có danh sách phát phù hợp",
+        "added_other": "Đã thêm {{count}} bài hát vào {{playlist}}",
+        "alreadyIn": "Đã có trong {{playlist}}"
+    },
+    "cards": {
+        "moreOptionsFor": "Tùy chọn khác cho {{name}}",
+        "mix": "Mix",
+        "yearPrefix": "{{year}} · ",
+        "artistsYear": "{{artists}} • {{year}}"
+    },
+    "collection": {
+        "moreOptions": "Tùy chọn khác"
+    },
+    "menu": {
+        "shufflePlay": "Phát ngẫu nhiên",
+        "startRadio": "Bật radio",
+        "startInfiniteRadio": "Bật Radio vô tận",
+        "noTracks": "Không tìm thấy bài hát nào",
+        "loadFailed": "Không thể tải bài hát",
+        "saveToLibrary": "Lưu vào thư viện",
+        "removeFromLibrary": "Xóa khỏi thư viện",
+        "pin": "Ghim vào thanh bên",
+        "unpin": "Bỏ ghim",
+        "openInHarmony": "Mở trong Harmony",
+        "harmonyFailed": "Không thể mở Harmony",
+        "editDetails": "Sửa thông tin",
+        "deletePlaylist": "Xóa danh sách phát",
+        "deleteConfirm": {
+            "title": "Xóa {{name}}?",
+            "description": "Danh sách phát này sẽ bị xóa vĩnh viễn khỏi thư viện của bạn."
+        },
+        "deleted": "Đã xóa {{name}}",
+        "openInNewTab": "Mở trong thẻ mới",
+        "blockTrack": "Chặn bài hát",
+        "unblockTrack": "Bỏ chặn bài hát",
+        "blockAlbum": "Chặn album",
+        "unblockAlbum": "Bỏ chặn album",
+        "blockArtist": "Chặn nghệ sĩ",
+        "unblockArtist": "Bỏ chặn nghệ sĩ",
+        "removeFromPlaylist": "Xóa khỏi danh sách phát",
+        "requestInParty": "Yêu cầu trong phòng",
+        "requested": "Đã yêu cầu “{{title}}”",
+        "goToPodcast": "Đi tới podcast",
+        "goToProject": "Đi tới dự án",
+        "trackInfo": "Thông tin bài hát",
+        "openOriginalUrl": "Mở URL gốc",
+        "likeAll": "Thích tất cả"
+    },
+    "track": {
+        "unavailable": "Bài hát này hiện không khả dụng",
+        "blocked": "Đã chặn: {{reason}}",
+        "reorder": "Sắp xếp lại {{title}}. Dùng Alt + phím mũi tên để di chuyển"
+    },
+    "selection": {
+        "label": "Bài hát đã chọn",
+        "count_other": "Đã chọn {{count}}",
+        "clear": "Bỏ chọn"
+    },
+    "clipboard": {
+        "pasted_other": "Đã dán {{count}} bài hát vào {{playlist}}",
+        "copied_other": "Đã sao chép {{count}} bài hát"
+    },
+    "pageStates": {
+        "notFound": "{{what}} không tồn tại",
+        "notFoundDescription": "Có thể {{whatLower}} này đã bị xóa hoặc không còn khả dụng.",
+        "goHome": "Về trang chủ",
+        "loadFailed": "Không thể tải {{whatLower}} này",
+        "tryAgain": "Thử lại",
+        "unavailable": "Không khả dụng",
+        "noMatches": "Không có kết quả phù hợp"
+    },
+    "form": {
+        "name": "Tên",
+        "optional": "Không bắt buộc"
+    },
+    "folderForm": {
+        "updated": "Đã cập nhật thư mục",
+        "created": "Đã tạo {{name}}",
+        "saveFailed": "Không thể lưu thư mục",
+        "editTitle": "Sửa thư mục",
+        "createTitle": "Tạo thư mục",
+        "namePlaceholder": "Thư mục của tôi",
+        "coverUrl": "URL ảnh bìa"
+    },
+    "cover": {
+        "label": "Ảnh bìa",
+        "placeholder": "Dán URL hình ảnh, hoặc để trống để dùng ảnh ghép",
+        "upload": "Tải lên",
+        "uploaded": "Đã tải ảnh bìa lên",
+        "uploadFailed": "Tải ảnh bìa lên thất bại – hãy thử dùng URL",
+        "notImage": "Vui lòng chọn một tệp hình ảnh",
+        "tooLarge": "Tệp vượt quá 10 MB",
+        "failedStatus": "Tải lên thất bại: {{status}}"
+    },
+    "playlistForm": {
+        "editTitle": "Sửa danh sách phát",
+        "createTitle": "Tạo danh sách phát",
+        "namePlaceholder": "Tên danh sách phát",
+        "description": "Mô tả",
+        "descriptionPlaceholder": "Thêm mô tả (không bắt buộc)",
+        "public": "Danh sách phát công khai",
+        "publicHint": "Bất kỳ ai có liên kết đều có thể nghe",
+        "publicSignIn": "Đăng nhập để công khai và chia sẻ danh sách phát",
+        "tracksAdded_other": "Sẽ thêm {{count}} bài hát",
+        "created": "Đã tạo {{name}}",
+        "updated": "Đã cập nhật danh sách phát",
+        "saveFailed": "Không thể lưu danh sách phát",
+        "noValidTracks": "Không tìm thấy bài hát hợp lệ nào trong tệp"
+    },
+    "import": {
+        "title": "Nhập bài hát từ tệp",
+        "format": "Định dạng nhập",
+        "chooseFile": "Chọn tệp",
+        "noFile": "Chưa chọn tệp",
+        "hints": {
+            "jspf": "Danh sách phát JSON, có cả ID MusicBrainz.",
+            "xspf": "Từ VLC, Audacious, Clementine và các ứng dụng khác.",
+            "xml": "Danh sách phát XML từ iTunes, Winamp và các ứng dụng khác.",
+            "m3u": "Tệp M3U mở rộng / M3U8."
+        },
+        "guideSpotify": "Xuất bằng <link>Exportify</link>, rồi chọn tệp .csv.",
+        "guideApple": "Xuất bằng <link>TuneMyMusic</link>, rồi chọn tệp .csv. Dữ liệu xuất từ Apple Music khớp kém chính xác hơn.",
+        "csvEnglish": "Tiêu đề cột CSV phải bằng tiếng Anh.",
+        "strictAlbum": "Khớp album nghiêm ngặt",
+        "strictAlbumHint": "Chỉ khớp bài hát thuộc cùng album.",
+        "warning": "Việc khớp bài hát không hoàn hảo, hãy kiểm tra lại danh sách phát sau khi nhập.",
+        "progress": "Tiến trình nhập",
+        "progressCount": "{{current}} / {{total}}",
+        "reading": "Đang đọc tệp {{format}}…",
+        "addingToLibrary": "Đang thêm vào thư viện…",
+        "creatingPlaylist": "Đang tạo danh sách phát: {{item}}",
+        "addingTrack": "Đang thêm bài hát: {{item}}",
+        "addingAlbum": "Đang thêm album: {{item}}",
+        "addingArtist": "Đang thêm nghệ sĩ: {{item}}",
+        "librarySummary": "Đã nhập vào thư viện: {{items}}.",
+        "librarySummaryMissing_other": "Đã nhập vào thư viện: {{items}}. Không tìm thấy {{count}} mục.",
+        "nothingNew": "không có gì mới",
+        "missing": {
+            "title": "Một số bài hát chưa được thêm",
+            "description": "Có thể do lỗi khi nhập, hãy thử tự tìm và thêm các bài này. Cũng có thể Monochrome không có chúng.",
+            "copyFailed": "Không thể sao chép vào bộ nhớ tạm",
+            "copied": "Đã sao chép!",
+            "copy": "Sao chép vào bộ nhớ tạm",
+            "exportCsv": "Xuất dạng CSV",
+            "ok": "OK",
+            "listLabel_other": "{{count}} bài hát bị thiếu"
+        }
+    },
+    "quality": {
+        "tiers": {
+            "hires": "Hi-Res Lossless",
+            "lossless": "Lossless",
+            "lossy": "Nén có tổn hao"
+        },
+        "level": "Mức chất lượng {{level}}/{{max}}",
+        "bitDepth": "{{value}} bit",
+        "sampleRate": "{{value}} kHz",
+        "bitrate": "{{value}} kbps",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channels": "{{count}} kênh",
+        "via": "qua {{source}}",
+        "pcmVia": "{{kbps}} kbps · qua {{source}}",
+        "auto": "tự động"
+    },
+    "downloads": {
+        "title": "Tải xuống",
+        "activeLabel_other": "Tải xuống, {{count}} đang chạy",
+        "failed": "Tải xuống thất bại",
+        "inProgress_other": "{{count}} đang tải",
+        "inProgressSpeed_other": "{{count}} đang tải · {{speed}}/s",
+        "allDone": "Đã xong tất cả",
+        "nothingSaved": "Chưa lưu gì",
+        "nothingYet": "Chưa có gì",
+        "groupActive": "Đang tải",
+        "groupFinished": "Đã xong",
+        "clear": "Xóa",
+        "empty": "Không có tải xuống nào",
+        "emptyDescription": "Album, danh sách phát và bài hát bạn tải xuống sẽ hiện ở đây.",
+        "converting": "Đang chuyển đổi",
+        "progressLabel": "Tiến trình {{title}}",
+        "showTracks": "Hiện bài hát",
+        "hideTracks": "Ẩn bài hát",
+        "retry": "Thử lại {{title}}",
+        "cancel": "Hủy {{title}}",
+        "remove": "Xóa {{title}}",
+        "detail": {
+            "waiting": "Đang chờ bắt đầu",
+            "sizeOf": "{{received}} / {{total}}",
+            "countOf": "{{current}} / {{total}}",
+            "downloading": "Đang tải xuống",
+            "failedCount_other": "{{count}} thất bại",
+            "speed": "{{speed}}/s",
+            "cancelled": "Đã hủy",
+            "failed": "Thất bại",
+            "partial": "{{failed}}/{{total}} thất bại",
+            "partialNames": "{{failed}}/{{total}} thất bại · {{names}}",
+            "savedMany_other": "Đã lưu {{count}} bài hát",
+            "saved": "Đã lưu"
+        }
+    },
+    "appDownload": {
+        "title": "Tải ứng dụng",
+        "intro": "Monochrome trên điện thoại và máy tính. Đăng nhập để đồng bộ thư viện và chuyển phát nhạc giữa các thiết bị.",
+        "olderVersions": "Phiên bản cũ và ghi chú phát hành: <mobile>di động</mobile> · <desktop>máy tính</desktop>",
+        "viewOnGithub": "Xem trên GitHub",
+        "addToAltStore": "Thêm vào AltStore",
+        "addToSideStore": "Thêm vào SideStore",
+        "yourDevice": "Thiết bị của bạn",
+        "version": "v{{version}}",
+        "notes": {
+            "android": "Cài đặt tệp APK. Có thể bạn cần cho phép trình duyệt cài đặt ứng dụng.",
+            "ios": "IPA chưa ký. Cài đặt bằng AltStore, SideStore hoặc công cụ tương tự.",
+            "windows": "Windows 10 và 11, 64-bit.",
+            "macos": "Máy Mac dùng Apple Silicon.",
+            "linux": "64-bit. AppImage chạy được trên hầu hết các bản phân phối."
+        }
+    },
+    "offline": {
+        "downloaded": "Đã tải xuống",
+        "removeDownload": "Xóa bản tải xuống",
+        "downloading": "Đang tải xuống để nghe ngoại tuyến…",
+        "download": "Tải xuống để nghe ngoại tuyến",
+        "removedFromCollection_other": "Đã xóa {{count}} bản tải xuống khỏi {{name}}",
+        "nothingEligible": "Không có nội dung nào ở đây có thể tải xuống để nghe ngoại tuyến",
+        "removedOne": "Đã xóa bản tải xuống: {{name}}",
+        "removed_other": "Đã xóa {{count}} bản tải xuống",
+        "downloadingOne": "Đang tải xuống {{name}} để nghe ngoại tuyến",
+        "downloadingMany_other": "Đang tải xuống {{count}} bài hát để nghe ngoại tuyến",
+        "failed": "{{failed}}/{{total}} bản tải xuống ngoại tuyến thất bại",
+        "available": "{{name}} đã sẵn sàng để nghe ngoại tuyến",
+        "availableMany_other": "{{name}} đã sẵn sàng để nghe ngoại tuyến ({{count}} bài hát)",
+        "notice": "Bạn đang ngoại tuyến. Một số tính năng có thể không hoạt động."
+    }
+}

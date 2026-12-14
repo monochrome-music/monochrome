@@ -2,6 +2,9 @@ import { create } from 'zustand';
 import { servedDetails, servedLabel } from '@/engine/api/probe';
 import type { StreamProbe, Track } from '@/engine/types';
 import { trackArtists } from '@/features/shared/paths';
+import { i18n } from '@/i18n';
+import { formatDate } from '@/i18n/format';
+import type { MessageKey } from '@/i18n/keys';
 import { formatTime } from '@/lib/format';
 
 export type InfoRow = [label: string, value: string];
@@ -13,10 +16,14 @@ interface TrackInfo {
     ids: InfoRow[];
 }
 
-const date = (value: string | null | undefined) => (value ? new Date(value).toLocaleDateString() : 'Unknown');
+const unknown = () => i18n.t('common.state.unknown');
+
+const date = (value: string | null | undefined) => (value ? formatDate(value, {}) : unknown());
+
+const label = (key: string) => i18n.t(`catalog.trackInfo.fields.${key}` as MessageKey);
 
 const present = (rows: [string, string | number | null | undefined | false][]): InfoRow[] =>
-    rows.flatMap(([label, value]) => (value ? [[label, String(value)] as InfoRow] : []));
+    rows.flatMap(([key, value]) => (value ? [[label(key), String(value)] as InfoRow] : []));
 
 const artistNames = (track: Track) =>
     trackArtists(track)
@@ -25,8 +32,13 @@ const artistNames = (track: Track) =>
 
 const qualityRows = (track: Track, served: StreamProbe | null): InfoRow[] =>
     served
-        ? [['Quality', servedLabel(served)], ...servedDetails(served)]
-        : [['Quality', track.audioQuality === 'LOSSLESS' ? 'Lossless' : track.audioQuality]];
+        ? [[label('quality'), servedLabel(served)], ...servedDetails(served)]
+        : [
+              [
+                  label('quality'),
+                  track.audioQuality === 'LOSSLESS' ? i18n.t('catalog.trackInfo.lossless') : track.audioQuality,
+              ],
+          ];
 
 export const trackInfo = (track: Track, served: StreamProbe | null = null): TrackInfo => {
     const { source } = track;
@@ -34,44 +46,44 @@ export const trackInfo = (track: Track, served: StreamProbe | null = null): Trac
         const { tracker } = source;
         return {
             rows: present([
-                ['Artist', artistNames(track)],
-                ['Era', tracker.era],
-                ['Timeline', tracker.timeline],
-                ['Category', tracker.category],
-                ['Track Number', track.trackNumber],
-                ['Duration', formatTime(track.duration)],
-                ['Quality', tracker.quality],
-                ['Available Length', tracker.availableLength],
+                ['artist', artistNames(track)],
+                ['era', tracker.era],
+                ['timeline', tracker.timeline],
+                ['category', tracker.category],
+                ['trackNumber', track.trackNumber],
+                ['duration', formatTime(track.duration)],
+                ['quality', tracker.quality],
+                ['availableLength', tracker.availableLength],
             ]),
             notes: tracker.description,
             sourceUrl: tracker.sourceUrl,
-            ids: present([['Track ID', track.id]]),
+            ids: present([['trackId', track.id]]),
         };
     }
     return {
         rows: [
             ...present([
-                ['Artist', artistNames(track)],
-                ['Album', track.album?.title || 'Unknown'],
-                ['Release Date', date(track.album?.releaseDate)],
-                ['Duration', formatTime(track.duration)],
-                ['Track Number', track.trackNumber],
-                ['Disc Number', track.discNumber],
-                ['Version', track.version],
-                ['Explicit', track.explicit && 'Yes'],
+                ['artist', artistNames(track)],
+                ['album', track.album?.title || unknown()],
+                ['releaseDate', date(track.album?.releaseDate)],
+                ['duration', formatTime(track.duration)],
+                ['trackNumber', track.trackNumber],
+                ['discNumber', track.discNumber],
+                ['version', track.version],
+                ['explicit', track.explicit && i18n.t('catalog.trackInfo.yes')],
             ]),
             ...qualityRows(track, served),
             ...present([
-                ['ISRC', track.isrc],
-                ['Label', track.album?.label],
-                ['Copyright', track.album?.copyright],
+                ['isrc', track.isrc],
+                ['label', track.album?.label],
+                ['copyright', track.album?.copyright],
             ]),
         ],
         notes: '',
         sourceUrl: '',
         ids: present([
-            ['Track ID', track.id],
-            ['Album ID', track.album?.id],
+            ['trackId', track.id],
+            ['albumId', track.album?.id],
         ]),
     };
 };

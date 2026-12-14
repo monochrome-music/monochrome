@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n';
+import type { MessageKey } from '@/i18n/keys';
 import { runAutoEq } from './autoeq-engine';
 import { biquadResponseDb, type EqBand, type FilterKind, type FrequencyPoint } from './biquad';
 
@@ -10,16 +12,28 @@ export const SPEAKER_CONFIGS = {
 export type SpeakerConfig = keyof typeof SPEAKER_CONFIGS;
 export type SpeakerChannelId = (typeof SPEAKER_CONFIGS)['7.1'][number];
 
-export const SPEAKER_CHANNEL_LABELS: Record<SpeakerChannelId, string> = {
-    FL: 'Front L',
-    FR: 'Front R',
-    C: 'Center',
-    LFE: 'Sub',
-    SL: 'Surr L',
-    SR: 'Surr R',
-    SBL: 'Back L',
-    SBR: 'Back R',
+const SPEAKER_CHANNEL_KEYS: Record<SpeakerChannelId, MessageKey> = {
+    FL: 'engine.speakers.frontLeft',
+    FR: 'engine.speakers.frontRight',
+    C: 'engine.speakers.center',
+    LFE: 'engine.speakers.sub',
+    SL: 'engine.speakers.surroundLeft',
+    SR: 'engine.speakers.surroundRight',
+    SBL: 'engine.speakers.backLeft',
+    SBR: 'engine.speakers.backRight',
 };
+
+export const speakerChannelLabel = (id: SpeakerChannelId): string => i18n.t(SPEAKER_CHANNEL_KEYS[id]);
+
+export const SPEAKER_CHANNEL_LABELS = Object.defineProperties(
+    {},
+    Object.fromEntries(
+        (Object.keys(SPEAKER_CHANNEL_KEYS) as SpeakerChannelId[]).map((id) => [
+            id,
+            { enumerable: true, get: () => speakerChannelLabel(id) },
+        ])
+    )
+) as Readonly<Record<SpeakerChannelId, string>>;
 
 export const DEFAULT_SPEAKER_TARGET = 'harman_room';
 

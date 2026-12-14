@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 import { uuid } from '@/lib/id';
 import type { Id, UserFolder } from '../types';
 import { emitLibraryChange } from './events';
@@ -25,20 +26,20 @@ export const createFolder = (name: string, cover: string | null = null): Promise
 
 export const updateFolder = async (id: Id, patch: FolderPatch): Promise<UserFolder> => {
     const folder = await getFolder(id);
-    if (!folder) throw new Error('Folder not found');
+    if (!folder) throw new Error(i18n.t('engine.library.folderNotFound'));
     return save({ ...folder, ...patch, updatedAt: Date.now() }, 'update');
 };
 
 export const addPlaylistToFolder = async (folderId: Id, playlistId: Id): Promise<UserFolder> => {
     const folder = await getFolder(folderId);
-    if (!folder) throw new Error('Folder not found');
+    if (!folder) throw new Error(i18n.t('engine.library.folderNotFound'));
     if (folder.playlists.includes(playlistId)) return folder;
     return updateFolder(folderId, { playlists: [...folder.playlists, playlistId] });
 };
 
 export const removePlaylistFromFolder = async (folderId: Id, playlistId: Id): Promise<UserFolder> => {
     const folder = await getFolder(folderId);
-    if (!folder) throw new Error('Folder not found');
+    if (!folder) throw new Error(i18n.t('engine.library.folderNotFound'));
     return updateFolder(folderId, { playlists: folder.playlists.filter((id) => id !== playlistId) });
 };
 

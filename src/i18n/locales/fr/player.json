@@ -1,0 +1,138 @@
+{
+    "bar": {
+        "label": "Lecteur"
+    },
+    "nowPlaying": {
+        "label": "En cours de lecture",
+        "close": "Fermer la lecture en cours",
+        "upNext": "À suivre",
+        "showLyrics": "Afficher les paroles",
+        "hideLyrics": "Masquer les paroles",
+        "showUi": "Afficher l'interface",
+        "hideUi": "Masquer l'interface",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Fermer la lecture en cours",
+        "hideUi": "Afficher/masquer l'interface",
+        "pauseResume": "Lire ou mettre en pause",
+        "next": "Titre suivant",
+        "previous": "Titre précédent",
+        "toggleLyrics": "Afficher/masquer les paroles",
+        "openNowPlaying": "Ouvrir la lecture en cours"
+    },
+    "partyButton": {
+        "defaultName": "Session d'écoute",
+        "summary_one": "{{name}} ({{count}} auditeur)",
+        "summary_many": "{{name}} ({{count}} d'auditeurs)",
+        "summary_other": "{{name}} ({{count}} auditeurs)",
+        "open": "Ouvrir la session d'écoute : {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Masquer la file d'attente",
+        "hideLyrics": "Masquer les paroles",
+        "noLyrics": "Pas de paroles"
+    },
+    "download": {
+        "file": "Télécharger le fichier"
+    },
+    "radio": {
+        "loading": "Recherche d'autres titres pour vous…"
+    },
+    "seek": "Position de lecture",
+    "sleep": {
+        "title": "Minuteur de veille",
+        "titleActive": "Minuteur de veille (activé)",
+        "endOfTrack": "Fin du titre",
+        "extend": "+{{duration}}",
+        "off": "Désactiver",
+        "customMinutes": "Minutes personnalisées",
+        "customPlaceholder": "Min perso.",
+        "start": "Lancer",
+        "stopAfterTrack": "La lecture s'arrêtera après ce titre",
+        "set_one": "Minuteur de veille réglé sur {{count}} minute",
+        "set_many": "Minuteur de veille réglé sur {{count}} de minutes",
+        "set_other": "Minuteur de veille réglé sur {{count}} minutes",
+        "turnedOff": "Minuteur de veille désactivé"
+    },
+    "transport": {
+        "enableShuffle": "Activer la lecture aléatoire",
+        "disableShuffle": "Désactiver la lecture aléatoire",
+        "repeatOff": "Répétition désactivée",
+        "repeatAll": "Tout répéter",
+        "repeatOne": "Répéter le titre"
+    },
+    "volume": {
+        "label": "Volume",
+        "mute": "Couper le son",
+        "unmute": "Réactiver le son"
+    },
+    "notices": {
+        "report": "Signaler ce problème"
+    },
+    "queue": {
+        "clearConfirm": "Vider la file d'attente ?",
+        "clearConfirmLabel": "Vider",
+        "startRadio": "Lancer la radio infinie",
+        "stopRadio": "Arrêter la radio infinie",
+        "titleWithCount": "File d'attente · {{total}}",
+        "download": "Télécharger la file d'attente",
+        "likeAll": "Tout ajouter aux favoris",
+        "addToPlaylist": "Ajouter la file d'attente à une playlist",
+        "clear": "Vider la file d'attente",
+        "empty": "La file d'attente est vide.",
+        "blocked": "Bloqué : {{reason}}",
+        "reorder": "Réorganiser {{title}}. Alt + flèches pour le déplacer",
+        "remove": "Retirer {{title}} de la file d'attente"
+    },
+    "lyrics": {
+        "options": "Options des paroles",
+        "syncOffset": "Décalage de synchro : {{offset}}",
+        "earlier": "Avancer de {{step}}",
+        "later": "Retarder de {{step}}",
+        "resetOffset": "Réinitialiser le décalage",
+        "romajiMode": "Remplacer le japonais par des romaji",
+        "downloadLrc": "Télécharger en LRC",
+        "downloadTtml": "Télécharger en TTML",
+        "downloadText": "Télécharger le texte",
+        "romanization": "Romanisation",
+        "translate": "Traduire en anglais",
+        "nothingPlaying": "Aucune lecture en cours",
+        "nothingPlayingHint": "Lancez un titre pour voir ses paroles."
+    },
+    "visualizer": {
+        "label": "Visualiseur",
+        "show": "Afficher le visualiseur",
+        "preset": "Préréglage",
+        "autoCycle": "Alterner les préréglages automatiquement",
+        "autoCycleOn": "Alternance automatique des préréglages activée",
+        "autoCycleOff": "Alternance automatique des préréglages désactivée",
+        "warning": {
+            "title": "Avertissement de photosensibilité",
+            "description": "Le visualiseur contient des lumières clignotantes et des motifs en mouvement rapide susceptibles de provoquer des crises chez les personnes atteintes d'épilepsie photosensible. La prudence est recommandée.",
+            "confirm": "Continuer et ne plus afficher"
+        },
+        "presets": {
+            "lcd": "Pixels LCD",
+            "particles": "Particules",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Préréglage précédent",
+        "nextPreset": "Préréglage suivant"
+    },
+    "connect": {
+        "playingOn": "Lecture sur {{device}}",
+        "playingTrackOn": "{{track}} · Lecture sur {{device}}",
+        "connect": "Se connecter à un appareil",
+        "moved": "Lecture transférée sur {{device}}",
+        "movedElsewhere": "Lecture transférée sur un autre appareil",
+        "devices": "Appareils",
+        "hint": "Désactivez cette option dans Paramètres → Lecture pour écouter des titres différents sur chaque appareil.",
+        "thisDevice": "{{name}} (cet appareil)",
+        "playing": "En lecture",
+        "remoteProgress": "Progression à distance",
+        "playHere": "Lire ici"
+    }
+}

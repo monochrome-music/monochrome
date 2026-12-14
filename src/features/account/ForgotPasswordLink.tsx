@@ -1,22 +1,24 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { requestPasswordReset } from '@/engine/accounts/email';
 import { resetEmailError } from '@/engine/accounts/validation';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { toast } from '@/ui';
 import styles from './EmailAuth.module.css';
 
 export function ForgotPasswordLink({ email, onError }: { email: string; onError: (message: string) => void }) {
+    const { t } = useTranslation();
     const [pending, setPending] = useState(false);
 
     const send = async () => {
-        const invalid = resetEmailError(email);
-        if (invalid) return onError(invalid);
+        if (resetEmailError(email)) return onError(i18n.t('account.email.resetEmailMissing'));
         setPending(true);
         try {
             await requestPasswordReset(email);
-            toast.success(`Password reset email sent to ${email}`);
+            toast.success(i18n.t('account.email.resetSent', { email }));
         } catch (failure) {
-            onError(`Failed to send reset email: ${errorMessage(failure)}`);
+            onError(i18n.t('account.email.resetFailed', { error: errorMessage(failure) }));
         } finally {
             setPending(false);
         }
@@ -24,7 +26,7 @@ export function ForgotPasswordLink({ email, onError }: { email: string; onError:
 
     return (
         <button type="button" className={styles.link} disabled={pending} onClick={() => void send()}>
-            Forgot?
+            {t('account.email.forgot')}
         </button>
     );
 }

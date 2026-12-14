@@ -1,0 +1,134 @@
+{
+    "bar": {
+        "label": "プレーヤー"
+    },
+    "nowPlaying": {
+        "label": "再生中",
+        "close": "再生中画面を閉じる",
+        "upNext": "次に再生",
+        "showLyrics": "歌詞を表示",
+        "hideLyrics": "歌詞を非表示",
+        "showUi": "UIを表示",
+        "hideUi": "UIを非表示",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "再生中画面を閉じる",
+        "hideUi": "UIの表示を切り替え",
+        "pauseResume": "再生／一時停止",
+        "next": "次の曲",
+        "previous": "前の曲",
+        "toggleLyrics": "歌詞の表示を切り替え",
+        "openNowPlaying": "再生中画面を開く"
+    },
+    "partyButton": {
+        "defaultName": "リスニングパーティー",
+        "summary_other": "{{name}}（リスナー{{count}}人）",
+        "open": "リスニングパーティーを開く：{{summary}}"
+    },
+    "panels": {
+        "hideQueue": "キューを非表示",
+        "hideLyrics": "歌詞を非表示",
+        "noLyrics": "歌詞はありません"
+    },
+    "download": {
+        "file": "ファイルをダウンロード"
+    },
+    "radio": {
+        "loading": "おすすめの曲を探しています…"
+    },
+    "seek": "再生位置",
+    "sleep": {
+        "title": "スリープタイマー",
+        "titleActive": "スリープタイマー（オン）",
+        "endOfTrack": "曲の終わりまで",
+        "extend": "+{{duration}}",
+        "off": "オフ",
+        "customMinutes": "時間を指定（分）",
+        "customPlaceholder": "分数",
+        "start": "開始",
+        "stopAfterTrack": "この曲が終わると再生を停止します",
+        "set_other": "スリープタイマーを{{count}}分に設定しました",
+        "turnedOff": "スリープタイマーをオフにしました"
+    },
+    "transport": {
+        "enableShuffle": "シャッフルをオン",
+        "disableShuffle": "シャッフルをオフ",
+        "repeatOff": "リピートオフ",
+        "repeatAll": "全曲リピート",
+        "repeatOne": "1曲リピート"
+    },
+    "volume": {
+        "label": "音量",
+        "mute": "ミュート",
+        "unmute": "ミュート解除"
+    },
+    "notices": {
+        "report": "この問題を報告"
+    },
+    "queue": {
+        "clearConfirm": "キューをクリアしますか？",
+        "clearConfirmLabel": "クリア",
+        "startRadio": "無限ラジオを開始",
+        "stopRadio": "無限ラジオを停止",
+        "titleWithCount": "キュー · {{total}}",
+        "download": "キューをダウンロード",
+        "likeAll": "すべてお気に入りに追加",
+        "addToPlaylist": "キューをプレイリストに追加",
+        "clear": "キューをクリア",
+        "empty": "キューは空です。",
+        "blocked": "ブロック済み：{{reason}}",
+        "reorder": "{{title}}を並べ替え。Altキーと矢印キーで移動します",
+        "remove": "{{title}}をキューから削除"
+    },
+    "lyrics": {
+        "options": "歌詞のオプション",
+        "syncOffset": "同期オフセット：{{offset}}",
+        "earlier": "{{step}}早める",
+        "later": "{{step}}遅らせる",
+        "resetOffset": "オフセットをリセット",
+        "romajiMode": "日本語をローマ字に置き換える",
+        "downloadLrc": "LRCをダウンロード",
+        "downloadTtml": "TTMLをダウンロード",
+        "downloadText": "テキストをダウンロード",
+        "romanization": "ローマ字表記",
+        "translate": "英語に翻訳",
+        "nothingPlaying": "再生中の曲はありません",
+        "nothingPlayingHint": "曲を再生すると歌詞が表示されます。"
+    },
+    "visualizer": {
+        "label": "ビジュアライザー",
+        "show": "ビジュアライザーを表示",
+        "preset": "プリセット",
+        "autoCycle": "プリセットを自動で切り替え",
+        "autoCycleOn": "プリセットの自動切り替え：オン",
+        "autoCycleOff": "プリセットの自動切り替え：オフ",
+        "warning": {
+            "title": "光過敏性に関する警告",
+            "description": "ビジュアライザーには点滅する光や急速に動くパターンが含まれており、光過敏性てんかんのある方に発作を引き起こすおそれがあります。ご視聴の際は十分ご注意ください。",
+            "confirm": "続行して今後は表示しない"
+        },
+        "presets": {
+            "lcd": "LCDピクセル",
+            "particles": "パーティクル",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn（Milkdrop）",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "前のプリセット",
+        "nextPreset": "次のプリセット"
+    },
+    "connect": {
+        "playingOn": "{{device}}で再生中",
+        "playingTrackOn": "{{track}} · {{device}}で再生中",
+        "connect": "デバイスに接続",
+        "moved": "{{device}}に再生を移動しました",
+        "movedElsewhere": "別のデバイスに再生を移動しました",
+        "devices": "デバイス",
+        "hint": "デバイスごとに別の曲を再生するには、「設定 → 再生」でオフにしてください。",
+        "thisDevice": "{{name}}（このデバイス）",
+        "playing": "再生中",
+        "remoteProgress": "リモートの再生位置",
+        "playHere": "ここで再生"
+    }
+}

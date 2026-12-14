@@ -1,4 +1,5 @@
 import { TURNSTILE_SCRIPT_URL, type ChallengeSolver } from '@/engine/api/session';
+import { i18n } from '@/i18n';
 import styles from './turnstile.module.css';
 
 interface TurnstileOptions {
@@ -49,7 +50,7 @@ const challengeBox = (): { box: HTMLDivElement; slot: HTMLDivElement } => {
     box.hidden = true;
     const label = document.createElement('div');
     label.className = styles.label ?? '';
-    label.textContent = 'Quick check before playback';
+    label.textContent = i18n.t('engine.playback.turnstile');
     const slot = document.createElement('div');
     box.append(label, slot);
     document.body.appendChild(box);

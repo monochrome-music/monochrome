@@ -46,7 +46,7 @@
 .topActions {
     position: absolute;
     top: var(--space-4);
-    left: var(--space-4);
+    inset-inline-start: var(--space-4);
     z-index: var(--z-raised);
     display: flex;
     gap: var(--space-2);

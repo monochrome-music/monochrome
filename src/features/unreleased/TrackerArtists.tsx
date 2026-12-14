@@ -1,16 +1,18 @@
 import { useDeferredValue, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import type { TrackerArtist } from '@/engine/tracker-types';
 import { SectionError, unreleasedPath } from '@/features/shared';
 import { CardGridSkeleton, EmptyState, MediaCard, MediaGrid, PageFilter, PageHeader, TextLink } from '@/ui';
 import { useTrackerArtists } from './tracker';
 
 function ArtistGrid({ loading, artists, filtered }: { loading: boolean; artists: TrackerArtist[]; filtered: boolean }) {
+    const { t } = useTranslation();
     if (loading) return <CardGridSkeleton count={12} />;
     if (artists.length === 0) {
         return (
             <EmptyState
                 compact
-                title={filtered ? 'No artists found matching your search.' : 'No unreleased music data available.'}
+                title={filtered ? t('catalog.unreleased.noArtistMatches') : t('catalog.unreleased.noData')}
             />
         );
     }
@@ -20,7 +22,7 @@ function ArtistGrid({ loading, artists, filtered }: { loading: boolean; artists:
                 <MediaCard
                     key={artist.sheetId}
                     title={artist.name}
-                    subtitle="Unreleased Music"
+                    subtitle={t('catalog.unreleased.title')}
                     cover={artist.image}
                     href={unreleasedPath(artist.sheetId)}
                 />
@@ -30,6 +32,7 @@ function ArtistGrid({ loading, artists, filtered }: { loading: boolean; artists:
 }
 
 export function TrackerArtists() {
+    const { t } = useTranslation();
     const { data, error, loading, reload } = useTrackerArtists();
     const [query, setQuery] = useState('');
     const needle = useDeferredValue(query.trim().toLowerCase());
@@ -38,20 +41,17 @@ export function TrackerArtists() {
     return (
         <>
             <PageHeader
-                title="Unreleased Music"
+                title={t('catalog.unreleased.title')}
                 description={
-                    <>
-                        Unreleased songs and info provided by{' '}
-                        <TextLink href="https://artistgrid.cx" external>
-                            ArtistGrid
-                        </TextLink>
-                        . Consider donating to them.
-                    </>
+                    <Trans
+                        i18nKey="catalog.unreleased.credit"
+                        components={{ link: <TextLink href="https://artistgrid.cx" external children={null} /> }}
+                    />
                 }
             />
-            <PageFilter value={query} onValueChange={setQuery} label="Search artists" />
+            <PageFilter value={query} onValueChange={setQuery} label={t('catalog.unreleased.searchArtists')} />
             {error && !data ? (
-                <SectionError error={error} title="Could not load unreleased music" onRetry={reload} />
+                <SectionError error={error} title={t('catalog.unreleased.loadFailed')} onRetry={reload} />
             ) : (
                 <ArtistGrid loading={loading && !data} artists={artists} filtered={needle !== ''} />
             )}

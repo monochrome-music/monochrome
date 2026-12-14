@@ -1,0 +1,971 @@
+{
+    "tabs": {
+        "appearance": "מראה",
+        "interface": "ממשק",
+        "audio": "שמע",
+        "scrobbling": "סקרובלינג",
+        "downloads": "הורדות",
+        "system": "מערכת"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "ערכת נושא",
+            "typography": "טיפוגרפיה",
+            "effects": "אפקטים",
+            "fullscreenPlayer": "נגן במסך מלא",
+            "visualizer": "ויזואלייזר"
+        },
+        "theme": {
+            "label": "ערכת נושא",
+            "keywords": "צבע צבעים כהה בהיר מצב לילה פלטה מותאם עיצוב color dark light palette custom",
+            "options": {
+                "system": "מערכת",
+                "monochrome": "שחור",
+                "white": "לבן",
+                "dark": "כהה",
+                "ocean": "אוקיינוס",
+                "purple": "סגול",
+                "forest": "יער",
+                "mocha": "מוקה",
+                "machiatto": "מקיאטו",
+                "frappe": "פראפה",
+                "latte": "לאטה",
+                "custom": "מותאם אישית"
+            },
+            "custom": {
+                "background": "רקע",
+                "text": "טקסט",
+                "accent": "הדגשה",
+                "surface": "משטח",
+                "border": "מסגרת"
+            }
+        },
+        "font": {
+            "label": "גופן",
+            "description": "בחירה מתוך גופנים מוכנים, Google Fonts, כתובת URL או העלאת גופן משלך",
+            "keywords": "גופן גופנים פונט כתב משפחה העלאה typeface family google upload",
+            "sourceLabel": "מקור הגופן",
+            "google": {
+                "label": "גופן Google",
+                "description": "שם הגופן או קישור ל־fonts.google.com"
+            },
+            "preset": {
+                "label": "מובנה",
+                "description": "גופנים מובנים לבחירה",
+                "ariaLabel": "גופן מובנה"
+            },
+            "uploaded": {
+                "failed": "העלאת הגופן נכשלה",
+                "deleteConfirm": "למחוק את {{name}}?",
+                "label": "גופנים שהועלו",
+                "description": "קובצי WOFF,‏ WOFF2,‏ TTF או OTF שמאוחסנים במכשיר הזה",
+                "upload": "העלאה",
+                "delete": "מחיקת {{name}}"
+            },
+            "url": {
+                "label": "כתובת URL של הגופן",
+                "description": "קישור לקובץ ‎.woff,‏ ‎.woff2,‏ ‎.ttf או ‎.otf",
+                "nameLabel": "שם הגופן",
+                "namePlaceholder": "שם (אופציונלי)"
+            },
+            "sources": {
+                "preset": "מובנה",
+                "google": "Google Fonts",
+                "url": "URL",
+                "upload": "העלאה"
+            },
+            "presets": {
+                "interDefault": "Inter (ברירת מחדל)",
+                "systemUi": "גופן המערכת",
+                "monospace": "רוחב קבוע"
+            }
+        },
+        "fontSize": {
+            "label": "גודל גופן",
+            "description": "גודל הגופן הבסיסי (50–200%)"
+        },
+        "dynamicColor": {
+            "label": "צבעים דינמיים",
+            "description": "התאמת צבע ההדגשה לעטיפת האלבום הנוכחית"
+        },
+        "albumBackground": {
+            "label": "רקע מעטיפת האלבום",
+            "description": "שימוש בעטיפת האלבום מטושטשת כרקע של דף האלבום"
+        },
+        "waveformSeekbar": {
+            "label": "סרגל התקדמות עם צורת גל",
+            "description": "הצגת צורת הגל של השיר בסרגל ההתקדמות (ניסיוני)"
+        },
+        "disableBlur": {
+            "label": "השבתת אפקטי טשטוש",
+            "description": "כיבוי אפקטי הטשטוש בכל האפליקציה"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "לחיצה על העטיפה",
+            "description": "מה קורה כשלוחצים על העטיפה במסך מלא",
+            "options": {
+                "exit": "יציאה ממסך מלא",
+                "hideUi": "הסתרת הממשק",
+                "pauseResume": "השהיה/המשך",
+                "next": "השיר הבא",
+                "previous": "השיר הקודם",
+                "nothing": "שום דבר"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "עטיפת אלבום מרובעת",
+            "description": "בלי פינות מעוגלות לעטיפת האלבום במסך מלא"
+        },
+        "cdAlbumCover": {
+            "label": "עטיפה בסגנון CD",
+            "description": "סיבוב עטיפת האלבום כמו תקליטור במסך מלא"
+        },
+        "visualizer": {
+            "label": "ויזואלייזר במסך מלא",
+            "description": "הצגת הוויזואלייזר במסך מלא"
+        },
+        "visualizerPreset": {
+            "label": "סגנון הוויזואלייזר",
+            "description": "סגנון ההדמיה",
+            "options": {
+                "lcd": "פיקסלי LCD",
+                "particles": "חלקיקים"
+            }
+        },
+        "visualizerMode": {
+            "label": "מצב הוויזואלייזר",
+            "description": "איך הוויזואלייזר מוצג במסך מלא",
+            "options": {
+                "solid": "רקע אטום",
+                "blended": "משולב על העטיפה"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "עוצמה חכמה",
+            "description": "התאמת העוצמה לאנרגיה של השיר"
+        },
+        "visualizerSensitivity": {
+            "label": "רגישות הוויזואלייזר",
+            "description": "עוצמת האפקטים של הוויזואלייזר."
+        },
+        "visualizerDimAmount": {
+            "label": "בהירות הוויזואלייזר",
+            "description": "כדאי להנמיך אם הוויזואלייזר בהיר מדי"
+        },
+        "butterchurnCycle": {
+            "label": "החלפת סגנונות",
+            "description": "החלפת סגנונות באופן אוטומטי"
+        },
+        "butterchurnPreset": {
+            "label": "סגנון Butterchurn",
+            "description": "בחירת סגנון מסוים",
+            "loading": "בטעינה…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "משך כל סגנון",
+            "description": "מספר השניות בין החלפות סגנון"
+        },
+        "butterchurnRandomize": {
+            "label": "סגנונות אקראיים",
+            "description": "בחירה אקראית של הסגנון הבא"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "שפה",
+            "homePage": "דף הבית",
+            "cardsTracks": "כרטיסים ושירים",
+            "nowPlaying": "מתנגן עכשיו",
+            "navigation": "ניווט",
+            "sidebar": "סרגל הצד",
+            "notifications": "התראות"
+        },
+        "homeRecommendedSongs": {
+            "label": "הצגת שירים מומלצים",
+            "description": "הצגת שירים מומלצים בדף הבית"
+        },
+        "homeRecommendedAlbums": {
+            "label": "הצגת אלבומים מומלצים",
+            "description": "הצגת אלבומים מומלצים בדף הבית"
+        },
+        "homeRecommendedArtists": {
+            "label": "הצגת אמנים מומלצים",
+            "description": "הצגת אמנים מומלצים בדף הבית"
+        },
+        "homeJumpBackIn": {
+            "label": "הצגת ״להמשיך מאיפה שהפסקת״",
+            "description": "הצגת אלבומים, פלייליסטים ומיקסים אחרונים"
+        },
+        "homeEditorsPicks": {
+            "label": "הצגת בחירת העורכים",
+            "description": "הצגת אלבומים שנבחרו על ידי העורכים"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "ערבוב בחירת העורכים",
+            "description": "סדר אקראי בכל טעינה"
+        },
+        "editorsPicksSource": {
+            "label": "מקור בחירת העורכים",
+            "description": "איזו רשימה של בחירת העורכים להציג",
+            "current": "עדכנית"
+        },
+        "compactArtistCards": {
+            "label": "אמנים בתצוגה דחוסה",
+            "description": "הצגת כרטיסי אמנים בפריסה אופקית דחוסה"
+        },
+        "compactAlbumCards": {
+            "label": "אלבומים בתצוגה דחוסה",
+            "description": "הצגת כרטיסי אלבומים בפריסה אופקית דחוסה"
+        },
+        "showQualityBadges": {
+            "label": "הצגת תגי איכות",
+            "description": "הצגת הפורמט המתנגן (למשל FLAC 16/44.1)"
+        },
+        "useAlbumReleaseYear": {
+            "label": "שנת יציאת האלבום",
+            "description": "הצגת השנה המקורית של האלבום במקום התאריך של השיר"
+        },
+        "likeAlbumTracks": {
+            "label": "הוספת שירי האלבום לאהובים",
+            "description": "הוספת כל השירים לשירים האהובים כשמוסיפים אלבום לאהובים"
+        },
+        "nowPlayingMode": {
+            "label": "לחיצה על עטיפת האלבום",
+            "description": "מה נפתח כשלוחצים על עטיפת האלבום בנגן",
+            "options": {
+                "album": "מעבר לאלבום",
+                "cover": "מסך מלא",
+                "lyrics": "חלונית המילים"
+            }
+        },
+        "romaji": {
+            "label": "מילים ברומאג׳י",
+            "description": "הצגת מילים ביפנית באותיות לטיניות"
+        },
+        "closeModalsOnNavigation": {
+            "label": "סגירת חלוניות במעבר דף",
+            "description": "סגירת חלונות קופצים, חלונית המילים והתור במעבר בין דפים"
+        },
+        "interceptBackToCloseModals": {
+            "label": "״חזרה״ סוגרת קודם חלוניות",
+            "description": "לחיצה על ״חזרה״ סוגרת חלוניות פתוחות לפני מעבר דף"
+        },
+        "sidebarItems": {
+            "label": "פריטים בסרגל הצד",
+            "description": "בחירת הקישורים שיוצגו בסרגל הצד, ואפשר לגרור כדי לשנות את הסדר",
+            "keywords": "בית ספרייה אחרונים גנוזים תרומה הגדרות אודות מסיבות סדר home library recent unreleased donate settings about discord parties github order",
+            "items": {
+                "recent": "אחרונים",
+                "unreleased": "גנוזים",
+                "donate": "תרומה",
+                "about": "אודות",
+                "parties": "מסיבות"
+            },
+            "show": "הצגת {{label}} בסרגל הצד",
+            "move": "הזזת {{label}} (Alt + מקשי החיצים)"
+        },
+        "donationPrompts": {
+            "label": "תזכורות לתרומה",
+            "description": "מדי פעם תוצג הזמנה לתמוך ב־Monochrome"
+        },
+        "language": {
+            "keywords": "שפה עברית תרגום אזור language locale translation"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "ניגון",
+            "volume": "עוצמת שמע",
+            "spatialAudio": "שמע מרחבי",
+            "equalizer": "אקולייזר"
+        },
+        "deviceSync": {
+            "label": "סנכרון בין מכשירים",
+            "description": "שיקוף הניגון בין המכשירים המחוברים לחשבון ובחירה איפה המוזיקה תתנגן. כדי לנגן שירים שונים בכל מכשיר, יש לכבות את האפשרות.",
+            "keywords": "חיבור מכשירים שלט רחוק העברה connect devices remote transfer"
+        },
+        "deviceName": {
+            "label": "שם המכשיר",
+            "description": "השם שבו המכשיר הזה יופיע במכשירים האחרים שלך",
+            "keywords": "חיבור מכשירים שם connect devices"
+        },
+        "streamingQuality": {
+            "label": "איכות סטרימינג",
+            "description": "איכות ברירת המחדל להשמעה",
+            "keywords": "איכות ללא אובדן גבוהה נמוכה lossless high low"
+        },
+        "crossfade": {
+            "label": "מעבר הדרגתי",
+            "description": "חפיפה בין סוף שיר לתחילת השיר הבא"
+        },
+        "crossfadeDuration": {
+            "label": "משך המעבר ההדרגתי",
+            "description": "כמה זמן השירים חופפים"
+        },
+        "silenceRemoval": {
+            "label": "הסרת שקט",
+            "description": "דילוג על שקט בתחילת השיר ובסופו"
+        },
+        "playbackSpeed": {
+            "label": "מהירות ניגון",
+            "description": "קצב הניגון (0.01x–100x)",
+            "valueLabel": "ערך מהירות הניגון",
+            "reset": "איפוס מהירות הניגון"
+        },
+        "preservePitch": {
+            "label": "שמירה על גובה הצליל",
+            "description": "שמירה על גובה הצליל המקורי בשינוי המהירות"
+        },
+        "replayGainMode": {
+            "label": "מצב ReplayGain",
+            "description": "איזון עוצמת השמע בין שירים",
+            "options": {
+                "off": "כבוי",
+                "track": "לפי שיר",
+                "album": "לפי אלבום"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "הגברה מקדימה ל־ReplayGain",
+            "description": "הגבר נוסף ב־dB"
+        },
+        "exponentialVolume": {
+            "label": "עוצמה מעריכית",
+            "description": "שליטה עדינה יותר בעוצמה נמוכה"
+        },
+        "monoAudio": {
+            "label": "שמע מונו",
+            "description": "איחוד הערוץ השמאלי והימני"
+        },
+        "binaural": {
+            "label": "DSP בינאורלי / מרחבי",
+            "description": "עיבוד HRTF לשמע תלת־ממדי, Crossfeed לסטריאו",
+            "keywords": "מרחבי תלת ממד אוזניות רוחב סטריאו crossfeed hrtf stereo width headphones",
+            "hrtfPresets": {
+                "intimate": "אינטימי",
+                "studio": "אולפן",
+                "wide": "רחב"
+            },
+            "crossfeedLevels": {
+                "low": "נמוכה",
+                "medium": "בינונית",
+                "high": "גבוהה"
+            },
+            "status": {
+                "idle": "יופעל עם תחילת הניגון",
+                "multichannel_one": "HRTF רב־ערוצי (ערוץ אחד)",
+                "multichannel_two": "HRTF רב־ערוצי ({{count}} ערוצים)",
+                "multichannel_other": "HRTF רב־ערוצי ({{count}} ערוצים)",
+                "stereo": "סטריאו: Crossfeed ורוחב"
+            },
+            "hrtfOption": "{{name}} ({{angle}})",
+            "crossfeed": {
+                "label": "Crossfeed",
+                "description": "הדמיה של האזנה ברמקולים באוזניות"
+            },
+            "crossfeedLevel": "רמת Crossfeed",
+            "hrtfPreset": {
+                "label": "פריסט HRTF",
+                "description": "זווית הרמקולים הווירטואליים לעיבוד רב־ערוצי"
+            },
+            "stereoWidth": {
+                "label": "רוחב סטריאו",
+                "description": "כוונון הרוחב המרחבי (0 = מונו, 1 = ניטרלי, 2 = רחב)"
+            },
+            "widthAmount": "מידת הרוחב"
+        },
+        "eqStudio": {
+            "label": "סטודיו EQ",
+            "description": "גרפי, פרמטרי ו־AutoEQ",
+            "keywords": "אקולייזר איקוולייזר פריסט תדרים הגברה אוזניות פרמטרי equalizer eq preset band preamp headphone autoeq parametric legacy"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "סקרובלינג"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "סף סקרובלינג",
+            "description": "כמה מהשיר צריך להתנגן כדי שההשמעה תיספר"
+        },
+        "lastfmPassword": {
+            "label": "התחברות ל־Last.fm עם סיסמה",
+            "title": "התחברות עם סיסמה",
+            "hint": "ההרשאה לא הושלמה. אפשר להתחבר ישירות ל־Last.fm במקום זאת.",
+            "usernameLabel": "שם משתמש ב־Last.fm",
+            "username": "שם משתמש",
+            "passwordLabel": "סיסמה ל־Last.fm",
+            "password": "סיסמה",
+            "signIn": "התחברות"
+        },
+        "lastfmCredentials": {
+            "label": "פרטי API מותאמים אישית",
+            "description": "שימוש במפתח API ובסוד משלך של Last.fm",
+            "hint": "שמירה או ניקוי של הפרטים ינתקו אותך מ־Last.fm.",
+            "apiKeyLabel": "מפתח API של Last.fm",
+            "apiKey": "מפתח API",
+            "apiSecretLabel": "סוד API של Last.fm",
+            "apiSecret": "סוד API",
+            "saved": "פרטי Last.fm נשמרו",
+            "clear": "ניקוי"
+        },
+        "listenbrainz": {
+            "description": "שליחת האזנות ל־ListenBrainz"
+        },
+        "listenbrainzToken": {
+            "label": "טוקן משתמש",
+            "description": "נמצא בהגדרות הפרופיל ב־ListenBrainz",
+            "placeholder": "טוקן"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "כתובת API מותאמת",
+            "description": "לשרתים באירוח עצמי; להשאיר ריק עבור listenbrainz.org"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "Love בהוספה לאהובים",
+            "description": "סימון Love לשירים ב־ListenBrainz כשמוסיפים אותם לאהובים כאן"
+        },
+        "maloja": {
+            "description": "שליחת סקרובלים לשרת Maloja באירוח עצמי"
+        },
+        "malojaToken": {
+            "label": "מפתח API",
+            "placeholder": "מפתח API"
+        },
+        "malojaCustomUrl": {
+            "label": "כתובת השרת"
+        },
+        "connect": {
+            "keywords": "חיבור ניתוק אהבתי לייק סקרובל חשבון connect disconnect love like scrobble account",
+            "connected": "מחובר",
+            "connectedAs": "מחובר בתור {{username}}",
+            "opening": "פותחים את ההרשאה…",
+            "waiting": "ממתינים להרשאה…",
+            "description": "סקרובלינג ל־{{service}} של השירים שמאזינים להם",
+            "disconnect": "ניתוק",
+            "connect": "חיבור",
+            "enable": {
+                "label": "הפעלת סקרובלינג",
+                "description": "שליחת השמעות אל {{service}}"
+            },
+            "loveOnLike": {
+                "label": "Love בהוספה לאהובים",
+                "description": "סימון Love לשירים ב־{{service}} כשמוסיפים אותם לאהובים כאן"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "איכות",
+            "bulkDownloads": "הורדות מרובות",
+            "fileNaming": "שמות קבצים",
+            "metadataExtras": "מטא־נתונים ותוספות",
+            "playlistFiles": "קובצי פלייליסט"
+        },
+        "downloadQuality": {
+            "label": "איכות הורדה",
+            "description": "האיכות להורדת שירים",
+            "keywords": "איכות פורמט mp3 ogg opus aac flac format"
+        },
+        "losslessContainer": {
+            "label": "קונטיינר ללא אובדן",
+            "description": "פורמט הקונטיינר להורדות ללא אובדן",
+            "keywords": "flac alac apple פורמט",
+            "options": {
+                "nochange": "ללא שינוי"
+            }
+        },
+        "coverArtSize": {
+            "label": "גודל העטיפה",
+            "description": "הגודל של תמונת העטיפה שמורדת ומוטמעת"
+        },
+        "bulkMethod": {
+            "label": "שיטת הורדה מרובה",
+            "description": "איך נשמרים כמה שירים יחד",
+            "keywords": "zip תיקייה מקומי קבצים נפרדים ארכיון folder local individual",
+            "options": {
+                "zip": "ארכיון ZIP",
+                "folder": "בחירת תיקייה",
+                "local": "תיקיית מדיה מקומית",
+                "individual": "קבצים נפרדים"
+            }
+        },
+        "rememberFolder": {
+            "label": "זכירת התיקייה האחרונה",
+            "description": "איפוס התיקייה השמורה",
+            "toggleDescription": "שימוש חוזר בתיקייה האחרונה שנבחרה ב״בחירת תיקייה״",
+            "reset": {
+                "label": "איפוס התיקייה השמורה",
+                "description": "התיקייה השמורה לא תיזכר יותר",
+                "done": "התיקייה השמורה נוקתה",
+                "action": "איפוס"
+            }
+        },
+        "singlesToFolder": {
+            "label": "הורדות בודדות לתיקייה",
+            "description": "שמירת שירים בודדים בתיקייה במקום דרך הדפדפן"
+        },
+        "forceZipBlob": {
+            "label": "אילוץ ZIP כ־Blob",
+            "description": "בניית קובצי ZIP בזיכרון",
+            "toggleDescription": "בניית קובצי ZIP בזיכרון; לשימוש אם הסטרימינג נכשל"
+        },
+        "filenameTemplate": {
+            "label": "תבנית שם הקובץ",
+            "keywords": "תבנית משתנים מספר שיר אמן שם tokens track number artist title",
+            "tokens": "משתנים: {discNumber},‏ {trackNumber},‏ {artist},‏ {title},‏ {album}"
+        },
+        "folderTemplate": {
+            "label": "תבנית התיקייה",
+            "keywords": "תבנית משתנים אלבום אמן שנה tokens album artist year",
+            "tokens": "משתנים: {albumTitle},‏ {albumArtist},‏ {year}; אפשר להשתמש ב־/ לתיקיות משנה"
+        },
+        "playlistSeparateDiscs": {
+            "label": "הפרדת דיסקים",
+            "description": "שמירת אלבומים מרובי דיסקים בתיקיות נפרדות לכל דיסק"
+        },
+        "writeArtistsSeparately": {
+            "label": "כתיבת אמנים בנפרד",
+            "description": "כתיבת כל אמן בתגית נפרדת",
+            "toggleDescription": "כתיבת כל אמן בתגית נפרדת (נדרשת תמיכה בנגן)"
+        },
+        "lyricsWithDownloads": {
+            "label": "הורדת מילים",
+            "description": "צירוף קובצי ‎.lrc"
+        },
+        "playlistIncludeCover": {
+            "label": "צירוף קובץ עטיפה",
+            "description": "צירוף cover.jpg"
+        },
+        "playlistGenerateM3u": {
+            "label": "יצירת M3U",
+            "description": "צירוף פלייליסט M3U"
+        },
+        "playlistGenerateM3u8": {
+            "label": "יצירת M3U8",
+            "description": "צירוף פלייליסט M3U8 מורחב"
+        },
+        "playlistGenerateCue": {
+            "label": "יצירת CUE",
+            "description": "צירוף גיליון CUE לאלבומים"
+        },
+        "playlistGenerateNfo": {
+            "label": "יצירת NFO",
+            "description": "צירוף קובץ מידע NFO"
+        },
+        "playlistGenerateJson": {
+            "label": "יצירת JSON",
+            "description": "צירוף קובץ מטא־נתונים בפורמט JSON"
+        },
+        "playlistRelativePaths": {
+            "label": "נתיבים יחסיים",
+            "description": "שימוש בנתיבים יחסיים בקובצי פלייליסט"
+        },
+        "playlistFiles": {
+            "keywords": "zip ארכיון פלייליסט קבצים archive playlist"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "חשבון",
+            "general": "כללי",
+            "data": "נתונים",
+            "debug": "ניפוי באגים",
+            "dangerZone": "אזור מסוכן",
+            "about": "אודות"
+        },
+        "account": {
+            "label": "חשבון",
+            "description": "התחברות לסנכרון הספרייה",
+            "keywords": "התחברות התנתקות כניסה יציאה סנכרון ענן sign in out sync cloud discord google github",
+            "signedOut": "התחברות לסנכרון הספרייה, הפלייליסטים וההיסטוריה",
+            "signIn": "התחברות",
+            "syncError": "שגיאת סנכרון: {{error}}",
+            "signedIn": "מחובר",
+            "manage": "ניהול",
+            "signOut": "התנתקות"
+        },
+        "shortcuts": {
+            "label": "קיצורי מקלדת",
+            "description": "הצגה והתאמה אישית של קיצורי המקלדת",
+            "keywords": "מקשים קיצורים מקלדת keys hotkeys bindings",
+            "actions": {
+                "playPause": "ניגון / השהיה",
+                "seekForward": "דילוג קדימה 10 שנ׳",
+                "seekBackward": "דילוג אחורה 10 שנ׳",
+                "nextTrack": "השיר הבא",
+                "previousTrack": "השיר הקודם",
+                "volumeUp": "הגברת עוצמת השמע",
+                "volumeDown": "הנמכת עוצמת השמע",
+                "mute": "השתקה / ביטול השתקה",
+                "shuffle": "הפעלה/כיבוי של ערבוב",
+                "repeat": "הפעלה/כיבוי של חזרה",
+                "queue": "פתיחת התור",
+                "lyrics": "הצגה/הסתרה של המילים",
+                "search": "מעבר לחיפוש",
+                "escape": "סגירת חלונות",
+                "visualizerNext": "סגנון הוויזואלייזר הבא",
+                "visualizerPrev": "סגנון הוויזואלייזר הקודם",
+                "visualizerCycle": "הפעלה/כיבוי של החלפת סגנונות אוטומטית",
+                "multiSelectToggle": "בחירה/ביטול בחירה של שיר (בודד)",
+                "multiSelectRange": "בחירת טווח שירים"
+            },
+            "change": "שינוי הקיצור עבור {{action}}",
+            "pressKeys": "הקישו על מקשים…",
+            "resetOne": "איפוס {{action}}",
+            "help": "יש ללחוץ על קיצור ואז להקיש את צירוף המקשים החדש. Esc מבטל.",
+            "resetAll": "איפוס הכול",
+            "customize": "התאמה אישית"
+        },
+        "pwaAutoUpdate": {
+            "label": "עדכון אוטומטי של האפליקציה",
+            "description": "התקנת גרסאות חדשות באופן אוטומטי"
+        },
+        "analytics": {
+            "label": "נתוני שימוש",
+            "description": "שליחת נתוני שימוש אנונימיים כדי לעזור לשפר את האפליקציה"
+        },
+        "libraryBackup": {
+            "label": "גיבוי הספרייה",
+            "description": "ייצוא או ייבוא של הספרייה וההיסטוריה כקובץ JSON",
+            "keywords": "ייצוא ייבוא גיבוי שחזור export import",
+            "invalid": "זה לא קובץ גיבוי של ספרייה",
+            "imported": "הספרייה יובאה",
+            "nothingNew": "אין שום דבר חדש לייבא"
+        },
+        "settingsBackup": {
+            "label": "גיבוי ההגדרות",
+            "description": "ייצוא או ייבוא של כל הגדרות האפליקציה כקובץ JSON",
+            "keywords": "ייצוא ייבוא גיבוי שחזור export import",
+            "invalid": "זה לא קובץ גיבוי של הגדרות"
+        },
+        "cache": {
+            "label": "מטמון",
+            "description": "שמירת תגובות API כדי לצמצם בקשות",
+            "keywords": "מטמון ניקוי קאש clear cache",
+            "cleared": "המטמון נוקה",
+            "clear": "ניקוי המטמון"
+        },
+        "blockedContent": {
+            "label": "תוכן חסום",
+            "description": "אמנים, אלבומים ושירים שמוסתרים מההמלצות",
+            "keywords": "חסימה ביטול חסימה הסתרה חסום block unblock hide",
+            "unknownArtist": "אמן {{id}}",
+            "alwaysHidden": "מוסתר תמיד",
+            "unblock": "ביטול החסימה של {{name}}",
+            "clearConfirm": {
+                "title": "לבטל את כל החסימות?",
+                "description": "כל האמנים, האלבומים והשירים החסומים יוצגו שוב.",
+                "confirm": "ביטול כל החסימות"
+            },
+            "summary_one": "אמנים, אלבומים ושירים שמוסתרים מההמלצות ({{count}})",
+            "summary_two": "אמנים, אלבומים ושירים שמוסתרים מההמלצות ({{count}})",
+            "summary_other": "אמנים, אלבומים ושירים שמוסתרים מההמלצות ({{count}})",
+            "manage": "ניהול",
+            "clearAll": "ניקוי הכול",
+            "artists_one": "אמנים ({{count}})",
+            "artists_two": "אמנים ({{count}})",
+            "artists_other": "אמנים ({{count}})",
+            "albums_one": "אלבומים ({{count}})",
+            "albums_two": "אלבומים ({{count}})",
+            "albums_other": "אלבומים ({{count}})",
+            "tracks_one": "שירים ({{count}})",
+            "tracks_two": "שירים ({{count}})",
+            "tracks_other": "שירים ({{count}})"
+        },
+        "sourceLock": {
+            "label": "נעילת מקור",
+            "description": "שימוש במקור אחד בלבד – אם השיר לא נמצא בו, הניגון ייכשל",
+            "options": {
+                "auto": "אוטומטי"
+            }
+        },
+        "devMode": {
+            "label": "מצב מפתחים",
+            "description": "ניתוב כל בקשות ה־API דרך שרת API מקומי של הקטלוג"
+        },
+        "devModeUrl": {
+            "label": "כתובת API למצב מפתחים",
+            "description": "כתובת ה־API המקומי של הקטלוג"
+        },
+        "resetLocalData": {
+            "label": "איפוס נתונים מקומיים",
+            "description": "ניקוי כל האחסון המקומי והמטמון",
+            "keywords": "ניקוי מחיקה איפוס clear delete wipe",
+            "confirm": {
+                "title": "לאפס את הנתונים המקומיים?",
+                "description": "הפעולה תנקה את הספרייה המקומית, ההגדרות והמטמון במכשיר הזה. הסנכרון בענן יישמר.",
+                "descriptionOffline": "הפעולה תנקה את הספרייה המקומית, ההגדרות, המטמון וההורדות לאופליין במכשיר הזה. הסנכרון בענן יישמר.",
+                "confirm": "איפוס"
+            },
+            "rowDescription": "ניקוי כל האחסון המקומי והמטמון (הסנכרון בענן יישמר)",
+            "action": "איפוס"
+        },
+        "clearCloudData": {
+            "label": "ניקוי הנתונים בענן",
+            "description": "מחיקת כל הנתונים שלך מהענן",
+            "keywords": "מחיקה חשבון סנכרון ענן delete account sync",
+            "confirm": {
+                "title": "למחוק את הנתונים בענן?",
+                "description": "הפעולה תמחק את כל מה שסונכרן לחשבון שלך. אי אפשר לבטל אותה."
+            },
+            "done": "הנתונים בענן נמחקו",
+            "failed": "לא ניתן למחוק את הנתונים בענן",
+            "rowDescription": "מחיקת כל הנתונים שלך מהענן; אי אפשר לבטל",
+            "action": "ניקוי"
+        },
+        "about": {
+            "label": "אודות Monochrome",
+            "description": "גרסה וקוד מקור",
+            "keywords": "גרסה קוד מקור version github",
+            "version": "גרסה {{version}}",
+            "source": "קוד מקור"
+        },
+        "importFailed": "הייבוא נכשל"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "ללא אובדן",
+        "high": "גבוהה",
+        "low": "נמוכה"
+    },
+    "page": {
+        "search": "חיפוש בהגדרות",
+        "sections": "מדורי ההגדרות",
+        "noResults": "לא נמצאו הגדרות",
+        "noResultsDescription": "אין תוצאות עבור ״{{query}}״."
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "איפוס {{label}}",
+    "eq": {
+        "studioDescription": "גרפי, פרמטרי, AutoEQ ותיקון חדר לרמקולים",
+        "modeLabel": "מצב האקולייזר",
+        "modes": {
+            "legacy": "EQ קלאסי",
+            "parametric": "EQ פרמטרי",
+            "autoeq": "AutoEQ",
+            "speaker": "EQ לרמקולים"
+        },
+        "howTo": {
+            "label": "איך משתמשים",
+            "legacy": {
+                "title": "EQ קלאסי – אקולייזר גרפי",
+                "step1": "בחלק העליון אפשר להגדיר את מספר הרצועות (3–32) ואת טווח התדרים (מינ׳/מקס׳ Hz) כדי להתאים את מבנה האקולייזר.",
+                "step2": "גוררים את המחוונים כדי להגביר או להחליש כל רצועת תדרים. הרצועות מפוזרות באופן לוגריתמי על פני הטווח.",
+                "step3": "אפשר לבחור פריסט (הגברת בס, רוק, קול וכו׳) כנקודת התחלה – הפריסטים מותאמים אוטומטית למספר הרצועות.",
+                "step4": "בעזרת מחוון ההגברה המקדימה אפשר להעלות או להוריד את הרמה הכוללת – כדאי להנמיך אותו אם שומעים עיוות מהגברות גדולות.",
+                "step5": "אפשר לשמור פריסטים משלך עם שם כדי לחזור אליהם בהמשך.",
+                "step6": "״ייצוא״ שומר את ה־EQ בפורמט הטקסט של EqualizerAPO. ״ייצוא APO״ שומר שורת הגדרה של GraphicEQ שאפשר להדביק ישירות בקובץ config.txt של Equalizer APO.",
+                "step7": "״ייבוא״ טוען הגדרות EQ מקובצי טקסט של EqualizerAPO או מקובצי CSV פשוטים של תדר/הגבר – הנקודות ממופות אוטומטית לרצועות הנוכחיות.",
+                "step8": "לחיצה על ״איפוס״ מחזירה את כל הרצועות ל־0 dB.",
+                "tip1": "טיפ: עדיף להחליש תדרים בעייתיים במקום להגביר אחרים – הצליל נקי יותר ונמנע קליפינג."
+            },
+            "autoeq": {
+                "title": "AutoEQ – תיקון לאוזניות",
+                "step1": "בוחרים את האוזניות בחיפוש במאגר.",
+                "step2": "בוחרים עקומת יעד – Harman היא הפופולרית ביותר.",
+                "step3": "מכווננים את מספר רצועות הפילטר (יותר = תיקון עדין יותר, 10 היא ברירת מחדל טובה).",
+                "step4": "לוחצים על ״הפעלת AutoEQ״ – האלגוריתם יוצר פילטרים פרמטריים שמקרבים את התגובה של האוזניות אל היעד.",
+                "step5": "העקומה המתוקנת בגרף מציגה את התוצאה הצפויה.",
+                "step6": "שומרים את הפרופיל כדי לעבור בין אוזניות ברגע.",
+                "tip1": "טיפ: ״הגברה מקדימה אוטומטית״ מונעת קליפינג מהגברות EQ חיוביות."
+            },
+            "parametric": {
+                "title": "EQ פרמטרי – שליטה ידנית",
+                "step1": "כל רצועה תומכת בסוגי הפילטרים Peak,‏ Low Shelf ו־High Shelf, עם תדר, הגבר ו־Q (רוחב פס).",
+                "step2": "מגדירים לכל רצועה Stereo,‏ Mid או Side כדי לבחור על איזה חלק בתמונת הסטריאו היא משפיעה.",
+                "step3": "בעזרת ״הוספת רצועה״ וכפתורי ההסרה משנים את מספר הפילטרים.",
+                "step4": "ייבוא/ייצוא של הגדרות בפורמט EqualizerAPO לשימוש באפליקציות אחרות.",
+                "tip1": "טיפ: Q נמוך = עקומה רחבה יותר, Q גבוה = חיתוך צר ומדויק יותר.",
+                "tip2": "טיפים ל־Mid/Side: מגדירים רצועה כ־Mid כדי לשנות רק את המרכז (שירה, בס, תוף בס). מגדירים אותה כ־Side כדי לשנות רק את רוחב הסטריאו (ריוורב, אווירה, כלים מוזזים לצדדים). אפשר לנסות לחתוך תדרים נמוכים ב־Side מתחת ל־200 Hz לבס הדוק ותואם מונו – או להגביר נוכחות ב־Mid סביב 2–5 kHz כדי להבליט את השירה בלי לגעת בצדדים."
+            },
+            "speaker": {
+                "title": "EQ לרמקולים – תיקון חדר",
+                "step1": "בוחרים את תצורת הרמקולים (2.0,‏ 5.1 או 7.1).",
+                "step2": "לוחצים על כרטיסיית ערוץ (קדמי שמ׳, קדמי ימ׳ וכו׳) כדי לעבוד על רמקול אחד בכל פעם.",
+                "step3": "מדידה: לוחצים על כפתור המיקרופון – רעש ורוד מתנגן במשך 5 שניות בזמן שהמיקרופון קולט את תגובת החדר. אפשר גם לייבא קובץ מדידה מ־REW או מכלי דומה.",
+                "step4": "בוחרים יעד – Harman In-Room מומלץ לרמקולים.",
+                "step5": "מגדירים ״גבול בס״ (בלי EQ מתחת לו) ו״גבול חדר״ (בלי EQ מעליו) – הקווים בגרף מציגים את הטווח הפעיל.",
+                "step6": "לוחצים על AutoEQ כדי ליצור פילטרי תיקון לערוץ הזה.",
+                "step7": "מכווננים את הפילטרים ברשימת הרצועות שלמטה.",
+                "step8": "חוזרים על התהליך לכל ערוץ, ואז מבצעים ״ייצוא JSON״ עם כל הערוצים.",
+                "tip1": "טיפ: מציבים את המיקרופון בעמדת ההאזנה. לתוצאות הטובות ביותר מודדים כל רמקול בנפרד."
+            }
+        },
+        "target": "יעד",
+        "minHz": "מינ׳ (Hz)",
+        "maxHz": "מקס׳ (Hz)",
+        "preamp": "הגברה מקדימה",
+        "autoeq": {
+            "loadFailed": "לא ניתן לטעון את המדידה",
+            "noCorrection": "אין צורך בתיקון עבור היעד הזה",
+            "applied_one": "הוחל פילטר אחד",
+            "applied_two": "הוחלו שני פילטרים",
+            "applied_other": "הוחלו {{count}} פילטרים",
+            "selected": "נבחר: {{name}}",
+            "filterBands": "רצועות פילטר",
+            "sampleRate": "קצב דגימה",
+            "run": "הפעלת AutoEQ",
+            "autoPreamp": "הגברה מקדימה אוטומטית",
+            "runToSave": "כדי לשמור פרופיל יש להפעיל את AutoEQ",
+            "profileMeta_one": "{{target}} · רצועה אחת",
+            "profileMeta_two": "{{target}} · שתי רצועות",
+            "profileMeta_other": "{{target}} · {{count}} רצועות"
+        },
+        "profiles": {
+            "applied": "{{name}} הוחל",
+            "saved": "הפרופיל נשמר",
+            "name": "שם הפרופיל",
+            "list": "פרופילים שמורים",
+            "apply": "החלת {{name}}",
+            "load": "טעינת {{name}}",
+            "delete": "מחיקת {{name}}",
+            "save": "שמירת פרופיל",
+            "loaded": "״{{name}}״ נטען",
+            "unnamed": "ללא שם"
+        },
+        "graphic": {
+            "bands": "רצועות",
+            "importFailed": "לא ניתן לקרוא את קובץ ה־EQ",
+            "imported": "ה־EQ יובא",
+            "exportApo": "ייצוא APO"
+        },
+        "headphones": {
+            "types": {
+                "all": "כל הסוגים",
+                "overEar": "על האוזן",
+                "inEar": "תוך־אוזניות"
+            },
+            "search": "חיפוש אוזניות",
+            "loadingDatabase": "טוענים את מאגר האוזניות…",
+            "searchCount_one": "חיפוש בדגם אוזניות אחד",
+            "searchCount_two": "חיפוש בין {{count}} דגמי אוזניות",
+            "searchCount_other": "חיפוש בין {{count}} דגמי אוזניות",
+            "type": "סוג האוזניות",
+            "label": "אוזניות",
+            "loading": "בטעינה",
+            "noResults": "אין אוזניות שתואמות ל־״{{query}}״."
+        },
+        "parametric": {
+            "types": {
+                "peaking": "Peak",
+                "lowShelf": "Low Shelf",
+                "highShelf": "High Shelf"
+            },
+            "channels": {
+                "stereo": "Stereo",
+                "mid": "Mid",
+                "side": "Side"
+            },
+            "bandType": "סוג רצועה {{band}}",
+            "bandFrequency": "תדר רצועה {{band}} (Hz)",
+            "bandGain": "הגבר רצועה {{band}}",
+            "bandQ": "Q של רצועה {{band}}",
+            "bandChannel": "ערוץ רצועה {{band}}",
+            "removeBand": "הסרת רצועה {{band}}",
+            "addBand": "הוספת רצועה"
+        },
+        "presets": {
+            "custom": "מותאם אישית",
+            "customItem": "★ {{name}}",
+            "nameRequired": "יש להזין שם לפריסט",
+            "saved": "הפריסט נשמר",
+            "label": "פריסט",
+            "delete": "מחיקת הפריסט",
+            "newName": "שם לפריסט החדש",
+            "name": "שם הפריסט",
+            "flat": "שטוח",
+            "bassBoost": "הגברת בס",
+            "bassReducer": "הפחתת בס",
+            "trebleBoost": "הגברת טרבל",
+            "trebleReducer": "הפחתת טרבל",
+            "vocalBoost": "הגברת שירה",
+            "loudness": "Loudness",
+            "rock": "רוק",
+            "pop": "פופ",
+            "classical": "קלאסי",
+            "jazz": "ג׳אז",
+            "electronic": "אלקטרוני",
+            "hipHop": "היפ־הופ",
+            "rAndB": "R&B",
+            "acoustic": "אקוסטי",
+            "podcast": "פודקאסט / דיבור"
+        },
+        "graph": {
+            "label": "תגובת תדר",
+            "original": "מקורי",
+            "corrected": "מתוקן"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "קדמי שמ׳",
+                "fr": "קדמי ימ׳",
+                "c": "מרכזי",
+                "lfe": "סאב",
+                "sl": "היקפי שמ׳",
+                "sr": "היקפי ימ׳",
+                "sbl": "אחורי שמ׳",
+                "sbr": "אחורי ימ׳"
+            },
+            "micDenied": "אין גישה למיקרופון",
+            "measureFailed": "המדידה נכשלה",
+            "points_one": "נק׳ אחת",
+            "points_two": "{{count}} נק׳",
+            "points_other": "{{count}} נק׳",
+            "requestingMic": "מבקשים גישה למיקרופון…",
+            "measuring": "מודדים… {{percent}}",
+            "measuringAll": "מודדים הכול… {{percent}}",
+            "measuredAll": "{{points}} ← {{channels}}",
+            "channelCount_one": "ערוץ אחד",
+            "channelCount_two": "שני ערוצים",
+            "channelCount_other": "{{count}} ערוצים",
+            "measured": "{{points}} (נמדד)",
+            "measurementInvalid": "לא ניתן לקרוא את המדידה",
+            "targetInvalid": "לא ניתן לקרוא את היעד",
+            "optimized": "{{channel}} עבר אופטימיזציה",
+            "optimizedCount_one": "ערוץ אחד עבר אופטימיזציה",
+            "optimizedCount_two": "שני ערוצים עברו אופטימיזציה",
+            "optimizedCount_other": "{{count}} ערוצים עברו אופטימיזציה",
+            "loaded_one": "נטען: ערוץ אחד",
+            "loaded_two": "נטענו: שני ערוצים",
+            "loaded_other": "נטענו: {{count}} ערוצים",
+            "error": "שגיאה: {{message}}",
+            "invalidJson": "פורמט JSON לא תקין",
+            "configs": {
+                "stereo": "2.0 סטריאו",
+                "surround51": "5.1 היקפי",
+                "surround71": "7.1 היקפי"
+            },
+            "measure": "מדידת החדר עם רעש ורוד",
+            "importMeasurement": "ייבוא קובץ מדידה",
+            "clearMeasurement": "ניקוי המדידה",
+            "layout": "תצורה",
+            "exportJson": "ייצוא JSON",
+            "importJson": "ייבוא JSON",
+            "channel": "ערוץ רמקול",
+            "noMeasurement": "אין מדידה",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "AutoEQ לכל הערוצים",
+            "measureAll": "מדידת הכול",
+            "importTarget": "ייבוא עקומת יעד",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "גבול בס",
+            "roomLimit": "גבול חדר",
+            "profilesSaveFailed": "לא ניתן לשמור את פרופילי הרמקולים",
+            "defaultProfileName": "רמקולים {{config}}",
+            "profileName": "שם פרופיל הרמקולים",
+            "profiles": "פרופילי רמקולים שמורים",
+            "profileMeta_one": "{{config}} · ערוץ אחד",
+            "profileMeta_two": "{{config}} · {{count}} ערוצים",
+            "profileMeta_other": "{{config}} · {{count}} ערוצים"
+        }
+    }
+}

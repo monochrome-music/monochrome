@@ -3,6 +3,10 @@
     inset: 0;
 }
 
+[dir='rtl'] .waveform {
+    transform: scaleX(-1);
+}
+
 .base,
 .played {
     position: absolute;

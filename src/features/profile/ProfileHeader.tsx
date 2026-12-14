@@ -1,5 +1,6 @@
 import { Pencil } from 'lucide-react';
 import type { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Profile } from '@/engine/types';
 import { Avatar, Button, TextLink } from '@/ui';
 import styles from './Profile.module.css';
@@ -15,6 +16,7 @@ const webLink = (raw: string) => {
 };
 
 export function ProfileHeader({ profile, onEdit }: { profile: Profile; onEdit?: () => void }) {
+    const { t } = useTranslation();
     const name = profile.displayName || profile.username;
     const lastfm = profile.lastfmUsername && profile.privacy.lastfm !== 'private' ? profile.lastfmUsername : null;
     const banner = profile.banner
@@ -28,7 +30,7 @@ export function ProfileHeader({ profile, onEdit }: { profile: Profile; onEdit?: 
             <div className={styles.identity}>
                 <Avatar src={profile.avatarUrl} name={name} className={styles.avatar} />
                 <h1 className={styles.name}>{name}</h1>
-                <span className={styles.username}>@{profile.username}</span>
+                <span className={styles.username}>{`@${profile.username}`}</span>
                 <ProfileStatus status={profile.status} />
                 {profile.about && <p className={styles.about}>{profile.about}</p>}
                 {(website || lastfm) && (
@@ -47,7 +49,7 @@ export function ProfileHeader({ profile, onEdit }: { profile: Profile; onEdit?: 
                 )}
                 {onEdit && (
                     <Button variant="secondary" pill icon={<Pencil />} onClick={onEdit} className={styles.edit}>
-                        Edit profile
+                        {t('account.profile.edit')}
                     </Button>
                 )}
             </div>

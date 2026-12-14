@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Skeleton } from '../display/Skeleton';
 import { MediaCardSkeleton } from '../media/MediaCardSkeleton';
 import { MediaGrid } from '../media/MediaGrid';
@@ -29,8 +30,9 @@ function HeroSkeleton({ round = false }: { round?: boolean }) {
 }
 
 export function TrackListSkeleton({ count = 8, showAlbum = false }: { count?: number; showAlbum?: boolean }) {
+    const { t } = useTranslation();
     return (
-        <TrackList showAlbum={showAlbum} label="Loading tracks">
+        <TrackList showAlbum={showAlbum} label={t('shell.ui.skeleton.tracks')}>
             {Array.from({ length: count }, (_, index) => (
                 <TrackRowSkeleton key={index} showAlbum={showAlbum} />
             ))}
@@ -54,8 +56,9 @@ interface PageSkeletonProps {
 }
 
 export function PageSkeleton({ round = false, body = 'tracks' }: PageSkeletonProps) {
+    const { t } = useTranslation();
     return (
-        <div role="status" aria-label="Loading">
+        <div role="status" aria-label={t('shell.ui.skeleton.page')}>
             <HeroSkeleton round={round} />
             {body === 'tracks' ? <TrackListSkeleton /> : <CardGridSkeleton count={4} />}
         </div>

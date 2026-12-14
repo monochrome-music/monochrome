@@ -1,0 +1,41 @@
+{
+    "tabs": {
+        "likedTracks": "Tab label in the Library page (short)",
+        "localFiles": "Tab label: music files stored on the user's device (short)",
+        "downloaded": "Tab label: tracks saved for offline playback (short)"
+    },
+    "folder": {
+        "type": "Label above a playlist folder's name in its page header (short)",
+        "created": "Folder page metadata; {{date}} is a formatted date, e.g. 'Created March 4, 2026'"
+    },
+    "local": {
+        "changeFolder": "Button (short)",
+        "selectFolder": "Button (short)",
+        "summary_one": "{{folder}} is a folder name chosen by the user",
+        "summary_other": "{{folder}} is a folder name chosen by the user",
+        "unsupported": {
+            "brave": "{{flag}} is a browser settings address; 'Enabled' is the option name shown in the browser"
+        }
+    },
+    "liked": {
+        "view": "Label for the list/card view toggle (short)",
+        "listView": "Toggle option (short)",
+        "cardView": "Toggle option (short)"
+    },
+    "userPlaylist": {
+        "menu": {
+            "public": "Menu checkbox: toggles whether the playlist is publicly shareable"
+        },
+        "sort": {
+            "by": "Menu heading for sort options (short)",
+            "custom": "Sort option: the order the user arranged the playlist in"
+        }
+    },
+    "recent": {
+        "clearConfirm": {
+            "confirm": "Confirm button: clear listening history (short)"
+        },
+        "today": "Heading for tracks played today",
+        "yesterday": "Heading for tracks played yesterday"
+    }
+}

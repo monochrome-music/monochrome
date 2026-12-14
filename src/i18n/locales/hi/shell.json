@@ -1,0 +1,228 @@
+{
+    "nav": {
+        "home": "होम",
+        "library": "लाइब्रेरी",
+        "recent": "हाल के",
+        "unreleased": "अप्रकाशित",
+        "donate": "दान करें",
+        "settings": "सेटिंग",
+        "about": "परिचय",
+        "getApp": "ऐप पाएँ",
+        "parties": "पार्टियाँ"
+    },
+    "sidebar": {
+        "label": "मुख्य",
+        "home": "Monochrome होम",
+        "expand": "साइडबार फैलाएँ",
+        "collapse": "साइडबार छोटा करें",
+        "closeMenu": "मेन्यू बंद करें",
+        "more": "और",
+        "pinned": "पिन किए गए"
+    },
+    "header": {
+        "openMenu": "मेन्यू खोलें",
+        "back": "पीछे जाएँ",
+        "forward": "आगे जाएँ",
+        "account": "खाता"
+    },
+    "search": {
+        "placeholder": "ट्रैक, कलाकार, एल्बम खोजें…",
+        "recent": "हाल की खोजें",
+        "suggestions": "सुझाव",
+        "removeHistory": "{{query}} को इतिहास से हटाएँ",
+        "clearHistory": "पूरा इतिहास साफ़ करें"
+    },
+    "notFound": {
+        "title": "पेज नहीं मिला",
+        "description": "यह पेज मौजूद नहीं है या कहीं और चला गया है।",
+        "goHome": "होम पर जाएँ"
+    },
+    "routeError": {
+        "title": "यह पेज क्रैश हो गया",
+        "retry": "फिर से कोशिश करें"
+    },
+    "update": {
+        "title": "अपडेट उपलब्ध है",
+        "desktopDescription": "Monochrome {{version}} उपलब्ध है।",
+        "webDescription": "Monochrome का नया वर्शन उपलब्ध है।",
+        "action": "अभी अपडेट करें",
+        "failed": "अपडेट नहीं हो सका"
+    },
+    "ui": {
+        "explicit": {
+            "label": "अश्लील",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "रुका हुआ",
+            "nowPlaying": "अभी चल रहा है"
+        },
+        "media": {
+            "play": "{{title}} चलाएँ",
+            "pause": "{{title}} रोकें"
+        },
+        "track": {
+            "select": "{{title}} चुनें",
+            "moreOptions": "और विकल्प"
+        },
+        "shelf": {
+            "scrollBackward": "बाईं ओर स्क्रॉल करें",
+            "scrollForward": "दाईं ओर स्क्रॉल करें"
+        },
+        "skeleton": {
+            "page": "लोड हो रहा है",
+            "tracks": "ट्रैक लोड हो रहे हैं"
+        },
+        "spinner": {
+            "loading": "लोड हो रहा है"
+        },
+        "search": {
+            "clear": "खोज साफ़ करें"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "सूचनाएँ",
+            "close": "सूचना बंद करें"
+        }
+    },
+    "palette": {
+        "label": "कमांड पैलेट",
+        "placeholder": "कमांड, संगीत, सेटिंग खोजें…",
+        "searchSettings": "सेटिंग खोजें…",
+        "empty": "कोई कमांड नहीं मिली",
+        "settingsGroup": "सेटिंग • {{tab}}",
+        "footer": {
+            "navigate": "नेविगेट",
+            "select": "चुनें",
+            "close": "बंद करें"
+        },
+        "groups": {
+            "navigation": "नेविगेशन",
+            "playback": "प्लेबैक",
+            "nowPlaying": "अभी चल रहा है",
+            "view": "व्यू",
+            "queue": "कतार",
+            "audio": "ऑडियो",
+            "account": "खाता",
+            "library": "लाइब्रेरी",
+            "theme": "थीम",
+            "system": "सिस्टम"
+        },
+        "nav": {
+            "goTo": "{{page}} पर जाएँ",
+            "home": "होम",
+            "library": "लाइब्रेरी",
+            "libraryKeywords": "पसंदीदा प्लेलिस्ट पसंद किए गए लाइब्रेरी favorites playlists liked",
+            "recent": "हाल ही में चलाए गए",
+            "recentKeywords": "इतिहास हिस्ट्री history",
+            "unreleased": "अप्रकाशित",
+            "parties": "लिसनिंग पार्टियाँ",
+            "partiesKeywords": "पार्टी साथ मिलकर सुनें दोस्त party together",
+            "settings": "सेटिंग",
+            "settingsKeywords": "प्राथमिकताएँ विकल्प सेटिंग्स preferences options",
+            "about": "परिचय",
+            "donate": "दान करें",
+            "donateKeywords": "सहयोग दान मदद support donation",
+            "download": "ऐप पाएँ",
+            "downloadKeywords": "इंस्टॉल डेस्कटॉप मोबाइल ऐप install desktop mobile android ios",
+            "account": "खाता",
+            "accountKeywords": "प्रोफ़ाइल अकाउंट profile"
+        },
+        "quality": {
+            "lossless": "लॉसलेस (FLAC)",
+            "high": "हाई (AAC 320)",
+            "low": "लो (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "अगला ट्रैक",
+            "previousTrack": "पिछला ट्रैक",
+            "likeTrack": "मौजूदा ट्रैक पसंद करें",
+            "startRadio": "अनंत रेडियो शुरू करें",
+            "stopRadio": "अनंत रेडियो बंद करें",
+            "openNowPlaying": "“अभी चल रहा है” खोलें",
+            "shuffle": "शफ़ल चालू/बंद करें",
+            "repeat": "रिपीट मोड बदलें",
+            "mute": "म्यूट करें",
+            "unmute": "अनम्यूट करें",
+            "volumeUp": "वॉल्यूम बढ़ाएँ",
+            "volumeDown": "वॉल्यूम घटाएँ",
+            "showQueue": "कतार दिखाएँ",
+            "clearQueue": "कतार साफ़ करें",
+            "showLyrics": "बोल दिखाएँ",
+            "visualizerOn": "विज़ुअलाइज़र चालू करें",
+            "visualizerOff": "विज़ुअलाइज़र बंद करें",
+            "visualizerPreset": "विज़ुअलाइज़र: {{preset}}",
+            "quality": "स्ट्रीमिंग क्वालिटी: {{quality}}",
+            "sleepTimer_one": "स्लीप टाइमर: {{count}} मिनट",
+            "sleepTimer_other": "स्लीप टाइमर: {{count}} मिनट",
+            "sleepTimerOff": "स्लीप टाइमर बंद करें",
+            "signInDiscord": "Discord से साइन इन करें",
+            "createPlaylist": "प्लेलिस्ट बनाएँ",
+            "downloadTrack": "मौजूदा ट्रैक डाउनलोड करें",
+            "likeQueue": "कतार के सभी ट्रैक पसंद करें",
+            "downloadQueue": "कतार डाउनलोड करें",
+            "viewProfile": "प्रोफ़ाइल देखें",
+            "editProfile": "प्रोफ़ाइल बदलें",
+            "createFolder": "फ़ोल्डर बनाएँ",
+            "theme": "थीम: {{theme}}",
+            "clearCache": "कैश साफ़ करें",
+            "shortcuts": "कीबोर्ड शॉर्टकट देखें",
+            "exportData": "डेटा एक्सपोर्ट करें",
+            "searchSettings": "सेटिंग खोजें…"
+        },
+        "keywords": {
+            "likeTrack": "पसंद पसंदीदा दिल हार्ट नापसंद favorite unlike heart",
+            "radio": "रेडियो ऑटोप्ले मिलते-जुलते समान autoplay similar",
+            "nowPlaying": "फ़ुलस्क्रीन कवर पूरी स्क्रीन fullscreen cover",
+            "volumeUp": "तेज़ आवाज़ बढ़ाएँ louder",
+            "volumeDown": "धीमा आवाज़ कम quieter softer",
+            "visualizerPreset": "प्रीसेट विज़ुअलाइज़र preset visualizer",
+            "quality": "क्वालिटी गुणवत्ता बिटरेट quality bitrate flac",
+            "sleepTimer": "स्लीप टाइमर नींद रोकें sleep timer stop",
+            "createPlaylist": "नई प्लेलिस्ट new playlist",
+            "downloadTrack": "डाउनलोड सहेजें मौजूदा download save current",
+            "likeQueue": "सभी पसंद पसंदीदा दिल like all favorite heart",
+            "downloadQueue": "डाउनलोड सहेजें सभी download save all",
+            "viewProfile": "प्रोफ़ाइल खाता यूज़र मैं profile account user me",
+            "editProfile": "प्रोफ़ाइल बदलें यूज़रनेम अवतार डिस्प्ले नाम edit profile username avatar display name",
+            "createFolder": "फ़ोल्डर बनाएँ नया जोड़ें व्यवस्थित create new folder add organize",
+            "theme": "थीम रूप दिखावट {{theme}} theme appearance",
+            "clearCache": "कैश साफ़ रीसेट cache clear reset clean",
+            "shortcuts": "कीबोर्ड शॉर्टकट कुंजियाँ हॉटकी keyboard shortcuts keys hotkeys bindings",
+            "exportData": "एक्सपोर्ट बैकअप डेटा सहेजें export backup data save",
+            "searchSettings": "सेटिंग खोजें ढूँढें प्राथमिकता विकल्प कॉन्फ़िगर setting find search preference option configure"
+        },
+        "toasts": {
+            "queueEmpty": "कतार खाली है",
+            "profileFailed": "प्रोफ़ाइल लोड नहीं हो सकी",
+            "themeSet": "थीम {{theme}} पर सेट की गई",
+            "cacheCleared": "कैश साफ़ हो गया"
+        }
+    },
+    "about": {
+        "title": "Monochrome के बारे में",
+        "description": "Monochrome एक हल्का, प्राइवेसी पर केंद्रित म्यूज़िक स्ट्रीमिंग क्लाइंट है, जिसे हाई-फ़िडेलिटी ऑडियो प्लेबैक के लिए बनाया गया है। आधुनिक वेब तकनीकों से बना यह ऐप बिना किसी भटकाव के, साफ़-सुथरा सुनने का अनुभव देता है।",
+        "support": {
+            "title": "Monochrome का साथ दें",
+            "description": "अगर Monochrome आपके काम आया है और आप सक्षम हैं, तो दान देने के बारे में सोचें।<br/>इससे सर्वर और डोमेन का खर्च निकलता है, और आप हमारा साथ भी दे पाते हैं :)",
+            "donate": "Monochrome को दान दें",
+            "star": "GitHub पर स्टार दें"
+        },
+        "credit": "<link>{{name}}</link> ने <heart/> से बनाया।",
+        "love": "प्यार",
+        "commissions": "हम पेड कोड कमीशन भी लेते हैं (हम मुफ़्त में काम नहीं करते)! जानकारी के लिए हममें से किसी से भी संपर्क करें।",
+        "contributors": {
+            "title": "योगदानकर्ताओं की सूची:",
+            "failed": "योगदानकर्ताओं की सूची लोड नहीं हो सकी",
+            "loading": "योगदानकर्ता लोड हो रहे हैं",
+            "count_one": "योगदान: {{value}}",
+            "count_other": "योगदान: {{value}}"
+        },
+        "version": "वर्शन {{version}}",
+        "commit": "कमिट",
+        "disclaimer": "यह एक स्वतंत्र क्लाइंट है और किसी भी म्यूज़िक स्ट्रीमिंग सेवा से संबद्ध या उसके द्वारा समर्थित नहीं है।",
+        "legal": "यह ऐप्लिकेशन कोई भी मीडिया फ़ाइल होस्ट, स्टोर या वितरित नहीं करता।<br/>इस ऐप में दिखाई देने वाली या इसके ज़रिए एक्सेस की जाने वाली सारी सामग्री थर्ड-पार्टी सेवाओं और API से आती है, जो इंटरनेट पर सार्वजनिक रूप से उपलब्ध हैं।<br/>हम किसी भी बाहरी सामग्री स्रोत को नियंत्रित, संचालित या बनाए नहीं रखते, और थर्ड पार्टी द्वारा दी गई किसी भी सामग्री की सटीकता, उपलब्धता या वैधता के लिए ज़िम्मेदार नहीं हैं।<br/>उपयोगकर्ता इस ऐप्लिकेशन के उपयोग के लिए और यह सुनिश्चित करने के लिए पूरी तरह स्वयं ज़िम्मेदार हैं कि उनका उपयोग उनके क्षेत्राधिकार के लागू कानूनों और नियमों का पालन करता है।"
+    }
+}

@@ -62,7 +62,7 @@
 }
 
 .badge {
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 .note {
@@ -84,7 +84,7 @@
 }
 
 .size {
-    margin-left: var(--space-2);
+    margin-inline-start: var(--space-2);
     font-weight: var(--weight-regular);
     opacity: 0.65;
 }

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { attachDiscordPresence } from '@/engine/desktop';
+import { attachDesktopTray, attachDiscordPresence } from '@/engine/desktop';
 import { registerChallengeSolver } from '@/engine/api/session';
 import { attachListeningTracker } from '@/engine/listening/tracker';
 import { initOffline } from '@/engine/offline/library';
@@ -77,7 +77,7 @@ const toggleLyrics = () => {
     else useLayout.getState().toggleSidePanel('lyrics');
 };
 
-const focusSearch = () => document.querySelector<HTMLInputElement>('header input[aria-label="Search"]')?.focus();
+const focusSearch = () => document.querySelector<HTMLInputElement>('header input[name="q"]')?.focus();
 
 const blurActive = () => {
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
@@ -121,6 +121,7 @@ const usePlaybackEngine = () => {
             }),
             attachListeningTracker(createPlaybackEvents(player)),
             attachDiscordPresence(player),
+            attachDesktopTray(),
             installShortcuts(shortcutActions),
         ];
         void useAuth.getState().init();

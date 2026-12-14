@@ -1,0 +1,187 @@
+{
+    "format": {
+        "minutes": "{{minutes}} min",
+        "hoursMinutes": "{{hours}} h {{minutes}} min",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "Nezināms nosaukums",
+        "artist": "Nezināms izpildītājs",
+        "album": "Nezināms albums"
+    },
+    "errors": {
+        "contentBlocked": "Šis saturs nav pieejams.",
+        "trackUnavailable": "Šī dziesma nav pieejama"
+    },
+    "playback": {
+        "unavailable": "„{{title}}” pašlaik nav pieejama nevienā avotā.",
+        "unavailableUntitled": "Šī dziesma pašlaik nav pieejama nevienā avotā.",
+        "turnstile": "Ātra pārbaude pirms atskaņošanas"
+    },
+    "party": {
+        "playbackNotReady": "Atskaņošana vēl nav gatava klausīšanās ballītēm.",
+        "guest": "Viesis",
+        "member": "Dalībnieks",
+        "defaultName": "Ballīte: {{owner}}",
+        "defaultNameAnonymous": "Klausīšanās ballīte",
+        "errors": {
+            "timeout": "Klausīšanās ballītes pieprasījumam iestājās noildze.",
+            "notOpen": "Savienojums ar klausīšanās ballīti nav atvērts.",
+            "connect": "Neizdevās izveidot savienojumu ar klausīšanās ballīšu serveri.",
+            "closed": "Savienojums ar klausīšanās ballīti slēgts.",
+            "failed": "Klausīšanās ballītes pieprasījums neizdevās.",
+            "unexpected": "Negaidīta ballītes servera atbilde."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "Uznirstošais logs bloķēts! Lūdzu, atļauj uznirstošos logus."
+    },
+    "donations": {
+        "reminderDiscord": "Atgādinājums iestatīts. Nosūtījām privātziņu lietotājam {{name}} — ar tās pogu „Unsubscribe” vari jebkurā brīdī atteikties.",
+        "reminderEmail": "Atgādinājums iestatīts: {{name}}. Katrā e-pastā ir saite, lai atteiktos.",
+        "error": "Radās kļūda. Mēģini vēlreiz.",
+        "status": {
+            "received": "Ziedojums saņemts",
+            "receivedAmount": "Saņemts: {{amount}}",
+            "thanks": "Paldies, ka atbalsti Monochrome.",
+            "expired": "Maksājuma termiņš beidzies",
+            "expiredDetail": "Līdz termiņa beigām nekas netika saņemts.",
+            "failed": "Maksājums neizdevās",
+            "refunded": "Maksājums atmaksāts",
+            "retry": "Lai mēģinātu vēlreiz, sāc jaunu ziedojumu.",
+            "detected": "Maksājums konstatēts",
+            "detectedAmount": "Konstatēts: {{amount}}",
+            "confirming": "Gaida tīkla apstiprinājumus. Vari aizvērt šo lapu un atgriezties jebkurā laikā.",
+            "waiting": "Gaida tavu maksājumu",
+            "waitingDetail": "Šī lapa atjaunināsies pati, tiklīdz maksājums būs redzams tīklā."
+        },
+        "label": {
+            "received": "Saņemts",
+            "failed": "Neizdevās",
+            "refunded": "Atmaksāts",
+            "expired": "Beidzies",
+            "confirming": "Apstiprina",
+            "waiting": "Gaida"
+        },
+        "goal": {
+            "target": "savākts no {{goal}} mērķa",
+            "targetWithCount_zero": "savākts no {{goal}} mērķa · {{count}} ziedojumi",
+            "targetWithCount_one": "savākts no {{goal}} mērķa · {{count}} ziedojums",
+            "targetWithCount_other": "savākts no {{goal}} mērķa · {{count}} ziedojumi"
+        }
+    },
+    "account": {
+        "defaultName": "Lietotājs",
+        "validation": {
+            "credentials": "Lūdzu, ievadi gan e-pastu, gan paroli.",
+            "resetEmail": "Lūdzu, ievadi savu e-pasta adresi, lai atiestatītu paroli.",
+            "passwordLength_zero": "Parolē jābūt vismaz {{count}} rakstzīmēm.",
+            "passwordLength_one": "Parolē jābūt vismaz {{count}} rakstzīmei.",
+            "passwordLength_other": "Parolē jābūt vismaz {{count}} rakstzīmēm.",
+            "passwordMismatch": "Paroles nesakrīt."
+        },
+        "errors": {
+            "verification": "Apstiprināšana neizdevās",
+            "resetEmail": "Neizdevās nosūtīt atiestatīšanas e-pastu",
+            "resetPassword": "Neizdevās atiestatīt paroli",
+            "server": "Autentifikācijas servera kļūda: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "Avots",
+        "auto": "Automātiski",
+        "format": "Formāts",
+        "bitDepth": "Bitu dziļums",
+        "sampleRate": "Iztveršanas frekvence",
+        "bitrate": "Bitu pārraides ātrums",
+        "channels": "Kanāli",
+        "lossless": "{{format}} (bezzudumu)",
+        "lossy": "{{format}} (ar zudumiem)",
+        "bits": "{{value}} biti",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelCount_zero": "{{count}} kan.",
+        "channelCount_one": "{{count}} kan.",
+        "channelCount_other": "{{count}} kan."
+    },
+    "speakers": {
+        "frontLeft": "Priekšā K",
+        "frontRight": "Priekšā L",
+        "center": "Centrs",
+        "sub": "Sab.",
+        "surroundLeft": "Telp. K",
+        "surroundRight": "Telp. L",
+        "backLeft": "Aizm. K",
+        "backRight": "Aizm. L"
+    },
+    "releases": {
+        "downloadApk": "Lejupielādēt APK",
+        "downloadIpa": "Lejupielādēt IPA",
+        "installer": "Instalētājs (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "LCD pikseļi",
+        "particles": "Daļiņas"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "Lejupielāde apstājās visos pieejamajos avotos. Mēģini vēlāk vēlreiz.",
+            "conversion": "Konvertēšana neizdevās: {{message}}",
+            "notFound": "Šī dziesma pie nodrošinātāja netika atrasta",
+            "forbidden": "Šo dziesmu nevar lejupielādēt",
+            "rateLimited": "Pārāk daudz pieprasījumu. Lūdzu, brīdi uzgaidi un mēģini vēlreiz.",
+            "noStream": "Šai dziesmai nav pieejamas audio straumes",
+            "generic": "Lejupielāde neizdevās. Lūdzu, mēģini vēlreiz."
+        },
+        "phase": {
+            "resolving": "Meklē avotu",
+            "downloading": "Lejupielādē",
+            "converting": "Konvertē",
+            "tagging": "Pievieno metadatus"
+        },
+        "progress": {
+            "queued": "Rindā",
+            "cancelled": "Atcelts",
+            "starting": "Sākas",
+            "done": "Gatavs",
+            "tracks_zero": "{{current}}/{{count}} dziesmas",
+            "tracks_one": "{{current}}/{{count}} dziesma",
+            "tracks_other": "{{current}}/{{count}} dziesmas",
+            "releases_zero": "{{current}}/{{count}} izdevumi",
+            "releases_one": "{{current}}/{{count}} izdevums",
+            "releases_other": "{{current}}/{{count}} izdevumi"
+        },
+        "failedMore_zero": "{{titles}} un vēl {{count}}",
+        "failedMore_one": "{{titles}} un vēl {{count}}",
+        "failedMore_other": "{{titles}} un vēl {{count}}"
+    },
+    "import": {
+        "unknownItem": "Nezināms vienums",
+        "unknownTrack": "Nezināma dziesma",
+        "importingTrack": "Importē dziesmu…",
+        "importingAlbum": "Importē albumu…",
+        "importingArtist": "Importē izpildītāju…"
+    },
+    "library": {
+        "folderNotFound": "Mape nav atrasta",
+        "playlistNotFound": "Atskaņošanas saraksts nav atrasts"
+    },
+    "offline": {
+        "failed": "Lejupielāde bezsaistei neizdevās"
+    },
+    "lyrics": {
+        "offset": "{{value}} s"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Atspējot Discord RPC",
+            "enableDiscord": "Iespējot Discord RPC",
+            "quit": "Iziet"
+        }
+    }
+}

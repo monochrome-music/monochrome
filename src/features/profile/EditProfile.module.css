@@ -49,7 +49,7 @@
     padding: var(--space-2);
     border-radius: var(--radius-sm);
     color: var(--color-fg);
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 }
 

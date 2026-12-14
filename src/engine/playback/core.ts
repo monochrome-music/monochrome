@@ -7,6 +7,7 @@ import { shouldHideTrack } from '@/engine/storage/content-blocking';
 import { getSetting, setSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
 import type { Quality, Track } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { volumeCurve } from '@/lib/volume';
 import { createEmitter } from './emitter';
 import { isDuplicateUnavailable, type MidPlayRecovery } from './failover';
@@ -190,7 +191,9 @@ export class PlayerCore {
         const now = Date.now();
         if (isDuplicateUnavailable(this.lastUnavailable, track.id, now)) return;
         this.lastUnavailable = { id: track.id, at: now };
-        this.error = `${track.title ? `"${track.title}"` : 'This track'} isn't available from any source right now.`;
+        this.error = track.title
+            ? i18n.t('engine.playback.unavailable', { title: track.title })
+            : i18n.t('engine.playback.unavailableUntitled');
         this.notify();
         this.events.emit('unavailable', track, this.error, cause);
     }

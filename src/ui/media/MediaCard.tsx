@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { m } from 'motion/react';
 import type { MouseEvent, ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'wouter';
 import { Cover } from '../display/Cover';
 import { PlayPauseIcon } from '../display/PlayPauseIcon';
@@ -62,6 +63,7 @@ export function MediaCard({
     onContextMenu,
     className,
 }: MediaCardProps) {
+    const { t } = useTranslation();
     const enter = useStaggerIn();
     return (
         <m.article
@@ -83,7 +85,10 @@ export function MediaCard({
                     <button
                         type="button"
                         className={styles.play}
-                        aria-label={playLabel ?? (isPlaying ? `Pause ${title}` : `Play ${title}`)}
+                        aria-label={
+                            playLabel ??
+                            (isPlaying ? t('shell.ui.media.pause', { title }) : t('shell.ui.media.play', { title }))
+                        }
                         onClick={onPlay}
                     >
                         <PlayPauseIcon playing={isPlaying} />

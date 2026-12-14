@@ -1,22 +1,27 @@
+import { useTranslation } from 'react-i18next';
 import { useSetting, useSettingState } from '@/stores/settings';
 import { Select } from '@/ui';
+import { secondsLong } from '../format';
 import { SettingRow } from '../rows/SettingRow';
 import styles from '../rows/Rows.module.css';
 
-const OPTIONS = [1, 2, 3, 4, 5, 6, 8, 10, 12].map((value) => ({
-    value: String(value),
-    label: `${value} second${value === 1 ? '' : 's'}`,
-}));
+const DURATIONS = [1, 2, 3, 4, 5, 6, 8, 10, 12];
 
 export function CrossfadeDurationRow() {
+    const { t } = useTranslation();
     const enabled = useSetting('crossfade');
     const [duration, setDuration] = useSettingState('crossfadeDuration');
+    const options = DURATIONS.map((value) => ({ value: String(value), label: secondsLong(value) }));
     return (
-        <SettingRow label="Crossfade Duration" description="How long tracks overlap" disabled={!enabled}>
+        <SettingRow
+            label={t('settings.audio.crossfadeDuration.label')}
+            description={t('settings.audio.crossfadeDuration.description')}
+            disabled={!enabled}
+        >
             <Select
                 className={styles.select}
-                aria-label="Crossfade Duration"
-                options={OPTIONS}
+                aria-label={t('settings.audio.crossfadeDuration.label')}
+                options={options}
                 value={String(duration)}
                 disabled={!enabled}
                 onValueChange={(value) => setDuration(Number(value))}

@@ -1,15 +1,22 @@
 import clsx from 'clsx';
 import { Repeat, Repeat1, Shuffle, SkipBack, SkipForward } from 'lucide-react';
-import { REPEAT } from '@/engine/playback/queue-model';
+import { useTranslation } from 'react-i18next';
+import { REPEAT, type RepeatMode } from '@/engine/playback/queue-model';
+import type { MessageKey } from '@/i18n/keys';
 import { hapticLight, hapticMedium } from '@/lib/haptics';
 import { routeToRemote } from '@/stores/connect';
 import { usePlayer } from '@/stores/player';
 import { IconButton, PlayPauseIcon } from '@/ui';
 import styles from './TransportControls.module.css';
 
-const REPEAT_LABEL = { [REPEAT.OFF]: 'Repeat off', [REPEAT.ALL]: 'Repeat all', [REPEAT.ONE]: 'Repeat one' };
+const REPEAT_LABEL: Record<RepeatMode, MessageKey> = {
+    [REPEAT.OFF]: 'player.transport.repeatOff',
+    [REPEAT.ALL]: 'player.transport.repeatAll',
+    [REPEAT.ONE]: 'player.transport.repeatOne',
+};
 
 export function TransportControls({ size = 'md', className }: { size?: 'md' | 'lg'; className?: string }) {
+    const { t } = useTranslation();
     const status = usePlayer((state) => state.status);
     const buffering = usePlayer((state) => state.buffering);
     const shuffle = usePlayer((state) => state.shuffle);
@@ -22,7 +29,7 @@ export function TransportControls({ size = 'md', className }: { size?: 'md' | 'l
     return (
         <div className={clsx(styles.controls, styles[size], className)}>
             <IconButton
-                label={shuffle ? 'Disable shuffle' : 'Enable shuffle'}
+                label={shuffle ? t('player.transport.disableShuffle') : t('player.transport.enableShuffle')}
                 icon={<Shuffle />}
                 size={small}
                 round
@@ -35,7 +42,7 @@ export function TransportControls({ size = 'md', className }: { size?: 'md' | 'l
                 }}
             />
             <IconButton
-                label="Previous"
+                label={t('common.actions.previous')}
                 icon={<SkipBack />}
                 size={small}
                 round
@@ -45,7 +52,7 @@ export function TransportControls({ size = 'md', className }: { size?: 'md' | 'l
                 }}
             />
             <IconButton
-                label={playing ? 'Pause' : 'Play'}
+                label={playing ? t('common.actions.pause') : t('common.actions.play')}
                 icon={<PlayPauseIcon playing={playing} loading={loading} />}
                 variant="primary"
                 size={size}
@@ -57,7 +64,7 @@ export function TransportControls({ size = 'md', className }: { size?: 'md' | 'l
                 }}
             />
             <IconButton
-                label="Next"
+                label={t('common.actions.next')}
                 icon={<SkipForward />}
                 size={small}
                 round
@@ -67,7 +74,7 @@ export function TransportControls({ size = 'md', className }: { size?: 'md' | 'l
                 }}
             />
             <IconButton
-                label={REPEAT_LABEL[repeat]}
+                label={t(REPEAT_LABEL[repeat])}
                 icon={repeat === REPEAT.ONE ? <Repeat1 /> : <Repeat />}
                 size={small}
                 round

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ImportProgress } from '@/engine/import';
+import { i18n } from '@/i18n';
 import { runImport, type ImportKind, type ImportOutcome } from './runImport';
 
 export type CsvSource = 'spotify' | 'apple';
@@ -31,7 +32,12 @@ export function usePlaylistImport(): PlaylistImport {
         const { file } = choice;
         if (!file) return null;
         controller.current = new AbortController();
-        setProgress({ current: 0, total: 0, label: `Reading ${choice.kind.toUpperCase()} file...`, detail: '' });
+        setProgress({
+            current: 0,
+            total: 0,
+            label: i18n.t('shared.import.reading', { format: choice.kind.toUpperCase() }),
+            detail: '',
+        });
         try {
             return await runImport({ ...choice, file }, setProgress, controller.current.signal);
         } finally {

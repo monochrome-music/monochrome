@@ -1,9 +1,12 @@
 import { useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { getSettingValue, setSettingValue } from '@/stores/settings';
 import { Button, Input } from '@/ui';
 import { SettingRow } from '../../rows/SettingRow';
 import rowStyles from '../../rows/Rows.module.css';
 import styles from './Fonts.module.css';
+
+const EXAMPLE_URL = 'https://example.com/font.woff2';
 
 const urlConfig = () => {
     const config = getSettingValue('fontConfig');
@@ -11,6 +14,7 @@ const urlConfig = () => {
 };
 
 export function UrlFontRow() {
+    const { t } = useTranslation();
     const [url, setUrl] = useState(() => urlConfig()?.url ?? '');
     const [name, setName] = useState(() => urlConfig()?.family ?? '');
 
@@ -20,12 +24,16 @@ export function UrlFontRow() {
     };
 
     return (
-        <SettingRow label="Font URL" description="Link to a .woff, .woff2, .ttf or .otf file" wide>
+        <SettingRow
+            label={t('settings.appearance.font.url.label')}
+            description={t('settings.appearance.font.url.description')}
+            wide
+        >
             <form className={styles.form} onSubmit={apply}>
                 <Input
                     wrapperClassName={rowStyles.textInput}
-                    aria-label="Font URL"
-                    placeholder="https://example.com/font.woff2"
+                    aria-label={t('settings.appearance.font.url.label')}
+                    placeholder={EXAMPLE_URL}
                     autoComplete="off"
                     spellCheck={false}
                     value={url}
@@ -33,15 +41,15 @@ export function UrlFontRow() {
                 />
                 <Input
                     wrapperClassName={styles.nameInput}
-                    aria-label="Font name"
-                    placeholder="Name (optional)"
+                    aria-label={t('settings.appearance.font.url.nameLabel')}
+                    placeholder={t('settings.appearance.font.url.namePlaceholder')}
                     autoComplete="off"
                     spellCheck={false}
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                 />
                 <Button type="submit" size="sm" disabled={!url.trim()}>
-                    Apply
+                    {t('common.actions.apply')}
                 </Button>
             </form>
         </SettingRow>

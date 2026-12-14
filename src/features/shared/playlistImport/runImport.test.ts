@@ -12,7 +12,7 @@ describe('librarySummary', () => {
             playlists: { created: 1, tracksAdded: 4, failed: 0 },
         };
         expect(librarySummary(added, 2)).toBe(
-            'Imported to library: 3 tracks, 2 artists, 1 playlists. 2 items could not be found.'
+            'Imported to library: 3 tracks, 2 artists, 1 playlist. 2 items could not be found.'
         );
     });
 

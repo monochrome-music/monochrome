@@ -1,0 +1,185 @@
+{
+    "moreOptions": "{{name}} के लिए और विकल्प",
+    "similarArtists": "मिलते-जुलते कलाकार",
+    "dmca": {
+        "title": "उपलब्ध नहीं",
+        "description": "DMCA नोटिस की वजह से यह सामग्री उपलब्ध नहीं है।"
+    },
+    "mix": {
+        "title": "मिक्स उपलब्ध नहीं",
+        "description": "मौजूदा कैटलॉग से मिक्स उपलब्ध नहीं हैं।"
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "गाना",
+        "playTrack": "ट्रैक चलाएँ",
+        "moreFromAlbum": "इस एल्बम से और",
+        "similar": "मिलते-जुलते ट्रैक"
+    },
+    "trackInfo": {
+        "unreleased": "अप्रकाशित ट्रैक",
+        "notes": "नोट्स",
+        "sourceUrl": "स्रोत URL",
+        "lossless": "लॉसलेस",
+        "yes": "हाँ",
+        "fields": {
+            "artist": "कलाकार",
+            "era": "दौर",
+            "timeline": "टाइमलाइन",
+            "category": "श्रेणी",
+            "trackNumber": "ट्रैक नंबर",
+            "duration": "अवधि",
+            "quality": "क्वालिटी",
+            "availableLength": "उपलब्ध लंबाई",
+            "album": "एल्बम",
+            "releaseDate": "रिलीज़ की तारीख",
+            "discNumber": "डिस्क नंबर",
+            "version": "वर्शन",
+            "explicit": "अश्लील",
+            "isrc": "ISRC",
+            "label": "लेबल",
+            "copyright": "कॉपीराइट",
+            "trackId": "ट्रैक ID",
+            "albumId": "एल्बम ID"
+        }
+    },
+    "album": {
+        "play": "एल्बम चलाएँ",
+        "moreFrom": "{{name}} के और एल्बम",
+        "epsFrom": "{{name}} के EP और सिंगल",
+        "similar": "मिलते-जुलते एल्बम",
+        "disc": "डिस्क {{number}}",
+        "discLabel": "{{title}}, डिस्क {{number}}"
+    },
+    "artist": {
+        "radio": "रेडियो",
+        "downloadDiscography": "डिस्कोग्राफ़ी डाउनलोड करें",
+        "noReleasesToDownload": "डाउनलोड करने के लिए कोई रिलीज़ नहीं",
+        "readMore": "और पढ़ें",
+        "biography": "कलाकार का परिचय",
+        "inLibrary_one": "आपकी लाइब्रेरी में ({{count}})",
+        "inLibrary_other": "आपकी लाइब्रेरी में ({{count}})",
+        "hide": "छिपाएँ",
+        "show": "दिखाएँ",
+        "yourTracks": "{{name}} के आपके ट्रैक",
+        "popular": "लोकप्रिय ट्रैक",
+        "popularBy": "{{name}} के लोकप्रिय ट्रैक",
+        "noReleases": "कोई रिलीज़ नहीं मिली",
+        "epsAndSingles": "EP और सिंगल",
+        "compilations": "संकलन",
+        "unreleased": {
+            "loading": "लोड हो रहा है…",
+            "failed": "लोड नहीं हो सका",
+            "none": "कोई अप्रकाशित प्रोजेक्ट नहीं",
+            "load": "अप्रकाशित प्रोजेक्ट लोड करें"
+        },
+        "socials": {
+            "label": "{{name}} के लिंक",
+            "website": "वेबसाइट",
+            "websites": "वेबसाइटें",
+            "moreLinks": "और लिंक",
+            "moreLinksCount_one": "और लिंक ({{count}})",
+            "moreLinksCount_other": "और लिंक ({{count}})",
+            "groupLinks_one": "{{name}} ({{count}} लिंक)",
+            "groupLinks_other": "{{name}} ({{count}} लिंक)"
+        }
+    },
+    "podcasts": {
+        "browse": "पॉडकास्ट ब्राउज़ करें",
+        "search": "पॉडकास्ट खोजें",
+        "resultsFor": "“{{query}}” के नतीजे",
+        "trending": "ट्रेंडिंग",
+        "searchFailed": "पॉडकास्ट नहीं खोजे जा सके",
+        "trendingFailed": "ट्रेंडिंग पॉडकास्ट लोड नहीं हो सके",
+        "noResults": "कोई पॉडकास्ट नहीं मिला।",
+        "noTrending": "कोई ट्रेंडिंग पॉडकास्ट नहीं मिला।",
+        "unknown": "अज्ञात पॉडकास्ट",
+        "episodes": "एपिसोड",
+        "episodeCount_one": "{{count}} एपिसोड",
+        "episodeCount_other": "{{count}} एपिसोड",
+        "episodesFailed": "एपिसोड लोड नहीं हो सके",
+        "noEpisodes": "अभी कोई एपिसोड नहीं।",
+        "playLatest": "नया एपिसोड चलाएँ"
+    },
+    "unreleased": {
+        "title": "अप्रकाशित संगीत",
+        "song": "अप्रकाशित गाना",
+        "artist": "अप्रकाशित कलाकार",
+        "project": "अप्रकाशित प्रोजेक्ट",
+        "projectNoun": "प्रोजेक्ट",
+        "projects": "प्रोजेक्ट",
+        "byArtist": "<link>{{name}}</link> द्वारा",
+        "fromProject": "<link>{{name}}</link> से",
+        "backTo": "{{name}} पर वापस जाएँ",
+        "available_one": "{{count}} उपलब्ध",
+        "available_other": "{{count}} उपलब्ध",
+        "playProject": "प्रोजेक्ट चलाएँ",
+        "projectTracks": "{{name}} के ट्रैक",
+        "noTracks": "इस प्रोजेक्ट में कोई ट्रैक नहीं है।",
+        "moreFrom": "{{name}} का और अप्रकाशित संगीत",
+        "noArtistMatches": "आपकी खोज से मेल खाता कोई कलाकार नहीं मिला।",
+        "noData": "अप्रकाशित संगीत का कोई डेटा उपलब्ध नहीं है।",
+        "credit": "अप्रकाशित गाने और जानकारी <link>ArtistGrid</link> की ओर से। उन्हें दान देने के बारे में सोचें।",
+        "searchArtists": "कलाकार खोजें",
+        "loadFailed": "अप्रकाशित संगीत लोड नहीं हो सका",
+        "searchResults_one": "खोज के नतीजे ({{count}} गाना)",
+        "searchResults_other": "खोज के नतीजे ({{count}} गाने)",
+        "searchResultsLabel": "खोज के नतीजे",
+        "noSongs": "कोई गाना नहीं मिला।",
+        "projectCount_one": "{{count}} अप्रकाशित प्रोजेक्ट",
+        "projectCount_other": "{{count}} अप्रकाशित प्रोजेक्ट",
+        "shufflePlay": "शफ़ल करके चलाएँ",
+        "searchSongs": "सभी अप्रकाशित गाने खोजें"
+    },
+    "home": {
+        "welcome": {
+            "title": "Monochrome में आपका स्वागत है",
+            "description": "आपने अभी तक कुछ नहीं सुना है। शुरू करने के लिए अपने पसंदीदा गाने खोजें!"
+        },
+        "tabs": {
+            "label": "होम के सेक्शन",
+            "explore": "हॉट और नया",
+            "editorsPicks": "एडिटर की पसंद"
+        },
+        "noEditorsPicks": "एडिटर की पसंद उपलब्ध नहीं है।",
+        "jumpBackIn": {
+            "title": "फिर से सुनें",
+            "empty": "अभी कोई हालिया आइटम नहीं…",
+            "clearConfirm": "हाल की गतिविधि साफ़ करें?",
+            "clear": "साफ़ करें",
+            "clearLabel": "हाल की गतिविधि साफ़ करें"
+        },
+        "refresh": "रीफ़्रेश करें",
+        "recommendedSongs": "सुझाए गए गाने",
+        "noSongs": "गानों के कोई सुझाव नहीं मिले।",
+        "infiniteRadio": "अनंत रेडियो",
+        "recommendedAlbums": "सुझाए गए एल्बम",
+        "albumsEmpty": "हमें बताएँ कि आपको क्या पसंद है, ताकि हम आपको एल्बम सुझा सकें!",
+        "albumsFailed": "एल्बम के सुझाव लोड नहीं हो सके।",
+        "recommendedArtists": "सुझाए गए कलाकार",
+        "artistsEmpty": "कलाकारों के सुझाव पाने के लिए और संगीत सुनें।",
+        "artistsFailed": "कलाकारों के सुझाव लोड नहीं हो सके।",
+        "explore": {
+            "newAndNoteworthy": "नया और खास",
+            "trendingTracks": "ट्रेंडिंग ट्रैक",
+            "trendingAlbums": "ट्रेंडिंग एल्बम",
+            "genres": "शैलियाँ",
+            "genreEmpty": "इस शैली के लिए कोई सामग्री उपलब्ध नहीं है।",
+            "empty": "एक्सप्लोर करने के लिए कोई सामग्री उपलब्ध नहीं है।"
+        }
+    },
+    "search": {
+        "documentTitle": "खोज: {{query}}",
+        "title": "“{{query}}” के लिए खोज के नतीजे",
+        "tabsLabel": "खोज के नतीजों के प्रकार",
+        "podcasts": "पॉडकास्ट",
+        "failed": "खोज विफल रही",
+        "tracksMatching": "{{query}} से मेल खाते ट्रैक",
+        "empty": {
+            "tracks": "कोई ट्रैक नहीं मिला।",
+            "albums": "कोई एल्बम नहीं मिला।",
+            "artists": "कोई कलाकार नहीं मिला।",
+            "podcasts": "कोई पॉडकास्ट नहीं मिला।"
+        }
+    }
+}

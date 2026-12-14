@@ -1,0 +1,232 @@
+{
+    "nav": {
+        "home": "Головна",
+        "library": "Медіатека",
+        "recent": "Нещодавнє",
+        "unreleased": "Невидане",
+        "donate": "Підтримати",
+        "settings": "Налаштування",
+        "about": "Про застосунок",
+        "getApp": "Застосунок",
+        "parties": "Вечірки"
+    },
+    "sidebar": {
+        "label": "Головне меню",
+        "home": "Головна Monochrome",
+        "expand": "Розгорнути бічну панель",
+        "collapse": "Згорнути бічну панель",
+        "closeMenu": "Закрити меню",
+        "more": "Ще",
+        "pinned": "Закріплене"
+    },
+    "header": {
+        "openMenu": "Відкрити меню",
+        "back": "Назад",
+        "forward": "Вперед",
+        "account": "Обліковий запис"
+    },
+    "search": {
+        "placeholder": "Шукайте треки, виконавців, альбоми…",
+        "recent": "Нещодавні запити",
+        "suggestions": "Підказки",
+        "removeHistory": "Видалити «{{query}}» з історії",
+        "clearHistory": "Очистити всю історію"
+    },
+    "notFound": {
+        "title": "Сторінку не знайдено",
+        "description": "Цієї сторінки не існує або її переміщено.",
+        "goHome": "На головну"
+    },
+    "routeError": {
+        "title": "На цій сторінці сталася помилка",
+        "retry": "Спробувати ще раз"
+    },
+    "update": {
+        "title": "Доступне оновлення",
+        "desktopDescription": "Доступна версія Monochrome {{version}}.",
+        "webDescription": "Доступна нова версія Monochrome.",
+        "action": "Оновити зараз",
+        "failed": "Не вдалося оновити"
+    },
+    "ui": {
+        "explicit": {
+            "label": "Відвертий вміст",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "Призупинено",
+            "nowPlaying": "Зараз грає"
+        },
+        "media": {
+            "play": "Відтворити: {{title}}",
+            "pause": "Призупинити: {{title}}"
+        },
+        "track": {
+            "select": "Вибрати: {{title}}",
+            "moreOptions": "Інші дії"
+        },
+        "shelf": {
+            "scrollBackward": "Прокрутити назад",
+            "scrollForward": "Прокрутити вперед"
+        },
+        "skeleton": {
+            "page": "Завантаження",
+            "tracks": "Завантаження треків"
+        },
+        "spinner": {
+            "loading": "Завантаження"
+        },
+        "search": {
+            "clear": "Очистити пошук"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "Сповіщення",
+            "close": "Закрити сповіщення"
+        }
+    },
+    "palette": {
+        "label": "Палітра команд",
+        "placeholder": "Шукайте команди, музику, налаштування…",
+        "searchSettings": "Пошук у налаштуваннях…",
+        "empty": "Команд не знайдено",
+        "settingsGroup": "Налаштування • {{tab}}",
+        "footer": {
+            "navigate": "перехід",
+            "select": "вибрати",
+            "close": "закрити"
+        },
+        "groups": {
+            "navigation": "Навігація",
+            "playback": "Відтворення",
+            "nowPlaying": "Зараз грає",
+            "view": "Вигляд",
+            "queue": "Черга",
+            "audio": "Аудіо",
+            "account": "Обліковий запис",
+            "library": "Медіатека",
+            "theme": "Тема",
+            "system": "Система"
+        },
+        "nav": {
+            "goTo": "Перейти: {{page}}",
+            "home": "Головна",
+            "library": "Медіатека",
+            "libraryKeywords": "медіатека бібліотека улюблене вподобане плейлисти обране favorites playlists liked",
+            "recent": "Нещодавно прослухане",
+            "recentKeywords": "історія нещодавнє прослухане history",
+            "unreleased": "Невидане",
+            "parties": "Музичні вечірки",
+            "partiesKeywords": "вечірка разом спільне прослуховування друзі party together",
+            "settings": "Налаштування",
+            "settingsKeywords": "налаштування параметри опції конфігурація preferences options",
+            "about": "Про застосунок",
+            "donate": "Підтримати",
+            "donateKeywords": "підтримка пожертва донат допомога support donation",
+            "download": "Застосунок",
+            "downloadKeywords": "встановити завантажити програма застосунок комп’ютер телефон мобільний install desktop mobile android ios",
+            "account": "Обліковий запис",
+            "accountKeywords": "профіль акаунт обліковий запис profile"
+        },
+        "quality": {
+            "lossless": "Без втрат (FLAC)",
+            "high": "Висока (AAC 320)",
+            "low": "Низька (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "Наступний трек",
+            "previousTrack": "Попередній трек",
+            "likeTrack": "Вподобати поточний трек",
+            "startRadio": "Запустити нескінченне радіо",
+            "stopRadio": "Зупинити нескінченне радіо",
+            "openNowPlaying": "Відкрити «Зараз грає»",
+            "shuffle": "Перемішування: увімк./вимк.",
+            "repeat": "Змінити режим повтору",
+            "mute": "Вимкнути звук",
+            "unmute": "Увімкнути звук",
+            "volumeUp": "Гучніше",
+            "volumeDown": "Тихіше",
+            "showQueue": "Показати чергу",
+            "clearQueue": "Очистити чергу",
+            "showLyrics": "Показати текст пісні",
+            "visualizerOn": "Увімкнути візуалізатор",
+            "visualizerOff": "Вимкнути візуалізатор",
+            "visualizerPreset": "Візуалізатор: {{preset}}",
+            "quality": "Якість стримінгу: {{quality}}",
+            "sleepTimer_one": "Таймер сну: {{count}} хвилина",
+            "sleepTimer_few": "Таймер сну: {{count}} хвилини",
+            "sleepTimer_many": "Таймер сну: {{count}} хвилин",
+            "sleepTimer_other": "Таймер сну: {{count}} хвилини",
+            "sleepTimerOff": "Вимкнути таймер сну",
+            "signInDiscord": "Увійти через Discord",
+            "createPlaylist": "Створити плейлист",
+            "downloadTrack": "Завантажити поточний трек",
+            "likeQueue": "Вподобати все в черзі",
+            "downloadQueue": "Завантажити чергу",
+            "viewProfile": "Переглянути профіль",
+            "editProfile": "Редагувати профіль",
+            "createFolder": "Створити папку",
+            "theme": "Тема: {{theme}}",
+            "clearCache": "Очистити кеш",
+            "shortcuts": "Переглянути комбінації клавіш",
+            "exportData": "Експортувати дані",
+            "searchSettings": "Пошук у налаштуваннях…"
+        },
+        "keywords": {
+            "likeTrack": "вподобати улюблене серце лайк прибрати favorite unlike heart",
+            "radio": "радіо автовідтворення схожі схоже autoplay similar",
+            "nowPlaying": "зараз грає повний екран обкладинка fullscreen cover",
+            "volumeUp": "гучніше гучність голосніше louder",
+            "volumeDown": "тихіше гучність quieter softer",
+            "visualizerPreset": "пресет візуалізатор візуалізація preset visualizer",
+            "quality": "якість бітрейт без втрат flac quality bitrate",
+            "sleepTimer": "таймер сну сон зупинити вимкнути sleep timer stop",
+            "createPlaylist": "новий плейлист створити new playlist",
+            "downloadTrack": "завантажити зберегти поточний download save current",
+            "likeQueue": "вподобати все улюблене серце лайк like all favorite heart",
+            "downloadQueue": "завантажити зберегти все download save all",
+            "viewProfile": "профіль обліковий запис акаунт користувач я profile account user me",
+            "editProfile": "редагувати профіль ім’я користувача аватар відображуване ім’я edit profile username avatar",
+            "createFolder": "створити нова папка додати упорядкувати create new folder organize",
+            "theme": "тема вигляд оформлення {{theme}} theme appearance",
+            "clearCache": "кеш очистити скинути почистити cache clear reset clean",
+            "shortcuts": "комбінації клавіш клавіші гарячі клавіші сполучення keyboard shortcuts hotkeys",
+            "exportData": "експорт резервна копія дані зберегти export backup data save",
+            "searchSettings": "налаштування знайти пошук параметр опція налаштувати setting find search preference"
+        },
+        "toasts": {
+            "queueEmpty": "Черга порожня",
+            "profileFailed": "Не вдалося завантажити профіль",
+            "themeSet": "Тему змінено: {{theme}}",
+            "cacheCleared": "Кеш очищено"
+        }
+    },
+    "about": {
+        "title": "Про Monochrome",
+        "description": "Monochrome — легкий клієнт для стримінгу музики, що дбає про приватність і створений для відтворення аудіо високої якості. Побудований на сучасних вебтехнологіях, він пропонує чисте прослуховування без зайвого.",
+        "support": {
+            "title": "Підтримайте Monochrome",
+            "description": "Якщо Monochrome вам корисний і у вас є можливість, підтримайте нас пожертвою.<br/>Це допомагає оплачувати сервер і домен — і нам дуже приємно :)",
+            "donate": "Підтримати Monochrome",
+            "star": "Поставити зірку на GitHub"
+        },
+        "credit": "зроблено з <heart/> — <link>{{name}}</link>.",
+        "love": "любов’ю",
+        "commissions": "Ми також беремося за платні замовлення на розробку (безкоштовно не працюємо)! Пишіть будь-кому з нас, щоб дізнатися деталі.",
+        "contributors": {
+            "title": "Учасники розробки:",
+            "failed": "Не вдалося отримати список учасників",
+            "loading": "Завантаження учасників",
+            "count_one": "Внесків: {{value}}",
+            "count_few": "Внесків: {{value}}",
+            "count_many": "Внесків: {{value}}",
+            "count_other": "Внесків: {{value}}"
+        },
+        "version": "Версія {{version}}",
+        "commit": "Коміт",
+        "disclaimer": "Це незалежний клієнт, не пов’язаний із жодним сервісом стримінгу музики і не схвалений ним.",
+        "legal": "Цей застосунок не розміщує, не зберігає і не поширює жодних медіафайлів.<br/>Увесь вміст, що відображається або доступний через застосунок, надають сторонні сервіси та API, публічно доступні в інтернеті.<br/>Ми не контролюємо, не керуємо і не обслуговуємо жодних зовнішніх джерел вмісту та не відповідаємо за точність, доступність чи законність вмісту, наданого третіми сторонами.<br/>Користувачі несуть одноосібну відповідальність за те, як вони використовують цей застосунок, і за дотримання законів і нормативних актів своєї юрисдикції."
+    }
+}

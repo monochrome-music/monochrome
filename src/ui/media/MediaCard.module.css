@@ -41,14 +41,14 @@
 .badge {
     position: absolute;
     top: var(--space-2);
-    left: var(--space-2);
+    inset-inline-start: var(--space-2);
     z-index: var(--z-raised);
 }
 
 .actions {
     position: absolute;
     top: var(--space-2);
-    right: var(--space-2);
+    inset-inline-end: var(--space-2);
     z-index: var(--z-raised);
     display: flex;
     gap: var(--space-1);
@@ -58,7 +58,7 @@
 
 .play {
     position: absolute;
-    right: var(--space-2);
+    inset-inline-end: var(--space-2);
     bottom: var(--space-2);
     z-index: var(--z-raised);
     display: grid;
@@ -87,7 +87,7 @@
 }
 
 .round .play {
-    right: 4%;
+    inset-inline-end: 4%;
     bottom: 4%;
 }
 
@@ -192,12 +192,12 @@
 
 .compact .info {
     flex: 1;
-    padding-right: calc(var(--size-md) * 2 + var(--space-2));
+    padding-inline-end: calc(var(--size-md) * 2 + var(--space-2));
 }
 
 .compact.round .info {
     align-items: flex-start;
-    text-align: left;
+    text-align: start;
 }
 
 .compact.round .subtitle {
@@ -214,22 +214,22 @@
 
 .compact .actions {
     top: 50%;
-    right: calc(var(--space-2) * 2 + var(--size-md) - var(--space-1));
+    inset-inline-end: calc(var(--space-2) * 2 + var(--size-md) - var(--space-1));
     transform: translateY(-50%);
 }
 
 .compact .media:not(:has(.play)) .actions {
-    right: var(--space-2);
+    inset-inline-end: var(--space-2);
 }
 
 .compact:not(:has(.play)) .info {
-    padding-right: calc(var(--size-md) + var(--space-2));
+    padding-inline-end: calc(var(--size-md) + var(--space-2));
 }
 
 .compact .play,
 .compact.round .play {
     top: 50%;
-    right: var(--space-2);
+    inset-inline-end: var(--space-2);
     bottom: auto;
     width: calc(var(--size-sm) + var(--space-1));
     height: calc(var(--size-sm) + var(--space-1));

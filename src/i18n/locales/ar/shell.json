@@ -1,0 +1,236 @@
+{
+    "nav": {
+        "home": "الرئيسية",
+        "library": "المكتبة",
+        "recent": "الأخيرة",
+        "unreleased": "غير المنشورة",
+        "donate": "تبرّع",
+        "settings": "الإعدادات",
+        "about": "حول",
+        "getApp": "احصل على التطبيق",
+        "parties": "الحفلات"
+    },
+    "sidebar": {
+        "label": "التنقل الرئيسي",
+        "home": "الصفحة الرئيسية لـ Monochrome",
+        "expand": "توسيع الشريط الجانبي",
+        "collapse": "طي الشريط الجانبي",
+        "closeMenu": "إغلاق القائمة",
+        "more": "المزيد",
+        "pinned": "المثبّتة"
+    },
+    "header": {
+        "openMenu": "فتح القائمة",
+        "back": "رجوع",
+        "forward": "تقدّم",
+        "account": "الحساب"
+    },
+    "search": {
+        "placeholder": "ابحث عن أغانٍ وفنانين وألبومات…",
+        "recent": "عمليات البحث الأخيرة",
+        "suggestions": "اقتراحات",
+        "removeHistory": "إزالة «{{query}}» من السجل",
+        "clearHistory": "مسح السجل بالكامل"
+    },
+    "notFound": {
+        "title": "الصفحة غير موجودة",
+        "description": "هذه الصفحة غير موجودة أو تم نقلها.",
+        "goHome": "العودة إلى الرئيسية"
+    },
+    "routeError": {
+        "title": "تعطّلت هذه الصفحة",
+        "retry": "حاول مرة أخرى"
+    },
+    "update": {
+        "title": "يتوفر تحديث",
+        "desktopDescription": "يتوفر الإصدار {{version}} من Monochrome.",
+        "webDescription": "يتوفر إصدار جديد من Monochrome.",
+        "action": "التحديث الآن",
+        "failed": "فشل التحديث"
+    },
+    "ui": {
+        "explicit": {
+            "label": "محتوى صريح",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "متوقف مؤقتًا",
+            "nowPlaying": "قيد التشغيل الآن"
+        },
+        "media": {
+            "play": "تشغيل {{title}}",
+            "pause": "إيقاف {{title}} مؤقتًا"
+        },
+        "track": {
+            "select": "تحديد {{title}}",
+            "moreOptions": "المزيد من الخيارات"
+        },
+        "shelf": {
+            "scrollBackward": "العناصر السابقة",
+            "scrollForward": "العناصر التالية"
+        },
+        "skeleton": {
+            "page": "جارٍ التحميل",
+            "tracks": "جارٍ تحميل الأغاني"
+        },
+        "spinner": {
+            "loading": "جارٍ التحميل"
+        },
+        "search": {
+            "clear": "مسح البحث"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "الإشعارات",
+            "close": "إغلاق الإشعار"
+        }
+    },
+    "palette": {
+        "label": "لوحة الأوامر",
+        "placeholder": "ابحث في الأوامر والموسيقى والإعدادات…",
+        "searchSettings": "البحث في الإعدادات…",
+        "empty": "لم يتم العثور على أوامر",
+        "settingsGroup": "الإعدادات • {{tab}}",
+        "footer": {
+            "navigate": "تنقّل",
+            "select": "اختيار",
+            "close": "إغلاق"
+        },
+        "groups": {
+            "navigation": "التنقل",
+            "playback": "التشغيل",
+            "nowPlaying": "قيد التشغيل الآن",
+            "view": "العرض",
+            "queue": "قائمة الانتظار",
+            "audio": "الصوت",
+            "account": "الحساب",
+            "library": "المكتبة",
+            "theme": "السمة",
+            "system": "النظام"
+        },
+        "nav": {
+            "goTo": "الانتقال إلى {{page}}",
+            "home": "الرئيسية",
+            "library": "المكتبة",
+            "libraryKeywords": "المفضلة قوائم التشغيل الأغاني المفضلة مكتبة favorites playlists liked",
+            "recent": "تم تشغيلها مؤخرًا",
+            "recentKeywords": "السجل الأخيرة التاريخ history",
+            "unreleased": "غير المنشورة",
+            "parties": "حفلات الاستماع",
+            "partiesKeywords": "حفلة حفلات استماع معًا جماعي party together",
+            "settings": "الإعدادات",
+            "settingsKeywords": "التفضيلات الخيارات ضبط preferences options",
+            "about": "حول",
+            "donate": "تبرّع",
+            "donateKeywords": "دعم تبرع تبرعات مساهمة support donation",
+            "download": "احصل على التطبيق",
+            "downloadKeywords": "تثبيت تطبيق سطح المكتب جوال هاتف أندرويد آيفون install desktop mobile android ios",
+            "account": "الحساب",
+            "accountKeywords": "الملف الشخصي حسابي profile"
+        },
+        "quality": {
+            "lossless": "بلا فقدان (FLAC)",
+            "high": "عالية (AAC 320)",
+            "low": "منخفضة (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "الأغنية التالية",
+            "previousTrack": "الأغنية السابقة",
+            "likeTrack": "إضافة الأغنية الحالية إلى المفضلة",
+            "startRadio": "تشغيل الراديو اللانهائي",
+            "stopRadio": "إيقاف الراديو اللانهائي",
+            "openNowPlaying": "فتح «قيد التشغيل الآن»",
+            "shuffle": "تبديل التشغيل العشوائي",
+            "repeat": "تبديل وضع التكرار",
+            "mute": "كتم الصوت",
+            "unmute": "إلغاء كتم الصوت",
+            "volumeUp": "رفع مستوى الصوت",
+            "volumeDown": "خفض مستوى الصوت",
+            "showQueue": "عرض قائمة الانتظار",
+            "clearQueue": "مسح قائمة الانتظار",
+            "showLyrics": "عرض الكلمات",
+            "visualizerOn": "تشغيل المؤثرات المرئية",
+            "visualizerOff": "إيقاف المؤثرات المرئية",
+            "visualizerPreset": "المؤثرات المرئية: {{preset}}",
+            "quality": "جودة البث: {{quality}}",
+            "sleepTimer_zero": "مؤقت النوم: {{count}} دقيقة",
+            "sleepTimer_one": "مؤقت النوم: دقيقة واحدة",
+            "sleepTimer_two": "مؤقت النوم: دقيقتان",
+            "sleepTimer_few": "مؤقت النوم: {{count}} دقائق",
+            "sleepTimer_many": "مؤقت النوم: {{count}} دقيقة",
+            "sleepTimer_other": "مؤقت النوم: {{count}} دقيقة",
+            "sleepTimerOff": "إيقاف مؤقت النوم",
+            "signInDiscord": "تسجيل الدخول باستخدام Discord",
+            "createPlaylist": "إنشاء قائمة تشغيل",
+            "downloadTrack": "تنزيل الأغنية الحالية",
+            "likeQueue": "إضافة كل ما في قائمة الانتظار إلى المفضلة",
+            "downloadQueue": "تنزيل قائمة الانتظار",
+            "viewProfile": "عرض الملف الشخصي",
+            "editProfile": "تعديل الملف الشخصي",
+            "createFolder": "إنشاء مجلد",
+            "theme": "السمة: {{theme}}",
+            "clearCache": "مسح ذاكرة التخزين المؤقت",
+            "shortcuts": "عرض اختصارات لوحة المفاتيح",
+            "exportData": "تصدير البيانات",
+            "searchSettings": "البحث في الإعدادات…"
+        },
+        "keywords": {
+            "likeTrack": "مفضلة إعجاب قلب إزالة حفظ favorite unlike like heart",
+            "radio": "راديو تشغيل تلقائي مشابه أغاني مشابهة autoplay similar",
+            "nowPlaying": "ملء الشاشة الغلاف قيد التشغيل fullscreen cover",
+            "volumeUp": "أعلى رفع الصوت تعلية louder",
+            "volumeDown": "أخفض خفض الصوت أهدأ quieter",
+            "visualizerPreset": "إعداد مسبق المؤثرات المرئية نمط مرئيات visualizer preset",
+            "quality": "الجودة معدل البت جودة الصوت quality bitrate flac",
+            "sleepTimer": "مؤقت النوم إيقاف نوم مؤقت sleep timer",
+            "createPlaylist": "قائمة تشغيل جديدة إنشاء new playlist",
+            "downloadTrack": "تنزيل حفظ الأغنية الحالية تحميل download",
+            "likeQueue": "إضافة الكل المفضلة إعجاب قلب like all",
+            "downloadQueue": "تنزيل حفظ الكل تحميل download all",
+            "viewProfile": "الملف الشخصي الحساب المستخدم أنا profile account",
+            "editProfile": "تعديل الملف الشخصي اسم المستخدم الصورة الرمزية الاسم المعروض edit profile avatar",
+            "createFolder": "إنشاء مجلد جديد إضافة تنظيم folder",
+            "theme": "السمة المظهر ألوان {{theme}}",
+            "clearCache": "ذاكرة التخزين المؤقت مسح إعادة تعيين تنظيف كاش cache",
+            "shortcuts": "اختصارات لوحة المفاتيح مفاتيح أزرار shortcuts hotkeys",
+            "exportData": "تصدير نسخة احتياطية البيانات حفظ export backup",
+            "searchSettings": "إعدادات بحث العثور تفضيلات خيارات ضبط تهيئة settings"
+        },
+        "toasts": {
+            "queueEmpty": "قائمة الانتظار فارغة",
+            "profileFailed": "تعذّر تحميل الملف الشخصي",
+            "themeSet": "تم تعيين السمة إلى {{theme}}",
+            "cacheCleared": "تم مسح ذاكرة التخزين المؤقت"
+        }
+    },
+    "about": {
+        "title": "حول Monochrome",
+        "description": "Monochrome عميل خفيف لبث الموسيقى يركّز على الخصوصية، ومصمَّم لتشغيل الصوت بدقة عالية. بُني بتقنيات الويب الحديثة، ويقدّم تجربة استماع نظيفة خالية من المشتتات.",
+        "support": {
+            "title": "ادعم Monochrome",
+            "description": "إذا كان Monochrome مفيدًا لك وكنت قادرًا على ذلك، ففكّر في التبرع.<br/>يساعدنا ذلك في دفع تكاليف الخادم والنطاق، وتدعمنا أيضًا :)",
+            "donate": "تبرّع لـ Monochrome",
+            "star": "أضف نجمة على GitHub"
+        },
+        "credit": "صُنع بـ <heart/> على يد <link>{{name}}</link>.",
+        "love": "حب",
+        "commissions": "نقبل أيضًا أعمال برمجة مدفوعة (لا نعمل مجانًا)! تواصل مع أيٍّ منا لمعرفة التفاصيل.",
+        "contributors": {
+            "title": "قائمة المساهمين:",
+            "failed": "تعذّر جلب قائمة المساهمين",
+            "loading": "جارٍ تحميل المساهمين",
+            "count_zero": "المساهمات: {{value}}",
+            "count_one": "المساهمات: {{value}}",
+            "count_two": "المساهمات: {{value}}",
+            "count_few": "المساهمات: {{value}}",
+            "count_many": "المساهمات: {{value}}",
+            "count_other": "المساهمات: {{value}}"
+        },
+        "version": "الإصدار {{version}}",
+        "commit": "الإيداع",
+        "disclaimer": "هذا عميل مستقل، وليس تابعًا لأي خدمة لبث الموسيقى ولا معتمدًا منها.",
+        "legal": "لا يستضيف هذا التطبيق أي ملفات وسائط ولا يخزّنها ولا يوزّعها.<br/>كل المحتوى المعروض أو الذي يتم الوصول إليه عبر هذا التطبيق مقدَّم من خدمات وواجهات برمجة تطبيقات تابعة لجهات خارجية ومتاحة للعامة على الإنترنت.<br/>نحن لا نتحكم في أي مصادر محتوى خارجية ولا نشغّلها ولا نديرها، ولسنا مسؤولين عن دقة أي محتوى تقدّمه جهات خارجية أو توفّره أو مشروعيته.<br/>يتحمّل المستخدمون وحدهم مسؤولية طريقة استخدامهم لهذا التطبيق، والتأكد من أن استخدامهم يتوافق مع القوانين واللوائح المعمول بها في نطاق ولايتهم القضائية."
+    }
+}

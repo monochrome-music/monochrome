@@ -1,6 +1,9 @@
+import { useTranslation } from 'react-i18next';
 import type { PartyRequest } from '@/engine/party/types';
 import { coverSrc } from '@/features/shared';
 import { trackArtists } from '@/features/shared/paths';
+import { i18n } from '@/i18n';
+import { formatList } from '@/i18n/format';
 import { useParty } from '@/stores/party';
 import { Button, Cover, toast } from '@/ui';
 import { Panel } from './Panel';
@@ -13,33 +16,35 @@ interface RequestsPanelProps {
 
 const accept = async (request: PartyRequest) => {
     await useParty.getState().acceptRequest(request.id);
-    toast.success(`Added "${request.track.title}" to queue`);
+    toast.success(i18n.t('party.requests.added', { title: request.track.title }));
 };
 
 export function RequestsPanel({ requests, isHost }: RequestsPanelProps) {
+    const { t } = useTranslation();
     return (
-        <Panel title="Requests">
+        <Panel title={t('party.requests.title')}>
             {requests.length === 0 ? (
-                <p className={styles.empty}>No requests yet. Right-click a song and choose Request.</p>
+                <p className={styles.empty}>{t('party.requests.empty')}</p>
             ) : (
                 <div className={styles.list}>
                     {requests.map((request) => {
                         const { track } = request;
-                        const artists = trackArtists(track)
-                            .map((artist) => artist.name)
-                            .join(', ');
+                        const artists = formatList(trackArtists(track).map((artist) => artist.name));
                         return (
                             <div key={request.id} className={styles.row}>
                                 <Cover src={coverSrc(track.album?.cover, 160)} alt="" size="sm" />
                                 <div className={styles.info}>
-                                    <div className={styles.name}>{track.title || 'Unknown title'}</div>
+                                    <div className={styles.name}>{track.title || t('party.requests.unknownTitle')}</div>
                                     <div className={styles.sub}>
-                                        {artists} · {request.requestedBy || 'Member'}
+                                        {t('party.requests.byline', {
+                                            artists,
+                                            requester: request.requestedBy || t('party.requests.member'),
+                                        })}
                                     </div>
                                 </div>
                                 {isHost && (
                                     <Button size="sm" pill onClick={() => void accept(request)}>
-                                        Queue
+                                        {t('party.requests.queue')}
                                     </Button>
                                 )}
                             </div>

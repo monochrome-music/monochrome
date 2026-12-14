@@ -1,0 +1,958 @@
+{
+    "tabs": {
+        "appearance": "Görünüm",
+        "interface": "Arayüz",
+        "audio": "Ses",
+        "scrobbling": "Scrobble",
+        "downloads": "İndirmeler",
+        "system": "Sistem"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "Tema",
+            "typography": "Tipografi",
+            "effects": "Efektler",
+            "fullscreenPlayer": "Tam ekran oynatıcı",
+            "visualizer": "Görselleştirici"
+        },
+        "theme": {
+            "label": "Tema",
+            "keywords": "renk koyu açık karanlık aydınlık palet özel tema",
+            "options": {
+                "system": "Sistem",
+                "monochrome": "Siyah",
+                "white": "Beyaz",
+                "dark": "Koyu",
+                "ocean": "Okyanus",
+                "purple": "Mor",
+                "forest": "Orman",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "Özel"
+            },
+            "custom": {
+                "background": "Arka plan",
+                "text": "Metin",
+                "accent": "Vurgu",
+                "surface": "Yüzey",
+                "border": "Kenarlık"
+            }
+        },
+        "font": {
+            "label": "Yazı tipi",
+            "description": "Hazır ayarlardan, Google Fonts'tan, URL'lerden seç veya kendi yazı tipini yükle",
+            "keywords": "yazı tipi font aile google yükle",
+            "sourceLabel": "Yazı tipi kaynağı",
+            "google": {
+                "label": "Google yazı tipi",
+                "description": "Yazı tipi adı veya fonts.google.com bağlantısı"
+            },
+            "preset": {
+                "label": "Hazır ayar",
+                "description": "Yerleşik yazı tipi seçenekleri",
+                "ariaLabel": "Hazır yazı tipi"
+            },
+            "uploaded": {
+                "failed": "Yazı tipi yüklenemedi",
+                "deleteConfirm": "{{name}} silinsin mi?",
+                "label": "Yüklenen yazı tipleri",
+                "description": "Bu cihazda saklanan WOFF, WOFF2, TTF veya OTF dosyaları",
+                "upload": "Yükle",
+                "delete": "Sil: {{name}}"
+            },
+            "url": {
+                "label": "Yazı tipi URL'si",
+                "description": ".woff, .woff2, .ttf veya .otf dosyası bağlantısı",
+                "nameLabel": "Yazı tipi adı",
+                "namePlaceholder": "Ad (isteğe bağlı)"
+            },
+            "sources": {
+                "preset": "Hazır ayar",
+                "google": "Google Fonts",
+                "url": "URL",
+                "upload": "Yükle"
+            },
+            "presets": {
+                "interDefault": "Inter (Varsayılan)",
+                "systemUi": "Sistem arayüzü",
+                "monospace": "Eş aralıklı"
+            }
+        },
+        "fontSize": {
+            "label": "Yazı tipi boyutu",
+            "description": "Temel yazı tipi boyutu (%50–200)"
+        },
+        "dynamicColor": {
+            "label": "Dinamik renkler",
+            "description": "Vurgu rengini çalan albümün kapağına uyarla"
+        },
+        "albumBackground": {
+            "label": "Albüm kapağı arka planı",
+            "description": "Albüm sayfasının arka planı olarak bulanıklaştırılmış albüm kapağını kullan"
+        },
+        "waveformSeekbar": {
+            "label": "Dalga formu ilerleme çubuğu",
+            "description": "İlerleme çubuğunda parçanın dalga formunu göster (deneysel)"
+        },
+        "disableBlur": {
+            "label": "Bulanıklık efektlerini kapat",
+            "description": "Uygulama genelindeki bulanıklık efektlerini kapat"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "Kapağa tıklama eylemi",
+            "description": "Tam ekranda kapağa tıkladığında ne olacağı",
+            "options": {
+                "exit": "Tam ekrandan çık",
+                "hideUi": "Arayüzü gizle",
+                "pauseResume": "Duraklat/devam ettir",
+                "next": "Sonraki parça",
+                "previous": "Önceki parça",
+                "nothing": "Hiçbir şey yapma"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "Kare albüm kapağı",
+            "description": "Tam ekranda albüm kapağının köşelerini yuvarlama"
+        },
+        "cdAlbumCover": {
+            "label": "CD albüm kapağı",
+            "description": "Tam ekranda albüm kapağını bir CD gibi döndür"
+        },
+        "visualizer": {
+            "label": "Tam ekran görselleştirici",
+            "description": "Görselleştiriciyi tam ekranda göster"
+        },
+        "visualizerPreset": {
+            "label": "Görselleştirici stili",
+            "description": "Görselleştirme stili",
+            "options": {
+                "lcd": "LCD pikseller",
+                "particles": "Parçacıklar"
+            }
+        },
+        "visualizerMode": {
+            "label": "Görselleştirici modu",
+            "description": "Görselleştiricinin tam ekranda nasıl çizileceği",
+            "options": {
+                "solid": "Düz arka plan",
+                "blended": "Kapak görseliyle harmanlanmış"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "Akıllı yoğunluk",
+            "description": "Yoğunluğu şarkının enerjisine göre ayarla"
+        },
+        "visualizerSensitivity": {
+            "label": "Görselleştirici hassasiyeti",
+            "description": "Görselleştirici efektlerinin yoğunluğu."
+        },
+        "visualizerDimAmount": {
+            "label": "Görselleştirici parlaklığı",
+            "description": "Görselleştirici çok parlaksa bunu azalt"
+        },
+        "butterchurnCycle": {
+            "label": "Hazır ayar döngüsü",
+            "description": "Hazır ayarları otomatik olarak değiştir"
+        },
+        "butterchurnPreset": {
+            "label": "Butterchurn hazır ayarı",
+            "description": "Belirli bir hazır ayar seç",
+            "loading": "Yükleniyor…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "Döngü süresi",
+            "description": "Hazır ayar değişimleri arasındaki süre (saniye)"
+        },
+        "butterchurnRandomize": {
+            "label": "Rastgele hazır ayarlar",
+            "description": "Sonraki hazır ayarı rastgele seç"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "Dil",
+            "homePage": "Ana sayfa",
+            "cardsTracks": "Kartlar ve parçalar",
+            "nowPlaying": "Şimdi çalıyor",
+            "navigation": "Gezinme",
+            "sidebar": "Kenar çubuğu",
+            "notifications": "Bildirimler"
+        },
+        "homeRecommendedSongs": {
+            "label": "Önerilen şarkıları göster",
+            "description": "Ana sayfada önerilen şarkıları göster"
+        },
+        "homeRecommendedAlbums": {
+            "label": "Önerilen albümleri göster",
+            "description": "Ana sayfada önerilen albümleri göster"
+        },
+        "homeRecommendedArtists": {
+            "label": "Önerilen sanatçıları göster",
+            "description": "Ana sayfada önerilen sanatçıları göster"
+        },
+        "homeJumpBackIn": {
+            "label": "“Kaldığın yerden devam et” bölümünü göster",
+            "description": "Son albümleri, çalma listelerini ve mix'leri göster"
+        },
+        "homeEditorsPicks": {
+            "label": "Editörün seçimlerini göster",
+            "description": "Özenle seçilmiş albümleri göster"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "Editörün seçimlerini karıştır",
+            "description": "Her yüklemede sıralamayı rastgele yap"
+        },
+        "editorsPicksSource": {
+            "label": "Editörün seçimleri kaynağı",
+            "description": "Hangi editör seçimleri listesinin gösterileceği",
+            "current": "Güncel"
+        },
+        "compactArtistCards": {
+            "label": "Kompakt sanatçılar",
+            "description": "Sanatçı kartlarını kompakt yatay düzende göster"
+        },
+        "compactAlbumCards": {
+            "label": "Kompakt albümler",
+            "description": "Albüm kartlarını kompakt yatay düzende göster"
+        },
+        "showQualityBadges": {
+            "label": "Kalite rozetlerini göster",
+            "description": "Çalınan biçimi göster (ör. FLAC 16/44.1)"
+        },
+        "useAlbumReleaseYear": {
+            "label": "Albüm çıkış yılı",
+            "description": "Parça tarihi yerine albümün orijinal yılını göster"
+        },
+        "likeAlbumTracks": {
+            "label": "Albüm parçalarını beğen",
+            "description": "Bir albümü beğendiğinde tüm şarkılarını Beğenilenler'e ekle"
+        },
+        "nowPlayingMode": {
+            "label": "Albüm kapağına tıklama eylemi",
+            "description": "Oynatıcıdaki albüm kapağına tıkladığında ne açılacağı",
+            "options": {
+                "album": "Albüme git",
+                "cover": "Tam ekran modu",
+                "lyrics": "Şarkı sözleri paneli"
+            }
+        },
+        "romaji": {
+            "label": "Romaji şarkı sözleri",
+            "description": "Japonca şarkı sözlerini Latin harfleriyle göster"
+        },
+        "closeModalsOnNavigation": {
+            "label": "Gezinirken panelleri kapat",
+            "description": "Sayfa değiştirirken pencereleri, şarkı sözlerini ve sırayı kapat"
+        },
+        "interceptBackToCloseModals": {
+            "label": "Geri tuşu önce panelleri kapatır",
+            "description": "Geri tuşu, gezinmeden önce açık panelleri kapatır"
+        },
+        "sidebarItems": {
+            "label": "Kenar çubuğu öğeleri",
+            "description": "Kenar çubuğunda hangi bağlantıların görüneceğini seç ve sıralamak için sürükle",
+            "keywords": "ana sayfa kitaplık son yayımlanmamış bağış ayarlar hakkında discord partiler github sıra sıralama",
+            "items": {
+                "recent": "Son çalınanlar",
+                "unreleased": "Yayımlanmamış",
+                "donate": "Bağış yap",
+                "about": "Hakkında",
+                "parties": "Partiler"
+            },
+            "show": "Kenar çubuğunda göster: {{label}}",
+            "move": "Taşı: {{label}} (Alt + ok tuşları)"
+        },
+        "donationPrompts": {
+            "label": "Bağış hatırlatmaları",
+            "description": "Ara sıra Monochrome'u desteklemeye davet et"
+        },
+        "language": {
+            "keywords": "dil yerel ayar çeviri language"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "Çalma",
+            "volume": "Ses düzeyi",
+            "spatialAudio": "Uzamsal ses",
+            "equalizer": "Ekolayzır"
+        },
+        "deviceSync": {
+            "label": "Cihazlar arasında senkronize et",
+            "description": "Giriş yaptığın cihazlar arasında çalmayı yansıt ve müziğin nerede çalacağını değiştir. Her cihazda farklı şarkılar çalmak için kapat.",
+            "keywords": "bağlan cihazlar uzaktan aktar connect"
+        },
+        "deviceName": {
+            "label": "Cihaz adı",
+            "description": "Bu cihazın diğer cihazlarında nasıl görüneceği",
+            "keywords": "bağlan cihazlar connect"
+        },
+        "streamingQuality": {
+            "label": "Akış kalitesi",
+            "description": "Akışlar için varsayılan kalite",
+            "keywords": "kayıpsız yüksek düşük kalite"
+        },
+        "crossfade": {
+            "label": "Çapraz geçiş",
+            "description": "Parçaların sonunu ve başını üst üste bindir"
+        },
+        "crossfadeDuration": {
+            "label": "Çapraz geçiş süresi",
+            "description": "Parçaların ne kadar süre üst üste bineceği"
+        },
+        "silenceRemoval": {
+            "label": "Sessizliği kaldır",
+            "description": "Baştaki ve sondaki sessizliği atla"
+        },
+        "playbackSpeed": {
+            "label": "Çalma hızı",
+            "description": "Çalma hızı (0,01x–100x)",
+            "valueLabel": "Çalma hızı değeri",
+            "reset": "Çalma hızını sıfırla"
+        },
+        "preservePitch": {
+            "label": "Ses perdesini koru",
+            "description": "Hız değiştirildiğinde orijinal ses perdesini koru"
+        },
+        "replayGainMode": {
+            "label": "ReplayGain modu",
+            "description": "Parçalar arasında ses düzeyini dengele",
+            "options": {
+                "off": "Kapalı",
+                "track": "Parça",
+                "album": "Albüm"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "ReplayGain ön kazancı",
+            "description": "dB cinsinden ek kazanç"
+        },
+        "exponentialVolume": {
+            "label": "Üstel ses düzeyi",
+            "description": "Düşük ses düzeyinde daha hassas kontrol"
+        },
+        "monoAudio": {
+            "label": "Mono ses",
+            "description": "Sol ve sağ kanalları birleştir"
+        },
+        "binaural": {
+            "label": "Binaural / Uzamsal DSP",
+            "description": "3D ses için HRTF işleme, stereo için crossfeed",
+            "keywords": "crossfeed hrtf stereo genişlik kulaklık uzamsal 3d",
+            "hrtfPresets": {
+                "intimate": "Yakın",
+                "studio": "Stüdyo",
+                "wide": "Geniş"
+            },
+            "crossfeedLevels": {
+                "low": "Düşük",
+                "medium": "Orta",
+                "high": "Yüksek"
+            },
+            "status": {
+                "idle": "Çalmayla birlikte başlar",
+                "multichannel_one": "Çok kanallı HRTF ({{count}} kanal)",
+                "multichannel_other": "Çok kanallı HRTF ({{count}} kanal)",
+                "stereo": "Stereo: crossfeed ve genişlik"
+            },
+            "hrtfOption": "{{name}} ({{angle}})",
+            "crossfeed": {
+                "label": "Crossfeed",
+                "description": "Kulaklıkta hoparlör dinleme deneyimini taklit et"
+            },
+            "crossfeedLevel": "Crossfeed düzeyi",
+            "hrtfPreset": {
+                "label": "HRTF hazır ayarı",
+                "description": "Çok kanallı işleme için sanal hoparlör açısı"
+            },
+            "stereoWidth": {
+                "label": "Stereo genişliği",
+                "description": "Uzamsal genişliği ayarla (0 = mono, 1 = nötr, 2 = geniş)"
+            },
+            "widthAmount": "Genişlik miktarı"
+        },
+        "eqStudio": {
+            "label": "EQ Stüdyosu",
+            "description": "Grafik, parametrik ve AutoEQ",
+            "keywords": "ekolayzır eq equalizer hazır ayar bant ön kazanç preamp kulaklık autoeq parametrik klasik"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "Scrobble"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "Scrobble eşiği",
+            "description": "Bir parçanın sayılması için ne kadarının çalınması gerektiği"
+        },
+        "lastfmPassword": {
+            "label": "Last.fm şifreyle giriş",
+            "title": "Şifreyle giriş yap",
+            "hint": "Yetkilendirme tamamlanmadı. Bunun yerine doğrudan Last.fm'e giriş yap.",
+            "usernameLabel": "Last.fm kullanıcı adı",
+            "username": "Kullanıcı adı",
+            "passwordLabel": "Last.fm şifresi",
+            "password": "Şifre",
+            "signIn": "Giriş yap"
+        },
+        "lastfmCredentials": {
+            "label": "Özel API kimlik bilgileri",
+            "description": "Kendi Last.fm API anahtarını ve gizli anahtarını kullan",
+            "hint": "Kimlik bilgilerini kaydetmek veya temizlemek Last.fm oturumunu kapatır.",
+            "apiKeyLabel": "Last.fm API anahtarı",
+            "apiKey": "API anahtarı",
+            "apiSecretLabel": "Last.fm API gizli anahtarı",
+            "apiSecret": "API gizli anahtarı",
+            "saved": "Last.fm kimlik bilgileri kaydedildi",
+            "clear": "Temizle"
+        },
+        "listenbrainz": {
+            "description": "Dinlemeleri ListenBrainz'e gönder"
+        },
+        "listenbrainzToken": {
+            "label": "Kullanıcı token'ı",
+            "description": "ListenBrainz profil ayarlarında bulunur",
+            "placeholder": "Token"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "Özel API URL'si",
+            "description": "Kendi barındırdığın sunucular için; listenbrainz.org için boş bırak"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "Beğenince Love yap",
+            "description": "Burada beğendiğin parçaları ListenBrainz'de Love olarak işaretle"
+        },
+        "maloja": {
+            "description": "Scrobble'ları kendi barındırdığın bir Maloja sunucusuna gönder"
+        },
+        "malojaToken": {
+            "label": "API anahtarı",
+            "placeholder": "API anahtarı"
+        },
+        "malojaCustomUrl": {
+            "label": "Sunucu URL'si"
+        },
+        "connect": {
+            "keywords": "bağlan bağlantıyı kes love beğen scrobble hesap",
+            "connected": "Bağlı",
+            "connectedAs": "Bağlı hesap: {{username}}",
+            "opening": "Yetkilendirme açılıyor…",
+            "waiting": "Yetkilendirme bekleniyor…",
+            "description": "Dinlediklerini {{service}} hizmetine scrobble et",
+            "disconnect": "Bağlantıyı kes",
+            "connect": "Bağlan",
+            "enable": {
+                "label": "Scrobble'ı etkinleştir",
+                "description": "Dinlemeleri {{service}} hizmetine gönder"
+            },
+            "loveOnLike": {
+                "label": "Beğenince Love yap",
+                "description": "Burada beğendiğin parçaları {{service}} hizmetinde Love olarak işaretle"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "Kalite",
+            "bulkDownloads": "Toplu indirmeler",
+            "fileNaming": "Dosya adlandırma",
+            "metadataExtras": "Meta veri ve ekstralar",
+            "playlistFiles": "Çalma listesi dosyaları"
+        },
+        "downloadQuality": {
+            "label": "İndirme kalitesi",
+            "description": "Parça indirmeleri için kalite",
+            "keywords": "mp3 ogg opus aac flac biçim format kalite"
+        },
+        "losslessContainer": {
+            "label": "Kayıpsız kapsayıcı",
+            "description": "Kayıpsız indirmeler için kapsayıcı biçimi",
+            "keywords": "flac alac apple kapsayıcı",
+            "options": {
+                "nochange": "Değiştirme"
+            }
+        },
+        "coverArtSize": {
+            "label": "Kapak görseli boyutu",
+            "description": "İndirilen ve gömülen kapak görselinin boyutu"
+        },
+        "bulkMethod": {
+            "label": "Toplu indirme yöntemi",
+            "description": "Birden fazla parçanın nasıl kaydedileceği",
+            "keywords": "zip klasör yerel tek tek ayrı",
+            "options": {
+                "zip": "ZIP arşivi",
+                "folder": "Klasör seçici",
+                "local": "Yerel medya klasörü",
+                "individual": "Ayrı dosyalar"
+            }
+        },
+        "rememberFolder": {
+            "label": "Son klasörü hatırla",
+            "description": "Kayıtlı klasörü sıfırla",
+            "toggleDescription": "Klasör seçiciyle seçilen son klasörü tekrar kullan",
+            "reset": {
+                "label": "Kayıtlı klasörü sıfırla",
+                "description": "Hatırlanan klasörü unut",
+                "done": "Kayıtlı klasör temizlendi",
+                "action": "Sıfırla"
+            }
+        },
+        "singlesToFolder": {
+            "label": "Tekli indirmeleri klasöre kaydet",
+            "description": "Tek parçaları tarayıcı yerine klasöre kaydet"
+        },
+        "forceZipBlob": {
+            "label": "ZIP'i Blob olarak zorla",
+            "description": "ZIP dosyalarını bellekte oluştur",
+            "toggleDescription": "ZIP dosyalarını bellekte oluştur; akış başarısız olursa kullan"
+        },
+        "filenameTemplate": {
+            "label": "Dosya adı şablonu",
+            "keywords": "değişkenler parça numarası sanatçı başlık şablon",
+            "tokens": "Değişkenler: {discNumber}, {trackNumber}, {artist}, {title}, {album}"
+        },
+        "folderTemplate": {
+            "label": "Klasör şablonu",
+            "keywords": "değişkenler albüm sanatçı yıl şablon",
+            "tokens": "Değişkenler: {albumTitle}, {albumArtist}, {year}; alt klasörler için / kullan"
+        },
+        "playlistSeparateDiscs": {
+            "label": "Diskleri ayır",
+            "description": "Çok diskli yayınları Disk klasörlerine yerleştir"
+        },
+        "writeArtistsSeparately": {
+            "label": "Sanatçıları ayrı yaz",
+            "description": "Her sanatçıyı ayrı bir etiket olarak yaz",
+            "toggleDescription": "Her sanatçıyı ayrı bir etiket olarak yaz (oynatıcı desteği gerekir)"
+        },
+        "lyricsWithDownloads": {
+            "label": "Şarkı sözlerini indir",
+            "description": ".lrc dosyalarını ekle"
+        },
+        "playlistIncludeCover": {
+            "label": "Kapak dosyasını ekle",
+            "description": "cover.jpg dosyasını ekle"
+        },
+        "playlistGenerateM3u": {
+            "label": "M3U oluştur",
+            "description": "Bir M3U çalma listesi ekle"
+        },
+        "playlistGenerateM3u8": {
+            "label": "M3U8 oluştur",
+            "description": "Genişletilmiş bir M3U8 çalma listesi ekle"
+        },
+        "playlistGenerateCue": {
+            "label": "CUE oluştur",
+            "description": "Albümler için bir CUE dosyası ekle"
+        },
+        "playlistGenerateNfo": {
+            "label": "NFO oluştur",
+            "description": "Bir NFO bilgi dosyası ekle"
+        },
+        "playlistGenerateJson": {
+            "label": "JSON oluştur",
+            "description": "Bir JSON meta veri dosyası ekle"
+        },
+        "playlistRelativePaths": {
+            "label": "Göreli yollar",
+            "description": "Çalma listesi dosyalarında göreli yollar kullan"
+        },
+        "playlistFiles": {
+            "keywords": "zip arşiv çalma listesi"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "Hesap",
+            "general": "Genel",
+            "data": "Veriler",
+            "debug": "Hata ayıklama",
+            "dangerZone": "Tehlikeli bölge",
+            "about": "Hakkında"
+        },
+        "account": {
+            "label": "Hesap",
+            "description": "Kitaplığını senkronize etmek için giriş yap",
+            "keywords": "giriş çıkış oturum senkronizasyon bulut discord google github",
+            "signedOut": "Kitaplığını, çalma listelerini ve geçmişini senkronize etmek için giriş yap",
+            "signIn": "Giriş yap",
+            "syncError": "Senkronizasyon hatası: {{error}}",
+            "signedIn": "Giriş yapıldı",
+            "manage": "Yönet",
+            "signOut": "Çıkış yap"
+        },
+        "shortcuts": {
+            "label": "Klavye kısayolları",
+            "description": "Klavye kısayollarını görüntüle ve özelleştir",
+            "keywords": "tuşlar kısayol tuşları tuş atamaları",
+            "actions": {
+                "playPause": "Çal / Duraklat",
+                "seekForward": "10 sn ileri sar",
+                "seekBackward": "10 sn geri sar",
+                "nextTrack": "Sonraki parça",
+                "previousTrack": "Önceki parça",
+                "volumeUp": "Sesi yükselt",
+                "volumeDown": "Sesi azalt",
+                "mute": "Sesi kapat / aç",
+                "shuffle": "Karıştırmayı aç/kapat",
+                "repeat": "Tekrarı aç/kapat",
+                "queue": "Sırayı aç",
+                "lyrics": "Şarkı sözlerini göster/gizle",
+                "search": "Aramaya odaklan",
+                "escape": "Pencereleri kapat",
+                "visualizerNext": "Sonraki görselleştirici hazır ayarı",
+                "visualizerPrev": "Önceki görselleştirici hazır ayarı",
+                "visualizerCycle": "Görselleştirici döngüsünü aç/kapat",
+                "multiSelectToggle": "Parça seçimini değiştir (tek tek)",
+                "multiSelectRange": "Parça aralığı seç"
+            },
+            "change": "Kısayolu değiştir: {{action}}",
+            "pressKeys": "Tuşlara bas…",
+            "resetOne": "Sıfırla: {{action}}",
+            "help": "Bir kısayola tıkla, ardından yeni tuş kombinasyonuna bas. Esc iptal eder.",
+            "resetAll": "Tümünü sıfırla",
+            "customize": "Özelleştir"
+        },
+        "pwaAutoUpdate": {
+            "label": "Uygulamayı otomatik güncelle",
+            "description": "Yeni sürümleri otomatik olarak yükle"
+        },
+        "analytics": {
+            "label": "Analiz",
+            "description": "Uygulamayı geliştirmeye yardımcı olmak için anonim kullanım verileri gönder"
+        },
+        "libraryBackup": {
+            "label": "Kitaplık yedeği",
+            "description": "Kitaplığını ve geçmişini JSON olarak dışa veya içe aktar",
+            "keywords": "dışa aktar içe aktar yedek yedekle",
+            "invalid": "Bu bir kitaplık yedeği değil",
+            "imported": "Kitaplık içe aktarıldı",
+            "nothingNew": "İçe aktarılacak yeni bir şey yok"
+        },
+        "settingsBackup": {
+            "label": "Ayar yedeği",
+            "description": "Tüm uygulama ayarlarını JSON olarak dışa veya içe aktar",
+            "keywords": "dışa aktar içe aktar yedek yedekle",
+            "invalid": "Bu bir ayar yedeği değil"
+        },
+        "cache": {
+            "label": "Önbellek",
+            "description": "İstekleri azaltmak için API yanıtlarını saklar",
+            "keywords": "önbelleği temizle önbellek cache",
+            "cleared": "Önbellek temizlendi",
+            "clear": "Önbelleği temizle"
+        },
+        "blockedContent": {
+            "label": "Engellenen içerik",
+            "description": "Önerilerden gizlenen sanatçılar, albümler ve parçalar",
+            "keywords": "engelle engeli kaldır gizle engellenen",
+            "unknownArtist": "Sanatçı {{id}}",
+            "alwaysHidden": "Her zaman gizli",
+            "unblock": "Engeli kaldır: {{name}}",
+            "clearConfirm": {
+                "title": "Tüm engeller kaldırılsın mı?",
+                "description": "Engellenen tüm sanatçılar, albümler ve parçalar yeniden görünecek.",
+                "confirm": "Tüm engelleri kaldır"
+            },
+            "summary_one": "Önerilerden gizlenen sanatçılar, albümler ve parçalar ({{count}})",
+            "summary_other": "Önerilerden gizlenen sanatçılar, albümler ve parçalar ({{count}})",
+            "manage": "Yönet",
+            "clearAll": "Tümünü temizle",
+            "artists_one": "Sanatçılar ({{count}})",
+            "artists_other": "Sanatçılar ({{count}})",
+            "albums_one": "Albümler ({{count}})",
+            "albums_other": "Albümler ({{count}})",
+            "tracks_one": "Parçalar ({{count}})",
+            "tracks_other": "Parçalar ({{count}})"
+        },
+        "sourceLock": {
+            "label": "Kaynağı kilitle",
+            "description": "Yalnızca tek bir kaynağı dene; parça orada yoksa başarısız ol",
+            "options": {
+                "auto": "Otomatik"
+            }
+        },
+        "devMode": {
+            "label": "Geliştirici modu",
+            "description": "Tüm API isteklerini yerel bir katalog API sunucusu üzerinden yönlendir"
+        },
+        "devModeUrl": {
+            "label": "Geliştirici modu API URL'si",
+            "description": "Yerel katalog API'nin URL'si"
+        },
+        "resetLocalData": {
+            "label": "Yerel verileri sıfırla",
+            "description": "Tüm yerel depolamayı ve önbelleği temizle",
+            "keywords": "temizle sil sıfırla",
+            "confirm": {
+                "title": "Yerel veriler sıfırlansın mı?",
+                "description": "Bu işlem, bu cihazdaki yerel kitaplığını, ayarlarını ve önbelleği temizler. Bulut senkronizasyonu korunur.",
+                "descriptionOffline": "Bu işlem, bu cihazdaki yerel kitaplığını, ayarlarını, önbelleği ve çevrimdışı indirmeleri temizler. Bulut senkronizasyonu korunur.",
+                "confirm": "Sıfırla"
+            },
+            "rowDescription": "Tüm yerel depolamayı ve önbelleği temizle (bulut senkronizasyonu korunur)",
+            "action": "Sıfırla"
+        },
+        "clearCloudData": {
+            "label": "Bulut verilerini temizle",
+            "description": "Tüm verilerini buluttan sil",
+            "keywords": "sil hesap senkronizasyon bulut",
+            "confirm": {
+                "title": "Bulut verileri silinsin mi?",
+                "description": "Bu işlem hesabınla senkronize edilen her şeyi siler. Geri alınamaz."
+            },
+            "done": "Bulut verileri silindi",
+            "failed": "Bulut verileri silinemedi",
+            "rowDescription": "Tüm verilerini buluttan sil; geri alınamaz",
+            "action": "Temizle"
+        },
+        "about": {
+            "label": "Monochrome hakkında",
+            "description": "Sürüm ve kaynak kodu",
+            "keywords": "sürüm versiyon github",
+            "version": "Sürüm {{version}}",
+            "source": "Kaynak"
+        },
+        "importFailed": "İçe aktarma başarısız oldu"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "Kayıpsız",
+        "high": "Yüksek",
+        "low": "Düşük"
+    },
+    "page": {
+        "search": "Ayarlarda ara",
+        "sections": "Ayar bölümleri",
+        "noResults": "Ayar bulunamadı",
+        "noResultsDescription": "“{{query}}” ile eşleşen bir şey yok."
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "Sıfırla: {{label}}",
+    "eq": {
+        "studioDescription": "Grafik, parametrik, AutoEQ ve hoparlör oda düzeltmesi",
+        "modeLabel": "Ekolayzır modu",
+        "modes": {
+            "legacy": "Klasik EQ",
+            "parametric": "Parametrik EQ",
+            "autoeq": "AutoEQ",
+            "speaker": "Hoparlör EQ"
+        },
+        "howTo": {
+            "label": "Nasıl kullanılır",
+            "legacy": {
+                "title": "Klasik EQ - Grafik ekolayzır",
+                "step1": "Ekolayzır düzenini özelleştirmek için üst kısımdan bant sayısını (3-32) ve frekans aralığını (Min/Maks Hz) ayarla.",
+                "step2": "Her frekans bandını yükseltmek veya kısmak için kaydırıcıları sürükle. Bantlar, aralığına logaritmik olarak dağıtılır.",
+                "step3": "Başlangıç noktası olarak bir hazır ayar seç (Bas güçlendirme, Rock, Vokal vb.); hazır ayarlar bant sayına göre otomatik ölçeklenir.",
+                "step4": "Genel düzeyi yükseltmek veya düşürmek için ön kazanç kaydırıcısını ayarla; büyük yükseltmelerden dolayı bozulma duyarsan azalt.",
+                "step5": "Kendi özel hazır ayarlarını bir adla kaydet, böylece daha sonra tekrar kullanabilirsin.",
+                "step6": "“Dışa aktar”, EQ'yu EqualizerAPO metin biçiminde kaydeder. “APO olarak dışa aktar” ise doğrudan Equalizer APO'nun config.txt dosyasına yapıştırabileceğin bir GraphicEQ yapılandırma satırı kaydeder.",
+                "step7": "“İçe aktar”, EQ ayarlarını EqualizerAPO metin dosyalarından veya basit frekans/kazanç CSV dosyalarından yükler; noktalar mevcut bantlarına otomatik olarak eşlenir.",
+                "step8": "Tüm bantları 0 dB seviyesine düzleştirmek için “Sıfırla” düğmesine tıkla.",
+                "tip1": "İpucu: Diğer frekansları yükseltmek yerine sorunlu frekansları kıs; bu daha temiz duyulur ve kırpılmayı önler."
+            },
+            "autoeq": {
+                "title": "AutoEQ - Kulaklık düzeltmesi",
+                "step1": "Veritabanında arayarak kulaklığını seç.",
+                "step2": "Bir hedef eğri seç; en popüleri Harman'dır.",
+                "step3": "Filtre bantlarını ayarla (daha fazla = daha hassas düzeltme; 10 iyi bir varsayılandır).",
+                "step4": "“AutoEQ'yu çalıştır” düğmesine tıkla; algoritma, kulaklığının tepkisini hedefe doğru şekillendiren parametrik filtreler oluşturur.",
+                "step5": "Grafikteki düzeltilmiş eğri tahmini sonucu gösterir.",
+                "step6": "Kulaklıklar arasında anında geçiş yapabilmek için profili kaydet.",
+                "tip1": "İpucu: Pozitif EQ kazançlarından kaynaklanan kırpılmayı önlemek için “Otomatik ön kazanç” seçeneğini kullan."
+            },
+            "parametric": {
+                "title": "Parametrik EQ - Manuel kontrol",
+                "step1": "Her bant; frekans, kazanç ve Q (bant genişliği) ile Tepe, Alçak raf ve Yüksek raf filtre türlerini destekler.",
+                "step2": "Stereo görüntünün hangi kısmını etkileyeceğini seçmek için her bandı Stereo, Mid veya Side olarak ayarla.",
+                "step3": "Filtre sayısını değiştirmek için “Bant ekle” düğmesini ve kaldırma düğmelerini kullan.",
+                "step4": "Ayarları başka uygulamalarda kullanmak için EqualizerAPO biçiminde içe/dışa aktar.",
+                "tip1": "İpucu: Düşük Q = daha geniş eğri, yüksek Q = daha dar, hassas kesim.",
+                "tip2": "Mid/Side ipuçları: Yalnızca merkez görüntüyü (vokal, bas, kick) düzenlemek için bir bandı Mid olarak ayarla. Yalnızca stereo genişliği (reverb, ambiyans, sağa-sola yerleştirilmiş enstrümanlar) düzenlemek için Side olarak ayarla. Daha sıkı ve mono uyumlu bas için Side'da 200 Hz altını kısmayı dene ya da yanlara dokunmadan vokalleri öne çıkarmak için Mid'de 2-5 kHz civarını yükselt."
+            },
+            "speaker": {
+                "title": "Hoparlör EQ - Oda düzeltmesi",
+                "step1": "Hoparlör yapılandırmanı seç (2.0, 5.1 veya 7.1).",
+                "step2": "Her seferinde tek bir hoparlör üzerinde çalışmak için bir kanal sekmesine (Ön sol, Ön sağ vb.) tıkla.",
+                "step3": "Ölçüm: mikrofon düğmesine tıkla; mikrofonun oda tepkisini kaydederken 5 saniye boyunca pembe gürültü çalar. Ya da REW veya benzeri bir araçtan ölçüm dosyası içe aktar.",
+                "step4": "Bir hedef seç; hoparlörler için Harman In-Room önerilir.",
+                "step5": "Bas sınırını (bunun altında EQ uygulanmaz) ve Oda sınırını (bunun üstünde EQ uygulanmaz) ayarla; grafikteki çizgiler etkin aralığı gösterir.",
+                "step6": "O kanal için düzeltme filtreleri oluşturmak üzere “AutoEQ” düğmesine tıkla.",
+                "step7": "Aşağıdaki bant listesinde filtrelere ince ayar yap.",
+                "step8": "Her kanal için tekrarla, ardından tüm kanallarla birlikte JSON'u dışa aktar.",
+                "tip1": "İpucu: Mikrofonunu dinleme konumuna yerleştir. En iyi sonuç için her hoparlörü ayrı ayrı ölç."
+            }
+        },
+        "target": "Hedef",
+        "minHz": "Min Hz",
+        "maxHz": "Maks Hz",
+        "preamp": "Ön kazanç",
+        "autoeq": {
+            "loadFailed": "Ölçüm yüklenemedi",
+            "noCorrection": "Bu hedef için düzeltme gerekmiyor",
+            "applied_one": "{{count}} filtre uygulandı",
+            "applied_other": "{{count}} filtre uygulandı",
+            "selected": "Seçilen: {{name}}",
+            "filterBands": "Filtre bantları",
+            "sampleRate": "Örnekleme hızı",
+            "run": "AutoEQ'yu çalıştır",
+            "autoPreamp": "Otomatik ön kazanç",
+            "runToSave": "Profil kaydetmek için AutoEQ'yu çalıştır",
+            "profileMeta_one": "{{target}} · {{count}} bant",
+            "profileMeta_other": "{{target}} · {{count}} bant"
+        },
+        "profiles": {
+            "applied": "Uygulandı: {{name}}",
+            "saved": "Profil kaydedildi",
+            "name": "Profil adı",
+            "list": "Kayıtlı profiller",
+            "apply": "Uygula: {{name}}",
+            "load": "Yükle: {{name}}",
+            "delete": "Sil: {{name}}",
+            "save": "Profili kaydet",
+            "loaded": "Yüklendi: “{{name}}”",
+            "unnamed": "Adsız"
+        },
+        "graphic": {
+            "bands": "Bantlar",
+            "importFailed": "Bu EQ dosyası okunamadı",
+            "imported": "EQ içe aktarıldı",
+            "exportApo": "APO olarak dışa aktar"
+        },
+        "headphones": {
+            "types": {
+                "all": "Tüm türler",
+                "overEar": "Kulak üstü",
+                "inEar": "Kulak içi"
+            },
+            "search": "Kulaklık ara",
+            "loadingDatabase": "Kulaklık veritabanı yükleniyor…",
+            "searchCount_one": "{{count}} kulaklık arasında ara",
+            "searchCount_other": "{{count}} kulaklık arasında ara",
+            "type": "Kulaklık türü",
+            "label": "Kulaklıklar",
+            "loading": "Yükleniyor",
+            "noResults": "“{{query}}” ile eşleşen kulaklık yok."
+        },
+        "parametric": {
+            "types": {
+                "peaking": "Tepe",
+                "lowShelf": "Alçak raf",
+                "highShelf": "Yüksek raf"
+            },
+            "channels": {
+                "stereo": "Stereo",
+                "mid": "Mid",
+                "side": "Side"
+            },
+            "bandType": "{{band}}. bant türü",
+            "bandFrequency": "{{band}}. bant frekansı (Hz)",
+            "bandGain": "{{band}}. bant kazancı",
+            "bandQ": "{{band}}. bant Q değeri",
+            "bandChannel": "{{band}}. bant kanalı",
+            "removeBand": "{{band}}. bandı kaldır",
+            "addBand": "Bant ekle"
+        },
+        "presets": {
+            "custom": "Özel",
+            "customItem": "★ {{name}}",
+            "nameRequired": "Bir hazır ayar adı gir",
+            "saved": "Hazır ayar kaydedildi",
+            "label": "Hazır ayar",
+            "delete": "Hazır ayarı sil",
+            "newName": "Yeni hazır ayar adı",
+            "name": "Hazır ayar adı",
+            "flat": "Düz",
+            "bassBoost": "Bas güçlendirme",
+            "bassReducer": "Bas azaltma",
+            "trebleBoost": "Tiz güçlendirme",
+            "trebleReducer": "Tiz azaltma",
+            "vocalBoost": "Vokal güçlendirme",
+            "loudness": "Loudness",
+            "rock": "Rock",
+            "pop": "Pop",
+            "classical": "Klasik",
+            "jazz": "Caz",
+            "electronic": "Elektronik",
+            "hipHop": "Hip-Hop",
+            "rAndB": "R&B",
+            "acoustic": "Akustik",
+            "podcast": "Podcast / Konuşma"
+        },
+        "graph": {
+            "label": "Frekans tepkisi",
+            "original": "Orijinal",
+            "corrected": "Düzeltilmiş"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "Ön sol",
+                "fr": "Ön sağ",
+                "c": "Merkez",
+                "lfe": "Sub",
+                "sl": "Çevre sol",
+                "sr": "Çevre sağ",
+                "sbl": "Arka sol",
+                "sbr": "Arka sağ"
+            },
+            "micDenied": "Mikrofon reddedildi",
+            "measureFailed": "Ölçüm başarısız",
+            "points_one": "{{count}} nokta",
+            "points_other": "{{count}} nokta",
+            "requestingMic": "Mikrofon isteniyor…",
+            "measuring": "Ölçülüyor… {{percent}}",
+            "measuringAll": "Tümü ölçülüyor… {{percent}}",
+            "measuredAll": "{{points}} → {{channels}}",
+            "channelCount_one": "{{count}} kanal",
+            "channelCount_other": "{{count}} kanal",
+            "measured": "{{points}} (ölçüldü)",
+            "measurementInvalid": "Bu ölçüm okunamadı",
+            "targetInvalid": "Bu hedef okunamadı",
+            "optimized": "{{channel}} optimize edildi",
+            "optimizedCount_one": "{{count}} kanal optimize edildi",
+            "optimizedCount_other": "{{count}} kanal optimize edildi",
+            "loaded_one": "Yüklendi: {{count}} kanal",
+            "loaded_other": "Yüklendi: {{count}} kanal",
+            "error": "Hata: {{message}}",
+            "invalidJson": "Geçersiz JSON biçimi",
+            "configs": {
+                "stereo": "2.0 Stereo",
+                "surround51": "5.1 Surround",
+                "surround71": "7.1 Surround"
+            },
+            "measure": "Odayı pembe gürültüyle ölç",
+            "importMeasurement": "Ölçüm dosyası içe aktar",
+            "clearMeasurement": "Ölçümü temizle",
+            "layout": "Düzen",
+            "exportJson": "JSON dışa aktar",
+            "importJson": "JSON içe aktar",
+            "channel": "Hoparlör kanalı",
+            "noMeasurement": "Ölçüm yok",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "Tümüne AutoEQ",
+            "measureAll": "Tümünü ölç",
+            "importTarget": "Hedef eğriyi içe aktar",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "Bas sınırı",
+            "roomLimit": "Oda sınırı",
+            "profilesSaveFailed": "Hoparlör profilleri kaydedilemedi",
+            "defaultProfileName": "Hoparlör {{config}}",
+            "profileName": "Hoparlör profili adı",
+            "profiles": "Kayıtlı hoparlör profilleri",
+            "profileMeta_one": "{{config}} · {{count}} kanal",
+            "profileMeta_other": "{{config}} · {{count}} kanal"
+        }
+    }
+}

@@ -1,3 +1,4 @@
+import { i18n } from '@/i18n';
 import { encodeTrack } from '../storage/wire';
 import type { Track, Unsubscribe } from '../types';
 import {
@@ -203,7 +204,7 @@ export class PartySession {
 
 const expectSnapshot = (message: ServerMessage): WireSnapshot & { party: WireParty } => {
     const snapshot = message as WireSnapshot;
-    if (!snapshot.party) throw new PartyConnectionError('Unexpected party response.');
+    if (!snapshot.party) throw new PartyConnectionError(i18n.t('engine.party.errors.unexpected'));
     return snapshot as WireSnapshot & { party: WireParty };
 };
 

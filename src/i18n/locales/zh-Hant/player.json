@@ -1,0 +1,134 @@
+{
+    "bar": {
+        "label": "播放器"
+    },
+    "nowPlaying": {
+        "label": "正在播放",
+        "close": "關閉「正在播放」",
+        "upNext": "即將播放",
+        "showLyrics": "顯示歌詞",
+        "hideLyrics": "隱藏歌詞",
+        "showUi": "顯示介面",
+        "hideUi": "隱藏介面",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "關閉「正在播放」",
+        "hideUi": "切換介面",
+        "pauseResume": "播放或暫停",
+        "next": "下一首",
+        "previous": "上一首",
+        "toggleLyrics": "切換歌詞",
+        "openNowPlaying": "開啟「正在播放」"
+    },
+    "partyButton": {
+        "defaultName": "聆聽派對",
+        "summary_other": "{{name}}（{{count}} 位聽眾）",
+        "open": "開啟聆聽派對：{{summary}}"
+    },
+    "panels": {
+        "hideQueue": "隱藏播放佇列",
+        "hideLyrics": "隱藏歌詞",
+        "noLyrics": "沒有歌詞"
+    },
+    "download": {
+        "file": "下載檔案"
+    },
+    "radio": {
+        "loading": "正在為你尋找更多歌曲…"
+    },
+    "seek": "播放進度",
+    "sleep": {
+        "title": "睡眠定時器",
+        "titleActive": "睡眠定時器（已開啟）",
+        "endOfTrack": "播完這首歌曲",
+        "extend": "+{{duration}}",
+        "off": "關閉",
+        "customMinutes": "自訂分鐘數",
+        "customPlaceholder": "分鐘",
+        "start": "開始",
+        "stopAfterTrack": "播放將在這首歌曲結束後停止",
+        "set_other": "已將睡眠定時器設為 {{count}} 分鐘",
+        "turnedOff": "已關閉睡眠定時器"
+    },
+    "transport": {
+        "enableShuffle": "開啟隨機播放",
+        "disableShuffle": "關閉隨機播放",
+        "repeatOff": "重複播放：關閉",
+        "repeatAll": "全部重複",
+        "repeatOne": "單曲重複"
+    },
+    "volume": {
+        "label": "音量",
+        "mute": "靜音",
+        "unmute": "取消靜音"
+    },
+    "notices": {
+        "report": "回報此問題"
+    },
+    "queue": {
+        "clearConfirm": "要清除播放佇列嗎？",
+        "clearConfirmLabel": "清除",
+        "startRadio": "開始無限電台",
+        "stopRadio": "停止無限電台",
+        "titleWithCount": "播放佇列 · {{total}}",
+        "download": "下載播放佇列",
+        "likeAll": "全部加入「喜歡」",
+        "addToPlaylist": "將播放佇列加入播放清單",
+        "clear": "清除播放佇列",
+        "empty": "播放佇列是空的。",
+        "blocked": "已封鎖：{{reason}}",
+        "reorder": "重新排列「{{title}}」。按 Alt 加方向鍵即可移動",
+        "remove": "從播放佇列移除「{{title}}」"
+    },
+    "lyrics": {
+        "options": "歌詞選項",
+        "syncOffset": "同步偏移：{{offset}}",
+        "earlier": "提前 {{step}}",
+        "later": "延後 {{step}}",
+        "resetOffset": "重設偏移",
+        "romajiMode": "將日文替換為羅馬拼音",
+        "downloadLrc": "下載 LRC",
+        "downloadTtml": "下載 TTML",
+        "downloadText": "下載文字",
+        "romanization": "羅馬拼音",
+        "translate": "翻譯成英文",
+        "nothingPlaying": "目前沒有播放任何內容",
+        "nothingPlayingHint": "播放歌曲即可查看歌詞。"
+    },
+    "visualizer": {
+        "label": "視覺效果",
+        "show": "顯示視覺效果",
+        "preset": "樣式",
+        "autoCycle": "自動輪換樣式",
+        "autoCycleOn": "已開啟樣式自動輪換",
+        "autoCycleOff": "已關閉樣式自動輪換",
+        "warning": {
+            "title": "光敏性癲癇警告",
+            "description": "視覺效果包含閃光與快速移動的圖案，可能會誘發光敏感性癲癇患者發作。請斟酌觀看。",
+            "confirm": "繼續且不再顯示"
+        },
+        "presets": {
+            "lcd": "LCD 像素",
+            "particles": "粒子",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "上一個樣式",
+        "nextPreset": "下一個樣式"
+    },
+    "connect": {
+        "playingOn": "正在 {{device}} 上播放",
+        "playingTrackOn": "{{track}} · 正在 {{device}} 上播放",
+        "connect": "連線至裝置",
+        "moved": "已將播放移至 {{device}}",
+        "movedElsewhere": "播放已移至其他裝置",
+        "devices": "裝置",
+        "hint": "在「設定 → 播放」中關閉此功能，即可在各裝置上播放不同的歌曲。",
+        "thisDevice": "{{name}}（此裝置）",
+        "playing": "播放中",
+        "remoteProgress": "遠端播放進度",
+        "playHere": "在此播放"
+    }
+}

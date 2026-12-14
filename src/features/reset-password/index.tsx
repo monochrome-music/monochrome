@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'wouter';
 import { openEmailAuth } from '@/features/account/emailAuthStore';
 import { PageHeader } from '@/ui';
@@ -9,17 +10,18 @@ import { ResetPasswordForm } from './ResetPasswordForm';
 const LOGIN_DELAY_MS = 2000;
 
 function ResetBody({ token, done, onDone }: { token: string | null; done: boolean; onDone: () => void }) {
+    const { t } = useTranslation();
     if (!token) {
         return (
             <p className={clsx(styles.message, styles.error)} role="alert">
-                Invalid or missing password reset link.
+                {t('account.resetPassword.invalidLink')}
             </p>
         );
     }
     if (done) {
         return (
             <p className={styles.message} role="status">
-                Password reset successfully. Opening login...
+                {t('account.resetPassword.success')}
             </p>
         );
     }
@@ -27,6 +29,7 @@ function ResetBody({ token, done, onDone }: { token: string | null; done: boolea
 }
 
 export default function ResetPasswordPage() {
+    const { t } = useTranslation();
     const [params] = useSearchParams();
     const token = params.get('token');
     const [done, setDone] = useState(false);
@@ -39,7 +42,7 @@ export default function ResetPasswordPage() {
 
     return (
         <div className={styles.page}>
-            <PageHeader title="Reset your password" />
+            <PageHeader title={t('account.resetPassword.title')} />
             <ResetBody token={token} done={done} onDone={() => setDone(true)} />
         </div>
     );

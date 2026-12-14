@@ -64,7 +64,8 @@
 
 .hover {
     position: absolute;
-    inset: 0 auto 0 0;
+    inset-block: 0;
+    inset-inline: 0 auto;
     width: var(--hover);
     background: var(--color-track);
     opacity: 0;
@@ -115,7 +116,7 @@
 .tooltip {
     position: absolute;
     bottom: 100%;
-    left: var(--hover);
+    inset-inline-start: var(--hover);
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-full);
     background: var(--color-fg);
@@ -138,6 +139,18 @@
     }
 }
 
+[dir='rtl'] .tooltip {
+    transform: translateX(50%);
+    animation-name: tip-in-rtl;
+}
+
+@keyframes tip-in-rtl {
+    from {
+        opacity: 0;
+        transform: translate(50%, var(--space-1)) scale(0.85);
+    }
+}
+
 .slider[data-backdrop] .track,
 .slider[data-backdrop] .hover,
 .slider[data-backdrop] .fill {
@@ -154,7 +167,8 @@
 
 .loader::before {
     position: absolute;
-    inset: 0 auto 0 0;
+    inset-block: 0;
+    inset-inline: 0 auto;
     width: 40%;
     content: '';
     border-radius: inherit;
@@ -165,6 +179,10 @@
         transparent
     );
     animation: slider-loading 1.1s var(--ease-in-out) infinite;
+}
+
+[dir='rtl'] .loader::before {
+    animation-name: slider-loading-rtl;
 }
 
 .slider[data-loading][data-disabled] {
@@ -178,6 +196,16 @@
 
     to {
         translate: 250% 0;
+    }
+}
+
+@keyframes slider-loading-rtl {
+    from {
+        translate: 100% 0;
+    }
+
+    to {
+        translate: -250% 0;
     }
 }
 

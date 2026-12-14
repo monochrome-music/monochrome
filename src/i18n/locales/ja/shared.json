@@ -1,0 +1,270 @@
+{
+    "artistSeparator": "、",
+    "actions": {
+        "playNextOne": "「{{title}}」を次に再生します",
+        "playNextMany_other": "{{count}}曲を次に再生します",
+        "addedToQueueOne": "「{{title}}」をキューに追加しました",
+        "addedToQueueMany_other": "{{count}}曲をキューに追加しました",
+        "radioStarted": "無限ラジオを開始しました",
+        "radioBasedOn": "「{{title}}」をもとに選曲",
+        "linkCopied": "リンクをクリップボードにコピーしました！",
+        "likedOne": "「{{title}}」をお気に入りに追加しました",
+        "likedMany_other": "{{count}}曲をお気に入りに追加しました",
+        "likeAlbumFailed": "アルバムの曲をお気に入りに追加できませんでした",
+        "alreadyLiked": "すでにお気に入りに追加済みです",
+        "signInToShare": "プレイリストを共有するにはログインしてください。公開リンクは同期されたプレイリストでのみ機能します。",
+        "nothingToPlay": "再生できる曲がありません",
+        "playFailed": "再生できませんでした"
+    },
+    "like": {
+        "add": "お気に入りに追加",
+        "remove": "お気に入りから削除"
+    },
+    "blocking": {
+        "blockedItem": "「{{title}}」をブロックしました",
+        "unblockedItem": "「{{title}}」のブロックを解除しました",
+        "blockedArtist": "{{name}}をブロックしました",
+        "unblockedArtist": "{{name}}のブロックを解除しました",
+        "reasonTrack": "ブロックした曲",
+        "reasonArtist": "ブロックしたアーティスト",
+        "reasonAlbum": "ブロックしたアルバム"
+    },
+    "addToPlaylist": {
+        "alreadyAdded": "追加済み",
+        "newPlaylist": "新規プレイリスト",
+        "filter": "プレイリストを絞り込む",
+        "noMatches": "一致するプレイリストはありません",
+        "added_other": "{{count}}曲を{{playlist}}に追加しました",
+        "alreadyIn": "すでに{{playlist}}に追加されています"
+    },
+    "cards": {
+        "moreOptionsFor": "{{name}}のその他のオプション",
+        "mix": "ミックス",
+        "yearPrefix": "{{year}} · ",
+        "artistsYear": "{{artists}} • {{year}}"
+    },
+    "collection": {
+        "moreOptions": "その他のオプション"
+    },
+    "menu": {
+        "shufflePlay": "シャッフル再生",
+        "startRadio": "ラジオを開始",
+        "startInfiniteRadio": "無限ラジオを開始",
+        "noTracks": "曲が見つかりません",
+        "loadFailed": "曲を読み込めませんでした",
+        "saveToLibrary": "ライブラリに保存",
+        "removeFromLibrary": "ライブラリから削除",
+        "pin": "サイドバーにピン留め",
+        "unpin": "ピン留めを解除",
+        "openInHarmony": "Harmonyで開く",
+        "harmonyFailed": "Harmonyを開けませんでした",
+        "editDetails": "詳細を編集",
+        "deletePlaylist": "プレイリストを削除",
+        "deleteConfirm": {
+            "title": "{{name}}を削除しますか？",
+            "description": "このプレイリストはライブラリから完全に削除されます。"
+        },
+        "deleted": "{{name}}を削除しました",
+        "openInNewTab": "新しいタブで開く",
+        "blockTrack": "曲をブロック",
+        "unblockTrack": "曲のブロックを解除",
+        "blockAlbum": "アルバムをブロック",
+        "unblockAlbum": "アルバムのブロックを解除",
+        "blockArtist": "アーティストをブロック",
+        "unblockArtist": "アーティストのブロックを解除",
+        "removeFromPlaylist": "プレイリストから削除",
+        "requestInParty": "パーティーでリクエスト",
+        "requested": "「{{title}}」をリクエストしました",
+        "goToPodcast": "ポッドキャストへ移動",
+        "goToProject": "プロジェクトへ移動",
+        "trackInfo": "曲の情報",
+        "openOriginalUrl": "元のURLを開く",
+        "likeAll": "すべてお気に入りに追加"
+    },
+    "track": {
+        "unavailable": "この曲は現在利用できません",
+        "blocked": "ブロック済み：{{reason}}",
+        "reorder": "{{title}}を並べ替え。Altキーと矢印キーで移動します"
+    },
+    "selection": {
+        "label": "選択した曲",
+        "count_other": "{{count}}曲を選択中",
+        "clear": "選択解除"
+    },
+    "clipboard": {
+        "pasted_other": "{{count}}曲を{{playlist}}に貼り付けました",
+        "copied_other": "{{count}}曲をコピーしました"
+    },
+    "pageStates": {
+        "notFound": "{{what}}が見つかりません",
+        "notFoundDescription": "この{{whatLower}}は存在しないか、利用できなくなっています。",
+        "goHome": "ホームへ戻る",
+        "loadFailed": "{{whatLower}}を読み込めませんでした",
+        "tryAgain": "再試行",
+        "unavailable": "利用できません",
+        "noMatches": "一致する項目はありません"
+    },
+    "form": {
+        "name": "名前",
+        "optional": "任意"
+    },
+    "folderForm": {
+        "updated": "フォルダを更新しました",
+        "created": "{{name}}を作成しました",
+        "saveFailed": "フォルダを保存できませんでした",
+        "editTitle": "フォルダを編集",
+        "createTitle": "フォルダを作成",
+        "namePlaceholder": "マイフォルダ",
+        "coverUrl": "カバー画像のURL"
+    },
+    "cover": {
+        "label": "カバー画像",
+        "placeholder": "画像のURLを貼り付けるか、空欄にしてコラージュを使用",
+        "upload": "アップロード",
+        "uploaded": "カバーをアップロードしました",
+        "uploadFailed": "カバーをアップロードできませんでした。URLをお試しください",
+        "notImage": "画像ファイルを選択してください",
+        "tooLarge": "ファイルが10MBを超えています",
+        "failedStatus": "アップロードに失敗しました：{{status}}"
+    },
+    "playlistForm": {
+        "editTitle": "プレイリストを編集",
+        "createTitle": "プレイリストを作成",
+        "namePlaceholder": "プレイリスト名",
+        "description": "説明",
+        "descriptionPlaceholder": "説明を追加（任意）",
+        "public": "公開プレイリスト",
+        "publicHint": "リンクを知っている人は誰でも聴けます",
+        "publicSignIn": "プレイリストを公開して共有するにはログインしてください",
+        "tracksAdded_other": "{{count}}曲が追加されます",
+        "created": "{{name}}を作成しました",
+        "updated": "プレイリストを更新しました",
+        "saveFailed": "プレイリストを保存できませんでした",
+        "noValidTracks": "ファイル内に有効な曲が見つかりませんでした"
+    },
+    "import": {
+        "title": "ファイルから曲をインポート",
+        "format": "インポート形式",
+        "chooseFile": "ファイルを選択",
+        "noFile": "ファイルが選択されていません",
+        "hints": {
+            "jspf": "MusicBrainz IDを含むJSONプレイリスト。",
+            "xspf": "VLC、Audacious、Clementineなどのプレイリスト。",
+            "xml": "iTunes、WinampなどのXMLプレイリスト。",
+            "m3u": "拡張M3U／M3U8ファイル。"
+        },
+        "guideSpotify": "<link>Exportify</link>でエクスポートし、.csvファイルを選択してください。",
+        "guideApple": "<link>TuneMyMusic</link>でエクスポートし、.csvファイルを選択してください。Apple Musicからのエクスポートは一致精度が低くなります。",
+        "csvEnglish": "CSVのヘッダーは英語である必要があります。",
+        "strictAlbum": "アルバムを厳密に照合",
+        "strictAlbumHint": "同じアルバムの曲のみを照合します。",
+        "warning": "照合は完全ではないため、インポート後にプレイリストを確認してください。",
+        "progress": "インポートの進行状況",
+        "progressCount": "{{current}} / {{total}}",
+        "reading": "{{format}}ファイルを読み込み中…",
+        "addingToLibrary": "ライブラリに追加中…",
+        "creatingPlaylist": "プレイリストを作成中：{{item}}",
+        "addingTrack": "曲を追加中：{{item}}",
+        "addingAlbum": "アルバムを追加中：{{item}}",
+        "addingArtist": "アーティストを追加中：{{item}}",
+        "librarySummary": "ライブラリにインポートしました：{{items}}。",
+        "librarySummaryMissing_other": "ライブラリにインポートしました：{{items}}。{{count}}件が見つかりませんでした。",
+        "nothingNew": "新しい項目なし",
+        "missing": {
+            "title": "一部の曲が追加されませんでした",
+            "description": "インポートの問題の可能性があるため、検索して手動で追加してみてください。Monochromeにその曲がない可能性もあります。",
+            "copyFailed": "クリップボードにコピーできませんでした",
+            "copied": "コピーしました！",
+            "copy": "クリップボードにコピー",
+            "exportCsv": "CSVとしてエクスポート",
+            "ok": "OK",
+            "listLabel_other": "見つからなかった曲（{{count}}曲）"
+        }
+    },
+    "quality": {
+        "tiers": {
+            "hires": "ハイレゾロスレス",
+            "lossless": "ロスレス",
+            "lossy": "非可逆"
+        },
+        "level": "音質レベル {{level}}/{{max}}",
+        "bitDepth": "{{value}}ビット",
+        "sampleRate": "{{value}} kHz",
+        "bitrate": "{{value}} kbps",
+        "mono": "モノラル",
+        "stereo": "ステレオ",
+        "channels": "{{count}}ch",
+        "via": "{{source}}経由",
+        "pcmVia": "{{kbps}} kbps · {{source}}経由",
+        "auto": "自動"
+    },
+    "downloads": {
+        "title": "ダウンロード",
+        "activeLabel_other": "ダウンロード、{{count}}件実行中",
+        "failed": "ダウンロードに失敗しました",
+        "inProgress_other": "{{count}}件進行中",
+        "inProgressSpeed_other": "{{count}}件進行中 · {{speed}}/秒",
+        "allDone": "すべて完了",
+        "nothingSaved": "保存された項目はありません",
+        "nothingYet": "まだありません",
+        "groupActive": "進行中",
+        "groupFinished": "完了",
+        "clear": "クリア",
+        "empty": "ダウンロードはありません",
+        "emptyDescription": "ダウンロードしたアルバム、プレイリスト、曲がここに表示されます。",
+        "converting": "変換中",
+        "progressLabel": "{{title}}の進行状況",
+        "showTracks": "曲を表示",
+        "hideTracks": "曲を非表示",
+        "retry": "{{title}}を再試行",
+        "cancel": "{{title}}をキャンセル",
+        "remove": "{{title}}を削除",
+        "detail": {
+            "waiting": "開始を待機中",
+            "sizeOf": "{{received}} / {{total}}",
+            "countOf": "{{current}} / {{total}}",
+            "downloading": "ダウンロード中",
+            "failedCount_other": "{{count}}件失敗",
+            "speed": "{{speed}}/秒",
+            "cancelled": "キャンセル済み",
+            "failed": "失敗",
+            "partial": "{{total}}件中{{failed}}件失敗",
+            "partialNames": "{{total}}件中{{failed}}件失敗 · {{names}}",
+            "savedMany_other": "{{count}}曲を保存しました",
+            "saved": "保存済み"
+        }
+    },
+    "appDownload": {
+        "title": "アプリを入手",
+        "intro": "スマートフォンでもデスクトップでもMonochromeを。ログインすると、ライブラリを同期し、デバイス間で再生を切り替えられます。",
+        "olderVersions": "旧バージョンとリリースノート：<mobile>モバイル</mobile> · <desktop>デスクトップ</desktop>",
+        "viewOnGithub": "GitHubで見る",
+        "addToAltStore": "AltStoreに追加",
+        "addToSideStore": "SideStoreに追加",
+        "yourDevice": "お使いのデバイス",
+        "version": "v{{version}}",
+        "notes": {
+            "android": "APKをインストールしてください。ブラウザからのインストールを許可する必要がある場合があります。",
+            "ios": "署名されていないIPAです。AltStore、SideStoreなどのツールでサイドロードしてください。",
+            "windows": "Windows 10および11（64ビット）。",
+            "macos": "Appleシリコン搭載のMac。",
+            "linux": "64ビット。AppImageはほとんどのディストリビューションで動作します。"
+        }
+    },
+    "offline": {
+        "downloaded": "ダウンロード済み",
+        "removeDownload": "ダウンロードを削除",
+        "downloading": "オフライン用にダウンロード中…",
+        "download": "オフライン用にダウンロード",
+        "removedFromCollection_other": "{{name}}から{{count}}件のダウンロードを削除しました",
+        "nothingEligible": "ここにはオフライン再生用にダウンロードできる項目がありません",
+        "removedOne": "ダウンロードを削除しました：{{name}}",
+        "removed_other": "{{count}}件のダウンロードを削除しました",
+        "downloadingOne": "{{name}}をオフライン用にダウンロード中",
+        "downloadingMany_other": "{{count}}曲をオフライン用にダウンロード中",
+        "failed": "オフライン用ダウンロード{{total}}件中{{failed}}件が失敗しました",
+        "available": "{{name}}をオフラインで再生できます",
+        "availableMany_other": "{{name}}をオフラインで再生できます（{{count}}曲）",
+        "notice": "オフラインです。一部の機能が利用できない場合があります。"
+    }
+}

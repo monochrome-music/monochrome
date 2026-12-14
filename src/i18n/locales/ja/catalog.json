@@ -1,0 +1,178 @@
+{
+    "moreOptions": "{{name}}のその他のオプション",
+    "similarArtists": "似ているアーティスト",
+    "dmca": {
+        "title": "利用できません",
+        "description": "このコンテンツはDMCA通知により利用できません。"
+    },
+    "mix": {
+        "title": "ミックスは利用できません",
+        "description": "現在のカタログではミックスを利用できません。"
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "曲",
+        "playTrack": "曲を再生",
+        "moreFromAlbum": "このアルバムの他の曲",
+        "similar": "似ている曲"
+    },
+    "trackInfo": {
+        "unreleased": "未発表曲",
+        "notes": "メモ",
+        "sourceUrl": "ソースURL",
+        "lossless": "ロスレス",
+        "yes": "はい",
+        "fields": {
+            "artist": "アーティスト",
+            "era": "時期",
+            "timeline": "タイムライン",
+            "category": "カテゴリー",
+            "trackNumber": "トラック番号",
+            "duration": "再生時間",
+            "quality": "音質",
+            "availableLength": "利用可能な長さ",
+            "album": "アルバム",
+            "releaseDate": "リリース日",
+            "discNumber": "ディスク番号",
+            "version": "バージョン",
+            "explicit": "露骨な表現",
+            "isrc": "ISRC",
+            "label": "レーベル",
+            "copyright": "著作権",
+            "trackId": "トラックID",
+            "albumId": "アルバムID"
+        }
+    },
+    "album": {
+        "play": "アルバムを再生",
+        "moreFrom": "{{name}}の他のアルバム",
+        "epsFrom": "{{name}}のEP・シングル",
+        "similar": "似ているアルバム",
+        "disc": "ディスク{{number}}",
+        "discLabel": "{{title}}、ディスク{{number}}"
+    },
+    "artist": {
+        "radio": "ラジオ",
+        "downloadDiscography": "ディスコグラフィーをダウンロード",
+        "noReleasesToDownload": "ダウンロードできるリリースがありません",
+        "readMore": "続きを読む",
+        "biography": "アーティストのプロフィール",
+        "inLibrary_other": "ライブラリ内（{{count}}）",
+        "hide": "非表示",
+        "show": "表示",
+        "yourTracks": "ライブラリ内の{{name}}の曲",
+        "popular": "人気の曲",
+        "popularBy": "{{name}}の人気曲",
+        "noReleases": "リリースが見つかりません",
+        "epsAndSingles": "EP・シングル",
+        "compilations": "コンピレーション",
+        "unreleased": {
+            "loading": "読み込み中…",
+            "failed": "読み込めませんでした",
+            "none": "未発表プロジェクトはありません",
+            "load": "未発表プロジェクトを読み込む"
+        },
+        "socials": {
+            "label": "{{name}}のリンク",
+            "website": "ウェブサイト",
+            "websites": "ウェブサイト",
+            "moreLinks": "その他のリンク",
+            "moreLinksCount_other": "その他のリンク（{{count}}）",
+            "groupLinks_other": "{{name}}（リンク{{count}}件）"
+        }
+    },
+    "podcasts": {
+        "browse": "ポッドキャストを探す",
+        "search": "ポッドキャストを検索",
+        "resultsFor": "「{{query}}」の検索結果",
+        "trending": "トレンド",
+        "searchFailed": "ポッドキャストを検索できませんでした",
+        "trendingFailed": "トレンドのポッドキャストを読み込めませんでした",
+        "noResults": "ポッドキャストが見つかりません。",
+        "noTrending": "トレンドのポッドキャストが見つかりません。",
+        "unknown": "不明なポッドキャスト",
+        "episodes": "エピソード",
+        "episodeCount_other": "{{count}}エピソード",
+        "episodesFailed": "エピソードを読み込めませんでした",
+        "noEpisodes": "まだエピソードはありません。",
+        "playLatest": "最新話を再生"
+    },
+    "unreleased": {
+        "title": "未発表曲",
+        "song": "未発表曲",
+        "artist": "未発表曲のアーティスト",
+        "project": "未発表プロジェクト",
+        "projectNoun": "プロジェクト",
+        "projects": "プロジェクト",
+        "byArtist": "アーティスト：<link>{{name}}</link>",
+        "fromProject": "プロジェクト：<link>{{name}}</link>",
+        "backTo": "{{name}}に戻る",
+        "available_other": "{{count}}曲再生可能",
+        "playProject": "プロジェクトを再生",
+        "projectTracks": "{{name}}の曲",
+        "noTracks": "このプロジェクトには曲がありません。",
+        "moreFrom": "{{name}}の他の未発表曲",
+        "noArtistMatches": "検索に一致するアーティストが見つかりません。",
+        "noData": "未発表曲のデータはありません。",
+        "credit": "未発表曲と情報は<link>ArtistGrid</link>が提供しています。ぜひ寄付をご検討ください。",
+        "searchArtists": "アーティストを検索",
+        "loadFailed": "未発表曲を読み込めませんでした",
+        "searchResults_other": "検索結果（{{count}}曲）",
+        "searchResultsLabel": "検索結果",
+        "noSongs": "曲が見つかりません。",
+        "projectCount_other": "未発表プロジェクト{{count}}件",
+        "shufflePlay": "シャッフル再生",
+        "searchSongs": "すべての未発表曲を検索"
+    },
+    "home": {
+        "welcome": {
+            "title": "Monochromeへようこそ",
+            "description": "まだ何も聴いていません。好きな曲を検索して始めましょう！"
+        },
+        "tabs": {
+            "label": "ホームのセクション",
+            "explore": "話題・新着",
+            "editorsPicks": "編集部のおすすめ"
+        },
+        "noEditorsPicks": "編集部のおすすめはありません。",
+        "jumpBackIn": {
+            "title": "もう一度聴く",
+            "empty": "最近の項目はまだありません…",
+            "clearConfirm": "最近のアクティビティを消去しますか？",
+            "clear": "消去",
+            "clearLabel": "最近のアクティビティを消去"
+        },
+        "refresh": "更新",
+        "recommendedSongs": "おすすめの曲",
+        "noSongs": "おすすめの曲が見つかりません。",
+        "infiniteRadio": "無限ラジオ",
+        "recommendedAlbums": "おすすめのアルバム",
+        "albumsEmpty": "好みをもっと教えてください。おすすめのアルバムをご提案します！",
+        "albumsFailed": "おすすめのアルバムを読み込めませんでした。",
+        "recommendedArtists": "おすすめのアーティスト",
+        "artistsEmpty": "もっと音楽を聴くと、おすすめのアーティストが表示されます。",
+        "artistsFailed": "おすすめのアーティストを読み込めませんでした。",
+        "explore": {
+            "newAndNoteworthy": "注目の新作",
+            "trendingTracks": "トレンドの曲",
+            "trendingAlbums": "トレンドのアルバム",
+            "genres": "ジャンル",
+            "genreEmpty": "このジャンルのコンテンツはありません。",
+            "empty": "表示できるコンテンツはありません。"
+        }
+    },
+    "search": {
+        "documentTitle": "検索：{{query}}",
+        "title": "「{{query}}」の検索結果",
+        "tabsLabel": "検索結果の種類",
+        "podcasts": "ポッドキャスト",
+        "failed": "検索に失敗しました",
+        "tracksMatching": "「{{query}}」に一致する曲",
+        "empty": {
+            "tracks": "曲が見つかりません。",
+            "albums": "アルバムが見つかりません。",
+            "artists": "アーティストが見つかりません。",
+            "podcasts": "ポッドキャストが見つかりません。"
+        }
+    }
+}

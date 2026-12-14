@@ -1,7 +1,9 @@
 import { Trash2 } from 'lucide-react';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Album, UserPlaylist } from '@/engine/types';
 import { AlbumCard, UserPlaylistCard } from '@/features/shared';
+import { i18n } from '@/i18n';
 import { useLibrary } from '@/stores/library';
 import { confirm, EmptyState, IconButton, Section, Shelf } from '@/ui';
 import { shuffle } from './personalize';
@@ -19,11 +21,18 @@ const renderItem = (item: RecentItem) =>
     );
 
 const clear = async () => {
-    if (await confirm({ title: 'Clear recent activity?', confirmLabel: 'Clear', danger: true }))
+    if (
+        await confirm({
+            title: i18n.t('catalog.home.jumpBackIn.clearConfirm'),
+            confirmLabel: i18n.t('catalog.home.jumpBackIn.clear'),
+            danger: true,
+        })
+    )
         useLibrary.getState().clearRecents();
 };
 
 export function JumpBackIn() {
+    const { t } = useTranslation();
     const recents = useLibrary((state) => state.recents);
     const items = useMemo(
         () =>
@@ -36,16 +45,16 @@ export function JumpBackIn() {
 
     if (!items.length)
         return (
-            <Section title="Jump Back In">
-                <EmptyState compact title="No recent items yet..." />
+            <Section title={t('catalog.home.jumpBackIn.title')}>
+                <EmptyState compact title={t('catalog.home.jumpBackIn.empty')} />
             </Section>
         );
     return (
         <Shelf
-            title="Jump Back In"
+            title={t('catalog.home.jumpBackIn.title')}
             actions={
                 <IconButton
-                    label="Clear recent activity"
+                    label={t('catalog.home.jumpBackIn.clearLabel')}
                     icon={<Trash2 />}
                     variant="secondary"
                     size="sm"

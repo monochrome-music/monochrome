@@ -1,0 +1,945 @@
+{
+    "tabs": {
+        "appearance": "모양",
+        "interface": "인터페이스",
+        "audio": "오디오",
+        "scrobbling": "스크로블링",
+        "downloads": "다운로드",
+        "system": "시스템"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "테마",
+            "typography": "글꼴",
+            "effects": "효과",
+            "fullscreenPlayer": "전체 화면 플레이어",
+            "visualizer": "비주얼라이저"
+        },
+        "theme": {
+            "label": "테마",
+            "keywords": "테마 색상 색 다크 라이트 어두운 밝은 팔레트 사용자 지정 color dark light palette custom",
+            "options": {
+                "system": "시스템",
+                "monochrome": "블랙",
+                "white": "화이트",
+                "dark": "다크",
+                "ocean": "오션",
+                "purple": "퍼플",
+                "forest": "포레스트",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "사용자 지정"
+            },
+            "custom": {
+                "background": "배경",
+                "text": "텍스트",
+                "accent": "강조",
+                "surface": "표면",
+                "border": "테두리"
+            }
+        },
+        "font": {
+            "label": "글꼴",
+            "description": "프리셋, Google Fonts, URL 중에서 고르거나 직접 업로드하세요",
+            "keywords": "글꼴 폰트 서체 업로드 구글 typeface family google upload",
+            "sourceLabel": "글꼴 소스",
+            "google": {
+                "label": "Google 글꼴",
+                "description": "글꼴 이름 또는 fonts.google.com 링크"
+            },
+            "preset": {
+                "label": "프리셋",
+                "description": "기본 제공 글꼴",
+                "ariaLabel": "글꼴 프리셋"
+            },
+            "uploaded": {
+                "failed": "글꼴을 업로드하지 못했어요",
+                "deleteConfirm": "‘{{name}}’을(를) 삭제할까요?",
+                "label": "업로드한 글꼴",
+                "description": "이 기기에 저장된 WOFF, WOFF2, TTF 또는 OTF 파일",
+                "upload": "업로드",
+                "delete": "{{name}} 삭제"
+            },
+            "url": {
+                "label": "글꼴 URL",
+                "description": ".woff, .woff2, .ttf 또는 .otf 파일 링크",
+                "nameLabel": "글꼴 이름",
+                "namePlaceholder": "이름 (선택 사항)"
+            },
+            "sources": {
+                "preset": "프리셋",
+                "google": "Google Fonts",
+                "url": "URL",
+                "upload": "업로드"
+            },
+            "presets": {
+                "interDefault": "Inter (기본값)",
+                "systemUi": "시스템 UI",
+                "monospace": "고정폭"
+            }
+        },
+        "fontSize": {
+            "label": "글꼴 크기",
+            "description": "기본 글꼴 크기 (50–200%)"
+        },
+        "dynamicColor": {
+            "label": "다이내믹 색상",
+            "description": "강조 색상을 현재 앨범 아트에 맞춰요"
+        },
+        "albumBackground": {
+            "label": "앨범 커버 배경",
+            "description": "흐리게 처리한 앨범 커버를 앨범 페이지 배경으로 사용해요"
+        },
+        "waveformSeekbar": {
+            "label": "파형 탐색 바",
+            "description": "진행 바에 곡의 파형을 표시해요 (실험적 기능)"
+        },
+        "disableBlur": {
+            "label": "흐림 효과 끄기",
+            "description": "앱 전체의 흐림 효과를 꺼요"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "커버 클릭 동작",
+            "description": "전체 화면에서 커버를 클릭했을 때의 동작",
+            "options": {
+                "exit": "전체 화면 종료",
+                "hideUi": "UI 숨기기",
+                "pauseResume": "일시정지/재개",
+                "next": "다음 곡",
+                "previous": "이전 곡",
+                "nothing": "동작 안 함"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "정사각형 앨범 커버",
+            "description": "전체 화면에서 앨범 커버의 모서리를 둥글게 하지 않아요"
+        },
+        "cdAlbumCover": {
+            "label": "CD 앨범 커버",
+            "description": "전체 화면에서 앨범 커버를 CD처럼 회전시켜요"
+        },
+        "visualizer": {
+            "label": "전체 화면 비주얼라이저",
+            "description": "전체 화면에서 비주얼라이저를 표시해요"
+        },
+        "visualizerPreset": {
+            "label": "비주얼라이저 스타일",
+            "description": "시각화 스타일",
+            "options": {
+                "lcd": "LCD 픽셀",
+                "particles": "파티클"
+            }
+        },
+        "visualizerMode": {
+            "label": "비주얼라이저 모드",
+            "description": "전체 화면에서 비주얼라이저를 그리는 방식",
+            "options": {
+                "solid": "단색 배경",
+                "blended": "커버 아트에 혼합"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "스마트 강도",
+            "description": "곡의 에너지에 맞춰 강도를 조절해요"
+        },
+        "visualizerSensitivity": {
+            "label": "비주얼라이저 감도",
+            "description": "비주얼라이저 효과의 강도예요."
+        },
+        "visualizerDimAmount": {
+            "label": "비주얼라이저 밝기",
+            "description": "비주얼라이저가 너무 밝으면 낮추세요"
+        },
+        "butterchurnCycle": {
+            "label": "프리셋 자동 전환",
+            "description": "프리셋을 자동으로 바꿔요"
+        },
+        "butterchurnPreset": {
+            "label": "Butterchurn 프리셋",
+            "description": "특정 프리셋을 선택하세요",
+            "loading": "불러오는 중…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "전환 간격",
+            "description": "프리셋이 바뀌는 간격(초)"
+        },
+        "butterchurnRandomize": {
+            "label": "프리셋 무작위",
+            "description": "다음 프리셋을 무작위로 골라요"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "언어",
+            "homePage": "홈 화면",
+            "cardsTracks": "카드 및 곡",
+            "nowPlaying": "현재 재생 중",
+            "navigation": "탐색",
+            "sidebar": "사이드바",
+            "notifications": "알림"
+        },
+        "homeRecommendedSongs": {
+            "label": "추천 곡 표시",
+            "description": "홈 화면에 추천 곡을 표시해요"
+        },
+        "homeRecommendedAlbums": {
+            "label": "추천 앨범 표시",
+            "description": "홈 화면에 추천 앨범을 표시해요"
+        },
+        "homeRecommendedArtists": {
+            "label": "추천 아티스트 표시",
+            "description": "홈 화면에 추천 아티스트를 표시해요"
+        },
+        "homeJumpBackIn": {
+            "label": "다시 듣기 표시",
+            "description": "최근 앨범, 플레이리스트, 믹스를 표시해요"
+        },
+        "homeEditorsPicks": {
+            "label": "에디터 추천 표시",
+            "description": "엄선된 추천 앨범을 표시해요"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "에디터 추천 섞기",
+            "description": "불러올 때마다 순서를 무작위로 바꿔요"
+        },
+        "editorsPicksSource": {
+            "label": "에디터 추천 소스",
+            "description": "표시할 에디터 추천 목록",
+            "current": "최신"
+        },
+        "compactArtistCards": {
+            "label": "간결한 아티스트 카드",
+            "description": "아티스트 카드를 간결한 가로 레이아웃으로 표시해요"
+        },
+        "compactAlbumCards": {
+            "label": "간결한 앨범 카드",
+            "description": "앨범 카드를 간결한 가로 레이아웃으로 표시해요"
+        },
+        "showQualityBadges": {
+            "label": "음질 배지 표시",
+            "description": "재생 중인 포맷을 표시해요 (예: FLAC 16/44.1)"
+        },
+        "useAlbumReleaseYear": {
+            "label": "앨범 발매 연도",
+            "description": "곡 날짜 대신 앨범의 원래 발매 연도를 표시해요"
+        },
+        "likeAlbumTracks": {
+            "label": "앨범 수록곡 좋아요",
+            "description": "앨범에 좋아요를 표시하면 모든 곡을 좋아요 표시한 곡에 추가해요"
+        },
+        "nowPlayingMode": {
+            "label": "앨범 아트 클릭 동작",
+            "description": "플레이어의 앨범 아트를 클릭했을 때 열리는 화면",
+            "options": {
+                "album": "앨범으로 이동",
+                "cover": "전체 화면 모드",
+                "lyrics": "가사 패널"
+            }
+        },
+        "romaji": {
+            "label": "로마자 가사",
+            "description": "일본어 가사를 로마자로 표시해요"
+        },
+        "closeModalsOnNavigation": {
+            "label": "페이지 이동 시 패널 닫기",
+            "description": "페이지를 바꿀 때 모달, 가사, 대기열을 닫아요"
+        },
+        "interceptBackToCloseModals": {
+            "label": "뒤로 가기로 패널 먼저 닫기",
+            "description": "뒤로 가기를 누르면 이동하기 전에 열린 패널을 먼저 닫아요"
+        },
+        "sidebarItems": {
+            "label": "사이드바 항목",
+            "description": "사이드바에 표시할 링크를 고르고 끌어서 순서를 바꾸세요",
+            "keywords": "홈 보관함 최근 미발매 후원 설정 정보 파티 순서 home library recent unreleased donate settings about discord parties github order",
+            "items": {
+                "recent": "최근",
+                "unreleased": "미발매",
+                "donate": "후원",
+                "about": "정보",
+                "parties": "파티"
+            },
+            "show": "사이드바에 {{label}} 표시",
+            "move": "{{label}} 이동 (Alt + 화살표 키)"
+        },
+        "donationPrompts": {
+            "label": "후원 알림",
+            "description": "가끔 Monochrome 후원을 안내해요"
+        },
+        "language": {
+            "keywords": "언어 로케일 번역 한국어 language locale translation"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "재생",
+            "volume": "볼륨",
+            "spatialAudio": "공간 음향",
+            "equalizer": "이퀄라이저"
+        },
+        "deviceSync": {
+            "label": "기기 간 동기화",
+            "description": "로그인한 기기 간에 재생을 동기화하고 음악을 재생할 기기를 전환해요. 기기마다 다른 곡을 재생하려면 끄세요.",
+            "keywords": "연결 기기 원격 전환 이동 connect devices remote transfer"
+        },
+        "deviceName": {
+            "label": "기기 이름",
+            "description": "다른 기기에서 이 기기가 표시되는 이름",
+            "keywords": "연결 기기 connect devices"
+        },
+        "streamingQuality": {
+            "label": "스트리밍 음질",
+            "description": "스트리밍 기본 음질",
+            "keywords": "음질 품질 무손실 높음 낮음 lossless high low"
+        },
+        "crossfade": {
+            "label": "크로스페이드",
+            "description": "곡의 끝과 다음 곡의 시작을 겹쳐 재생해요"
+        },
+        "crossfadeDuration": {
+            "label": "크로스페이드 길이",
+            "description": "곡이 겹치는 시간"
+        },
+        "silenceRemoval": {
+            "label": "무음 제거",
+            "description": "곡 앞뒤의 무음 구간을 건너뛰어요"
+        },
+        "playbackSpeed": {
+            "label": "재생 속도",
+            "description": "재생 속도 (0.01x–100x)",
+            "valueLabel": "재생 속도 값",
+            "reset": "재생 속도 초기화"
+        },
+        "preservePitch": {
+            "label": "음정 유지",
+            "description": "속도를 바꿔도 원래 음정을 유지해요"
+        },
+        "replayGainMode": {
+            "label": "ReplayGain 모드",
+            "description": "곡 간 볼륨을 일정하게 맞춰요",
+            "options": {
+                "off": "끄기",
+                "track": "곡",
+                "album": "앨범"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "ReplayGain 프리앰프",
+            "description": "추가 게인(dB)"
+        },
+        "exponentialVolume": {
+            "label": "지수형 볼륨",
+            "description": "낮은 볼륨에서 더 세밀하게 조절해요"
+        },
+        "monoAudio": {
+            "label": "모노 오디오",
+            "description": "왼쪽과 오른쪽 채널을 합쳐요"
+        },
+        "binaural": {
+            "label": "바이노럴 / 공간 DSP",
+            "description": "3D 오디오용 HRTF 렌더링, 스테레오용 크로스피드",
+            "keywords": "크로스피드 공간 음향 입체 음향 스테레오 폭 헤드폰 crossfeed hrtf stereo width headphones",
+            "hrtfPresets": {
+                "intimate": "근접",
+                "studio": "스튜디오",
+                "wide": "와이드"
+            },
+            "crossfeedLevels": {
+                "low": "낮음",
+                "medium": "중간",
+                "high": "높음"
+            },
+            "status": {
+                "idle": "재생과 함께 시작돼요",
+                "multichannel_other": "멀티채널 HRTF ({{count}}채널)",
+                "stereo": "스테레오: 크로스피드 및 폭"
+            },
+            "hrtfOption": "{{name}} ({{angle}})",
+            "crossfeed": {
+                "label": "크로스피드",
+                "description": "헤드폰에서 스피커로 듣는 것처럼 재현해요"
+            },
+            "crossfeedLevel": "크로스피드 강도",
+            "hrtfPreset": {
+                "label": "HRTF 프리셋",
+                "description": "멀티채널 렌더링의 가상 스피커 각도"
+            },
+            "stereoWidth": {
+                "label": "스테레오 폭",
+                "description": "공간 폭을 조절해요 (0 = 모노, 1 = 기본, 2 = 넓게)"
+            },
+            "widthAmount": "폭 정도"
+        },
+        "eqStudio": {
+            "label": "EQ 스튜디오",
+            "description": "그래픽, 파라메트릭, AutoEQ",
+            "keywords": "이퀄라이저 eq 프리셋 밴드 프리앰프 헤드폰 파라메트릭 equalizer preset band preamp headphone autoeq parametric legacy"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "스크로블링"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "스크로블 기준",
+            "description": "곡을 얼마나 재생해야 기록되는지 정해요"
+        },
+        "lastfmPassword": {
+            "label": "Last.fm 비밀번호 로그인",
+            "title": "비밀번호로 로그인",
+            "hint": "인증이 완료되지 않았어요. 대신 Last.fm에 직접 로그인하세요.",
+            "usernameLabel": "Last.fm 사용자 이름",
+            "username": "사용자 이름",
+            "passwordLabel": "Last.fm 비밀번호",
+            "password": "비밀번호",
+            "signIn": "로그인"
+        },
+        "lastfmCredentials": {
+            "label": "사용자 지정 API 자격 증명",
+            "description": "직접 발급한 Last.fm API 키와 시크릿을 사용해요",
+            "hint": "자격 증명을 저장하거나 지우면 Last.fm에서 로그아웃돼요.",
+            "apiKeyLabel": "Last.fm API 키",
+            "apiKey": "API 키",
+            "apiSecretLabel": "Last.fm API 시크릿",
+            "apiSecret": "API 시크릿",
+            "saved": "Last.fm 자격 증명을 저장했어요",
+            "clear": "지우기"
+        },
+        "listenbrainz": {
+            "description": "ListenBrainz에 감상 기록을 보내요"
+        },
+        "listenbrainzToken": {
+            "label": "사용자 토큰",
+            "description": "ListenBrainz 프로필 설정에서 확인할 수 있어요",
+            "placeholder": "토큰"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "사용자 지정 API URL",
+            "description": "셀프 호스팅 인스턴스용이에요. listenbrainz.org를 사용하려면 비워 두세요"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "좋아요 시 러브 표시",
+            "description": "여기서 좋아요를 표시하면 ListenBrainz에서도 러브를 표시해요"
+        },
+        "maloja": {
+            "description": "셀프 호스팅 Maloja 서버에 스크로블을 보내요"
+        },
+        "malojaToken": {
+            "label": "API 키",
+            "placeholder": "API 키"
+        },
+        "malojaCustomUrl": {
+            "label": "서버 URL"
+        },
+        "connect": {
+            "keywords": "연결 연결 해제 러브 좋아요 스크로블 계정 connect disconnect love like scrobble account",
+            "connected": "연결됨",
+            "connectedAs": "{{username}}(으)로 연결됨",
+            "opening": "인증 페이지 여는 중…",
+            "waiting": "인증 대기 중…",
+            "description": "{{service}}에 감상한 곡을 스크로블해요",
+            "disconnect": "연결 해제",
+            "connect": "연결",
+            "enable": {
+                "label": "스크로블링 사용",
+                "description": "{{service}}에 재생 기록을 보내요"
+            },
+            "loveOnLike": {
+                "label": "좋아요 시 러브 표시",
+                "description": "여기서 좋아요를 표시하면 {{service}}에서도 러브를 표시해요"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "음질",
+            "bulkDownloads": "일괄 다운로드",
+            "fileNaming": "파일 이름",
+            "metadataExtras": "메타데이터 및 추가 파일",
+            "playlistFiles": "플레이리스트 파일"
+        },
+        "downloadQuality": {
+            "label": "다운로드 음질",
+            "description": "곡 다운로드 음질",
+            "keywords": "음질 포맷 형식 mp3 ogg opus aac flac format"
+        },
+        "losslessContainer": {
+            "label": "무손실 컨테이너",
+            "description": "무손실 다운로드의 컨테이너 포맷",
+            "keywords": "컨테이너 무손실 flac alac apple",
+            "options": {
+                "nochange": "변경 안 함"
+            }
+        },
+        "coverArtSize": {
+            "label": "커버 아트 크기",
+            "description": "다운로드 및 삽입되는 커버 아트의 크기"
+        },
+        "bulkMethod": {
+            "label": "일괄 다운로드 방식",
+            "description": "여러 곡을 저장하는 방식",
+            "keywords": "압축 폴더 로컬 개별 zip folder local individual",
+            "options": {
+                "zip": "ZIP 압축 파일",
+                "folder": "폴더 선택기",
+                "local": "로컬 미디어 폴더",
+                "individual": "개별 파일"
+            }
+        },
+        "rememberFolder": {
+            "label": "마지막 폴더 기억",
+            "description": "저장된 폴더 초기화",
+            "toggleDescription": "폴더 선택기로 마지막에 고른 폴더를 다시 사용해요",
+            "reset": {
+                "label": "저장된 폴더 초기화",
+                "description": "기억된 폴더를 지워요",
+                "done": "저장된 폴더를 지웠어요",
+                "action": "초기화"
+            }
+        },
+        "singlesToFolder": {
+            "label": "개별 곡도 폴더에 저장",
+            "description": "개별 곡을 브라우저 대신 폴더에 저장해요"
+        },
+        "forceZipBlob": {
+            "label": "ZIP을 Blob으로 강제",
+            "description": "메모리에서 ZIP을 만들어요",
+            "toggleDescription": "메모리에서 ZIP을 만들어요. 스트리밍 방식이 실패할 때 사용하세요"
+        },
+        "filenameTemplate": {
+            "label": "파일 이름 템플릿",
+            "keywords": "토큰 트랙 번호 아티스트 제목 tokens track number artist title",
+            "tokens": "토큰: {discNumber}, {trackNumber}, {artist}, {title}, {album}"
+        },
+        "folderTemplate": {
+            "label": "폴더 템플릿",
+            "keywords": "토큰 앨범 아티스트 연도 tokens album artist year",
+            "tokens": "토큰: {albumTitle}, {albumArtist}, {year}. 하위 폴더는 / 로 구분하세요"
+        },
+        "playlistSeparateDiscs": {
+            "label": "디스크별 분리",
+            "description": "여러 디스크로 된 앨범을 디스크 폴더로 나눠요"
+        },
+        "writeArtistsSeparately": {
+            "label": "아티스트 개별 기록",
+            "description": "아티스트마다 별도의 태그로 기록해요",
+            "toggleDescription": "아티스트마다 별도의 태그로 기록해요 (플레이어 지원 필요)"
+        },
+        "lyricsWithDownloads": {
+            "label": "가사 다운로드",
+            "description": ".lrc 파일 포함"
+        },
+        "playlistIncludeCover": {
+            "label": "커버 파일 포함",
+            "description": "cover.jpg 포함"
+        },
+        "playlistGenerateM3u": {
+            "label": "M3U 생성",
+            "description": "M3U 플레이리스트 포함"
+        },
+        "playlistGenerateM3u8": {
+            "label": "M3U8 생성",
+            "description": "확장 M3U8 플레이리스트 포함"
+        },
+        "playlistGenerateCue": {
+            "label": "CUE 생성",
+            "description": "앨범용 CUE 시트 포함"
+        },
+        "playlistGenerateNfo": {
+            "label": "NFO 생성",
+            "description": "NFO 정보 파일 포함"
+        },
+        "playlistGenerateJson": {
+            "label": "JSON 생성",
+            "description": "JSON 메타데이터 파일 포함"
+        },
+        "playlistRelativePaths": {
+            "label": "상대 경로",
+            "description": "플레이리스트 파일에 상대 경로를 사용해요"
+        },
+        "playlistFiles": {
+            "keywords": "압축 플레이리스트 zip archive playlist"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "계정",
+            "general": "일반",
+            "data": "데이터",
+            "debug": "디버그",
+            "dangerZone": "위험 구역",
+            "about": "정보"
+        },
+        "account": {
+            "label": "계정",
+            "description": "로그인하면 보관함을 동기화할 수 있어요",
+            "keywords": "로그인 로그아웃 동기화 클라우드 계정 sign in out sync cloud discord google github",
+            "signedOut": "로그인하면 보관함, 플레이리스트, 기록을 동기화할 수 있어요",
+            "signIn": "로그인",
+            "syncError": "동기화 오류: {{error}}",
+            "signedIn": "로그인됨",
+            "manage": "관리",
+            "signOut": "로그아웃"
+        },
+        "shortcuts": {
+            "label": "키보드 단축키",
+            "description": "키보드 단축키를 확인하고 변경해요",
+            "keywords": "단축키 키 핫키 키보드 keys hotkeys bindings",
+            "actions": {
+                "playPause": "재생 / 일시정지",
+                "seekForward": "10초 앞으로",
+                "seekBackward": "10초 뒤로",
+                "nextTrack": "다음 곡",
+                "previousTrack": "이전 곡",
+                "volumeUp": "볼륨 높이기",
+                "volumeDown": "볼륨 낮추기",
+                "mute": "음소거 / 음소거 해제",
+                "shuffle": "셔플 켜기/끄기",
+                "repeat": "반복 켜기/끄기",
+                "queue": "대기열 열기",
+                "lyrics": "가사 표시/숨기기",
+                "search": "검색창으로 이동",
+                "escape": "모달 닫기",
+                "visualizerNext": "다음 비주얼라이저 프리셋",
+                "visualizerPrev": "이전 비주얼라이저 프리셋",
+                "visualizerCycle": "비주얼라이저 자동 전환 켜기/끄기",
+                "multiSelectToggle": "곡 개별 선택/해제",
+                "multiSelectRange": "곡 범위 선택"
+            },
+            "change": "{{action}} 단축키 변경",
+            "pressKeys": "키를 누르세요…",
+            "resetOne": "{{action}} 초기화",
+            "help": "단축키를 클릭한 다음 새 키 조합을 누르세요. Esc를 누르면 취소돼요.",
+            "resetAll": "모두 초기화",
+            "customize": "사용자 지정"
+        },
+        "pwaAutoUpdate": {
+            "label": "앱 자동 업데이트",
+            "description": "새 버전을 자동으로 설치해요"
+        },
+        "analytics": {
+            "label": "분석",
+            "description": "앱 개선을 위해 익명 사용 데이터를 보내요"
+        },
+        "libraryBackup": {
+            "label": "보관함 백업",
+            "description": "보관함과 기록을 JSON으로 내보내거나 가져와요",
+            "keywords": "내보내기 가져오기 백업 복원 export import",
+            "invalid": "보관함 백업 파일이 아니에요",
+            "imported": "보관함을 가져왔어요",
+            "nothingNew": "가져올 새 항목이 없어요"
+        },
+        "settingsBackup": {
+            "label": "설정 백업",
+            "description": "모든 앱 설정을 JSON으로 내보내거나 가져와요",
+            "keywords": "내보내기 가져오기 백업 복원 export import",
+            "invalid": "설정 백업 파일이 아니에요"
+        },
+        "cache": {
+            "label": "캐시",
+            "description": "요청을 줄이기 위해 API 응답을 저장해요",
+            "keywords": "캐시 지우기 삭제 clear cache",
+            "cleared": "캐시를 지웠어요",
+            "clear": "캐시 지우기"
+        },
+        "blockedContent": {
+            "label": "차단한 콘텐츠",
+            "description": "추천에서 숨긴 아티스트, 앨범, 곡",
+            "keywords": "차단 차단 해제 숨기기 block unblock hide",
+            "unknownArtist": "아티스트 {{id}}",
+            "alwaysHidden": "항상 숨김",
+            "unblock": "{{name}} 차단 해제",
+            "clearConfirm": {
+                "title": "모두 차단 해제할까요?",
+                "description": "차단한 모든 아티스트, 앨범, 곡이 다시 표시돼요.",
+                "confirm": "모두 차단 해제"
+            },
+            "summary_other": "추천에서 숨긴 아티스트, 앨범, 곡 ({{count}})",
+            "manage": "관리",
+            "clearAll": "모두 지우기",
+            "artists_other": "아티스트 ({{count}})",
+            "albums_other": "앨범 ({{count}})",
+            "tracks_other": "곡 ({{count}})"
+        },
+        "sourceLock": {
+            "label": "소스 고정",
+            "description": "한 소스만 시도하고, 해당 소스에 곡이 없으면 실패 처리해요",
+            "options": {
+                "auto": "자동"
+            }
+        },
+        "devMode": {
+            "label": "개발자 모드",
+            "description": "모든 API 요청을 로컬 카탈로그 API 서버로 보내요"
+        },
+        "devModeUrl": {
+            "label": "개발자 모드 API URL",
+            "description": "로컬 카탈로그 API의 URL"
+        },
+        "resetLocalData": {
+            "label": "로컬 데이터 초기화",
+            "description": "모든 로컬 저장소와 캐시를 지워요",
+            "keywords": "지우기 삭제 초기화 clear delete wipe",
+            "confirm": {
+                "title": "로컬 데이터를 초기화할까요?",
+                "description": "이 기기의 로컬 보관함, 설정, 캐시가 지워져요. 클라우드 동기화 데이터는 유지돼요.",
+                "descriptionOffline": "이 기기의 로컬 보관함, 설정, 캐시, 오프라인 저장 곡이 지워져요. 클라우드 동기화 데이터는 유지돼요.",
+                "confirm": "초기화"
+            },
+            "rowDescription": "모든 로컬 저장소와 캐시를 지워요 (클라우드 동기화 데이터는 유지)",
+            "action": "초기화"
+        },
+        "clearCloudData": {
+            "label": "클라우드 데이터 삭제",
+            "description": "클라우드에서 모든 데이터를 삭제해요",
+            "keywords": "삭제 계정 동기화 클라우드 delete account sync",
+            "confirm": {
+                "title": "클라우드 데이터를 삭제할까요?",
+                "description": "계정에 동기화된 모든 데이터가 삭제돼요. 이 작업은 되돌릴 수 없어요."
+            },
+            "done": "클라우드 데이터를 삭제했어요",
+            "failed": "클라우드 데이터를 삭제하지 못했어요",
+            "rowDescription": "클라우드에서 모든 데이터를 삭제해요. 되돌릴 수 없어요",
+            "action": "삭제"
+        },
+        "about": {
+            "label": "Monochrome 정보",
+            "description": "버전 및 소스 코드",
+            "keywords": "버전 정보 version github",
+            "version": "버전 {{version}}",
+            "source": "소스 코드"
+        },
+        "importFailed": "가져오지 못했어요"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "무손실",
+        "high": "높음",
+        "low": "낮음"
+    },
+    "page": {
+        "search": "설정 검색",
+        "sections": "설정 섹션",
+        "noResults": "설정을 찾을 수 없어요",
+        "noResultsDescription": "“{{query}}”와(과) 일치하는 항목이 없어요."
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "{{label}} 초기화",
+    "eq": {
+        "studioDescription": "그래픽, 파라메트릭, AutoEQ, 스피커 룸 보정",
+        "modeLabel": "이퀄라이저 모드",
+        "modes": {
+            "legacy": "기본 EQ",
+            "parametric": "파라메트릭 EQ",
+            "autoeq": "AutoEQ",
+            "speaker": "스피커 EQ"
+        },
+        "howTo": {
+            "label": "사용 방법",
+            "legacy": {
+                "title": "기본 EQ - 그래픽 이퀄라이저",
+                "step1": "상단에서 밴드 수(3–32)와 주파수 범위(최소/최대 Hz)를 설정해 이퀄라이저 구성을 바꾸세요.",
+                "step2": "슬라이더를 끌어 각 주파수 밴드를 올리거나 내리세요. 밴드는 범위 안에서 로그 간격으로 배치돼요.",
+                "step3": "프리셋(베이스 부스트, 록, 보컬 등)을 시작점으로 고르세요. 프리셋은 밴드 수에 맞게 자동으로 조정돼요.",
+                "step4": "프리앰프 슬라이더로 전체 레벨을 높이거나 낮추세요. 크게 올린 밴드 때문에 소리가 왜곡되면 낮추세요.",
+                "step5": "나만의 프리셋에 이름을 붙여 저장하면 나중에 다시 불러올 수 있어요.",
+                "step6": "내보내기는 EQ를 EqualizerAPO 텍스트 형식으로 저장해요. APO 내보내기는 Equalizer APO의 config.txt에 바로 붙여 넣을 수 있는 GraphicEQ 설정 줄을 저장해요.",
+                "step7": "가져오기는 EqualizerAPO 텍스트 파일이나 간단한 주파수/게인 CSV 파일에서 EQ 설정을 불러와요. 각 지점은 현재 밴드에 자동으로 매핑돼요.",
+                "step8": "초기화를 클릭하면 모든 밴드가 0 dB로 돌아가요.",
+                "tip1": "팁: 다른 주파수를 올리기보다 문제가 되는 주파수를 줄이세요. 소리가 더 깔끔해지고 클리핑을 피할 수 있어요."
+            },
+            "autoeq": {
+                "title": "AutoEQ - 헤드폰 보정",
+                "step1": "데이터베이스에서 검색해 내 헤드폰을 선택하세요.",
+                "step2": "목표 곡선을 고르세요. Harman이 가장 많이 쓰여요.",
+                "step3": "필터 밴드 수를 조절하세요(많을수록 세밀하게 보정되며, 10이 적당한 기본값이에요).",
+                "step4": "AutoEQ 실행을 클릭하세요. 알고리즘이 헤드폰의 응답을 목표에 가깝게 만드는 파라메트릭 필터를 생성해요.",
+                "step5": "그래프의 보정 곡선이 예상 결과를 보여 줘요.",
+                "step6": "프로필을 저장하면 헤드폰을 바로 전환할 수 있어요.",
+                "tip1": "팁: 자동 프리앰프를 사용하면 EQ 게인을 올려도 클리핑이 생기지 않아요."
+            },
+            "parametric": {
+                "title": "파라메트릭 EQ - 수동 조절",
+                "step1": "각 밴드는 피크, 로우 셸프, 하이 셸프 필터 유형을 지원하며 주파수, 게인, Q(대역폭)를 설정할 수 있어요.",
+                "step2": "각 밴드를 스테레오, 미드, 사이드로 설정해 스테레오 이미지의 어느 부분에 적용할지 고르세요.",
+                "step3": "밴드 추가와 제거 버튼으로 필터 개수를 바꾸세요.",
+                "step4": "다른 앱에서 쓸 수 있도록 EqualizerAPO 형식으로 설정을 가져오거나 내보내세요.",
+                "tip1": "팁: Q가 낮을수록 곡선이 넓어지고, 높을수록 좁고 정밀하게 깎여요.",
+                "tip2": "미드/사이드 팁: 밴드를 미드로 설정하면 중앙 이미지(보컬, 베이스, 킥)만 EQ해요. 사이드로 설정하면 스테레오 폭(리버브, 공간감, 패닝된 악기)만 EQ해요. 사이드에서 200 Hz 이하 저음을 줄이면 더 단단하고 모노 호환성이 좋은 베이스를 얻을 수 있고, 미드에서 2–5 kHz 부근의 프레즌스를 올리면 사이드를 건드리지 않고 보컬을 앞으로 끌어낼 수 있어요."
+            },
+            "speaker": {
+                "title": "스피커 EQ - 룸 보정",
+                "step1": "스피커 구성(2.0, 5.1, 7.1)을 선택하세요.",
+                "step2": "채널 탭(전면 L, 전면 R 등)을 클릭해 스피커를 하나씩 조정하세요.",
+                "step3": "측정: 마이크 버튼을 클릭하면 5초 동안 핑크 노이즈가 재생되고 마이크가 방의 응답을 수집해요. 또는 REW 등에서 만든 측정 파일을 가져오세요.",
+                "step4": "목표를 고르세요. 스피커에는 Harman In-Room을 추천해요.",
+                "step5": "저음 한계(이 아래로는 EQ 안 함)와 룸 한계(이 위로는 EQ 안 함)를 설정하세요. 그래프의 선이 적용 범위를 보여 줘요.",
+                "step6": "AutoEQ를 클릭해 해당 채널의 보정 필터를 생성하세요.",
+                "step7": "아래 밴드 목록에서 필터를 미세 조정하세요.",
+                "step8": "채널마다 반복한 다음 모든 채널을 JSON으로 내보내세요.",
+                "tip1": "팁: 마이크를 청취 위치에 두세요. 최상의 결과를 위해 스피커를 하나씩 따로 측정하세요."
+            }
+        },
+        "target": "목표",
+        "minHz": "최소 Hz",
+        "maxHz": "최대 Hz",
+        "preamp": "프리앰프",
+        "autoeq": {
+            "loadFailed": "측정 데이터를 불러오지 못했어요",
+            "noCorrection": "이 목표에는 보정이 필요 없어요",
+            "applied_other": "필터 {{count}}개를 적용했어요",
+            "selected": "선택됨: {{name}}",
+            "filterBands": "필터 밴드",
+            "sampleRate": "샘플레이트",
+            "run": "AutoEQ 실행",
+            "autoPreamp": "자동 프리앰프",
+            "runToSave": "프로필을 저장하려면 AutoEQ를 실행하세요",
+            "profileMeta_other": "{{target}} · 밴드 {{count}}개"
+        },
+        "profiles": {
+            "applied": "‘{{name}}’을(를) 적용했어요",
+            "saved": "프로필을 저장했어요",
+            "name": "프로필 이름",
+            "list": "저장된 프로필",
+            "apply": "{{name}} 적용",
+            "load": "{{name}} 불러오기",
+            "delete": "{{name}} 삭제",
+            "save": "프로필 저장",
+            "loaded": "‘{{name}}’을(를) 불러왔어요",
+            "unnamed": "이름 없음"
+        },
+        "graphic": {
+            "bands": "밴드",
+            "importFailed": "EQ 파일을 읽지 못했어요",
+            "imported": "EQ를 가져왔어요",
+            "exportApo": "APO 내보내기"
+        },
+        "headphones": {
+            "types": {
+                "all": "모든 유형",
+                "overEar": "오버이어",
+                "inEar": "인이어"
+            },
+            "search": "헤드폰 검색",
+            "loadingDatabase": "헤드폰 데이터베이스 불러오는 중…",
+            "searchCount_other": "헤드폰 {{count}}개 검색",
+            "type": "헤드폰 유형",
+            "label": "헤드폰",
+            "loading": "불러오는 중",
+            "noResults": "“{{query}}”와(과) 일치하는 헤드폰이 없어요."
+        },
+        "parametric": {
+            "types": {
+                "peaking": "피크",
+                "lowShelf": "로우 셸프",
+                "highShelf": "하이 셸프"
+            },
+            "channels": {
+                "stereo": "스테레오",
+                "mid": "미드",
+                "side": "사이드"
+            },
+            "bandType": "밴드 {{band}} 유형",
+            "bandFrequency": "밴드 {{band}} 주파수 (Hz)",
+            "bandGain": "밴드 {{band}} 게인",
+            "bandQ": "밴드 {{band}} Q",
+            "bandChannel": "밴드 {{band}} 채널",
+            "removeBand": "밴드 {{band}} 제거",
+            "addBand": "밴드 추가"
+        },
+        "presets": {
+            "custom": "사용자 지정",
+            "customItem": "★ {{name}}",
+            "nameRequired": "프리셋 이름을 입력하세요",
+            "saved": "프리셋을 저장했어요",
+            "label": "프리셋",
+            "delete": "프리셋 삭제",
+            "newName": "새 프리셋 이름",
+            "name": "프리셋 이름",
+            "flat": "플랫",
+            "bassBoost": "베이스 부스트",
+            "bassReducer": "베이스 감소",
+            "trebleBoost": "고음 부스트",
+            "trebleReducer": "고음 감소",
+            "vocalBoost": "보컬 부스트",
+            "loudness": "라우드니스",
+            "rock": "록",
+            "pop": "팝",
+            "classical": "클래식",
+            "jazz": "재즈",
+            "electronic": "일렉트로닉",
+            "hipHop": "힙합",
+            "rAndB": "R&B",
+            "acoustic": "어쿠스틱",
+            "podcast": "팟캐스트 / 음성"
+        },
+        "graph": {
+            "label": "주파수 응답",
+            "original": "원본",
+            "corrected": "보정됨"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "전면 L",
+                "fr": "전면 R",
+                "c": "센터",
+                "lfe": "서브",
+                "sl": "서라운드 L",
+                "sr": "서라운드 R",
+                "sbl": "후면 L",
+                "sbr": "후면 R"
+            },
+            "micDenied": "마이크 권한 거부됨",
+            "measureFailed": "측정 실패",
+            "points_other": "{{count}}포인트",
+            "requestingMic": "마이크 권한 요청 중…",
+            "measuring": "측정 중… {{percent}}",
+            "measuringAll": "모두 측정 중… {{percent}}",
+            "measuredAll": "{{points}} → {{channels}}",
+            "channelCount_other": "{{count}}채널",
+            "measured": "{{points}} (측정됨)",
+            "measurementInvalid": "측정 데이터를 읽지 못했어요",
+            "targetInvalid": "목표 곡선을 읽지 못했어요",
+            "optimized": "{{channel}} 최적화됨",
+            "optimizedCount_other": "{{count}}채널 최적화됨",
+            "loaded_other": "{{count}}채널을 불러왔어요",
+            "error": "오류: {{message}}",
+            "invalidJson": "잘못된 JSON 형식이에요",
+            "configs": {
+                "stereo": "2.0 스테레오",
+                "surround51": "5.1 서라운드",
+                "surround71": "7.1 서라운드"
+            },
+            "measure": "핑크 노이즈로 방 측정",
+            "importMeasurement": "측정 파일 가져오기",
+            "clearMeasurement": "측정 데이터 지우기",
+            "layout": "구성",
+            "exportJson": "JSON 내보내기",
+            "importJson": "JSON 가져오기",
+            "channel": "스피커 채널",
+            "noMeasurement": "측정 데이터 없음",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "모두 AutoEQ",
+            "measureAll": "모두 측정",
+            "importTarget": "목표 곡선 가져오기",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "저음 한계",
+            "roomLimit": "룸 한계",
+            "profilesSaveFailed": "스피커 프로필을 저장하지 못했어요",
+            "defaultProfileName": "스피커 {{config}}",
+            "profileName": "스피커 프로필 이름",
+            "profiles": "저장된 스피커 프로필",
+            "profileMeta_other": "{{config}} · {{count}}ch"
+        }
+    }
+}

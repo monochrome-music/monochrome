@@ -1,0 +1,77 @@
+{
+    "guest": "ゲスト",
+    "chat": {
+        "youtube": "YouTube動画",
+        "gif": "GIF",
+        "title": "チャット",
+        "empty": "まだメッセージはありません。あいさつしてみましょう！",
+        "placeholder": "メッセージ",
+        "send": "送信",
+        "typingOne": "{{name}}さんが入力中…",
+        "typingTwo": "{{first}}さんと{{second}}さんが入力中…",
+        "typingMany_other": "{{name}}さんと他{{count}}人が入力中…"
+    },
+    "ended": {
+        "title": "パーティーが終了しました",
+        "description": "ホストがリスニングパーティーを終了しました。"
+    },
+    "join": {
+        "title": "パーティーに参加",
+        "confirm": "リスニングパーティーに参加しようとしています。パーティーの全員にあなたのプロフィールが表示されます。一緒に聴く準備はできましたか？",
+        "action": "参加",
+        "pickNickname": "ニックネームを決める",
+        "asGuest": "ゲストとして参加",
+        "pickNicknameDescription": "まだプロフィールがありません。パーティーの他の参加者にあなたが誰かわかるよう、ニックネームを決めてください。",
+        "guestDescription": "ニックネームを入力してパーティーに参加しましょう！",
+        "nicknamePlaceholder": "ニックネーム",
+        "joining": "パーティーに参加中",
+        "failed": "パーティーに参加できませんでした。すでに終了している可能性があります。"
+    },
+    "members": {
+        "title": "リスナー",
+        "host": "ホスト",
+        "you": "あなた"
+    },
+    "nowPlaying": {
+        "nothing": "再生中の曲はありません",
+        "hostHint": "何か再生してパーティーを始めましょう",
+        "guestHint": "ホストが再生を始めるのを待っています",
+        "playing": "再生中",
+        "paused": "一時停止中"
+    },
+    "hero": {
+        "badge": "リスニングパーティー",
+        "copyInvite": "招待リンクをコピー",
+        "leave": "退出",
+        "unknownHost": "不明",
+        "meta_other": "ホスト：{{host}} · リスナー{{count}}人",
+        "endConfirm": {
+            "title": "パーティーを終了しますか？",
+            "description": "退出すると、全員のパーティーが終了します。よろしいですか？",
+            "confirm": "パーティーを終了"
+        }
+    },
+    "requests": {
+        "title": "リクエスト",
+        "empty": "まだリクエストはありません。曲を右クリックして「パーティーでリクエスト」を選択してください。",
+        "unknownTitle": "不明なタイトル",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "メンバー",
+        "queue": "キューに追加",
+        "added": "「{{title}}」をキューに追加しました"
+    },
+    "landing": {
+        "title": "リスニングパーティー",
+        "lede": "友達とリアルタイムで一緒に音楽を聴きましょう。ホストが音楽を操作し、みんなで楽しめます。",
+        "unavailableTitle": "一時的に利用できません",
+        "unavailable": "リアルタイムサーバーに接続できないため、リスニングパーティーを利用できません。しばらくしてからもう一度お試しください。",
+        "guestHint": "ゲストのままでもホストになれます。ログインすると、チャットでプロフィールの名前とアバターを使用できます。",
+        "signIn": "ログイン",
+        "alreadyIn": "すでにリスニングパーティーに参加しています。",
+        "return": "パーティーに戻る",
+        "namePlaceholder": "パーティー名",
+        "nameLabel": "パーティー名",
+        "create": "リスニングパーティーを作成",
+        "createFailed": "パーティーを作成できませんでした"
+    }
+}

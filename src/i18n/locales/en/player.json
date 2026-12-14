@@ -1,0 +1,136 @@
+{
+    "bar": {
+        "label": "Player"
+    },
+    "nowPlaying": {
+        "label": "Now playing",
+        "close": "Close now playing",
+        "upNext": "Up next",
+        "showLyrics": "Show lyrics",
+        "hideLyrics": "Hide lyrics",
+        "showUi": "Show UI",
+        "hideUi": "Hide UI",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Close now playing",
+        "hideUi": "Toggle interface",
+        "pauseResume": "Play or pause",
+        "next": "Next track",
+        "previous": "Previous track",
+        "toggleLyrics": "Toggle lyrics",
+        "openNowPlaying": "Open now playing"
+    },
+    "partyButton": {
+        "defaultName": "Listening Party",
+        "summary_one": "{{name}} ({{count}} listener)",
+        "summary_other": "{{name}} ({{count}} listeners)",
+        "open": "Open listening party: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Hide queue",
+        "hideLyrics": "Hide lyrics",
+        "noLyrics": "No lyrics"
+    },
+    "download": {
+        "file": "Download file"
+    },
+    "radio": {
+        "loading": "Finding more songs for you..."
+    },
+    "seek": "Seek",
+    "sleep": {
+        "title": "Sleep timer",
+        "titleActive": "Sleep timer (on)",
+        "endOfTrack": "End of track",
+        "extend": "+{{duration}}",
+        "off": "Off",
+        "customMinutes": "Custom minutes",
+        "customPlaceholder": "Custom min",
+        "start": "Start",
+        "stopAfterTrack": "Playback will stop after this track",
+        "set_one": "Sleep timer set for {{count}} minute",
+        "set_other": "Sleep timer set for {{count}} minutes",
+        "turnedOff": "Sleep timer turned off"
+    },
+    "transport": {
+        "enableShuffle": "Enable shuffle",
+        "disableShuffle": "Disable shuffle",
+        "repeatOff": "Repeat off",
+        "repeatAll": "Repeat all",
+        "repeatOne": "Repeat one"
+    },
+    "volume": {
+        "label": "Volume",
+        "mute": "Mute",
+        "unmute": "Unmute"
+    },
+    "notices": {
+        "report": "Report this issue"
+    },
+    "queue": {
+        "clearConfirm": "Clear queue?",
+        "clearConfirmLabel": "Clear",
+        "startRadio": "Start Infinite Radio",
+        "stopRadio": "Stop Infinite Radio",
+        "titleWithCount": "Queue · {{total}}",
+        "download": "Download queue",
+        "likeAll": "Like all",
+        "addToPlaylist": "Add queue to playlist",
+        "clear": "Clear queue",
+        "empty": "Queue is empty.",
+        "blocked": "Blocked: {{reason}}",
+        "reorder": "Reorder {{title}}. Alt plus arrow keys move it",
+        "remove": "Remove {{title}} from queue"
+    },
+    "lyrics": {
+        "options": "Lyrics options",
+        "syncOffset": "Sync offset: {{offset}}",
+        "earlier": "Earlier by {{step}}",
+        "later": "Later by {{step}}",
+        "resetOffset": "Reset offset",
+        "romajiMode": "Replace Japanese with romaji",
+        "downloadLrc": "Download LRC",
+        "downloadTtml": "Download TTML",
+        "downloadText": "Download text",
+        "romanization": "Romanization",
+        "translate": "Translate to English",
+        "nothingPlaying": "Nothing playing",
+        "nothingPlayingHint": "Play a track to see its lyrics."
+    },
+    "visualizer": {
+        "label": "Visualizer",
+        "show": "Show visualizer",
+        "preset": "Preset",
+        "autoCycle": "Auto-cycle presets",
+        "autoCycleOn": "Preset auto-cycle on",
+        "autoCycleOff": "Preset auto-cycle off",
+        "warning": {
+            "title": "Photosensitivity warning",
+            "description": "The visualizer contains flashing lights and rapidly moving patterns that may trigger seizures for people with photosensitive epilepsy. Viewer discretion is advised.",
+            "confirm": "Proceed & don't show again"
+        },
+        "presets": {
+            "lcd": "LCD Pixels",
+            "particles": "Particles",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Previous preset",
+        "nextPreset": "Next preset"
+    },
+    "connect": {
+        "playingOn": "Playing on {{device}}",
+        "playingTrackOn": "{{track}} · Playing on {{device}}",
+        "connect": "Connect to a device",
+        "moved": "Playback moved to {{device}}",
+        "movedElsewhere": "Playback moved to another device",
+        "devices": "Devices",
+        "hint": "Turn off in Settings → Playback to play different songs on each device.",
+        "thisDevice": "{{name}} (this device)",
+        "playing": "Playing",
+        "remoteProgress": "Remote progress",
+        "playHere": "Play here"
+    }
+}

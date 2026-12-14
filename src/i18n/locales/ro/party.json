@@ -1,0 +1,81 @@
+{
+    "guest": "Invitat",
+    "chat": {
+        "youtube": "Videoclip YouTube",
+        "gif": "GIF",
+        "title": "Chat",
+        "empty": "Încă nu există mesaje. Salută-i pe ceilalți!",
+        "placeholder": "Mesaj",
+        "send": "Trimite",
+        "typingOne": "{{name}} scrie…",
+        "typingTwo": "{{first}} și {{second}} scriu…",
+        "typingMany_one": "{{name}} și încă o persoană scriu…",
+        "typingMany_few": "{{name}} și încă {{count}} persoane scriu…",
+        "typingMany_other": "{{name}} și încă {{count}} de persoane scriu…"
+    },
+    "ended": {
+        "title": "Sesiunea s-a încheiat",
+        "description": "Gazda a încheiat sesiunea de ascultare."
+    },
+    "join": {
+        "title": "Alătură-te sesiunii",
+        "confirm": "Ești pe cale să te alături unei sesiuni de ascultare. Toți participanții îți vor vedea profilul. Ești gata să ascultați împreună?",
+        "action": "Alătură-te",
+        "pickNickname": "Alege un pseudonim",
+        "asGuest": "Intră ca invitat",
+        "pickNicknameDescription": "Încă nu ai un profil. Alege un pseudonim ca ceilalți participanți să știe cine ești.",
+        "guestDescription": "Introdu un pseudonim ca să te alături sesiunii!",
+        "nicknamePlaceholder": "Pseudonimul tău",
+        "joining": "Te alături sesiunii",
+        "failed": "Nu te-ai putut alătura sesiunii. Este posibil să se fi încheiat."
+    },
+    "members": {
+        "title": "Ascultători",
+        "host": "Gazdă",
+        "you": "Tu"
+    },
+    "nowPlaying": {
+        "nothing": "Nu se redă nimic",
+        "hostHint": "Redă ceva ca să pornești sesiunea",
+        "guestHint": "Se așteaptă ca gazda să redea ceva",
+        "playing": "Se redă acum",
+        "paused": "Pauză"
+    },
+    "hero": {
+        "badge": "Sesiune de ascultare",
+        "copyInvite": "Copiază invitația",
+        "leave": "Ieși",
+        "unknownHost": "Necunoscut",
+        "meta_one": "Gazdă: {{host}} · {{count}} ascultător",
+        "meta_few": "Gazdă: {{host}} · {{count}} ascultători",
+        "meta_other": "Gazdă: {{host}} · {{count}} de ascultători",
+        "endConfirm": {
+            "title": "Închei sesiunea?",
+            "description": "Dacă ieși, sesiunea se va încheia pentru toată lumea. Ești sigur?",
+            "confirm": "Încheie sesiunea"
+        }
+    },
+    "requests": {
+        "title": "Cereri",
+        "empty": "Încă nu există cereri. Dă clic dreapta pe o piesă și alege Cere în sesiune.",
+        "unknownTitle": "Titlu necunoscut",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Membru",
+        "queue": "Pune în coadă",
+        "added": "Am adăugat „{{title}}” în coadă"
+    },
+    "landing": {
+        "title": "Sesiuni de ascultare",
+        "lede": "Ascultă muzică împreună cu prietenii, în timp real. Gazda controlează muzica, toată lumea se bucură de ea.",
+        "unavailableTitle": "Temporar indisponibil",
+        "unavailable": "Sesiunile de ascultare nu s-au putut conecta la serverul în timp real. Încearcă din nou peste câteva momente.",
+        "guestHint": "Poți găzdui și ca invitat. Conectează-te ca să folosești numele și avatarul din profil în chat.",
+        "signIn": "Conectează-te",
+        "alreadyIn": "Ești deja într-o sesiune de ascultare.",
+        "return": "Revino la sesiune",
+        "namePlaceholder": "Numele sesiunii",
+        "nameLabel": "Numele sesiunii",
+        "create": "Creează o sesiune de ascultare",
+        "createFailed": "Sesiunea nu a putut fi creată"
+    }
+}

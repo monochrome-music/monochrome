@@ -1,3 +1,5 @@
+import { i18n } from '@/i18n';
+
 interface NamedArtist {
     name?: string | null;
 }
@@ -9,15 +11,20 @@ interface TrackLike {
     artists?: readonly (NamedArtist | string)[] | null;
 }
 
-export const getTrackTitle = (track: TrackLike | null | undefined, { fallback = 'Unknown Title' } = {}): string => {
+export const getTrackTitle = (
+    track: TrackLike | null | undefined,
+    { fallback = i18n.t('engine.unknown.title') } = {}
+): string => {
     if (!track?.title) return fallback;
     return track.version ? `${track.title} (${track.version})` : track.title;
 };
 
 const artistName = (artist: NamedArtist | string): string => (typeof artist === 'string' ? artist : artist.name || '');
 
-export const getTrackArtists = (track: TrackLike | null | undefined, { fallback = 'Unknown Artist' } = {}): string =>
-    track?.artists?.length ? track.artists.map(artistName).join(', ') : fallback;
+export const getTrackArtists = (
+    track: TrackLike | null | undefined,
+    { fallback = i18n.t('engine.unknown.artist') } = {}
+): string => (track?.artists?.length ? track.artists.map(artistName).join(', ') : fallback);
 
 const FEAT_PATTERN = /\(\s*(?:feat\.?|ft\.?|with)\s+(.+?)\s*\)/gi;
 

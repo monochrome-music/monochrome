@@ -1,4 +1,5 @@
 import { Sparkles } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { getEditorsPicks, resolveEditorsPick } from '@/engine/api/editors-picks';
 import type { Album } from '@/engine/types';
 import { AlbumCard, SectionError, useQuery } from '@/features/shared';
@@ -13,10 +14,11 @@ const loadPicks = async (signal: AbortSignal): Promise<Album[]> => {
 };
 
 export function EditorsPicks() {
+    const { t } = useTranslation();
     const { data, error, reload } = useQuery('home-editors-picks', loadPicks);
     if (error) return <SectionError error={error} onRetry={reload} />;
     if (!data) return <CardGridSkeleton count={12} />;
-    if (!data.length) return <EmptyState compact icon={<Sparkles />} title="No editor's picks available." />;
+    if (!data.length) return <EmptyState compact icon={<Sparkles />} title={t('catalog.home.noEditorsPicks')} />;
     return (
         <MediaGrid>
             {data.map((album) => (

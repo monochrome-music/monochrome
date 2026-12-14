@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { getPlayer } from '@/engine/playback/player';
+import { i18n } from '@/i18n';
 import { buildErrorReportUrl } from '@/lib/error-report';
 import { toast } from '@/ui';
 
@@ -13,7 +14,7 @@ export function usePlaybackNotices() {
                 toast.error(message, {
                     duration: ERROR_DURATION_MS,
                     action: {
-                        label: 'Report this issue',
+                        label: i18n.t('player.notices.report'),
                         onClick: () => window.open(buildErrorReportUrl(message, details), '_blank', 'noopener'),
                     },
                 });

@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { Eye, EyeOff } from 'lucide-react';
 import { type RefObject, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { IconButton } from '@/ui';
 import styles from './NowPlayingChrome.module.css';
 import { useNowPlaying } from './nowPlayingStore';
@@ -10,6 +11,7 @@ const REVEAL_TOP = 100;
 const REVEAL_SPREAD = 150;
 
 export function UiToggle({ overlay, idle }: { overlay: RefObject<HTMLElement | null>; idle: boolean }) {
+    const { t } = useTranslation();
     const hidden = useNowPlaying((state) => state.uiHidden);
     const [near, setNear] = useState(false);
     const self = useRef<HTMLDivElement>(null);
@@ -40,7 +42,7 @@ export function UiToggle({ overlay, idle }: { overlay: RefObject<HTMLElement | n
             data-idle-hold=""
         >
             <IconButton
-                label={hidden ? 'Show UI' : 'Hide UI'}
+                label={hidden ? t('player.nowPlaying.showUi') : t('player.nowPlaying.hideUi')}
                 icon={hidden ? <Eye /> : <EyeOff />}
                 variant="glass"
                 round
@@ -53,6 +55,9 @@ export function UiToggle({ overlay, idle }: { overlay: RefObject<HTMLElement | n
 }
 
 export function DragHandle({ target, onDismiss }: { target: RefObject<HTMLElement | null>; onDismiss: () => void }) {
+    const { t } = useTranslation();
     const handlers = useDragDismiss(target, onDismiss);
-    return <button type="button" className={styles.dragHandle} aria-label="Close now playing" {...handlers} />;
+    return (
+        <button type="button" className={styles.dragHandle} aria-label={t('player.nowPlaying.close')} {...handlers} />
+    );
 }

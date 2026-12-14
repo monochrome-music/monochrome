@@ -1,0 +1,187 @@
+{
+    "format": {
+        "minutes": "{{minutes}} דק׳",
+        "hoursMinutes": "{{hours}} שע׳ {{minutes}} דק׳",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "שם לא ידוע",
+        "artist": "אמן לא ידוע",
+        "album": "אלבום לא ידוע"
+    },
+    "errors": {
+        "contentBlocked": "התוכן הזה לא זמין.",
+        "trackUnavailable": "השיר הזה לא זמין"
+    },
+    "playback": {
+        "unavailable": "״{{title}}״ לא זמין כרגע מאף מקור.",
+        "unavailableUntitled": "השיר הזה לא זמין כרגע מאף מקור.",
+        "turnstile": "בדיקה קצרה לפני הניגון"
+    },
+    "party": {
+        "playbackNotReady": "הניגון עדיין לא מוכן למסיבות האזנה.",
+        "guest": "אורח",
+        "member": "משתתף",
+        "defaultName": "המסיבה של {{owner}}",
+        "defaultNameAnonymous": "מסיבת האזנה",
+        "errors": {
+            "timeout": "הבקשה למסיבת ההאזנה חרגה מהזמן המוקצב.",
+            "notOpen": "החיבור למסיבת ההאזנה לא פתוח.",
+            "connect": "לא ניתן להתחבר לשרת מסיבות ההאזנה.",
+            "closed": "החיבור למסיבת ההאזנה נסגר.",
+            "failed": "הבקשה למסיבת ההאזנה נכשלה.",
+            "unexpected": "תגובה לא צפויה משרת המסיבות."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "החלון הקופץ נחסם! יש לאפשר חלונות קופצים."
+    },
+    "donations": {
+        "reminderDiscord": "התזכורת הוגדרה. שלחנו הודעה פרטית אל {{name}}. אפשר להפסיק בכל עת בלחיצה על הכפתור Unsubscribe שבהודעה.",
+        "reminderEmail": "הוגדרה תזכורת עבור {{name}}. בכל אימייל יש קישור לביטול המינוי.",
+        "error": "משהו השתבש. כדאי לנסות שוב.",
+        "status": {
+            "received": "התרומה התקבלה",
+            "receivedAmount": "התקבלו {{amount}}",
+            "thanks": "תודה על התמיכה ב־Monochrome.",
+            "expired": "תוקף התשלום פג",
+            "expiredDetail": "לא התקבל דבר עד המועד האחרון.",
+            "failed": "התשלום נכשל",
+            "refunded": "התשלום הוחזר",
+            "retry": "כדי לנסות שוב, יש להתחיל תרומה חדשה.",
+            "detected": "זוהה תשלום",
+            "detectedAmount": "זוהו {{amount}}",
+            "confirming": "ממתינים לאישורים מהרשת. אפשר לסגור את הדף ולחזור בכל עת.",
+            "waiting": "ממתינים לתשלום שלך",
+            "waitingDetail": "הדף יתעדכן מעצמו כשהתשלום יופיע ברשת."
+        },
+        "label": {
+            "received": "התקבל",
+            "failed": "נכשל",
+            "refunded": "הוחזר",
+            "expired": "פג תוקף",
+            "confirming": "בתהליך אישור",
+            "waiting": "בהמתנה"
+        },
+        "goal": {
+            "target": "גויסו מתוך יעד של {{goal}}",
+            "targetWithCount_one": "גויסו מתוך יעד של {{goal}} · תרומה אחת",
+            "targetWithCount_two": "גויסו מתוך יעד של {{goal}} · שתי תרומות",
+            "targetWithCount_other": "גויסו מתוך יעד של {{goal}} · {{count}} תרומות"
+        }
+    },
+    "account": {
+        "defaultName": "משתמש",
+        "validation": {
+            "credentials": "יש להזין גם אימייל וגם סיסמה.",
+            "resetEmail": "כדי לאפס את הסיסמה, יש להזין כתובת אימייל.",
+            "passwordLength_one": "הסיסמה צריכה להכיל לפחות תו אחד.",
+            "passwordLength_two": "הסיסמה צריכה להכיל לפחות שני תווים.",
+            "passwordLength_other": "הסיסמה צריכה להכיל לפחות {{count}} תווים.",
+            "passwordMismatch": "הסיסמאות לא תואמות."
+        },
+        "errors": {
+            "verification": "האימות נכשל",
+            "resetEmail": "לא ניתן לשלוח אימייל לאיפוס",
+            "resetPassword": "לא ניתן לאפס את הסיסמה",
+            "server": "שגיאה בשרת ההזדהות: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "מקור",
+        "auto": "אוטומטי",
+        "format": "פורמט",
+        "bitDepth": "עומק סיביות",
+        "sampleRate": "קצב דגימה",
+        "bitrate": "קצב סיביות",
+        "channels": "ערוצים",
+        "lossless": "{{format}} (ללא אובדן)",
+        "lossy": "{{format}} (דחוס)",
+        "bits": "{{value}} ביט",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "מונו",
+        "stereo": "סטריאו",
+        "channelCount_one": "ערוץ אחד",
+        "channelCount_two": "{{count}} ערוצים",
+        "channelCount_other": "{{count}} ערוצים"
+    },
+    "speakers": {
+        "frontLeft": "קדמי שמ׳",
+        "frontRight": "קדמי ימ׳",
+        "center": "מרכזי",
+        "sub": "סאב",
+        "surroundLeft": "היקפי שמ׳",
+        "surroundRight": "היקפי ימ׳",
+        "backLeft": "אחורי שמ׳",
+        "backRight": "אחורי ימ׳"
+    },
+    "releases": {
+        "downloadApk": "הורדת APK",
+        "downloadIpa": "הורדת IPA",
+        "installer": "תוכנת התקנה (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "פיקסלי LCD",
+        "particles": "חלקיקים"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "ההורדה נתקעה בכל המקורות הזמינים. כדאי לנסות שוב מאוחר יותר.",
+            "conversion": "ההמרה נכשלה: {{message}}",
+            "notFound": "השיר לא נמצא אצל הספק",
+            "forbidden": "לא ניתן להוריד את השיר הזה",
+            "rateLimited": "יותר מדי בקשות. כדאי להמתין רגע ולנסות שוב.",
+            "noStream": "אין זרם שמע זמין לשיר הזה",
+            "generic": "ההורדה נכשלה. כדאי לנסות שוב."
+        },
+        "phase": {
+            "resolving": "באיתור",
+            "downloading": "בהורדה",
+            "converting": "בהמרה",
+            "tagging": "הוספת מטא־נתונים"
+        },
+        "progress": {
+            "queued": "בתור",
+            "cancelled": "בוטל",
+            "starting": "בהכנה",
+            "done": "הסתיים",
+            "tracks_one": "{{current}}/{{count}} שירים",
+            "tracks_two": "{{current}}/{{count}} שירים",
+            "tracks_other": "{{current}}/{{count}} שירים",
+            "releases_one": "{{current}}/{{count}} אלבומים",
+            "releases_two": "{{current}}/{{count}} אלבומים",
+            "releases_other": "{{current}}/{{count}} אלבומים"
+        },
+        "failedMore_one": "{{titles}} ועוד אחד",
+        "failedMore_two": "{{titles}} ועוד שניים",
+        "failedMore_other": "{{titles}} ועוד {{count}}"
+    },
+    "import": {
+        "unknownItem": "פריט לא ידוע",
+        "unknownTrack": "שיר לא ידוע",
+        "importingTrack": "מייבאים שיר…",
+        "importingAlbum": "מייבאים אלבום…",
+        "importingArtist": "מייבאים אמן…"
+    },
+    "library": {
+        "folderNotFound": "התיקייה לא נמצאה",
+        "playlistNotFound": "הפלייליסט לא נמצא"
+    },
+    "offline": {
+        "failed": "ההורדה להאזנה אופליין נכשלה"
+    },
+    "lyrics": {
+        "offset": "{{value}} שנ׳"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "השבתת Discord RPC",
+            "enableDiscord": "הפעלת Discord RPC",
+            "quit": "יציאה"
+        }
+    }
+}

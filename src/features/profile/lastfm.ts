@@ -1,5 +1,7 @@
 import { searchAlbums, searchArtists, searchTracks } from '@/engine/api/search';
 import type { LastfmEntry } from '@/engine/scrobble/lastfm-profile';
+import { i18n } from '@/i18n';
+import { formatDate, formatNumber, formatTime } from '@/i18n/format';
 
 export type LastfmKind = 'track' | 'album' | 'artist';
 
@@ -36,10 +38,14 @@ export const findCatalogArtistId = async (entry: LastfmEntry) =>
     (await searchArtists(entry.name, { limit: 1 }))[0]?.id ?? null;
 
 export const scrobbleTime = (entry: LastfmEntry): string => {
-    if (entry.nowPlaying) return 'Scrobbling now';
+    if (entry.nowPlaying) return i18n.t('account.profile.lastfm.nowPlaying');
     if (!entry.playedAt) return '';
     const date = new Date(entry.playedAt);
-    return `${date.toLocaleDateString()} ${date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+    return i18n.t('account.profile.lastfm.playedAt', {
+        date: formatDate(date, {}),
+        time: formatTime(date, { hour: '2-digit', minute: '2-digit' }),
+    });
 };
 
-export const plays = (entry: LastfmEntry): string => `${entry.playcount.toLocaleString()} plays`;
+export const plays = (entry: LastfmEntry): string =>
+    i18n.t('account.profile.lastfm.plays', { count: entry.playcount, formatted: formatNumber(entry.playcount) });

@@ -1,0 +1,77 @@
+{
+    "guest": "Khách",
+    "chat": {
+        "youtube": "Video YouTube",
+        "gif": "GIF",
+        "title": "Trò chuyện",
+        "empty": "Chưa có tin nhắn nào. Hãy chào mọi người!",
+        "placeholder": "Tin nhắn",
+        "send": "Gửi",
+        "typingOne": "{{name}} đang nhập…",
+        "typingTwo": "{{first}} và {{second}} đang nhập…",
+        "typingMany_other": "{{name}} và {{count}} người khác đang nhập…"
+    },
+    "ended": {
+        "title": "Phòng đã kết thúc",
+        "description": "Chủ phòng đã kết thúc phòng nghe chung."
+    },
+    "join": {
+        "title": "Vào phòng",
+        "confirm": "Bạn sắp tham gia một phòng nghe chung. Mọi người trong phòng sẽ thấy hồ sơ của bạn. Bạn đã sẵn sàng nghe cùng nhau chưa?",
+        "action": "Vào phòng",
+        "pickNickname": "Chọn biệt danh",
+        "asGuest": "Vào với tư cách khách",
+        "pickNicknameDescription": "Bạn chưa có hồ sơ. Hãy chọn một biệt danh để mọi người trong phòng biết bạn là ai.",
+        "guestDescription": "Nhập biệt danh để vào phòng!",
+        "nicknamePlaceholder": "Biệt danh của bạn",
+        "joining": "Đang vào phòng",
+        "failed": "Không thể vào phòng. Có thể phòng đã kết thúc."
+    },
+    "members": {
+        "title": "Người nghe",
+        "host": "Chủ phòng",
+        "you": "Bạn"
+    },
+    "nowPlaying": {
+        "nothing": "Không có gì đang phát",
+        "hostHint": "Hãy phát một bài để bắt đầu",
+        "guestHint": "Đang chờ chủ phòng phát nhạc",
+        "playing": "Đang phát",
+        "paused": "Đã tạm dừng"
+    },
+    "hero": {
+        "badge": "Phòng nghe chung",
+        "copyInvite": "Sao chép lời mời",
+        "leave": "Rời phòng",
+        "unknownHost": "Không rõ",
+        "meta_other": "Chủ phòng: {{host}} · {{count}} người đang nghe",
+        "endConfirm": {
+            "title": "Kết thúc phòng?",
+            "description": "Nếu bạn rời đi, phòng sẽ kết thúc với tất cả mọi người. Bạn chắc chứ?",
+            "confirm": "Kết thúc phòng"
+        }
+    },
+    "requests": {
+        "title": "Yêu cầu",
+        "empty": "Chưa có yêu cầu nào. Nhấp chuột phải vào một bài hát và chọn Yêu cầu trong phòng.",
+        "unknownTitle": "Không rõ tên bài",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Thành viên",
+        "queue": "Thêm",
+        "added": "Đã thêm “{{title}}” vào danh sách chờ"
+    },
+    "landing": {
+        "title": "Phòng nghe chung",
+        "lede": "Nghe nhạc cùng bạn bè theo thời gian thực. Chủ phòng chọn nhạc, mọi người cùng thưởng thức.",
+        "unavailableTitle": "Tạm thời không khả dụng",
+        "unavailable": "Không thể kết nối phòng nghe chung tới máy chủ thời gian thực. Hãy thử lại sau giây lát.",
+        "guestHint": "Bạn có thể tạo phòng với tư cách khách. Đăng nhập để dùng tên và ảnh đại diện trong hồ sơ khi trò chuyện.",
+        "signIn": "Đăng nhập",
+        "alreadyIn": "Bạn đang ở trong một phòng nghe chung.",
+        "return": "Quay lại phòng",
+        "namePlaceholder": "Tên phòng",
+        "nameLabel": "Tên phòng",
+        "create": "Tạo phòng nghe chung",
+        "createFailed": "Không thể tạo phòng"
+    }
+}

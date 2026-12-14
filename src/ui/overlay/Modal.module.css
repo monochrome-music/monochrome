@@ -113,7 +113,8 @@
 }
 
 .close {
-    margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
+    margin-block: calc(var(--space-2) * -1) 0;
+    margin-inline: 0 calc(var(--space-2) * -1);
 }
 
 .body {

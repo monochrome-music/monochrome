@@ -1,9 +1,11 @@
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/stores/auth';
 import { Avatar, Button, ButtonLink } from '@/ui';
 import { SettingRow } from '../rows/SettingRow';
 import styles from './Panels.module.css';
 
 export function AccountRow() {
+    const { t } = useTranslation();
     const user = useAuth((state) => state.user);
     const status = useAuth((state) => state.status);
     const syncError = useAuth((state) => state.syncError);
@@ -11,9 +13,9 @@ export function AccountRow() {
 
     if (!user) {
         return (
-            <SettingRow label="Account" description="Sign in to sync your library, playlists and history">
+            <SettingRow label={t('settings.system.account.label')} description={t('settings.system.account.signedOut')}>
                 <ButtonLink href="/account" size="sm" variant="primary">
-                    {status === 'loading' ? 'Loading…' : 'Sign In'}
+                    {status === 'loading' ? t('common.state.loading') : t('settings.system.account.signIn')}
                 </ButtonLink>
             </SettingRow>
         );
@@ -28,15 +30,19 @@ export function AccountRow() {
                 </span>
             }
             description={
-                syncError ? <span className={styles.error}>Sync error: {syncError}</span> : (user.email ?? 'Signed in')
+                syncError ? (
+                    <span className={styles.error}>{t('settings.system.account.syncError', { error: syncError })}</span>
+                ) : (
+                    (user.email ?? t('settings.system.account.signedIn'))
+                )
             }
         >
             <div className={styles.row}>
                 <ButtonLink href="/account" size="sm">
-                    Manage
+                    {t('settings.system.account.manage')}
                 </ButtonLink>
                 <Button variant="ghost" size="sm" onClick={() => void signOut()}>
-                    Sign Out
+                    {t('settings.system.account.signOut')}
                 </Button>
             </div>
         </SettingRow>

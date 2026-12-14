@@ -8,7 +8,8 @@
 
 .fill {
     position: absolute;
-    inset: 0 auto 0 0;
+    inset-block: 0;
+    inset-inline: 0 auto;
     border-radius: inherit;
     background: var(--color-fg);
     transition: width var(--duration-normal) var(--ease-out);
@@ -32,6 +33,10 @@
     animation: indeterminate var(--duration-shimmer) var(--ease-in-out) infinite;
 }
 
+[dir='rtl'] .indeterminate .fill {
+    animation-name: indeterminate-rtl;
+}
+
 @keyframes indeterminate {
     from {
         translate: -100% 0;
@@ -39,5 +44,15 @@
 
     to {
         translate: 250% 0;
+    }
+}
+
+@keyframes indeterminate-rtl {
+    from {
+        translate: 100% 0;
+    }
+
+    to {
+        translate: -250% 0;
     }
 }

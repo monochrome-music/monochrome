@@ -1,7 +1,9 @@
 import { useId, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { collageImages } from '@/engine/storage/playlists';
 import type { Track } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { isAbortError } from '@/lib/async';
 import { useAuth } from '@/stores/auth';
 import { useLibrary } from '@/stores/library';
@@ -29,12 +31,12 @@ const createPlaylist = async (
     runImport: () => Promise<ImportOutcome | null>
 ) => {
     const imported = await runImport();
-    if (imported && !imported.tracks.length) throw new Error('No valid tracks found in the file');
+    if (imported && !imported.tracks.length) throw new Error(i18n.t('shared.playlistForm.noValidTracks'));
     const created = await useLibrary.getState().createPlaylist(values.name, [...tracks, ...(imported?.tracks ?? [])], {
         description: values.description,
         cover: values.cover || null,
     });
-    toast.success(`Created ${created.name}`);
+    toast.success(i18n.t('shared.playlistForm.created', { name: created.name }));
     if (imported) reportImport(created.name, imported);
     return created;
 };
@@ -58,6 +60,7 @@ function IdentityFields({
     description,
     onDescriptionChange,
 }: IdentityFieldsProps) {
+    const { t } = useTranslation();
     return (
         <div className={styles.identity}>
             <Cover
@@ -68,21 +71,21 @@ function IdentityFields({
             <div className={styles.fields}>
                 <Input
                     id={ids.name}
-                    aria-label="Name"
+                    aria-label={t('shared.form.name')}
                     className={styles.name}
                     value={name}
                     onChange={(event) => onNameChange(event.target.value)}
-                    placeholder="Playlist name"
+                    placeholder={t('shared.playlistForm.namePlaceholder')}
                     data-autofocus
                     required
                 />
                 <Textarea
                     id={ids.description}
-                    aria-label="Description"
+                    aria-label={t('shared.playlistForm.description')}
                     className={styles.description}
                     value={description}
                     onChange={(event) => onDescriptionChange(event.target.value)}
-                    placeholder="Add an optional description"
+                    placeholder={t('shared.playlistForm.descriptionPlaceholder')}
                     rows={3}
                 />
             </div>
@@ -92,12 +95,13 @@ function IdentityFields({
 
 function PublicToggle({ checked, onChange }: { checked: boolean; onChange: (checked: boolean) => void }) {
     const signedIn = useAuth((state) => state.user !== null);
+    const { t } = useTranslation();
     return (
         <label className={styles.toggle}>
             <span className={styles.toggleText}>
-                <span>Public playlist</span>
+                <span>{t('shared.playlistForm.public')}</span>
                 <span className={styles.toggleHint}>
-                    {signedIn ? 'Anyone with the link can listen' : 'Sign in to make playlists public and share them'}
+                    {signedIn ? t('shared.playlistForm.publicHint') : t('shared.playlistForm.publicSignIn')}
                 </span>
             </span>
             <Switch checked={checked && signedIn} disabled={!signedIn} onCheckedChange={onChange} />
@@ -107,7 +111,7 @@ function PublicToggle({ checked, onChange }: { checked: boolean; onChange: (chec
 
 const trackCountLabel = (form: PlaylistForm) => {
     if (form.mode !== 'create' || !form.tracks.length) return undefined;
-    return `${form.tracks.length} ${form.tracks.length === 1 ? 'track' : 'tracks'} will be added`;
+    return i18n.t('shared.playlistForm.tracksAdded', { count: form.tracks.length });
 };
 
 function PlaylistFormBody({ form }: { form: PlaylistForm }) {
@@ -123,6 +127,7 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
     const playlistImport = usePlaylistImport();
     const tracks = form.mode === 'edit' ? form.playlist.tracks : form.tracks;
     const ids = { name: useId(), description: useId(), cover: useId(), formId: useId() };
+    const { t } = useTranslation();
 
     const submit = async (event: FormEvent) => {
         event.preventDefault();
@@ -139,7 +144,7 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
                 await useLibrary
                     .getState()
                     .updatePlaylist(form.playlist.id, { ...values, cover: values.cover || null });
-                toast.success('Playlist updated');
+                toast.success(t('shared.playlistForm.updated'));
             } else {
                 const created = await createPlaylist(form.tracks, values, playlistImport.run);
                 navigate(userPlaylistPath(created.id));
@@ -147,7 +152,9 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
             closePlaylistForm();
         } catch (error) {
             if (isAbortError(error)) return;
-            toast.error('Could not save playlist', { description: error instanceof Error ? error.message : undefined });
+            toast.error(t('shared.playlistForm.saveFailed'), {
+                description: error instanceof Error ? error.message : undefined,
+            });
             setSaving(false);
         }
     };
@@ -156,12 +163,12 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
         <Modal
             open
             onClose={closePlaylistForm}
-            title={form.mode === 'edit' ? 'Edit playlist' : 'Create playlist'}
+            title={form.mode === 'edit' ? t('shared.playlistForm.editTitle') : t('shared.playlistForm.createTitle')}
             description={trackCountLabel(form)}
             footer={
                 <>
                     <Button variant="ghost" onClick={closePlaylistForm}>
-                        Cancel
+                        {t('common.actions.cancel')}
                     </Button>
                     <Button
                         variant="primary"
@@ -170,7 +177,7 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
                         loading={saving}
                         disabled={!name.trim() || uploading}
                     >
-                        {form.mode === 'edit' ? 'Save' : 'Create'}
+                        {form.mode === 'edit' ? t('common.actions.save') : t('common.actions.create')}
                     </Button>
                 </>
             }

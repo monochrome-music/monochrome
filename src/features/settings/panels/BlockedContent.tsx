@@ -1,5 +1,6 @@
 import { X } from 'lucide-react';
 import { useState, useSyncExternalStore } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
     clearAllBlocked,
     getBlockedAlbums,
@@ -11,6 +12,8 @@ import {
     unblockArtist,
     unblockTrack,
 } from '@/engine/storage/content-blocking';
+import { i18n } from '@/i18n';
+import { formatDate } from '@/i18n/format';
 import { Button, confirm, IconButton, Modal } from '@/ui';
 import { SettingRow } from '../rows/SettingRow';
 import styles from './Panels.module.css';
@@ -22,16 +25,14 @@ interface Entry {
     unblock: (() => void) | null;
 }
 
-const formatDate = (time: number) => new Date(time).toLocaleDateString();
-
 const snapshot = () => JSON.stringify([getBlockedArtists(), getBlockedAlbums(), getBlockedTracks()]);
 
 function useBlocklist() {
     useSyncExternalStore(subscribeBlocklist, snapshot);
     const artists: Entry[] = getBlockedArtists().map((artist) => ({
         id: artist.id,
-        title: artist.name ?? `Artist ${artist.id}`,
-        meta: artist.hardcoded ? 'Always hidden' : formatDate(artist.blockedAt),
+        title: artist.name ?? i18n.t('settings.system.blockedContent.unknownArtist', { id: artist.id }),
+        meta: artist.hardcoded ? i18n.t('settings.system.blockedContent.alwaysHidden') : formatDate(artist.blockedAt),
         unblock: artist.hardcoded ? null : () => unblockArtist(artist.id),
     }));
     const albums: Entry[] = getBlockedAlbums().map((album) => ({
@@ -50,22 +51,25 @@ function useBlocklist() {
 }
 
 function BlockedList({ title, entries }: { title: string; entries: Entry[] }) {
+    const { t } = useTranslation();
     if (!entries.length) return null;
     return (
         <section className={styles.blockedSection}>
-            <h4 className={styles.sectionTitle}>
-                {title} ({entries.length})
-            </h4>
+            <h4 className={styles.sectionTitle}>{title}</h4>
             <ul className={styles.list}>
                 {entries.map((entry) => (
                     <li key={entry.id} className={styles.listItem}>
                         <span className={styles.grow}>
                             {entry.title}
-                            {entry.meta && <span className={styles.itemMeta}> · {entry.meta}</span>}
+                            {entry.meta && (
+                                <span className={styles.itemMeta}>
+                                    {t('settings.format.metaSuffix', { meta: entry.meta })}
+                                </span>
+                            )}
                         </span>
                         {entry.unblock && (
                             <IconButton
-                                label={`Unblock ${entry.title}`}
+                                label={t('settings.system.blockedContent.unblock', { name: entry.title })}
                                 icon={<X />}
                                 size="sm"
                                 onClick={entry.unblock}
@@ -79,14 +83,15 @@ function BlockedList({ title, entries }: { title: string; entries: Entry[] }) {
 }
 
 export function BlockedContentRow() {
+    const { t } = useTranslation();
     const [open, setOpen] = useState(false);
     const { artists, albums, tracks, total } = useBlocklist();
 
     const clearAll = async () => {
         const ok = await confirm({
-            title: 'Unblock everything?',
-            description: 'All blocked artists, albums and tracks will show up again.',
-            confirmLabel: 'Unblock All',
+            title: t('settings.system.blockedContent.clearConfirm.title'),
+            description: t('settings.system.blockedContent.clearConfirm.description'),
+            confirmLabel: t('settings.system.blockedContent.clearConfirm.confirm'),
             danger: true,
         });
         if (ok) clearAllBlocked();
@@ -94,26 +99,35 @@ export function BlockedContentRow() {
 
     return (
         <SettingRow
-            label="Blocked Content"
-            description={`Artists, albums and tracks hidden from recommendations (${total})`}
+            label={t('settings.system.blockedContent.label')}
+            description={t('settings.system.blockedContent.summary', { count: total })}
         >
             <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
-                Manage
+                {t('settings.system.blockedContent.manage')}
             </Button>
             <Modal
                 open={open}
                 onClose={() => setOpen(false)}
-                title="Blocked Content"
+                title={t('settings.system.blockedContent.label')}
                 size="md"
                 footer={
                     <Button variant="danger" disabled={!total} onClick={() => void clearAll()}>
-                        Clear All
+                        {t('settings.system.blockedContent.clearAll')}
                     </Button>
                 }
             >
-                <BlockedList title="Artists" entries={artists} />
-                <BlockedList title="Albums" entries={albums} />
-                <BlockedList title="Tracks" entries={tracks} />
+                <BlockedList
+                    title={t('settings.system.blockedContent.artists', { count: artists.length })}
+                    entries={artists}
+                />
+                <BlockedList
+                    title={t('settings.system.blockedContent.albums', { count: albums.length })}
+                    entries={albums}
+                />
+                <BlockedList
+                    title={t('settings.system.blockedContent.tracks', { count: tracks.length })}
+                    entries={tracks}
+                />
             </Modal>
         </SettingRow>
     );

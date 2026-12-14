@@ -1,4 +1,5 @@
 import { ListPlus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { Track } from '@/engine/types';
 import { openAddToPlaylist, QualityBadge } from '@/features/shared';
 import { usePlayer } from '@/stores/player';
@@ -10,9 +11,10 @@ export function PlayingQualityBadge({ track }: { track: Track }) {
 }
 
 export function AddToPlaylistButton({ track, size }: { track: Track; size?: 'sm' }) {
+    const { t } = useTranslation();
     return (
         <IconButton
-            label="Add to playlist"
+            label={t('common.actions.addToPlaylist')}
             icon={<ListPlus />}
             size={size}
             round

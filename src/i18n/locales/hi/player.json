@@ -1,0 +1,136 @@
+{
+    "bar": {
+        "label": "प्लेयर"
+    },
+    "nowPlaying": {
+        "label": "अभी चल रहा है",
+        "close": "“अभी चल रहा है” बंद करें",
+        "upNext": "आगे चलेगा",
+        "showLyrics": "बोल दिखाएँ",
+        "hideLyrics": "बोल छिपाएँ",
+        "showUi": "UI दिखाएँ",
+        "hideUi": "UI छिपाएँ",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "“अभी चल रहा है” बंद करें",
+        "hideUi": "इंटरफ़ेस दिखाएँ/छिपाएँ",
+        "pauseResume": "चलाएँ या रोकें",
+        "next": "अगला ट्रैक",
+        "previous": "पिछला ट्रैक",
+        "toggleLyrics": "बोल दिखाएँ/छिपाएँ",
+        "openNowPlaying": "“अभी चल रहा है” खोलें"
+    },
+    "partyButton": {
+        "defaultName": "लिसनिंग पार्टी",
+        "summary_one": "{{name}} ({{count}} श्रोता)",
+        "summary_other": "{{name}} ({{count}} श्रोता)",
+        "open": "लिसनिंग पार्टी खोलें: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "कतार छिपाएँ",
+        "hideLyrics": "बोल छिपाएँ",
+        "noLyrics": "बोल उपलब्ध नहीं"
+    },
+    "download": {
+        "file": "फ़ाइल डाउनलोड करें"
+    },
+    "radio": {
+        "loading": "आपके लिए और गाने ढूँढ रहे हैं…"
+    },
+    "seek": "प्लेबैक की स्थिति",
+    "sleep": {
+        "title": "स्लीप टाइमर",
+        "titleActive": "स्लीप टाइमर (चालू)",
+        "endOfTrack": "ट्रैक खत्म होने पर",
+        "extend": "+{{duration}}",
+        "off": "बंद करें",
+        "customMinutes": "कस्टम मिनट",
+        "customPlaceholder": "मिनट",
+        "start": "शुरू करें",
+        "stopAfterTrack": "इस ट्रैक के बाद प्लेबैक रुक जाएगा",
+        "set_one": "स्लीप टाइमर {{count}} मिनट के लिए सेट किया गया",
+        "set_other": "स्लीप टाइमर {{count}} मिनट के लिए सेट किया गया",
+        "turnedOff": "स्लीप टाइमर बंद कर दिया गया"
+    },
+    "transport": {
+        "enableShuffle": "शफ़ल चालू करें",
+        "disableShuffle": "शफ़ल बंद करें",
+        "repeatOff": "रिपीट बंद",
+        "repeatAll": "सभी रिपीट",
+        "repeatOne": "एक रिपीट"
+    },
+    "volume": {
+        "label": "वॉल्यूम",
+        "mute": "म्यूट करें",
+        "unmute": "अनम्यूट करें"
+    },
+    "notices": {
+        "report": "यह समस्या रिपोर्ट करें"
+    },
+    "queue": {
+        "clearConfirm": "कतार साफ़ करें?",
+        "clearConfirmLabel": "साफ़ करें",
+        "startRadio": "अनंत रेडियो शुरू करें",
+        "stopRadio": "अनंत रेडियो बंद करें",
+        "titleWithCount": "कतार · {{total}}",
+        "download": "कतार डाउनलोड करें",
+        "likeAll": "सभी पसंद करें",
+        "addToPlaylist": "कतार को प्लेलिस्ट में जोड़ें",
+        "clear": "कतार साफ़ करें",
+        "empty": "कतार खाली है।",
+        "blocked": "ब्लॉक है: {{reason}}",
+        "reorder": "{{title}} का क्रम बदलें। Alt और ऐरो कुंजियों से इसे खिसकाएँ",
+        "remove": "{{title}} को कतार से हटाएँ"
+    },
+    "lyrics": {
+        "options": "बोल के विकल्प",
+        "syncOffset": "सिंक ऑफ़सेट: {{offset}}",
+        "earlier": "{{step}} पहले",
+        "later": "{{step}} बाद में",
+        "resetOffset": "ऑफ़सेट रीसेट करें",
+        "romajiMode": "जापानी को रोमाजी में बदलें",
+        "downloadLrc": "LRC डाउनलोड करें",
+        "downloadTtml": "TTML डाउनलोड करें",
+        "downloadText": "टेक्स्ट डाउनलोड करें",
+        "romanization": "रोमनाइज़ेशन",
+        "translate": "अंग्रेज़ी में अनुवाद करें",
+        "nothingPlaying": "कुछ नहीं चल रहा",
+        "nothingPlayingHint": "बोल देखने के लिए कोई ट्रैक चलाएँ।"
+    },
+    "visualizer": {
+        "label": "विज़ुअलाइज़र",
+        "show": "विज़ुअलाइज़र दिखाएँ",
+        "preset": "प्रीसेट",
+        "autoCycle": "प्रीसेट अपने-आप बदलें",
+        "autoCycleOn": "प्रीसेट ऑटो-साइकल चालू",
+        "autoCycleOff": "प्रीसेट ऑटो-साइकल बंद",
+        "warning": {
+            "title": "फ़ोटोसेंसिटिविटी चेतावनी",
+            "description": "विज़ुअलाइज़र में चमकती रोशनियाँ और तेज़ी से बदलते पैटर्न हैं, जो फ़ोटोसेंसिटिव मिर्गी वाले लोगों में दौरे का कारण बन सकते हैं। कृपया सावधानी से देखें।",
+            "confirm": "आगे बढ़ें और दोबारा न दिखाएँ"
+        },
+        "presets": {
+            "lcd": "LCD पिक्सेल",
+            "particles": "पार्टिकल्स",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "पिछला प्रीसेट",
+        "nextPreset": "अगला प्रीसेट"
+    },
+    "connect": {
+        "playingOn": "{{device}} पर चल रहा है",
+        "playingTrackOn": "{{track}} · {{device}} पर चल रहा है",
+        "connect": "डिवाइस से कनेक्ट करें",
+        "moved": "प्लेबैक {{device}} पर चला गया",
+        "movedElsewhere": "प्लेबैक दूसरे डिवाइस पर चला गया",
+        "devices": "डिवाइस",
+        "hint": "हर डिवाइस पर अलग गाने चलाने के लिए सेटिंग → प्लेबैक में इसे बंद करें।",
+        "thisDevice": "{{name}} (यह डिवाइस)",
+        "playing": "चल रहा है",
+        "remoteProgress": "रिमोट प्रोग्रेस",
+        "playHere": "यहाँ चलाएँ"
+    }
+}

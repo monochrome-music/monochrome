@@ -6,6 +6,7 @@ import { awaitAuthorization } from '@/engine/scrobble/auth';
 import { AUDIOSCROBBLERS, lastfm, listenbrainz, maloja } from '@/engine/scrobble/services';
 import { SESSIONS } from '@/engine/scrobble/settings';
 import type { ScrobbleServiceId } from '@/engine/scrobble/types';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 
 type ConnectPhase = 'idle' | 'opening' | 'waiting';
@@ -83,7 +84,7 @@ export const useScrobble = create<ScrobbleState>()((set, get) => {
 
         connect: async (id, popup) => {
             if (!popup) {
-                patch(id, { error: 'Popup blocked! Please allow popups.' });
+                patch(id, { error: i18n.t('engine.scrobble.popupBlocked') });
                 return;
             }
             get().cancelConnect(id);

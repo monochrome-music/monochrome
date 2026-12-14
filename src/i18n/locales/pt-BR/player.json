@@ -1,0 +1,138 @@
+{
+    "bar": {
+        "label": "Player"
+    },
+    "nowPlaying": {
+        "label": "Tocando agora",
+        "close": "Fechar Tocando agora",
+        "upNext": "A seguir",
+        "showLyrics": "Mostrar letra",
+        "hideLyrics": "Ocultar letra",
+        "showUi": "Mostrar interface",
+        "hideUi": "Ocultar interface",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Fechar Tocando agora",
+        "hideUi": "Mostrar/ocultar interface",
+        "pauseResume": "Tocar ou pausar",
+        "next": "Próxima música",
+        "previous": "Música anterior",
+        "toggleLyrics": "Mostrar/ocultar letra",
+        "openNowPlaying": "Abrir Tocando agora"
+    },
+    "partyButton": {
+        "defaultName": "Sessão em grupo",
+        "summary_one": "{{name}} ({{count}} ouvinte)",
+        "summary_other": "{{name}} ({{count}} ouvintes)",
+        "summary_many": "{{name}} ({{count}} ouvintes)",
+        "open": "Abrir sessão em grupo: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Ocultar fila",
+        "hideLyrics": "Ocultar letra",
+        "noLyrics": "Sem letra"
+    },
+    "download": {
+        "file": "Baixar arquivo"
+    },
+    "radio": {
+        "loading": "Buscando mais músicas para você…"
+    },
+    "seek": "Posição",
+    "sleep": {
+        "title": "Timer de sono",
+        "titleActive": "Timer de sono (ativado)",
+        "endOfTrack": "Fim da faixa",
+        "extend": "+{{duration}}",
+        "off": "Desativar",
+        "customMinutes": "Minutos personalizados",
+        "customPlaceholder": "Minutos",
+        "start": "Iniciar",
+        "stopAfterTrack": "A reprodução vai parar depois desta música",
+        "set_one": "Timer de sono definido para {{count}} minuto",
+        "set_other": "Timer de sono definido para {{count}} minutos",
+        "set_many": "Timer de sono definido para {{count}} minutos",
+        "turnedOff": "Timer de sono desativado"
+    },
+    "transport": {
+        "enableShuffle": "Ativar modo aleatório",
+        "disableShuffle": "Desativar modo aleatório",
+        "repeatOff": "Repetição desativada",
+        "repeatAll": "Repetir tudo",
+        "repeatOne": "Repetir uma"
+    },
+    "volume": {
+        "label": "Volume",
+        "mute": "Silenciar",
+        "unmute": "Ativar som"
+    },
+    "notices": {
+        "report": "Relatar este problema"
+    },
+    "queue": {
+        "clearConfirm": "Limpar a fila?",
+        "clearConfirmLabel": "Limpar",
+        "startRadio": "Iniciar rádio infinita",
+        "stopRadio": "Parar rádio infinita",
+        "titleWithCount": "Fila · {{total}}",
+        "download": "Baixar fila",
+        "likeAll": "Curtir tudo",
+        "addToPlaylist": "Adicionar fila à playlist",
+        "clear": "Limpar fila",
+        "empty": "A fila está vazia.",
+        "blocked": "Bloqueado: {{reason}}",
+        "reorder": "Reordenar {{title}}. Use Alt e as setas para mover",
+        "remove": "Remover {{title}} da fila"
+    },
+    "lyrics": {
+        "options": "Opções da letra",
+        "syncOffset": "Ajuste de sincronia: {{offset}}",
+        "earlier": "Adiantar {{step}}",
+        "later": "Atrasar {{step}}",
+        "resetOffset": "Redefinir ajuste",
+        "romajiMode": "Substituir japonês por romaji",
+        "downloadLrc": "Baixar LRC",
+        "downloadTtml": "Baixar TTML",
+        "downloadText": "Baixar texto",
+        "romanization": "Romanização",
+        "translate": "Traduzir para inglês",
+        "nothingPlaying": "Nada tocando",
+        "nothingPlayingHint": "Comece a ouvir uma música para ver a letra."
+    },
+    "visualizer": {
+        "label": "Visualizador",
+        "show": "Mostrar visualizador",
+        "preset": "Predefinição",
+        "autoCycle": "Alternar predefinições automaticamente",
+        "autoCycleOn": "Alternância automática ativada",
+        "autoCycleOff": "Alternância automática desativada",
+        "warning": {
+            "title": "Aviso de fotossensibilidade",
+            "description": "O visualizador contém luzes piscantes e padrões em movimento rápido que podem provocar convulsões em pessoas com epilepsia fotossensível. Recomenda-se cautela.",
+            "confirm": "Continuar e não mostrar de novo"
+        },
+        "presets": {
+            "lcd": "Pixels LCD",
+            "particles": "Partículas",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Predefinição anterior",
+        "nextPreset": "Próxima predefinição"
+    },
+    "connect": {
+        "playingOn": "Tocando em {{device}}",
+        "playingTrackOn": "{{track}} · Tocando em {{device}}",
+        "connect": "Conectar a um dispositivo",
+        "moved": "Reprodução transferida para {{device}}",
+        "movedElsewhere": "Reprodução transferida para outro dispositivo",
+        "devices": "Dispositivos",
+        "hint": "Desative em Configurações → Reprodução para tocar músicas diferentes em cada dispositivo.",
+        "thisDevice": "{{name}} (este dispositivo)",
+        "playing": "Tocando",
+        "remoteProgress": "Progresso remoto",
+        "playHere": "Tocar aqui"
+    }
+}

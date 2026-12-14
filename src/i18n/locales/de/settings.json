@@ -1,0 +1,958 @@
+{
+    "tabs": {
+        "appearance": "Darstellung",
+        "interface": "Oberfläche",
+        "audio": "Audio",
+        "scrobbling": "Scrobbling",
+        "downloads": "Downloads",
+        "system": "System"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "Design",
+            "typography": "Typografie",
+            "effects": "Effekte",
+            "fullscreenPlayer": "Vollbild-Player",
+            "visualizer": "Visualizer"
+        },
+        "theme": {
+            "label": "Design",
+            "keywords": "design farbe dunkel hell palette eigenes theme farbschema dark mode",
+            "options": {
+                "system": "System",
+                "monochrome": "Schwarz",
+                "white": "Weiß",
+                "dark": "Dunkel",
+                "ocean": "Ozean",
+                "purple": "Lila",
+                "forest": "Wald",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "Eigenes"
+            },
+            "custom": {
+                "background": "Hintergrund",
+                "text": "Text",
+                "accent": "Akzent",
+                "surface": "Fläche",
+                "border": "Rahmen"
+            }
+        },
+        "font": {
+            "label": "Schriftart",
+            "description": "Wähle aus Presets, Google Fonts, URLs oder lade deine eigene hoch",
+            "keywords": "schrift schriftart font typografie google hochladen",
+            "sourceLabel": "Schriftquelle",
+            "google": {
+                "label": "Google Font",
+                "description": "Name der Schrift oder ein fonts.google.com-Link"
+            },
+            "preset": {
+                "label": "Preset",
+                "description": "Integrierte Schriftarten",
+                "ariaLabel": "Schrift-Preset"
+            },
+            "uploaded": {
+                "failed": "Schrift konnte nicht hochgeladen werden",
+                "deleteConfirm": "{{name}} löschen?",
+                "label": "Hochgeladene Schriften",
+                "description": "WOFF-, WOFF2-, TTF- oder OTF-Dateien, die auf diesem Gerät gespeichert sind",
+                "upload": "Hochladen",
+                "delete": "{{name}} löschen"
+            },
+            "url": {
+                "label": "Schrift-URL",
+                "description": "Link zu einer .woff-, .woff2-, .ttf- oder .otf-Datei",
+                "nameLabel": "Name der Schrift",
+                "namePlaceholder": "Name (optional)"
+            },
+            "sources": {
+                "preset": "Preset",
+                "google": "Google Fonts",
+                "url": "URL",
+                "upload": "Hochladen"
+            },
+            "presets": {
+                "interDefault": "Inter (Standard)",
+                "systemUi": "System-UI",
+                "monospace": "Monospace"
+            }
+        },
+        "fontSize": {
+            "label": "Schriftgröße",
+            "description": "Basis-Schriftgröße (50–200 %)"
+        },
+        "dynamicColor": {
+            "label": "Dynamische Farben",
+            "description": "Akzentfarbe an das aktuelle Albumcover anpassen"
+        },
+        "albumBackground": {
+            "label": "Albumcover als Hintergrund",
+            "description": "Ein unscharfes Albumcover als Hintergrund der Albumseite verwenden"
+        },
+        "waveformSeekbar": {
+            "label": "Wellenform-Fortschrittsleiste",
+            "description": "Wellenform des Titels in der Fortschrittsleiste anzeigen (experimentell)"
+        },
+        "disableBlur": {
+            "label": "Unschärfe-Effekte deaktivieren",
+            "description": "Unschärfe-Effekte in der gesamten App ausschalten"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "Aktion bei Klick auf Cover",
+            "description": "Was passiert, wenn du im Vollbild auf das Cover klickst",
+            "options": {
+                "exit": "Vollbild beenden",
+                "hideUi": "Oberfläche ausblenden",
+                "pauseResume": "Pausieren/Fortsetzen",
+                "next": "Nächster Titel",
+                "previous": "Vorheriger Titel",
+                "nothing": "Nichts tun"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "Eckiges Albumcover",
+            "description": "Ecken des Albumcovers im Vollbild nicht abrunden"
+        },
+        "cdAlbumCover": {
+            "label": "CD-Albumcover",
+            "description": "Albumcover im Vollbild wie eine CD drehen lassen"
+        },
+        "visualizer": {
+            "label": "Vollbild-Visualizer",
+            "description": "Visualizer im Vollbild anzeigen"
+        },
+        "visualizerPreset": {
+            "label": "Visualizer-Stil",
+            "description": "Stil der Visualisierung",
+            "options": {
+                "lcd": "LCD-Pixel",
+                "particles": "Partikel"
+            }
+        },
+        "visualizerMode": {
+            "label": "Visualizer-Modus",
+            "description": "Wie der Visualizer im Vollbild dargestellt wird",
+            "options": {
+                "solid": "Einfarbiger Hintergrund",
+                "blended": "Über dem Cover eingeblendet"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "Smarte Intensität",
+            "description": "Intensität an die Energie des Songs anpassen"
+        },
+        "visualizerSensitivity": {
+            "label": "Visualizer-Empfindlichkeit",
+            "description": "Intensität der Visualizer-Effekte."
+        },
+        "visualizerDimAmount": {
+            "label": "Visualizer-Helligkeit",
+            "description": "Verringere den Wert, wenn der Visualizer zu hell ist"
+        },
+        "butterchurnCycle": {
+            "label": "Presets durchwechseln",
+            "description": "Presets automatisch wechseln"
+        },
+        "butterchurnPreset": {
+            "label": "Butterchurn-Preset",
+            "description": "Ein bestimmtes Preset wählen",
+            "loading": "Wird geladen…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "Wechselintervall",
+            "description": "Sekunden zwischen Preset-Wechseln"
+        },
+        "butterchurnRandomize": {
+            "label": "Zufällige Presets",
+            "description": "Nächstes Preset zufällig auswählen"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "Sprache",
+            "homePage": "Startseite",
+            "cardsTracks": "Kacheln & Titel",
+            "nowPlaying": "Aktuelle Wiedergabe",
+            "navigation": "Navigation",
+            "sidebar": "Seitenleiste",
+            "notifications": "Benachrichtigungen"
+        },
+        "homeRecommendedSongs": {
+            "label": "Empfohlene Songs anzeigen",
+            "description": "Empfohlene Songs auf der Startseite anzeigen"
+        },
+        "homeRecommendedAlbums": {
+            "label": "Empfohlene Alben anzeigen",
+            "description": "Empfohlene Alben auf der Startseite anzeigen"
+        },
+        "homeRecommendedArtists": {
+            "label": "Empfohlene Künstler anzeigen",
+            "description": "Empfohlene Künstler auf der Startseite anzeigen"
+        },
+        "homeJumpBackIn": {
+            "label": "„Weiterhören“ anzeigen",
+            "description": "Zuletzt gehörte Alben, Playlists und Mixes anzeigen"
+        },
+        "homeEditorsPicks": {
+            "label": "Redaktionstipps anzeigen",
+            "description": "Ausgewählte Albumtipps anzeigen"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "Redaktionstipps mischen",
+            "description": "Reihenfolge bei jedem Laden zufällig festlegen"
+        },
+        "editorsPicksSource": {
+            "label": "Quelle der Redaktionstipps",
+            "description": "Welche Liste mit Redaktionstipps angezeigt wird",
+            "current": "Aktuell"
+        },
+        "compactArtistCards": {
+            "label": "Kompakte Künstlerkacheln",
+            "description": "Künstlerkacheln in einem kompakten horizontalen Layout anzeigen"
+        },
+        "compactAlbumCards": {
+            "label": "Kompakte Albumkacheln",
+            "description": "Albumkacheln in einem kompakten horizontalen Layout anzeigen"
+        },
+        "showQualityBadges": {
+            "label": "Qualitäts-Badges anzeigen",
+            "description": "Wiedergabeformat anzeigen (z. B. FLAC 16/44.1)"
+        },
+        "useAlbumReleaseYear": {
+            "label": "Erscheinungsjahr des Albums",
+            "description": "Ursprüngliches Albumjahr statt des Titeldatums anzeigen"
+        },
+        "likeAlbumTracks": {
+            "label": "Albumtitel favorisieren",
+            "description": "Alle Songs zu deinen Lieblingssongs hinzufügen, wenn du ein Album favorisierst"
+        },
+        "nowPlayingMode": {
+            "label": "Aktion bei Klick auf Albumcover",
+            "description": "Was sich öffnet, wenn du im Player auf das Albumcover klickst",
+            "options": {
+                "album": "Zum Album",
+                "cover": "Vollbildmodus",
+                "lyrics": "Songtext-Bereich"
+            }
+        },
+        "romaji": {
+            "label": "Romaji-Songtexte",
+            "description": "Japanische Songtexte in lateinischer Schrift anzeigen"
+        },
+        "closeModalsOnNavigation": {
+            "label": "Bereiche beim Navigieren schließen",
+            "description": "Dialoge, Songtext und Warteschlange beim Seitenwechsel schließen"
+        },
+        "interceptBackToCloseModals": {
+            "label": "Zurück schließt zuerst Bereiche",
+            "description": "„Zurück“ schließt offene Bereiche, bevor die Seite gewechselt wird"
+        },
+        "sidebarItems": {
+            "label": "Elemente der Seitenleiste",
+            "description": "Wähle, welche Links in der Seitenleiste erscheinen, und ziehe sie, um sie neu anzuordnen",
+            "keywords": "startseite bibliothek verlauf unveröffentlicht spenden einstellungen info discord partys github reihenfolge seitenleiste sidebar",
+            "items": {
+                "recent": "Verlauf",
+                "unreleased": "Unveröffentlicht",
+                "donate": "Spenden",
+                "about": "Info",
+                "parties": "Partys"
+            },
+            "show": "{{label}} in der Seitenleiste anzeigen",
+            "move": "{{label}} verschieben (Alt + Pfeiltasten)"
+        },
+        "donationPrompts": {
+            "label": "Spendenerinnerungen",
+            "description": "Gelegentlich dazu einladen, Monochrome zu unterstützen"
+        },
+        "language": {
+            "keywords": "sprache gebietsschema übersetzung language deutsch"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "Wiedergabe",
+            "volume": "Lautstärke",
+            "spatialAudio": "Raumklang",
+            "equalizer": "Equalizer"
+        },
+        "deviceSync": {
+            "label": "Geräteübergreifend synchronisieren",
+            "description": "Wiedergabe zwischen deinen angemeldeten Geräten spiegeln und wechseln, wo die Musik läuft. Deaktiviere die Option, um auf jedem Gerät andere Songs abzuspielen.",
+            "keywords": "verbinden geräte fernbedienung übertragen connect sync"
+        },
+        "deviceName": {
+            "label": "Gerätename",
+            "description": "So wird dieses Gerät auf deinen anderen Geräten angezeigt",
+            "keywords": "verbinden geräte connect name"
+        },
+        "streamingQuality": {
+            "label": "Streamingqualität",
+            "description": "Standardqualität für Streams",
+            "keywords": "verlustfrei hoch niedrig qualität lossless bitrate"
+        },
+        "crossfade": {
+            "label": "Überblendung",
+            "description": "Ende und Anfang von Titeln überlappen lassen"
+        },
+        "crossfadeDuration": {
+            "label": "Dauer der Überblendung",
+            "description": "Wie lange sich Titel überlappen"
+        },
+        "silenceRemoval": {
+            "label": "Stille entfernen",
+            "description": "Stille am Anfang und Ende überspringen"
+        },
+        "playbackSpeed": {
+            "label": "Wiedergabegeschwindigkeit",
+            "description": "Wiedergaberate (0,01x–100x)",
+            "valueLabel": "Wert der Wiedergabegeschwindigkeit",
+            "reset": "Wiedergabegeschwindigkeit zurücksetzen"
+        },
+        "preservePitch": {
+            "label": "Tonhöhe beibehalten",
+            "description": "Ursprüngliche Tonhöhe beim Ändern der Geschwindigkeit beibehalten"
+        },
+        "replayGainMode": {
+            "label": "ReplayGain-Modus",
+            "description": "Lautstärke zwischen Titeln angleichen",
+            "options": {
+                "off": "Aus",
+                "track": "Titel",
+                "album": "Album"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "ReplayGain-Vorverstärkung",
+            "description": "Zusätzliche Verstärkung in dB"
+        },
+        "exponentialVolume": {
+            "label": "Exponentielle Lautstärke",
+            "description": "Feinere Steuerung bei niedriger Lautstärke"
+        },
+        "monoAudio": {
+            "label": "Mono-Audio",
+            "description": "Linken und rechten Kanal zusammenführen"
+        },
+        "binaural": {
+            "label": "Binaural / Raumklang-DSP",
+            "description": "HRTF-Rendering für 3D-Audio, Crossfeed für Stereo",
+            "keywords": "crossfeed hrtf stereobreite kopfhörer raumklang spatial 3d",
+            "hrtfPresets": {
+                "intimate": "Intim",
+                "studio": "Studio",
+                "wide": "Weit"
+            },
+            "crossfeedLevels": {
+                "low": "Niedrig",
+                "medium": "Mittel",
+                "high": "Hoch"
+            },
+            "status": {
+                "idle": "Startet mit der Wiedergabe",
+                "multichannel_one": "Mehrkanal-HRTF ({{count}} Kanal)",
+                "multichannel_other": "Mehrkanal-HRTF ({{count}} Kanäle)",
+                "stereo": "Stereo: Crossfeed und Breite"
+            },
+            "hrtfOption": "{{name}} ({{angle}})",
+            "crossfeed": {
+                "label": "Crossfeed",
+                "description": "Lautsprecherwiedergabe auf Kopfhörern simulieren"
+            },
+            "crossfeedLevel": "Crossfeed-Stärke",
+            "hrtfPreset": {
+                "label": "HRTF-Preset",
+                "description": "Winkel der virtuellen Lautsprecher für Mehrkanal-Rendering"
+            },
+            "stereoWidth": {
+                "label": "Stereobreite",
+                "description": "Räumliche Breite anpassen (0 = mono, 1 = neutral, 2 = breit)"
+            },
+            "widthAmount": "Breite"
+        },
+        "eqStudio": {
+            "label": "EQ-Studio",
+            "description": "Grafisch, parametrisch und AutoEQ",
+            "keywords": "equalizer eq preset band bänder vorverstärkung preamp kopfhörer autoeq parametrisch klassisch klang"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "Scrobbling"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "Scrobble-Schwelle",
+            "description": "Wie viel eines Titels gespielt werden muss, bevor er zählt"
+        },
+        "lastfmPassword": {
+            "label": "Last.fm-Anmeldung mit Passwort",
+            "title": "Mit Passwort anmelden",
+            "hint": "Die Autorisierung wurde nicht abgeschlossen. Melde dich stattdessen direkt bei Last.fm an.",
+            "usernameLabel": "Last.fm-Benutzername",
+            "username": "Benutzername",
+            "passwordLabel": "Last.fm-Passwort",
+            "password": "Passwort",
+            "signIn": "Anmelden"
+        },
+        "lastfmCredentials": {
+            "label": "Eigene API-Zugangsdaten",
+            "description": "Eigenen Last.fm-API-Schlüssel und Secret verwenden",
+            "hint": "Beim Speichern oder Löschen der Zugangsdaten wirst du von Last.fm abgemeldet.",
+            "apiKeyLabel": "Last.fm-API-Schlüssel",
+            "apiKey": "API-Schlüssel",
+            "apiSecretLabel": "Last.fm-API-Secret",
+            "apiSecret": "API-Secret",
+            "saved": "Last.fm-Zugangsdaten gespeichert",
+            "clear": "Löschen"
+        },
+        "listenbrainz": {
+            "description": "Gehörte Titel an ListenBrainz senden"
+        },
+        "listenbrainzToken": {
+            "label": "Benutzertoken",
+            "description": "Zu finden in deinen ListenBrainz-Profileinstellungen",
+            "placeholder": "Token"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "Eigene API-URL",
+            "description": "Für selbst gehostete Instanzen; leer lassen für listenbrainz.org"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "Favoriten mit „Love“ markieren",
+            "description": "Titel auf ListenBrainz mit „Love“ markieren, wenn du sie hier favorisierst"
+        },
+        "maloja": {
+            "description": "Scrobbles an einen selbst gehosteten Maloja-Server senden"
+        },
+        "malojaToken": {
+            "label": "API-Schlüssel",
+            "placeholder": "API-Schlüssel"
+        },
+        "malojaCustomUrl": {
+            "label": "Server-URL"
+        },
+        "connect": {
+            "keywords": "verbinden trennen love favorit scrobbeln konto connect disconnect scrobble",
+            "connected": "Verbunden",
+            "connectedAs": "Verbunden als {{username}}",
+            "opening": "Autorisierung wird geöffnet…",
+            "waiting": "Warte auf Autorisierung…",
+            "description": "Scrobble, was du hörst, zu {{service}}",
+            "disconnect": "Trennen",
+            "connect": "Verbinden",
+            "enable": {
+                "label": "Scrobbling aktivieren",
+                "description": "Wiedergaben an {{service}} senden"
+            },
+            "loveOnLike": {
+                "label": "Favoriten mit „Love“ markieren",
+                "description": "Titel auf {{service}} mit „Love“ markieren, wenn du sie hier favorisierst"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "Qualität",
+            "bulkDownloads": "Mehrfach-Downloads",
+            "fileNaming": "Dateibenennung",
+            "metadataExtras": "Metadaten & Extras",
+            "playlistFiles": "Playlist-Dateien"
+        },
+        "downloadQuality": {
+            "label": "Downloadqualität",
+            "description": "Qualität für Titel-Downloads",
+            "keywords": "mp3 ogg opus aac flac format qualität"
+        },
+        "losslessContainer": {
+            "label": "Container für verlustfreie Dateien",
+            "description": "Containerformat für verlustfreie Downloads",
+            "keywords": "flac alac apple verlustfrei container",
+            "options": {
+                "nochange": "Nicht ändern"
+            }
+        },
+        "coverArtSize": {
+            "label": "Covergröße",
+            "description": "Größe der heruntergeladenen und eingebetteten Cover"
+        },
+        "bulkMethod": {
+            "label": "Methode für Mehrfach-Downloads",
+            "description": "Wie mehrere Titel gespeichert werden",
+            "keywords": "zip ordner lokal einzeln einzelne dateien archiv",
+            "options": {
+                "zip": "ZIP-Archiv",
+                "folder": "Ordnerauswahl",
+                "local": "Lokaler Medienordner",
+                "individual": "Einzelne Dateien"
+            }
+        },
+        "rememberFolder": {
+            "label": "Letzten Ordner merken",
+            "description": "Gespeicherten Ordner zurücksetzen",
+            "toggleDescription": "Den zuletzt per Ordnerauswahl gewählten Ordner wiederverwenden",
+            "reset": {
+                "label": "Gespeicherten Ordner zurücksetzen",
+                "description": "Den gemerkten Ordner vergessen",
+                "done": "Gespeicherter Ordner gelöscht",
+                "action": "Zurücksetzen"
+            }
+        },
+        "singlesToFolder": {
+            "label": "Einzel-Downloads in Ordner",
+            "description": "Einzelne Titel im Ordner statt über den Browser speichern"
+        },
+        "forceZipBlob": {
+            "label": "ZIP als Blob erzwingen",
+            "description": "ZIPs im Arbeitsspeicher erstellen",
+            "toggleDescription": "ZIPs im Arbeitsspeicher erstellen; verwenden, wenn Streaming fehlschlägt"
+        },
+        "filenameTemplate": {
+            "label": "Vorlage für Dateinamen",
+            "keywords": "platzhalter tokens titelnummer künstler titel dateiname",
+            "tokens": "Platzhalter: {discNumber}, {trackNumber}, {artist}, {title}, {album}"
+        },
+        "folderTemplate": {
+            "label": "Vorlage für Ordner",
+            "keywords": "platzhalter tokens album künstler jahr ordner",
+            "tokens": "Platzhalter: {albumTitle}, {albumArtist}, {year}; / für Unterordner verwenden"
+        },
+        "playlistSeparateDiscs": {
+            "label": "CDs trennen",
+            "description": "Veröffentlichungen mit mehreren CDs in CD-Ordner aufteilen"
+        },
+        "writeArtistsSeparately": {
+            "label": "Künstler einzeln schreiben",
+            "description": "Jeden Künstler als eigenes Tag schreiben",
+            "toggleDescription": "Jeden Künstler als eigenes Tag schreiben (muss vom Player unterstützt werden)"
+        },
+        "lyricsWithDownloads": {
+            "label": "Songtexte herunterladen",
+            "description": ".lrc-Dateien beifügen"
+        },
+        "playlistIncludeCover": {
+            "label": "Cover-Datei beifügen",
+            "description": "cover.jpg beifügen"
+        },
+        "playlistGenerateM3u": {
+            "label": "M3U erzeugen",
+            "description": "Eine M3U-Playlist beifügen"
+        },
+        "playlistGenerateM3u8": {
+            "label": "M3U8 erzeugen",
+            "description": "Eine erweiterte M3U8-Playlist beifügen"
+        },
+        "playlistGenerateCue": {
+            "label": "CUE erzeugen",
+            "description": "Ein CUE-Sheet für Alben beifügen"
+        },
+        "playlistGenerateNfo": {
+            "label": "NFO erzeugen",
+            "description": "Eine NFO-Infodatei beifügen"
+        },
+        "playlistGenerateJson": {
+            "label": "JSON erzeugen",
+            "description": "Eine JSON-Metadatendatei beifügen"
+        },
+        "playlistRelativePaths": {
+            "label": "Relative Pfade",
+            "description": "Relative Pfade in Playlist-Dateien verwenden"
+        },
+        "playlistFiles": {
+            "keywords": "zip archiv playlist m3u"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "Konto",
+            "general": "Allgemein",
+            "data": "Daten",
+            "debug": "Debug",
+            "dangerZone": "Gefahrenzone",
+            "about": "Info"
+        },
+        "account": {
+            "label": "Konto",
+            "description": "Melde dich an, um deine Bibliothek zu synchronisieren",
+            "keywords": "anmelden abmelden konto sync synchronisieren cloud discord google github login",
+            "signedOut": "Melde dich an, um deine Bibliothek, Playlists und deinen Verlauf zu synchronisieren",
+            "signIn": "Anmelden",
+            "syncError": "Sync-Fehler: {{error}}",
+            "signedIn": "Angemeldet",
+            "manage": "Verwalten",
+            "signOut": "Abmelden"
+        },
+        "shortcuts": {
+            "label": "Tastenkürzel",
+            "description": "Tastenkürzel ansehen und anpassen",
+            "keywords": "tasten tastatur shortcuts hotkeys belegung kürzel",
+            "actions": {
+                "playPause": "Abspielen / Pausieren",
+                "seekForward": "10 s vorspulen",
+                "seekBackward": "10 s zurückspulen",
+                "nextTrack": "Nächster Titel",
+                "previousTrack": "Vorheriger Titel",
+                "volumeUp": "Lauter",
+                "volumeDown": "Leiser",
+                "mute": "Stummschalten / Ton an",
+                "shuffle": "Zufallswiedergabe umschalten",
+                "repeat": "Wiederholmodus wechseln",
+                "queue": "Warteschlange öffnen",
+                "lyrics": "Songtext ein-/ausblenden",
+                "search": "Suche fokussieren",
+                "escape": "Dialoge schließen",
+                "visualizerNext": "Nächstes Visualizer-Preset",
+                "visualizerPrev": "Vorheriges Visualizer-Preset",
+                "visualizerCycle": "Automatischen Visualizer-Wechsel umschalten",
+                "multiSelectToggle": "Titelauswahl umschalten (einzeln)",
+                "multiSelectRange": "Titelbereich auswählen"
+            },
+            "change": "Tastenkürzel für {{action}} ändern",
+            "pressKeys": "Tasten drücken…",
+            "resetOne": "{{action}} zurücksetzen",
+            "help": "Klicke auf ein Tastenkürzel und drücke dann die neue Tastenkombination. Esc bricht ab.",
+            "resetAll": "Alle zurücksetzen",
+            "customize": "Anpassen"
+        },
+        "pwaAutoUpdate": {
+            "label": "App automatisch aktualisieren",
+            "description": "Neue Versionen automatisch installieren"
+        },
+        "analytics": {
+            "label": "Analyse",
+            "description": "Anonyme Nutzungsdaten senden, um die App zu verbessern"
+        },
+        "libraryBackup": {
+            "label": "Bibliothek sichern",
+            "description": "Bibliothek und Verlauf als JSON exportieren oder importieren",
+            "keywords": "exportieren importieren backup sicherung export import",
+            "invalid": "Keine gültige Bibliothekssicherung",
+            "imported": "Bibliothek importiert",
+            "nothingNew": "Nichts Neues zu importieren"
+        },
+        "settingsBackup": {
+            "label": "Einstellungen sichern",
+            "description": "Alle App-Einstellungen als JSON exportieren oder importieren",
+            "keywords": "exportieren importieren backup sicherung export import",
+            "invalid": "Keine gültige Einstellungssicherung"
+        },
+        "cache": {
+            "label": "Cache",
+            "description": "Speichert API-Antworten, um Anfragen zu reduzieren",
+            "keywords": "cache leeren zwischenspeicher löschen",
+            "cleared": "Cache geleert",
+            "clear": "Cache leeren"
+        },
+        "blockedContent": {
+            "label": "Blockierte Inhalte",
+            "description": "Künstler, Alben und Titel, die in Empfehlungen ausgeblendet werden",
+            "keywords": "blockieren entsperren ausblenden verstecken block",
+            "unknownArtist": "Künstler {{id}}",
+            "alwaysHidden": "Immer ausgeblendet",
+            "unblock": "{{name}} nicht mehr blockieren",
+            "clearConfirm": {
+                "title": "Alle Blockierungen aufheben?",
+                "description": "Alle blockierten Künstler, Alben und Titel werden wieder angezeigt.",
+                "confirm": "Alle aufheben"
+            },
+            "summary_one": "Künstler, Alben und Titel, die in Empfehlungen ausgeblendet werden ({{count}})",
+            "summary_other": "Künstler, Alben und Titel, die in Empfehlungen ausgeblendet werden ({{count}})",
+            "manage": "Verwalten",
+            "clearAll": "Alle aufheben",
+            "artists_one": "Künstler ({{count}})",
+            "artists_other": "Künstler ({{count}})",
+            "albums_one": "Alben ({{count}})",
+            "albums_other": "Alben ({{count}})",
+            "tracks_one": "Titel ({{count}})",
+            "tracks_other": "Titel ({{count}})"
+        },
+        "sourceLock": {
+            "label": "Quelle festlegen",
+            "description": "Nur eine Quelle versuchen und abbrechen, wenn sie den Titel nicht hat",
+            "options": {
+                "auto": "Auto"
+            }
+        },
+        "devMode": {
+            "label": "Entwicklermodus",
+            "description": "Alle API-Anfragen über einen lokalen Katalog-API-Server leiten"
+        },
+        "devModeUrl": {
+            "label": "API-URL für Entwicklermodus",
+            "description": "URL deiner lokalen Katalog-API"
+        },
+        "resetLocalData": {
+            "label": "Lokale Daten zurücksetzen",
+            "description": "Gesamten lokalen Speicher und Cache leeren",
+            "keywords": "löschen leeren zurücksetzen entfernen wipe",
+            "confirm": {
+                "title": "Lokale Daten zurücksetzen?",
+                "description": "Dadurch werden deine lokale Bibliothek, Einstellungen und der Cache auf diesem Gerät gelöscht. Die Cloud-Synchronisierung bleibt erhalten.",
+                "descriptionOffline": "Dadurch werden deine lokale Bibliothek, Einstellungen, der Cache und Offline-Downloads auf diesem Gerät gelöscht. Die Cloud-Synchronisierung bleibt erhalten.",
+                "confirm": "Zurücksetzen"
+            },
+            "rowDescription": "Gesamten lokalen Speicher und Cache leeren (Cloud-Synchronisierung bleibt erhalten)",
+            "action": "Zurücksetzen"
+        },
+        "clearCloudData": {
+            "label": "Cloud-Daten löschen",
+            "description": "Alle deine Daten aus der Cloud löschen",
+            "keywords": "löschen konto sync cloud daten",
+            "confirm": {
+                "title": "Cloud-Daten löschen?",
+                "description": "Dadurch wird alles gelöscht, was mit deinem Konto synchronisiert ist. Das kann nicht rückgängig gemacht werden."
+            },
+            "done": "Cloud-Daten gelöscht",
+            "failed": "Cloud-Daten konnten nicht gelöscht werden",
+            "rowDescription": "Alle deine Daten aus der Cloud löschen; kann nicht rückgängig gemacht werden",
+            "action": "Löschen"
+        },
+        "about": {
+            "label": "Über Monochrome",
+            "description": "Version und Quellcode",
+            "keywords": "version github quellcode info",
+            "version": "Version {{version}}",
+            "source": "Quellcode"
+        },
+        "importFailed": "Import fehlgeschlagen"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "Verlustfrei",
+        "high": "Hoch",
+        "low": "Niedrig"
+    },
+    "page": {
+        "search": "Einstellungen durchsuchen",
+        "sections": "Bereiche der Einstellungen",
+        "noResults": "Keine Einstellungen gefunden",
+        "noResultsDescription": "Nichts passt zu „{{query}}“."
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "{{label}} zurücksetzen",
+    "eq": {
+        "studioDescription": "Grafisch, parametrisch, AutoEQ und Raumkorrektur für Lautsprecher",
+        "modeLabel": "Equalizer-Modus",
+        "modes": {
+            "legacy": "Klassischer EQ",
+            "parametric": "Parametrischer EQ",
+            "autoeq": "AutoEQ",
+            "speaker": "Lautsprecher-EQ"
+        },
+        "howTo": {
+            "label": "Anleitung",
+            "legacy": {
+                "title": "Klassischer EQ – Grafischer Equalizer",
+                "step1": "Lege oben die Anzahl der Bänder (3–32) und den Frequenzbereich (Min/Max Hz) fest, um das Layout des Equalizers anzupassen.",
+                "step2": "Zieh die Regler, um jedes Frequenzband anzuheben oder abzusenken. Die Bänder sind logarithmisch über deinen Bereich verteilt.",
+                "step3": "Wähle ein Preset (Bass-Boost, Rock, Gesang usw.) als Ausgangspunkt – Presets passen sich automatisch an deine Bänderanzahl an.",
+                "step4": "Stell mit dem Vorverstärkungsregler den Gesamtpegel ein – senke ihn, wenn du bei starken Anhebungen Verzerrungen hörst.",
+                "step5": "Speichere eigene Presets unter einem Namen, um sie später wieder aufzurufen.",
+                "step6": "„Exportieren“ speichert den EQ im Textformat von EqualizerAPO. „APO exportieren“ speichert eine GraphicEQ-Konfigurationszeile, die du direkt in die config.txt von Equalizer APO einfügen kannst.",
+                "step7": "„Importieren“ lädt EQ-Einstellungen aus EqualizerAPO-Textdateien oder einfachen CSV-Dateien mit Frequenz/Verstärkung – die Punkte werden automatisch deinen aktuellen Bändern zugeordnet.",
+                "step8": "Klicke auf „Zurücksetzen“, um alle Bänder wieder auf 0 dB zu setzen.",
+                "tip1": "Tipp: Senke Problemfrequenzen ab, statt andere anzuheben – das klingt sauberer und vermeidet Clipping."
+            },
+            "autoeq": {
+                "title": "AutoEQ – Kopfhörerkorrektur",
+                "step1": "Wähle deinen Kopfhörer über die Suche in der Datenbank.",
+                "step2": "Wähle eine Zielkurve – Harman ist die beliebteste.",
+                "step3": "Lege die Filterbänder fest (mehr = feinere Korrektur, 10 ist ein guter Standardwert).",
+                "step4": "Klicke auf „AutoEQ ausführen“ – der Algorithmus erzeugt parametrische Filter, die den Frequenzgang deines Kopfhörers an die Zielkurve annähern.",
+                "step5": "Die korrigierte Kurve im Diagramm zeigt das voraussichtliche Ergebnis.",
+                "step6": "Speichere das Profil, um sofort zwischen Kopfhörern wechseln zu können.",
+                "tip1": "Tipp: Nutze „Auto-Vorverstärkung“, um Clipping durch positive EQ-Verstärkung zu vermeiden."
+            },
+            "parametric": {
+                "title": "Parametrischer EQ – Manuelle Steuerung",
+                "step1": "Jedes Band unterstützt die Filtertypen Peak, Low Shelf und High Shelf mit Frequenz, Verstärkung und Q (Bandbreite).",
+                "step2": "Stell jedes Band auf Stereo, Mitte oder Seite, um festzulegen, welchen Teil des Stereobilds es beeinflusst.",
+                "step3": "Mit „Band hinzufügen“ und den Entfernen-Buttons änderst du die Anzahl der Filter.",
+                "step4": "Importiere/exportiere Einstellungen im EqualizerAPO-Format zur Nutzung in anderen Apps.",
+                "tip1": "Tipp: Niedrigeres Q = breitere Kurve, höheres Q = schmalerer, gezielter Eingriff.",
+                "tip2": "Tipps zu Mitte/Seite: Stell ein Band auf Mitte, um nur das Zentrum zu bearbeiten (Gesang, Bass, Kick). Stell es auf Seite, um nur die Stereobreite zu bearbeiten (Hall, Raumklang, gepannte Instrumente). Senke z. B. auf der Seite die Tiefen unter 200 Hz ab für einen strafferen, monokompatiblen Bass – oder hebe in der Mitte die Präsenz um 2–5 kHz an, um den Gesang nach vorne zu holen, ohne die Seiten zu verändern."
+            },
+            "speaker": {
+                "title": "Lautsprecher-EQ – Raumkorrektur",
+                "step1": "Wähle deine Lautsprecherkonfiguration (2.0, 5.1 oder 7.1).",
+                "step2": "Klicke auf einen Kanal-Tab (Front L, Front R usw.), um jeweils einen Lautsprecher zu bearbeiten.",
+                "step3": "Messen: Klicke auf den Mikrofon-Button – 5 Sekunden lang wird rosa Rauschen abgespielt, während dein Mikrofon die Raumantwort aufnimmt. Oder importiere eine Messdatei aus REW oder einem ähnlichen Tool.",
+                "step4": "Wähle eine Zielkurve – für Lautsprecher wird Harman In-Room empfohlen.",
+                "step5": "Lege die Bassgrenze (darunter kein EQ) und die Raumgrenze (darüber kein EQ) fest – die Linien im Diagramm zeigen den aktiven Bereich.",
+                "step6": "Klicke auf „AutoEQ“, um Korrekturfilter für diesen Kanal zu erzeugen.",
+                "step7": "Passe die Filter in der Bänderliste darunter fein an.",
+                "step8": "Wiederhole das für jeden Kanal und exportiere dann alle Kanäle per „JSON exportieren“.",
+                "tip1": "Tipp: Platziere dein Mikrofon an der Hörposition. Miss jeden Lautsprecher einzeln, um die besten Ergebnisse zu erzielen."
+            }
+        },
+        "target": "Ziel",
+        "minHz": "Min Hz",
+        "maxHz": "Max Hz",
+        "preamp": "Vorverstärkung",
+        "autoeq": {
+            "loadFailed": "Messung konnte nicht geladen werden",
+            "noCorrection": "Für dieses Ziel ist keine Korrektur nötig",
+            "applied_one": "{{count}} Filter angewendet",
+            "applied_other": "{{count}} Filter angewendet",
+            "selected": "Ausgewählt: {{name}}",
+            "filterBands": "Filterbänder",
+            "sampleRate": "Abtastrate",
+            "run": "AutoEQ ausführen",
+            "autoPreamp": "Auto-Vorverstärkung",
+            "runToSave": "Führe AutoEQ aus, um ein Profil zu speichern",
+            "profileMeta_one": "{{target}} · {{count}} Band",
+            "profileMeta_other": "{{target}} · {{count}} Bänder"
+        },
+        "profiles": {
+            "applied": "{{name}} angewendet",
+            "saved": "Profil gespeichert",
+            "name": "Profilname",
+            "list": "Gespeicherte Profile",
+            "apply": "{{name}} anwenden",
+            "load": "{{name}} laden",
+            "delete": "{{name}} löschen",
+            "save": "Profil speichern",
+            "loaded": "„{{name}}“ geladen",
+            "unnamed": "Unbenannt"
+        },
+        "graphic": {
+            "bands": "Bänder",
+            "importFailed": "Diese EQ-Datei konnte nicht gelesen werden",
+            "imported": "EQ importiert",
+            "exportApo": "APO exportieren"
+        },
+        "headphones": {
+            "types": {
+                "all": "Alle Typen",
+                "overEar": "Over-Ear",
+                "inEar": "In-Ear"
+            },
+            "search": "Kopfhörer suchen",
+            "loadingDatabase": "Kopfhörer-Datenbank wird geladen…",
+            "searchCount_one": "{{count}} Kopfhörer durchsuchen",
+            "searchCount_other": "{{count}} Kopfhörer durchsuchen",
+            "type": "Kopfhörertyp",
+            "label": "Kopfhörer",
+            "loading": "Wird geladen",
+            "noResults": "Keine Kopfhörer passen zu „{{query}}“."
+        },
+        "parametric": {
+            "types": {
+                "peaking": "Peak",
+                "lowShelf": "Low Shelf",
+                "highShelf": "High Shelf"
+            },
+            "channels": {
+                "stereo": "Stereo",
+                "mid": "Mitte",
+                "side": "Seite"
+            },
+            "bandType": "Typ von Band {{band}}",
+            "bandFrequency": "Frequenz von Band {{band}} (Hz)",
+            "bandGain": "Verstärkung von Band {{band}}",
+            "bandQ": "Q von Band {{band}}",
+            "bandChannel": "Kanal von Band {{band}}",
+            "removeBand": "Band {{band}} entfernen",
+            "addBand": "Band hinzufügen"
+        },
+        "presets": {
+            "custom": "Benutzerdefiniert",
+            "customItem": "★ {{name}}",
+            "nameRequired": "Gib einen Namen für das Preset ein",
+            "saved": "Preset gespeichert",
+            "label": "Preset",
+            "delete": "Preset löschen",
+            "newName": "Name des neuen Presets",
+            "name": "Name des Presets",
+            "flat": "Neutral",
+            "bassBoost": "Bass-Boost",
+            "bassReducer": "Bass-Reduzierung",
+            "trebleBoost": "Höhen-Boost",
+            "trebleReducer": "Höhen-Reduzierung",
+            "vocalBoost": "Gesang-Boost",
+            "loudness": "Loudness",
+            "rock": "Rock",
+            "pop": "Pop",
+            "classical": "Klassik",
+            "jazz": "Jazz",
+            "electronic": "Elektronisch",
+            "hipHop": "Hip-Hop",
+            "rAndB": "R&B",
+            "acoustic": "Akustisch",
+            "podcast": "Podcast / Sprache"
+        },
+        "graph": {
+            "label": "Frequenzgang",
+            "original": "Original",
+            "corrected": "Korrigiert"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "Front L",
+                "fr": "Front R",
+                "c": "Center",
+                "lfe": "Sub",
+                "sl": "Surr. L",
+                "sr": "Surr. R",
+                "sbl": "Hinten L",
+                "sbr": "Hinten R"
+            },
+            "micDenied": "Mikrofonzugriff verweigert",
+            "measureFailed": "Messung fehlgeschlagen",
+            "points_one": "{{count}} Pkt.",
+            "points_other": "{{count}} Pkt.",
+            "requestingMic": "Mikrofon wird angefragt…",
+            "measuring": "Messung läuft… {{percent}}",
+            "measuringAll": "Alle werden gemessen… {{percent}}",
+            "measuredAll": "{{points}} → {{channels}}",
+            "channelCount_one": "{{count}} Kanal",
+            "channelCount_other": "{{count}} Kanäle",
+            "measured": "{{points}} (gemessen)",
+            "measurementInvalid": "Diese Messung konnte nicht gelesen werden",
+            "targetInvalid": "Diese Zielkurve konnte nicht gelesen werden",
+            "optimized": "{{channel}} optimiert",
+            "optimizedCount_one": "{{count}} Kanal optimiert",
+            "optimizedCount_other": "{{count}} Kanäle optimiert",
+            "loaded_one": "Geladen: {{count}} Kanal",
+            "loaded_other": "Geladen: {{count}} Kanäle",
+            "error": "Fehler: {{message}}",
+            "invalidJson": "Ungültiges JSON-Format",
+            "configs": {
+                "stereo": "2.0 Stereo",
+                "surround51": "5.1 Surround",
+                "surround71": "7.1 Surround"
+            },
+            "measure": "Raum mit rosa Rauschen messen",
+            "importMeasurement": "Messdatei importieren",
+            "clearMeasurement": "Messung löschen",
+            "layout": "Layout",
+            "exportJson": "JSON exportieren",
+            "importJson": "JSON importieren",
+            "channel": "Lautsprecherkanal",
+            "noMeasurement": "Keine Messung",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "AutoEQ für alle",
+            "measureAll": "Alle messen",
+            "importTarget": "Zielkurve importieren",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "Bassgrenze",
+            "roomLimit": "Raumgrenze",
+            "profilesSaveFailed": "Lautsprecherprofile konnten nicht gespeichert werden",
+            "defaultProfileName": "Lautsprecher {{config}}",
+            "profileName": "Name des Lautsprecherprofils",
+            "profiles": "Gespeicherte Lautsprecherprofile",
+            "profileMeta_one": "{{config}} · {{count}} Kan.",
+            "profileMeta_other": "{{config}} · {{count}} Kan."
+        }
+    }
+}

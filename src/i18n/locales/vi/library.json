@@ -1,0 +1,148 @@
+{
+    "page": {
+        "sections": "Các mục thư viện",
+        "filter": "Lọc thư viện"
+    },
+    "tabs": {
+        "likedTracks": "Bài hát đã thích",
+        "localFiles": "Tệp trên máy",
+        "downloaded": "Đã tải xuống"
+    },
+    "myPlaylists": {
+        "title": "Danh sách phát của tôi",
+        "newFolder": "Thư mục mới",
+        "newPlaylist": "Danh sách phát mới",
+        "create": "Tạo danh sách phát"
+    },
+    "folder": {
+        "type": "Thư mục",
+        "moreOptions": "Tùy chọn khác cho {{name}}",
+        "rename": "Đổi tên thư mục",
+        "delete": "Xóa thư mục",
+        "deleteConfirm": {
+            "title": "Xóa {{name}}?",
+            "description": "Thư mục sẽ bị xóa. Các danh sách phát bên trong vẫn được giữ lại trong thư viện."
+        },
+        "deleted": "Đã xóa {{name}}",
+        "playlistAdded": "Đã thêm danh sách phát vào thư mục",
+        "addFailed": "Không thể thêm danh sách phát",
+        "created": "Đã tạo ngày {{date}}",
+        "notFoundDescription": "Có thể nó đã bị xóa.",
+        "goToLibrary": "Đi tới thư viện",
+        "empty": {
+            "title": "Thư mục này trống",
+            "missing": "Có thể một số danh sách phát đã bị xóa.",
+            "description": "Thêm danh sách phát vào đây, hoặc kéo một danh sách phát thả vào thư mục trong Thư viện."
+        },
+        "manage": {
+            "label": "Quản lý danh sách phát",
+            "add": "Thêm danh sách phát",
+            "inFolder": "Danh sách phát trong thư mục này",
+            "createFirst": "Hãy tạo một danh sách phát trước",
+            "updateFailed": "Không thể cập nhật thư mục"
+        }
+    },
+    "local": {
+        "accessFailed": "Không thể truy cập thư mục",
+        "listLabel": "Tệp trên máy",
+        "noAudioFiles": "Không có tệp âm thanh nào trong “{{folder}}”",
+        "playFromDevice": "Phát tệp từ thiết bị của bạn",
+        "selectDescription": "Chọn một thư mục trên thiết bị để phát tệp nhạc trên máy. Chỉ đọc được metadata cơ bản (thẻ FLAC/MP3).",
+        "loadFolder": "Tải “{{folder}}”",
+        "changeFolder": "Đổi thư mục",
+        "selectFolder": "Chọn thư mục nhạc",
+        "summary_other": "{{folder}} · {{count}} tệp",
+        "unsupported": {
+            "title": "Không dùng được Tệp trên máy",
+            "brave": "Có vẻ bạn đang dùng Brave, trình duyệt này tắt File System Access API theo mặc định. Hãy dán {{flag}} vào thanh địa chỉ, chuyển sang Enabled rồi khởi động lại trình duyệt.",
+            "engine": "Tệp trên máy chỉ dùng được trên trình duyệt nhân Chromium vì Firefox và Safari không hỗ trợ File System Access API. Chúng mình khuyên dùng <link>Helium</link>.",
+            "generic": "Trình duyệt của bạn không hỗ trợ File System Access API, vốn cần thiết cho Tệp trên máy. Chúng mình khuyên dùng <link>Helium</link>."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "Chưa có bài hát đã thích nào",
+            "description": "Nhấn vào biểu tượng trái tim trên bất kỳ bài hát nào để lưu vào đây."
+        },
+        "view": "Chế độ xem",
+        "listView": "Danh sách",
+        "cardView": "Thẻ",
+        "listLabel": "Bài hát đã thích"
+    },
+    "favorites": {
+        "emptyAlbums": "Chưa có album đã thích nào",
+        "emptyArtists": "Chưa có nghệ sĩ đã thích nào",
+        "emptyPlaylists": "Chưa có danh sách phát hay mix đã thích nào"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "Xóa bản tải xuống?",
+            "description_other": "Xóa toàn bộ {{count}} bài hát ({{size}}) khỏi thiết bị này?"
+        },
+        "removeAll": "Xóa tất cả bản tải xuống",
+        "listLabel": "Bài hát đã tải xuống",
+        "empty": {
+            "title": "Chưa có bản tải xuống nào",
+            "description": "Nhấp chuột phải vào bài hát, album hoặc danh sách phát rồi chọn Tải xuống để nghe ngoại tuyến."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "Danh sách phát công khai",
+            "private": "Danh sách phát riêng tư"
+        },
+        "empty": {
+            "title": "Danh sách phát này trống",
+            "description": "Thêm bài hát từ menu của bất kỳ bài nào, hoặc chọn từ gợi ý bên dưới."
+        },
+        "notFoundDescription": "Nếu đây là danh sách phát tự tạo, hãy đảm bảo nó đã được đặt ở chế độ công khai.",
+        "searchTracks": "Tìm bài hát",
+        "updateFailed": "Không thể cập nhật danh sách phát",
+        "nowPublic": "Danh sách phát đã được công khai",
+        "nowPrivate": "Danh sách phát đã chuyển sang riêng tư",
+        "moreOptions": "Tùy chọn khác cho {{name}}",
+        "editDetails": "Sửa thông tin",
+        "deleted": "Đã xóa {{name}}",
+        "deleteConfirm": {
+            "title": "Xóa {{name}}?",
+            "description": "Danh sách phát này sẽ bị xóa vĩnh viễn khỏi thư viện của bạn."
+        },
+        "menu": {
+            "public": "Danh sách phát công khai",
+            "exportCsv": "Xuất dạng CSV",
+            "exportJson": "Xuất dạng JSON",
+            "delete": "Xóa danh sách phát"
+        },
+        "sort": {
+            "label": "Sắp xếp bài hát",
+            "by": "Sắp xếp theo",
+            "custom": "Thứ tự danh sách phát",
+            "title": "Tên bài (A-Z)",
+            "artist": "Nghệ sĩ (A-Z)",
+            "album": "Album (A-Z)"
+        },
+        "recommended": {
+            "title": "Bài hát đề xuất",
+            "refresh": "Làm mới đề xuất",
+            "addTrack": "Thêm {{title}} vào {{name}}",
+            "added": "Đã thêm vào {{name}}",
+            "addFailed": "Không thể thêm bài hát",
+            "loadFailed": "Không thể tải đề xuất.",
+            "none": "Hiện chưa có đề xuất nào."
+        }
+    },
+    "recent": {
+        "title": "Đã phát gần đây",
+        "clear": "Xóa lịch sử",
+        "clearConfirm": {
+            "title": "Xóa lịch sử nghe?",
+            "description": "Xóa tất cả bài hát đã phát gần đây? Không thể hoàn tác thao tác này.",
+            "confirm": "Xóa"
+        },
+        "cleared": "Đã xóa lịch sử",
+        "clearFailed": "Không thể xóa lịch sử",
+        "empty": "Bạn chưa phát bài hát nào.",
+        "today": "Hôm nay",
+        "yesterday": "Hôm qua"
+    }
+}

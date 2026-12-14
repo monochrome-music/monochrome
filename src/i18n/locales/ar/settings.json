@@ -1,0 +1,1010 @@
+{
+    "tabs": {
+        "appearance": "المظهر",
+        "interface": "الواجهة",
+        "audio": "الصوت",
+        "scrobbling": "تسجيل الاستماعات",
+        "downloads": "التنزيلات",
+        "system": "النظام"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "السمة",
+            "typography": "الخطوط",
+            "effects": "التأثيرات",
+            "fullscreenPlayer": "مشغّل ملء الشاشة",
+            "visualizer": "المؤثرات المرئية"
+        },
+        "theme": {
+            "label": "السمة",
+            "keywords": "لون ألوان داكن فاتح ليلي نهاري لوحة ألوان مخصص مظهر color dark light theme",
+            "options": {
+                "system": "النظام",
+                "monochrome": "أسود",
+                "white": "أبيض",
+                "dark": "داكن",
+                "ocean": "محيط",
+                "purple": "بنفسجي",
+                "forest": "غابة",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "مخصص"
+            },
+            "custom": {
+                "background": "الخلفية",
+                "text": "النص",
+                "accent": "لون التمييز",
+                "surface": "الأسطح",
+                "border": "الحدود"
+            }
+        },
+        "font": {
+            "label": "الخط",
+            "description": "اختر من الإعدادات المسبقة أو Google Fonts أو الروابط، أو ارفع خطك الخاص",
+            "keywords": "خط خطوط نوع الخط عائلة الخط رفع جوجل font typeface google upload",
+            "sourceLabel": "مصدر الخط",
+            "google": {
+                "label": "خط Google",
+                "description": "اسم الخط أو رابط من fonts.google.com"
+            },
+            "preset": {
+                "label": "إعداد مسبق",
+                "description": "خطوط مدمجة",
+                "ariaLabel": "الخط المُعدّ مسبقًا"
+            },
+            "uploaded": {
+                "failed": "تعذّر رفع الخط",
+                "deleteConfirm": "حذف {{name}}؟",
+                "label": "الخطوط المرفوعة",
+                "description": "ملفات WOFF أو WOFF2 أو TTF أو OTF مخزّنة على هذا الجهاز",
+                "upload": "رفع",
+                "delete": "حذف {{name}}"
+            },
+            "url": {
+                "label": "رابط الخط",
+                "description": "رابط إلى ملف .woff أو .woff2 أو .ttf أو .otf",
+                "nameLabel": "اسم الخط",
+                "namePlaceholder": "الاسم (اختياري)"
+            },
+            "sources": {
+                "preset": "مُعدّ مسبقًا",
+                "google": "Google Fonts",
+                "url": "رابط",
+                "upload": "رفع"
+            },
+            "presets": {
+                "interDefault": "Inter (افتراضي)",
+                "systemUi": "خط النظام",
+                "monospace": "أحادي المسافة"
+            }
+        },
+        "fontSize": {
+            "label": "حجم الخط",
+            "description": "حجم الخط الأساسي (50–200%)"
+        },
+        "dynamicColor": {
+            "label": "ألوان ديناميكية",
+            "description": "مطابقة لون التمييز مع غلاف الألبوم الحالي"
+        },
+        "albumBackground": {
+            "label": "خلفية من غلاف الألبوم",
+            "description": "استخدام غلاف الألبوم مموّهًا كخلفية لصفحة الألبوم"
+        },
+        "waveformSeekbar": {
+            "label": "شريط تقدّم بالموجة الصوتية",
+            "description": "عرض الموجة الصوتية للأغنية في شريط التقدّم (تجريبي)"
+        },
+        "disableBlur": {
+            "label": "تعطيل تأثيرات التمويه",
+            "description": "إيقاف تأثيرات التمويه في التطبيق بالكامل"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "إجراء النقر على الغلاف",
+            "description": "ما يحدث عند النقر على الغلاف في وضع ملء الشاشة",
+            "options": {
+                "exit": "الخروج من ملء الشاشة",
+                "hideUi": "إخفاء الواجهة",
+                "pauseResume": "إيقاف مؤقت/استئناف",
+                "next": "الأغنية التالية",
+                "previous": "الأغنية السابقة",
+                "nothing": "لا شيء"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "غلاف ألبوم مربّع",
+            "description": "إبقاء زوايا غلاف الألبوم حادة في وضع ملء الشاشة"
+        },
+        "cdAlbumCover": {
+            "label": "غلاف ألبوم كقرص CD",
+            "description": "تدوير غلاف الألبوم كقرص CD في وضع ملء الشاشة"
+        },
+        "visualizer": {
+            "label": "المؤثرات المرئية في ملء الشاشة",
+            "description": "عرض المؤثرات المرئية في وضع ملء الشاشة"
+        },
+        "visualizerPreset": {
+            "label": "نمط المؤثرات المرئية",
+            "description": "نمط العرض المرئي",
+            "options": {
+                "lcd": "بكسلات LCD",
+                "particles": "جسيمات"
+            }
+        },
+        "visualizerMode": {
+            "label": "وضع المؤثرات المرئية",
+            "description": "طريقة رسم المؤثرات المرئية في وضع ملء الشاشة",
+            "options": {
+                "solid": "خلفية مصمتة",
+                "blended": "مدمجة مع صورة الغلاف"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "شدة ذكية",
+            "description": "ضبط الشدة وفقًا لطاقة الأغنية"
+        },
+        "visualizerSensitivity": {
+            "label": "حساسية المؤثرات المرئية",
+            "description": "شدة تأثيرات العرض المرئي."
+        },
+        "visualizerDimAmount": {
+            "label": "سطوع المؤثرات المرئية",
+            "description": "اخفض هذه القيمة إذا كانت المؤثرات المرئية ساطعة جدًا"
+        },
+        "butterchurnCycle": {
+            "label": "التبديل بين الإعدادات المسبقة",
+            "description": "تغيير الإعدادات المسبقة تلقائيًا"
+        },
+        "butterchurnPreset": {
+            "label": "إعداد Butterchurn المسبق",
+            "description": "اختر إعدادًا مسبقًا محددًا",
+            "loading": "جارٍ التحميل…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "مدة التبديل",
+            "description": "عدد الثواني بين كل تغيير للإعداد المسبق"
+        },
+        "butterchurnRandomize": {
+            "label": "اختيار عشوائي للإعدادات المسبقة",
+            "description": "اختيار الإعداد المسبق التالي عشوائيًا"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "اللغة",
+            "homePage": "الصفحة الرئيسية",
+            "cardsTracks": "البطاقات والأغاني",
+            "nowPlaying": "قيد التشغيل الآن",
+            "navigation": "التنقل",
+            "sidebar": "الشريط الجانبي",
+            "notifications": "الإشعارات"
+        },
+        "homeRecommendedSongs": {
+            "label": "عرض الأغاني المقترحة",
+            "description": "عرض الأغاني المقترحة في الصفحة الرئيسية"
+        },
+        "homeRecommendedAlbums": {
+            "label": "عرض الألبومات المقترحة",
+            "description": "عرض الألبومات المقترحة في الصفحة الرئيسية"
+        },
+        "homeRecommendedArtists": {
+            "label": "عرض الفنانين المقترحين",
+            "description": "عرض الفنانين المقترحين في الصفحة الرئيسية"
+        },
+        "homeJumpBackIn": {
+            "label": "عرض «تابع الاستماع»",
+            "description": "عرض الألبومات وقوائم التشغيل والمزيجات الأخيرة"
+        },
+        "homeEditorsPicks": {
+            "label": "عرض اختيارات المحررين",
+            "description": "عرض ألبومات منتقاة"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "ترتيب عشوائي لاختيارات المحررين",
+            "description": "ترتيب عشوائي عند كل تحميل"
+        },
+        "editorsPicksSource": {
+            "label": "مصدر اختيارات المحررين",
+            "description": "قائمة اختيارات المحررين التي تُعرض",
+            "current": "الحالية"
+        },
+        "compactArtistCards": {
+            "label": "بطاقات فنانين مضغوطة",
+            "description": "عرض بطاقات الفنانين بتخطيط أفقي مضغوط"
+        },
+        "compactAlbumCards": {
+            "label": "بطاقات ألبومات مضغوطة",
+            "description": "عرض بطاقات الألبومات بتخطيط أفقي مضغوط"
+        },
+        "showQualityBadges": {
+            "label": "عرض شارات الجودة",
+            "description": "عرض صيغة التشغيل (مثل FLAC 16/44.1)"
+        },
+        "useAlbumReleaseYear": {
+            "label": "سنة إصدار الألبوم",
+            "description": "عرض سنة الألبوم الأصلية بدلًا من تاريخ الأغنية"
+        },
+        "likeAlbumTracks": {
+            "label": "إضافة أغاني الألبوم إلى المفضلة",
+            "description": "إضافة كل الأغاني إلى «الأغاني المفضلة» عند إضافة ألبوم إلى المفضلة"
+        },
+        "nowPlayingMode": {
+            "label": "إجراء النقر على غلاف الألبوم",
+            "description": "ما يُفتح عند النقر على غلاف الألبوم في المشغّل",
+            "options": {
+                "album": "الانتقال إلى الألبوم",
+                "cover": "وضع ملء الشاشة",
+                "lyrics": "لوحة الكلمات"
+            }
+        },
+        "romaji": {
+            "label": "الكلمات بالروماجي",
+            "description": "عرض كلمات الأغاني اليابانية بالحروف اللاتينية"
+        },
+        "closeModalsOnNavigation": {
+            "label": "إغلاق اللوحات عند التنقل",
+            "description": "إغلاق النوافذ المنبثقة والكلمات وقائمة الانتظار عند تغيير الصفحة"
+        },
+        "interceptBackToCloseModals": {
+            "label": "زر الرجوع يغلق اللوحات أولًا",
+            "description": "الضغط على زر الرجوع يغلق اللوحات المفتوحة قبل التنقل"
+        },
+        "sidebarItems": {
+            "label": "عناصر الشريط الجانبي",
+            "description": "اختر الروابط التي تظهر في الشريط الجانبي واسحبها لإعادة ترتيبها",
+            "keywords": "الرئيسية المكتبة الأخيرة غير المنشورة تبرع الإعدادات حول Discord الحفلات GitHub ترتيب home library recent unreleased donate settings about parties order",
+            "items": {
+                "recent": "الأخيرة",
+                "unreleased": "غير المنشورة",
+                "donate": "تبرّع",
+                "about": "حول",
+                "parties": "الحفلات"
+            },
+            "show": "عرض {{label}} في الشريط الجانبي",
+            "move": "نقل {{label}} (Alt + مفاتيح الأسهم)"
+        },
+        "donationPrompts": {
+            "label": "تذكيرات التبرع",
+            "description": "تذكيرك من حين لآخر بدعم Monochrome"
+        },
+        "language": {
+            "keywords": "اللغة لغة الواجهة ترجمة عربي language locale translation"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "التشغيل",
+            "volume": "مستوى الصوت",
+            "spatialAudio": "الصوت المكاني",
+            "equalizer": "المعادل الصوتي"
+        },
+        "deviceSync": {
+            "label": "المزامنة بين الأجهزة",
+            "description": "مزامنة التشغيل بين الأجهزة التي سجّلت الدخول عليها، واختيار مكان تشغيل الموسيقى. أوقفه لتشغيل أغانٍ مختلفة على كل جهاز.",
+            "keywords": "اتصال أجهزة جهاز تحكم عن بعد نقل مزامنة connect devices remote transfer"
+        },
+        "deviceName": {
+            "label": "اسم الجهاز",
+            "description": "الاسم الذي يظهر به هذا الجهاز على أجهزتك الأخرى",
+            "keywords": "اتصال أجهزة جهاز connect devices"
+        },
+        "streamingQuality": {
+            "label": "جودة البث",
+            "description": "الجودة الافتراضية للبث",
+            "keywords": "بلا فقدان عالية منخفضة جودة lossless high low"
+        },
+        "crossfade": {
+            "label": "التلاشي المتداخل",
+            "description": "تداخل نهاية الأغنية مع بداية التالية"
+        },
+        "crossfadeDuration": {
+            "label": "مدة التلاشي المتداخل",
+            "description": "مدة تداخل الأغاني"
+        },
+        "silenceRemoval": {
+            "label": "إزالة الصمت",
+            "description": "تخطي الصمت في بداية الأغاني ونهايتها"
+        },
+        "playbackSpeed": {
+            "label": "سرعة التشغيل",
+            "description": "معدل التشغيل (0.01x–100x)",
+            "valueLabel": "قيمة سرعة التشغيل",
+            "reset": "إعادة تعيين سرعة التشغيل"
+        },
+        "preservePitch": {
+            "label": "الحفاظ على طبقة الصوت",
+            "description": "الإبقاء على طبقة الصوت الأصلية عند تغيير السرعة"
+        },
+        "replayGainMode": {
+            "label": "وضع ReplayGain",
+            "description": "توحيد مستوى الصوت بين الأغاني",
+            "options": {
+                "off": "إيقاف",
+                "track": "الأغنية",
+                "album": "الألبوم"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "التضخيم المسبق لـ ReplayGain",
+            "description": "كسب إضافي بوحدة dB"
+        },
+        "exponentialVolume": {
+            "label": "مستوى صوت أُسّي",
+            "description": "تحكم أدق عند مستويات الصوت المنخفضة"
+        },
+        "monoAudio": {
+            "label": "صوت أحادي",
+            "description": "دمج القناتين اليسرى واليمنى"
+        },
+        "binaural": {
+            "label": "معالجة ثنائية الأذن / مكانية",
+            "description": "معالجة HRTF للصوت ثلاثي الأبعاد، وتغذية متقاطعة للستيريو",
+            "keywords": "تغذية متقاطعة HRTF ستيريو اتساع عرض سماعات رأس مكاني ثلاثي الأبعاد crossfeed stereo width headphones",
+            "hrtfPresets": {
+                "intimate": "قريب",
+                "studio": "استوديو",
+                "wide": "واسع"
+            },
+            "crossfeedLevels": {
+                "low": "منخفض",
+                "medium": "متوسط",
+                "high": "مرتفع"
+            },
+            "status": {
+                "idle": "يبدأ مع التشغيل",
+                "multichannel_zero": "HRTF متعدد القنوات ({{count}} قناة)",
+                "multichannel_one": "HRTF متعدد القنوات (قناة واحدة)",
+                "multichannel_two": "HRTF متعدد القنوات (قناتان)",
+                "multichannel_few": "HRTF متعدد القنوات ({{count}} قنوات)",
+                "multichannel_many": "HRTF متعدد القنوات ({{count}} قناة)",
+                "multichannel_other": "HRTF متعدد القنوات ({{count}} قناة)",
+                "stereo": "ستيريو: تغذية متقاطعة واتساع"
+            },
+            "hrtfOption": "{{name}} ({{angle}})",
+            "crossfeed": {
+                "label": "التغذية المتقاطعة",
+                "description": "محاكاة الاستماع عبر مكبرات الصوت على سماعات الرأس"
+            },
+            "crossfeedLevel": "مستوى التغذية المتقاطعة",
+            "hrtfPreset": {
+                "label": "إعداد HRTF المسبق",
+                "description": "زاوية مكبرات الصوت الافتراضية للمعالجة متعددة القنوات"
+            },
+            "stereoWidth": {
+                "label": "اتساع الستيريو",
+                "description": "ضبط الاتساع المكاني (0 = أحادي، 1 = محايد، 2 = واسع)"
+            },
+            "widthAmount": "مقدار الاتساع"
+        },
+        "eqStudio": {
+            "label": "استوديو EQ",
+            "description": "معادل رسومي وبارامتري وAutoEQ",
+            "keywords": "المعادل الصوتي معادل إعداد مسبق نطاق تضخيم مسبق سماعات بارامتري كلاسيكي equalizer eq preset band preamp headphone autoeq parametric legacy"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "تسجيل الاستماعات"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "حد تسجيل الاستماع",
+            "description": "الجزء الذي يجب تشغيله من الأغنية قبل احتسابها"
+        },
+        "lastfmPassword": {
+            "label": "تسجيل الدخول إلى Last.fm بكلمة المرور",
+            "title": "تسجيل الدخول بكلمة المرور",
+            "hint": "لم يكتمل التفويض. سجّل الدخول إلى Last.fm مباشرةً بدلًا من ذلك.",
+            "usernameLabel": "اسم المستخدم في Last.fm",
+            "username": "اسم المستخدم",
+            "passwordLabel": "كلمة مرور Last.fm",
+            "password": "كلمة المرور",
+            "signIn": "تسجيل الدخول"
+        },
+        "lastfmCredentials": {
+            "label": "بيانات اعتماد API مخصصة",
+            "description": "استخدام مفتاح API والسر الخاصين بك في Last.fm",
+            "hint": "حفظ بيانات الاعتماد أو مسحها يؤدي إلى تسجيل خروجك من Last.fm.",
+            "apiKeyLabel": "مفتاح API لـ Last.fm",
+            "apiKey": "مفتاح API",
+            "apiSecretLabel": "سر API لـ Last.fm",
+            "apiSecret": "سر API",
+            "saved": "تم حفظ بيانات اعتماد Last.fm",
+            "clear": "مسح"
+        },
+        "listenbrainz": {
+            "description": "إرسال الاستماعات إلى ListenBrainz"
+        },
+        "listenbrainzToken": {
+            "label": "رمز المستخدم",
+            "description": "تجده في إعدادات ملفك الشخصي على ListenBrainz",
+            "placeholder": "الرمز"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "رابط API مخصص",
+            "description": "للخوادم المستضافة ذاتيًا؛ اتركه فارغًا لاستخدام listenbrainz.org"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "تمييز بإعجاب عند الإضافة إلى المفضلة",
+            "description": "تمييز الأغاني بإعجاب على ListenBrainz عند إضافتها إلى المفضلة هنا"
+        },
+        "maloja": {
+            "description": "إرسال الاستماعات المسجّلة إلى خادم Maloja مستضاف ذاتيًا"
+        },
+        "malojaToken": {
+            "label": "مفتاح API",
+            "placeholder": "مفتاح API"
+        },
+        "malojaCustomUrl": {
+            "label": "رابط الخادم"
+        },
+        "connect": {
+            "keywords": "ربط اتصال قطع الاتصال إعجاب مفضلة تسجيل الاستماع حساب سكروبل connect disconnect love like scrobble account",
+            "connected": "متصل",
+            "connectedAs": "متصل باسم {{username}}",
+            "opening": "جارٍ فتح صفحة التفويض…",
+            "waiting": "في انتظار التفويض…",
+            "description": "سجّل ما تستمع إليه على {{service}}",
+            "disconnect": "قطع الاتصال",
+            "connect": "ربط",
+            "enable": {
+                "label": "تفعيل تسجيل الاستماعات",
+                "description": "إرسال الاستماعات إلى {{service}}"
+            },
+            "loveOnLike": {
+                "label": "تمييز بإعجاب عند الإضافة إلى المفضلة",
+                "description": "تمييز الأغاني بإعجاب على {{service}} عند إضافتها إلى المفضلة هنا"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "الجودة",
+            "bulkDownloads": "التنزيلات المجمّعة",
+            "fileNaming": "تسمية الملفات",
+            "metadataExtras": "البيانات الوصفية والإضافات",
+            "playlistFiles": "ملفات قوائم التشغيل"
+        },
+        "downloadQuality": {
+            "label": "جودة التنزيل",
+            "description": "جودة تنزيل الأغاني",
+            "keywords": "جودة صيغة تنزيل mp3 ogg opus aac flac format"
+        },
+        "losslessContainer": {
+            "label": "حاوية الملفات بلا فقدان",
+            "description": "صيغة الحاوية للتنزيلات بلا فقدان",
+            "keywords": "حاوية صيغة flac alac apple",
+            "options": {
+                "nochange": "بدون تغيير"
+            }
+        },
+        "coverArtSize": {
+            "label": "حجم صورة الغلاف",
+            "description": "حجم صورة الغلاف المنزّلة والمضمّنة"
+        },
+        "bulkMethod": {
+            "label": "طريقة التنزيل المجمّع",
+            "description": "طريقة حفظ عدة أغانٍ",
+            "keywords": "أرشيف مضغوط مجلد محلي ملفات منفصلة zip folder local individual",
+            "options": {
+                "zip": "أرشيف ZIP",
+                "folder": "اختيار مجلد",
+                "local": "مجلد الوسائط المحلية",
+                "individual": "ملفات منفصلة"
+            }
+        },
+        "rememberFolder": {
+            "label": "تذكّر آخر مجلد",
+            "description": "إعادة تعيين المجلد المحفوظ",
+            "toggleDescription": "إعادة استخدام آخر مجلد تم اختياره عبر «اختيار مجلد»",
+            "reset": {
+                "label": "إعادة تعيين المجلد المحفوظ",
+                "description": "نسيان المجلد المحفوظ",
+                "done": "تم مسح المجلد المحفوظ",
+                "action": "إعادة تعيين"
+            }
+        },
+        "singlesToFolder": {
+            "label": "تنزيل الأغاني المفردة إلى المجلد",
+            "description": "حفظ الأغاني المفردة في المجلد بدلًا من المتصفح"
+        },
+        "forceZipBlob": {
+            "label": "فرض إنشاء ZIP كـ Blob",
+            "description": "إنشاء ملفات ZIP في الذاكرة",
+            "toggleDescription": "إنشاء ملفات ZIP في الذاكرة؛ استخدمه إذا فشلت الكتابة المتدفقة"
+        },
+        "filenameTemplate": {
+            "label": "قالب اسم الملف",
+            "keywords": "رموز رقم الأغنية الفنان العنوان قالب tokens track number artist title",
+            "tokens": "الرموز: {discNumber}، {trackNumber}، {artist}، {title}، {album}"
+        },
+        "folderTemplate": {
+            "label": "قالب المجلد",
+            "keywords": "رموز الألبوم الفنان السنة قالب tokens album artist year",
+            "tokens": "الرموز: {albumTitle}، {albumArtist}، {year}؛ استخدم / للمجلدات الفرعية"
+        },
+        "playlistSeparateDiscs": {
+            "label": "فصل الأقراص",
+            "description": "وضع الإصدارات متعددة الأقراص في مجلدات Disc"
+        },
+        "writeArtistsSeparately": {
+            "label": "كتابة الفنانين بشكل منفصل",
+            "description": "كتابة كل فنان في وسم مستقل",
+            "toggleDescription": "كتابة كل فنان في وسم مستقل (يتطلب دعم المشغّل)"
+        },
+        "lyricsWithDownloads": {
+            "label": "تنزيل الكلمات",
+            "description": "تضمين ملفات .lrc"
+        },
+        "playlistIncludeCover": {
+            "label": "تضمين ملف الغلاف",
+            "description": "تضمين cover.jpg"
+        },
+        "playlistGenerateM3u": {
+            "label": "إنشاء M3U",
+            "description": "تضمين قائمة تشغيل M3U"
+        },
+        "playlistGenerateM3u8": {
+            "label": "إنشاء M3U8",
+            "description": "تضمين قائمة تشغيل M3U8 موسّعة"
+        },
+        "playlistGenerateCue": {
+            "label": "إنشاء CUE",
+            "description": "تضمين ملف CUE للألبومات"
+        },
+        "playlistGenerateNfo": {
+            "label": "إنشاء NFO",
+            "description": "تضمين ملف معلومات NFO"
+        },
+        "playlistGenerateJson": {
+            "label": "إنشاء JSON",
+            "description": "تضمين ملف بيانات وصفية بصيغة JSON"
+        },
+        "playlistRelativePaths": {
+            "label": "مسارات نسبية",
+            "description": "استخدام مسارات نسبية في ملفات قوائم التشغيل"
+        },
+        "playlistFiles": {
+            "keywords": "أرشيف مضغوط قائمة تشغيل zip archive playlist"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "الحساب",
+            "general": "عام",
+            "data": "البيانات",
+            "debug": "تصحيح الأخطاء",
+            "dangerZone": "منطقة الخطر",
+            "about": "حول"
+        },
+        "account": {
+            "label": "الحساب",
+            "description": "سجّل الدخول لمزامنة مكتبتك",
+            "keywords": "تسجيل الدخول الخروج مزامنة سحابة حساب sign in out sync cloud discord google github",
+            "signedOut": "سجّل الدخول لمزامنة مكتبتك وقوائم التشغيل والسجل",
+            "signIn": "تسجيل الدخول",
+            "syncError": "خطأ في المزامنة: {{error}}",
+            "signedIn": "تم تسجيل الدخول",
+            "manage": "إدارة",
+            "signOut": "تسجيل الخروج"
+        },
+        "shortcuts": {
+            "label": "اختصارات لوحة المفاتيح",
+            "description": "عرض اختصارات لوحة المفاتيح وتخصيصها",
+            "keywords": "اختصارات مفاتيح أزرار لوحة المفاتيح keys hotkeys shortcuts bindings",
+            "actions": {
+                "playPause": "تشغيل / إيقاف مؤقت",
+                "seekForward": "تقديم 10 ث",
+                "seekBackward": "إرجاع 10 ث",
+                "nextTrack": "الأغنية التالية",
+                "previousTrack": "الأغنية السابقة",
+                "volumeUp": "رفع مستوى الصوت",
+                "volumeDown": "خفض مستوى الصوت",
+                "mute": "كتم / إلغاء الكتم",
+                "shuffle": "تبديل التشغيل العشوائي",
+                "repeat": "تبديل وضع التكرار",
+                "queue": "فتح قائمة الانتظار",
+                "lyrics": "إظهار/إخفاء الكلمات",
+                "search": "الانتقال إلى البحث",
+                "escape": "إغلاق النوافذ المنبثقة",
+                "visualizerNext": "نمط المؤثرات المرئية التالي",
+                "visualizerPrev": "نمط المؤثرات المرئية السابق",
+                "visualizerCycle": "تبديل التنقل التلقائي بين أنماط المؤثرات المرئية",
+                "multiSelectToggle": "تحديد أغنية أو إلغاء تحديدها (فردي)",
+                "multiSelectRange": "تحديد نطاق من الأغاني"
+            },
+            "change": "تغيير اختصار {{action}}",
+            "pressKeys": "اضغط المفاتيح…",
+            "resetOne": "إعادة تعيين {{action}}",
+            "help": "انقر على اختصار، ثم اضغط مجموعة المفاتيح الجديدة. يلغي Esc العملية.",
+            "resetAll": "إعادة تعيين الكل",
+            "customize": "تخصيص"
+        },
+        "pwaAutoUpdate": {
+            "label": "التحديث التلقائي للتطبيق",
+            "description": "تثبيت الإصدارات الجديدة تلقائيًا"
+        },
+        "analytics": {
+            "label": "التحليلات",
+            "description": "إرسال بيانات استخدام مجهولة الهوية للمساعدة في تحسين التطبيق"
+        },
+        "libraryBackup": {
+            "label": "النسخ الاحتياطي للمكتبة",
+            "description": "تصدير مكتبتك وسجلك أو استيرادهما بصيغة JSON",
+            "keywords": "تصدير استيراد نسخ احتياطي export import backup",
+            "invalid": "ليس نسخة احتياطية للمكتبة",
+            "imported": "تم استيراد المكتبة",
+            "nothingNew": "لا يوجد جديد لاستيراده"
+        },
+        "settingsBackup": {
+            "label": "النسخ الاحتياطي للإعدادات",
+            "description": "تصدير كل إعدادات التطبيق أو استيرادها بصيغة JSON",
+            "keywords": "تصدير استيراد نسخ احتياطي export import backup",
+            "invalid": "ليس نسخة احتياطية للإعدادات"
+        },
+        "cache": {
+            "label": "ذاكرة التخزين المؤقت",
+            "description": "تخزّن استجابات API لتقليل عدد الطلبات",
+            "keywords": "مسح ذاكرة التخزين المؤقت كاش clear cache",
+            "cleared": "تم مسح ذاكرة التخزين المؤقت",
+            "clear": "مسح ذاكرة التخزين المؤقت"
+        },
+        "blockedContent": {
+            "label": "المحتوى المحظور",
+            "description": "الفنانون والألبومات والأغاني المخفية من الاقتراحات",
+            "keywords": "حظر إلغاء الحظر إخفاء محظور block unblock hide",
+            "unknownArtist": "الفنان {{id}}",
+            "alwaysHidden": "مخفي دائمًا",
+            "unblock": "إلغاء حظر {{name}}",
+            "clearConfirm": {
+                "title": "إلغاء حظر كل شيء؟",
+                "description": "سيظهر من جديد كل الفنانين والألبومات والأغاني المحظورة.",
+                "confirm": "إلغاء حظر الكل"
+            },
+            "summary_zero": "الفنانون والألبومات والأغاني المخفية من الاقتراحات ({{count}})",
+            "summary_one": "الفنانون والألبومات والأغاني المخفية من الاقتراحات ({{count}})",
+            "summary_two": "الفنانون والألبومات والأغاني المخفية من الاقتراحات ({{count}})",
+            "summary_few": "الفنانون والألبومات والأغاني المخفية من الاقتراحات ({{count}})",
+            "summary_many": "الفنانون والألبومات والأغاني المخفية من الاقتراحات ({{count}})",
+            "summary_other": "الفنانون والألبومات والأغاني المخفية من الاقتراحات ({{count}})",
+            "manage": "إدارة",
+            "clearAll": "مسح الكل",
+            "artists_zero": "الفنانون ({{count}})",
+            "artists_one": "الفنانون ({{count}})",
+            "artists_two": "الفنانون ({{count}})",
+            "artists_few": "الفنانون ({{count}})",
+            "artists_many": "الفنانون ({{count}})",
+            "artists_other": "الفنانون ({{count}})",
+            "albums_zero": "الألبومات ({{count}})",
+            "albums_one": "الألبومات ({{count}})",
+            "albums_two": "الألبومات ({{count}})",
+            "albums_few": "الألبومات ({{count}})",
+            "albums_many": "الألبومات ({{count}})",
+            "albums_other": "الألبومات ({{count}})",
+            "tracks_zero": "الأغاني ({{count}})",
+            "tracks_one": "الأغاني ({{count}})",
+            "tracks_two": "الأغاني ({{count}})",
+            "tracks_few": "الأغاني ({{count}})",
+            "tracks_many": "الأغاني ({{count}})",
+            "tracks_other": "الأغاني ({{count}})"
+        },
+        "sourceLock": {
+            "label": "تثبيت المصدر",
+            "description": "تجربة مصدر واحد فقط وإظهار خطأ إذا لم تتوفر الأغنية فيه",
+            "options": {
+                "auto": "تلقائي"
+            }
+        },
+        "devMode": {
+            "label": "وضع المطوّر",
+            "description": "توجيه كل طلبات API عبر خادم API محلي للكتالوج"
+        },
+        "devModeUrl": {
+            "label": "رابط API لوضع المطوّر",
+            "description": "رابط API المحلي للكتالوج"
+        },
+        "resetLocalData": {
+            "label": "إعادة تعيين البيانات المحلية",
+            "description": "مسح كل التخزين المحلي وذاكرة التخزين المؤقت",
+            "keywords": "مسح حذف إزالة تهيئة clear delete wipe reset",
+            "confirm": {
+                "title": "إعادة تعيين البيانات المحلية؟",
+                "description": "سيؤدي هذا إلى مسح مكتبتك المحلية وإعداداتك وذاكرة التخزين المؤقت على هذا الجهاز. تبقى المزامنة السحابية كما هي.",
+                "descriptionOffline": "سيؤدي هذا إلى مسح مكتبتك المحلية وإعداداتك وذاكرة التخزين المؤقت والتنزيلات للاستماع بلا اتصال على هذا الجهاز. تبقى المزامنة السحابية كما هي.",
+                "confirm": "إعادة تعيين"
+            },
+            "rowDescription": "مسح كل التخزين المحلي وذاكرة التخزين المؤقت (تبقى المزامنة السحابية)",
+            "action": "إعادة تعيين"
+        },
+        "clearCloudData": {
+            "label": "مسح البيانات السحابية",
+            "description": "حذف كل بياناتك من السحابة",
+            "keywords": "حذف الحساب مزامنة سحابة delete account sync cloud",
+            "confirm": {
+                "title": "حذف البيانات السحابية؟",
+                "description": "سيؤدي هذا إلى حذف كل ما تمت مزامنته مع حسابك. لا يمكن التراجع عن ذلك."
+            },
+            "done": "تم حذف البيانات السحابية",
+            "failed": "تعذّر حذف البيانات السحابية",
+            "rowDescription": "حذف كل بياناتك من السحابة؛ لا يمكن التراجع عن ذلك",
+            "action": "مسح"
+        },
+        "about": {
+            "label": "حول Monochrome",
+            "description": "الإصدار والشيفرة المصدرية",
+            "keywords": "الإصدار نسخة المصدر version github",
+            "version": "الإصدار {{version}}",
+            "source": "المصدر"
+        },
+        "importFailed": "فشل الاستيراد"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "بلا فقدان",
+        "high": "عالية",
+        "low": "منخفضة"
+    },
+    "page": {
+        "search": "البحث في الإعدادات",
+        "sections": "أقسام الإعدادات",
+        "noResults": "لم يتم العثور على إعدادات",
+        "noResultsDescription": "لا يوجد ما يطابق «{{query}}»."
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "إعادة تعيين {{label}}",
+    "eq": {
+        "studioDescription": "معادل رسومي وبارامتري وAutoEQ وتصحيح الغرفة لمكبرات الصوت",
+        "modeLabel": "وضع المعادل",
+        "modes": {
+            "legacy": "المعادل الكلاسيكي",
+            "parametric": "المعادل البارامتري",
+            "autoeq": "AutoEQ",
+            "speaker": "معادل مكبرات الصوت"
+        },
+        "howTo": {
+            "label": "طريقة الاستخدام",
+            "legacy": {
+                "title": "المعادل الكلاسيكي - معادل رسومي",
+                "step1": "حدّد عدد النطاقات (3-32) ونطاق الترددات (أدنى/أقصى Hz) في الأعلى لتخصيص تخطيط المعادل.",
+                "step2": "اسحب أشرطة التمرير لتعزيز كل نطاق ترددي أو خفضه. تتوزع النطاقات لوغاريتميًا على النطاق الذي حددته.",
+                "step3": "اختر إعدادًا مسبقًا (تعزيز الجهير، روك، الصوت البشري، إلخ) كنقطة بداية - تتكيّف الإعدادات المسبقة تلقائيًا مع عدد النطاقات.",
+                "step4": "اضبط شريط التضخيم المسبق لرفع المستوى العام أو خفضه - اخفضه إذا سمعت تشويهًا بسبب التعزيز الكبير.",
+                "step5": "احفظ إعداداتك المسبقة المخصصة باسم لتستعيدها لاحقًا.",
+                "step6": "يحفظ «تصدير» المعادل بصيغة EqualizerAPO النصية. ويحفظ «تصدير APO» سطر إعداد GraphicEQ يمكنك لصقه مباشرةً في ملف config.txt الخاص بـ Equalizer APO.",
+                "step7": "يحمّل «استيراد» إعدادات المعادل من ملفات EqualizerAPO النصية أو ملفات CSV بسيطة (التردد/الكسب) - وتُطابَق النقاط مع نطاقاتك الحالية تلقائيًا.",
+                "step8": "انقر على «إعادة تعيين» لإرجاع كل النطاقات إلى 0 dB.",
+                "tip1": "نصيحة: اخفض الترددات المزعجة بدلًا من تعزيز غيرها - فالصوت يكون أنقى وتتجنب التشبّع."
+            },
+            "autoeq": {
+                "title": "AutoEQ - تصحيح سماعات الرأس",
+                "step1": "اختر سماعتك بالبحث في قاعدة البيانات.",
+                "step2": "اختر منحنى الهدف - منحنى Harman هو الأكثر شيوعًا.",
+                "step3": "اضبط نطاقات المرشّحات (عدد أكبر = تصحيح أدق، و10 قيمة افتراضية جيدة).",
+                "step4": "انقر على «تشغيل AutoEQ» - تُنشئ الخوارزمية مرشّحات بارامترية تقرّب استجابة سماعتك من الهدف.",
+                "step5": "يُظهر المنحنى المصحَّح على الرسم البياني النتيجة المتوقعة.",
+                "step6": "احفظ ملف التعريف لتتمكن من التبديل بين السماعات فورًا.",
+                "tip1": "نصيحة: استخدم «تضخيم مسبق تلقائي» لتجنب التشبّع الناتج عن الكسب الموجب في المعادل."
+            },
+            "parametric": {
+                "title": "المعادل البارامتري - تحكم يدوي",
+                "step1": "يدعم كل نطاق أنواع المرشّحات «قمة» و«رف منخفض» و«رف مرتفع»، مع التردد والكسب وQ (عرض النطاق).",
+                "step2": "اضبط كل نطاق على «ستيريو» أو «الوسط» أو «الجوانب» لاختيار الجزء الذي يؤثر فيه من صورة الستيريو.",
+                "step3": "استخدم «إضافة نطاق» وأزرار الإزالة لتغيير عدد المرشّحات.",
+                "step4": "استورد الإعدادات أو صدّرها بصيغة EqualizerAPO لاستخدامها في تطبيقات أخرى.",
+                "tip1": "نصيحة: Q أقل = منحنى أعرض، وQ أعلى = قطع دقيق أضيق.",
+                "tip2": "نصائح الوسط/الجوانب: اضبط النطاق على «الوسط» لمعادلة الصورة المركزية فقط (الصوت البشري، الجهير، الطبل). واضبطه على «الجوانب» لمعادلة اتساع الستيريو فقط (الصدى، الأجواء، الآلات الموزعة على الجانبين). جرّب خفض الترددات المنخفضة في «الجوانب» تحت 200 Hz للحصول على جهير أكثر تماسكًا ومتوافق مع الصوت الأحادي - أو عزّز الحضور في «الوسط» حول 2-5 kHz لإبراز الصوت البشري دون المساس بالجوانب."
+            },
+            "speaker": {
+                "title": "معادل مكبرات الصوت - تصحيح الغرفة",
+                "step1": "اختر إعداد مكبرات الصوت (2.0 أو 5.1 أو 7.1).",
+                "step2": "انقر على علامة تبويب قناة (أمامي يسار، أمامي يمين، إلخ) للعمل على مكبر صوت واحد في كل مرة.",
+                "step3": "القياس: انقر على زر الميكروفون - تُشغَّل ضوضاء وردية لمدة 5 ثوانٍ بينما يلتقط الميكروفون استجابة الغرفة. أو استورد ملف قياس من REW أو أداة مشابهة.",
+                "step4": "اختر هدفًا - يُنصح بـ Harman In-Room لمكبرات الصوت.",
+                "step5": "اضبط «حد الجهير» (لا معادلة تحته) و«حد الغرفة» (لا معادلة فوقه) - تُظهر الخطوط على الرسم البياني النطاق الفعّال.",
+                "step6": "انقر على AutoEQ لإنشاء مرشّحات تصحيح لتلك القناة.",
+                "step7": "اضبط المرشّحات بدقة في قائمة النطاقات أدناه.",
+                "step8": "كرّر ذلك لكل قناة، ثم صدّر JSON بكل القنوات.",
+                "tip1": "نصيحة: ضع الميكروفون في موضع الاستماع. قِس كل مكبر صوت على حدة للحصول على أفضل النتائج."
+            }
+        },
+        "target": "الهدف",
+        "minHz": "أدنى Hz",
+        "maxHz": "أقصى Hz",
+        "preamp": "التضخيم المسبق",
+        "autoeq": {
+            "loadFailed": "تعذّر تحميل القياس",
+            "noCorrection": "لا حاجة إلى تصحيح لهذا الهدف",
+            "applied_zero": "تم تطبيق {{count}} مرشّح",
+            "applied_one": "تم تطبيق مرشّح واحد",
+            "applied_two": "تم تطبيق مرشّحين",
+            "applied_few": "تم تطبيق {{count}} مرشّحات",
+            "applied_many": "تم تطبيق {{count}} مرشّحًا",
+            "applied_other": "تم تطبيق {{count}} مرشّح",
+            "selected": "المحدد: {{name}}",
+            "filterBands": "نطاقات المرشّحات",
+            "sampleRate": "معدل العينة",
+            "run": "تشغيل AutoEQ",
+            "autoPreamp": "تضخيم مسبق تلقائي",
+            "runToSave": "شغّل AutoEQ لحفظ ملف تعريف",
+            "profileMeta_zero": "{{target}} · {{count}} نطاق",
+            "profileMeta_one": "{{target}} · نطاق واحد",
+            "profileMeta_two": "{{target}} · نطاقان",
+            "profileMeta_few": "{{target}} · {{count}} نطاقات",
+            "profileMeta_many": "{{target}} · {{count}} نطاقًا",
+            "profileMeta_other": "{{target}} · {{count}} نطاق"
+        },
+        "profiles": {
+            "applied": "تم تطبيق {{name}}",
+            "saved": "تم حفظ ملف التعريف",
+            "name": "اسم ملف التعريف",
+            "list": "ملفات التعريف المحفوظة",
+            "apply": "تطبيق {{name}}",
+            "load": "تحميل {{name}}",
+            "delete": "حذف {{name}}",
+            "save": "حفظ ملف التعريف",
+            "loaded": "تم تحميل «{{name}}»",
+            "unnamed": "بلا اسم"
+        },
+        "graphic": {
+            "bands": "النطاقات",
+            "importFailed": "تعذّرت قراءة ملف المعادل هذا",
+            "imported": "تم استيراد المعادل",
+            "exportApo": "تصدير APO"
+        },
+        "headphones": {
+            "types": {
+                "all": "كل الأنواع",
+                "overEar": "فوق الأذن",
+                "inEar": "داخل الأذن"
+            },
+            "search": "البحث عن سماعات",
+            "loadingDatabase": "جارٍ تحميل قاعدة بيانات السماعات…",
+            "searchCount_zero": "البحث في {{count}} سماعة",
+            "searchCount_one": "البحث في سماعة واحدة",
+            "searchCount_two": "البحث في سماعتين",
+            "searchCount_few": "البحث في {{count}} سماعات",
+            "searchCount_many": "البحث في {{count}} سماعة",
+            "searchCount_other": "البحث في {{count}} سماعة",
+            "type": "نوع السماعة",
+            "label": "السماعات",
+            "loading": "جارٍ التحميل",
+            "noResults": "لا توجد سماعات تطابق «{{query}}»."
+        },
+        "parametric": {
+            "types": {
+                "peaking": "قمة",
+                "lowShelf": "رف منخفض",
+                "highShelf": "رف مرتفع"
+            },
+            "channels": {
+                "stereo": "ستيريو",
+                "mid": "الوسط",
+                "side": "الجوانب"
+            },
+            "bandType": "نوع النطاق {{band}}",
+            "bandFrequency": "تردد النطاق {{band}} (Hz)",
+            "bandGain": "كسب النطاق {{band}}",
+            "bandQ": "Q للنطاق {{band}}",
+            "bandChannel": "قناة النطاق {{band}}",
+            "removeBand": "إزالة النطاق {{band}}",
+            "addBand": "إضافة نطاق"
+        },
+        "presets": {
+            "custom": "مخصص",
+            "customItem": "★ {{name}}",
+            "nameRequired": "أدخل اسمًا للإعداد المسبق",
+            "saved": "تم حفظ الإعداد المسبق",
+            "label": "الإعداد المسبق",
+            "delete": "حذف الإعداد المسبق",
+            "newName": "اسم الإعداد المسبق الجديد",
+            "name": "اسم الإعداد المسبق",
+            "flat": "مستوٍ",
+            "bassBoost": "تعزيز الجهير",
+            "bassReducer": "تقليل الجهير",
+            "trebleBoost": "تعزيز الحدة",
+            "trebleReducer": "تقليل الحدة",
+            "vocalBoost": "تعزيز الصوت البشري",
+            "loudness": "جهارة",
+            "rock": "روك",
+            "pop": "بوب",
+            "classical": "كلاسيكي",
+            "jazz": "جاز",
+            "electronic": "إلكتروني",
+            "hipHop": "هيب هوب",
+            "rAndB": "R&B",
+            "acoustic": "أكوستيك",
+            "podcast": "بودكاست / كلام"
+        },
+        "graph": {
+            "label": "الاستجابة الترددية",
+            "original": "الأصلي",
+            "corrected": "المصحَّح"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "أمامي يسار",
+                "fr": "أمامي يمين",
+                "c": "وسط",
+                "lfe": "مضخم الجهير",
+                "sl": "محيطي يسار",
+                "sr": "محيطي يمين",
+                "sbl": "خلفي يسار",
+                "sbr": "خلفي يمين"
+            },
+            "micDenied": "رُفض الوصول إلى الميكروفون",
+            "measureFailed": "فشل القياس",
+            "points_zero": "{{count}} نقطة",
+            "points_one": "{{count}} نقطة",
+            "points_two": "{{count}} نقطة",
+            "points_few": "{{count}} نقطة",
+            "points_many": "{{count}} نقطة",
+            "points_other": "{{count}} نقطة",
+            "requestingMic": "جارٍ طلب الميكروفون…",
+            "measuring": "جارٍ القياس… {{percent}}",
+            "measuringAll": "جارٍ قياس الكل… {{percent}}",
+            "measuredAll": "{{points}} ← {{channels}}",
+            "channelCount_zero": "{{count}} قناة",
+            "channelCount_one": "قناة واحدة",
+            "channelCount_two": "قناتان",
+            "channelCount_few": "{{count}} قنوات",
+            "channelCount_many": "{{count}} قناة",
+            "channelCount_other": "{{count}} قناة",
+            "measured": "{{points}} (مُقاسة)",
+            "measurementInvalid": "تعذّرت قراءة هذا القياس",
+            "targetInvalid": "تعذّرت قراءة هذا الهدف",
+            "optimized": "تم تحسين {{channel}}",
+            "optimizedCount_zero": "تم تحسين {{count}} قناة",
+            "optimizedCount_one": "تم تحسين قناة واحدة",
+            "optimizedCount_two": "تم تحسين قناتين",
+            "optimizedCount_few": "تم تحسين {{count}} قنوات",
+            "optimizedCount_many": "تم تحسين {{count}} قناة",
+            "optimizedCount_other": "تم تحسين {{count}} قناة",
+            "loaded_zero": "تم التحميل: {{count}} قناة",
+            "loaded_one": "تم التحميل: قناة واحدة",
+            "loaded_two": "تم التحميل: قناتان",
+            "loaded_few": "تم التحميل: {{count}} قنوات",
+            "loaded_many": "تم التحميل: {{count}} قناة",
+            "loaded_other": "تم التحميل: {{count}} قناة",
+            "error": "خطأ: {{message}}",
+            "invalidJson": "صيغة JSON غير صالحة",
+            "configs": {
+                "stereo": "2.0 ستيريو",
+                "surround51": "5.1 محيطي",
+                "surround71": "7.1 محيطي"
+            },
+            "measure": "قياس الغرفة بالضوضاء الوردية",
+            "importMeasurement": "استيراد ملف قياس",
+            "clearMeasurement": "مسح القياس",
+            "layout": "التخطيط",
+            "exportJson": "تصدير JSON",
+            "importJson": "استيراد JSON",
+            "channel": "قناة مكبر الصوت",
+            "noMeasurement": "لا يوجد قياس",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "AutoEQ للكل",
+            "measureAll": "قياس الكل",
+            "importTarget": "استيراد منحنى الهدف",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "حد الجهير",
+            "roomLimit": "حد الغرفة",
+            "profilesSaveFailed": "تعذّر حفظ ملفات تعريف مكبرات الصوت",
+            "defaultProfileName": "مكبر الصوت {{config}}",
+            "profileName": "اسم ملف تعريف مكبر الصوت",
+            "profiles": "ملفات تعريف مكبرات الصوت المحفوظة",
+            "profileMeta_zero": "{{config}} · {{count}} قناة",
+            "profileMeta_one": "{{config}} · {{count}} قناة",
+            "profileMeta_two": "{{config}} · {{count}} قناة",
+            "profileMeta_few": "{{config}} · {{count}} قناة",
+            "profileMeta_many": "{{config}} · {{count}} قناة",
+            "profileMeta_other": "{{config}} · {{count}} قناة"
+        }
+    }
+}

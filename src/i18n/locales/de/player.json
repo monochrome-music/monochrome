@@ -1,0 +1,136 @@
+{
+    "bar": {
+        "label": "Player"
+    },
+    "nowPlaying": {
+        "label": "Aktuelle Wiedergabe",
+        "close": "Aktuelle Wiedergabe schließen",
+        "upNext": "Als Nächstes",
+        "showLyrics": "Songtext anzeigen",
+        "hideLyrics": "Songtext ausblenden",
+        "showUi": "Oberfläche einblenden",
+        "hideUi": "Oberfläche ausblenden",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Aktuelle Wiedergabe schließen",
+        "hideUi": "Oberfläche ein-/ausblenden",
+        "pauseResume": "Abspielen oder pausieren",
+        "next": "Nächster Titel",
+        "previous": "Vorheriger Titel",
+        "toggleLyrics": "Songtext ein-/ausblenden",
+        "openNowPlaying": "Aktuelle Wiedergabe öffnen"
+    },
+    "partyButton": {
+        "defaultName": "Listening-Party",
+        "summary_one": "{{name}} ({{count}} Zuhörer)",
+        "summary_other": "{{name}} ({{count}} Zuhörer)",
+        "open": "Listening-Party öffnen: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Warteschlange ausblenden",
+        "hideLyrics": "Songtext ausblenden",
+        "noLyrics": "Kein Songtext"
+    },
+    "download": {
+        "file": "Datei herunterladen"
+    },
+    "radio": {
+        "loading": "Wir suchen weitere Songs für dich…"
+    },
+    "seek": "Wiedergabeposition",
+    "sleep": {
+        "title": "Sleep-Timer",
+        "titleActive": "Sleep-Timer (an)",
+        "endOfTrack": "Ende des Titels",
+        "extend": "+{{duration}}",
+        "off": "Aus",
+        "customMinutes": "Eigene Minutenzahl",
+        "customPlaceholder": "Min.",
+        "start": "Starten",
+        "stopAfterTrack": "Die Wiedergabe stoppt nach diesem Titel",
+        "set_one": "Sleep-Timer auf {{count}} Minute gestellt",
+        "set_other": "Sleep-Timer auf {{count}} Minuten gestellt",
+        "turnedOff": "Sleep-Timer ausgeschaltet"
+    },
+    "transport": {
+        "enableShuffle": "Zufallswiedergabe aktivieren",
+        "disableShuffle": "Zufallswiedergabe deaktivieren",
+        "repeatOff": "Wiederholen aus",
+        "repeatAll": "Alle wiederholen",
+        "repeatOne": "Titel wiederholen"
+    },
+    "volume": {
+        "label": "Lautstärke",
+        "mute": "Stumm",
+        "unmute": "Ton an"
+    },
+    "notices": {
+        "report": "Problem melden"
+    },
+    "queue": {
+        "clearConfirm": "Warteschlange leeren?",
+        "clearConfirmLabel": "Leeren",
+        "startRadio": "Endlos-Radio starten",
+        "stopRadio": "Endlos-Radio stoppen",
+        "titleWithCount": "Warteschlange · {{total}}",
+        "download": "Warteschlange herunterladen",
+        "likeAll": "Alle favorisieren",
+        "addToPlaylist": "Warteschlange zur Playlist hinzufügen",
+        "clear": "Leeren",
+        "empty": "Die Warteschlange ist leer.",
+        "blocked": "Blockiert: {{reason}}",
+        "reorder": "{{title}} verschieben. Mit Alt und Pfeiltasten bewegen",
+        "remove": "{{title}} aus der Warteschlange entfernen"
+    },
+    "lyrics": {
+        "options": "Songtext-Optionen",
+        "syncOffset": "Sync-Versatz: {{offset}}",
+        "earlier": "{{step}} früher",
+        "later": "{{step}} später",
+        "resetOffset": "Versatz zurücksetzen",
+        "romajiMode": "Japanisch durch Romaji ersetzen",
+        "downloadLrc": "LRC herunterladen",
+        "downloadTtml": "TTML herunterladen",
+        "downloadText": "Text herunterladen",
+        "romanization": "Umschrift",
+        "translate": "Ins Englische übersetzen",
+        "nothingPlaying": "Keine Wiedergabe",
+        "nothingPlayingHint": "Spiel einen Titel ab, um den Songtext zu sehen."
+    },
+    "visualizer": {
+        "label": "Visualizer",
+        "show": "Visualizer anzeigen",
+        "preset": "Preset",
+        "autoCycle": "Presets automatisch wechseln",
+        "autoCycleOn": "Automatischer Preset-Wechsel an",
+        "autoCycleOff": "Automatischer Preset-Wechsel aus",
+        "warning": {
+            "title": "Warnung zur Lichtempfindlichkeit",
+            "description": "Der Visualizer enthält blinkende Lichter und sich schnell bewegende Muster, die bei Menschen mit fotosensitiver Epilepsie Anfälle auslösen können. Vorsicht ist geboten.",
+            "confirm": "Fortfahren & nicht mehr anzeigen"
+        },
+        "presets": {
+            "lcd": "LCD-Pixel",
+            "particles": "Partikel",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Vorheriges Preset",
+        "nextPreset": "Nächstes Preset"
+    },
+    "connect": {
+        "playingOn": "Wird auf {{device}} abgespielt",
+        "playingTrackOn": "{{track}} · Wird auf {{device}} abgespielt",
+        "connect": "Mit Gerät verbinden",
+        "moved": "Wiedergabe auf {{device}} übertragen",
+        "movedElsewhere": "Wiedergabe auf ein anderes Gerät übertragen",
+        "devices": "Geräte",
+        "hint": "Schalte das unter Einstellungen → Wiedergabe aus, um auf jedem Gerät andere Songs abzuspielen.",
+        "thisDevice": "{{name}} (dieses Gerät)",
+        "playing": "Läuft",
+        "remoteProgress": "Fortschritt auf anderem Gerät",
+        "playHere": "Hier abspielen"
+    }
+}

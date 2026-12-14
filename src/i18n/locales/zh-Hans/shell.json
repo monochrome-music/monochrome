@@ -1,0 +1,226 @@
+{
+    "nav": {
+        "home": "首页",
+        "library": "音乐库",
+        "recent": "最近播放",
+        "unreleased": "未发行",
+        "donate": "捐助",
+        "settings": "设置",
+        "about": "关于",
+        "getApp": "下载应用",
+        "parties": "一起听"
+    },
+    "sidebar": {
+        "label": "主导航",
+        "home": "Monochrome 首页",
+        "expand": "展开侧边栏",
+        "collapse": "收起侧边栏",
+        "closeMenu": "关闭菜单",
+        "more": "更多",
+        "pinned": "已固定"
+    },
+    "header": {
+        "openMenu": "打开菜单",
+        "back": "后退",
+        "forward": "前进",
+        "account": "账号"
+    },
+    "search": {
+        "placeholder": "搜索歌曲、艺人、专辑…",
+        "recent": "最近搜索",
+        "suggestions": "搜索建议",
+        "removeHistory": "从搜索历史中移除“{{query}}”",
+        "clearHistory": "清空所有历史"
+    },
+    "notFound": {
+        "title": "页面不存在",
+        "description": "此页面不存在或已被移动。",
+        "goHome": "返回首页"
+    },
+    "routeError": {
+        "title": "此页面崩溃了",
+        "retry": "重试"
+    },
+    "update": {
+        "title": "有可用更新",
+        "desktopDescription": "Monochrome {{version}} 现已推出。",
+        "webDescription": "Monochrome 有新版本可用。",
+        "action": "立即更新",
+        "failed": "更新失败"
+    },
+    "ui": {
+        "explicit": {
+            "label": "含露骨内容",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "已暂停",
+            "nowPlaying": "正在播放"
+        },
+        "media": {
+            "play": "播放 {{title}}",
+            "pause": "暂停 {{title}}"
+        },
+        "track": {
+            "select": "选择 {{title}}",
+            "moreOptions": "更多选项"
+        },
+        "shelf": {
+            "scrollBackward": "向左滚动",
+            "scrollForward": "向右滚动"
+        },
+        "skeleton": {
+            "page": "正在加载",
+            "tracks": "正在加载歌曲"
+        },
+        "spinner": {
+            "loading": "正在加载"
+        },
+        "search": {
+            "clear": "清除搜索"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "通知",
+            "close": "关闭通知"
+        }
+    },
+    "palette": {
+        "label": "命令面板",
+        "placeholder": "搜索命令、音乐、设置…",
+        "searchSettings": "搜索设置…",
+        "empty": "未找到命令",
+        "settingsGroup": "设置 • {{tab}}",
+        "footer": {
+            "navigate": "切换",
+            "select": "选择",
+            "close": "关闭"
+        },
+        "groups": {
+            "navigation": "导航",
+            "playback": "播放",
+            "nowPlaying": "正在播放",
+            "view": "视图",
+            "queue": "播放队列",
+            "audio": "音频",
+            "account": "账号",
+            "library": "音乐库",
+            "theme": "主题",
+            "system": "系统"
+        },
+        "nav": {
+            "goTo": "前往{{page}}",
+            "home": "首页",
+            "library": "音乐库",
+            "libraryKeywords": "收藏 歌单 喜欢 我喜欢 favorites playlists liked",
+            "recent": "最近播放",
+            "recentKeywords": "历史 播放历史 记录 history",
+            "unreleased": "未发行",
+            "parties": "一起听",
+            "partiesKeywords": "派对 一起听 同步收听 房间 party together",
+            "settings": "设置",
+            "settingsKeywords": "偏好 选项 设定 配置 preferences options",
+            "about": "关于",
+            "donate": "捐助",
+            "donateKeywords": "支持 捐赠 赞助 打赏 support donation",
+            "download": "下载应用",
+            "downloadKeywords": "安装 桌面版 手机版 客户端 安卓 苹果 install desktop mobile android ios",
+            "account": "账号",
+            "accountKeywords": "个人主页 资料 用户 profile"
+        },
+        "quality": {
+            "lossless": "无损（FLAC）",
+            "high": "高（AAC 320）",
+            "low": "低（AAC 96）"
+        },
+        "commands": {
+            "nextTrack": "下一首",
+            "previousTrack": "上一首",
+            "likeTrack": "喜欢当前歌曲",
+            "startRadio": "开启无限电台",
+            "stopRadio": "停止无限电台",
+            "openNowPlaying": "打开正在播放",
+            "shuffle": "切换随机播放",
+            "repeat": "切换循环模式",
+            "mute": "静音",
+            "unmute": "取消静音",
+            "volumeUp": "调高音量",
+            "volumeDown": "调低音量",
+            "showQueue": "显示播放队列",
+            "clearQueue": "清空播放队列",
+            "showLyrics": "显示歌词",
+            "visualizerOn": "开启可视化效果",
+            "visualizerOff": "关闭可视化效果",
+            "visualizerPreset": "可视化效果：{{preset}}",
+            "quality": "在线播放音质：{{quality}}",
+            "sleepTimer_other": "睡眠定时：{{count}} 分钟",
+            "sleepTimerOff": "关闭睡眠定时",
+            "signInDiscord": "使用 Discord 登录",
+            "createPlaylist": "创建歌单",
+            "downloadTrack": "下载当前歌曲",
+            "likeQueue": "喜欢队列中的全部歌曲",
+            "downloadQueue": "下载播放队列",
+            "viewProfile": "查看个人主页",
+            "editProfile": "编辑资料",
+            "createFolder": "创建文件夹",
+            "theme": "主题：{{theme}}",
+            "clearCache": "清除缓存",
+            "shortcuts": "查看键盘快捷键",
+            "exportData": "导出数据",
+            "searchSettings": "搜索设置…"
+        },
+        "keywords": {
+            "likeTrack": "喜欢 收藏 红心 取消喜欢 favorite unlike heart",
+            "radio": "电台 自动播放 相似 推荐 autoplay similar",
+            "nowPlaying": "全屏 封面 正在播放 fullscreen cover",
+            "volumeUp": "音量 调大 增大 louder",
+            "volumeDown": "音量 调小 减小 quieter softer",
+            "visualizerPreset": "预设 可视化 效果 preset visualizer",
+            "quality": "音质 码率 比特率 无损 quality bitrate flac",
+            "sleepTimer": "睡眠 定时 定时关闭 停止 sleep timer stop",
+            "createPlaylist": "新建 歌单 创建 new playlist",
+            "downloadTrack": "下载 保存 当前 download save current",
+            "likeQueue": "全部喜欢 收藏 红心 like all favorite heart",
+            "downloadQueue": "下载 保存 全部 download save all",
+            "viewProfile": "个人主页 资料 账号 用户 我 profile account user me",
+            "editProfile": "编辑 资料 用户名 头像 昵称 显示名称 edit profile username avatar",
+            "createFolder": "新建 文件夹 创建 整理 create new folder organize",
+            "theme": "主题 外观 皮肤 配色 theme appearance {{theme}}",
+            "clearCache": "缓存 清除 清理 重置 cache clear reset clean",
+            "shortcuts": "键盘 快捷键 热键 按键 keyboard shortcuts hotkeys",
+            "exportData": "导出 备份 数据 保存 export backup data",
+            "searchSettings": "设置 查找 搜索 偏好 选项 配置 setting find search preference"
+        },
+        "toasts": {
+            "queueEmpty": "播放队列为空",
+            "profileFailed": "无法加载个人主页",
+            "themeSet": "主题已设为 {{theme}}",
+            "cacheCleared": "缓存已清除"
+        }
+    },
+    "about": {
+        "title": "关于 Monochrome",
+        "description": "Monochrome 是一款轻量、注重隐私的音乐流媒体客户端，专为高保真音频播放而设计。它采用现代 Web 技术构建，带来简洁、无干扰的聆听体验。",
+        "support": {
+            "title": "支持 Monochrome",
+            "description": "如果 Monochrome 对你有帮助，并且你有能力的话，欢迎考虑捐助。<br/>捐助将用于支付服务器和域名费用，也是对我们的支持 :)",
+            "donate": "捐助 Monochrome",
+            "star": "在 GitHub 上点 Star"
+        },
+        "credit": "由 <link>{{name}}</link> 用 <heart/> 打造。",
+        "love": "爱",
+        "commissions": "我们也承接付费代码定制（恕不提供免费服务）！详情请联系我们任意一位成员。",
+        "contributors": {
+            "title": "贡献者列表：",
+            "failed": "无法获取贡献者列表",
+            "loading": "正在加载贡献者",
+            "count_other": "贡献次数：{{value}}"
+        },
+        "version": "版本 {{version}}",
+        "commit": "提交",
+        "disclaimer": "本应用为独立客户端，与任何音乐流媒体服务均无关联，也未获得其认可。",
+        "legal": "本应用不托管、存储或分发任何媒体文件。<br/>通过本应用显示或访问的所有内容均由互联网上公开可用的第三方服务和 API 提供。<br/>我们不控制、运营或维护任何外部内容来源，也不对第三方所提供内容的准确性、可用性或合法性负责。<br/>用户须对自己使用本应用的方式自行负责，并确保其使用符合所在司法管辖区的适用法律法规。"
+    }
+}

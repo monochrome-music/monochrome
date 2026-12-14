@@ -1,4 +1,5 @@
 import { Disc3 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { AlbumPage, Track } from '@/engine/types';
 import { ConnectedTrackList, type PlaySource } from '@/features/shared';
 import styles from './Album.module.css';
@@ -22,6 +23,7 @@ export function AlbumCredits({ page }: { page: AlbumPage }) {
 }
 
 export function AlbumTracks({ page }: { page: AlbumPage }) {
+    const { t } = useTranslation();
     const { album, tracks } = page;
     const discs = groupByDisc(tracks);
     const source: PlaySource = { key: `album:${album.id}`, artistId: album.artist.id };
@@ -29,16 +31,16 @@ export function AlbumTracks({ page }: { page: AlbumPage }) {
     if (discs.length < 2) return <ConnectedTrackList tracks={tracks} context={source} label={album.title} />;
 
     return discs.map(([disc, discTracks]) => (
-        <section key={disc} className={styles.disc} aria-label={`Disc ${disc}`}>
+        <section key={disc} className={styles.disc} aria-label={t('catalog.album.disc', { number: disc })}>
             <h3 className={styles.discTitle}>
                 <Disc3 aria-hidden="true" />
-                Disc {disc}
+                {t('catalog.album.disc', { number: disc })}
             </h3>
             <ConnectedTrackList
                 tracks={discTracks}
                 queue={tracks}
                 context={source}
-                label={`${album.title}, disc ${disc}`}
+                label={t('catalog.album.discLabel', { title: album.title, number: disc })}
             />
         </section>
     ));

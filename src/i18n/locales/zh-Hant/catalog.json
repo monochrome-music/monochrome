@@ -1,0 +1,178 @@
+{
+    "moreOptions": "「{{name}}」的更多選項",
+    "similarArtists": "類似藝人",
+    "dmca": {
+        "title": "無法使用",
+        "description": "由於 DMCA 通知，此內容目前無法使用。"
+    },
+    "mix": {
+        "title": "混合歌單無法使用",
+        "description": "目前的曲庫不提供混合歌單。"
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "歌曲",
+        "playTrack": "播放歌曲",
+        "moreFromAlbum": "專輯中的其他歌曲",
+        "similar": "類似歌曲"
+    },
+    "trackInfo": {
+        "unreleased": "未發行歌曲",
+        "notes": "備註",
+        "sourceUrl": "來源網址",
+        "lossless": "無損",
+        "yes": "是",
+        "fields": {
+            "artist": "藝人",
+            "era": "時期",
+            "timeline": "時間軸",
+            "category": "類別",
+            "trackNumber": "曲目編號",
+            "duration": "長度",
+            "quality": "音質",
+            "availableLength": "可播放長度",
+            "album": "專輯",
+            "releaseDate": "發行日期",
+            "discNumber": "光碟編號",
+            "version": "版本",
+            "explicit": "兒少不宜",
+            "isrc": "ISRC",
+            "label": "唱片公司",
+            "copyright": "版權",
+            "trackId": "歌曲 ID",
+            "albumId": "專輯 ID"
+        }
+    },
+    "album": {
+        "play": "播放專輯",
+        "moreFrom": "{{name}} 的更多專輯",
+        "epsFrom": "{{name}} 的 EP 和單曲",
+        "similar": "類似專輯",
+        "disc": "光碟 {{number}}",
+        "discLabel": "{{title}}，光碟 {{number}}"
+    },
+    "artist": {
+        "radio": "電台",
+        "downloadDiscography": "下載所有作品",
+        "noReleasesToDownload": "沒有可下載的作品",
+        "readMore": "閱讀更多",
+        "biography": "藝人簡介",
+        "inLibrary_other": "在你的音樂庫中（{{count}}）",
+        "hide": "隱藏",
+        "show": "顯示",
+        "yourTracks": "你收藏的 {{name}} 歌曲",
+        "popular": "熱門歌曲",
+        "popularBy": "{{name}} 的熱門歌曲",
+        "noReleases": "找不到任何作品",
+        "epsAndSingles": "EP 和單曲",
+        "compilations": "合輯",
+        "unreleased": {
+            "loading": "載入中…",
+            "failed": "載入失敗",
+            "none": "沒有未發行企劃",
+            "load": "載入未發行企劃"
+        },
+        "socials": {
+            "label": "{{name}} 的連結",
+            "website": "網站",
+            "websites": "網站",
+            "moreLinks": "更多連結",
+            "moreLinksCount_other": "更多連結（{{count}}）",
+            "groupLinks_other": "{{name}}（{{count}} 個連結）"
+        }
+    },
+    "podcasts": {
+        "browse": "瀏覽 Podcast",
+        "search": "搜尋 Podcast",
+        "resultsFor": "「{{query}}」的搜尋結果",
+        "trending": "熱門趨勢",
+        "searchFailed": "無法搜尋 Podcast",
+        "trendingFailed": "無法載入熱門 Podcast",
+        "noResults": "找不到 Podcast。",
+        "noTrending": "找不到熱門 Podcast。",
+        "unknown": "未知的 Podcast",
+        "episodes": "單集",
+        "episodeCount_other": "{{count}} 集",
+        "episodesFailed": "無法載入單集",
+        "noEpisodes": "目前還沒有單集。",
+        "playLatest": "播放最新單集"
+    },
+    "unreleased": {
+        "title": "未發行音樂",
+        "song": "未發行歌曲",
+        "artist": "未發行藝人",
+        "project": "未發行企劃",
+        "projectNoun": "企劃",
+        "projects": "企劃",
+        "byArtist": "<link>{{name}}</link> 的作品",
+        "fromProject": "來自 <link>{{name}}</link>",
+        "backTo": "返回 {{name}}",
+        "available_other": "{{count}} 首可播放",
+        "playProject": "播放企劃",
+        "projectTracks": "{{name}} 的歌曲",
+        "noTracks": "此企劃中沒有歌曲。",
+        "moreFrom": "{{name}} 的更多未發行作品",
+        "noArtistMatches": "找不到符合搜尋條件的藝人。",
+        "noData": "目前沒有未發行音樂資料。",
+        "credit": "未發行歌曲和資訊由 <link>ArtistGrid</link> 提供，歡迎考慮贊助他們。",
+        "searchArtists": "搜尋藝人",
+        "loadFailed": "無法載入未發行音樂",
+        "searchResults_other": "搜尋結果（{{count}} 首歌曲）",
+        "searchResultsLabel": "搜尋結果",
+        "noSongs": "找不到歌曲。",
+        "projectCount_other": "{{count}} 個未發行企劃",
+        "shufflePlay": "隨機播放",
+        "searchSongs": "搜尋所有未發行歌曲"
+    },
+    "home": {
+        "welcome": {
+            "title": "歡迎使用 Monochrome",
+            "description": "你還沒有聽過任何音樂。搜尋你喜愛的歌曲，馬上開始吧！"
+        },
+        "tabs": {
+            "label": "首頁分區",
+            "explore": "熱門新歌",
+            "editorsPicks": "編輯精選"
+        },
+        "noEditorsPicks": "目前沒有編輯精選。",
+        "jumpBackIn": {
+            "title": "繼續聆聽",
+            "empty": "目前還沒有最近播放的項目…",
+            "clearConfirm": "要清除最近的活動嗎？",
+            "clear": "清除",
+            "clearLabel": "清除最近的活動"
+        },
+        "refresh": "重新整理",
+        "recommendedSongs": "推薦歌曲",
+        "noSongs": "找不到推薦歌曲。",
+        "infiniteRadio": "無限電台",
+        "recommendedAlbums": "推薦專輯",
+        "albumsEmpty": "多告訴我們一些你喜歡的音樂，我們才能為你推薦專輯！",
+        "albumsFailed": "無法載入推薦專輯。",
+        "recommendedArtists": "推薦藝人",
+        "artistsEmpty": "多聽一些音樂，就能獲得藝人推薦。",
+        "artistsFailed": "無法載入推薦藝人。",
+        "explore": {
+            "newAndNoteworthy": "新鮮推薦",
+            "trendingTracks": "熱門歌曲",
+            "trendingAlbums": "熱門專輯",
+            "genres": "曲風",
+            "genreEmpty": "此曲風目前沒有內容。",
+            "empty": "目前沒有可探索的內容。"
+        }
+    },
+    "search": {
+        "documentTitle": "搜尋：{{query}}",
+        "title": "「{{query}}」的搜尋結果",
+        "tabsLabel": "搜尋結果類型",
+        "podcasts": "Podcast",
+        "failed": "搜尋失敗",
+        "tracksMatching": "符合「{{query}}」的歌曲",
+        "empty": {
+            "tracks": "找不到歌曲。",
+            "albums": "找不到專輯。",
+            "artists": "找不到藝人。",
+            "podcasts": "找不到 Podcast。"
+        }
+    }
+}

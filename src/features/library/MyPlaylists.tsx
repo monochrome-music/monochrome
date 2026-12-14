@@ -1,4 +1,5 @@
 import { FolderPlus, Plus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { openCreatePlaylist, openFolderForm, UserPlaylistCard } from '@/features/shared';
 import { useLibrary } from '@/stores/library';
 import { Button, MediaCardSkeleton, MediaGrid, Section } from '@/ui';
@@ -8,6 +9,7 @@ import { PLAYLIST_DRAG_TYPE } from './folderDrop';
 import styles from './Library.module.css';
 
 export function MyPlaylists({ loaded }: { loaded: boolean }) {
+    const { t } = useTranslation();
     const folders = useLibrary((state) => state.folders);
     const playlists = useLibrary((state) => state.playlists);
     const foldered = new Set(folders.flatMap((folder) => folder.playlists));
@@ -15,14 +17,14 @@ export function MyPlaylists({ loaded }: { loaded: boolean }) {
 
     return (
         <Section
-            title="My Playlists"
+            title={t('library.myPlaylists.title')}
             actions={
                 <>
                     <Button size="sm" variant="ghost" icon={<FolderPlus />} onClick={() => openFolderForm()}>
-                        New folder
+                        {t('library.myPlaylists.newFolder')}
                     </Button>
                     <Button size="sm" variant="secondary" icon={<Plus />} onClick={() => openCreatePlaylist()}>
-                        New playlist
+                        {t('library.myPlaylists.newPlaylist')}
                     </Button>
                 </>
             }
@@ -47,7 +49,7 @@ export function MyPlaylists({ loaded }: { loaded: boolean }) {
                             </div>
                         ))}
                         {!folders.length && !playlists.length && (
-                            <CreateCard icon={<Plus />} title="Create playlist" onClick={() => openCreatePlaylist()} />
+                            <CreateCard icon={<Plus />} title={t('library.myPlaylists.create')} onClick={() => openCreatePlaylist()} />
                         )}
                     </>
                 ) : (

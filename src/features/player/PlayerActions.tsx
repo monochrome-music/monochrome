@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Download, ListMusic, MicVocal } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useLayout } from '@/app/layoutStore';
 import { offlineSupported } from '@/engine/offline/files';
 import { canSaveOffline } from '@/engine/offline/model';
@@ -14,8 +15,10 @@ import styles from './PlayerActions.module.css';
 import { AddToPlaylistButton } from './TrackBadges';
 
 export function PanelToggle({ view }: { view: 'queue' | 'lyrics' }) {
+    const { t } = useTranslation();
     const open = useLayout((state) => state.sidePanel === view);
-    const label = view === 'queue' ? 'Queue' : 'Lyrics';
+    const label = view === 'queue' ? t('common.nouns.queue') : t('common.nouns.lyrics');
+    const hideLabel = view === 'queue' ? t('player.panels.hideQueue') : t('player.panels.hideLyrics');
     const trackId = usePlayer((state) => state.track?.id);
     const noLyrics = useLyricsAvailability(
         (state) => view === 'lyrics' && trackId !== undefined && state.known.get(String(trackId)) === false
@@ -23,7 +26,7 @@ export function PanelToggle({ view }: { view: 'queue' | 'lyrics' }) {
     const disabled = noLyrics && !open;
     return (
         <IconButton
-            label={disabled ? 'No lyrics' : open ? `Hide ${label.toLowerCase()}` : label}
+            label={disabled ? t('player.panels.noLyrics') : open ? hideLabel : label}
             disabled={disabled}
             icon={view === 'queue' ? <ListMusic /> : <MicVocal />}
             size="sm"
@@ -78,10 +81,11 @@ function DownloadButton({ track }: { track: Track }) {
 }
 
 function DownloadControl({ track }: { track: Track }) {
+    const { t } = useTranslation();
     if (!offlineSupported || !canSaveOffline(track)) {
         return (
             <IconButton
-                label="Download"
+                label={t('common.actions.download')}
                 icon={<Download />}
                 size="sm"
                 round
@@ -91,12 +95,14 @@ function DownloadControl({ track }: { track: Track }) {
     }
     return (
         <Menu
-            label="Download"
+            label={t('common.actions.download')}
             placement="top-end"
-            trigger={(props) => <IconButton {...props} label="Download" icon={<Download />} size="sm" round />}
+            trigger={(props) => (
+                <IconButton {...props} label={t('common.actions.download')} icon={<Download />} size="sm" round />
+            )}
         >
             <MenuItem icon={<Download />} onSelect={() => void downloadTracks([track])}>
-                Download file
+                {t('player.download.file')}
             </MenuItem>
             <TrackOfflineItem track={track} />
         </Menu>

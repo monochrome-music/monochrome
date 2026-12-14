@@ -4,6 +4,7 @@ import { downloadManager, trackReport } from '@/engine/downloads/service';
 import { streamQuality, type DownloadQuality } from '@/engine/downloads/formats';
 import { downloadTrackBlob, type TrackDownloadOptions } from '@/engine/downloads/track';
 import type { Quality, Track } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
 import { keepOfflineCovers, offlineCoverUrl, setOfflineCover } from './covers';
 import {
@@ -136,7 +137,15 @@ const store = async (track: Track, quality: DownloadQuality, options: TrackDownl
     const size = await writeFile(file, blob);
     const art = await saveCover(track.album?.cover);
     const old = entries.get(track.id);
-    entries.set(track.id, { key: track.id, file, size, quality: streamQuality(quality), addedAt: Date.now(), track, ...art });
+    entries.set(track.id, {
+        key: track.id,
+        file,
+        size,
+        quality: streamQuality(quality),
+        addedAt: Date.now(),
+        track,
+        ...art,
+    });
     if (old && old.file !== file) await dropFiles([old.file]);
     await persist();
     emit();
@@ -148,7 +157,7 @@ const awaitJob = (id: string) =>
             const job = jobs.find((candidate) => candidate.id === id);
             if (job?.status === 'queued' || job?.status === 'running') return;
             off();
-            if (job?.status !== 'completed') return reject(new Error(job?.error ?? 'Offline download failed'));
+            if (job?.status !== 'completed') return reject(new Error(job?.error ?? i18n.t('engine.offline.failed')));
             resolve();
             setTimeout(() => downloadManager.remove(id), 2500);
         });

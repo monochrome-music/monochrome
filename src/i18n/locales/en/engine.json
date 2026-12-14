@@ -1,0 +1,181 @@
+{
+    "format": {
+        "minutes": "{{minutes}} min",
+        "hoursMinutes": "{{hours}} hr {{minutes}} min",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "Unknown Title",
+        "artist": "Unknown Artist",
+        "album": "Unknown Album"
+    },
+    "errors": {
+        "contentBlocked": "This content is unavailable.",
+        "trackUnavailable": "This track is unavailable"
+    },
+    "playback": {
+        "unavailable": "\"{{title}}\" isn't available from any source right now.",
+        "unavailableUntitled": "This track isn't available from any source right now.",
+        "turnstile": "Quick check before playback"
+    },
+    "party": {
+        "playbackNotReady": "Playback is not ready for listening parties.",
+        "guest": "Guest",
+        "member": "Member",
+        "defaultName": "{{owner}}'s Party",
+        "defaultNameAnonymous": "Listening Party",
+        "errors": {
+            "timeout": "Listening party request timed out.",
+            "notOpen": "Listening party connection is not open.",
+            "connect": "Could not connect to the listening party server.",
+            "closed": "Listening party connection closed.",
+            "failed": "Listening party request failed.",
+            "unexpected": "Unexpected party response."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "Popup blocked! Please allow popups."
+    },
+    "donations": {
+        "reminderDiscord": "Reminder set. We sent {{name}} a DM, use its Unsubscribe button to stop anytime.",
+        "reminderEmail": "Reminder set for {{name}}. Every email has an unsubscribe link.",
+        "error": "Something went wrong. Try again.",
+        "status": {
+            "received": "Donation received",
+            "receivedAmount": "Received {{amount}}",
+            "thanks": "Thank you for supporting Monochrome.",
+            "expired": "Payment expired",
+            "expiredDetail": "Nothing arrived before the deadline.",
+            "failed": "Payment failed",
+            "refunded": "Payment refunded",
+            "retry": "Start a new donation to try again.",
+            "detected": "Payment detected",
+            "detectedAmount": "{{amount}} detected",
+            "confirming": "Waiting for network confirmations. You can close this page and check back any time.",
+            "waiting": "Waiting for your payment",
+            "waitingDetail": "This page updates by itself once the payment is seen on the network."
+        },
+        "label": {
+            "received": "Received",
+            "failed": "Failed",
+            "refunded": "Refunded",
+            "expired": "Expired",
+            "confirming": "Confirming",
+            "waiting": "Waiting"
+        },
+        "goal": {
+            "target": "raised of {{goal}} goal",
+            "targetWithCount_one": "raised of {{goal}} goal · {{count}} donation",
+            "targetWithCount_other": "raised of {{goal}} goal · {{count}} donations"
+        }
+    },
+    "account": {
+        "defaultName": "User",
+        "validation": {
+            "credentials": "Please enter both email and password.",
+            "resetEmail": "Please enter your email address to reset your password.",
+            "passwordLength_one": "Password must be at least {{count}} character.",
+            "passwordLength_other": "Password must be at least {{count}} characters.",
+            "passwordMismatch": "Passwords do not match."
+        },
+        "errors": {
+            "verification": "Verification failed",
+            "resetEmail": "Could not send reset email",
+            "resetPassword": "Could not reset password",
+            "server": "Auth server error: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "Source",
+        "auto": "Auto",
+        "format": "Format",
+        "bitDepth": "Bit depth",
+        "sampleRate": "Sample rate",
+        "bitrate": "Bitrate",
+        "channels": "Channels",
+        "lossless": "{{format}} (lossless)",
+        "lossy": "{{format}} (lossy)",
+        "bits": "{{value}}-bit",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelCount_one": "{{count}} ch",
+        "channelCount_other": "{{count}} ch"
+    },
+    "speakers": {
+        "frontLeft": "Front L",
+        "frontRight": "Front R",
+        "center": "Center",
+        "sub": "Sub",
+        "surroundLeft": "Surr L",
+        "surroundRight": "Surr R",
+        "backLeft": "Back L",
+        "backRight": "Back R"
+    },
+    "releases": {
+        "downloadApk": "Download APK",
+        "downloadIpa": "Download IPA",
+        "installer": "Installer (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "LCD Pixels",
+        "particles": "Particles"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "Download stalled on every available source. Try again later.",
+            "conversion": "Conversion failed: {{message}}",
+            "notFound": "This track was not found on the provider",
+            "forbidden": "This track cannot be downloaded",
+            "rateLimited": "Too Many Requests. Please wait a moment and try again.",
+            "noStream": "No audio stream is available for this track",
+            "generic": "Download failed. Please try again."
+        },
+        "phase": {
+            "resolving": "Resolving",
+            "downloading": "Downloading",
+            "converting": "Converting",
+            "tagging": "Adding metadata"
+        },
+        "progress": {
+            "queued": "Queued",
+            "cancelled": "Cancelled",
+            "starting": "Starting",
+            "done": "Done",
+            "tracks_one": "{{current}}/{{count}} tracks",
+            "tracks_other": "{{current}}/{{count}} tracks",
+            "releases_one": "{{current}}/{{count}} releases",
+            "releases_other": "{{current}}/{{count}} releases"
+        },
+        "failedMore_one": "{{titles}} and {{count}} more",
+        "failedMore_other": "{{titles}} and {{count}} more"
+    },
+    "import": {
+        "unknownItem": "Unknown item",
+        "unknownTrack": "Unknown track",
+        "importingTrack": "Importing track...",
+        "importingAlbum": "Importing album...",
+        "importingArtist": "Importing artist..."
+    },
+    "library": {
+        "folderNotFound": "Folder not found",
+        "playlistNotFound": "Playlist not found"
+    },
+    "offline": {
+        "failed": "Offline download failed"
+    },
+    "lyrics": {
+        "offset": "{{value}}s"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Disable Discord RPC",
+            "enableDiscord": "Enable Discord RPC",
+            "quit": "Quit"
+        }
+    }
+}

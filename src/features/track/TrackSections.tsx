@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { getAlbum } from '@/engine/api/catalog';
 import { recommendedTracks } from '@/engine/api/recommendations/recs';
 import { filterTracks } from '@/engine/storage/content-blocking';
@@ -34,6 +35,7 @@ function TrackSection({ title, query, sourceKey, showCover = false }: TrackSecti
 }
 
 export function TrackSections({ track }: { track: Track }) {
+    const { t } = useTranslation();
     const albumId = track.album?.id ?? '';
     const album = useQuery(albumId ? `album:${albumId}` : null, (signal) => getAlbum(albumId, { signal }));
     const albumTracks = { ...album, data: album.data?.tracks };
@@ -45,8 +47,19 @@ export function TrackSections({ track }: { track: Track }) {
 
     return (
         <>
-            {albumId && <TrackSection title="More from Album" query={albumTracks} sourceKey={`album:${albumId}`} />}
-            <TrackSection title="Similar Tracks" query={similar} sourceKey={`similar:${track.id}`} showCover />
+            {albumId && (
+                <TrackSection
+                    title={t('catalog.track.moreFromAlbum')}
+                    query={albumTracks}
+                    sourceKey={`album:${albumId}`}
+                />
+            )}
+            <TrackSection
+                title={t('catalog.track.similar')}
+                query={similar}
+                sourceKey={`similar:${track.id}`}
+                showCover
+            />
         </>
     );
 }

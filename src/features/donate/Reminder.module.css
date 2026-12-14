@@ -42,7 +42,8 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+    padding-block: var(--space-3);
+    padding-inline: var(--space-4) var(--space-3);
     border-radius: var(--radius-md);
     background: rgb(var(--fg-rgb) / 0.04);
     font-size: var(--text-sm);

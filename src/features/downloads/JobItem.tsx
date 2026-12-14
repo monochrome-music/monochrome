@@ -1,5 +1,6 @@
 import { AlertTriangle, Check, ChevronDown, RotateCw, X } from 'lucide-react';
 import { useState, type CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { DownloadJob } from '@/engine/downloads';
 import { useDownloads } from '@/stores/downloads';
 import { Cover, IconButton } from '@/ui';
@@ -18,13 +19,14 @@ function StatusBadge({ job }: { job: DownloadJob }) {
 }
 
 function TrackProgress({ job }: { job: DownloadJob }) {
+    const { t } = useTranslation();
     return (
         <ul className={styles.tracks}>
             {job.progress.tracks.map((track) => (
                 <li key={track.id} className={styles.track}>
                     <span className={styles.trackTitle}>{track.title}</span>
                     <span className={styles.trackPct}>
-                        {track.phase === 'converting' ? 'Converting' : percent(track.fraction)}
+                        {track.phase === 'converting' ? t('shared.downloads.converting') : percent(track.fraction)}
                     </span>
                     <span className={styles.trackBar} style={{ '--fraction': track.fraction } as CSSProperties} />
                 </li>
@@ -36,6 +38,7 @@ function TrackProgress({ job }: { job: DownloadJob }) {
 export function JobItem({ job }: { job: DownloadJob }) {
     const { cancel, retry, remove } = useDownloads.getState();
     const [expanded, setExpanded] = useState(false);
+    const { t } = useTranslation();
     const active = isActive(job);
     const fraction = jobFraction(job);
     const hasTracks = job.status === 'running' && job.progress.tracks.length > 0;
@@ -59,7 +62,7 @@ export function JobItem({ job }: { job: DownloadJob }) {
                         data-queued={job.status === 'queued' || undefined}
                         style={{ '--fraction': fraction } as CSSProperties}
                         role="progressbar"
-                        aria-label={`${job.title} progress`}
+                        aria-label={t('shared.downloads.progressLabel', { title: job.title })}
                         aria-valuemin={0}
                         aria-valuemax={100}
                         aria-valuenow={job.status === 'queued' ? undefined : Math.round(fraction * 100)}
@@ -73,7 +76,7 @@ export function JobItem({ job }: { job: DownloadJob }) {
             <div className={styles.actions}>
                 {hasTracks && (
                     <IconButton
-                        label={expanded ? 'Hide tracks' : 'Show tracks'}
+                        label={expanded ? t('shared.downloads.hideTracks') : t('shared.downloads.showTracks')}
                         icon={<ChevronDown className={styles.chevron} data-open={expanded || undefined} />}
                         size="sm"
                         onClick={() => setExpanded(!expanded)}
@@ -81,14 +84,18 @@ export function JobItem({ job }: { job: DownloadJob }) {
                 )}
                 {canRetry(job) && (
                     <IconButton
-                        label={`Retry ${job.title}`}
+                        label={t('shared.downloads.retry', { title: job.title })}
                         icon={<RotateCw />}
                         size="sm"
                         onClick={() => retry(job.id)}
                     />
                 )}
                 <IconButton
-                    label={active ? `Cancel ${job.title}` : `Remove ${job.title}`}
+                    label={
+                        active
+                            ? t('shared.downloads.cancel', { title: job.title })
+                            : t('shared.downloads.remove', { title: job.title })
+                    }
                     icon={<X />}
                     size="sm"
                     onClick={() => (active ? cancel(job.id) : remove(job.id))}

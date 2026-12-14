@@ -1,6 +1,8 @@
 import { Download } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { DownloadJob } from '@/engine/downloads';
+import { formatNumber } from '@/i18n/format';
 import { formatBytes } from '@/lib/format';
 import { useDownloads } from '@/stores/downloads';
 import { Button, EmptyState } from '@/ui';
@@ -15,7 +17,7 @@ function Group({ title, jobs, action }: { title: string; jobs: readonly Download
             <header className={styles.groupHead}>
                 <h3>
                     {title}
-                    <span className={styles.groupCount}>{jobs.length}</span>
+                    <span className={styles.groupCount}>{formatNumber(jobs.length)}</span>
                 </h3>
                 {action}
             </header>
@@ -33,32 +35,38 @@ export function DownloadsPanel() {
     const active = jobs.filter(isActive);
     const finished = jobs.filter((job) => !isActive(job));
     const speed = totalSpeed(jobs);
+    const { t } = useTranslation();
 
     return (
         <div className={styles.panel}>
             <header className={styles.head}>
                 <div>
-                    <h2 className={styles.heading}>Downloads</h2>
+                    <h2 className={styles.heading}>{t('shared.downloads.title')}</h2>
                     <p className={styles.summary}>
                         {active.length
-                            ? `${active.length} in progress${speed ? ` · ${formatBytes(speed)}/s` : ''}`
+                            ? speed
+                                ? t('shared.downloads.inProgressSpeed', {
+                                      count: active.length,
+                                      speed: formatBytes(speed),
+                                  })
+                                : t('shared.downloads.inProgress', { count: active.length })
                             : finished.length
                               ? finished.some((job) => job.status === 'completed' || job.status === 'partial')
-                                  ? 'All done'
-                                  : 'Nothing saved'
-                              : 'Nothing yet'}
+                                  ? t('shared.downloads.allDone')
+                                  : t('shared.downloads.nothingSaved')
+                              : t('shared.downloads.nothingYet')}
                     </p>
                 </div>
             </header>
             {jobs.length ? (
                 <div className={styles.scroll}>
-                    <Group title="In progress" jobs={active} />
+                    <Group title={t('shared.downloads.groupActive')} jobs={active} />
                     <Group
-                        title="Finished"
+                        title={t('shared.downloads.groupFinished')}
                         jobs={finished}
                         action={
                             <Button size="sm" variant="ghost" onClick={() => useDownloads.getState().clearFinished()}>
-                                Clear
+                                {t('shared.downloads.clear')}
                             </Button>
                         }
                     />
@@ -67,8 +75,8 @@ export function DownloadsPanel() {
                 <EmptyState
                     compact
                     icon={<Download />}
-                    title="No downloads"
-                    description="Albums, playlists and tracks you download show up here."
+                    title={t('shared.downloads.empty')}
+                    description={t('shared.downloads.emptyDescription')}
                 />
             )}
         </div>

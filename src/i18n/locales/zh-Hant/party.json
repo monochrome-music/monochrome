@@ -1,0 +1,77 @@
+{
+    "guest": "訪客",
+    "chat": {
+        "youtube": "YouTube 影片",
+        "gif": "GIF",
+        "title": "聊天",
+        "empty": "還沒有訊息，打聲招呼吧！",
+        "placeholder": "訊息",
+        "send": "傳送",
+        "typingOne": "{{name}} 正在輸入…",
+        "typingTwo": "{{first}} 和 {{second}} 正在輸入…",
+        "typingMany_other": "{{name}} 和其他 {{count}} 人正在輸入…"
+    },
+    "ended": {
+        "title": "派對已結束",
+        "description": "主持人已結束這場聆聽派對。"
+    },
+    "join": {
+        "title": "加入派對",
+        "confirm": "你即將加入一場聆聽派對，派對中的所有人都能看到你的個人檔案。準備好一起聽音樂了嗎？",
+        "action": "加入派對",
+        "pickNickname": "選擇暱稱",
+        "asGuest": "以訪客身分加入",
+        "pickNicknameDescription": "你還沒有個人檔案。選擇一個暱稱，讓派對中的其他人知道你是誰。",
+        "guestDescription": "輸入暱稱即可加入派對！",
+        "nicknamePlaceholder": "你的暱稱",
+        "joining": "正在加入派對",
+        "failed": "無法加入派對，派對可能已經結束。"
+    },
+    "members": {
+        "title": "聽眾",
+        "host": "主持人",
+        "you": "你"
+    },
+    "nowPlaying": {
+        "nothing": "目前沒有播放任何內容",
+        "hostHint": "播放音樂來開始派對",
+        "guestHint": "正在等待主持人播放音樂",
+        "playing": "正在播放",
+        "paused": "已暫停"
+    },
+    "hero": {
+        "badge": "聆聽派對",
+        "copyInvite": "複製邀請連結",
+        "leave": "離開",
+        "unknownHost": "未知",
+        "meta_other": "主持人：{{host}} · {{count}} 人正在聆聽",
+        "endConfirm": {
+            "title": "要結束派對嗎？",
+            "description": "你離開後，派對將對所有人結束。確定要離開嗎？",
+            "confirm": "結束派對"
+        }
+    },
+    "requests": {
+        "title": "點歌",
+        "empty": "還沒有點歌。在歌曲上按一下右鍵並選擇「點歌」。",
+        "unknownTitle": "未知標題",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "成員",
+        "queue": "加入佇列",
+        "added": "已將「{{title}}」加入播放佇列"
+    },
+    "landing": {
+        "title": "聆聽派對",
+        "lede": "和朋友即時一起聽音樂。由主持人掌控音樂，大家一起享受。",
+        "unavailableTitle": "暫時無法使用",
+        "unavailable": "聆聽派對無法連線至即時伺服器，請稍後再試。",
+        "guestHint": "你可以以訪客身分主持派對。登入後即可在聊天中使用你的個人檔案名稱和大頭貼。",
+        "signIn": "登入",
+        "alreadyIn": "你已經在一場聆聽派對中。",
+        "return": "返回派對",
+        "namePlaceholder": "派對名稱",
+        "nameLabel": "派對名稱",
+        "create": "建立聆聽派對",
+        "createFailed": "無法建立派對"
+    }
+}

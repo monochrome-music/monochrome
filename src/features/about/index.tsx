@@ -1,17 +1,21 @@
 import { Heart } from 'lucide-react';
+import { Trans, useTranslation } from 'react-i18next';
 import { ButtonLink, TextLink } from '@/ui';
 import styles from './About.module.css';
 import { Contributors } from './Contributors';
 
 const REPO = 'https://github.com/monochrome-music/monochrome';
+const REPO_NAME = 'monochrome-music/monochrome';
+const SEPARATOR = '·';
 const COMMIT: string = import.meta.env.VITE_COMMIT_HASH ?? 'dev';
 
 function AboutFooter() {
+    const { t } = useTranslation();
     return (
         <footer className={styles.footer}>
-            <p className={styles.version}>Version 2.5.0</p>
+            <p className={styles.version}>{t('shell.about.version', { version: '2.5.0' })}</p>
             <p className={styles.version}>
-                Commit{' '}
+                {t('shell.about.commit')}{' '}
                 {COMMIT === 'dev' || COMMIT === 'unknown' ? (
                     COMMIT
                 ) : (
@@ -19,64 +23,53 @@ function AboutFooter() {
                         {COMMIT}
                     </TextLink>
                 )}{' '}
-                ·{' '}
+                {SEPARATOR}{' '}
                 <TextLink href={REPO} external tone="default">
-                    monochrome-music/monochrome
+                    {REPO_NAME}
                 </TextLink>
             </p>
+            <p className={styles.disclaimer}>{t('shell.about.disclaimer')}</p>
             <p className={styles.disclaimer}>
-                This is an independent client and is not affiliated with or endorsed by any music streaming service.
-            </p>
-            <p className={styles.disclaimer}>
-                This application does not host, store, or distribute any media files.
-                <br />
-                All content displayed or accessed through this app is provided by third‑party services and APIs that are
-                publicly available on the internet.
-                <br />
-                We do not control, operate, or maintain any external content sources and are not responsible for the
-                accuracy, availability, or legality of any content provided by third parties.
-                <br />
-                Users are solely responsible for how they use this application and for ensuring that their use complies
-                with applicable laws and regulations in their jurisdiction.
+                <Trans i18nKey="shell.about.legal" />
             </p>
         </footer>
     );
 }
 
 export default function AboutPage() {
+    const { t } = useTranslation();
     return (
         <div className={styles.page}>
-            <h1 className={styles.heading}>About Monochrome</h1>
-            <p className={styles.description}>
-                Monochrome is a lightweight, privacy-focused music streaming client designed for high-fidelity audio
-                playback. Built with modern web technologies, it provides a clean, distraction-free listening
-                experience.
-            </p>
+            <h1 className={styles.heading}>{t('shell.about.title')}</h1>
+            <p className={styles.description}>{t('shell.about.description')}</p>
             <section className={styles.donate}>
-                <h2 className={styles.heading}>Support Monochrome</h2>
+                <h2 className={styles.heading}>{t('shell.about.support.title')}</h2>
                 <p className={styles.muted}>
-                    If Monochrome has been useful to you and you&apos;re able to, consider making a donation.
-                    <br />
-                    It helps pay for the server and domain, and you get to support us :)
+                    <Trans i18nKey="shell.about.support.description" />
                 </p>
                 <div className={styles.donateActions}>
-                    <ButtonLink href="/donate">Donate to Monochrome</ButtonLink>
+                    <ButtonLink href="/donate">{t('shell.about.support.donate')}</ButtonLink>
                     <ButtonLink href={REPO} external>
-                        Star on GitHub
+                        {t('shell.about.support.star')}
                     </ButtonLink>
                 </div>
             </section>
             <p className={styles.credit}>
-                made with <Heart className={styles.heart} aria-label="love" /> by{' '}
-                <TextLink href="https://instagram.com/edideaur/" external tone="default">
-                    Edideaur
-                </TextLink>
-                .
+                <Trans
+                    i18nKey="shell.about.credit"
+                    values={{ name: 'Edideaur' }}
+                    components={{
+                        heart: <Heart className={styles.heart} aria-label={t('shell.about.love')} />,
+                        link: (
+                            <TextLink href="https://instagram.com/edideaur/" external tone="default">
+                                {null}
+                            </TextLink>
+                        ),
+                    }}
+                />
             </p>
-            <p className={styles.credit}>
-                We also take paid code commissions (we don&apos;t work for free)! Contact any of us for details.
-            </p>
-            <h3 className={styles.contributorsTitle}>Contributors List:</h3>
+            <p className={styles.credit}>{t('shell.about.commissions')}</p>
+            <h3 className={styles.contributorsTitle}>{t('shell.about.contributors.title')}</h3>
             <Contributors />
             <AboutFooter />
         </div>

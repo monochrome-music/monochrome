@@ -1,0 +1,192 @@
+{
+    "moreOptions": "Altre opzioni per {{name}}",
+    "similarArtists": "Artisti simili",
+    "dmca": {
+        "title": "Non disponibile",
+        "description": "Questo contenuto non è disponibile a causa di una segnalazione DMCA."
+    },
+    "mix": {
+        "title": "Mix non disponibile",
+        "description": "I mix non sono disponibili nel catalogo attuale."
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "Brano",
+        "playTrack": "Riproduci brano",
+        "moreFromAlbum": "Altro dall'album",
+        "similar": "Brani simili"
+    },
+    "trackInfo": {
+        "unreleased": "Brano inedito",
+        "notes": "Note",
+        "sourceUrl": "URL della fonte",
+        "lossless": "Lossless",
+        "yes": "Sì",
+        "fields": {
+            "artist": "Artista",
+            "era": "Era",
+            "timeline": "Cronologia",
+            "category": "Categoria",
+            "trackNumber": "Numero traccia",
+            "duration": "Durata",
+            "quality": "Qualità",
+            "availableLength": "Durata disponibile",
+            "album": "Album",
+            "releaseDate": "Data di uscita",
+            "discNumber": "Numero disco",
+            "version": "Versione",
+            "explicit": "Esplicito",
+            "isrc": "ISRC",
+            "label": "Etichetta",
+            "copyright": "Copyright",
+            "trackId": "ID brano",
+            "albumId": "ID album"
+        }
+    },
+    "album": {
+        "play": "Riproduci album",
+        "moreFrom": "Altri album di {{name}}",
+        "epsFrom": "EP e singoli di {{name}}",
+        "similar": "Album simili",
+        "disc": "Disco {{number}}",
+        "discLabel": "{{title}}, disco {{number}}"
+    },
+    "artist": {
+        "radio": "Radio",
+        "downloadDiscography": "Scarica discografia",
+        "noReleasesToDownload": "Nessuna uscita da scaricare",
+        "readMore": "Leggi tutto",
+        "biography": "Biografia dell'artista",
+        "inLibrary_one": "Nella tua libreria ({{count}})",
+        "inLibrary_many": "Nella tua libreria ({{count}})",
+        "inLibrary_other": "Nella tua libreria ({{count}})",
+        "hide": "Nascondi",
+        "show": "Mostra",
+        "yourTracks": "I tuoi brani di {{name}}",
+        "popular": "Brani popolari",
+        "popularBy": "Brani popolari di {{name}}",
+        "noReleases": "Nessuna uscita trovata",
+        "epsAndSingles": "EP e singoli",
+        "compilations": "Raccolte",
+        "unreleased": {
+            "loading": "Caricamento…",
+            "failed": "Caricamento non riuscito",
+            "none": "Nessun progetto inedito",
+            "load": "Carica progetti inediti"
+        },
+        "socials": {
+            "label": "Link di {{name}}",
+            "website": "Sito web",
+            "websites": "Siti web",
+            "moreLinks": "Altri link",
+            "moreLinksCount_one": "Altri link ({{count}})",
+            "moreLinksCount_many": "Altri link ({{count}})",
+            "moreLinksCount_other": "Altri link ({{count}})",
+            "groupLinks_one": "{{name}} ({{count}} link)",
+            "groupLinks_many": "{{name}} ({{count}} link)",
+            "groupLinks_other": "{{name}} ({{count}} link)"
+        }
+    },
+    "podcasts": {
+        "browse": "Esplora podcast",
+        "search": "Cerca podcast",
+        "resultsFor": "Risultati per «{{query}}»",
+        "trending": "Di tendenza",
+        "searchFailed": "Impossibile cercare i podcast",
+        "trendingFailed": "Impossibile caricare i podcast di tendenza",
+        "noResults": "Nessun podcast trovato.",
+        "noTrending": "Nessun podcast di tendenza trovato.",
+        "unknown": "Podcast sconosciuto",
+        "episodes": "Episodi",
+        "episodeCount_one": "{{count}} episodio",
+        "episodeCount_many": "{{count}} episodi",
+        "episodeCount_other": "{{count}} episodi",
+        "episodesFailed": "Impossibile caricare gli episodi",
+        "noEpisodes": "Ancora nessun episodio.",
+        "playLatest": "Riproduci l'ultimo"
+    },
+    "unreleased": {
+        "title": "Musica inedita",
+        "song": "Brano inedito",
+        "artist": "Inediti dell'artista",
+        "project": "Progetto inedito",
+        "projectNoun": "Progetto",
+        "projects": "Progetti",
+        "byArtist": "Di <link>{{name}}</link>",
+        "fromProject": "Da <link>{{name}}</link>",
+        "backTo": "Torna a {{name}}",
+        "available_one": "{{count}} disponibile",
+        "available_many": "{{count}} disponibili",
+        "available_other": "{{count}} disponibili",
+        "playProject": "Riproduci progetto",
+        "projectTracks": "Brani di {{name}}",
+        "noTracks": "Nessun brano in questo progetto.",
+        "moreFrom": "Altri inediti di {{name}}",
+        "noArtistMatches": "Nessun artista corrisponde alla ricerca.",
+        "noData": "Nessun dato disponibile sulla musica inedita.",
+        "credit": "Brani inediti e informazioni forniti da <link>ArtistGrid</link>. Valuta di fare una donazione anche a loro.",
+        "searchArtists": "Cerca artisti",
+        "loadFailed": "Impossibile caricare la musica inedita",
+        "searchResults_one": "Risultati della ricerca ({{count}} brano)",
+        "searchResults_many": "Risultati della ricerca ({{count}} brani)",
+        "searchResults_other": "Risultati della ricerca ({{count}} brani)",
+        "searchResultsLabel": "Risultati della ricerca",
+        "noSongs": "Nessun brano trovato.",
+        "projectCount_one": "{{count}} progetto inedito",
+        "projectCount_many": "{{count}} progetti inediti",
+        "projectCount_other": "{{count}} progetti inediti",
+        "shufflePlay": "Riproduzione casuale",
+        "searchSongs": "Cerca tra tutti i brani inediti"
+    },
+    "home": {
+        "welcome": {
+            "title": "Ti diamo il benvenuto in Monochrome",
+            "description": "Non hai ancora ascoltato nulla. Cerca i tuoi brani preferiti per iniziare!"
+        },
+        "tabs": {
+            "label": "Sezioni della home",
+            "explore": "Novità e tendenze",
+            "editorsPicks": "Scelti dalla redazione"
+        },
+        "noEditorsPicks": "Nessuna scelta della redazione disponibile.",
+        "jumpBackIn": {
+            "title": "Riprendi l'ascolto",
+            "empty": "Ancora nessun elemento recente…",
+            "clearConfirm": "Cancellare l'attività recente?",
+            "clear": "Cancella",
+            "clearLabel": "Cancella attività recente"
+        },
+        "refresh": "Aggiorna",
+        "recommendedSongs": "Brani consigliati",
+        "noSongs": "Nessun brano consigliato trovato.",
+        "infiniteRadio": "Radio infinita",
+        "recommendedAlbums": "Album consigliati",
+        "albumsEmpty": "Raccontaci di più sui tuoi gusti così potremo consigliarti degli album!",
+        "albumsFailed": "Impossibile caricare gli album consigliati.",
+        "recommendedArtists": "Artisti consigliati",
+        "artistsEmpty": "Ascolta altra musica per ricevere consigli sugli artisti.",
+        "artistsFailed": "Impossibile caricare gli artisti consigliati.",
+        "explore": {
+            "newAndNoteworthy": "Nuove uscite da non perdere",
+            "trendingTracks": "Brani di tendenza",
+            "trendingAlbums": "Album di tendenza",
+            "genres": "Generi",
+            "genreEmpty": "Nessun contenuto disponibile per questo genere.",
+            "empty": "Nessun contenuto da esplorare disponibile."
+        }
+    },
+    "search": {
+        "documentTitle": "Cerca: {{query}}",
+        "title": "Risultati della ricerca per «{{query}}»",
+        "tabsLabel": "Tipi di risultati",
+        "podcasts": "Podcast",
+        "failed": "Ricerca non riuscita",
+        "tracksMatching": "Brani corrispondenti a {{query}}",
+        "empty": {
+            "tracks": "Nessun brano trovato.",
+            "albums": "Nessun album trovato.",
+            "artists": "Nessun artista trovato.",
+            "podcasts": "Nessun podcast trovato."
+        }
+    }
+}

@@ -1,6 +1,8 @@
 import { Popover } from '@base-ui/react/popover';
 import { Download } from 'lucide-react';
 import { use, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { i18n } from '@/i18n';
 import { useDownloads } from '@/stores/downloads';
 import { toast } from '@/ui';
 import { PortalContext } from '@/ui/overlay/portalContext';
@@ -15,10 +17,11 @@ export function DownloadsIndicator() {
     const jobs = useDownloads((state) => state.jobs);
     const lastError = useDownloads((state) => state.lastError);
     const active = jobs.filter(isActive).length;
+    const { t } = useTranslation();
 
     useEffect(() => {
         if (!lastError) return;
-        toast.error('Download failed', { description: lastError });
+        toast.error(i18n.t('shared.downloads.failed'), { description: lastError });
         useDownloads.getState().dismissError();
     }, [lastError]);
 
@@ -27,7 +30,7 @@ export function DownloadsIndicator() {
         <Popover.Root open={open} onOpenChange={setOpen}>
             <Popover.Trigger
                 className={styles.indicator}
-                aria-label={active ? `Downloads, ${active} active` : 'Downloads'}
+                aria-label={active ? t('shared.downloads.activeLabel', { count: active }) : t('shared.downloads.title')}
                 data-active={active > 0 || undefined}
             >
                 <ProgressRing value={overallFraction(jobs)}>

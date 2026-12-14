@@ -1,0 +1,192 @@
+{
+    "moreOptions": "Mai multe opțiuni pentru {{name}}",
+    "similarArtists": "Artiști similari",
+    "dmca": {
+        "title": "Indisponibil",
+        "description": "Acest conținut nu este disponibil din cauza unei notificări DMCA."
+    },
+    "mix": {
+        "title": "Mix indisponibil",
+        "description": "Mixurile nu sunt disponibile în catalogul actual."
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "Piesă",
+        "playTrack": "Redă piesa",
+        "moreFromAlbum": "Mai multe de pe album",
+        "similar": "Piese similare"
+    },
+    "trackInfo": {
+        "unreleased": "Piesă nelansată",
+        "notes": "Note",
+        "sourceUrl": "URL sursă",
+        "lossless": "Lossless",
+        "yes": "Da",
+        "fields": {
+            "artist": "Artist",
+            "era": "Eră",
+            "timeline": "Cronologie",
+            "category": "Categorie",
+            "trackNumber": "Număr piesă",
+            "duration": "Durată",
+            "quality": "Calitate",
+            "availableLength": "Durată disponibilă",
+            "album": "Album",
+            "releaseDate": "Data lansării",
+            "discNumber": "Număr disc",
+            "version": "Versiune",
+            "explicit": "Explicit",
+            "isrc": "ISRC",
+            "label": "Casă de discuri",
+            "copyright": "Drepturi de autor",
+            "trackId": "ID piesă",
+            "albumId": "ID album"
+        }
+    },
+    "album": {
+        "play": "Redă albumul",
+        "moreFrom": "Mai multe albume de la {{name}}",
+        "epsFrom": "EP-uri și single-uri de la {{name}}",
+        "similar": "Albume similare",
+        "disc": "Discul {{number}}",
+        "discLabel": "{{title}}, discul {{number}}"
+    },
+    "artist": {
+        "radio": "Radio",
+        "downloadDiscography": "Descarcă discografia",
+        "noReleasesToDownload": "Nicio lansare de descărcat",
+        "readMore": "Citește mai mult",
+        "biography": "Biografia artistului",
+        "inLibrary_one": "În biblioteca ta ({{count}})",
+        "inLibrary_few": "În biblioteca ta ({{count}})",
+        "inLibrary_other": "În biblioteca ta ({{count}})",
+        "hide": "Ascunde",
+        "show": "Afișează",
+        "yourTracks": "Piesele tale de la {{name}}",
+        "popular": "Piese populare",
+        "popularBy": "Piese populare de la {{name}}",
+        "noReleases": "Nu s-au găsit lansări",
+        "epsAndSingles": "EP-uri și single-uri",
+        "compilations": "Compilații",
+        "unreleased": {
+            "loading": "Se încarcă…",
+            "failed": "Încărcarea a eșuat",
+            "none": "Niciun proiect nelansat",
+            "load": "Încarcă proiectele nelansate"
+        },
+        "socials": {
+            "label": "Linkuri {{name}}",
+            "website": "Site web",
+            "websites": "Site-uri web",
+            "moreLinks": "Mai multe linkuri",
+            "moreLinksCount_one": "Mai multe linkuri ({{count}})",
+            "moreLinksCount_few": "Mai multe linkuri ({{count}})",
+            "moreLinksCount_other": "Mai multe linkuri ({{count}})",
+            "groupLinks_one": "{{name}} ({{count}} link)",
+            "groupLinks_few": "{{name}} ({{count}} linkuri)",
+            "groupLinks_other": "{{name}} ({{count}} de linkuri)"
+        }
+    },
+    "podcasts": {
+        "browse": "Explorează podcasturi",
+        "search": "Caută podcasturi",
+        "resultsFor": "Rezultate pentru „{{query}}”",
+        "trending": "În tendințe",
+        "searchFailed": "Căutarea podcasturilor a eșuat",
+        "trendingFailed": "Podcasturile în tendințe nu au putut fi încărcate",
+        "noResults": "Nu s-au găsit podcasturi.",
+        "noTrending": "Nu s-au găsit podcasturi în tendințe.",
+        "unknown": "Podcast necunoscut",
+        "episodes": "Episoade",
+        "episodeCount_one": "{{count}} episod",
+        "episodeCount_few": "{{count}} episoade",
+        "episodeCount_other": "{{count}} de episoade",
+        "episodesFailed": "Episoadele nu au putut fi încărcate",
+        "noEpisodes": "Încă nu există episoade.",
+        "playLatest": "Redă cel mai recent"
+    },
+    "unreleased": {
+        "title": "Muzică nelansată",
+        "song": "Piesă nelansată",
+        "artist": "Artist nelansat",
+        "project": "Proiect nelansat",
+        "projectNoun": "Proiect",
+        "projects": "Proiecte",
+        "byArtist": "De <link>{{name}}</link>",
+        "fromProject": "Din <link>{{name}}</link>",
+        "backTo": "Înapoi la {{name}}",
+        "available_one": "{{count}} disponibilă",
+        "available_few": "{{count}} disponibile",
+        "available_other": "{{count}} disponibile",
+        "playProject": "Redă proiectul",
+        "projectTracks": "Piese din {{name}}",
+        "noTracks": "Nicio piesă în acest proiect.",
+        "moreFrom": "Mai multe piese nelansate de la {{name}}",
+        "noArtistMatches": "Niciun artist nu corespunde căutării.",
+        "noData": "Nu sunt disponibile date despre muzica nelansată.",
+        "credit": "Piesele nelansate și informațiile sunt oferite de <link>ArtistGrid</link>. Dacă poți, susține-i cu o donație.",
+        "searchArtists": "Caută artiști",
+        "loadFailed": "Muzica nelansată nu a putut fi încărcată",
+        "searchResults_one": "Rezultatele căutării ({{count}} piesă)",
+        "searchResults_few": "Rezultatele căutării ({{count}} piese)",
+        "searchResults_other": "Rezultatele căutării ({{count}} de piese)",
+        "searchResultsLabel": "Rezultatele căutării",
+        "noSongs": "Nu s-au găsit piese.",
+        "projectCount_one": "{{count}} proiect nelansat",
+        "projectCount_few": "{{count}} proiecte nelansate",
+        "projectCount_other": "{{count}} de proiecte nelansate",
+        "shufflePlay": "Redare aleatorie",
+        "searchSongs": "Caută în toate piesele nelansate"
+    },
+    "home": {
+        "welcome": {
+            "title": "Bun venit la Monochrome",
+            "description": "Încă nu ai ascultat nimic. Caută piesele tale preferate ca să începi!"
+        },
+        "tabs": {
+            "label": "Secțiuni Acasă",
+            "explore": "Noutăți",
+            "editorsPicks": "Alegerile editorilor"
+        },
+        "noEditorsPicks": "Nu sunt disponibile alegeri ale editorilor.",
+        "jumpBackIn": {
+            "title": "Continuă de unde ai rămas",
+            "empty": "Încă nimic recent…",
+            "clearConfirm": "Ștergi activitatea recentă?",
+            "clear": "Șterge",
+            "clearLabel": "Șterge activitatea recentă"
+        },
+        "refresh": "Reîmprospătează",
+        "recommendedSongs": "Piese recomandate",
+        "noSongs": "Nu s-au găsit recomandări de piese.",
+        "infiniteRadio": "Radio infinit",
+        "recommendedAlbums": "Albume recomandate",
+        "albumsEmpty": "Spune-ne mai multe despre ce îți place ca să-ți putem recomanda albume!",
+        "albumsFailed": "Recomandările de albume nu au putut fi încărcate.",
+        "recommendedArtists": "Artiști recomandați",
+        "artistsEmpty": "Ascultă mai multă muzică pentru a primi recomandări de artiști.",
+        "artistsFailed": "Recomandările de artiști nu au putut fi încărcate.",
+        "explore": {
+            "newAndNoteworthy": "Noi și remarcabile",
+            "trendingTracks": "Piese în tendințe",
+            "trendingAlbums": "Albume în tendințe",
+            "genres": "Genuri",
+            "genreEmpty": "Nu există conținut pentru acest gen.",
+            "empty": "Nu există conținut de explorat."
+        }
+    },
+    "search": {
+        "documentTitle": "Căutare: {{query}}",
+        "title": "Rezultatele căutării pentru „{{query}}”",
+        "tabsLabel": "Tipuri de rezultate",
+        "podcasts": "Podcasturi",
+        "failed": "Căutarea a eșuat",
+        "tracksMatching": "Piese care corespund cu {{query}}",
+        "empty": {
+            "tracks": "Nu s-au găsit piese.",
+            "albums": "Nu s-au găsit albume.",
+            "artists": "Nu s-au găsit artiști.",
+            "podcasts": "Nu s-au găsit podcasturi."
+        }
+    }
+}

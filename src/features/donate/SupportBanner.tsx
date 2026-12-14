@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { countPlayForDonationPrompt } from '@/engine/donations/prompt';
 import { createPlaybackEvents } from '@/engine/playback/adapters';
@@ -7,6 +8,7 @@ import { Button } from '@/ui';
 import styles from './SupportBanner.module.css';
 
 export function SupportBanner() {
+    const { t } = useTranslation();
     const [visible, setVisible] = useState(false);
     const [, navigate] = useLocation();
 
@@ -27,16 +29,14 @@ export function SupportBanner() {
 
     return (
         <div className={styles.banner} role="status">
-            <div className={styles.title}>Support Monochrome</div>
-            <p className={styles.text}>
-                Enjoying the music? Monochrome is free, has no ads, and runs entirely on donations.
-            </p>
+            <div className={styles.title}>{t('account.donate.banner.title')}</div>
+            <p className={styles.text}>{t('account.donate.banner.text')}</p>
             <div className={styles.actions}>
                 <Button size="sm" onClick={() => setVisible(false)}>
-                    Maybe Later
+                    {t('account.donate.banner.later')}
                 </Button>
                 <Button size="sm" variant="primary" onClick={donate}>
-                    Donate
+                    {t('account.donate.title')}
                 </Button>
             </div>
         </div>

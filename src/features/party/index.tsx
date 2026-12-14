@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation, useParams } from 'wouter';
+import { i18n } from '@/i18n';
 import { useParty } from '@/stores/party';
 import { toast } from '@/ui';
 import { PartyJoin } from './PartyJoin';
@@ -14,7 +15,7 @@ export default function PartyPage() {
         () =>
             useParty.subscribe((next, prev) => {
                 if (!next.ended || prev.ended) return;
-                toast('Party ended', { description: 'The host has ended the listening party.' });
+                toast(i18n.t('party.ended.title'), { description: i18n.t('party.ended.description') });
                 useParty.getState().dismissEnded();
                 navigate('/parties');
             }),

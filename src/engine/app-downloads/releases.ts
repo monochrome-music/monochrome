@@ -1,3 +1,6 @@
+import { i18n } from '@/i18n';
+import type { MessageKey } from '@/i18n/keys';
+
 export type RepoKey = 'mobile' | 'desktop';
 export type PlatformId = 'android' | 'ios' | 'windows' | 'macos' | 'linux';
 
@@ -31,18 +34,27 @@ const REPOS: Record<RepoKey, string> = {
     desktop: 'monochrome-music/desktop-app',
 };
 
+const translated = (key: MessageKey, match: RegExp): { label: string; match: RegExp } => ({
+    get label() {
+        return i18n.t(key);
+    },
+    match,
+});
+
 export const PLATFORMS: Platform[] = [
-    { id: 'android', repo: 'mobile', files: [{ label: 'Download APK', match: /\.apk$/i }] },
-    { id: 'ios', repo: 'mobile', files: [{ label: 'Download IPA', match: /\.ipa$/i }], source: /^source\.json$/i },
+    { id: 'android', repo: 'mobile', files: [translated('engine.releases.downloadApk', /\.apk$/i)] },
+    {
+        id: 'ios',
+        repo: 'mobile',
+        files: [translated('engine.releases.downloadIpa', /\.ipa$/i)],
+        source: /^source\.json$/i,
+    },
     {
         id: 'windows',
         repo: 'desktop',
-        files: [
-            { label: 'Installer (.exe)', match: /x64-setup\.exe$/i },
-            { label: 'MSI', match: /\.msi$/i },
-        ],
+        files: [translated('engine.releases.installer', /x64-setup\.exe$/i), { label: 'MSI', match: /\.msi$/i }],
     },
-    { id: 'macos', repo: 'desktop', files: [{ label: 'Apple Silicon (.dmg)', match: /aarch64\.dmg$/i }] },
+    { id: 'macos', repo: 'desktop', files: [translated('engine.releases.appleSilicon', /aarch64\.dmg$/i)] },
     {
         id: 'linux',
         repo: 'desktop',

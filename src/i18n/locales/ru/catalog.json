@@ -1,0 +1,199 @@
+{
+    "moreOptions": "Другие действия: {{name}}",
+    "similarArtists": "Похожие исполнители",
+    "dmca": {
+        "title": "Недоступно",
+        "description": "Этот контент недоступен из-за уведомления DMCA."
+    },
+    "mix": {
+        "title": "Микс недоступен",
+        "description": "В текущем каталоге миксы недоступны."
+    },
+    "track": {
+        "documentTitle": "{{title}} — {{artist}}",
+        "type": "Песня",
+        "playTrack": "Слушать трек",
+        "moreFromAlbum": "Ещё из альбома",
+        "similar": "Похожие треки"
+    },
+    "trackInfo": {
+        "unreleased": "Неизданный трек",
+        "notes": "Примечания",
+        "sourceUrl": "URL источника",
+        "lossless": "Без потерь",
+        "yes": "Да",
+        "fields": {
+            "artist": "Исполнитель",
+            "era": "Эра",
+            "timeline": "Хронология",
+            "category": "Категория",
+            "trackNumber": "Номер трека",
+            "duration": "Длительность",
+            "quality": "Качество",
+            "availableLength": "Доступная длительность",
+            "album": "Альбом",
+            "releaseDate": "Дата выхода",
+            "discNumber": "Номер диска",
+            "version": "Версия",
+            "explicit": "Ненормативная лексика",
+            "isrc": "ISRC",
+            "label": "Лейбл",
+            "copyright": "Авторские права",
+            "trackId": "ID трека",
+            "albumId": "ID альбома"
+        }
+    },
+    "album": {
+        "play": "Слушать альбом",
+        "moreFrom": "Другие альбомы: {{name}}",
+        "epsFrom": "EP и синглы исполнителя {{name}}",
+        "similar": "Похожие альбомы",
+        "disc": "Диск {{number}}",
+        "discLabel": "{{title}}, диск {{number}}"
+    },
+    "artist": {
+        "radio": "Радио",
+        "downloadDiscography": "Скачать дискографию",
+        "noReleasesToDownload": "Нет релизов для скачивания",
+        "readMore": "Читать далее",
+        "biography": "Биография исполнителя",
+        "inLibrary_one": "В вашей медиатеке ({{count}})",
+        "inLibrary_few": "В вашей медиатеке ({{count}})",
+        "inLibrary_many": "В вашей медиатеке ({{count}})",
+        "inLibrary_other": "В вашей медиатеке ({{count}})",
+        "hide": "Скрыть",
+        "show": "Показать",
+        "yourTracks": "Ваши треки исполнителя {{name}}",
+        "popular": "Популярные треки",
+        "popularBy": "Популярные треки исполнителя {{name}}",
+        "noReleases": "Релизы не найдены",
+        "epsAndSingles": "EP и синглы",
+        "compilations": "Сборники",
+        "unreleased": {
+            "loading": "Загрузка…",
+            "failed": "Не удалось загрузить",
+            "none": "Нет неизданных проектов",
+            "load": "Загрузить неизданные проекты"
+        },
+        "socials": {
+            "label": "Ссылки: {{name}}",
+            "website": "Сайт",
+            "websites": "Сайты",
+            "moreLinks": "Другие ссылки",
+            "moreLinksCount_one": "Другие ссылки ({{count}})",
+            "moreLinksCount_few": "Другие ссылки ({{count}})",
+            "moreLinksCount_many": "Другие ссылки ({{count}})",
+            "moreLinksCount_other": "Другие ссылки ({{count}})",
+            "groupLinks_one": "{{name}} ({{count}} ссылка)",
+            "groupLinks_few": "{{name}} ({{count}} ссылки)",
+            "groupLinks_many": "{{name}} ({{count}} ссылок)",
+            "groupLinks_other": "{{name}} ({{count}} ссылки)"
+        }
+    },
+    "podcasts": {
+        "browse": "Обзор подкастов",
+        "search": "Поиск подкастов",
+        "resultsFor": "Результаты по запросу «{{query}}»",
+        "trending": "В тренде",
+        "searchFailed": "Не удалось выполнить поиск подкастов",
+        "trendingFailed": "Не удалось загрузить популярные подкасты",
+        "noResults": "Подкасты не найдены.",
+        "noTrending": "Популярные подкасты не найдены.",
+        "unknown": "Неизвестный подкаст",
+        "episodes": "Выпуски",
+        "episodeCount_one": "{{count}} выпуск",
+        "episodeCount_few": "{{count}} выпуска",
+        "episodeCount_many": "{{count}} выпусков",
+        "episodeCount_other": "{{count}} выпуска",
+        "episodesFailed": "Не удалось загрузить выпуски",
+        "noEpisodes": "Выпусков пока нет.",
+        "playLatest": "Слушать последний выпуск"
+    },
+    "unreleased": {
+        "title": "Неизданная музыка",
+        "song": "Неизданная песня",
+        "artist": "Исполнитель (неизданное)",
+        "project": "Неизданный проект",
+        "projectNoun": "Проект",
+        "projects": "Проекты",
+        "byArtist": "Исполнитель: <link>{{name}}</link>",
+        "fromProject": "Из проекта <link>{{name}}</link>",
+        "backTo": "Назад к исполнителю {{name}}",
+        "available_one": "Доступно: {{count}}",
+        "available_few": "Доступно: {{count}}",
+        "available_many": "Доступно: {{count}}",
+        "available_other": "Доступно: {{count}}",
+        "playProject": "Слушать проект",
+        "projectTracks": "Треки: {{name}}",
+        "noTracks": "В этом проекте нет треков.",
+        "moreFrom": "Ещё неизданное исполнителя {{name}}",
+        "noArtistMatches": "По вашему запросу исполнители не найдены.",
+        "noData": "Нет данных о неизданной музыке.",
+        "credit": "Неизданные песни и информация предоставлены <link>ArtistGrid</link>. Поддержите их пожертвованием.",
+        "searchArtists": "Поиск исполнителей",
+        "loadFailed": "Не удалось загрузить неизданную музыку",
+        "searchResults_one": "Результаты поиска ({{count}} песня)",
+        "searchResults_few": "Результаты поиска ({{count}} песни)",
+        "searchResults_many": "Результаты поиска ({{count}} песен)",
+        "searchResults_other": "Результаты поиска ({{count}} песни)",
+        "searchResultsLabel": "Результаты поиска",
+        "noSongs": "Песни не найдены.",
+        "projectCount_one": "{{count}} неизданный проект",
+        "projectCount_few": "{{count}} неизданных проекта",
+        "projectCount_many": "{{count}} неизданных проектов",
+        "projectCount_other": "{{count}} неизданного проекта",
+        "shufflePlay": "Перемешать и слушать",
+        "searchSongs": "Поиск по всем неизданным песням"
+    },
+    "home": {
+        "welcome": {
+            "title": "Добро пожаловать в Monochrome",
+            "description": "Вы ещё ничего не слушали. Найдите любимые песни, чтобы начать!"
+        },
+        "tabs": {
+            "label": "Разделы главной",
+            "explore": "Новое и популярное",
+            "editorsPicks": "Выбор редакции"
+        },
+        "noEditorsPicks": "Подборок редакции пока нет.",
+        "jumpBackIn": {
+            "title": "Продолжить слушать",
+            "empty": "Пока ничего нет…",
+            "clearConfirm": "Очистить недавнюю активность?",
+            "clear": "Очистить",
+            "clearLabel": "Очистить недавнюю активность"
+        },
+        "refresh": "Обновить",
+        "recommendedSongs": "Рекомендуемые песни",
+        "noSongs": "Рекомендаций песен не найдено.",
+        "infiniteRadio": "Бесконечное радио",
+        "recommendedAlbums": "Рекомендуемые альбомы",
+        "albumsEmpty": "Расскажите нам больше о своих вкусах, чтобы мы могли рекомендовать альбомы!",
+        "albumsFailed": "Не удалось загрузить рекомендации альбомов.",
+        "recommendedArtists": "Рекомендуемые исполнители",
+        "artistsEmpty": "Слушайте больше музыки, чтобы получать рекомендации исполнителей.",
+        "artistsFailed": "Не удалось загрузить рекомендации исполнителей.",
+        "explore": {
+            "newAndNoteworthy": "Новое и интересное",
+            "trendingTracks": "Популярные треки",
+            "trendingAlbums": "Популярные альбомы",
+            "genres": "Жанры",
+            "genreEmpty": "В этом жанре пока ничего нет.",
+            "empty": "Здесь пока ничего нет."
+        }
+    },
+    "search": {
+        "documentTitle": "Поиск: {{query}}",
+        "title": "Результаты поиска по запросу «{{query}}»",
+        "tabsLabel": "Типы результатов поиска",
+        "podcasts": "Подкасты",
+        "failed": "Ошибка поиска",
+        "tracksMatching": "Треки по запросу «{{query}}»",
+        "empty": {
+            "tracks": "Треки не найдены.",
+            "albums": "Альбомы не найдены.",
+            "artists": "Исполнители не найдены.",
+            "podcasts": "Подкасты не найдены."
+        }
+    }
+}

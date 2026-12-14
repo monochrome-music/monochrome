@@ -1,5 +1,6 @@
 import { Radio, RotateCw } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { recommendedAlbums, recommendedTracks } from '@/engine/api/recommendations/recs';
 import { similarArtists } from '@/engine/api/similar-artists';
 import { refineRecommendations } from '@/engine/listening/smart';
@@ -21,9 +22,18 @@ import { JumpBackIn } from './JumpBackIn';
 import { homeSeeds, unfollowedArtists, unknownTracks, unownedAlbums } from './personalize';
 import { loadUserLibrary } from './useUserLibrary';
 
-const Refresh = ({ onClick }: { onClick: () => void }) => (
-    <IconButton label="Refresh" icon={<RotateCw />} variant="secondary" size="sm" onClick={onClick} />
-);
+function Refresh({ onClick }: { onClick: () => void }) {
+    const { t } = useTranslation();
+    return (
+        <IconButton
+            label={t('catalog.home.refresh')}
+            icon={<RotateCw />}
+            variant="secondary"
+            size="sm"
+            onClick={onClick}
+        />
+    );
+}
 
 const useRefreshable = () => {
     const [nonce, setNonce] = useState(0);
@@ -31,6 +41,7 @@ const useRefreshable = () => {
 };
 
 function SongsBody({ songs, contextKey }: { songs: QueryResult<Track[]>; contextKey: string }) {
+    const { t } = useTranslation();
     if (songs.data?.length)
         return (
             <ConnectedTrackList
@@ -38,15 +49,16 @@ function SongsBody({ songs, contextKey }: { songs: QueryResult<Track[]>; context
                 context={{ key: contextKey }}
                 showCover
                 columns={2}
-                label="Recommended Songs"
+                label={t('catalog.home.recommendedSongs')}
             />
         );
-    if (songs.data) return <EmptyState compact title="No song recommendations found." />;
+    if (songs.data) return <EmptyState compact title={t('catalog.home.noSongs')} />;
     if (songs.error) return <SectionError error={songs.error} onRetry={songs.reload} />;
     return <TrackListSkeleton count={10} showAlbum />;
 }
 
 function RecommendedSongs() {
+    const { t } = useTranslation();
     const { nonce, refresh } = useRefreshable();
     const songs = useQuery(`home-songs:${nonce}`, async () => {
         const library = await loadUserLibrary();
@@ -55,7 +67,7 @@ function RecommendedSongs() {
     });
     return (
         <Section
-            title="Recommended Songs"
+            title={t('catalog.home.recommendedSongs')}
             actions={
                 <>
                     <Button
@@ -64,7 +76,7 @@ function RecommendedSongs() {
                         icon={<Radio />}
                         onClick={() => void usePlayer.getState().enableRadio()}
                     >
-                        Infinite Radio
+                        {t('catalog.home.infiniteRadio')}
                     </Button>
                     <Refresh onClick={refresh} />
                 </>
@@ -76,6 +88,7 @@ function RecommendedSongs() {
 }
 
 function RecommendedAlbums() {
+    const { t } = useTranslation();
     const { nonce, refresh } = useRefreshable();
     const albums = useQuery(`home-albums:${nonce}`, async () => {
         const library = await loadUserLibrary();
@@ -84,17 +97,18 @@ function RecommendedAlbums() {
     });
     return (
         <CardShelf
-            title="Recommended Albums"
+            title={t('catalog.home.recommendedAlbums')}
             query={albums}
             render={renderAlbum}
             actions={<Refresh onClick={refresh} />}
-            empty="Tell us more about what you like so we can recommend albums!"
-            failed="Failed to load album recommendations."
+            empty={t('catalog.home.albumsEmpty')}
+            failed={t('catalog.home.albumsFailed')}
         />
     );
 }
 
 function RecommendedArtists() {
+    const { t } = useTranslation();
     const { nonce, refresh } = useRefreshable();
     const artists = useQuery(`home-artists:${nonce}`, async () => {
         const library = await loadUserLibrary();
@@ -104,13 +118,13 @@ function RecommendedArtists() {
     });
     return (
         <CardShelf
-            title="Recommended Artists"
+            title={t('catalog.home.recommendedArtists')}
             query={artists}
             render={renderArtist}
             round
             actions={<Refresh onClick={refresh} />}
-            empty="Listen to more music to get artist recommendations."
-            failed="Failed to load artist recommendations."
+            empty={t('catalog.home.artistsEmpty')}
+            failed={t('catalog.home.artistsFailed')}
         />
     );
 }

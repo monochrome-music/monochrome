@@ -19,8 +19,8 @@
 .step + .step::before {
     position: absolute;
     top: 13px;
-    right: calc(50% + 18px);
-    left: calc(-50% + 18px);
+    inset-inline-end: calc(50% + 18px);
+    inset-inline-start: calc(-50% + 18px);
     height: 2px;
     border-radius: var(--radius-full);
     background: rgb(var(--fg-rgb) / 0.1);
@@ -102,7 +102,7 @@
 }
 
 .optional {
-    margin-left: var(--space-1);
+    margin-inline-start: var(--space-1);
     color: var(--color-muted);
     font-style: normal;
     font-weight: var(--weight-regular);
@@ -236,7 +236,7 @@
     border-radius: var(--radius-md);
     background: rgb(var(--fg-rgb) / 0.04);
     color: var(--color-fg);
-    text-align: left;
+    text-align: start;
     transition: background-color var(--duration-fast) var(--ease-out);
 }
 
@@ -259,7 +259,7 @@
     min-width: 0;
     font-family: var(--font-mono);
     font-size: var(--text-sm);
-    text-align: right;
+    text-align: end;
     overflow-wrap: anywhere;
 }
 
@@ -299,7 +299,7 @@
     flex-basis: 100%;
     order: 3;
     font-size: var(--text-base);
-    text-align: left;
+    text-align: start;
 }
 
 .inline {
@@ -307,7 +307,7 @@
 }
 
 .inline .rowValue {
-    text-align: left;
+    text-align: start;
 }
 
 .actions {
@@ -330,7 +330,7 @@
     border-radius: var(--radius-md);
     color: var(--color-muted);
     font-size: var(--text-sm);
-    text-align: left;
+    text-align: start;
     transition: background-color var(--duration-fast) var(--ease-out);
 }
 

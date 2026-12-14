@@ -5,6 +5,7 @@ import { defaultPartyName, joinPromptFor, resolveMemberProfile, type JoinPrompt 
 import { createParty, joinParty, type PartyEnvironment, type PartySession } from '@/engine/party/session';
 import type { PartyState, PlaybackController, PlaybackEventSource } from '@/engine/party/types';
 import type { Profile, Track } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { useAuth } from './auth';
 
@@ -46,7 +47,7 @@ const currentUserId = (): string | null => useAuth.getState().user?.id ?? null;
 const loadProfile = async (): Promise<Profile | null> => (currentUserId() ? getMyProfile().catch(() => null) : null);
 
 const environment = async (): Promise<PartyEnvironment> => {
-    if (!playback) throw new Error('Playback is not ready for listening parties.');
+    if (!playback) throw new Error(i18n.t('engine.party.playbackNotReady'));
     const userId = currentUserId();
     return { ...playback, userId, profile: resolveMemberProfile(userId, await loadProfile()) };
 };

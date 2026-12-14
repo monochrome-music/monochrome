@@ -1,0 +1,232 @@
+{
+    "nav": {
+        "home": "Главная",
+        "library": "Медиатека",
+        "recent": "Недавнее",
+        "unreleased": "Неизданное",
+        "donate": "Поддержать",
+        "settings": "Настройки",
+        "about": "О приложении",
+        "getApp": "Приложение",
+        "parties": "Вечеринки"
+    },
+    "sidebar": {
+        "label": "Основная навигация",
+        "home": "Monochrome: главная",
+        "expand": "Развернуть боковую панель",
+        "collapse": "Свернуть боковую панель",
+        "closeMenu": "Закрыть меню",
+        "more": "Ещё",
+        "pinned": "Закреплённое"
+    },
+    "header": {
+        "openMenu": "Открыть меню",
+        "back": "Назад",
+        "forward": "Вперёд",
+        "account": "Аккаунт"
+    },
+    "search": {
+        "placeholder": "Треки, исполнители, альбомы…",
+        "recent": "Недавние запросы",
+        "suggestions": "Подсказки",
+        "removeHistory": "Удалить «{{query}}» из истории",
+        "clearHistory": "Очистить историю"
+    },
+    "notFound": {
+        "title": "Страница не найдена",
+        "description": "Этой страницы не существует или она была перемещена.",
+        "goHome": "На главную"
+    },
+    "routeError": {
+        "title": "Произошёл сбой на странице",
+        "retry": "Попробовать снова"
+    },
+    "update": {
+        "title": "Доступно обновление",
+        "desktopDescription": "Доступна версия Monochrome {{version}}.",
+        "webDescription": "Доступна новая версия Monochrome.",
+        "action": "Обновить",
+        "failed": "Не удалось обновить"
+    },
+    "ui": {
+        "explicit": {
+            "label": "Ненормативная лексика",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "На паузе",
+            "nowPlaying": "Сейчас играет"
+        },
+        "media": {
+            "play": "Слушать: {{title}}",
+            "pause": "Пауза: {{title}}"
+        },
+        "track": {
+            "select": "Выбрать: {{title}}",
+            "moreOptions": "Другие действия"
+        },
+        "shelf": {
+            "scrollBackward": "Прокрутить назад",
+            "scrollForward": "Прокрутить вперёд"
+        },
+        "skeleton": {
+            "page": "Загрузка",
+            "tracks": "Загрузка треков"
+        },
+        "spinner": {
+            "loading": "Загрузка"
+        },
+        "search": {
+            "clear": "Очистить поиск"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "Уведомления",
+            "close": "Закрыть уведомление"
+        }
+    },
+    "palette": {
+        "label": "Палитра команд",
+        "placeholder": "Команды, музыка, настройки…",
+        "searchSettings": "Поиск в настройках…",
+        "empty": "Команды не найдены",
+        "settingsGroup": "Настройки • {{tab}}",
+        "footer": {
+            "navigate": "перемещаться",
+            "select": "выбрать",
+            "close": "закрыть"
+        },
+        "groups": {
+            "navigation": "Навигация",
+            "playback": "Воспроизведение",
+            "nowPlaying": "Сейчас играет",
+            "view": "Вид",
+            "queue": "Очередь",
+            "audio": "Звук",
+            "account": "Аккаунт",
+            "library": "Медиатека",
+            "theme": "Тема",
+            "system": "Система"
+        },
+        "nav": {
+            "goTo": "Перейти: {{page}}",
+            "home": "Главная",
+            "library": "Медиатека",
+            "libraryKeywords": "медиатека избранное любимое плейлисты лайки favorites playlists liked",
+            "recent": "Недавно прослушанное",
+            "recentKeywords": "история недавнее прослушанное history",
+            "unreleased": "Неизданное",
+            "parties": "Совместное прослушивание",
+            "partiesKeywords": "вечеринка вместе совместно друзья party together",
+            "settings": "Настройки",
+            "settingsKeywords": "настройки параметры опции preferences options",
+            "about": "О приложении",
+            "donate": "Поддержать",
+            "donateKeywords": "поддержать пожертвование донат помощь support donation",
+            "download": "Скачать приложение",
+            "downloadKeywords": "установить приложение компьютер телефон десктоп мобильное android ios install desktop mobile",
+            "account": "Аккаунт",
+            "accountKeywords": "профиль аккаунт учётная запись profile"
+        },
+        "quality": {
+            "lossless": "Без потерь (FLAC)",
+            "high": "Высокое (AAC 320)",
+            "low": "Низкое (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "Следующий трек",
+            "previousTrack": "Предыдущий трек",
+            "likeTrack": "Добавить текущий трек в любимое",
+            "startRadio": "Включить бесконечное радио",
+            "stopRadio": "Выключить бесконечное радио",
+            "openNowPlaying": "Открыть «Сейчас играет»",
+            "shuffle": "Перемешивание вкл./выкл.",
+            "repeat": "Сменить режим повтора",
+            "mute": "Выключить звук",
+            "unmute": "Включить звук",
+            "volumeUp": "Громче",
+            "volumeDown": "Тише",
+            "showQueue": "Показать очередь",
+            "clearQueue": "Очистить очередь",
+            "showLyrics": "Показать текст",
+            "visualizerOn": "Включить визуализатор",
+            "visualizerOff": "Выключить визуализатор",
+            "visualizerPreset": "Визуализатор: {{preset}}",
+            "quality": "Качество стриминга: {{quality}}",
+            "sleepTimer_one": "Таймер сна: {{count}} минута",
+            "sleepTimer_few": "Таймер сна: {{count}} минуты",
+            "sleepTimer_many": "Таймер сна: {{count}} минут",
+            "sleepTimer_other": "Таймер сна: {{count}} минуты",
+            "sleepTimerOff": "Выключить таймер сна",
+            "signInDiscord": "Войти через Discord",
+            "createPlaylist": "Создать плейлист",
+            "downloadTrack": "Скачать текущий трек",
+            "likeQueue": "Добавить всю очередь в любимое",
+            "downloadQueue": "Скачать очередь",
+            "viewProfile": "Открыть профиль",
+            "editProfile": "Редактировать профиль",
+            "createFolder": "Создать папку",
+            "theme": "Тема: {{theme}}",
+            "clearCache": "Очистить кэш",
+            "shortcuts": "Показать сочетания клавиш",
+            "exportData": "Экспорт данных",
+            "searchSettings": "Поиск в настройках…"
+        },
+        "keywords": {
+            "likeTrack": "любимое лайк сердечко нравится избранное favorite like heart",
+            "radio": "радио автовоспроизведение похожие автоплей autoplay similar radio",
+            "nowPlaying": "сейчас играет полноэкранный обложка fullscreen cover",
+            "volumeUp": "громче громкость прибавить louder volume",
+            "volumeDown": "тише громкость убавить quieter softer volume",
+            "visualizerPreset": "пресет визуализатор стиль визуализация preset visualizer",
+            "quality": "качество битрейт звук flac quality bitrate",
+            "sleepTimer": "таймер сна сон остановить выключить sleep timer",
+            "createPlaylist": "новый плейлист создать playlist",
+            "downloadTrack": "скачать сохранить загрузить текущий download",
+            "likeQueue": "добавить все любимое лайк сердечко избранное like favorite",
+            "downloadQueue": "скачать сохранить все очередь download",
+            "viewProfile": "профиль аккаунт пользователь я profile account",
+            "editProfile": "редактировать изменить профиль имя пользователя аватар отображаемое имя edit profile avatar",
+            "createFolder": "создать новая папка добавить упорядочить folder",
+            "theme": "тема оформление внешний вид цвет {{theme}} theme",
+            "clearCache": "кэш очистить сбросить почистить cache clear",
+            "shortcuts": "сочетания клавиш горячие клавиши клавиатура хоткеи keyboard shortcuts hotkeys",
+            "exportData": "экспорт резервная копия бэкап данные сохранить export backup",
+            "searchSettings": "настройки найти поиск параметр опция настроить settings search"
+        },
+        "toasts": {
+            "queueEmpty": "Очередь пуста",
+            "profileFailed": "Не удалось загрузить профиль",
+            "themeSet": "Выбрана тема: {{theme}}",
+            "cacheCleared": "Кэш очищен"
+        }
+    },
+    "about": {
+        "title": "О Monochrome",
+        "description": "Monochrome — лёгкий музыкальный стриминговый клиент, ориентированный на конфиденциальность и воспроизведение звука в высоком качестве. Он создан на современных веб-технологиях и позволяет слушать музыку в аккуратном интерфейсе без лишних отвлечений.",
+        "support": {
+            "title": "Поддержите Monochrome",
+            "description": "Если Monochrome оказался вам полезен и у вас есть возможность, поддержите нас пожертвованием.<br/>Это помогает оплачивать сервер и домен — и поддерживает нас :)",
+            "donate": "Поддержать Monochrome",
+            "star": "Поставить звезду на GitHub"
+        },
+        "credit": "сделано с <heart/> — <link>{{name}}</link>.",
+        "love": "любовью",
+        "commissions": "Мы также берём платные заказы на разработку (бесплатно не работаем)! Подробности — у любого из нас.",
+        "contributors": {
+            "title": "Участники проекта:",
+            "failed": "Не удалось загрузить список участников",
+            "loading": "Загрузка участников",
+            "count_one": "Вклад: {{value}}",
+            "count_few": "Вклад: {{value}}",
+            "count_many": "Вклад: {{value}}",
+            "count_other": "Вклад: {{value}}"
+        },
+        "version": "Версия {{version}}",
+        "commit": "Коммит",
+        "disclaimer": "Это независимый клиент, не связанный ни с одним музыкальным стриминговым сервисом и не одобренный им.",
+        "legal": "Это приложение не размещает, не хранит и не распространяет медиафайлы.<br/>Весь контент, отображаемый или доступный через приложение, предоставляется сторонними сервисами и API, общедоступными в интернете.<br/>Мы не контролируем, не управляем и не поддерживаем внешние источники контента и не несём ответственности за точность, доступность или законность контента, предоставляемого третьими лицами.<br/>Пользователи несут единоличную ответственность за то, как они используют это приложение, и за соблюдение применимых законов и нормативных актов своей юрисдикции."
+    }
+}

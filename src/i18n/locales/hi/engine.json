@@ -1,0 +1,181 @@
+{
+    "format": {
+        "minutes": "{{minutes}} मिनट",
+        "hoursMinutes": "{{hours}} घंटे {{minutes}} मिनट",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "अज्ञात शीर्षक",
+        "artist": "अज्ञात कलाकार",
+        "album": "अज्ञात एल्बम"
+    },
+    "errors": {
+        "contentBlocked": "यह सामग्री उपलब्ध नहीं है।",
+        "trackUnavailable": "यह ट्रैक उपलब्ध नहीं है"
+    },
+    "playback": {
+        "unavailable": "“{{title}}” अभी किसी भी स्रोत पर उपलब्ध नहीं है।",
+        "unavailableUntitled": "यह ट्रैक अभी किसी भी स्रोत पर उपलब्ध नहीं है।",
+        "turnstile": "प्लेबैक से पहले एक छोटी-सी जाँच"
+    },
+    "party": {
+        "playbackNotReady": "प्लेबैक अभी लिसनिंग पार्टी के लिए तैयार नहीं है।",
+        "guest": "मेहमान",
+        "member": "सदस्य",
+        "defaultName": "{{owner}} की पार्टी",
+        "defaultNameAnonymous": "लिसनिंग पार्टी",
+        "errors": {
+            "timeout": "लिसनिंग पार्टी के अनुरोध का समय खत्म हो गया।",
+            "notOpen": "लिसनिंग पार्टी का कनेक्शन खुला नहीं है।",
+            "connect": "लिसनिंग पार्टी सर्वर से कनेक्ट नहीं हो सका।",
+            "closed": "लिसनिंग पार्टी का कनेक्शन बंद हो गया।",
+            "failed": "लिसनिंग पार्टी का अनुरोध विफल रहा।",
+            "unexpected": "पार्टी से अनपेक्षित जवाब मिला।"
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "पॉपअप ब्लॉक हो गया! कृपया पॉपअप की अनुमति दें।"
+    },
+    "donations": {
+        "reminderDiscord": "रिमाइंडर सेट हो गया। हमने {{name}} को DM भेजा है, कभी भी रोकने के लिए उसमें Unsubscribe बटन दबाएँ।",
+        "reminderEmail": "{{name}} के लिए रिमाइंडर सेट हो गया। हर ईमेल में सदस्यता छोड़ने का लिंक होता है।",
+        "error": "कुछ गड़बड़ हो गई। फिर से कोशिश करें।",
+        "status": {
+            "received": "दान मिल गया",
+            "receivedAmount": "{{amount}} मिले",
+            "thanks": "Monochrome का साथ देने के लिए धन्यवाद।",
+            "expired": "भुगतान की समय-सीमा खत्म",
+            "expiredDetail": "समय-सीमा से पहले कुछ नहीं आया।",
+            "failed": "भुगतान विफल",
+            "refunded": "भुगतान वापस किया गया",
+            "retry": "फिर से कोशिश करने के लिए नया दान शुरू करें।",
+            "detected": "भुगतान का पता चला",
+            "detectedAmount": "{{amount}} का पता चला",
+            "confirming": "नेटवर्क की पुष्टियों का इंतज़ार है। आप यह पेज बंद करके कभी भी वापस देख सकते हैं।",
+            "waiting": "आपके भुगतान का इंतज़ार है",
+            "waitingDetail": "नेटवर्क पर भुगतान दिखते ही यह पेज अपने-आप अपडेट हो जाएगा।"
+        },
+        "label": {
+            "received": "मिल गया",
+            "failed": "विफल",
+            "refunded": "वापस किया गया",
+            "expired": "समय खत्म",
+            "confirming": "पुष्टि जारी",
+            "waiting": "इंतज़ार में"
+        },
+        "goal": {
+            "target": "जुटाए गए, लक्ष्य {{goal}}",
+            "targetWithCount_one": "जुटाए गए, लक्ष्य {{goal}} · {{count}} दान",
+            "targetWithCount_other": "जुटाए गए, लक्ष्य {{goal}} · {{count}} दान"
+        }
+    },
+    "account": {
+        "defaultName": "यूज़र",
+        "validation": {
+            "credentials": "कृपया ईमेल और पासवर्ड दोनों डालें।",
+            "resetEmail": "पासवर्ड रीसेट करने के लिए कृपया अपना ईमेल पता डालें।",
+            "passwordLength_one": "पासवर्ड कम से कम {{count}} अक्षर का होना चाहिए।",
+            "passwordLength_other": "पासवर्ड कम से कम {{count}} अक्षरों का होना चाहिए।",
+            "passwordMismatch": "पासवर्ड मेल नहीं खाते।"
+        },
+        "errors": {
+            "verification": "सत्यापन विफल रहा",
+            "resetEmail": "रीसेट ईमेल नहीं भेजा जा सका",
+            "resetPassword": "पासवर्ड रीसेट नहीं हो सका",
+            "server": "ऑथ सर्वर त्रुटि: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "स्रोत",
+        "auto": "ऑटो",
+        "format": "फ़ॉर्मैट",
+        "bitDepth": "बिट डेप्थ",
+        "sampleRate": "सैंपल रेट",
+        "bitrate": "बिटरेट",
+        "channels": "चैनल",
+        "lossless": "{{format}} (लॉसलेस)",
+        "lossy": "{{format}} (लॉसी)",
+        "bits": "{{value}}-बिट",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "मोनो",
+        "stereo": "स्टीरियो",
+        "channelCount_one": "{{count}} चैनल",
+        "channelCount_other": "{{count}} चैनल"
+    },
+    "speakers": {
+        "frontLeft": "आगे बायाँ",
+        "frontRight": "आगे दायाँ",
+        "center": "सेंटर",
+        "sub": "सब",
+        "surroundLeft": "सराउंड बायाँ",
+        "surroundRight": "सराउंड दायाँ",
+        "backLeft": "पीछे बायाँ",
+        "backRight": "पीछे दायाँ"
+    },
+    "releases": {
+        "downloadApk": "APK डाउनलोड करें",
+        "downloadIpa": "IPA डाउनलोड करें",
+        "installer": "इंस्टॉलर (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "LCD पिक्सेल",
+        "particles": "पार्टिकल्स"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "हर उपलब्ध स्रोत पर डाउनलोड अटक गया। बाद में फिर से कोशिश करें।",
+            "conversion": "कन्वर्ज़न विफल: {{message}}",
+            "notFound": "यह ट्रैक प्रोवाइडर पर नहीं मिला",
+            "forbidden": "यह ट्रैक डाउनलोड नहीं किया जा सकता",
+            "rateLimited": "बहुत ज़्यादा अनुरोध। कृपया थोड़ी देर रुककर फिर से कोशिश करें।",
+            "noStream": "इस ट्रैक के लिए कोई ऑडियो स्ट्रीम उपलब्ध नहीं है",
+            "generic": "डाउनलोड विफल रहा। कृपया फिर से कोशिश करें।"
+        },
+        "phase": {
+            "resolving": "खोजा जा रहा है",
+            "downloading": "डाउनलोड हो रहा है",
+            "converting": "कन्वर्ट हो रहा है",
+            "tagging": "मेटाडेटा जोड़ा जा रहा है"
+        },
+        "progress": {
+            "queued": "कतार में",
+            "cancelled": "रद्द किया गया",
+            "starting": "शुरू हो रहा है",
+            "done": "पूरा हुआ",
+            "tracks_one": "{{current}}/{{count}} ट्रैक",
+            "tracks_other": "{{current}}/{{count}} ट्रैक",
+            "releases_one": "{{current}}/{{count}} रिलीज़",
+            "releases_other": "{{current}}/{{count}} रिलीज़"
+        },
+        "failedMore_one": "{{titles}} और {{count}} अन्य",
+        "failedMore_other": "{{titles}} और {{count}} अन्य"
+    },
+    "import": {
+        "unknownItem": "अज्ञात आइटम",
+        "unknownTrack": "अज्ञात ट्रैक",
+        "importingTrack": "ट्रैक इंपोर्ट हो रहा है…",
+        "importingAlbum": "एल्बम इंपोर्ट हो रहा है…",
+        "importingArtist": "कलाकार इंपोर्ट हो रहा है…"
+    },
+    "library": {
+        "folderNotFound": "फ़ोल्डर नहीं मिला",
+        "playlistNotFound": "प्लेलिस्ट नहीं मिली"
+    },
+    "offline": {
+        "failed": "ऑफ़लाइन डाउनलोड विफल रहा"
+    },
+    "lyrics": {
+        "offset": "{{value}}s"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Discord RPC बंद करें",
+            "enableDiscord": "Discord RPC चालू करें",
+            "quit": "बाहर निकलें"
+        }
+    }
+}

@@ -1,0 +1,175 @@
+{
+    "format": {
+        "minutes": "{{minutes}} 分钟",
+        "hoursMinutes": "{{hours}} 小时 {{minutes}} 分钟",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "未知标题",
+        "artist": "未知艺人",
+        "album": "未知专辑"
+    },
+    "errors": {
+        "contentBlocked": "此内容不可用。",
+        "trackUnavailable": "此歌曲不可用"
+    },
+    "playback": {
+        "unavailable": "“{{title}}”目前在所有音源中均不可用。",
+        "unavailableUntitled": "此歌曲目前在所有音源中均不可用。",
+        "turnstile": "播放前快速验证"
+    },
+    "party": {
+        "playbackNotReady": "播放器尚未就绪，无法使用一起听。",
+        "guest": "访客",
+        "member": "成员",
+        "defaultName": "{{owner}} 的派对",
+        "defaultNameAnonymous": "一起听派对",
+        "errors": {
+            "timeout": "一起听请求超时。",
+            "notOpen": "一起听连接尚未建立。",
+            "connect": "无法连接到一起听服务器。",
+            "closed": "一起听连接已关闭。",
+            "failed": "一起听请求失败。",
+            "unexpected": "一起听服务器返回了意外响应。"
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "弹出窗口被拦截！请允许弹出窗口。"
+    },
+    "donations": {
+        "reminderDiscord": "提醒已设置。我们已向 {{name}} 发送私信，你可以随时点击其中的“退订”按钮停止提醒。",
+        "reminderEmail": "已为 {{name}} 设置提醒。每封邮件都附有退订链接。",
+        "error": "出了点问题，请重试。",
+        "status": {
+            "received": "已收到捐助",
+            "receivedAmount": "已收到 {{amount}}",
+            "thanks": "感谢你对 Monochrome 的支持。",
+            "expired": "付款已过期",
+            "expiredDetail": "截止时间前未收到款项。",
+            "failed": "付款失败",
+            "refunded": "付款已退还",
+            "retry": "请重新发起一笔捐助再试。",
+            "detected": "已检测到付款",
+            "detectedAmount": "已检测到 {{amount}}",
+            "confirming": "正在等待网络确认。你可以关闭此页面，稍后随时回来查看。",
+            "waiting": "正在等待你的付款",
+            "waitingDetail": "网络上检测到付款后，此页面会自动更新。"
+        },
+        "label": {
+            "received": "已收到",
+            "failed": "失败",
+            "refunded": "已退款",
+            "expired": "已过期",
+            "confirming": "确认中",
+            "waiting": "等待中"
+        },
+        "goal": {
+            "target": "已筹集，目标 {{goal}}",
+            "targetWithCount_other": "已筹集，目标 {{goal}} · {{count}} 笔捐助"
+        }
+    },
+    "account": {
+        "defaultName": "用户",
+        "validation": {
+            "credentials": "请输入邮箱和密码。",
+            "resetEmail": "请输入你的邮箱地址以重置密码。",
+            "passwordLength_other": "密码长度至少为 {{count}} 个字符。",
+            "passwordMismatch": "两次输入的密码不一致。"
+        },
+        "errors": {
+            "verification": "验证失败",
+            "resetEmail": "无法发送重置邮件",
+            "resetPassword": "无法重置密码",
+            "server": "认证服务器错误：{{status}}"
+        }
+    },
+    "probe": {
+        "source": "音源",
+        "auto": "自动",
+        "format": "格式",
+        "bitDepth": "位深",
+        "sampleRate": "采样率",
+        "bitrate": "码率",
+        "channels": "声道",
+        "lossless": "{{format}}（无损）",
+        "lossy": "{{format}}（有损）",
+        "bits": "{{value}} 位",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "单声道",
+        "stereo": "立体声",
+        "channelCount_other": "{{count}} 声道"
+    },
+    "speakers": {
+        "frontLeft": "左前",
+        "frontRight": "右前",
+        "center": "中置",
+        "sub": "低音炮",
+        "surroundLeft": "左环绕",
+        "surroundRight": "右环绕",
+        "backLeft": "左后",
+        "backRight": "右后"
+    },
+    "releases": {
+        "downloadApk": "下载 APK",
+        "downloadIpa": "下载 IPA",
+        "installer": "安装程序 (.exe)",
+        "appleSilicon": "Apple 芯片 (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "LCD 像素",
+        "particles": "粒子"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "所有可用音源的下载均已停滞，请稍后再试。",
+            "conversion": "转换失败：{{message}}",
+            "notFound": "音源中未找到此歌曲",
+            "forbidden": "此歌曲无法下载",
+            "rateLimited": "请求过于频繁，请稍候再试。",
+            "noStream": "此歌曲没有可用的音频流",
+            "generic": "下载失败，请重试。"
+        },
+        "phase": {
+            "resolving": "解析中",
+            "downloading": "下载中",
+            "converting": "转换中",
+            "tagging": "写入元数据"
+        },
+        "progress": {
+            "queued": "排队中",
+            "cancelled": "已取消",
+            "starting": "即将开始",
+            "done": "已完成",
+            "tracks_other": "{{current}}/{{count}} 首歌曲",
+            "releases_other": "{{current}}/{{count}} 张专辑"
+        },
+        "failedMore_other": "{{titles}} 及另外 {{count}} 首"
+    },
+    "import": {
+        "unknownItem": "未知项目",
+        "unknownTrack": "未知歌曲",
+        "importingTrack": "正在导入歌曲…",
+        "importingAlbum": "正在导入专辑…",
+        "importingArtist": "正在导入艺人…"
+    },
+    "library": {
+        "folderNotFound": "未找到文件夹",
+        "playlistNotFound": "未找到歌单"
+    },
+    "offline": {
+        "failed": "离线下载失败"
+    },
+    "lyrics": {
+        "offset": "{{value}} 秒"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "停用 Discord RPC",
+            "enableDiscord": "启用 Discord RPC",
+            "quit": "退出"
+        }
+    }
+}

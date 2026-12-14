@@ -94,7 +94,7 @@
 }
 
 .here {
-    margin-left: auto;
+    margin-inline-start: auto;
 }
 
 .list {
@@ -111,7 +111,7 @@
     padding: var(--space-2);
     border-radius: var(--radius-md);
     color: var(--color-fg);
-    text-align: left;
+    text-align: start;
     transition: background-color var(--duration-fast) var(--ease-out);
 }
 

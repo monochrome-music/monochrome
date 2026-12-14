@@ -1,0 +1,945 @@
+{
+    "tabs": {
+        "appearance": "外观",
+        "interface": "界面",
+        "audio": "音频",
+        "scrobbling": "播放记录",
+        "downloads": "下载",
+        "system": "系统"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "主题",
+            "typography": "字体排版",
+            "effects": "效果",
+            "fullscreenPlayer": "全屏播放器",
+            "visualizer": "可视化效果"
+        },
+        "theme": {
+            "label": "主题",
+            "keywords": "主题 颜色 配色 深色 浅色 暗色 亮色 夜间 调色板 自定义 皮肤 color dark light palette custom",
+            "options": {
+                "system": "跟随系统",
+                "monochrome": "纯黑",
+                "white": "纯白",
+                "dark": "深色",
+                "ocean": "海洋",
+                "purple": "紫色",
+                "forest": "森林",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "自定义"
+            },
+            "custom": {
+                "background": "背景",
+                "text": "文字",
+                "accent": "强调色",
+                "surface": "卡片",
+                "border": "边框"
+            }
+        },
+        "font": {
+            "label": "字体",
+            "description": "从预设、Google Fonts、链接中选择，或上传你自己的字体",
+            "keywords": "字体 字型 字族 上传 typeface family google upload",
+            "sourceLabel": "字体来源",
+            "google": {
+                "label": "Google 字体",
+                "description": "字体名称或 fonts.google.com 链接"
+            },
+            "preset": {
+                "label": "预设",
+                "description": "内置字体选项",
+                "ariaLabel": "字体预设"
+            },
+            "uploaded": {
+                "failed": "字体上传失败",
+                "deleteConfirm": "删除 {{name}}？",
+                "label": "已上传的字体",
+                "description": "存储在此设备上的 WOFF、WOFF2、TTF 或 OTF 文件",
+                "upload": "上传",
+                "delete": "删除 {{name}}"
+            },
+            "url": {
+                "label": "字体链接",
+                "description": "指向 .woff、.woff2、.ttf 或 .otf 文件的链接",
+                "nameLabel": "字体名称",
+                "namePlaceholder": "名称（可选）"
+            },
+            "sources": {
+                "preset": "预设",
+                "google": "Google Fonts",
+                "url": "链接",
+                "upload": "上传"
+            },
+            "presets": {
+                "interDefault": "Inter（默认）",
+                "systemUi": "系统界面字体",
+                "monospace": "等宽字体"
+            }
+        },
+        "fontSize": {
+            "label": "字号",
+            "description": "基础字号（50–200%）"
+        },
+        "dynamicColor": {
+            "label": "动态配色",
+            "description": "让强调色匹配当前专辑封面"
+        },
+        "albumBackground": {
+            "label": "专辑封面背景",
+            "description": "将模糊处理的专辑封面用作专辑页面背景"
+        },
+        "waveformSeekbar": {
+            "label": "波形进度条",
+            "description": "在进度条中显示歌曲波形（实验性）"
+        },
+        "disableBlur": {
+            "label": "禁用模糊效果",
+            "description": "关闭整个应用中的模糊效果"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "点击封面操作",
+            "description": "在全屏模式下点击封面时执行的操作",
+            "options": {
+                "exit": "退出全屏",
+                "hideUi": "隐藏界面",
+                "pauseResume": "暂停/继续",
+                "next": "下一首",
+                "previous": "上一首",
+                "nothing": "无操作"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "方形专辑封面",
+            "description": "全屏模式下专辑封面不使用圆角"
+        },
+        "cdAlbumCover": {
+            "label": "CD 专辑封面",
+            "description": "全屏模式下让专辑封面像 CD 一样旋转"
+        },
+        "visualizer": {
+            "label": "全屏可视化效果",
+            "description": "在全屏模式下显示可视化效果"
+        },
+        "visualizerPreset": {
+            "label": "可视化样式",
+            "description": "可视化效果的样式",
+            "options": {
+                "lcd": "LCD 像素",
+                "particles": "粒子"
+            }
+        },
+        "visualizerMode": {
+            "label": "可视化模式",
+            "description": "全屏模式下可视化效果的绘制方式",
+            "options": {
+                "solid": "纯色背景",
+                "blended": "叠加在封面上"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "智能强度",
+            "description": "根据歌曲的能量调整强度"
+        },
+        "visualizerSensitivity": {
+            "label": "可视化灵敏度",
+            "description": "可视化效果的强度。"
+        },
+        "visualizerDimAmount": {
+            "label": "可视化亮度",
+            "description": "如果可视化效果太亮，请调低此值"
+        },
+        "butterchurnCycle": {
+            "label": "轮换预设",
+            "description": "自动切换预设"
+        },
+        "butterchurnPreset": {
+            "label": "Butterchurn 预设",
+            "description": "选择特定预设",
+            "loading": "正在加载…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "轮换间隔",
+            "description": "切换预设的间隔秒数"
+        },
+        "butterchurnRandomize": {
+            "label": "随机预设",
+            "description": "随机选择下一个预设"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "语言",
+            "homePage": "首页",
+            "cardsTracks": "卡片与歌曲",
+            "nowPlaying": "正在播放",
+            "navigation": "导航",
+            "sidebar": "侧边栏",
+            "notifications": "通知"
+        },
+        "homeRecommendedSongs": {
+            "label": "显示推荐歌曲",
+            "description": "在首页显示推荐歌曲"
+        },
+        "homeRecommendedAlbums": {
+            "label": "显示推荐专辑",
+            "description": "在首页显示推荐专辑"
+        },
+        "homeRecommendedArtists": {
+            "label": "显示推荐艺人",
+            "description": "在首页显示推荐艺人"
+        },
+        "homeJumpBackIn": {
+            "label": "显示“继续收听”",
+            "description": "显示最近的专辑、歌单和混合歌单"
+        },
+        "homeEditorsPicks": {
+            "label": "显示编辑精选",
+            "description": "显示精心挑选的专辑"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "随机排列编辑精选",
+            "description": "每次加载时随机排序"
+        },
+        "editorsPicksSource": {
+            "label": "编辑精选来源",
+            "description": "要显示哪一份编辑精选列表",
+            "current": "最新"
+        },
+        "compactArtistCards": {
+            "label": "紧凑艺人卡片",
+            "description": "以紧凑的横向布局显示艺人卡片"
+        },
+        "compactAlbumCards": {
+            "label": "紧凑专辑卡片",
+            "description": "以紧凑的横向布局显示专辑卡片"
+        },
+        "showQualityBadges": {
+            "label": "显示音质标识",
+            "description": "显示正在播放的格式（例如 FLAC 16/44.1）"
+        },
+        "useAlbumReleaseYear": {
+            "label": "专辑发行年份",
+            "description": "显示专辑的原始年份，而不是歌曲日期"
+        },
+        "likeAlbumTracks": {
+            "label": "喜欢专辑中的歌曲",
+            "description": "喜欢一张专辑时，将其中每首歌曲都添加到“我喜欢”"
+        },
+        "nowPlayingMode": {
+            "label": "点击专辑封面操作",
+            "description": "点击播放器中的专辑封面时打开的内容",
+            "options": {
+                "album": "前往专辑",
+                "cover": "全屏模式",
+                "lyrics": "歌词面板"
+            }
+        },
+        "romaji": {
+            "label": "罗马音歌词",
+            "description": "用拉丁字母显示日语歌词"
+        },
+        "closeModalsOnNavigation": {
+            "label": "切换页面时关闭面板",
+            "description": "切换页面时关闭弹窗、歌词和播放队列"
+        },
+        "interceptBackToCloseModals": {
+            "label": "返回时先关闭面板",
+            "description": "按返回键时先关闭已打开的面板，再进行页面跳转"
+        },
+        "sidebarItems": {
+            "label": "侧边栏项目",
+            "description": "选择要在侧边栏中显示的链接，并拖动以调整顺序",
+            "keywords": "首页 音乐库 最近 未发行 捐助 设置 关于 一起听 派对 排序 顺序 home library recent unreleased donate settings about discord parties github order",
+            "items": {
+                "recent": "最近播放",
+                "unreleased": "未发行",
+                "donate": "捐助",
+                "about": "关于",
+                "parties": "一起听"
+            },
+            "show": "在侧边栏中显示{{label}}",
+            "move": "移动{{label}}（Alt + 方向键）"
+        },
+        "donationPrompts": {
+            "label": "捐助提醒",
+            "description": "偶尔邀请你支持 Monochrome"
+        },
+        "language": {
+            "keywords": "语言 区域 翻译 中文 简体 language locale translation"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "播放",
+            "volume": "音量",
+            "spatialAudio": "空间音频",
+            "equalizer": "均衡器"
+        },
+        "deviceSync": {
+            "label": "跨设备同步",
+            "description": "在已登录的设备之间同步播放，并切换音乐的播放设备。关闭后，每台设备可以播放不同的歌曲。",
+            "keywords": "连接 设备 远程 遥控 切换 投放 connect devices remote transfer"
+        },
+        "deviceName": {
+            "label": "设备名称",
+            "description": "此设备在你其他设备上显示的名称",
+            "keywords": "连接 设备 名称 connect devices"
+        },
+        "streamingQuality": {
+            "label": "在线播放音质",
+            "description": "在线播放的默认音质",
+            "keywords": "音质 无损 高品质 标准 流媒体 lossless high low"
+        },
+        "crossfade": {
+            "label": "淡入淡出",
+            "description": "让歌曲的结尾与下一首的开头重叠"
+        },
+        "crossfadeDuration": {
+            "label": "淡入淡出时长",
+            "description": "歌曲重叠的时长"
+        },
+        "silenceRemoval": {
+            "label": "去除静音",
+            "description": "跳过开头和结尾的静音部分"
+        },
+        "playbackSpeed": {
+            "label": "播放速度",
+            "description": "播放倍速（0.01x–100x）",
+            "valueLabel": "播放速度值",
+            "reset": "重置播放速度"
+        },
+        "preservePitch": {
+            "label": "保持音调",
+            "description": "改变速度时保持原始音调"
+        },
+        "replayGainMode": {
+            "label": "ReplayGain 模式",
+            "description": "统一各歌曲之间的音量",
+            "options": {
+                "off": "关闭",
+                "track": "单曲",
+                "album": "专辑"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "ReplayGain 前级增益",
+            "description": "额外增益（dB）"
+        },
+        "exponentialVolume": {
+            "label": "指数音量",
+            "description": "在低音量下提供更精细的控制"
+        },
+        "monoAudio": {
+            "label": "单声道音频",
+            "description": "合并左右声道"
+        },
+        "binaural": {
+            "label": "双耳 / 空间 DSP",
+            "description": "使用 HRTF 渲染 3D 音频，对立体声使用交叉馈送",
+            "keywords": "交叉馈送 立体声 声场 宽度 耳机 空间音频 3D 环绕 crossfeed hrtf stereo width headphones",
+            "hrtfPresets": {
+                "intimate": "贴近",
+                "studio": "录音室",
+                "wide": "宽广"
+            },
+            "crossfeedLevels": {
+                "low": "低",
+                "medium": "中",
+                "high": "高"
+            },
+            "status": {
+                "idle": "开始播放后生效",
+                "multichannel_other": "多声道 HRTF（{{count}} 声道）",
+                "stereo": "立体声：交叉馈送与声场宽度"
+            },
+            "hrtfOption": "{{name}}（{{angle}}）",
+            "crossfeed": {
+                "label": "交叉馈送",
+                "description": "在耳机上模拟音箱的听感"
+            },
+            "crossfeedLevel": "交叉馈送强度",
+            "hrtfPreset": {
+                "label": "HRTF 预设",
+                "description": "多声道渲染的虚拟音箱角度"
+            },
+            "stereoWidth": {
+                "label": "立体声宽度",
+                "description": "调整声场宽度（0 = 单声道，1 = 原始，2 = 宽广）"
+            },
+            "widthAmount": "宽度值"
+        },
+        "eqStudio": {
+            "label": "EQ 工作室",
+            "description": "图示均衡器、参数均衡器和 AutoEQ",
+            "keywords": "均衡器 均衡 音效 预设 频段 前级增益 耳机 参数 经典 equalizer eq preset band preamp headphone autoeq parametric legacy"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "播放记录"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "记录阈值",
+            "description": "一首歌曲播放多少后才计入记录"
+        },
+        "lastfmPassword": {
+            "label": "使用 Last.fm 密码登录",
+            "title": "使用密码登录",
+            "hint": "授权未完成。请改为直接登录 Last.fm。",
+            "usernameLabel": "Last.fm 用户名",
+            "username": "用户名",
+            "passwordLabel": "Last.fm 密码",
+            "password": "密码",
+            "signIn": "登录"
+        },
+        "lastfmCredentials": {
+            "label": "自定义 API 凭据",
+            "description": "使用你自己的 Last.fm API 密钥和共享密钥",
+            "hint": "保存或清除凭据会让你退出 Last.fm 登录。",
+            "apiKeyLabel": "Last.fm API 密钥",
+            "apiKey": "API 密钥",
+            "apiSecretLabel": "Last.fm API 共享密钥",
+            "apiSecret": "API 共享密钥",
+            "saved": "Last.fm 凭据已保存",
+            "clear": "清除"
+        },
+        "listenbrainz": {
+            "description": "将收听记录提交到 ListenBrainz"
+        },
+        "listenbrainzToken": {
+            "label": "用户令牌",
+            "description": "可在你的 ListenBrainz 个人资料设置中找到",
+            "placeholder": "令牌"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "自定义 API 地址",
+            "description": "用于自托管实例；留空则使用 listenbrainz.org"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "喜欢时同步标记喜爱",
+            "description": "在此喜欢歌曲时，同时在 ListenBrainz 上将其标记为喜爱"
+        },
+        "maloja": {
+            "description": "将播放记录提交到自托管的 Maloja 服务器"
+        },
+        "malojaToken": {
+            "label": "API 密钥",
+            "placeholder": "API 密钥"
+        },
+        "malojaCustomUrl": {
+            "label": "服务器地址"
+        },
+        "connect": {
+            "keywords": "连接 断开 喜爱 喜欢 记录 账号 scrobble connect disconnect love like account",
+            "connected": "已连接",
+            "connectedAs": "已以 {{username}} 身份连接",
+            "opening": "正在打开授权页面…",
+            "waiting": "正在等待授权…",
+            "description": "将你收听的内容记录到 {{service}}",
+            "disconnect": "断开连接",
+            "connect": "连接",
+            "enable": {
+                "label": "启用播放记录",
+                "description": "将播放记录发送到 {{service}}"
+            },
+            "loveOnLike": {
+                "label": "喜欢时同步标记喜爱",
+                "description": "在此喜欢歌曲时，同时在 {{service}} 上将其标记为喜爱"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "音质",
+            "bulkDownloads": "批量下载",
+            "fileNaming": "文件命名",
+            "metadataExtras": "元数据与附加内容",
+            "playlistFiles": "播放列表文件"
+        },
+        "downloadQuality": {
+            "label": "下载音质",
+            "description": "下载歌曲时使用的音质",
+            "keywords": "音质 格式 无损 mp3 ogg opus aac flac format"
+        },
+        "losslessContainer": {
+            "label": "无损封装格式",
+            "description": "无损下载使用的封装格式",
+            "keywords": "封装 容器 格式 flac alac apple",
+            "options": {
+                "nochange": "不更改"
+            }
+        },
+        "coverArtSize": {
+            "label": "封面尺寸",
+            "description": "下载及嵌入的封面图片尺寸"
+        },
+        "bulkMethod": {
+            "label": "批量下载方式",
+            "description": "多首歌曲的保存方式",
+            "keywords": "压缩包 文件夹 本地 单独 zip folder local individual",
+            "options": {
+                "zip": "ZIP 压缩包",
+                "folder": "选择文件夹",
+                "local": "本地媒体文件夹",
+                "individual": "单独文件"
+            }
+        },
+        "rememberFolder": {
+            "label": "记住上次的文件夹",
+            "description": "重置已保存的文件夹",
+            "toggleDescription": "重复使用上次通过“选择文件夹”选定的文件夹",
+            "reset": {
+                "label": "重置已保存的文件夹",
+                "description": "忘记已记住的文件夹",
+                "done": "已清除保存的文件夹",
+                "action": "重置"
+            }
+        },
+        "singlesToFolder": {
+            "label": "单曲下载到文件夹",
+            "description": "将单首歌曲保存到文件夹，而不是通过浏览器下载"
+        },
+        "forceZipBlob": {
+            "label": "强制以 Blob 方式生成 ZIP",
+            "description": "在内存中生成 ZIP",
+            "toggleDescription": "在内存中生成 ZIP；流式生成失败时使用"
+        },
+        "filenameTemplate": {
+            "label": "文件名模板",
+            "keywords": "变量 标记 曲目编号 艺人 标题 tokens track number artist title",
+            "tokens": "可用变量：{discNumber}、{trackNumber}、{artist}、{title}、{album}"
+        },
+        "folderTemplate": {
+            "label": "文件夹模板",
+            "keywords": "变量 标记 专辑 艺人 年份 tokens album artist year",
+            "tokens": "可用变量：{albumTitle}、{albumArtist}、{year}；使用 / 创建子文件夹"
+        },
+        "playlistSeparateDiscs": {
+            "label": "按碟片分开",
+            "description": "将多碟专辑分别放入 Disc 文件夹"
+        },
+        "writeArtistsSeparately": {
+            "label": "分别写入艺人",
+            "description": "将每位艺人写入单独的标签",
+            "toggleDescription": "将每位艺人写入单独的标签（需要播放器支持）"
+        },
+        "lyricsWithDownloads": {
+            "label": "下载歌词",
+            "description": "包含 .lrc 文件"
+        },
+        "playlistIncludeCover": {
+            "label": "包含封面文件",
+            "description": "包含 cover.jpg"
+        },
+        "playlistGenerateM3u": {
+            "label": "生成 M3U",
+            "description": "包含 M3U 播放列表"
+        },
+        "playlistGenerateM3u8": {
+            "label": "生成 M3U8",
+            "description": "包含扩展 M3U8 播放列表"
+        },
+        "playlistGenerateCue": {
+            "label": "生成 CUE",
+            "description": "为专辑附带 CUE 文件"
+        },
+        "playlistGenerateNfo": {
+            "label": "生成 NFO",
+            "description": "包含 NFO 信息文件"
+        },
+        "playlistGenerateJson": {
+            "label": "生成 JSON",
+            "description": "包含 JSON 元数据文件"
+        },
+        "playlistRelativePaths": {
+            "label": "相对路径",
+            "description": "在播放列表文件中使用相对路径"
+        },
+        "playlistFiles": {
+            "keywords": "压缩包 播放列表 歌单 zip archive playlist m3u"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "账号",
+            "general": "通用",
+            "data": "数据",
+            "debug": "调试",
+            "dangerZone": "危险区域",
+            "about": "关于"
+        },
+        "account": {
+            "label": "账号",
+            "description": "登录以同步你的音乐库",
+            "keywords": "登录 退出 同步 云端 账号 sign in out sync cloud discord google github",
+            "signedOut": "登录以同步你的音乐库、歌单和播放历史",
+            "signIn": "登录",
+            "syncError": "同步错误：{{error}}",
+            "signedIn": "已登录",
+            "manage": "管理",
+            "signOut": "退出登录"
+        },
+        "shortcuts": {
+            "label": "键盘快捷键",
+            "description": "查看和自定义键盘快捷键",
+            "keywords": "快捷键 热键 按键 键盘 keys hotkeys bindings",
+            "actions": {
+                "playPause": "播放 / 暂停",
+                "seekForward": "快进 10 秒",
+                "seekBackward": "快退 10 秒",
+                "nextTrack": "下一首",
+                "previousTrack": "上一首",
+                "volumeUp": "调高音量",
+                "volumeDown": "调低音量",
+                "mute": "静音 / 取消静音",
+                "shuffle": "切换随机播放",
+                "repeat": "切换循环模式",
+                "queue": "打开播放队列",
+                "lyrics": "显示/隐藏歌词",
+                "search": "聚焦搜索框",
+                "escape": "关闭弹窗",
+                "visualizerNext": "下一个可视化预设",
+                "visualizerPrev": "上一个可视化预设",
+                "visualizerCycle": "切换可视化自动轮换",
+                "multiSelectToggle": "切换歌曲选择（单选）",
+                "multiSelectRange": "选择歌曲范围"
+            },
+            "change": "更改“{{action}}”的快捷键",
+            "pressKeys": "请按键…",
+            "resetOne": "重置“{{action}}”",
+            "help": "点击一个快捷键，然后按下新的组合键。按 Esc 取消。",
+            "resetAll": "全部重置",
+            "customize": "自定义"
+        },
+        "pwaAutoUpdate": {
+            "label": "自动更新应用",
+            "description": "自动安装新版本"
+        },
+        "analytics": {
+            "label": "使用情况分析",
+            "description": "发送匿名使用数据，帮助改进应用"
+        },
+        "libraryBackup": {
+            "label": "音乐库备份",
+            "description": "以 JSON 格式导出或导入你的音乐库和播放历史",
+            "keywords": "导出 导入 备份 恢复 export import",
+            "invalid": "不是有效的音乐库备份",
+            "imported": "音乐库已导入",
+            "nothingNew": "没有可导入的新内容"
+        },
+        "settingsBackup": {
+            "label": "设置备份",
+            "description": "以 JSON 格式导出或导入所有应用设置",
+            "keywords": "导出 导入 备份 恢复 export import",
+            "invalid": "不是有效的设置备份"
+        },
+        "cache": {
+            "label": "缓存",
+            "description": "存储 API 响应以减少请求",
+            "keywords": "清除 缓存 清理 clear cache",
+            "cleared": "缓存已清除",
+            "clear": "清除缓存"
+        },
+        "blockedContent": {
+            "label": "已屏蔽内容",
+            "description": "不会出现在推荐中的艺人、专辑和歌曲",
+            "keywords": "屏蔽 取消屏蔽 隐藏 黑名单 block unblock hide",
+            "unknownArtist": "艺人 {{id}}",
+            "alwaysHidden": "始终隐藏",
+            "unblock": "取消屏蔽 {{name}}",
+            "clearConfirm": {
+                "title": "取消屏蔽全部内容？",
+                "description": "所有已屏蔽的艺人、专辑和歌曲都将重新显示。",
+                "confirm": "全部取消屏蔽"
+            },
+            "summary_other": "不会出现在推荐中的艺人、专辑和歌曲（{{count}}）",
+            "manage": "管理",
+            "clearAll": "全部清除",
+            "artists_other": "艺人（{{count}}）",
+            "albums_other": "专辑（{{count}}）",
+            "tracks_other": "歌曲（{{count}}）"
+        },
+        "sourceLock": {
+            "label": "锁定音源",
+            "description": "只尝试一个音源；若该音源没有此歌曲则直接失败",
+            "options": {
+                "auto": "自动"
+            }
+        },
+        "devMode": {
+            "label": "开发者模式",
+            "description": "将所有 API 请求通过本地曲库 API 服务器转发"
+        },
+        "devModeUrl": {
+            "label": "开发者模式 API 地址",
+            "description": "你的本地曲库 API 地址"
+        },
+        "resetLocalData": {
+            "label": "重置本地数据",
+            "description": "清除所有本地存储和缓存",
+            "keywords": "清除 删除 清空 抹除 重置 clear delete wipe",
+            "confirm": {
+                "title": "重置本地数据？",
+                "description": "这将清除此设备上的本地音乐库、设置和缓存。云端同步数据会保留。",
+                "descriptionOffline": "这将清除此设备上的本地音乐库、设置、缓存和离线下载。云端同步数据会保留。",
+                "confirm": "重置"
+            },
+            "rowDescription": "清除所有本地存储和缓存（保留云端同步数据）",
+            "action": "重置"
+        },
+        "clearCloudData": {
+            "label": "清除云端数据",
+            "description": "从云端删除你的所有数据",
+            "keywords": "删除 账号 同步 云端 delete account sync",
+            "confirm": {
+                "title": "删除云端数据？",
+                "description": "这将删除同步到你账号的所有内容，且无法撤销。"
+            },
+            "done": "云端数据已删除",
+            "failed": "无法删除云端数据",
+            "rowDescription": "从云端删除你的所有数据；无法撤销",
+            "action": "清除"
+        },
+        "about": {
+            "label": "关于 Monochrome",
+            "description": "版本和源代码",
+            "keywords": "版本 源代码 关于 version github",
+            "version": "版本 {{version}}",
+            "source": "源代码"
+        },
+        "importFailed": "导入失败"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "无损",
+        "high": "高",
+        "low": "低"
+    },
+    "page": {
+        "search": "搜索设置",
+        "sections": "设置分区",
+        "noResults": "未找到设置",
+        "noResultsDescription": "没有与“{{query}}”匹配的内容。"
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "重置{{label}}",
+    "eq": {
+        "studioDescription": "图示均衡器、参数均衡器、AutoEQ 和音箱房间校正",
+        "modeLabel": "均衡器模式",
+        "modes": {
+            "legacy": "经典均衡器",
+            "parametric": "参数均衡器",
+            "autoeq": "AutoEQ",
+            "speaker": "音箱均衡器"
+        },
+        "howTo": {
+            "label": "使用方法",
+            "legacy": {
+                "title": "经典均衡器 - 图示均衡器",
+                "step1": "在顶部设置频段数量（3-32）和频率范围（最小/最大 Hz），以自定义均衡器布局。",
+                "step2": "拖动滑块来提升或衰减各个频段。频段在你设定的范围内按对数间隔分布。",
+                "step3": "选择一个预设（低音增强、摇滚、人声等）作为起点——预设会根据你的频段数量自动缩放。",
+                "step4": "调整前级增益滑块来提高或降低整体电平——如果大幅提升后听到失真，请调低它。",
+                "step5": "为你自己的自定义预设命名并保存，方便以后调用。",
+                "step6": "“导出”会以 EqualizerAPO 文本格式保存 EQ。“导出 APO”会保存一行 GraphicEQ 配置，可直接粘贴到 Equalizer APO 的 config.txt 中。",
+                "step7": "“导入”可从 EqualizerAPO 文本文件或简单的频率/增益 CSV 文件加载 EQ 设置——数据点会自动映射到你当前的频段。",
+                "step8": "点击“重置”可将所有频段恢复为 0 dB。",
+                "tip1": "提示：优先衰减有问题的频率，而不是提升其他频率——这样声音更干净，也能避免削波。"
+            },
+            "autoeq": {
+                "title": "AutoEQ - 耳机校正",
+                "step1": "在数据库中搜索并选择你的耳机。",
+                "step2": "选择一条目标曲线——Harman 是最常用的。",
+                "step3": "调整滤波器频段数（越多校正越精细，10 是不错的默认值）。",
+                "step4": "点击“运行 AutoEQ”——算法会生成参数滤波器，让耳机的频响向目标曲线靠拢。",
+                "step5": "图表中的校正曲线显示了预测结果。",
+                "step6": "保存配置文件，即可在不同耳机之间快速切换。",
+                "tip1": "提示：使用“自动前级增益”可防止正增益 EQ 导致的削波。"
+            },
+            "parametric": {
+                "title": "参数均衡器 - 手动控制",
+                "step1": "每个频段都支持峰值、低架和高架滤波器类型，可设置频率、增益和 Q 值（带宽）。",
+                "step2": "将每个频段设为立体声、中间或侧边，以选择它影响立体声像的哪一部分。",
+                "step3": "使用“添加频段”和移除按钮来更改滤波器数量。",
+                "step4": "以 EqualizerAPO 格式导入/导出设置，以便在其他应用中使用。",
+                "tip1": "提示：Q 值越低曲线越宽，Q 值越高切除越窄越精准。",
+                "tip2": "中间/侧边（M/S）提示：将频段设为“中间”可仅对中央声像（人声、贝斯、底鼓）做 EQ；设为“侧边”可仅对立体声宽度（混响、环境声、声像偏移的乐器）做 EQ。试着在“侧边”上衰减 200 Hz 以下的低频，获得更紧实、兼容单声道的低音——或在“中间”上提升 2-5 kHz 左右的临场感，让人声更突出而不影响两侧。"
+            },
+            "speaker": {
+                "title": "音箱均衡器 - 房间校正",
+                "step1": "选择你的音箱配置（2.0、5.1 或 7.1）。",
+                "step2": "点击声道标签（左前、右前等），一次调整一个音箱。",
+                "step3": "测量：点击麦克风按钮——粉红噪声会播放 5 秒，同时麦克风采集房间响应。也可以导入来自 REW 或类似软件的测量文件。",
+                "step4": "选择目标曲线——音箱推荐使用 Harman In-Room。",
+                "step5": "设置低音限制（低于此频率不做 EQ）和房间限制（高于此频率不做 EQ）——图表上的线条显示了生效范围。",
+                "step6": "点击 AutoEQ 为该声道生成校正滤波器。",
+                "step7": "在下方的频段列表中微调滤波器。",
+                "step8": "对每个声道重复以上步骤，然后导出包含所有声道的 JSON。",
+                "tip1": "提示：将麦克风放在聆听位置。分别测量每个音箱可获得最佳效果。"
+            }
+        },
+        "target": "目标曲线",
+        "minHz": "最小 Hz",
+        "maxHz": "最大 Hz",
+        "preamp": "前级增益",
+        "autoeq": {
+            "loadFailed": "无法加载测量数据",
+            "noCorrection": "此目标曲线无需校正",
+            "applied_other": "已应用 {{count}} 个滤波器",
+            "selected": "已选择：{{name}}",
+            "filterBands": "滤波器频段",
+            "sampleRate": "采样率",
+            "run": "运行 AutoEQ",
+            "autoPreamp": "自动前级增益",
+            "runToSave": "运行 AutoEQ 后即可保存配置文件",
+            "profileMeta_other": "{{target}} · {{count}} 个频段"
+        },
+        "profiles": {
+            "applied": "已应用 {{name}}",
+            "saved": "配置文件已保存",
+            "name": "配置文件名称",
+            "list": "已保存的配置文件",
+            "apply": "应用 {{name}}",
+            "load": "加载 {{name}}",
+            "delete": "删除 {{name}}",
+            "save": "保存配置文件",
+            "loaded": "已加载“{{name}}”",
+            "unnamed": "未命名"
+        },
+        "graphic": {
+            "bands": "频段",
+            "importFailed": "无法读取该 EQ 文件",
+            "imported": "EQ 已导入",
+            "exportApo": "导出 APO"
+        },
+        "headphones": {
+            "types": {
+                "all": "所有类型",
+                "overEar": "头戴式",
+                "inEar": "入耳式"
+            },
+            "search": "搜索耳机",
+            "loadingDatabase": "正在加载耳机数据库…",
+            "searchCount_other": "在 {{count}} 款耳机中搜索",
+            "type": "耳机类型",
+            "label": "耳机",
+            "loading": "正在加载",
+            "noResults": "没有与“{{query}}”匹配的耳机。"
+        },
+        "parametric": {
+            "types": {
+                "peaking": "峰值",
+                "lowShelf": "低架",
+                "highShelf": "高架"
+            },
+            "channels": {
+                "stereo": "立体声",
+                "mid": "中间",
+                "side": "侧边"
+            },
+            "bandType": "频段 {{band}} 类型",
+            "bandFrequency": "频段 {{band}} 频率（Hz）",
+            "bandGain": "频段 {{band}} 增益",
+            "bandQ": "频段 {{band}} Q 值",
+            "bandChannel": "频段 {{band}} 声道",
+            "removeBand": "移除频段 {{band}}",
+            "addBand": "添加频段"
+        },
+        "presets": {
+            "custom": "自定义",
+            "customItem": "★ {{name}}",
+            "nameRequired": "请输入预设名称",
+            "saved": "预设已保存",
+            "label": "预设",
+            "delete": "删除预设",
+            "newName": "新预设名称",
+            "name": "预设名称",
+            "flat": "平直",
+            "bassBoost": "低音增强",
+            "bassReducer": "低音减弱",
+            "trebleBoost": "高音增强",
+            "trebleReducer": "高音减弱",
+            "vocalBoost": "人声增强",
+            "loudness": "响度",
+            "rock": "摇滚",
+            "pop": "流行",
+            "classical": "古典",
+            "jazz": "爵士",
+            "electronic": "电子",
+            "hipHop": "嘻哈",
+            "rAndB": "R&B",
+            "acoustic": "原声",
+            "podcast": "播客 / 语音"
+        },
+        "graph": {
+            "label": "频率响应",
+            "original": "原始",
+            "corrected": "校正后"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "左前",
+                "fr": "右前",
+                "c": "中置",
+                "lfe": "低音炮",
+                "sl": "左环绕",
+                "sr": "右环绕",
+                "sbl": "左后",
+                "sbr": "右后"
+            },
+            "micDenied": "麦克风权限被拒绝",
+            "measureFailed": "测量失败",
+            "points_other": "{{count}} 个点",
+            "requestingMic": "正在请求麦克风权限…",
+            "measuring": "正在测量… {{percent}}",
+            "measuringAll": "正在测量全部… {{percent}}",
+            "measuredAll": "{{points}} → {{channels}}",
+            "channelCount_other": "{{count}} 个声道",
+            "measured": "{{points}}（已测量）",
+            "measurementInvalid": "无法读取该测量数据",
+            "targetInvalid": "无法读取该目标曲线",
+            "optimized": "{{channel}} 已优化",
+            "optimizedCount_other": "已优化 {{count}} 个声道",
+            "loaded_other": "已加载：{{count}} 个声道",
+            "error": "错误：{{message}}",
+            "invalidJson": "JSON 格式无效",
+            "configs": {
+                "stereo": "2.0 立体声",
+                "surround51": "5.1 环绕声",
+                "surround71": "7.1 环绕声"
+            },
+            "measure": "用粉红噪声测量房间",
+            "importMeasurement": "导入测量文件",
+            "clearMeasurement": "清除测量数据",
+            "layout": "布局",
+            "exportJson": "导出 JSON",
+            "importJson": "导入 JSON",
+            "channel": "音箱声道",
+            "noMeasurement": "无测量数据",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "全部 AutoEQ",
+            "measureAll": "全部测量",
+            "importTarget": "导入目标曲线",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "低音限制",
+            "roomLimit": "房间限制",
+            "profilesSaveFailed": "无法保存音箱配置文件",
+            "defaultProfileName": "音箱 {{config}}",
+            "profileName": "音箱配置文件名称",
+            "profiles": "已保存的音箱配置文件",
+            "profileMeta_other": "{{config}} · {{count}} 声道"
+        }
+    }
+}

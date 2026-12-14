@@ -1,0 +1,187 @@
+{
+    "menu": {
+        "label": "Account",
+        "labelWithName": "Account: {{name}}",
+        "signedIn": "Signed in",
+        "myProfile": "My profile",
+        "connectWith": "Connect with",
+        "unavailable": "Unavailable",
+        "email": "Email"
+    },
+    "signIn": {
+        "failed": "Sign-in failed",
+        "description": "Make an account to sync your library, playlists and history between devices.",
+        "continueWith": "Continue with {{provider}}",
+        "providerUnavailable": "{{provider}} (unavailable)",
+        "continueWithEmail": "Continue with email",
+        "privacy": "We only store your music data and a randomized ID. When you use a sign-in provider, it never shares your password with us."
+    },
+    "details": {
+        "label": "Your account",
+        "loading": "Loading account",
+        "noProfile": "No public profile yet",
+        "syncInfo": "Your library syncs across devices while you are signed in.",
+        "syncError": "Sync problem: {{error}}",
+        "profileFailed": "Could not load your profile.",
+        "viewProfile": "View profile",
+        "dangerZone": "Danger zone",
+        "dangerDescription": "Remove your synced library, playlists, folders and history from the cloud. Data on this device is kept.",
+        "deleteCloud": "Delete cloud data",
+        "deleteConfirm": {
+            "title": "Delete cloud data?",
+            "description": "Are you sure you want to delete ALL your data from the cloud? This cannot be undone.",
+            "confirm": "Delete everything"
+        },
+        "deleted": "Cloud data deleted",
+        "deleteFailed": "Could not delete cloud data"
+    },
+    "email": {
+        "email": "Email",
+        "emailPlaceholder": "you@example.com",
+        "password": "Password",
+        "missingCredentials": "Please enter both email and password.",
+        "forgot": "Forgot?",
+        "resetEmailMissing": "Please enter your email address to reset your password.",
+        "resetSent": "Password reset email sent to {{email}}",
+        "resetFailed": "Failed to send reset email: {{error}}",
+        "signIn": {
+            "title": "Sign in with email",
+            "prompt": "No account?",
+            "other": "Create one"
+        },
+        "signUp": {
+            "title": "Create an account",
+            "submit": "Create account",
+            "prompt": "Have an account?"
+        },
+        "verify": {
+            "title": "Check your email",
+            "description": "A one-time step to confirm this address is yours.",
+            "lead": "Enter the 6-digit code sent to <strong>{{email}}</strong>.",
+            "code": "Code",
+            "codeRequired": "Enter the 6-digit code.",
+            "submit": "Verify",
+            "resend": "Send a new code",
+            "resendIn_one": "Send a new code ({{count}}s)",
+            "resendIn_other": "Send a new code ({{count}}s)"
+        }
+    },
+    "resetPassword": {
+        "title": "Reset your password",
+        "invalidLink": "Invalid or missing password reset link.",
+        "success": "Password reset successfully. Opening login...",
+        "newPassword": "New password",
+        "confirmPassword": "Confirm new password",
+        "submit": "Reset password",
+        "tooShort_one": "Password must be at least {{count}} characters.",
+        "tooShort_other": "Password must be at least {{count}} characters.",
+        "mismatch": "Passwords do not match."
+    },
+    "profile": {
+        "noun": "Profile",
+        "user": "User",
+        "notFound": "No one goes by @{{name}}.",
+        "loading": "Loading profile",
+        "edit": "Edit profile",
+        "create": "Create profile",
+        "saved": "Profile saved",
+        "saveFailed": "Could not save profile",
+        "song": "Song",
+        "pickerSubtitle": "{{type}} · {{artist}}",
+        "noResults": "No results",
+        "searchResults": "Search results",
+        "publicPlaylists": "Public playlists",
+        "noPublicPlaylists": "No public playlists",
+        "fields": {
+            "about": "About",
+            "displayName": "Display name",
+            "avatarUrl": "Avatar URL",
+            "bannerUrl": "Banner URL",
+            "website": "Website",
+            "lastfmUsername": "Last.fm username",
+            "showPlaylists": "Show my playlists on my profile",
+            "showLastfm": "Show my Last.fm link on my profile"
+        },
+        "username": {
+            "label": "Username",
+            "empty": "Username cannot be empty",
+            "invalid": "Use letters, numbers, dots, dashes or underscores",
+            "taken": "Username is already taken",
+            "checking": "Checking availability…",
+            "available": "Username is available",
+            "checkFailed": "Could not check availability"
+        },
+        "favorites": {
+            "title": "Favorite albums of all time",
+            "limit_one": "Up to {{count}} albums",
+            "limit_other": "Up to {{count}} albums",
+            "remove": "Remove {{title}}",
+            "whyPlaceholder": "Why is this a favorite?",
+            "whyLabel": "Why {{title}} is a favorite",
+            "maxReached": "Maximum reached",
+            "search": "Search albums to add"
+        },
+        "status": {
+            "listeningTo": "Listening to",
+            "listeningToText": "Listening to: {{text}}",
+            "hint": "Pick a song or album to show on your profile",
+            "clear": "Clear status",
+            "search": "Search songs or albums"
+        },
+        "lastfm": {
+            "recent": "Recent Scrobbling",
+            "poweredBy": "Powered by Last.fm",
+            "topArtists": "Top Artists",
+            "topAlbums": "Top Albums",
+            "topTracks": "Top Tracks",
+            "nowPlaying": "Scrobbling now",
+            "playedAt": "{{date}} {{time}}",
+            "plays_one": "{{formatted}} plays",
+            "plays_other": "{{formatted}} plays",
+            "lookupFailed": "Lookup failed",
+            "trackNotFound": "Track not found",
+            "artistNotFound": "Artist not found in library",
+            "albumNotFound": "Album not found in library"
+        }
+    },
+    "donate": {
+        "title": "Donate",
+        "lede": "Monochrome has no ads or subscriptions. Donations pay for the servers.",
+        "goal": "Donation goal",
+        "progress": "Donation goal progress",
+        "raisedOf": "raised of {{goal}}",
+        "count_one": "{{count}} donation",
+        "count_other": "{{count}} donations",
+        "none": "No donations yet",
+        "thanks": "Thanks to <b>{{names}}</b>",
+        "thanksMore_one": "Thanks to <b>{{names}}</b> and {{count}} more",
+        "thanksMore_other": "Thanks to <b>{{names}}</b> and {{count}} more",
+        "history": "Your donations",
+        "linkCopied": "Link copied",
+        "copyFailed": "Failed to copy",
+        "otherWays": {
+            "title": "Other ways to help",
+            "star": "Star on GitHub",
+            "discord": "Join the Discord",
+            "share": "Share Monochrome"
+        },
+        "methods": {
+            "crypto": "Crypto",
+            "card": "Gift card"
+        },
+        "reminder": {
+            "title": "Monthly reminder",
+            "detail": "One message a month, unsubscribe any time.",
+            "method": "Reminder payment method",
+            "contact": "Discord username, user ID, or email",
+            "contactRequired": "Enter your Discord username, user ID, or email.",
+            "set": "Set reminder",
+            "setting": "Setting reminder…"
+        },
+        "banner": {
+            "title": "Support Monochrome",
+            "text": "Enjoying the music? Monochrome is free, has no ads, and runs entirely on donations.",
+            "later": "Maybe Later"
+        }
+    }
+}

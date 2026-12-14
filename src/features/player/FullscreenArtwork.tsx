@@ -1,16 +1,18 @@
 import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
+import type { MessageKey } from '@/i18n/keys';
 import { usePlayer } from '@/stores/player';
 import { useSetting } from '@/stores/settings';
 import { Cover } from '@/ui';
 import styles from './NowPlayingChrome.module.css';
 import { useNowPlaying } from './nowPlayingStore';
 
-const ACTION_LABELS: Record<string, string> = {
-    exit: 'Close now playing',
-    'hide-ui': 'Toggle interface',
-    'pause-resume': 'Play or pause',
-    next: 'Next track',
-    previous: 'Previous track',
+const ACTION_LABELS: Record<string, MessageKey> = {
+    exit: 'player.coverAction.exit',
+    'hide-ui': 'player.coverAction.hideUi',
+    'pause-resume': 'player.coverAction.pauseResume',
+    next: 'player.coverAction.next',
+    previous: 'player.coverAction.previous',
 };
 
 const runCoverAction = (action: string, exit: () => void) => {
@@ -29,11 +31,12 @@ interface FullscreenArtworkProps {
 }
 
 export function FullscreenArtwork({ cover, className, onExit }: FullscreenArtworkProps) {
+    const { t } = useTranslation();
     const action = useSetting('fullscreenCoverClickAction');
     const cd = useSetting('cdAlbumCover');
     const square = useSetting('fullscreenCoverNoRound');
     const paused = usePlayer((state) => state.status !== 'playing');
-    const label = ACTION_LABELS[action];
+    const labelKey = ACTION_LABELS[action];
     const classes = clsx(
         className,
         styles.artwork,
@@ -47,9 +50,14 @@ export function FullscreenArtwork({ cover, className, onExit }: FullscreenArtwor
             {cd && <span className={styles.discRing} aria-hidden="true" />}
         </>
     );
-    if (!label) return <div className={classes}>{content}</div>;
+    if (!labelKey) return <div className={classes}>{content}</div>;
     return (
-        <button type="button" className={classes} aria-label={label} onClick={() => runCoverAction(action, onExit)}>
+        <button
+            type="button"
+            className={classes}
+            aria-label={t(labelKey)}
+            onClick={() => runCoverAction(action, onExit)}
+        >
             {content}
         </button>
     );

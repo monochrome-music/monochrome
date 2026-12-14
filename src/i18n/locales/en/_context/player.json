@@ -1,0 +1,58 @@
+{
+    "player": {
+        "nowPlaying": {
+            "upNextTrack": "Next track in the queue; {{title}} is the track title, {{artist}} the artist name"
+        },
+        "partyButton": {
+            "summary_one": "{{name}} is the listening party name",
+            "summary_other": "{{name}} is the listening party name"
+        },
+        "seek": "Accessible label of the playback position slider (short)",
+        "sleep": {
+            "off": "Button: turns the sleep timer off (short)",
+            "start": "Button: starts a sleep timer with a custom number of minutes (short)",
+            "extend": "Button that adds time to the running sleep timer; {{duration}} is a short duration like '15m' (short)",
+            "customPlaceholder": "Placeholder of the custom minutes input (short)",
+            "endOfTrack": "Sleep timer option: stop when the current track ends"
+        },
+        "transport": {
+            "repeatOff": "Button tooltip: current repeat mode is off (short)",
+            "repeatAll": "Button tooltip: repeat the whole queue (short)",
+            "repeatOne": "Button tooltip: repeat the current track (short)"
+        },
+        "volume": {
+            "mute": "Button: verb (short)",
+            "unmute": "Button: verb (short)"
+        },
+        "queue": {
+            "clearConfirmLabel": "Confirm button in the clear-queue dialog; verb (short)",
+            "clear": "Button: verb, removes all tracks from the queue (short)",
+            "titleWithCount": "Queue panel heading; {{total}} is the number of tracks",
+            "blocked": "Tooltip; {{reason}} is e.g. 'Track blocked'"
+        },
+        "lyrics": {
+            "earlier": "Shift synced lyrics earlier; {{step}} is a short duration like '0.5s' (short)",
+            "later": "Shift synced lyrics later (short)",
+            "romanization": "Toggle: show lyrics in Latin script (short)",
+            "translate": "Toggle: show translated lyrics; verb (short)"
+        },
+        "visualizer": {
+            "preset": "Label of the visualizer style picker; noun (short)",
+            "presets": {
+                "lcd": "Visualizer style name (short)",
+                "particles": "Visualizer style name (short)",
+                "unknownPleasures": "Visualizer style named after an album cover; may stay untranslated (short)",
+                "butterchurn": "Proper name of a visualizer library; usually untranslated (short)",
+                "kawarp": "Proper name of a visualizer style; usually untranslated (short)"
+            },
+            "previousPreset": "Visualizer menu item: switch to the previous visualizer preset (style). Short.",
+            "nextPreset": "Visualizer menu item: switch to the next visualizer preset (style). Short."
+        },
+        "connect": {
+            "playing": "Badge on the device that is currently playing (short)",
+            "thisDevice": "Badge for the user's own device (short)",
+            "playHere": "Button: move playback to this device (short)",
+            "connect": "Button: open the list of devices to play on (short)"
+        }
+    }
+}

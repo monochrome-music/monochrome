@@ -1,7 +1,9 @@
 import { Mail } from 'lucide-react';
 import { siDiscord, siGithub, siGoogle } from 'simple-icons';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { AuthProvider } from '@/engine/accounts/auth';
+import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { useAuth } from '@/stores/auth';
 import { BrandIcon, Button, toast } from '@/ui';
@@ -15,6 +17,7 @@ const PROVIDERS: readonly { id: AuthProvider; label: string; icon: typeof siDisc
 ];
 
 export function SignInPanel() {
+    const { t } = useTranslation();
     const [pending, setPending] = useState<AuthProvider | null>(null);
     const error = useAuth((state) => state.error);
 
@@ -23,7 +26,7 @@ export function SignInPanel() {
         try {
             await useAuth.getState().signIn(provider);
         } catch (failure) {
-            toast.error('Sign-in failed', { description: errorMessage(failure) });
+            toast.error(i18n.t('account.signIn.failed'), { description: errorMessage(failure) });
         } finally {
             setPending(null);
         }
@@ -32,9 +35,9 @@ export function SignInPanel() {
     return (
         <section className={styles.panel} aria-labelledby="account-sign-in">
             <h2 id="account-sign-in" className={styles.panelTitle}>
-                Sign in
+                {t('common.actions.signIn')}
             </h2>
-            <p className={styles.text}>Make an account to sync your library, playlists and history between devices.</p>
+            <p className={styles.text}>{t('account.signIn.description')}</p>
             <div className={styles.providers}>
                 {PROVIDERS.map((provider) => (
                     <Button
@@ -47,7 +50,9 @@ export function SignInPanel() {
                         loading={pending === provider.id}
                         onClick={() => void signIn(provider.id)}
                     >
-                        {provider.available ? `Continue with ${provider.label}` : `${provider.label} (unavailable)`}
+                        {provider.available
+                            ? t('account.signIn.continueWith', { provider: provider.label })
+                            : t('account.signIn.providerUnavailable', { provider: provider.label })}
                     </Button>
                 ))}
                 <Button
@@ -58,7 +63,7 @@ export function SignInPanel() {
                     disabled={pending !== null}
                     onClick={openEmailAuth}
                 >
-                    Continue with email
+                    {t('account.signIn.continueWithEmail')}
                 </Button>
             </div>
             {error && (
@@ -66,10 +71,7 @@ export function SignInPanel() {
                     {error}
                 </p>
             )}
-            <p className={styles.fine}>
-                We only store your music data and a randomized ID. When you use a sign-in provider, it never shares your
-                password with us.
-            </p>
+            <p className={styles.fine}>{t('account.signIn.privacy')}</p>
         </section>
     );
 }

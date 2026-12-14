@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import type { HTMLAttributes } from 'react';
+import { useTranslation } from 'react-i18next';
 import styles from './Badge.module.css';
 
 interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
@@ -12,9 +13,10 @@ export function Badge({ variant = 'subtle', size = 'sm', className, ...rest }: B
 }
 
 export function ExplicitBadge({ className }: { className?: string }) {
+    const { t } = useTranslation();
     return (
-        <Badge className={className} title="Explicit" aria-label="Explicit">
-            E
+        <Badge className={className} title={t('shell.ui.explicit.label')} aria-label={t('shell.ui.explicit.label')}>
+            {t('shell.ui.explicit.badge')}
         </Badge>
     );
 }

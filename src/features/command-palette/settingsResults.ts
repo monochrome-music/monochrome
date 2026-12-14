@@ -1,5 +1,7 @@
 import Fuse from 'fuse.js';
 import { Settings } from 'lucide-react';
+import { i18n } from '@/i18n';
+import { labelId, translateLabel } from '@/features/settings/label';
 import { TABS } from '@/features/settings/sections';
 import { setSettingValue } from '@/stores/settings';
 import { icon } from './icon';
@@ -9,33 +11,39 @@ interface SettingEntry {
     id: string;
     label: string;
     description?: string;
+    english: string;
     tabId: string;
     tabLabel: string;
 }
 
-const ENTRIES: SettingEntry[] = TABS.flatMap((tab) =>
-    tab.groups.flatMap((group) =>
-        group.items.map((item) => ({
-            id: `${tab.id}:${group.title}:${item.label}`,
-            label: item.label,
-            description: item.description,
-            tabId: tab.id,
-            tabLabel: tab.label,
-        }))
-    )
-);
+const buildEntries = (): SettingEntry[] =>
+    TABS.flatMap((tab) =>
+        tab.groups.flatMap((group) =>
+            group.items.map((item) => ({
+                id: `${tab.id}:${labelId(group.title)}:${labelId(item.label)}`,
+                label: translateLabel(item.label),
+                description: item.description && i18n.t(item.description),
+                english: [item.label, item.description]
+                    .map((label) => (label === undefined ? '' : translateLabel(label, 'en')))
+                    .join(' '),
+                tabId: tab.id,
+                tabLabel: i18n.t(tab.label),
+            }))
+        )
+    );
 
-const fuse = new Fuse(ENTRIES, { keys: ['label', 'description'], threshold: 0.4, ignoreLocation: true });
-
-export const settingsResults = (query: string, navigate: (path: string) => void): PaletteItem[] =>
-    (query ? fuse.search(query).map((result) => result.item) : ENTRIES).map((entry) => ({
+export const settingsResults = (query: string, navigate: (path: string) => void): PaletteItem[] => {
+    const entries = buildEntries();
+    const fuse = new Fuse(entries, { keys: ['label', 'description', 'english'], threshold: 0.4, ignoreLocation: true });
+    return (query ? fuse.search(query).map((result) => result.item) : entries).map((entry) => ({
         id: `setting:${entry.id}`,
         label: entry.label,
         detail: entry.description,
-        group: `Settings • ${entry.tabLabel}`,
+        group: i18n.t('shell.palette.settingsGroup', { tab: entry.tabLabel }),
         icon: icon(Settings),
         run: () => {
             setSettingValue('settingsActiveTab', entry.tabId);
             navigate('/settings');
         },
     }));
+};

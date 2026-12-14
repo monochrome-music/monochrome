@@ -1,0 +1,150 @@
+{
+    "page": {
+        "sections": "Bereiche der Bibliothek",
+        "filter": "Bibliothek filtern"
+    },
+    "tabs": {
+        "likedTracks": "Lieblingssongs",
+        "localFiles": "Lokale Dateien",
+        "downloaded": "Heruntergeladen"
+    },
+    "myPlaylists": {
+        "title": "Meine Playlists",
+        "newFolder": "Neuer Ordner",
+        "newPlaylist": "Neue Playlist",
+        "create": "Playlist erstellen"
+    },
+    "folder": {
+        "type": "Ordner",
+        "moreOptions": "Weitere Optionen für {{name}}",
+        "rename": "Ordner umbenennen",
+        "delete": "Ordner löschen",
+        "deleteConfirm": {
+            "title": "{{name}} löschen?",
+            "description": "Der Ordner wird entfernt. Die Playlists darin bleiben in deiner Bibliothek."
+        },
+        "deleted": "{{name}} gelöscht",
+        "playlistAdded": "Playlist zum Ordner hinzugefügt",
+        "addFailed": "Playlist konnte nicht hinzugefügt werden",
+        "created": "Erstellt am {{date}}",
+        "notFoundDescription": "Er wurde möglicherweise gelöscht.",
+        "goToLibrary": "Zur Bibliothek",
+        "empty": {
+            "title": "Dieser Ordner ist leer",
+            "missing": "Einige Playlists wurden möglicherweise gelöscht.",
+            "description": "Füge hier Playlists hinzu oder zieh eine in deiner Bibliothek auf den Ordner."
+        },
+        "manage": {
+            "label": "Playlists verwalten",
+            "add": "Playlists hinzufügen",
+            "inFolder": "Playlists in diesem Ordner",
+            "createFirst": "Erstelle zuerst eine Playlist",
+            "updateFailed": "Ordner konnte nicht aktualisiert werden"
+        }
+    },
+    "local": {
+        "accessFailed": "Zugriff auf den Ordner fehlgeschlagen",
+        "listLabel": "Lokale Dateien",
+        "noAudioFiles": "Keine Audiodateien in „{{folder}}“",
+        "playFromDevice": "Dateien von deinem Gerät abspielen",
+        "selectDescription": "Wähle einen Ordner auf deinem Gerät, um lokale Dateien abzuspielen. Metadaten werden nur grundlegend ausgelesen (FLAC-/MP3-Tags).",
+        "loadFolder": "„{{folder}}“ laden",
+        "changeFolder": "Ordner ändern",
+        "selectFolder": "Musikordner wählen",
+        "summary_one": "{{folder}} · {{count}} Datei",
+        "summary_other": "{{folder}} · {{count}} Dateien",
+        "unsupported": {
+            "title": "Lokale Dateien nicht verfügbar",
+            "brave": "Du nutzt offenbar Brave, das die File System Access API standardmäßig deaktiviert. Füge {{flag}} in die Adressleiste ein, stelle es auf „Enabled“ und starte den Browser neu.",
+            "engine": "Lokale Dateien sind nur in Chromium-basierten Browsern verfügbar, da Firefox und Safari die File System Access API nicht unterstützen. Wir empfehlen <link>Helium</link>.",
+            "generic": "Dein Browser unterstützt die File System Access API nicht, die für lokale Dateien nötig ist. Wir empfehlen <link>Helium</link>."
+        }
+    },
+    "liked": {
+        "empty": {
+            "title": "Noch keine Lieblingssongs",
+            "description": "Tippe bei einem Titel auf das Herz, um ihn hier zu speichern."
+        },
+        "view": "Ansicht",
+        "listView": "Liste",
+        "cardView": "Kacheln",
+        "listLabel": "Lieblingssongs"
+    },
+    "favorites": {
+        "emptyAlbums": "Noch keine favorisierten Alben",
+        "emptyArtists": "Noch keine favorisierten Künstler",
+        "emptyPlaylists": "Noch keine favorisierten Playlists oder Mixes"
+    },
+    "offline": {
+        "removeConfirm": {
+            "title": "Downloads entfernen?",
+            "description_one": "{{count}} Titel ({{size}}) von diesem Gerät entfernen?",
+            "description_other": "Alle {{count}} Titel ({{size}}) von diesem Gerät entfernen?"
+        },
+        "removeAll": "Alle Downloads entfernen",
+        "listLabel": "Heruntergeladene Titel",
+        "empty": {
+            "title": "Noch keine Downloads",
+            "description": "Klicke mit der rechten Maustaste auf einen Titel, ein Album oder eine Playlist und wähle „Offline verfügbar machen“."
+        }
+    },
+    "userPlaylist": {
+        "type": {
+            "public": "Öffentliche Playlist",
+            "private": "Private Playlist"
+        },
+        "empty": {
+            "title": "Diese Playlist ist leer",
+            "description": "Füge Titel über ein beliebiges Titelmenü hinzu oder wähle aus den Vorschlägen unten."
+        },
+        "notFoundDescription": "Falls es sich um eine eigene Playlist handelt, stelle sicher, dass sie öffentlich ist.",
+        "searchTracks": "Titel suchen",
+        "updateFailed": "Playlist konnte nicht aktualisiert werden",
+        "nowPublic": "Playlist ist jetzt öffentlich",
+        "nowPrivate": "Playlist ist jetzt privat",
+        "moreOptions": "Weitere Optionen für {{name}}",
+        "editDetails": "Details bearbeiten",
+        "deleted": "{{name}} gelöscht",
+        "deleteConfirm": {
+            "title": "{{name}} löschen?",
+            "description": "Diese Playlist wird dauerhaft aus deiner Bibliothek entfernt."
+        },
+        "menu": {
+            "public": "Öffentliche Playlist",
+            "exportCsv": "Als CSV exportieren",
+            "exportJson": "Als JSON exportieren",
+            "delete": "Playlist löschen"
+        },
+        "sort": {
+            "label": "Titel sortieren",
+            "by": "Sortieren nach",
+            "custom": "Playlist-Reihenfolge",
+            "title": "Titel (A–Z)",
+            "artist": "Künstler (A–Z)",
+            "album": "Album (A–Z)"
+        },
+        "recommended": {
+            "title": "Empfohlene Songs",
+            "refresh": "Empfehlungen aktualisieren",
+            "addTrack": "{{title}} zu {{name}} hinzufügen",
+            "added": "Zu {{name}} hinzugefügt",
+            "addFailed": "Titel konnte nicht hinzugefügt werden",
+            "loadFailed": "Empfehlungen konnten nicht geladen werden.",
+            "none": "Gerade keine Empfehlungen."
+        }
+    },
+    "recent": {
+        "title": "Zuletzt gespielt",
+        "clear": "Verlauf löschen",
+        "clearConfirm": {
+            "title": "Hörverlauf löschen?",
+            "description": "Alle zuletzt gespielten Titel löschen? Das kann nicht rückgängig gemacht werden.",
+            "confirm": "Löschen"
+        },
+        "cleared": "Verlauf gelöscht",
+        "clearFailed": "Verlauf konnte nicht gelöscht werden",
+        "empty": "Du hast noch keine Titel abgespielt.",
+        "today": "Heute",
+        "yesterday": "Gestern"
+    }
+}

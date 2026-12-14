@@ -1,0 +1,228 @@
+{
+    "nav": {
+        "home": "Ana sayfa",
+        "library": "Kitaplık",
+        "recent": "Son çalınanlar",
+        "unreleased": "Yayımlanmamış",
+        "donate": "Bağış yap",
+        "settings": "Ayarlar",
+        "about": "Hakkında",
+        "getApp": "Uygulamayı indir",
+        "parties": "Partiler"
+    },
+    "sidebar": {
+        "label": "Ana menü",
+        "home": "Monochrome ana sayfası",
+        "expand": "Kenar çubuğunu genişlet",
+        "collapse": "Kenar çubuğunu daralt",
+        "closeMenu": "Menüyü kapat",
+        "more": "Daha fazla",
+        "pinned": "Sabitlenenler"
+    },
+    "header": {
+        "openMenu": "Menüyü aç",
+        "back": "Geri git",
+        "forward": "İleri git",
+        "account": "Hesap"
+    },
+    "search": {
+        "placeholder": "Parça, sanatçı, albüm ara…",
+        "recent": "Son aramalar",
+        "suggestions": "Öneriler",
+        "removeHistory": "Geçmişten kaldır: {{query}}",
+        "clearHistory": "Tüm geçmişi temizle"
+    },
+    "notFound": {
+        "title": "Sayfa bulunamadı",
+        "description": "Bu sayfa mevcut değil veya taşınmış.",
+        "goHome": "Ana sayfaya git"
+    },
+    "routeError": {
+        "title": "Bu sayfa çöktü",
+        "retry": "Tekrar dene"
+    },
+    "update": {
+        "title": "Güncelleme mevcut",
+        "desktopDescription": "Monochrome {{version}} sürümü yayımlandı.",
+        "webDescription": "Monochrome'un yeni bir sürümü yayımlandı.",
+        "action": "Şimdi güncelle",
+        "failed": "Güncelleme başarısız oldu"
+    },
+    "ui": {
+        "explicit": {
+            "label": "Müstehcen",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "Duraklatıldı",
+            "nowPlaying": "Şimdi çalıyor"
+        },
+        "media": {
+            "play": "Çal: {{title}}",
+            "pause": "Duraklat: {{title}}"
+        },
+        "track": {
+            "select": "Seç: {{title}}",
+            "moreOptions": "Diğer seçenekler"
+        },
+        "shelf": {
+            "scrollBackward": "Sola kaydır",
+            "scrollForward": "Sağa kaydır"
+        },
+        "skeleton": {
+            "page": "Yükleniyor",
+            "tracks": "Parçalar yükleniyor"
+        },
+        "spinner": {
+            "loading": "Yükleniyor"
+        },
+        "search": {
+            "clear": "Aramayı temizle"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "Bildirimler",
+            "close": "Bildirimi kapat"
+        }
+    },
+    "palette": {
+        "label": "Komut paleti",
+        "placeholder": "Komut, müzik, ayar ara…",
+        "searchSettings": "Ayarlarda ara…",
+        "empty": "Komut bulunamadı",
+        "settingsGroup": "Ayarlar • {{tab}}",
+        "footer": {
+            "navigate": "gezin",
+            "select": "seç",
+            "close": "kapat"
+        },
+        "groups": {
+            "navigation": "Gezinme",
+            "playback": "Çalma",
+            "nowPlaying": "Şimdi çalıyor",
+            "view": "Görünüm",
+            "queue": "Sıra",
+            "audio": "Ses",
+            "account": "Hesap",
+            "library": "Kitaplık",
+            "theme": "Tema",
+            "system": "Sistem"
+        },
+        "nav": {
+            "goTo": "{{page}} sayfasına git",
+            "home": "Ana sayfa",
+            "library": "Kitaplık",
+            "libraryKeywords": "favoriler çalma listeleri beğenilenler kitaplık arşiv",
+            "recent": "Son çalınanlar",
+            "recentKeywords": "geçmiş son dinlenenler",
+            "unreleased": "Yayımlanmamış",
+            "parties": "Dinleme partileri",
+            "partiesKeywords": "parti birlikte ortak dinleme",
+            "settings": "Ayarlar",
+            "settingsKeywords": "tercihler seçenekler yapılandırma",
+            "about": "Hakkında",
+            "donate": "Bağış yap",
+            "donateKeywords": "destek bağış katkı",
+            "download": "Uygulamayı indir",
+            "downloadKeywords": "yükle kur masaüstü mobil android ios uygulama",
+            "account": "Hesap",
+            "accountKeywords": "profil kullanıcı"
+        },
+        "quality": {
+            "lossless": "Kayıpsız (FLAC)",
+            "high": "Yüksek (AAC 320)",
+            "low": "Düşük (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "Sonraki parça",
+            "previousTrack": "Önceki parça",
+            "likeTrack": "Çalan parçayı beğen",
+            "startRadio": "Sonsuz radyoyu başlat",
+            "stopRadio": "Sonsuz radyoyu durdur",
+            "openNowPlaying": "Şimdi çalıyor ekranını aç",
+            "shuffle": "Karıştırmayı aç/kapat",
+            "repeat": "Tekrar modunu değiştir",
+            "mute": "Sesi kapat",
+            "unmute": "Sesi aç",
+            "volumeUp": "Sesi yükselt",
+            "volumeDown": "Sesi azalt",
+            "showQueue": "Sırayı göster",
+            "clearQueue": "Sırayı temizle",
+            "showLyrics": "Şarkı sözlerini göster",
+            "visualizerOn": "Görselleştiriciyi aç",
+            "visualizerOff": "Görselleştiriciyi kapat",
+            "visualizerPreset": "Görselleştirici: {{preset}}",
+            "quality": "Akış kalitesi: {{quality}}",
+            "sleepTimer_one": "Uyku zamanlayıcısı: {{count}} dakika",
+            "sleepTimer_other": "Uyku zamanlayıcısı: {{count}} dakika",
+            "sleepTimerOff": "Uyku zamanlayıcısını kapat",
+            "signInDiscord": "Discord ile giriş yap",
+            "createPlaylist": "Çalma listesi oluştur",
+            "downloadTrack": "Çalan parçayı indir",
+            "likeQueue": "Sıradakilerin tümünü beğen",
+            "downloadQueue": "Sırayı indir",
+            "viewProfile": "Profili görüntüle",
+            "editProfile": "Profili düzenle",
+            "createFolder": "Klasör oluştur",
+            "theme": "Tema: {{theme}}",
+            "clearCache": "Önbelleği temizle",
+            "shortcuts": "Klavye kısayollarını görüntüle",
+            "exportData": "Verileri dışa aktar",
+            "searchSettings": "Ayarlarda ara…"
+        },
+        "keywords": {
+            "likeTrack": "beğen favori kalp beğenme",
+            "radio": "otomatik çalma benzer radyo",
+            "nowPlaying": "tam ekran kapak şimdi çalıyor",
+            "volumeUp": "daha yüksek sesi aç ses",
+            "volumeDown": "daha kısık sesi kıs ses",
+            "visualizerPreset": "hazır ayar görselleştirici efekt",
+            "quality": "kalite bit hızı flac kayıpsız",
+            "sleepTimer": "uyku zamanlayıcı durdur kapat",
+            "createPlaylist": "yeni çalma listesi oluştur",
+            "downloadTrack": "indir kaydet çalan parça",
+            "likeQueue": "tümünü beğen favori kalp",
+            "downloadQueue": "indir kaydet tümü sıra",
+            "viewProfile": "profil hesap kullanıcı ben",
+            "editProfile": "profil düzenle kullanıcı adı avatar görünen ad",
+            "createFolder": "klasör oluştur yeni ekle düzenle",
+            "theme": "tema görünüm {{theme}}",
+            "clearCache": "önbellek temizle sıfırla",
+            "shortcuts": "klavye kısayollar tuşlar kısayol tuşları",
+            "exportData": "dışa aktar yedekle veri kaydet",
+            "searchSettings": "ayar bul ara tercih seçenek yapılandır"
+        },
+        "toasts": {
+            "queueEmpty": "Sıra boş",
+            "profileFailed": "Profil yüklenemedi",
+            "themeSet": "Tema değiştirildi: {{theme}}",
+            "cacheCleared": "Önbellek temizlendi"
+        }
+    },
+    "about": {
+        "title": "Monochrome hakkında",
+        "description": "Monochrome, yüksek kaliteli ses için tasarlanmış, hafif ve gizlilik odaklı bir müzik akışı istemcisidir. Modern web teknolojileriyle geliştirilmiştir ve sade, dikkat dağıtmayan bir dinleme deneyimi sunar.",
+        "support": {
+            "title": "Monochrome'u destekle",
+            "description": "Monochrome işine yaradıysa ve imkânın varsa bağış yapmayı düşünebilirsin.<br/>Bağışlar sunucu ve alan adı masraflarını karşılamamıza yardımcı olur, sen de bize destek olmuş olursun :)",
+            "donate": "Monochrome'a bağış yap",
+            "star": "GitHub'da yıldız ver"
+        },
+        "credit": "<link>{{name}}</link> tarafından <heart/> ile yapıldı.",
+        "love": "sevgi",
+        "commissions": "Ücretli kod siparişleri de alıyoruz (bedavaya çalışmıyoruz)! Ayrıntılar için herhangi birimizle iletişime geç.",
+        "contributors": {
+            "title": "Katkıda bulunanlar:",
+            "failed": "Katkıda bulunanlar listesi alınamadı",
+            "loading": "Katkıda bulunanlar yükleniyor",
+            "count_one": "Katkı: {{value}}",
+            "count_other": "Katkı: {{value}}"
+        },
+        "version": "Sürüm {{version}}",
+        "commit": "Commit",
+        "disclaimer": "Bu bağımsız bir istemcidir; herhangi bir müzik akışı hizmetiyle bağlantılı değildir ve bu hizmetler tarafından onaylanmamıştır.",
+        "legal": "Bu uygulama hiçbir medya dosyasını barındırmaz, depolamaz veya dağıtmaz.<br/>Bu uygulamada görüntülenen veya erişilen tüm içerik, internette herkese açık olan üçüncü taraf hizmetler ve API'ler tarafından sağlanır.<br/>Harici içerik kaynaklarını kontrol etmiyor, işletmiyor veya sürdürmüyoruz; üçüncü taraflarca sağlanan içeriğin doğruluğundan, erişilebilirliğinden veya yasallığından sorumlu değiliz.<br/>Bu uygulamayı nasıl kullandıklarından ve kullanımlarının kendi yargı bölgelerindeki geçerli yasa ve düzenlemelere uygun olmasından yalnızca kullanıcılar sorumludur."
+    }
+}

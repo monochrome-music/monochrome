@@ -1,0 +1,79 @@
+{
+    "guest": "Gast",
+    "chat": {
+        "youtube": "YouTube-video",
+        "gif": "GIF",
+        "title": "Chat",
+        "empty": "Nog geen berichten. Zeg hallo!",
+        "placeholder": "Bericht",
+        "send": "Versturen",
+        "typingOne": "{{name}} is aan het typen…",
+        "typingTwo": "{{first}} en {{second}} zijn aan het typen…",
+        "typingMany_one": "{{name}} en {{count}} ander zijn aan het typen…",
+        "typingMany_other": "{{name}} en {{count}} anderen zijn aan het typen…"
+    },
+    "ended": {
+        "title": "Party beëindigd",
+        "description": "De host heeft de luisterparty beëindigd."
+    },
+    "join": {
+        "title": "Deelnemen aan party",
+        "confirm": "Je staat op het punt deel te nemen aan een luisterparty. Iedereen in de party ziet je profiel. Klaar om samen te luisteren?",
+        "action": "Deelnemen",
+        "pickNickname": "Kies een bijnaam",
+        "asGuest": "Deelnemen als gast",
+        "pickNicknameDescription": "Je hebt nog geen profiel. Kies een bijnaam zodat anderen in de party kunnen zien wie je bent.",
+        "guestDescription": "Vul een bijnaam in om deel te nemen aan de party!",
+        "nicknamePlaceholder": "Je bijnaam",
+        "joining": "Deelnemen aan party",
+        "failed": "Deelnemen aan de party is mislukt. Mogelijk is de party al afgelopen."
+    },
+    "members": {
+        "title": "Luisteraars",
+        "host": "Host",
+        "you": "Jij"
+    },
+    "nowPlaying": {
+        "nothing": "Er wordt niets afgespeeld",
+        "hostHint": "Speel iets af om de party te starten",
+        "guestHint": "Wachten tot de host iets afspeelt",
+        "playing": "Speelt af",
+        "paused": "Gepauzeerd"
+    },
+    "hero": {
+        "badge": "Luisterparty",
+        "copyInvite": "Uitnodiging kopiëren",
+        "leave": "Verlaten",
+        "unknownHost": "Onbekend",
+        "meta_one": "Host: {{host}} · {{count}} luisteraar",
+        "meta_other": "Host: {{host}} · {{count}} luisteraars",
+        "endConfirm": {
+            "title": "Party beëindigen?",
+            "description": "Als je weggaat, eindigt de party voor iedereen. Weet je het zeker?",
+            "confirm": "Party beëindigen"
+        }
+    },
+    "requests": {
+        "title": "Verzoeken",
+        "empty": "Nog geen verzoeken. Klik met rechts op een nummer en kies Aanvragen in party.",
+        "unknownTitle": "Onbekende titel",
+        "byline": "{{artists}} · {{requester}}",
+        "member": "Lid",
+        "queue": "Toevoegen",
+        "added": "“{{title}}” toegevoegd aan wachtrij"
+    },
+    "landing": {
+        "title": "Luisterparty's",
+        "lede": "Luister in realtime samen met je vrienden naar muziek. De host bepaalt de muziek, iedereen geniet mee.",
+        "unavailableTitle": "Tijdelijk niet beschikbaar",
+        "unavailable": "Luisterparty's kunnen geen verbinding maken met de realtimeserver. Probeer het zo opnieuw.",
+        "guestHint": "Je kunt ook als gast een party hosten. Log in om je profielnaam en avatar in de chat te gebruiken.",
+        "signIn": "Inloggen",
+        "alreadyIn": "Je zit al in een luisterparty.",
+        "return": "Terug naar party",
+        "namePlaceholder": "Partynaam",
+        "nameLabel": "Partynaam",
+        "create": "Luisterparty maken",
+        "createFailed": "Kan party niet maken"
+    }
+}

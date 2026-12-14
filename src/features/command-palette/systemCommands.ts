@@ -2,11 +2,12 @@ import { FolderPlus, Keyboard, Palette, Pencil, Search, Trash2, Upload, User } f
 import { getMyProfile } from '@/engine/accounts/profile';
 import { clearEntityCache } from '@/engine/api/entities';
 import { clearSearchCache } from '@/engine/api/search';
-import { THEMES } from '@/engine/storage/settings-schema';
+import { THEMES, type Theme } from '@/engine/storage/settings-schema';
 import { openEditProfile } from '@/features/profile/editProfileStore';
 import { invalidateQuery, openFolderForm } from '@/features/shared';
 import { THEME_LABELS } from '@/features/theme/theme';
 import type { AuthUser } from '@/engine/types';
+import { i18n } from '@/i18n';
 import { setSettingValue } from '@/stores/settings';
 import { toast } from '@/ui';
 import type { Command } from './commands';
@@ -23,72 +24,74 @@ const editProfile = async (userId: string) => {
     openEditProfile(profile, () => invalidateQuery(`profile:${userId}`));
 };
 
+const themeLabel = (theme: Theme): string => i18n.t(THEME_LABELS[theme]);
+
 const failed = (title: string) => (error: unknown) => toast.error(title, { description: String(error) });
 
 const accountCommands = (user: AuthUser, navigate: (path: string) => void): Command[] => [
     {
         id: 'account:profile',
-        label: 'View profile',
-        group: 'Account',
-        keywords: 'profile account user me',
+        label: i18n.t('shell.palette.commands.viewProfile'),
+        group: i18n.t('shell.palette.groups.account'),
+        keywords: i18n.t('shell.palette.keywords.viewProfile'),
         icon: icon(User),
-        run: () => void viewProfile(navigate).catch(failed('Could not load profile')),
+        run: () => void viewProfile(navigate).catch(failed(i18n.t('shell.palette.toasts.profileFailed'))),
     },
     {
         id: 'account:edit-profile',
-        label: 'Edit profile',
-        group: 'Account',
-        keywords: 'edit profile username avatar display name',
+        label: i18n.t('shell.palette.commands.editProfile'),
+        group: i18n.t('shell.palette.groups.account'),
+        keywords: i18n.t('shell.palette.keywords.editProfile'),
         icon: icon(Pencil),
-        run: () => void editProfile(user.id).catch(failed('Could not load profile')),
+        run: () => void editProfile(user.id).catch(failed(i18n.t('shell.palette.toasts.profileFailed'))),
     },
 ];
 
 export const systemCommands = (navigate: (path: string) => void, user: AuthUser | null): Command[] => [
     {
         id: 'library:create-folder',
-        label: 'Create folder',
-        group: 'Library',
-        keywords: 'create new folder add organize',
+        label: i18n.t('shell.palette.commands.createFolder'),
+        group: i18n.t('shell.palette.groups.library'),
+        keywords: i18n.t('shell.palette.keywords.createFolder'),
         icon: icon(FolderPlus),
         run: () => openFolderForm(),
     },
     ...THEMES.filter((theme) => theme !== 'custom').map((theme) => ({
         id: `theme:${theme}`,
-        label: `Theme: ${THEME_LABELS[theme]}`,
-        group: 'Theme',
-        keywords: `theme appearance ${theme}`,
+        label: i18n.t('shell.palette.commands.theme', { theme: themeLabel(theme) }),
+        group: i18n.t('shell.palette.groups.theme'),
+        keywords: i18n.t('shell.palette.keywords.theme', { theme }),
         icon: icon(Palette),
         run: () => {
             setSettingValue('theme', theme);
-            toast(`Theme set to ${THEME_LABELS[theme]}`);
+            toast(i18n.t('shell.palette.toasts.themeSet', { theme: themeLabel(theme) }));
         },
     })),
     {
         id: 'system:cache',
-        label: 'Clear cache',
-        group: 'System',
-        keywords: 'cache clear reset clean',
+        label: i18n.t('shell.palette.commands.clearCache'),
+        group: i18n.t('shell.palette.groups.system'),
+        keywords: i18n.t('shell.palette.keywords.clearCache'),
         icon: icon(Trash2),
         run: () => {
             clearEntityCache();
             clearSearchCache();
-            toast.success('Cache cleared');
+            toast.success(i18n.t('shell.palette.toasts.cacheCleared'));
         },
     },
     {
         id: 'system:shortcuts',
-        label: 'View keyboard shortcuts',
-        group: 'System',
-        keywords: 'keyboard shortcuts keys hotkeys bindings',
+        label: i18n.t('shell.palette.commands.shortcuts'),
+        group: i18n.t('shell.palette.groups.system'),
+        keywords: i18n.t('shell.palette.keywords.shortcuts'),
         icon: icon(Keyboard),
         run: () => usePalette.getState().setShortcutsOpen(true),
     },
     {
         id: 'system:export',
-        label: 'Export data',
-        group: 'System',
-        keywords: 'export backup data save',
+        label: i18n.t('shell.palette.commands.exportData'),
+        group: i18n.t('shell.palette.groups.system'),
+        keywords: i18n.t('shell.palette.keywords.exportData'),
         icon: icon(Upload),
         run: () => {
             setSettingValue('settingsActiveTab', 'system');
@@ -97,9 +100,9 @@ export const systemCommands = (navigate: (path: string) => void, user: AuthUser 
     },
     {
         id: 'system:search-settings',
-        label: 'Search settings...',
-        group: 'System',
-        keywords: 'setting find search preference option configure',
+        label: i18n.t('shell.palette.commands.searchSettings'),
+        group: i18n.t('shell.palette.groups.system'),
+        keywords: i18n.t('shell.palette.keywords.searchSettings'),
         icon: icon(Search),
         keepOpen: true,
         run: () => usePalette.getState().enterSettingsMode(),

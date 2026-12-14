@@ -1,0 +1,228 @@
+{
+    "nav": {
+        "home": "Home",
+        "library": "Library",
+        "recent": "Recent",
+        "unreleased": "Unreleased",
+        "donate": "Donate",
+        "settings": "Settings",
+        "about": "About",
+        "getApp": "Get the App",
+        "parties": "Parties"
+    },
+    "sidebar": {
+        "label": "Main",
+        "home": "Monochrome home",
+        "expand": "Expand sidebar",
+        "collapse": "Collapse sidebar",
+        "closeMenu": "Close menu",
+        "more": "More",
+        "pinned": "Pinned"
+    },
+    "header": {
+        "openMenu": "Open menu",
+        "back": "Go back",
+        "forward": "Go forward",
+        "account": "Account"
+    },
+    "search": {
+        "placeholder": "Search for tracks, artists, albums...",
+        "recent": "Recent searches",
+        "suggestions": "Suggestions",
+        "removeHistory": "Remove {{query}} from history",
+        "clearHistory": "Clear all history"
+    },
+    "notFound": {
+        "title": "Page not found",
+        "description": "This page doesn't exist or has moved.",
+        "goHome": "Go home"
+    },
+    "routeError": {
+        "title": "This page crashed",
+        "retry": "Try again"
+    },
+    "update": {
+        "title": "Update Available",
+        "desktopDescription": "Monochrome {{version}} is available.",
+        "webDescription": "A new version of Monochrome is available.",
+        "action": "Update Now",
+        "failed": "Update failed"
+    },
+    "ui": {
+        "explicit": {
+            "label": "Explicit",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "Paused",
+            "nowPlaying": "Now playing"
+        },
+        "media": {
+            "play": "Play {{title}}",
+            "pause": "Pause {{title}}"
+        },
+        "track": {
+            "select": "Select {{title}}",
+            "moreOptions": "More options"
+        },
+        "shelf": {
+            "scrollBackward": "Scroll left",
+            "scrollForward": "Scroll right"
+        },
+        "skeleton": {
+            "page": "Loading",
+            "tracks": "Loading tracks"
+        },
+        "spinner": {
+            "loading": "Loading"
+        },
+        "search": {
+            "clear": "Clear search"
+        },
+        "filter": {
+            "placeholder": "{{label}}..."
+        },
+        "toaster": {
+            "label": "Notifications",
+            "close": "Close toast"
+        }
+    },
+    "palette": {
+        "label": "Command palette",
+        "placeholder": "Search commands, music, settings...",
+        "searchSettings": "Search settings...",
+        "empty": "No commands found",
+        "settingsGroup": "Settings • {{tab}}",
+        "footer": {
+            "navigate": "navigate",
+            "select": "select",
+            "close": "close"
+        },
+        "groups": {
+            "navigation": "Navigation",
+            "playback": "Playback",
+            "nowPlaying": "Now playing",
+            "view": "View",
+            "queue": "Queue",
+            "audio": "Audio",
+            "account": "Account",
+            "library": "Library",
+            "theme": "Theme",
+            "system": "System"
+        },
+        "nav": {
+            "goTo": "Go to {{page}}",
+            "home": "Home",
+            "library": "Library",
+            "libraryKeywords": "favorites playlists liked",
+            "recent": "Recently played",
+            "recentKeywords": "history",
+            "unreleased": "Unreleased",
+            "parties": "Listening parties",
+            "partiesKeywords": "party together",
+            "settings": "Settings",
+            "settingsKeywords": "preferences options",
+            "about": "About",
+            "donate": "Donate",
+            "donateKeywords": "support donation",
+            "download": "Get the App",
+            "downloadKeywords": "install desktop mobile android ios",
+            "account": "Account",
+            "accountKeywords": "profile"
+        },
+        "quality": {
+            "lossless": "Lossless (FLAC)",
+            "high": "High (AAC 320)",
+            "low": "Low (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "Next track",
+            "previousTrack": "Previous track",
+            "likeTrack": "Like current track",
+            "startRadio": "Start Infinite Radio",
+            "stopRadio": "Stop Infinite Radio",
+            "openNowPlaying": "Open Now Playing",
+            "shuffle": "Toggle shuffle",
+            "repeat": "Cycle repeat",
+            "mute": "Mute",
+            "unmute": "Unmute",
+            "volumeUp": "Volume up",
+            "volumeDown": "Volume down",
+            "showQueue": "Show queue",
+            "clearQueue": "Clear queue",
+            "showLyrics": "Show lyrics",
+            "visualizerOn": "Turn on visualizer",
+            "visualizerOff": "Turn off visualizer",
+            "visualizerPreset": "Visualizer: {{preset}}",
+            "quality": "Streaming quality: {{quality}}",
+            "sleepTimer_one": "Sleep timer: {{count}} minute",
+            "sleepTimer_other": "Sleep timer: {{count}} minutes",
+            "sleepTimerOff": "Turn off sleep timer",
+            "signInDiscord": "Sign in with Discord",
+            "createPlaylist": "Create playlist",
+            "downloadTrack": "Download current track",
+            "likeQueue": "Like all in queue",
+            "downloadQueue": "Download queue",
+            "viewProfile": "View profile",
+            "editProfile": "Edit profile",
+            "createFolder": "Create folder",
+            "theme": "Theme: {{theme}}",
+            "clearCache": "Clear cache",
+            "shortcuts": "View keyboard shortcuts",
+            "exportData": "Export data",
+            "searchSettings": "Search settings..."
+        },
+        "keywords": {
+            "likeTrack": "favorite unlike heart",
+            "radio": "autoplay similar",
+            "nowPlaying": "fullscreen cover",
+            "volumeUp": "louder",
+            "volumeDown": "quieter softer",
+            "visualizerPreset": "preset visualizer",
+            "quality": "quality bitrate flac",
+            "sleepTimer": "sleep timer stop",
+            "createPlaylist": "new playlist",
+            "downloadTrack": "download save current",
+            "likeQueue": "like all favorite heart",
+            "downloadQueue": "download save all",
+            "viewProfile": "profile account user me",
+            "editProfile": "edit profile username avatar display name",
+            "createFolder": "create new folder add organize",
+            "theme": "theme appearance {{theme}}",
+            "clearCache": "cache clear reset clean",
+            "shortcuts": "keyboard shortcuts keys hotkeys bindings",
+            "exportData": "export backup data save",
+            "searchSettings": "setting find search preference option configure"
+        },
+        "toasts": {
+            "queueEmpty": "Queue is empty",
+            "profileFailed": "Could not load profile",
+            "themeSet": "Theme set to {{theme}}",
+            "cacheCleared": "Cache cleared"
+        }
+    },
+    "about": {
+        "title": "About Monochrome",
+        "description": "Monochrome is a lightweight, privacy-focused music streaming client designed for high-fidelity audio playback. Built with modern web technologies, it provides a clean, distraction-free listening experience.",
+        "support": {
+            "title": "Support Monochrome",
+            "description": "If Monochrome has been useful to you and you're able to, consider making a donation.<br/>It helps pay for the server and domain, and you get to support us :)",
+            "donate": "Donate to Monochrome",
+            "star": "Star on GitHub"
+        },
+        "credit": "made with <heart/> by <link>{{name}}</link>.",
+        "love": "love",
+        "commissions": "We also take paid code commissions (we don't work for free)! Contact any of us for details.",
+        "contributors": {
+            "title": "Contributors List:",
+            "failed": "Failed to Fetch Contributor List",
+            "loading": "Loading contributors",
+            "count_one": "Contributions: {{value}}",
+            "count_other": "Contributions: {{value}}"
+        },
+        "version": "Version {{version}}",
+        "commit": "Commit",
+        "disclaimer": "This is an independent client and is not affiliated with or endorsed by any music streaming service.",
+        "legal": "This application does not host, store, or distribute any media files.<br/>All content displayed or accessed through this app is provided by third‑party services and APIs that are publicly available on the internet.<br/>We do not control, operate, or maintain any external content sources and are not responsible for the accuracy, availability, or legality of any content provided by third parties.<br/>Users are solely responsible for how they use this application and for ensuring that their use complies with applicable laws and regulations in their jurisdiction."
+    }
+}

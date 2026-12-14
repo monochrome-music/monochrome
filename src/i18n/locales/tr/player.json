@@ -1,0 +1,136 @@
+{
+    "bar": {
+        "label": "Oynatıcı"
+    },
+    "nowPlaying": {
+        "label": "Şimdi çalıyor",
+        "close": "Şimdi çalıyor ekranını kapat",
+        "upNext": "Sıradaki",
+        "showLyrics": "Şarkı sözlerini göster",
+        "hideLyrics": "Şarkı sözlerini gizle",
+        "showUi": "Arayüzü göster",
+        "hideUi": "Arayüzü gizle",
+        "upNextTrack": "{{title}} · {{artist}}"
+    },
+    "coverAction": {
+        "exit": "Şimdi çalıyor ekranını kapat",
+        "hideUi": "Arayüzü göster/gizle",
+        "pauseResume": "Çal veya duraklat",
+        "next": "Sonraki parça",
+        "previous": "Önceki parça",
+        "toggleLyrics": "Şarkı sözlerini göster/gizle",
+        "openNowPlaying": "Şimdi çalıyor ekranını aç"
+    },
+    "partyButton": {
+        "defaultName": "Dinleme partisi",
+        "summary_one": "{{name}} ({{count}} dinleyici)",
+        "summary_other": "{{name}} ({{count}} dinleyici)",
+        "open": "Dinleme partisini aç: {{summary}}"
+    },
+    "panels": {
+        "hideQueue": "Sırayı gizle",
+        "hideLyrics": "Şarkı sözlerini gizle",
+        "noLyrics": "Şarkı sözü yok"
+    },
+    "download": {
+        "file": "Dosyayı indir"
+    },
+    "radio": {
+        "loading": "Senin için daha fazla şarkı bulunuyor…"
+    },
+    "seek": "Çalma konumu",
+    "sleep": {
+        "title": "Uyku zamanlayıcısı",
+        "titleActive": "Uyku zamanlayıcısı (açık)",
+        "endOfTrack": "Parça bitince",
+        "extend": "+{{duration}}",
+        "off": "Kapat",
+        "customMinutes": "Özel süre (dakika)",
+        "customPlaceholder": "Dakika",
+        "start": "Başlat",
+        "stopAfterTrack": "Çalma bu parçadan sonra duracak",
+        "set_one": "Uyku zamanlayıcısı {{count}} dakikaya ayarlandı",
+        "set_other": "Uyku zamanlayıcısı {{count}} dakikaya ayarlandı",
+        "turnedOff": "Uyku zamanlayıcısı kapatıldı"
+    },
+    "transport": {
+        "enableShuffle": "Karıştırmayı aç",
+        "disableShuffle": "Karıştırmayı kapat",
+        "repeatOff": "Tekrar kapalı",
+        "repeatAll": "Tümünü tekrarla",
+        "repeatOne": "Parçayı tekrarla"
+    },
+    "volume": {
+        "label": "Ses düzeyi",
+        "mute": "Sesi kapat",
+        "unmute": "Sesi aç"
+    },
+    "notices": {
+        "report": "Bu sorunu bildir"
+    },
+    "queue": {
+        "clearConfirm": "Sıra temizlensin mi?",
+        "clearConfirmLabel": "Temizle",
+        "startRadio": "Sonsuz radyoyu başlat",
+        "stopRadio": "Sonsuz radyoyu durdur",
+        "titleWithCount": "Sıra · {{total}}",
+        "download": "Sırayı indir",
+        "likeAll": "Tümünü beğen",
+        "addToPlaylist": "Sırayı çalma listesine ekle",
+        "clear": "Sırayı temizle",
+        "empty": "Sıra boş.",
+        "blocked": "Engellendi: {{reason}}",
+        "reorder": "Yeniden sırala: {{title}}. Taşımak için Alt ve ok tuşlarını kullan",
+        "remove": "Sıradan kaldır: {{title}}"
+    },
+    "lyrics": {
+        "options": "Şarkı sözü seçenekleri",
+        "syncOffset": "Senkron kayması: {{offset}}",
+        "earlier": "{{step}} erkene al",
+        "later": "{{step}} geciktir",
+        "resetOffset": "Kaymayı sıfırla",
+        "romajiMode": "Japoncayı romaji ile değiştir",
+        "downloadLrc": "LRC indir",
+        "downloadTtml": "TTML indir",
+        "downloadText": "Metni indir",
+        "romanization": "Latin harfleri",
+        "translate": "İngilizceye çevir",
+        "nothingPlaying": "Hiçbir şey çalmıyor",
+        "nothingPlayingHint": "Şarkı sözlerini görmek için bir parça çal."
+    },
+    "visualizer": {
+        "label": "Görselleştirici",
+        "show": "Görselleştiriciyi göster",
+        "preset": "Hazır ayar",
+        "autoCycle": "Hazır ayarları otomatik değiştir",
+        "autoCycleOn": "Hazır ayar döngüsü açık",
+        "autoCycleOff": "Hazır ayar döngüsü kapalı",
+        "warning": {
+            "title": "Işığa duyarlılık uyarısı",
+            "description": "Görselleştirici, ışığa duyarlı epilepsisi olan kişilerde nöbetleri tetikleyebilecek yanıp sönen ışıklar ve hızlı hareket eden desenler içerir. İzlerken dikkatli olunması önerilir.",
+            "confirm": "Devam et ve tekrar gösterme"
+        },
+        "presets": {
+            "lcd": "LCD pikseller",
+            "particles": "Parçacıklar",
+            "unknownPleasures": "Unknown Pleasures",
+            "butterchurn": "Butterchurn (Milkdrop)",
+            "kawarp": "Kawarp"
+        },
+        "previousPreset": "Önceki hazır ayar",
+        "nextPreset": "Sonraki hazır ayar"
+    },
+    "connect": {
+        "playingOn": "{{device}} cihazında çalıyor",
+        "playingTrackOn": "{{track}} · {{device}} cihazında çalıyor",
+        "connect": "Bir cihaza bağlan",
+        "moved": "Çalma aktarıldı: {{device}}",
+        "movedElsewhere": "Çalma başka bir cihaza aktarıldı",
+        "devices": "Cihazlar",
+        "hint": "Her cihazda farklı şarkılar çalmak için Ayarlar → Çalma bölümünden kapat.",
+        "thisDevice": "{{name}} (bu cihaz)",
+        "playing": "Çalıyor",
+        "remoteProgress": "Uzak cihazdaki ilerleme",
+        "playHere": "Burada çal"
+    }
+}

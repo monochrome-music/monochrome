@@ -30,7 +30,7 @@
     background: var(--color-surface);
     color: var(--color-muted);
     font-size: var(--text-sm);
-    text-align: left;
+    text-align: start;
 }
 
 .notice strong {
@@ -41,7 +41,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    text-align: left;
+    text-align: start;
 }
 
 .auth {

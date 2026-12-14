@@ -1,0 +1,185 @@
+{
+    "moreOptions": "More options for {{name}}",
+    "similarArtists": "Similar Artists",
+    "dmca": {
+        "title": "Unavailable",
+        "description": "This content is unavailable due to a DMCA notice."
+    },
+    "mix": {
+        "title": "Mix unavailable",
+        "description": "Mixes are not available from the current catalog."
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "Song",
+        "playTrack": "Play Track",
+        "moreFromAlbum": "More from Album",
+        "similar": "Similar Tracks"
+    },
+    "trackInfo": {
+        "unreleased": "Unreleased Track",
+        "notes": "Notes",
+        "sourceUrl": "Source URL",
+        "lossless": "Lossless",
+        "yes": "Yes",
+        "fields": {
+            "artist": "Artist",
+            "era": "Era",
+            "timeline": "Timeline",
+            "category": "Category",
+            "trackNumber": "Track Number",
+            "duration": "Duration",
+            "quality": "Quality",
+            "availableLength": "Available Length",
+            "album": "Album",
+            "releaseDate": "Release Date",
+            "discNumber": "Disc Number",
+            "version": "Version",
+            "explicit": "Explicit",
+            "isrc": "ISRC",
+            "label": "Label",
+            "copyright": "Copyright",
+            "trackId": "Track ID",
+            "albumId": "Album ID"
+        }
+    },
+    "album": {
+        "play": "Play Album",
+        "moreFrom": "More albums from {{name}}",
+        "epsFrom": "EPs and Singles from {{name}}",
+        "similar": "Similar Albums",
+        "disc": "Disc {{number}}",
+        "discLabel": "{{title}}, disc {{number}}"
+    },
+    "artist": {
+        "radio": "Radio",
+        "downloadDiscography": "Download discography",
+        "noReleasesToDownload": "No releases to download",
+        "readMore": "Read More",
+        "biography": "Artist Biography",
+        "inLibrary_one": "In your library ({{count}})",
+        "inLibrary_other": "In your library ({{count}})",
+        "hide": "Hide",
+        "show": "Show",
+        "yourTracks": "Your tracks by {{name}}",
+        "popular": "Popular Tracks",
+        "popularBy": "Popular tracks by {{name}}",
+        "noReleases": "No releases found",
+        "epsAndSingles": "EPs and Singles",
+        "compilations": "Compilations",
+        "unreleased": {
+            "loading": "Loading...",
+            "failed": "Failed to load",
+            "none": "No unreleased projects",
+            "load": "Load Unreleased Projects"
+        },
+        "socials": {
+            "label": "{{name}} links",
+            "website": "Website",
+            "websites": "Websites",
+            "moreLinks": "More links",
+            "moreLinksCount_one": "More links ({{count}})",
+            "moreLinksCount_other": "More links ({{count}})",
+            "groupLinks_one": "{{name}} ({{count}} links)",
+            "groupLinks_other": "{{name}} ({{count}} links)"
+        }
+    },
+    "podcasts": {
+        "browse": "Browse Podcasts",
+        "search": "Search podcasts",
+        "resultsFor": "Results for “{{query}}”",
+        "trending": "Trending",
+        "searchFailed": "Failed to search podcasts",
+        "trendingFailed": "Failed to load trending podcasts",
+        "noResults": "No podcasts found.",
+        "noTrending": "No trending podcasts found.",
+        "unknown": "Unknown Podcast",
+        "episodes": "Episodes",
+        "episodeCount_one": "{{count}} episode",
+        "episodeCount_other": "{{count}} episodes",
+        "episodesFailed": "Failed to load episodes",
+        "noEpisodes": "No episodes yet.",
+        "playLatest": "Play Latest"
+    },
+    "unreleased": {
+        "title": "Unreleased Music",
+        "song": "Unreleased Song",
+        "artist": "Unreleased Artist",
+        "project": "Unreleased Project",
+        "projectNoun": "Project",
+        "projects": "Projects",
+        "byArtist": "By <link>{{name}}</link>",
+        "fromProject": "From <link>{{name}}</link>",
+        "backTo": "Back to {{name}}",
+        "available_one": "{{count}} available",
+        "available_other": "{{count}} available",
+        "playProject": "Play Project",
+        "projectTracks": "{{name}} tracks",
+        "noTracks": "No tracks in this project.",
+        "moreFrom": "More unreleased from {{name}}",
+        "noArtistMatches": "No artists found matching your search.",
+        "noData": "No unreleased music data available.",
+        "credit": "Unreleased songs and info provided by <link>ArtistGrid</link>. Consider donating to them.",
+        "searchArtists": "Search artists",
+        "loadFailed": "Could not load unreleased music",
+        "searchResults_one": "Search Results ({{count}} song)",
+        "searchResults_other": "Search Results ({{count}} songs)",
+        "searchResultsLabel": "Search results",
+        "noSongs": "No songs found.",
+        "projectCount_one": "{{count}} unreleased project",
+        "projectCount_other": "{{count}} unreleased projects",
+        "shufflePlay": "Shuffle Play",
+        "searchSongs": "Search all unreleased songs"
+    },
+    "home": {
+        "welcome": {
+            "title": "Welcome to Monochrome",
+            "description": "You haven't listened to anything yet. Search for your favorite songs to get started!"
+        },
+        "tabs": {
+            "label": "Home sections",
+            "explore": "Hot & New",
+            "editorsPicks": "Editor's Picks"
+        },
+        "noEditorsPicks": "No editor's picks available.",
+        "jumpBackIn": {
+            "title": "Jump Back In",
+            "empty": "No recent items yet...",
+            "clearConfirm": "Clear recent activity?",
+            "clear": "Clear",
+            "clearLabel": "Clear recent activity"
+        },
+        "refresh": "Refresh",
+        "recommendedSongs": "Recommended Songs",
+        "noSongs": "No song recommendations found.",
+        "infiniteRadio": "Infinite Radio",
+        "recommendedAlbums": "Recommended Albums",
+        "albumsEmpty": "Tell us more about what you like so we can recommend albums!",
+        "albumsFailed": "Failed to load album recommendations.",
+        "recommendedArtists": "Recommended Artists",
+        "artistsEmpty": "Listen to more music to get artist recommendations.",
+        "artistsFailed": "Failed to load artist recommendations.",
+        "explore": {
+            "newAndNoteworthy": "New & Noteworthy",
+            "trendingTracks": "Trending Tracks",
+            "trendingAlbums": "Trending Albums",
+            "genres": "Genres",
+            "genreEmpty": "No content available for this genre.",
+            "empty": "No explore content available."
+        }
+    },
+    "search": {
+        "documentTitle": "Search: {{query}}",
+        "title": "Search Results for \"{{query}}\"",
+        "tabsLabel": "Search result types",
+        "podcasts": "Podcasts",
+        "failed": "Search failed",
+        "tracksMatching": "Tracks matching {{query}}",
+        "empty": {
+            "tracks": "No tracks found.",
+            "albums": "No albums found.",
+            "artists": "No artists found.",
+            "podcasts": "No podcasts found."
+        }
+    }
+}

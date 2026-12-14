@@ -1,0 +1,185 @@
+{
+    "moreOptions": "Diğer seçenekler: {{name}}",
+    "similarArtists": "Benzer sanatçılar",
+    "dmca": {
+        "title": "Kullanılamıyor",
+        "description": "Bu içerik bir DMCA bildirimi nedeniyle kullanılamıyor."
+    },
+    "mix": {
+        "title": "Mix kullanılamıyor",
+        "description": "Mevcut katalogda mix'ler kullanılamıyor."
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "Şarkı",
+        "playTrack": "Parçayı çal",
+        "moreFromAlbum": "Albümden daha fazlası",
+        "similar": "Benzer parçalar"
+    },
+    "trackInfo": {
+        "unreleased": "Yayımlanmamış parça",
+        "notes": "Notlar",
+        "sourceUrl": "Kaynak URL",
+        "lossless": "Kayıpsız",
+        "yes": "Evet",
+        "fields": {
+            "artist": "Sanatçı",
+            "era": "Dönem",
+            "timeline": "Zaman çizelgesi",
+            "category": "Kategori",
+            "trackNumber": "Parça no.",
+            "duration": "Süre",
+            "quality": "Kalite",
+            "availableLength": "Mevcut uzunluk",
+            "album": "Albüm",
+            "releaseDate": "Çıkış tarihi",
+            "discNumber": "Disk no.",
+            "version": "Sürüm",
+            "explicit": "Müstehcen",
+            "isrc": "ISRC",
+            "label": "Plak şirketi",
+            "copyright": "Telif hakkı",
+            "trackId": "Parça kimliği",
+            "albumId": "Albüm kimliği"
+        }
+    },
+    "album": {
+        "play": "Albümü çal",
+        "moreFrom": "{{name}} tarafından daha fazla albüm",
+        "epsFrom": "{{name}} tarafından EP'ler ve single'lar",
+        "similar": "Benzer albümler",
+        "disc": "Disk {{number}}",
+        "discLabel": "{{title}}, disk {{number}}"
+    },
+    "artist": {
+        "radio": "Radyo",
+        "downloadDiscography": "Diskografiyi indir",
+        "noReleasesToDownload": "İndirilecek yayın yok",
+        "readMore": "Devamını oku",
+        "biography": "Sanatçı biyografisi",
+        "inLibrary_one": "Kitaplığında ({{count}})",
+        "inLibrary_other": "Kitaplığında ({{count}})",
+        "hide": "Gizle",
+        "show": "Göster",
+        "yourTracks": "Kitaplığındaki {{name}} parçaları",
+        "popular": "Popüler parçalar",
+        "popularBy": "Popüler parçalar: {{name}}",
+        "noReleases": "Yayın bulunamadı",
+        "epsAndSingles": "EP'ler ve single'lar",
+        "compilations": "Derlemeler",
+        "unreleased": {
+            "loading": "Yükleniyor…",
+            "failed": "Yüklenemedi",
+            "none": "Yayımlanmamış proje yok",
+            "load": "Yayımlanmamış projeleri yükle"
+        },
+        "socials": {
+            "label": "{{name}} bağlantıları",
+            "website": "Web sitesi",
+            "websites": "Web siteleri",
+            "moreLinks": "Diğer bağlantılar",
+            "moreLinksCount_one": "Diğer bağlantılar ({{count}})",
+            "moreLinksCount_other": "Diğer bağlantılar ({{count}})",
+            "groupLinks_one": "{{name}} ({{count}} bağlantı)",
+            "groupLinks_other": "{{name}} ({{count}} bağlantı)"
+        }
+    },
+    "podcasts": {
+        "browse": "Podcast'lere göz at",
+        "search": "Podcast ara",
+        "resultsFor": "“{{query}}” için sonuçlar",
+        "trending": "Trend olanlar",
+        "searchFailed": "Podcast araması başarısız oldu",
+        "trendingFailed": "Trend podcast'ler yüklenemedi",
+        "noResults": "Podcast bulunamadı.",
+        "noTrending": "Trend podcast bulunamadı.",
+        "unknown": "Bilinmeyen podcast",
+        "episodes": "Bölümler",
+        "episodeCount_one": "{{count}} bölüm",
+        "episodeCount_other": "{{count}} bölüm",
+        "episodesFailed": "Bölümler yüklenemedi",
+        "noEpisodes": "Henüz bölüm yok.",
+        "playLatest": "En yenisini çal"
+    },
+    "unreleased": {
+        "title": "Yayımlanmamış müzik",
+        "song": "Yayımlanmamış şarkı",
+        "artist": "Yayımlanmamış sanatçı",
+        "project": "Yayımlanmamış proje",
+        "projectNoun": "Proje",
+        "projects": "Projeler",
+        "byArtist": "Sanatçı: <link>{{name}}</link>",
+        "fromProject": "Proje: <link>{{name}}</link>",
+        "backTo": "Geri dön: {{name}}",
+        "available_one": "{{count}} mevcut",
+        "available_other": "{{count}} mevcut",
+        "playProject": "Projeyi çal",
+        "projectTracks": "{{name}} parçaları",
+        "noTracks": "Bu projede parça yok.",
+        "moreFrom": "{{name}} tarafından daha fazla yayımlanmamış parça",
+        "noArtistMatches": "Aramanla eşleşen sanatçı bulunamadı.",
+        "noData": "Yayımlanmamış müzik verisi yok.",
+        "credit": "Yayımlanmamış şarkılar ve bilgiler <link>ArtistGrid</link> tarafından sağlanmaktadır. Onlara bağış yapmayı düşünebilirsin.",
+        "searchArtists": "Sanatçı ara",
+        "loadFailed": "Yayımlanmamış müzik yüklenemedi",
+        "searchResults_one": "Arama sonuçları ({{count}} şarkı)",
+        "searchResults_other": "Arama sonuçları ({{count}} şarkı)",
+        "searchResultsLabel": "Arama sonuçları",
+        "noSongs": "Şarkı bulunamadı.",
+        "projectCount_one": "{{count}} yayımlanmamış proje",
+        "projectCount_other": "{{count}} yayımlanmamış proje",
+        "shufflePlay": "Karışık çal",
+        "searchSongs": "Tüm yayımlanmamış şarkılarda ara"
+    },
+    "home": {
+        "welcome": {
+            "title": "Monochrome'a hoş geldin",
+            "description": "Henüz hiçbir şey dinlemedin. Başlamak için en sevdiğin şarkıları ara!"
+        },
+        "tabs": {
+            "label": "Ana sayfa bölümleri",
+            "explore": "Yeni ve popüler",
+            "editorsPicks": "Editörün seçimleri"
+        },
+        "noEditorsPicks": "Editörün seçimi yok.",
+        "jumpBackIn": {
+            "title": "Kaldığın yerden devam et",
+            "empty": "Henüz son öğe yok…",
+            "clearConfirm": "Son etkinlik temizlensin mi?",
+            "clear": "Temizle",
+            "clearLabel": "Son etkinliği temizle"
+        },
+        "refresh": "Yenile",
+        "recommendedSongs": "Önerilen şarkılar",
+        "noSongs": "Şarkı önerisi bulunamadı.",
+        "infiniteRadio": "Sonsuz radyo",
+        "recommendedAlbums": "Önerilen albümler",
+        "albumsEmpty": "Sana albüm önerebilmemiz için neleri sevdiğini bize biraz daha anlat!",
+        "albumsFailed": "Albüm önerileri yüklenemedi.",
+        "recommendedArtists": "Önerilen sanatçılar",
+        "artistsEmpty": "Sanatçı önerileri almak için daha fazla müzik dinle.",
+        "artistsFailed": "Sanatçı önerileri yüklenemedi.",
+        "explore": {
+            "newAndNoteworthy": "Yeni ve dikkat çekenler",
+            "trendingTracks": "Trend parçalar",
+            "trendingAlbums": "Trend albümler",
+            "genres": "Türler",
+            "genreEmpty": "Bu tür için içerik yok.",
+            "empty": "Keşfedilecek içerik yok."
+        }
+    },
+    "search": {
+        "documentTitle": "Ara: {{query}}",
+        "title": "“{{query}}” için arama sonuçları",
+        "tabsLabel": "Arama sonucu türleri",
+        "podcasts": "Podcast'ler",
+        "failed": "Arama başarısız oldu",
+        "tracksMatching": "Eşleşen parçalar: {{query}}",
+        "empty": {
+            "tracks": "Parça bulunamadı.",
+            "albums": "Albüm bulunamadı.",
+            "artists": "Sanatçı bulunamadı.",
+            "podcasts": "Podcast bulunamadı."
+        }
+    }
+}

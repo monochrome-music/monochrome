@@ -1,0 +1,945 @@
+{
+    "tabs": {
+        "appearance": "外觀",
+        "interface": "介面",
+        "audio": "音訊",
+        "scrobbling": "Scrobble",
+        "downloads": "下載",
+        "system": "系統"
+    },
+    "appearance": {
+        "groups": {
+            "theme": "主題",
+            "typography": "字體排版",
+            "effects": "效果",
+            "fullscreenPlayer": "全螢幕播放器",
+            "visualizer": "視覺效果"
+        },
+        "theme": {
+            "label": "主題",
+            "keywords": "顏色 色彩 深色 淺色 暗色 亮色 調色盤 自訂 佈景 color dark light",
+            "options": {
+                "system": "跟隨系統",
+                "monochrome": "純黑",
+                "white": "白色",
+                "dark": "深色",
+                "ocean": "海洋",
+                "purple": "紫色",
+                "forest": "森林",
+                "mocha": "Mocha",
+                "machiatto": "Macchiato",
+                "frappe": "Frappé",
+                "latte": "Latte",
+                "custom": "自訂"
+            },
+            "custom": {
+                "background": "背景",
+                "text": "文字",
+                "accent": "強調色",
+                "surface": "表面",
+                "border": "邊框"
+            }
+        },
+        "font": {
+            "label": "字型",
+            "description": "從預設字型、Google Fonts、網址中選擇，或上傳你自己的字型",
+            "keywords": "字型 字體 字族 google 上傳 font",
+            "sourceLabel": "字型來源",
+            "google": {
+                "label": "Google 字型",
+                "description": "字型名稱或 fonts.google.com 連結"
+            },
+            "preset": {
+                "label": "預設",
+                "description": "內建字型選項",
+                "ariaLabel": "預設字型"
+            },
+            "uploaded": {
+                "failed": "無法上傳字型",
+                "deleteConfirm": "要刪除「{{name}}」嗎？",
+                "label": "已上傳的字型",
+                "description": "儲存在此裝置上的 WOFF、WOFF2、TTF 或 OTF 檔案",
+                "upload": "上傳",
+                "delete": "刪除「{{name}}」"
+            },
+            "url": {
+                "label": "字型網址",
+                "description": ".woff、.woff2、.ttf 或 .otf 檔案的連結",
+                "nameLabel": "字型名稱",
+                "namePlaceholder": "名稱（選填）"
+            },
+            "sources": {
+                "preset": "預設",
+                "google": "Google Fonts",
+                "url": "網址",
+                "upload": "上傳"
+            },
+            "presets": {
+                "interDefault": "Inter（預設）",
+                "systemUi": "系統介面字型",
+                "monospace": "等寬字型"
+            }
+        },
+        "fontSize": {
+            "label": "字型大小",
+            "description": "基本字型大小（50–200%）"
+        },
+        "dynamicColor": {
+            "label": "動態色彩",
+            "description": "讓強調色配合目前的專輯封面"
+        },
+        "albumBackground": {
+            "label": "專輯封面背景",
+            "description": "以模糊處理的專輯封面作為專輯頁面背景"
+        },
+        "waveformSeekbar": {
+            "label": "波形進度列",
+            "description": "在進度列中顯示歌曲波形（實驗性功能）"
+        },
+        "disableBlur": {
+            "label": "停用模糊效果",
+            "description": "關閉整個應用程式中的模糊效果"
+        },
+        "fullscreenCoverClickAction": {
+            "label": "點擊封面動作",
+            "description": "在全螢幕模式中點擊封面時的動作",
+            "options": {
+                "exit": "結束全螢幕",
+                "hideUi": "隱藏介面",
+                "pauseResume": "暫停/繼續",
+                "next": "下一首",
+                "previous": "上一首",
+                "nothing": "不執行任何動作"
+            }
+        },
+        "fullscreenCoverNoRound": {
+            "label": "方形專輯封面",
+            "description": "全螢幕模式中不使用圓角專輯封面"
+        },
+        "cdAlbumCover": {
+            "label": "CD 專輯封面",
+            "description": "在全螢幕模式中讓專輯封面像 CD 一樣旋轉"
+        },
+        "visualizer": {
+            "label": "全螢幕視覺效果",
+            "description": "在全螢幕模式中顯示視覺效果"
+        },
+        "visualizerPreset": {
+            "label": "視覺效果樣式",
+            "description": "視覺化樣式",
+            "options": {
+                "lcd": "LCD 像素",
+                "particles": "粒子"
+            }
+        },
+        "visualizerMode": {
+            "label": "視覺效果模式",
+            "description": "全螢幕模式中視覺效果的呈現方式",
+            "options": {
+                "solid": "純色背景",
+                "blended": "疊加於封面上"
+            }
+        },
+        "visualizerSmartIntensity": {
+            "label": "智慧強度",
+            "description": "依歌曲的能量調整強度"
+        },
+        "visualizerSensitivity": {
+            "label": "視覺效果靈敏度",
+            "description": "視覺效果的強度。"
+        },
+        "visualizerDimAmount": {
+            "label": "視覺效果亮度",
+            "description": "如果視覺效果太亮，請調低此數值"
+        },
+        "butterchurnCycle": {
+            "label": "輪換樣式",
+            "description": "自動切換樣式"
+        },
+        "butterchurnPreset": {
+            "label": "Butterchurn 樣式",
+            "description": "選擇特定樣式",
+            "loading": "載入中…"
+        },
+        "butterchurnCycleDuration": {
+            "label": "輪換間隔",
+            "description": "每次切換樣式之間的秒數"
+        },
+        "butterchurnRandomize": {
+            "label": "隨機樣式",
+            "description": "隨機挑選下一個樣式"
+        }
+    },
+    "interface": {
+        "groups": {
+            "language": "語言",
+            "homePage": "首頁",
+            "cardsTracks": "卡片與歌曲",
+            "nowPlaying": "正在播放",
+            "navigation": "導覽",
+            "sidebar": "側邊欄",
+            "notifications": "通知"
+        },
+        "homeRecommendedSongs": {
+            "label": "顯示推薦歌曲",
+            "description": "在首頁顯示推薦歌曲"
+        },
+        "homeRecommendedAlbums": {
+            "label": "顯示推薦專輯",
+            "description": "在首頁顯示推薦專輯"
+        },
+        "homeRecommendedArtists": {
+            "label": "顯示推薦藝人",
+            "description": "在首頁顯示推薦藝人"
+        },
+        "homeJumpBackIn": {
+            "label": "顯示「繼續聆聽」",
+            "description": "顯示最近的專輯、播放清單和混合歌單"
+        },
+        "homeEditorsPicks": {
+            "label": "顯示編輯精選",
+            "description": "顯示精心挑選的專輯"
+        },
+        "homeShuffleEditorsPicks": {
+            "label": "隨機排列編輯精選",
+            "description": "每次載入時隨機排列順序"
+        },
+        "editorsPicksSource": {
+            "label": "編輯精選來源",
+            "description": "要顯示哪一份編輯精選清單",
+            "current": "目前"
+        },
+        "compactArtistCards": {
+            "label": "精簡藝人卡片",
+            "description": "以精簡的水平版面顯示藝人卡片"
+        },
+        "compactAlbumCards": {
+            "label": "精簡專輯卡片",
+            "description": "以精簡的水平版面顯示專輯卡片"
+        },
+        "showQualityBadges": {
+            "label": "顯示音質標籤",
+            "description": "顯示正在播放的格式（例如 FLAC 16/44.1）"
+        },
+        "useAlbumReleaseYear": {
+            "label": "專輯發行年份",
+            "description": "顯示專輯原始年份，而非歌曲日期"
+        },
+        "likeAlbumTracks": {
+            "label": "喜歡專輯中的歌曲",
+            "description": "將專輯加入「喜歡」時，同時將所有歌曲加入「喜歡的歌曲」"
+        },
+        "nowPlayingMode": {
+            "label": "點擊專輯封面動作",
+            "description": "點擊播放器中的專輯封面時要開啟的內容",
+            "options": {
+                "album": "前往專輯",
+                "cover": "全螢幕模式",
+                "lyrics": "歌詞面板"
+            }
+        },
+        "romaji": {
+            "label": "羅馬拼音歌詞",
+            "description": "以拉丁字母顯示日文歌詞"
+        },
+        "closeModalsOnNavigation": {
+            "label": "切換頁面時關閉面板",
+            "description": "切換頁面時關閉對話框、歌詞和播放佇列"
+        },
+        "interceptBackToCloseModals": {
+            "label": "返回時先關閉面板",
+            "description": "按下返回時，先關閉已開啟的面板再切換頁面"
+        },
+        "sidebarItems": {
+            "label": "側邊欄項目",
+            "description": "選擇要在側邊欄顯示的連結，並拖曳以重新排序",
+            "keywords": "首頁 音樂庫 最近播放 未發行 贊助 設定 關於 discord 派對 github 順序 排序",
+            "items": {
+                "recent": "最近播放",
+                "unreleased": "未發行",
+                "donate": "贊助",
+                "about": "關於",
+                "parties": "派對"
+            },
+            "show": "在側邊欄顯示「{{label}}」",
+            "move": "移動「{{label}}」（Alt + 方向鍵）"
+        },
+        "donationPrompts": {
+            "label": "贊助提醒",
+            "description": "偶爾邀請你支持 Monochrome"
+        },
+        "language": {
+            "keywords": "語言 地區 翻譯 中文 繁體 language"
+        }
+    },
+    "audio": {
+        "groups": {
+            "playback": "播放",
+            "volume": "音量",
+            "spatialAudio": "空間音訊",
+            "equalizer": "等化器"
+        },
+        "deviceSync": {
+            "label": "跨裝置同步",
+            "description": "在已登入的裝置之間同步播放，並切換音樂播放的裝置。關閉後即可在各裝置上播放不同的歌曲。",
+            "keywords": "連線 裝置 遠端 轉移 切換 connect"
+        },
+        "deviceName": {
+            "label": "裝置名稱",
+            "description": "此裝置在你其他裝置上顯示的名稱",
+            "keywords": "連線 裝置 connect"
+        },
+        "streamingQuality": {
+            "label": "串流音質",
+            "description": "串流播放的預設音質",
+            "keywords": "無損 高 低 音質 品質 lossless"
+        },
+        "crossfade": {
+            "label": "交叉淡入淡出",
+            "description": "讓歌曲的結尾與下一首的開頭重疊"
+        },
+        "crossfadeDuration": {
+            "label": "交叉淡入淡出長度",
+            "description": "歌曲重疊的時間長度"
+        },
+        "silenceRemoval": {
+            "label": "移除靜音",
+            "description": "略過開頭和結尾的靜音片段"
+        },
+        "playbackSpeed": {
+            "label": "播放速度",
+            "description": "播放速率（0.01x–100x）",
+            "valueLabel": "播放速度數值",
+            "reset": "重設播放速度"
+        },
+        "preservePitch": {
+            "label": "保持音高",
+            "description": "變更速度時維持原本的音高"
+        },
+        "replayGainMode": {
+            "label": "ReplayGain 模式",
+            "description": "統一各歌曲之間的音量",
+            "options": {
+                "off": "關閉",
+                "track": "歌曲",
+                "album": "專輯"
+            }
+        },
+        "replayGainPreamp": {
+            "label": "ReplayGain 前級增益",
+            "description": "額外增益（dB）"
+        },
+        "exponentialVolume": {
+            "label": "指數音量",
+            "description": "在低音量時提供更精細的控制"
+        },
+        "monoAudio": {
+            "label": "單聲道音訊",
+            "description": "合併左右聲道"
+        },
+        "binaural": {
+            "label": "雙耳 / 空間 DSP",
+            "description": "以 HRTF 算繪 3D 音訊，並為立體聲提供交叉饋送",
+            "keywords": "交叉饋送 crossfeed hrtf 立體聲 寬度 耳機 空間音訊",
+            "hrtfPresets": {
+                "intimate": "親密",
+                "studio": "錄音室",
+                "wide": "寬廣"
+            },
+            "crossfeedLevels": {
+                "low": "低",
+                "medium": "中",
+                "high": "高"
+            },
+            "status": {
+                "idle": "隨播放開始",
+                "multichannel_other": "多聲道 HRTF（{{count}} 聲道）",
+                "stereo": "立體聲：交叉饋送與寬度"
+            },
+            "hrtfOption": "{{name}}（{{angle}}）",
+            "crossfeed": {
+                "label": "交叉饋送",
+                "description": "在耳機上模擬喇叭的聆聽效果"
+            },
+            "crossfeedLevel": "交叉饋送程度",
+            "hrtfPreset": {
+                "label": "HRTF 預設",
+                "description": "多聲道算繪的虛擬喇叭角度"
+            },
+            "stereoWidth": {
+                "label": "立體聲寬度",
+                "description": "調整空間寬度（0 = 單聲道，1 = 中性，2 = 寬廣）"
+            },
+            "widthAmount": "寬度數值"
+        },
+        "eqStudio": {
+            "label": "EQ 工作室",
+            "description": "圖形、參數式和 AutoEQ",
+            "keywords": "等化器 eq 預設 頻段 前級 耳機 autoeq 參數式 傳統 equalizer"
+        }
+    },
+    "scrobbling": {
+        "groups": {
+            "scrobbling": "Scrobble"
+        },
+        "lastfmScrobblePercentage": {
+            "label": "Scrobble 門檻",
+            "description": "歌曲需播放多少比例才會計入"
+        },
+        "lastfmPassword": {
+            "label": "使用密碼登入 Last.fm",
+            "title": "使用密碼登入",
+            "hint": "授權未完成。請改為直接登入 Last.fm。",
+            "usernameLabel": "Last.fm 使用者名稱",
+            "username": "使用者名稱",
+            "passwordLabel": "Last.fm 密碼",
+            "password": "密碼",
+            "signIn": "登入"
+        },
+        "lastfmCredentials": {
+            "label": "自訂 API 憑證",
+            "description": "使用你自己的 Last.fm API 金鑰和密鑰",
+            "hint": "儲存或清除憑證會讓你登出 Last.fm。",
+            "apiKeyLabel": "Last.fm API 金鑰",
+            "apiKey": "API 金鑰",
+            "apiSecretLabel": "Last.fm API 密鑰",
+            "apiSecret": "API 密鑰",
+            "saved": "已儲存 Last.fm 憑證",
+            "clear": "清除"
+        },
+        "listenbrainz": {
+            "description": "將收聽紀錄提交至 ListenBrainz"
+        },
+        "listenbrainzToken": {
+            "label": "使用者權杖",
+            "description": "可在 ListenBrainz 的個人檔案設定中找到",
+            "placeholder": "權杖"
+        },
+        "listenbrainzCustomUrl": {
+            "label": "自訂 API 網址",
+            "description": "適用於自行架設的執行個體；使用 listenbrainz.org 請留空"
+        },
+        "listenbrainzLoveOnLike": {
+            "label": "喜歡時同步 Love",
+            "description": "在這裡將歌曲加入「喜歡」時，同時在 ListenBrainz 上標記 Love"
+        },
+        "maloja": {
+            "description": "將 Scrobble 提交至自行架設的 Maloja 伺服器"
+        },
+        "malojaToken": {
+            "label": "API 金鑰",
+            "placeholder": "API 金鑰"
+        },
+        "malojaCustomUrl": {
+            "label": "伺服器網址"
+        },
+        "connect": {
+            "keywords": "連結 連線 中斷連結 love 喜歡 scrobble 帳號 記錄",
+            "connected": "已連結",
+            "connectedAs": "已連結為 {{username}}",
+            "opening": "正在開啟授權…",
+            "waiting": "正在等待授權…",
+            "description": "將你聆聽的音樂 Scrobble 至 {{service}}",
+            "disconnect": "中斷連結",
+            "connect": "連結",
+            "enable": {
+                "label": "啟用 Scrobble",
+                "description": "將播放紀錄傳送至 {{service}}"
+            },
+            "loveOnLike": {
+                "label": "喜歡時同步 Love",
+                "description": "在這裡將歌曲加入「喜歡」時，同時在 {{service}} 上標記 Love"
+            }
+        }
+    },
+    "downloads": {
+        "groups": {
+            "quality": "音質",
+            "bulkDownloads": "批次下載",
+            "fileNaming": "檔案命名",
+            "metadataExtras": "中繼資料與附加檔案",
+            "playlistFiles": "播放清單檔案"
+        },
+        "downloadQuality": {
+            "label": "下載音質",
+            "description": "下載歌曲的音質",
+            "keywords": "音質 品質 格式 mp3 ogg opus aac flac"
+        },
+        "losslessContainer": {
+            "label": "無損封裝格式",
+            "description": "無損下載的封裝格式",
+            "keywords": "封裝 容器 flac alac apple",
+            "options": {
+                "nochange": "不變更"
+            }
+        },
+        "coverArtSize": {
+            "label": "封面圖片大小",
+            "description": "下載及內嵌封面圖片的大小"
+        },
+        "bulkMethod": {
+            "label": "批次下載方式",
+            "description": "多首歌曲的儲存方式",
+            "keywords": "zip 壓縮檔 資料夾 本機 個別 檔案",
+            "options": {
+                "zip": "ZIP 壓縮檔",
+                "folder": "選擇資料夾",
+                "local": "本機媒體資料夾",
+                "individual": "個別檔案"
+            }
+        },
+        "rememberFolder": {
+            "label": "記住上次的資料夾",
+            "description": "重設已儲存的資料夾",
+            "toggleDescription": "重複使用上次透過「選擇資料夾」選取的資料夾",
+            "reset": {
+                "label": "重設已儲存的資料夾",
+                "description": "忘記已記住的資料夾",
+                "done": "已清除儲存的資料夾",
+                "action": "重設"
+            }
+        },
+        "singlesToFolder": {
+            "label": "單首下載存至資料夾",
+            "description": "將單首歌曲儲存到資料夾，而非透過瀏覽器下載"
+        },
+        "forceZipBlob": {
+            "label": "強制以 Blob 建立 ZIP",
+            "description": "在記憶體中建立 ZIP",
+            "toggleDescription": "在記憶體中建立 ZIP；串流失敗時使用"
+        },
+        "filenameTemplate": {
+            "label": "檔案名稱範本",
+            "keywords": "標記 變數 曲目編號 藝人 標題 檔名",
+            "tokens": "可用標記：{discNumber}、{trackNumber}、{artist}、{title}、{album}"
+        },
+        "folderTemplate": {
+            "label": "資料夾範本",
+            "keywords": "標記 變數 專輯 藝人 年份",
+            "tokens": "可用標記：{albumTitle}、{albumArtist}、{year}；使用 / 建立子資料夾"
+        },
+        "playlistSeparateDiscs": {
+            "label": "依光碟分開",
+            "description": "將多光碟作品分別放入各光碟資料夾"
+        },
+        "writeArtistsSeparately": {
+            "label": "分別寫入藝人",
+            "description": "將每位藝人寫入各自的標籤",
+            "toggleDescription": "將每位藝人寫入各自的標籤（需要播放器支援）"
+        },
+        "lyricsWithDownloads": {
+            "label": "下載歌詞",
+            "description": "包含 .lrc 檔案"
+        },
+        "playlistIncludeCover": {
+            "label": "包含封面檔案",
+            "description": "包含 cover.jpg"
+        },
+        "playlistGenerateM3u": {
+            "label": "產生 M3U",
+            "description": "包含 M3U 播放清單"
+        },
+        "playlistGenerateM3u8": {
+            "label": "產生 M3U8",
+            "description": "包含 Extended M3U8 播放清單"
+        },
+        "playlistGenerateCue": {
+            "label": "產生 CUE",
+            "description": "為專輯包含 CUE 檔"
+        },
+        "playlistGenerateNfo": {
+            "label": "產生 NFO",
+            "description": "包含 NFO 資訊檔"
+        },
+        "playlistGenerateJson": {
+            "label": "產生 JSON",
+            "description": "包含 JSON 中繼資料檔"
+        },
+        "playlistRelativePaths": {
+            "label": "相對路徑",
+            "description": "在播放清單檔案中使用相對路徑"
+        },
+        "playlistFiles": {
+            "keywords": "zip 壓縮檔 播放清單 歌單"
+        }
+    },
+    "system": {
+        "groups": {
+            "account": "帳號",
+            "general": "一般",
+            "data": "資料",
+            "debug": "偵錯",
+            "dangerZone": "危險區域",
+            "about": "關於"
+        },
+        "account": {
+            "label": "帳號",
+            "description": "登入以同步你的音樂庫",
+            "keywords": "登入 登出 同步 雲端 帳戶 discord google github",
+            "signedOut": "登入以同步你的音樂庫、播放清單和播放紀錄",
+            "signIn": "登入",
+            "syncError": "同步錯誤：{{error}}",
+            "signedIn": "已登入",
+            "manage": "管理",
+            "signOut": "登出"
+        },
+        "shortcuts": {
+            "label": "鍵盤快速鍵",
+            "description": "查看及自訂鍵盤快速鍵",
+            "keywords": "按鍵 快速鍵 快捷鍵 熱鍵 鍵盤",
+            "actions": {
+                "playPause": "播放 / 暫停",
+                "seekForward": "快轉 10 秒",
+                "seekBackward": "倒轉 10 秒",
+                "nextTrack": "下一首",
+                "previousTrack": "上一首",
+                "volumeUp": "提高音量",
+                "volumeDown": "降低音量",
+                "mute": "靜音 / 取消靜音",
+                "shuffle": "切換隨機播放",
+                "repeat": "切換重複播放",
+                "queue": "開啟播放佇列",
+                "lyrics": "切換歌詞",
+                "search": "聚焦搜尋框",
+                "escape": "關閉對話框",
+                "visualizerNext": "下一個視覺效果樣式",
+                "visualizerPrev": "上一個視覺效果樣式",
+                "visualizerCycle": "切換視覺效果自動輪換",
+                "multiSelectToggle": "切換歌曲選取（個別）",
+                "multiSelectRange": "選取歌曲範圍"
+            },
+            "change": "變更「{{action}}」的快速鍵",
+            "pressKeys": "請按下按鍵…",
+            "resetOne": "重設「{{action}}」",
+            "help": "點一下快速鍵，然後按下新的按鍵組合。按 Esc 可取消。",
+            "resetAll": "全部重設",
+            "customize": "自訂"
+        },
+        "pwaAutoUpdate": {
+            "label": "自動更新應用程式",
+            "description": "自動安裝新版本"
+        },
+        "analytics": {
+            "label": "分析",
+            "description": "傳送匿名使用資料，協助改善應用程式"
+        },
+        "libraryBackup": {
+            "label": "音樂庫備份",
+            "description": "以 JSON 格式匯出或匯入你的音樂庫和播放紀錄",
+            "keywords": "匯出 匯入 備份 還原",
+            "invalid": "這不是音樂庫備份檔",
+            "imported": "已匯入音樂庫",
+            "nothingNew": "沒有可匯入的新項目"
+        },
+        "settingsBackup": {
+            "label": "設定備份",
+            "description": "以 JSON 格式匯出或匯入所有應用程式設定",
+            "keywords": "匯出 匯入 備份 還原",
+            "invalid": "這不是設定備份檔"
+        },
+        "cache": {
+            "label": "快取",
+            "description": "儲存 API 回應以減少請求次數",
+            "keywords": "清除 快取 暫存",
+            "cleared": "已清除快取",
+            "clear": "清除快取"
+        },
+        "blockedContent": {
+            "label": "已封鎖的內容",
+            "description": "從推薦中隱藏的藝人、專輯和歌曲",
+            "keywords": "封鎖 解除封鎖 隱藏 黑名單",
+            "unknownArtist": "藝人 {{id}}",
+            "alwaysHidden": "永遠隱藏",
+            "unblock": "解除封鎖 {{name}}",
+            "clearConfirm": {
+                "title": "要解除封鎖所有內容嗎？",
+                "description": "所有已封鎖的藝人、專輯和歌曲都會重新顯示。",
+                "confirm": "全部解除封鎖"
+            },
+            "summary_other": "從推薦中隱藏的藝人、專輯和歌曲（{{count}}）",
+            "manage": "管理",
+            "clearAll": "全部清除",
+            "artists_other": "藝人（{{count}}）",
+            "albums_other": "專輯（{{count}}）",
+            "tracks_other": "歌曲（{{count}}）"
+        },
+        "sourceLock": {
+            "label": "鎖定來源",
+            "description": "只嘗試單一來源，若該來源沒有這首歌曲則直接失敗",
+            "options": {
+                "auto": "自動"
+            }
+        },
+        "devMode": {
+            "label": "開發者模式",
+            "description": "將所有 API 請求轉送至本機曲庫 API 伺服器"
+        },
+        "devModeUrl": {
+            "label": "開發者模式 API 網址",
+            "description": "本機曲庫 API 的網址"
+        },
+        "resetLocalData": {
+            "label": "重設本機資料",
+            "description": "清除所有本機儲存空間和快取",
+            "keywords": "清除 刪除 抹除 重設",
+            "confirm": {
+                "title": "要重設本機資料嗎？",
+                "description": "這會清除此裝置上的本機音樂庫、設定和快取。雲端同步資料會保留。",
+                "descriptionOffline": "這會清除此裝置上的本機音樂庫、設定、快取和離線下載項目。雲端同步資料會保留。",
+                "confirm": "重設"
+            },
+            "rowDescription": "清除所有本機儲存空間和快取（雲端同步資料會保留）",
+            "action": "重設"
+        },
+        "clearCloudData": {
+            "label": "清除雲端資料",
+            "description": "從雲端刪除你的所有資料",
+            "keywords": "刪除 帳號 同步 雲端",
+            "confirm": {
+                "title": "要刪除雲端資料嗎？",
+                "description": "這會刪除同步到你帳號的所有內容，且無法復原。"
+            },
+            "done": "已刪除雲端資料",
+            "failed": "無法刪除雲端資料",
+            "rowDescription": "從雲端刪除你的所有資料；無法復原",
+            "action": "清除"
+        },
+        "about": {
+            "label": "關於 Monochrome",
+            "description": "版本與原始碼",
+            "keywords": "版本 原始碼 github",
+            "version": "版本 {{version}}",
+            "source": "原始碼"
+        },
+        "importFailed": "匯入失敗"
+    },
+    "units": {
+        "decibels": "dB"
+    },
+    "quality": {
+        "lossless": "無損",
+        "high": "高",
+        "low": "低"
+    },
+    "page": {
+        "search": "搜尋設定",
+        "sections": "設定分區",
+        "noResults": "找不到設定",
+        "noResultsDescription": "沒有符合「{{query}}」的項目。"
+    },
+    "format": {
+        "multiplier": "{{value}}x",
+        "decibels": "{{value}} dB",
+        "hertz": "{{value}} Hz",
+        "kilo": "{{value}}k",
+        "metaSuffix": " · {{meta}}"
+    },
+    "resetValue": "重設「{{label}}」",
+    "eq": {
+        "studioDescription": "圖形、參數式、AutoEQ 和喇叭空間校正",
+        "modeLabel": "等化器模式",
+        "modes": {
+            "legacy": "傳統 EQ",
+            "parametric": "參數式 EQ",
+            "autoeq": "AutoEQ",
+            "speaker": "喇叭 EQ"
+        },
+        "howTo": {
+            "label": "使用方式",
+            "legacy": {
+                "title": "傳統 EQ - 圖形等化器",
+                "step1": "在頂端設定頻段數量（3-32）和頻率範圍（最低/最高 Hz），自訂等化器的配置。",
+                "step2": "拖曳滑桿以提升或削減各個頻段。頻段會以對數間距分布在你設定的範圍內。",
+                "step3": "挑選一個預設（低音增強、搖滾、人聲等）作為起點，預設會自動依你的頻段數量調整。",
+                "step4": "調整前級增益滑桿以提高或降低整體音量；若大幅提升造成失真，請將其調低。",
+                "step5": "為自訂預設命名並儲存，方便日後再次使用。",
+                "step6": "「匯出」會以 EqualizerAPO 文字格式儲存 EQ。「匯出 APO」會儲存一行 GraphicEQ 設定，可直接貼到 Equalizer APO 的 config.txt 中。",
+                "step7": "「匯入」可從 EqualizerAPO 文字檔或簡單的頻率/增益 CSV 檔載入 EQ 設定，各點會自動對應到你目前的頻段。",
+                "step8": "點一下「重設」，即可將所有頻段歸零為 0 dB。",
+                "tip1": "提示：與其提升其他頻率，不如削減有問題的頻率，聲音會更乾淨，也能避免削波。"
+            },
+            "autoeq": {
+                "title": "AutoEQ - 耳機校正",
+                "step1": "在資料庫中搜尋並選擇你的耳機。",
+                "step2": "挑選目標曲線，Harman 是最常用的選擇。",
+                "step3": "調整濾波器頻段數（越多校正越精細，10 是不錯的預設值）。",
+                "step4": "點一下「執行 AutoEQ」，演算法會產生參數式濾波器，將耳機的頻率響應調整至接近目標曲線。",
+                "step5": "圖表上的校正後曲線顯示預測結果。",
+                "step6": "儲存設定檔，即可隨時在不同耳機之間切換。",
+                "tip1": "提示：使用「自動前級增益」可避免正向 EQ 增益造成削波。"
+            },
+            "parametric": {
+                "title": "參數式 EQ - 手動控制",
+                "step1": "每個頻段都支援峰值、低頻擱架和高頻擱架濾波器類型，可設定頻率、增益和 Q 值（頻寬）。",
+                "step2": "將每個頻段設為立體聲、中央或側邊，以選擇要影響立體聲音場的哪個部分。",
+                "step3": "使用「新增頻段」和移除按鈕來變更濾波器數量。",
+                "step4": "以 EqualizerAPO 格式匯入/匯出設定，以便在其他應用程式中使用。",
+                "tip1": "提示：Q 值越低，曲線越寬；Q 值越高，削減越窄、越精準。",
+                "tip2": "中央/側邊提示：將頻段設為「中央」，即可只對中央聲像（人聲、貝斯、大鼓）進行 EQ；設為「側邊」，則只對立體聲寬度（殘響、環境音、左右聲道擺位的樂器）進行 EQ。試著在「側邊」削減 200 Hz 以下的低頻，讓低音更紮實並相容單聲道；或在「中央」提升 2-5 kHz 左右的臨場感，讓人聲更突出，而不影響側邊。"
+            },
+            "speaker": {
+                "title": "喇叭 EQ - 空間校正",
+                "step1": "選擇你的喇叭配置（2.0、5.1 或 7.1）。",
+                "step2": "點一下聲道分頁（前左、前右等），一次調整一個喇叭。",
+                "step3": "測量：點一下麥克風按鈕，系統會播放 5 秒的粉紅雜訊，同時由麥克風擷取空間響應。也可以匯入 REW 或類似工具的測量檔案。",
+                "step4": "挑選目標曲線，喇叭建議使用 Harman In-Room。",
+                "step5": "設定「低音限制」（不對低於此頻率的部分進行 EQ）和「空間限制」（不對高於此頻率的部分進行 EQ），圖表上的線條會顯示作用範圍。",
+                "step6": "點一下「AutoEQ」，為該聲道產生校正濾波器。",
+                "step7": "在下方的頻段清單中微調濾波器。",
+                "step8": "對每個聲道重複上述步驟，然後匯出包含所有聲道的 JSON。",
+                "tip1": "提示：將麥克風放在聆聽位置，並分別測量每個喇叭，以獲得最佳效果。"
+            }
+        },
+        "target": "目標",
+        "minHz": "最低 Hz",
+        "maxHz": "最高 Hz",
+        "preamp": "前級增益",
+        "autoeq": {
+            "loadFailed": "無法載入測量資料",
+            "noCorrection": "此目標不需要校正",
+            "applied_other": "已套用 {{count}} 個濾波器",
+            "selected": "已選取：{{name}}",
+            "filterBands": "濾波器頻段",
+            "sampleRate": "取樣率",
+            "run": "執行 AutoEQ",
+            "autoPreamp": "自動前級增益",
+            "runToSave": "執行 AutoEQ 後即可儲存設定檔",
+            "profileMeta_other": "{{target}} · {{count}} 個頻段"
+        },
+        "profiles": {
+            "applied": "已套用「{{name}}」",
+            "saved": "已儲存設定檔",
+            "name": "設定檔名稱",
+            "list": "已儲存的設定檔",
+            "apply": "套用「{{name}}」",
+            "load": "載入「{{name}}」",
+            "delete": "刪除「{{name}}」",
+            "save": "儲存設定檔",
+            "loaded": "已載入「{{name}}」",
+            "unnamed": "未命名"
+        },
+        "graphic": {
+            "bands": "頻段",
+            "importFailed": "無法讀取該 EQ 檔案",
+            "imported": "已匯入 EQ",
+            "exportApo": "匯出 APO"
+        },
+        "headphones": {
+            "types": {
+                "all": "所有類型",
+                "overEar": "耳罩式",
+                "inEar": "入耳式"
+            },
+            "search": "搜尋耳機",
+            "loadingDatabase": "正在載入耳機資料庫…",
+            "searchCount_other": "搜尋 {{count}} 款耳機",
+            "type": "耳機類型",
+            "label": "耳機",
+            "loading": "載入中",
+            "noResults": "沒有符合「{{query}}」的耳機。"
+        },
+        "parametric": {
+            "types": {
+                "peaking": "峰值",
+                "lowShelf": "低頻擱架",
+                "highShelf": "高頻擱架"
+            },
+            "channels": {
+                "stereo": "立體聲",
+                "mid": "中央",
+                "side": "側邊"
+            },
+            "bandType": "頻段 {{band}} 類型",
+            "bandFrequency": "頻段 {{band}} 頻率（Hz）",
+            "bandGain": "頻段 {{band}} 增益",
+            "bandQ": "頻段 {{band}} Q 值",
+            "bandChannel": "頻段 {{band}} 聲道",
+            "removeBand": "移除頻段 {{band}}",
+            "addBand": "新增頻段"
+        },
+        "presets": {
+            "custom": "自訂",
+            "customItem": "★ {{name}}",
+            "nameRequired": "請輸入預設名稱",
+            "saved": "已儲存預設",
+            "label": "預設",
+            "delete": "刪除預設",
+            "newName": "新預設名稱",
+            "name": "預設名稱",
+            "flat": "平坦",
+            "bassBoost": "低音增強",
+            "bassReducer": "低音減弱",
+            "trebleBoost": "高音增強",
+            "trebleReducer": "高音減弱",
+            "vocalBoost": "人聲增強",
+            "loudness": "響度",
+            "rock": "搖滾",
+            "pop": "流行",
+            "classical": "古典",
+            "jazz": "爵士",
+            "electronic": "電子",
+            "hipHop": "嘻哈",
+            "rAndB": "R&B",
+            "acoustic": "原聲",
+            "podcast": "Podcast / 語音"
+        },
+        "graph": {
+            "label": "頻率響應",
+            "original": "原始",
+            "corrected": "校正後"
+        },
+        "speaker": {
+            "channels": {
+                "fl": "前左",
+                "fr": "前右",
+                "c": "中置",
+                "lfe": "重低音",
+                "sl": "環繞左",
+                "sr": "環繞右",
+                "sbl": "後左",
+                "sbr": "後右"
+            },
+            "micDenied": "麥克風權限遭拒",
+            "measureFailed": "測量失敗",
+            "points_other": "{{count}} 點",
+            "requestingMic": "正在要求麥克風權限…",
+            "measuring": "測量中… {{percent}}",
+            "measuringAll": "正在測量全部… {{percent}}",
+            "measuredAll": "{{points}} → {{channels}}",
+            "channelCount_other": "{{count}} 個聲道",
+            "measured": "{{points}}（已測量）",
+            "measurementInvalid": "無法讀取該測量資料",
+            "targetInvalid": "無法讀取該目標曲線",
+            "optimized": "已最佳化「{{channel}}」",
+            "optimizedCount_other": "已最佳化 {{count}} 個聲道",
+            "loaded_other": "已載入：{{count}} 個聲道",
+            "error": "錯誤：{{message}}",
+            "invalidJson": "JSON 格式無效",
+            "configs": {
+                "stereo": "2.0 立體聲",
+                "surround51": "5.1 環繞",
+                "surround71": "7.1 環繞"
+            },
+            "measure": "使用粉紅雜訊測量空間",
+            "importMeasurement": "匯入測量檔案",
+            "clearMeasurement": "清除測量資料",
+            "layout": "配置",
+            "exportJson": "匯出 JSON",
+            "importJson": "匯入 JSON",
+            "channel": "喇叭聲道",
+            "noMeasurement": "沒有測量資料",
+            "autoEq": "AutoEQ",
+            "autoEqAll": "全部 AutoEQ",
+            "measureAll": "全部測量",
+            "importTarget": "匯入目標曲線",
+            "limitValue": "{{label}} · {{value}}",
+            "bassLimit": "低音限制",
+            "roomLimit": "空間限制",
+            "profilesSaveFailed": "無法儲存喇叭設定檔",
+            "defaultProfileName": "喇叭 {{config}}",
+            "profileName": "喇叭設定檔名稱",
+            "profiles": "已儲存的喇叭設定檔",
+            "profileMeta_other": "{{config}} · {{count}} 聲道"
+        }
+    }
+}

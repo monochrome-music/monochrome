@@ -1,0 +1,187 @@
+{
+    "format": {
+        "minutes": "{{minutes}} min",
+        "hoursMinutes": "{{hours}} h {{minutes}} min",
+        "kilobytes": "{{value}} KB",
+        "megabytes": "{{value}} MB",
+        "gigabytes": "{{value}} GB"
+    },
+    "unknown": {
+        "title": "Titlu necunoscut",
+        "artist": "Artist necunoscut",
+        "album": "Album necunoscut"
+    },
+    "errors": {
+        "contentBlocked": "Acest conținut nu este disponibil.",
+        "trackUnavailable": "Această piesă nu este disponibilă"
+    },
+    "playback": {
+        "unavailable": "„{{title}}” nu este disponibilă din nicio sursă momentan.",
+        "unavailableUntitled": "Această piesă nu este disponibilă din nicio sursă momentan.",
+        "turnstile": "Verificare rapidă înainte de redare"
+    },
+    "party": {
+        "playbackNotReady": "Redarea nu este pregătită pentru sesiuni de ascultare.",
+        "guest": "Invitat",
+        "member": "Membru",
+        "defaultName": "Sesiunea lui {{owner}}",
+        "defaultNameAnonymous": "Sesiune de ascultare",
+        "errors": {
+            "timeout": "Cererea către sesiunea de ascultare a expirat.",
+            "notOpen": "Conexiunea la sesiunea de ascultare nu este deschisă.",
+            "connect": "Nu s-a putut realiza conexiunea la serverul sesiunilor de ascultare.",
+            "closed": "Conexiunea la sesiunea de ascultare s-a închis.",
+            "failed": "Cererea către sesiunea de ascultare a eșuat.",
+            "unexpected": "Răspuns neașteptat de la sesiune."
+        }
+    },
+    "scrobble": {
+        "popupBlocked": "Fereastra pop-up a fost blocată! Permite ferestrele pop-up."
+    },
+    "donations": {
+        "reminderDiscord": "Memento setat. I-am trimis lui {{name}} un mesaj privat; folosește butonul de dezabonare din el oricând vrei să oprești.",
+        "reminderEmail": "Memento setat pentru {{name}}. Fiecare e-mail conține un link de dezabonare.",
+        "error": "A apărut o eroare. Încearcă din nou.",
+        "status": {
+            "received": "Donație primită",
+            "receivedAmount": "Primit: {{amount}}",
+            "thanks": "Îți mulțumim că susții Monochrome.",
+            "expired": "Plata a expirat",
+            "expiredDetail": "Nu a sosit nimic înainte de termen.",
+            "failed": "Plata a eșuat",
+            "refunded": "Plata a fost rambursată",
+            "retry": "Începe o donație nouă ca să încerci din nou.",
+            "detected": "Plată detectată",
+            "detectedAmount": "Detectat: {{amount}}",
+            "confirming": "Se așteaptă confirmările din rețea. Poți închide această pagină și reveni oricând.",
+            "waiting": "Se așteaptă plata ta",
+            "waitingDetail": "Pagina se actualizează singură când plata apare în rețea."
+        },
+        "label": {
+            "received": "Primită",
+            "failed": "Eșuată",
+            "refunded": "Rambursată",
+            "expired": "Expirată",
+            "confirming": "Se confirmă",
+            "waiting": "În așteptare"
+        },
+        "goal": {
+            "target": "strânși din obiectivul de {{goal}}",
+            "targetWithCount_one": "strânși din obiectivul de {{goal}} · {{count}} donație",
+            "targetWithCount_few": "strânși din obiectivul de {{goal}} · {{count}} donații",
+            "targetWithCount_other": "strânși din obiectivul de {{goal}} · {{count}} de donații"
+        }
+    },
+    "account": {
+        "defaultName": "Utilizator",
+        "validation": {
+            "credentials": "Introdu atât adresa de e-mail, cât și parola.",
+            "resetEmail": "Introdu adresa de e-mail ca să-ți resetezi parola.",
+            "passwordLength_one": "Parola trebuie să aibă cel puțin {{count}} caracter.",
+            "passwordLength_few": "Parola trebuie să aibă cel puțin {{count}} caractere.",
+            "passwordLength_other": "Parola trebuie să aibă cel puțin {{count}} de caractere.",
+            "passwordMismatch": "Parolele nu se potrivesc."
+        },
+        "errors": {
+            "verification": "Verificarea a eșuat",
+            "resetEmail": "E-mailul de resetare nu a putut fi trimis",
+            "resetPassword": "Parola nu a putut fi resetată",
+            "server": "Eroare la serverul de autentificare: {{status}}"
+        }
+    },
+    "probe": {
+        "source": "Sursă",
+        "auto": "Automat",
+        "format": "Format",
+        "bitDepth": "Adâncime de biți",
+        "sampleRate": "Rată de eșantionare",
+        "bitrate": "Rată de biți",
+        "channels": "Canale",
+        "lossless": "{{format}} (lossless)",
+        "lossy": "{{format}} (cu pierderi)",
+        "bits": "{{value}}-bit",
+        "kilohertz": "{{value}} kHz",
+        "kilobits": "{{value}} kbps",
+        "mono": "Mono",
+        "stereo": "Stereo",
+        "channelCount_one": "{{count}} canal",
+        "channelCount_few": "{{count}} canale",
+        "channelCount_other": "{{count}} de canale"
+    },
+    "speakers": {
+        "frontLeft": "Față S",
+        "frontRight": "Față D",
+        "center": "Centru",
+        "sub": "Sub",
+        "surroundLeft": "Surr S",
+        "surroundRight": "Surr D",
+        "backLeft": "Spate S",
+        "backRight": "Spate D"
+    },
+    "releases": {
+        "downloadApk": "Descarcă APK",
+        "downloadIpa": "Descarcă IPA",
+        "installer": "Program de instalare (.exe)",
+        "appleSilicon": "Apple Silicon (.dmg)"
+    },
+    "visualizers": {
+        "lcd": "Pixeli LCD",
+        "particles": "Particule"
+    },
+    "downloads": {
+        "errors": {
+            "stalled": "Descărcarea s-a blocat pe toate sursele disponibile. Încearcă din nou mai târziu.",
+            "conversion": "Conversia a eșuat: {{message}}",
+            "notFound": "Această piesă nu a fost găsită la furnizor",
+            "forbidden": "Această piesă nu poate fi descărcată",
+            "rateLimited": "Prea multe cereri. Așteaptă puțin și încearcă din nou.",
+            "noStream": "Nu există niciun flux audio disponibil pentru această piesă",
+            "generic": "Descărcarea a eșuat. Încearcă din nou."
+        },
+        "phase": {
+            "resolving": "Se caută",
+            "downloading": "Se descarcă",
+            "converting": "Se convertește",
+            "tagging": "Se adaugă metadate"
+        },
+        "progress": {
+            "queued": "În coadă",
+            "cancelled": "Anulat",
+            "starting": "Se pornește",
+            "done": "Gata",
+            "tracks_one": "{{current}}/{{count}} piesă",
+            "tracks_few": "{{current}}/{{count}} piese",
+            "tracks_other": "{{current}}/{{count}} piese",
+            "releases_one": "{{current}}/{{count}} lansare",
+            "releases_few": "{{current}}/{{count}} lansări",
+            "releases_other": "{{current}}/{{count}} lansări"
+        },
+        "failedMore_one": "{{titles}} și încă {{count}}",
+        "failedMore_few": "{{titles}} și încă {{count}}",
+        "failedMore_other": "{{titles}} și încă {{count}}"
+    },
+    "import": {
+        "unknownItem": "Element necunoscut",
+        "unknownTrack": "Piesă necunoscută",
+        "importingTrack": "Se importă piesa…",
+        "importingAlbum": "Se importă albumul…",
+        "importingArtist": "Se importă artistul…"
+    },
+    "library": {
+        "folderNotFound": "Folderul nu a fost găsit",
+        "playlistNotFound": "Playlistul nu a fost găsit"
+    },
+    "offline": {
+        "failed": "Descărcarea offline a eșuat"
+    },
+    "lyrics": {
+        "offset": "{{value}} s"
+    },
+    "desktop": {
+        "tray": {
+            "disableDiscord": "Dezactivează Discord RPC",
+            "enableDiscord": "Activează Discord RPC",
+            "quit": "Ieșire"
+        }
+    }
+}

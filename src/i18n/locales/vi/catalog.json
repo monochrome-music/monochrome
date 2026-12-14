@@ -1,0 +1,178 @@
+{
+    "moreOptions": "Tùy chọn khác cho {{name}}",
+    "similarArtists": "Nghệ sĩ tương tự",
+    "dmca": {
+        "title": "Không khả dụng",
+        "description": "Nội dung này không khả dụng do thông báo DMCA."
+    },
+    "mix": {
+        "title": "Mix không khả dụng",
+        "description": "Danh mục hiện tại không hỗ trợ mix."
+    },
+    "track": {
+        "documentTitle": "{{title}} - {{artist}}",
+        "type": "Bài hát",
+        "playTrack": "Phát bài hát",
+        "moreFromAlbum": "Các bài khác trong album",
+        "similar": "Bài hát tương tự"
+    },
+    "trackInfo": {
+        "unreleased": "Bài hát chưa phát hành",
+        "notes": "Ghi chú",
+        "sourceUrl": "URL nguồn",
+        "lossless": "Lossless",
+        "yes": "Có",
+        "fields": {
+            "artist": "Nghệ sĩ",
+            "era": "Thời kỳ",
+            "timeline": "Dòng thời gian",
+            "category": "Thể loại",
+            "trackNumber": "Số thứ tự bài",
+            "duration": "Thời lượng",
+            "quality": "Chất lượng",
+            "availableLength": "Độ dài khả dụng",
+            "album": "Album",
+            "releaseDate": "Ngày phát hành",
+            "discNumber": "Số đĩa",
+            "version": "Phiên bản",
+            "explicit": "Nội dung phản cảm",
+            "isrc": "ISRC",
+            "label": "Hãng đĩa",
+            "copyright": "Bản quyền",
+            "trackId": "ID bài hát",
+            "albumId": "ID album"
+        }
+    },
+    "album": {
+        "play": "Phát album",
+        "moreFrom": "Album khác của {{name}}",
+        "epsFrom": "EP và đĩa đơn của {{name}}",
+        "similar": "Album tương tự",
+        "disc": "Đĩa {{number}}",
+        "discLabel": "{{title}}, đĩa {{number}}"
+    },
+    "artist": {
+        "radio": "Radio",
+        "downloadDiscography": "Tải xuống toàn bộ đĩa nhạc",
+        "noReleasesToDownload": "Không có bản phát hành nào để tải xuống",
+        "readMore": "Đọc thêm",
+        "biography": "Tiểu sử nghệ sĩ",
+        "inLibrary_other": "Trong thư viện của bạn ({{count}})",
+        "hide": "Ẩn",
+        "show": "Hiện",
+        "yourTracks": "Bài hát của {{name}} trong thư viện của bạn",
+        "popular": "Bài hát nổi bật",
+        "popularBy": "Bài hát nổi bật của {{name}}",
+        "noReleases": "Không tìm thấy bản phát hành nào",
+        "epsAndSingles": "EP và đĩa đơn",
+        "compilations": "Tuyển tập",
+        "unreleased": {
+            "loading": "Đang tải…",
+            "failed": "Không thể tải",
+            "none": "Không có dự án chưa phát hành nào",
+            "load": "Tải dự án chưa phát hành"
+        },
+        "socials": {
+            "label": "Liên kết của {{name}}",
+            "website": "Trang web",
+            "websites": "Trang web",
+            "moreLinks": "Liên kết khác",
+            "moreLinksCount_other": "Liên kết khác ({{count}})",
+            "groupLinks_other": "{{name}} ({{count}} liên kết)"
+        }
+    },
+    "podcasts": {
+        "browse": "Duyệt podcast",
+        "search": "Tìm podcast",
+        "resultsFor": "Kết quả cho “{{query}}”",
+        "trending": "Thịnh hành",
+        "searchFailed": "Không thể tìm podcast",
+        "trendingFailed": "Không thể tải podcast thịnh hành",
+        "noResults": "Không tìm thấy podcast nào.",
+        "noTrending": "Không có podcast thịnh hành nào.",
+        "unknown": "Podcast không rõ",
+        "episodes": "Các tập",
+        "episodeCount_other": "{{count}} tập",
+        "episodesFailed": "Không thể tải các tập",
+        "noEpisodes": "Chưa có tập nào.",
+        "playLatest": "Phát tập mới nhất"
+    },
+    "unreleased": {
+        "title": "Nhạc chưa phát hành",
+        "song": "Bài hát chưa phát hành",
+        "artist": "Nghệ sĩ chưa phát hành",
+        "project": "Dự án chưa phát hành",
+        "projectNoun": "Dự án",
+        "projects": "Dự án",
+        "byArtist": "Của <link>{{name}}</link>",
+        "fromProject": "Từ <link>{{name}}</link>",
+        "backTo": "Quay lại {{name}}",
+        "available_other": "{{count}} bài khả dụng",
+        "playProject": "Phát dự án",
+        "projectTracks": "Bài hát trong {{name}}",
+        "noTracks": "Dự án này không có bài hát nào.",
+        "moreFrom": "Nhạc chưa phát hành khác của {{name}}",
+        "noArtistMatches": "Không tìm thấy nghệ sĩ nào phù hợp.",
+        "noData": "Không có dữ liệu nhạc chưa phát hành.",
+        "credit": "Bài hát chưa phát hành và thông tin do <link>ArtistGrid</link> cung cấp. Hãy cân nhắc ủng hộ họ.",
+        "searchArtists": "Tìm nghệ sĩ",
+        "loadFailed": "Không thể tải nhạc chưa phát hành",
+        "searchResults_other": "Kết quả tìm kiếm ({{count}} bài hát)",
+        "searchResultsLabel": "Kết quả tìm kiếm",
+        "noSongs": "Không tìm thấy bài hát nào.",
+        "projectCount_other": "{{count}} dự án chưa phát hành",
+        "shufflePlay": "Phát ngẫu nhiên",
+        "searchSongs": "Tìm tất cả bài hát chưa phát hành"
+    },
+    "home": {
+        "welcome": {
+            "title": "Chào mừng đến với Monochrome",
+            "description": "Bạn chưa nghe bài nào. Hãy tìm những bài hát yêu thích để bắt đầu!"
+        },
+        "tabs": {
+            "label": "Các mục trang chủ",
+            "explore": "Nổi bật & mới",
+            "editorsPicks": "Biên tập viên chọn"
+        },
+        "noEditorsPicks": "Chưa có lựa chọn nào của biên tập viên.",
+        "jumpBackIn": {
+            "title": "Nghe lại",
+            "empty": "Chưa có mục nào gần đây…",
+            "clearConfirm": "Xóa hoạt động gần đây?",
+            "clear": "Xóa",
+            "clearLabel": "Xóa hoạt động gần đây"
+        },
+        "refresh": "Làm mới",
+        "recommendedSongs": "Bài hát đề xuất",
+        "noSongs": "Không có bài hát đề xuất nào.",
+        "infiniteRadio": "Radio vô tận",
+        "recommendedAlbums": "Album đề xuất",
+        "albumsEmpty": "Hãy cho chúng mình biết thêm về gu nhạc của bạn để đề xuất album!",
+        "albumsFailed": "Không thể tải album đề xuất.",
+        "recommendedArtists": "Nghệ sĩ đề xuất",
+        "artistsEmpty": "Nghe thêm nhạc để nhận đề xuất nghệ sĩ.",
+        "artistsFailed": "Không thể tải nghệ sĩ đề xuất.",
+        "explore": {
+            "newAndNoteworthy": "Mới & đáng chú ý",
+            "trendingTracks": "Bài hát thịnh hành",
+            "trendingAlbums": "Album thịnh hành",
+            "genres": "Thể loại",
+            "genreEmpty": "Thể loại này chưa có nội dung.",
+            "empty": "Chưa có nội dung khám phá."
+        }
+    },
+    "search": {
+        "documentTitle": "Tìm kiếm: {{query}}",
+        "title": "Kết quả tìm kiếm cho “{{query}}”",
+        "tabsLabel": "Loại kết quả tìm kiếm",
+        "podcasts": "Podcast",
+        "failed": "Tìm kiếm thất bại",
+        "tracksMatching": "Bài hát khớp với {{query}}",
+        "empty": {
+            "tracks": "Không tìm thấy bài hát nào.",
+            "albums": "Không tìm thấy album nào.",
+            "artists": "Không tìm thấy nghệ sĩ nào.",
+            "podcasts": "Không tìm thấy podcast nào."
+        }
+    }
+}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
     fetchAutoEqIndex,
     POPULAR_HEADPHONES,
@@ -6,14 +7,17 @@ import {
     type HeadphoneEntry,
     type HeadphoneType,
 } from '@/engine/audio/autoeq-importer';
+import type { MessageKey } from '@/i18n/keys';
 import { SearchInput, Select, Spinner } from '@/ui';
 import styles from './Eq.module.css';
 
-const TYPES: { value: HeadphoneType | 'all'; label: string }[] = [
-    { value: 'all', label: 'All types' },
-    { value: 'over-ear', label: 'Over-ear' },
-    { value: 'in-ear', label: 'In-ear' },
+const TYPES: { value: HeadphoneType | 'all'; label: MessageKey }[] = [
+    { value: 'all', label: 'settings.eq.headphones.types.all' },
+    { value: 'over-ear', label: 'settings.eq.headphones.types.overEar' },
+    { value: 'in-ear', label: 'settings.eq.headphones.types.inEar' },
 ];
+
+const typeLabel = (type: HeadphoneType): MessageKey | undefined => TYPES.find((entry) => entry.value === type)?.label;
 
 interface HeadphoneSearchProps {
     selected: HeadphoneEntry | null;
@@ -22,6 +26,7 @@ interface HeadphoneSearchProps {
 }
 
 export function HeadphoneSearch({ selected, loading, onSelect }: HeadphoneSearchProps) {
+    const { t } = useTranslation();
     const [index, setIndex] = useState<readonly HeadphoneEntry[]>(POPULAR_HEADPHONES);
     const [indexLoading, setIndexLoading] = useState(true);
     const [query, setQuery] = useState('');
@@ -45,21 +50,26 @@ export function HeadphoneSearch({ selected, loading, onSelect }: HeadphoneSearch
         <div className={styles.search}>
             <div className={styles.toolbar}>
                 <SearchInput
-                    aria-label="Search headphones"
-                    placeholder={indexLoading ? 'Loading headphone database…' : `Search ${index.length} headphones`}
+                    aria-label={t('settings.eq.headphones.search')}
+                    placeholder={
+                        indexLoading
+                            ? t('settings.eq.headphones.loadingDatabase')
+                            : t('settings.eq.headphones.searchCount', { count: index.length })
+                    }
                     wrapperClassName={styles.grow}
                     value={query}
                     onValueChange={setQuery}
                 />
                 <Select
-                    aria-label="Headphone type"
-                    options={TYPES}
+                    aria-label={t('settings.eq.headphones.type')}
+                    options={TYPES.map((entry) => ({ value: entry.value, label: t(entry.label) }))}
                     value={type}
                     onValueChange={(next) => setType(next as HeadphoneType | 'all')}
                 />
             </div>
-            <ul className={styles.results} aria-label="Headphones">
+            <ul className={styles.results} aria-label={t('settings.eq.headphones.label')}>
                 {results.map((entry) => {
+                    const label = typeLabel(entry.type);
                     const active = selected?.path === entry.path && selected.fileName === entry.fileName;
                     return (
                         <li key={`${entry.path}/${entry.fileName}`}>
@@ -71,13 +81,13 @@ export function HeadphoneSearch({ selected, loading, onSelect }: HeadphoneSearch
                                 onClick={() => onSelect(entry)}
                             >
                                 <span className={styles.grow}>{entry.name}</span>
-                                <span className={styles.meta}>{entry.type}</span>
-                                {active && loading && <Spinner size="sm" label="Loading" />}
+                                <span className={styles.meta}>{label ? t(label) : entry.type}</span>
+                                {active && loading && <Spinner size="sm" label={t('settings.eq.headphones.loading')} />}
                             </button>
                         </li>
                     );
                 })}
-                {!results.length && <li className={styles.meta}>No headphones match “{query}”.</li>}
+                {!results.length && <li className={styles.meta}>{t('settings.eq.headphones.noResults', { query })}</li>}
             </ul>
         </div>
     );

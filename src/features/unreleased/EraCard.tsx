@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { TrackerEra, TrackerProject } from '@/engine/tracker-types';
 import { unreleasedPath, usePlayCollection } from '@/features/shared';
 import { MediaCard, MediaGrid, Section } from '@/ui';
@@ -30,10 +31,11 @@ interface OtherErasProps {
 }
 
 export function OtherEras({ sheetId, project, current }: OtherErasProps) {
+    const { t } = useTranslation();
     const others = project.eras.filter((item) => item.name !== current && item.tracks.length > 0);
     if (!others.length) return null;
     return (
-        <Section title={`More unreleased from ${project.artist.name}`}>
+        <Section title={t('catalog.unreleased.moreFrom', { name: project.artist.name })}>
             <MediaGrid>
                 {others.map((item) => (
                     <EraCard key={item.name} sheetId={sheetId} era={item} fallbackCover={project.artist.image} />

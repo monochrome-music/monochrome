@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { Episode, Track } from '@/engine/types';
 import { playTracksFrom, TrackMenu } from '@/features/shared';
 import { formatTime } from '@/lib/format';
@@ -12,6 +13,7 @@ interface EpisodeListProps {
 }
 
 export function EpisodeList({ podcastId, episodes, tracks }: EpisodeListProps) {
+    const { t } = useTranslation();
     const currentId = usePlayer((state) => state.track?.id ?? null);
     const playing = usePlayer((state) => state.status === 'playing' || state.status === 'loading');
 
@@ -21,7 +23,7 @@ export function EpisodeList({ podcastId, episodes, tracks }: EpisodeListProps) {
     };
 
     return (
-        <TrackList label="Episodes">
+        <TrackList label={t('catalog.podcasts.episodes')}>
             {tracks.map((track, index) => {
                 const active = track.id === currentId;
                 return (

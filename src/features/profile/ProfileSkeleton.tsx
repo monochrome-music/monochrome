@@ -1,9 +1,11 @@
+import { useTranslation } from 'react-i18next';
 import { MediaCardSkeleton, MediaGrid, Skeleton } from '@/ui';
 import styles from './Profile.module.css';
 
 export function ProfileSkeleton() {
+    const { t } = useTranslation();
     return (
-        <div aria-busy="true" aria-label="Loading profile">
+        <div aria-busy="true" aria-label={t('account.profile.loading')}>
             <header className={styles.header}>
                 <div className={styles.banner} />
                 <div className={styles.identity}>

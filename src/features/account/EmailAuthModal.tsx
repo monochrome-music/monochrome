@@ -1,6 +1,9 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { isUnverified } from '@/engine/accounts/email';
 import { credentialsError } from '@/engine/accounts/validation';
+import { i18n } from '@/i18n';
+import type { MessageKey } from '@/i18n/keys';
 import { errorMessage } from '@/lib/error';
 import { useAuth } from '@/stores/auth';
 import { Button, Field, Input, Modal } from '@/ui';
@@ -10,10 +13,23 @@ import { ForgotPasswordLink } from './ForgotPasswordLink';
 
 type Mode = 'sign-in' | 'sign-up';
 
-const COPY = {
-    'sign-in': { title: 'Sign in with email', submit: 'Sign in', prompt: 'No account?', other: 'Create one' },
-    'sign-up': { title: 'Create an account', submit: 'Create account', prompt: 'Have an account?', other: 'Sign in' },
-} as const;
+const COPY: Record<Mode, { title: MessageKey; submit: MessageKey; prompt: MessageKey; other: MessageKey }> = {
+    'sign-in': {
+        title: 'account.email.signIn.title',
+        submit: 'common.actions.signIn',
+        prompt: 'account.email.signIn.prompt',
+        other: 'account.email.signIn.other',
+    },
+    'sign-up': {
+        title: 'account.email.signUp.title',
+        submit: 'account.email.signUp.submit',
+        prompt: 'account.email.signUp.prompt',
+        other: 'common.actions.signIn',
+    },
+};
+
+const SEPARATOR = ' · ';
+const PASSWORD_MASK = '••••••••';
 
 const RESEND_SECONDS = 60;
 
@@ -27,8 +43,7 @@ function useEmailAuthForm() {
 
     const submit = async (event: FormEvent) => {
         event.preventDefault();
-        const invalid = credentialsError(email, password);
-        if (invalid) return setError(invalid);
+        if (credentialsError(email, password)) return setError(i18n.t('account.email.missingCredentials'));
         setError(null);
         setPending(true);
         try {
@@ -74,6 +89,7 @@ function useCountdown() {
 }
 
 function VerifyEmailForm({ email, password, onBack }: { email: string; password: string; onBack: () => void }) {
+    const { t } = useTranslation();
     const codeId = useId();
     const [code, setCode] = useState('');
     const [error, setError] = useState<string | null>(null);
@@ -81,7 +97,7 @@ function VerifyEmailForm({ email, password, onBack }: { email: string; password:
     const countdown = useCountdown();
 
     const verify = async (value: string) => {
-        if (value.length !== 6) return setError('Enter the 6-digit code.');
+        if (value.length !== 6) return setError(i18n.t('account.email.verify.codeRequired'));
         setError(null);
         setPending(true);
         try {
@@ -120,9 +136,13 @@ function VerifyEmailForm({ email, password, onBack }: { email: string; password:
             noValidate
         >
             <p className={styles.lead}>
-                Enter the 6-digit code sent to <strong>{email.trim()}</strong>.
+                <Trans
+                    i18nKey="account.email.verify.lead"
+                    values={{ email: email.trim() }}
+                    components={{ strong: <strong /> }}
+                />
             </p>
-            <Field label="Code" htmlFor={codeId}>
+            <Field label={t('account.email.verify.code')} htmlFor={codeId}>
                 <Input
                     id={codeId}
                     className={styles.code}
@@ -141,7 +161,7 @@ function VerifyEmailForm({ email, password, onBack }: { email: string; password:
                 </p>
             )}
             <Button type="submit" variant="primary" size="lg" fullWidth loading={pending}>
-                Verify
+                {t('account.email.verify.submit')}
             </Button>
             <p className={styles.alt}>
                 <button
@@ -150,11 +170,13 @@ function VerifyEmailForm({ email, password, onBack }: { email: string; password:
                     onClick={() => void resend()}
                     disabled={countdown.left > 0}
                 >
-                    {countdown.left > 0 ? `Send a new code (${countdown.left}s)` : 'Send a new code'}
+                    {countdown.left > 0
+                        ? t('account.email.verify.resendIn', { count: countdown.left })
+                        : t('account.email.verify.resend')}
                 </button>
-                {' · '}
+                {SEPARATOR}
                 <button type="button" className={styles.link} onClick={onBack}>
-                    Back
+                    {t('common.actions.back')}
                 </button>
             </p>
         </form>
@@ -162,6 +184,7 @@ function VerifyEmailForm({ email, password, onBack }: { email: string; password:
 }
 
 export function EmailAuthModal() {
+    const { t } = useTranslation();
     const emailId = useId();
     const passwordId = useId();
     const form = useEmailAuthForm();
@@ -173,8 +196,8 @@ export function EmailAuthModal() {
                 open
                 onClose={closeEmailAuth}
                 size="sm"
-                title="Check your email"
-                description="A one-time step to confirm this address is yours."
+                title={t('account.email.verify.title')}
+                description={t('account.email.verify.description')}
             >
                 <VerifyEmailForm email={form.email} password={form.password} onBack={form.stopVerifying} />
             </Modal>
@@ -182,21 +205,21 @@ export function EmailAuthModal() {
     }
 
     return (
-        <Modal open onClose={closeEmailAuth} size="sm" title={copy.title}>
+        <Modal open onClose={closeEmailAuth} size="sm" title={t(copy.title)}>
             <form className={styles.form} onSubmit={(event) => void form.submit(event)} noValidate>
-                <Field label="Email" htmlFor={emailId}>
+                <Field label={t('account.email.email')} htmlFor={emailId}>
                     <Input
                         id={emailId}
                         type="email"
                         value={form.email}
                         onChange={(event) => form.setEmail(event.target.value)}
-                        placeholder="you@example.com"
+                        placeholder={t('account.email.emailPlaceholder')}
                         autoComplete="email"
                         data-autofocus
                     />
                 </Field>
                 <Field
-                    label="Password"
+                    label={t('account.email.password')}
                     htmlFor={passwordId}
                     aside={form.mode === 'sign-in' && <ForgotPasswordLink email={form.email} onError={form.setError} />}
                 >
@@ -205,7 +228,7 @@ export function EmailAuthModal() {
                         type="password"
                         value={form.password}
                         onChange={(event) => form.setPassword(event.target.value)}
-                        placeholder="••••••••"
+                        placeholder={PASSWORD_MASK}
                         autoComplete={form.mode === 'sign-in' ? 'current-password' : 'new-password'}
                     />
                 </Field>
@@ -215,12 +238,12 @@ export function EmailAuthModal() {
                     </p>
                 )}
                 <Button type="submit" variant="primary" size="lg" fullWidth loading={form.pending}>
-                    {copy.submit}
+                    {t(copy.submit)}
                 </Button>
                 <p className={styles.alt}>
-                    {copy.prompt}{' '}
+                    {t(copy.prompt)}{' '}
                     <button type="button" className={styles.link} onClick={form.switchMode}>
-                        {copy.other}
+                        {t(copy.other)}
                     </button>
                 </p>
             </form>

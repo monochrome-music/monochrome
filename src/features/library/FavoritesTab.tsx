@@ -1,6 +1,8 @@
 import { Disc3, ListMusic, UserRound } from 'lucide-react';
 import { Fragment, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AlbumCard, ArtistCard, MixCard, NoMatches, PlaylistCard } from '@/features/shared';
+import type { MessageKey } from '@/i18n/keys';
 import { useLibrary } from '@/stores/library';
 import { CardGridSkeleton, EmptyState, MediaGrid } from '@/ui';
 import { matchQuery } from './matchQuery';
@@ -14,10 +16,10 @@ interface Entry {
     node: ReactNode;
 }
 
-const EMPTY: Record<Kind, { icon: ReactNode; title: string }> = {
-    albums: { icon: <Disc3 />, title: 'No liked albums yet' },
-    artists: { icon: <UserRound />, title: 'No liked artists yet' },
-    playlists: { icon: <ListMusic />, title: 'No liked playlists or mixes yet' },
+const EMPTY: Record<Kind, { icon: ReactNode; title: MessageKey }> = {
+    albums: { icon: <Disc3 />, title: 'library.favorites.emptyAlbums' },
+    artists: { icon: <UserRound />, title: 'library.favorites.emptyArtists' },
+    playlists: { icon: <ListMusic />, title: 'library.favorites.emptyPlaylists' },
 };
 
 function useEntries(kind: Kind): Entry[] {
@@ -53,11 +55,12 @@ function useEntries(kind: Kind): Entry[] {
 }
 
 export function FavoritesTab({ kind, loaded, query }: { kind: Kind; loaded: boolean; query: string }) {
+    const { t } = useTranslation();
     const entries = useEntries(kind);
     const visible = entries.filter((entry) => matchQuery(query, ...entry.text));
 
     if (!loaded) return <CardGridSkeleton round={kind === 'artists'} />;
-    if (!entries.length) return <EmptyState {...EMPTY[kind]} />;
+    if (!entries.length) return <EmptyState icon={EMPTY[kind].icon} title={t(EMPTY[kind].title)} />;
     if (!visible.length) return <NoMatches />;
     return (
         <MediaGrid>

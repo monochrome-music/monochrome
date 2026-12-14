@@ -1,0 +1,232 @@
+{
+    "nav": {
+        "home": "Start",
+        "library": "Biblioteka",
+        "recent": "Ostatnie",
+        "unreleased": "Niewydane",
+        "donate": "Wesprzyj",
+        "settings": "Ustawienia",
+        "about": "O aplikacji",
+        "getApp": "Pobierz aplikację",
+        "parties": "Wspólne słuchanie"
+    },
+    "sidebar": {
+        "label": "Główna nawigacja",
+        "home": "Strona główna Monochrome",
+        "expand": "Rozwiń pasek boczny",
+        "collapse": "Zwiń pasek boczny",
+        "closeMenu": "Zamknij menu",
+        "more": "Więcej",
+        "pinned": "Przypięte"
+    },
+    "header": {
+        "openMenu": "Otwórz menu",
+        "back": "Wstecz",
+        "forward": "Dalej",
+        "account": "Konto"
+    },
+    "search": {
+        "placeholder": "Szukaj utworów, wykonawców, albumów…",
+        "recent": "Ostatnie wyszukiwania",
+        "suggestions": "Sugestie",
+        "removeHistory": "Usuń „{{query}}” z historii",
+        "clearHistory": "Wyczyść całą historię"
+    },
+    "notFound": {
+        "title": "Nie znaleziono strony",
+        "description": "Ta strona nie istnieje lub została przeniesiona.",
+        "goHome": "Na stronę główną"
+    },
+    "routeError": {
+        "title": "Ta strona przestała działać",
+        "retry": "Spróbuj ponownie"
+    },
+    "update": {
+        "title": "Dostępna aktualizacja",
+        "desktopDescription": "Dostępna jest wersja Monochrome {{version}}.",
+        "webDescription": "Dostępna jest nowa wersja Monochrome.",
+        "action": "Aktualizuj teraz",
+        "failed": "Aktualizacja nie powiodła się"
+    },
+    "ui": {
+        "explicit": {
+            "label": "Treści dla dorosłych",
+            "badge": "E"
+        },
+        "playing": {
+            "paused": "Wstrzymano",
+            "nowPlaying": "Teraz odtwarzane"
+        },
+        "media": {
+            "play": "Odtwórz: {{title}}",
+            "pause": "Wstrzymaj: {{title}}"
+        },
+        "track": {
+            "select": "Zaznacz: {{title}}",
+            "moreOptions": "Więcej opcji"
+        },
+        "shelf": {
+            "scrollBackward": "Przewiń w lewo",
+            "scrollForward": "Przewiń w prawo"
+        },
+        "skeleton": {
+            "page": "Wczytywanie",
+            "tracks": "Wczytywanie utworów"
+        },
+        "spinner": {
+            "loading": "Wczytywanie"
+        },
+        "search": {
+            "clear": "Wyczyść wyszukiwanie"
+        },
+        "filter": {
+            "placeholder": "{{label}}…"
+        },
+        "toaster": {
+            "label": "Powiadomienia",
+            "close": "Zamknij powiadomienie"
+        }
+    },
+    "palette": {
+        "label": "Paleta poleceń",
+        "placeholder": "Szukaj poleceń, muzyki, ustawień…",
+        "searchSettings": "Szukaj w ustawieniach…",
+        "empty": "Nie znaleziono poleceń",
+        "settingsGroup": "Ustawienia • {{tab}}",
+        "footer": {
+            "navigate": "nawiguj",
+            "select": "wybierz",
+            "close": "zamknij"
+        },
+        "groups": {
+            "navigation": "Nawigacja",
+            "playback": "Odtwarzanie",
+            "nowPlaying": "Teraz odtwarzane",
+            "view": "Widok",
+            "queue": "Kolejka",
+            "audio": "Dźwięk",
+            "account": "Konto",
+            "library": "Biblioteka",
+            "theme": "Motyw",
+            "system": "System"
+        },
+        "nav": {
+            "goTo": "Przejdź do: {{page}}",
+            "home": "Start",
+            "library": "Biblioteka",
+            "libraryKeywords": "biblioteka ulubione playlisty polubione kolekcja",
+            "recent": "Ostatnio odtwarzane",
+            "recentKeywords": "historia ostatnie",
+            "unreleased": "Niewydane",
+            "parties": "Wspólne słuchanie",
+            "partiesKeywords": "impreza sesja razem wspólnie znajomi",
+            "settings": "Ustawienia",
+            "settingsKeywords": "preferencje opcje konfiguracja",
+            "about": "O aplikacji",
+            "donate": "Wesprzyj",
+            "donateKeywords": "wsparcie darowizna wpłata dotacja",
+            "download": "Pobierz aplikację",
+            "downloadKeywords": "instalacja zainstaluj komputer telefon desktop mobile android ios",
+            "account": "Konto",
+            "accountKeywords": "profil użytkownik"
+        },
+        "quality": {
+            "lossless": "Bezstratna (FLAC)",
+            "high": "Wysoka (AAC 320)",
+            "low": "Niska (AAC 96)"
+        },
+        "commands": {
+            "nextTrack": "Następny utwór",
+            "previousTrack": "Poprzedni utwór",
+            "likeTrack": "Polub bieżący utwór",
+            "startRadio": "Włącz nieskończone radio",
+            "stopRadio": "Wyłącz nieskończone radio",
+            "openNowPlaying": "Otwórz „Teraz odtwarzane”",
+            "shuffle": "Przełącz odtwarzanie losowe",
+            "repeat": "Zmień tryb powtarzania",
+            "mute": "Wycisz",
+            "unmute": "Wyłącz wyciszenie",
+            "volumeUp": "Zwiększ głośność",
+            "volumeDown": "Zmniejsz głośność",
+            "showQueue": "Pokaż kolejkę",
+            "clearQueue": "Wyczyść kolejkę",
+            "showLyrics": "Pokaż tekst",
+            "visualizerOn": "Włącz wizualizację",
+            "visualizerOff": "Wyłącz wizualizację",
+            "visualizerPreset": "Wizualizacja: {{preset}}",
+            "quality": "Jakość streamingu: {{quality}}",
+            "sleepTimer_one": "Wyłącznik czasowy: {{count}} minuta",
+            "sleepTimer_few": "Wyłącznik czasowy: {{count}} minuty",
+            "sleepTimer_many": "Wyłącznik czasowy: {{count}} minut",
+            "sleepTimer_other": "Wyłącznik czasowy: {{count}} minuty",
+            "sleepTimerOff": "Wyłącz wyłącznik czasowy",
+            "signInDiscord": "Zaloguj się przez Discord",
+            "createPlaylist": "Utwórz playlistę",
+            "downloadTrack": "Pobierz bieżący utwór",
+            "likeQueue": "Polub wszystko w kolejce",
+            "downloadQueue": "Pobierz kolejkę",
+            "viewProfile": "Wyświetl profil",
+            "editProfile": "Edytuj profil",
+            "createFolder": "Utwórz folder",
+            "theme": "Motyw: {{theme}}",
+            "clearCache": "Wyczyść pamięć podręczną",
+            "shortcuts": "Pokaż skróty klawiszowe",
+            "exportData": "Eksportuj dane",
+            "searchSettings": "Szukaj w ustawieniach…"
+        },
+        "keywords": {
+            "likeTrack": "polub ulubione serce serduszko polubione",
+            "radio": "radio autoodtwarzanie podobne",
+            "nowPlaying": "pełny ekran okładka teraz odtwarzane",
+            "volumeUp": "głośniej podgłośnij",
+            "volumeDown": "ciszej przycisz",
+            "visualizerPreset": "wizualizacja wizualizer styl preset",
+            "quality": "jakość bitrate flac dźwięk",
+            "sleepTimer": "wyłącznik czasowy sen zatrzymaj timer",
+            "createPlaylist": "nowa playlista utwórz",
+            "downloadTrack": "pobierz zapisz bieżący utwór",
+            "likeQueue": "polub wszystko ulubione serce",
+            "downloadQueue": "pobierz zapisz wszystko kolejka",
+            "viewProfile": "profil konto użytkownik ja",
+            "editProfile": "edytuj profil nazwa użytkownika awatar wyświetlana nazwa",
+            "createFolder": "utwórz nowy folder dodaj porządkuj katalog",
+            "theme": "motyw wygląd {{theme}}",
+            "clearCache": "pamięć podręczna cache wyczyść resetuj",
+            "shortcuts": "skróty klawiszowe klawisze klawiatura",
+            "exportData": "eksport kopia zapasowa dane zapisz",
+            "searchSettings": "ustawienia znajdź szukaj preferencje opcje konfiguruj"
+        },
+        "toasts": {
+            "queueEmpty": "Kolejka jest pusta",
+            "profileFailed": "Nie udało się wczytać profilu",
+            "themeSet": "Ustawiono motyw: {{theme}}",
+            "cacheCleared": "Wyczyszczono pamięć podręczną"
+        }
+    },
+    "about": {
+        "title": "O Monochrome",
+        "description": "Monochrome to lekki klient do streamingu muzyki, dbający o prywatność i stworzony z myślą o odtwarzaniu dźwięku wysokiej jakości. Zbudowany w oparciu o nowoczesne technologie webowe, zapewnia przejrzyste słuchanie bez rozpraszaczy.",
+        "support": {
+            "title": "Wesprzyj Monochrome",
+            "description": "Jeśli Monochrome jest dla Ciebie przydatny i masz taką możliwość, rozważ przekazanie darowizny.<br/>Pomaga to opłacić serwer i domenę, a przy okazji wspierasz nas :)",
+            "donate": "Wesprzyj Monochrome",
+            "star": "Daj gwiazdkę na GitHubie"
+        },
+        "credit": "stworzone z <heart/> przez <link>{{name}}</link>.",
+        "love": "miłością",
+        "commissions": "Przyjmujemy też płatne zlecenia programistyczne (nie pracujemy za darmo)! Skontaktuj się z którymkolwiek z nas, aby poznać szczegóły.",
+        "contributors": {
+            "title": "Lista współtwórców:",
+            "failed": "Nie udało się pobrać listy współtwórców",
+            "loading": "Wczytywanie współtwórców",
+            "count_one": "Wkład: {{value}}",
+            "count_few": "Wkład: {{value}}",
+            "count_many": "Wkład: {{value}}",
+            "count_other": "Wkład: {{value}}"
+        },
+        "version": "Wersja {{version}}",
+        "commit": "Commit",
+        "disclaimer": "To niezależny klient, który nie jest powiązany z żadnym serwisem streamingowym ani przez żaden z nich wspierany.",
+        "legal": "Ta aplikacja nie hostuje, nie przechowuje ani nie rozpowszechnia żadnych plików multimedialnych.<br/>Wszystkie treści wyświetlane lub dostępne w tej aplikacji pochodzą z usług i API stron trzecich, publicznie dostępnych w internecie.<br/>Nie kontrolujemy, nie obsługujemy ani nie utrzymujemy żadnych zewnętrznych źródeł treści i nie ponosimy odpowiedzialności za dokładność, dostępność ani legalność treści dostarczanych przez strony trzecie.<br/>Użytkownicy ponoszą wyłączną odpowiedzialność za sposób korzystania z tej aplikacji oraz za zapewnienie, że korzystanie z niej jest zgodne z prawem i przepisami obowiązującymi w ich jurysdykcji."
+    }
+}
