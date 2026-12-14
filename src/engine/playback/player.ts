@@ -1,5 +1,5 @@
 import { isIos } from '@/engine/audio/platform';
-import { getSetting, setSetting } from '@/engine/storage/settings';
+import { getSetting, setSetting, subscribeSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
 import type { Quality, Track } from '@/engine/types';
 import { PlayerCore } from './core';
@@ -55,6 +55,8 @@ export class Player {
         });
         if (!isIos) registerMediaSessionHandlers(this);
         core.applyVolume();
+        subscribeSetting(SETTINGS.playbackSpeed, () => core.applyEffects());
+        subscribeSetting(SETTINGS.preservePitch, () => core.applyEffects());
     }
 
     setPlayGate(gate: () => boolean): void {
