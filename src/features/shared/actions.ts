@@ -1,3 +1,4 @@
+import { getAlbum } from '@/engine/api/catalog';
 import { queuePlan } from '@/engine/downloads';
 import { SCROBBLERS } from '@/engine/scrobble/services';
 import { loveOnLike } from '@/engine/scrobble/session';
@@ -9,6 +10,7 @@ import { useLibrary } from '@/stores/library';
 import { usePlayer } from '@/stores/player';
 import { useQueue } from '@/stores/queue';
 import { useScrobble } from '@/stores/scrobble';
+import { getSettingValue } from '@/stores/settings';
 import { toast } from '@/ui';
 import { playTracksFrom } from './playSource';
 
@@ -61,9 +63,20 @@ export const openInNewTab = (path: string): void => {
 
 const reportScrobble = useScrobble.getState().reportError;
 
+const likeAlbumTracks = async (albumId: string): Promise<void> => {
+    const { tracks } = await getAlbum(albumId);
+    const liked = useLibrary.getState().favoriteIds.track;
+    const fresh = tracks.filter((track) => !track.unavailable && !liked.has(track.id));
+    await Promise.all(fresh.map((track) => setFavorite('track', track, true)));
+    if (fresh.length) toast.success(`Liked ${count(fresh)}`);
+};
+
 export const toggleLike = async <K extends FavoriteKind>(kind: K, item: FavoriteItems[K]): Promise<boolean> => {
     const liked = await useLibrary.getState().toggleFavorite(kind, item);
     if (liked && kind === 'track') loveOnLike(item as Track, SCROBBLERS, reportScrobble);
+    if (liked && kind === 'album' && getSettingValue('likeAlbumTracks')) {
+        void likeAlbumTracks(String(item.id)).catch(() => toast.error("Couldn't like the album's songs"));
+    }
     return liked;
 };
 

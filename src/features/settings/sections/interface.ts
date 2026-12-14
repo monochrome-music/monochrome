@@ -81,6 +81,12 @@ export const interfaceTab: SettingsTab = {
                     label: 'Album Release Year',
                     description: 'Show the original album year instead of the track date',
                 },
+                {
+                    kind: 'toggle',
+                    setting: 'likeAlbumTracks',
+                    label: 'Like Album Tracks',
+                    description: 'Add every song to Liked Songs when you like an album',
+                },
             ],
         },
         {

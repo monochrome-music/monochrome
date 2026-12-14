@@ -312,6 +312,7 @@ export const SETTINGS = {
     sonosphere: flag('sonosphere-enabled', false),
     sonosphereLoveOnLike: flag('sonosphere-love-on-like', false),
 
+    likeAlbumTracks: flag('like-album-tracks', false),
     pwaAutoUpdate: flag('pwa-auto-update-enabled', true),
     eqActiveMode: defineSetting({
         key: 'eq-active-mode',
