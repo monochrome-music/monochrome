@@ -2229,7 +2229,7 @@ export async function handleTrackAction(
     }
 }
 
-export async function toggleOffline(tracks, label, player, api, collection = null) {
+export async function toggleOffline(tracks, label, _player, api, collection = null) {
     const eligible = tracks.filter(canSaveOffline);
     const name = label || 'Track';
     if (collection && isCollectionOffline(collection)) {
@@ -2254,7 +2254,7 @@ export async function toggleOffline(tracks, label, player, api, collection = nul
                 : `Downloading ${missing} tracks for offline`
         );
     }
-    const r = await saveOffline(eligible, { api, quality: player?.quality || 'LOSSLESS', collection });
+    const r = await saveOffline(eligible, { api, quality: downloadQualitySettings.getQuality(), collection });
     if (r.failed) {
         showNotification(`${r.failed} of ${r.failed + r.saved} offline downloads failed`, { type: 'error' });
     } else if (r.saved || collection) {
