@@ -26,6 +26,22 @@ class SidePanelManager {
 
     initResizer() {
         this.resizerElement.addEventListener('mousedown', this.startResize.bind(this));
+        this.resizerElement.addEventListener('keydown', (event) => {
+            const current = this.panel.offsetWidth;
+            const next = {
+                ArrowLeft: current + 24,
+                ArrowRight: current - 24,
+                Home: 300,
+                End: Math.floor(window.innerWidth * 0.9),
+            }[event.key];
+            if (next === undefined) return;
+            event.preventDefault();
+            this.setWidth(next);
+            this.saveWidth();
+        });
+        window.addEventListener('resize', () => {
+            if (this.isOpen()) this.updateWidthState();
+        });
 
         // Restore saved width if available
         try {
@@ -53,15 +69,18 @@ class SidePanelManager {
 
     resize(e) {
         if (!this.isResizing) return;
-        // The panel is on the right side. Screen width - mouse X = desired width.
-        const minWidth = 300;
-        const maxWidth = window.innerWidth * 0.9;
-        let newWidth = window.innerWidth - e.clientX;
+        this.setWidth(window.innerWidth - e.clientX);
+    }
 
-        if (newWidth < minWidth) newWidth = minWidth;
-        if (newWidth > maxWidth) newWidth = maxWidth;
+    updateWidthState() {
+        this.resizerElement.setAttribute('aria-valuemax', Math.floor(window.innerWidth * 0.9));
+        this.resizerElement.setAttribute('aria-valuenow', this.panel.offsetWidth);
+    }
 
-        this.panel.style.setProperty('--side-panel-width', `${newWidth}px`);
+    setWidth(width) {
+        const next = Math.min(window.innerWidth * 0.9, Math.max(300, width));
+        this.panel.style.setProperty('--side-panel-width', `${Math.floor(next)}px`);
+        this.updateWidthState();
     }
 
     stopResize() {
@@ -72,7 +91,10 @@ class SidePanelManager {
         document.removeEventListener('mousemove', this.resizeBind);
         document.removeEventListener('mouseup', this.stopResizeBind);
 
-        // Save the width
+        this.saveWidth();
+    }
+
+    saveWidth() {
         try {
             const currentWidth = this.panel.style.getPropertyValue('--side-panel-width').replace('px', '');
             if (currentWidth && Number.isFinite(parseInt(currentWidth, 10))) {
@@ -90,6 +112,7 @@ class SidePanelManager {
             return;
         }
 
+        if (!this.isOpen()) this.opener = document.activeElement;
         this.currentView = view;
         this.panel.dataset.view = view;
         this.titleElement.textContent = title;
@@ -103,11 +126,19 @@ class SidePanelManager {
         if (renderContentCallback) renderContentCallback(this.contentElement);
 
         this.panel.classList.add('active');
+        this.panel.inert = false;
+        this.updateWidthState();
+        this.titleElement.focus({ preventScroll: true });
         this.emitChange();
     }
 
     close() {
+        if (!this.isOpen()) return;
+        const shouldRestore = this.panel.contains(document.activeElement);
         this.panel.classList.remove('active');
+        this.panel.inert = true;
+        if (shouldRestore && this.opener?.isConnected) this.opener.focus({ preventScroll: true });
+        this.opener = null;
         this.currentView = null;
         this.emitChange();
         // Optionally clear content after transition

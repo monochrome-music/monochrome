@@ -551,20 +551,18 @@ export const getTrackArtists = (track = {}, { fallback = 'Unknown Artist' } = {}
 };
 
 export const getTrackArtistsHTML = (track = {}, { fallback = 'Unknown Artist' } = {}) => {
-    if (track?.artists?.length) {
-        return track.artists
+    const artists = track?.artists?.length ? track.artists : track?.artist ? [track.artist] : [];
+    if (artists.length) {
+        return artists
             .map((artist) => {
-                const escapedName = escapeHtml(artist.name || 'Unknown Artist');
-                const escapedId = escapeHtml(artist.id || '');
-                // Check if this is a tracker/unreleased track
-                const isTracker = track.isTracker || (track.id && String(track.id).startsWith('tracker-'));
-                if (isTracker && track.trackerInfo?.sheetId) {
-                    const escapedSheetId = escapeHtml(track.trackerInfo.sheetId);
-                    // For tracker tracks, link to the tracker artist page
-                    return `<span class="artist-link tracker-artist-link" data-tracker-sheet-id="${escapedSheetId}">${escapedName}</span>`;
+                if (typeof artist === 'string') return escapeHtml(artist);
+                const name = escapeHtml(artist?.name || 'Unknown Artist');
+                const sheetId = track.trackerInfo?.sheetId;
+                if (sheetId && (track.isTracker || String(track.id).startsWith('tracker-'))) {
+                    return `<a class="artist-link" href="/unreleased/${encodeURIComponent(sheetId)}">${name}</a>`;
                 }
-                // For normal tracks, use the artist ID
-                return `<span class="artist-link" data-artist-id="${escapedId}">${escapedName}</span>`;
+                if (artist?.id == null) return name;
+                return `<a class="artist-link" href="/artist/${encodeURIComponent(artist.id)}">${name}</a>`;
             })
             .join(', ');
     }
@@ -731,8 +729,9 @@ export function resolveImageUrl(reference, size = '320') {
  * @param {number} x - X coordinate (clientX)
  * @param {number} y - Y coordinate (clientY)
  * @param {DOMRect} [anchorRect] - Optional anchor element rectangle
+ * @param {() => void} [onDismiss] - Optional menu-specific cleanup
  */
-export function positionMenu(menu, x, y, anchorRect = null) {
+export function positionMenu(menu, x, y, anchorRect = null, onDismiss = null) {
     // Temporarily show to measure dimensions
     menu.style.visibility = 'hidden';
     menu.style.display = 'block';
@@ -782,6 +781,7 @@ export function positionMenu(menu, x, y, anchorRect = null) {
     menu.style.top = `${top}px`;
     menu.style.left = `${left}px`;
     menu.style.visibility = 'visible';
+    menu.onMenuDismiss = onDismiss;
     enableMenuKeyboard(menu);
 }
 
@@ -809,12 +809,15 @@ function enableMenuKeyboard(menu) {
         } else if (e.key === 'Enter' || e.key === ' ') {
             document.activeElement.click();
         } else if (e.key === 'Escape' || e.key === 'Tab') {
-            menu.style.display = 'none';
-            menu.menuOpener?.focus?.();
+            if (menu.onMenuDismiss) menu.onMenuDismiss();
+            else {
+                menu.style.display = 'none';
+                menu.menuOpener?.focus?.();
+            }
         } else {
             return;
         }
-        e.preventDefault();
+        if (e.key !== 'Tab') e.preventDefault();
         e.stopPropagation();
     });
 }

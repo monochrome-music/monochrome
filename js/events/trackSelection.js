@@ -40,6 +40,7 @@ const LONG_PRESS_DURATION = 500;
 
 export function handleTrackTouchStart(e) {
     if (!('ontouchstart' in window)) return;
+    if (e.target.closest('button, a, input')) return;
     const trackItem = e.target.closest('.track-item');
     if (!trackItem || trackItem.classList.contains('unavailable')) return;
 
@@ -107,6 +108,7 @@ function updateCheckbox(checkbox, checked) {
     if (checkbox) {
         checkbox.innerHTML = checked ? SVG_CHECKBOX_CHECKED(18) : SVG_CHECKBOX(18);
         checkbox.classList.toggle('checked', checked);
+        checkbox.setAttribute('aria-pressed', String(checked));
     }
 }
 

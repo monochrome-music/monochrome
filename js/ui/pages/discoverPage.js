@@ -1,5 +1,5 @@
 import { escapeHtml, trackDataStore } from '../../utils.js';
-import { SVG_PLAY, SVG_MENU } from '../../icons.js';
+import { SVG_HEART, SVG_MENU, SVG_MUSIC, SVG_PLAY, SVG_RESET } from '../../icons.js';
 
 // Shown until the live genre list arrives, or when it cannot be loaded
 export const FALLBACK_GENRES = [
@@ -35,7 +35,7 @@ export const discoverPage = {
             chips.innerHTML = [{ id: 0, name: 'All' }, ...genres]
                 .map(({ id, name }) => {
                     const isActive = Number(id) === activeGenre;
-                    return `<button type="button" class="filter-chip ${isActive ? 'active' : ''}" data-discover-genre="${id}" aria-pressed="${isActive}">${escapeHtml(name)}</button>`;
+                    return `<button type="button" class="filter-chip ${isActive ? 'active' : ''}" data-discover-genre="${id}" aria-pressed="${isActive}">${SVG_MUSIC(14, { 'aria-hidden': 'true' })}<span>${escapeHtml(name)}</span></button>`;
                 })
                 .join('');
             chips.querySelectorAll('[data-discover-genre]').forEach((chip) => {
@@ -87,7 +87,7 @@ export const discoverPage = {
                 <div class="empty-state">
                     <h2 class="empty-state-title">New Music Did Not Load</h2>
                     <p class="empty-state-text">Check Your Connection, Then Try Again.</p>
-                    <button type="button" class="btn-primary">Try Again</button>
+                    <button type="button" class="btn-primary">${SVG_RESET(16, { 'aria-hidden': 'true' })}<span>Try Again</span></button>
                 </div>
             `;
             feed.querySelector('button').addEventListener('click', () => void this.renderDiscoverPage(activeGenre));
@@ -112,8 +112,8 @@ export const discoverPage = {
                         <button type="button" class="btn-primary play-btn" data-action="play-card" data-type="album">
                             ${SVG_PLAY(18)}<span>Play</span>
                         </button>
-                        <button type="button" class="btn-icon like-btn" data-action="toggle-like" data-type="album"></button>
-                        <button type="button" class="btn-icon" data-action="card-menu" data-type="album" aria-label="More Options" data-tooltip="More Options">
+                        <button type="button" class="btn-icon like-btn" data-action="toggle-like" data-type="album" aria-label="Save to Library" data-tooltip="Save to Library">${SVG_HEART(20, { 'aria-hidden': 'true' })}</button>
+                        <button type="button" class="btn-icon" data-action="card-menu" data-type="album" aria-label="More Options" aria-haspopup="menu" aria-expanded="false" aria-controls="context-menu" data-tooltip="More Options">
                             ${SVG_MENU(20)}
                         </button>
                     </div>

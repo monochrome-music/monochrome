@@ -10,6 +10,7 @@ import { waveformGenerator } from '../waveform.js';
 import { audioContextManager } from '../audio-context.js';
 import { hapticLight, hapticMedium } from '../haptics.js';
 import { SVG_MUTE, SVG_VOLUME } from '../icons.js';
+import { bindSliderKeys, updateSliderValue } from '../ui/components/slider.ts';
 import { Player } from '../player.js';
 
 // Wires the player bar: transport, volume, seek, waveform, sleep timer, and scrobbling.
@@ -89,6 +90,10 @@ const updateVolumeUI = () => {
     volumeBtn.innerHTML = muted || volume === 0 ? SVG_MUTE(20) : SVG_VOLUME(20);
     const effectiveVolume = muted ? 0 : volume * 100;
     const roundedVolume = Math.round(effectiveVolume);
+    updateSliderValue(_volumeBar, effectiveVolume, 100, `${roundedVolume}%`);
+    const muteLabel = muted ? 'Unmute' : 'Mute';
+    volumeBtn.setAttribute('aria-label', muteLabel);
+    volumeBtn.dataset.tooltip = muteLabel;
     volumeFill.style.setProperty('--volume-level', `${effectiveVolume}%`);
     volumeFill.style.width = `${effectiveVolume}%`;
     volumeTooltips.forEach((tooltip) => {
@@ -254,11 +259,12 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
             if (player.isLoadingTrack) return;
 
             const { currentTime, duration } = element;
-            if (duration) {
+            if (duration > 0 && Number.isFinite(duration)) {
                 const progressFill = document.getElementById('progress-fill');
                 const currentTimeEl = document.getElementById('current-time');
                 progressFill.style.width = `${(currentTime / duration) * 100}%`;
                 currentTimeEl.textContent = formatTime(currentTime);
+                updateSliderValue(progressFill.parentElement, currentTime, duration, formatTime(currentTime));
 
                 const removeSilence = silenceRemovalSettings.isEnabled();
                 const crossfadeEnabled = crossfadeSettings.isEnabled();
@@ -337,6 +343,14 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
         element.addEventListener('loadedmetadata', () => {
             if (player.activeElement !== element) return;
             player.syncDurationUI(element);
+            if (Number.isFinite(element.duration) && element.duration > 0) {
+                updateSliderValue(
+                    document.getElementById('progress-bar'),
+                    element.currentTime,
+                    element.duration,
+                    formatTime(element.currentTime)
+                );
+            }
             player.updateMediaSessionPositionState();
         });
 
@@ -594,7 +608,6 @@ function initializeSmoothSliders(player) {
     const progressFill = document.getElementById('progress-fill');
     const currentTimeEl = document.getElementById('current-time');
     const volumeBar = document.getElementById('volume-bar');
-    const volumeFill = document.getElementById('volume-fill');
     const volumeBtn = document.getElementById('volume-btn');
 
     let isSeeking = false;
@@ -634,7 +647,7 @@ function initializeSmoothSliders(player) {
 
     const showVolume = (level) => {
         player.setVolume(level);
-        volumeFill.style.width = `${level * 100}%`;
+        updateVolumeUI();
         volumeBar.style.setProperty('--volume-level', `${level * 100}%`);
     };
 
@@ -715,6 +728,17 @@ function initializeSmoothSliders(player) {
     });
     volumeBar.addEventListener('wheel', scrollVolume, { passive: false });
     volumeBtn?.addEventListener('wheel', scrollVolume, { passive: false });
+    bindSliderKeys(volumeBar, 5, (value) => {
+        unmute();
+        showVolume(value / 100);
+    });
+    bindSliderKeys(progressBar, 5, (value) => {
+        const { duration } = player.activeElement;
+        if (!Number.isFinite(duration) || duration <= 0) return;
+        const time = Math.min(value, duration);
+        updateSliderValue(progressBar, time, duration, formatTime(time));
+        void player.seekTo(time);
+    });
 }
 
 const SLEEP_PRESETS = [

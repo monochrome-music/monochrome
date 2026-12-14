@@ -1,4 +1,4 @@
-import { SVG_CLOSE } from './icons.ts';
+import { SVG_CHECK, SVG_CLOSE, SVG_TRASH } from './icons.ts';
 import { escapeHtml } from './utils.js';
 
 const CLOSE_SELECTORS = [
@@ -63,11 +63,15 @@ function onOpened(el) {
 function onClosed(entry) {
     const i = stack.indexOf(entry);
     if (i === -1) return;
+    const wasTop = i === stack.length - 1;
     stack.splice(i, 1);
     if (!stack.length) document.documentElement.classList.remove('modal-open');
     const { restore } = entry;
-    if (restore?.isConnected && typeof restore.focus === 'function' && !stack.length) {
+    const remaining = topModal();
+    if (wasTop && restore?.isConnected && (!remaining || remaining.contains(restore))) {
         restore.focus({ preventScroll: true });
+    } else if (wasTop && remaining && isOpen(remaining)) {
+        contentOf(remaining).focus({ preventScroll: true });
     }
 }
 
@@ -105,6 +109,7 @@ export function closeAllModals() {
 }
 
 function onKeydown(e) {
+    if (e.defaultPrevented) return;
     const top = topModal();
     if (!top) return;
     if (e.key === 'Escape') {
@@ -116,7 +121,10 @@ function onKeydown(e) {
     }
     if (e.key === 'Tab') {
         const content = contentOf(top);
-        const items = [...content.querySelectorAll(FOCUSABLE)].filter(visible);
+        const items = [...content.querySelectorAll(FOCUSABLE)].filter(
+            (item) =>
+                item.tabIndex >= 0 && !item.closest('[inert]') && item.checkVisibility({ checkVisibilityCSS: true })
+        );
         if (!items.length) {
             e.preventDefault();
             content.focus();
@@ -127,7 +135,7 @@ function onKeydown(e) {
         if (!content.contains(document.activeElement)) {
             e.preventDefault();
             first.focus();
-        } else if (e.shiftKey && document.activeElement === first) {
+        } else if (e.shiftKey && (document.activeElement === first || document.activeElement === content)) {
             e.preventDefault();
             last.focus();
         } else if (!e.shiftKey && document.activeElement === last) {
@@ -154,7 +162,7 @@ export function initModals() {
         attributes: true,
         attributeFilter: ['class', 'style'],
     });
-    document.addEventListener('keydown', onKeydown, true);
+    document.addEventListener('keydown', onKeydown);
     sync();
 }
 
@@ -196,7 +204,9 @@ export function createModal({ title, content, description, size = 'md', actions 
         btn.type = 'button';
         btn.className =
             a.variant === 'primary' ? 'btn-primary' : a.variant === 'danger' ? 'btn-danger' : 'btn-secondary';
-        btn.textContent = a.label;
+        const icon = a.variant === 'danger' ? SVG_TRASH : a.variant === 'primary' ? SVG_CHECK : SVG_CLOSE;
+        btn.innerHTML = icon(16, { 'aria-hidden': 'true' });
+        btn.append(a.label);
         btn.addEventListener('click', async () => {
             const keepOpen = (await a.onClick?.({ close, modal, body })) === false;
             if (a.close !== false && !keepOpen) close();

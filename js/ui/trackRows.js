@@ -1,5 +1,5 @@
 import { contentBlockingSettings } from '../storage.js';
-import { SVG_VIDEO, SVG_CHECKBOX, SVG_MENU } from '../icons.js';
+import { SVG_VIDEO, SVG_CHECKBOX, SVG_MENU, SVG_PLAY } from '../icons.js';
 import {
     hasExplicitContent,
     createQualityBadgeHTML,
@@ -54,10 +54,17 @@ export const trackRows = {
             ? `<span class="video-item-icon" data-tooltip="Music Video">${SVG_VIDEO(14)}</span>`
             : '';
         const trackNumberHTML = `<div class="track-number">${showCover ? trackImageHTML : displayIndex}</div>`;
-        const checkboxHTML = `<div class="track-checkbox" data-action="toggle-select">${SVG_CHECKBOX(18)}</div>`;
         const explicitBadge = hasExplicitContent(track) ? this.createExplicitBadge() : '';
         const qualityBadge = createQualityBadgeHTML(track);
         const trackTitle = getTrackTitle(track);
+        const escapedTitle = escapeHtml(trackTitle);
+        const checkboxHTML = isUnavailable
+            ? ''
+            : `<button type="button" class="btn-icon track-checkbox" aria-label="Select ${escapedTitle}" aria-pressed="false" data-tooltip="Select Track">${SVG_CHECKBOX(18)}</button>`;
+        const playHTML =
+            isUnavailable || isBlocked
+                ? `<span class="track-title">${escapedTitle}</span>`
+                : `<button type="button" class="track-title track-play-btn" aria-label="Play ${escapedTitle}" data-tooltip="Play Track">${SVG_PLAY(14)}<span>${escapedTitle}</span></button>`;
         const isCurrentTrack = this.player?.currentTrack?.id === track.id;
 
         const yearDisplay = getTrackYearDisplay(track);
@@ -68,7 +75,7 @@ export const trackRows = {
         const actionsHTML =
             isUnavailable || track.isLocal
                 ? ''
-                : `<button class="btn-icon track-menu-btn" type="button" aria-label="More Options" data-tooltip="More Options">${SVG_MENU(20)}</button>`;
+                : `<button class="btn-icon track-menu-btn" type="button" aria-label="More Options" aria-haspopup="menu" aria-expanded="false" aria-controls="context-menu" data-tooltip="More Options">${SVG_MENU(20)}</button>`;
 
         const blockedTitle = isBlocked
             ? `data-tooltip="${contentBlockingSettings.isTrackBlocked(track.id) ? 'You Blocked This Track' : contentBlockingSettings.isArtistBlocked(track.artist?.id) ? 'You Blocked This Artist' : 'You Blocked This Album'}"`
@@ -104,7 +111,7 @@ export const trackRows = {
                     <div class="track-item-details">
                         <div class="title">
                             ${videoIcon}
-                            <span class="track-title">${escapeHtml(trackTitle)}</span>
+                            ${playHTML}
                             ${explicitBadge}
                             ${qualityBadge}
                         </div>

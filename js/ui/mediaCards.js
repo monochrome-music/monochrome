@@ -64,7 +64,7 @@ export const mediaCards = {
             ? `<button type="button" class="play-btn card-play-btn" data-action="play-card" data-type="${type}" data-id="${id}" aria-label="Play" data-tooltip="Play">${SVG_PLAY(20)}</button>`
             : '';
         const menuHTML = hasMenu
-            ? `<button type="button" class="btn-icon card-menu-btn" data-action="card-menu" data-type="${type}" data-id="${id}" aria-label="More Options" data-tooltip="More Options">${SVG_MENU(20)}</button>`
+            ? `<button type="button" class="btn-icon card-menu-btn" data-action="card-menu" data-type="${type}" data-id="${id}" aria-label="More Options" aria-haspopup="menu" aria-expanded="false" aria-controls="context-menu" data-tooltip="More Options">${SVG_MENU(20)}</button>`
             : '';
 
         return `

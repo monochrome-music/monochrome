@@ -164,6 +164,7 @@ Cloudflare Pages Functions under `functions/` intercept crawler `User-Agent` hea
 ## Testing
 
 - **Browser suite (`npm run test:headless`)**: runs every `js/**/*.test.{js,ts}` file in headless Chromium: storage, the library database, catalog requests and failover, lyrics, equalizer imports, and sanitisers.
+- **Keyboard navigation suite (`node --test tests/frontend-interactions.test.mjs`)** runs the app in Chromium with a disposable library and controlled upstream responses.
 - **Server security suite (`npm run test:security`)**: runs `tests/security-server.test.mjs` via `node --test` against `vite-plugin-auth-gate.js` and `vite-plugin-upload.js`.
 
 ## Build and Deployment
@@ -197,6 +198,7 @@ Licensed under the [Apache License 2.0](license).
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Module responsibilities, allowed dependencies, and cycle/chunk rules                     |
 | [DATABASE.md](DATABASE.md)         | IndexedDB `MonochromeDB` stores, PocketBase schema, sync invariants, and migrations      |
 | [DESIGN.md](DESIGN.md)             | Tokens, components, layout patterns, and text rules                                      |
+| [CHANGELOG.md](CHANGELOG.md)       | User-Facing Changes                                                                      |
 | [SECURITY.md](SECURITY.md)         | Threat model, security controls, verified findings, and credential rotation notes        |
 | [RESEARCH.md](RESEARCH.md)         | Evidence and rationale behind stack, UI primitive, and sanitiser choices                 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contributor setup, branch workflow, and commit formatting rules                          |

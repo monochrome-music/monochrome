@@ -94,23 +94,24 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
     // API settings
     document.getElementById('refresh-speed-test-btn')?.addEventListener('click', async () => {
         const btn = document.getElementById('refresh-speed-test-btn');
-        const originalText = btn.textContent;
-        btn.textContent = 'Testing…';
+        const label = btn.querySelector('span');
+        const originalText = label.textContent;
+        label.textContent = 'Testing…';
         btn.disabled = true;
 
         try {
             await api.settings.refreshInstances();
             ui.renderApiSettings();
-            btn.textContent = 'Refreshed';
+            label.textContent = 'Refreshed';
             setTimeout(() => {
-                btn.textContent = originalText;
+                label.textContent = originalText;
                 btn.disabled = false;
             }, 1500);
         } catch (error) {
             console.error('Failed to refresh speed tests:', error);
-            btn.textContent = 'Error';
+            label.textContent = 'Error';
             setTimeout(() => {
-                btn.textContent = originalText;
+                label.textContent = originalText;
                 btn.disabled = false;
             }, 1500);
         }
@@ -175,15 +176,16 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
 
     document.getElementById('clear-cache-btn')?.addEventListener('click', async () => {
         const btn = document.getElementById('clear-cache-btn');
-        const originalText = btn.textContent;
-        btn.textContent = 'Clearing…';
+        const label = btn.querySelector('span');
+        const originalText = label.textContent;
+        label.textContent = 'Clearing…';
         btn.disabled = true;
 
         try {
             await api.clearCache();
-            btn.textContent = 'Cleared';
+            label.textContent = 'Cleared';
             setTimeout(() => {
-                btn.textContent = originalText;
+                label.textContent = originalText;
                 btn.disabled = false;
                 if (window.location.hash.includes('settings')) {
                     ui.renderApiSettings();
@@ -191,9 +193,9 @@ export async function initializeInstancesAndDataSettings({ api, ui }) {
             }, 1500);
         } catch (error) {
             console.error('Failed to clear cache:', error);
-            btn.textContent = 'Error';
+            label.textContent = 'Error';
             setTimeout(() => {
-                btn.textContent = originalText;
+                label.textContent = originalText;
                 btn.disabled = false;
             }, 1500);
         }

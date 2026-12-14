@@ -1,7 +1,7 @@
 # Design
 
 Purpose: how the UI looks and behaves. Read when: changing any user-facing UI, text, theme token, layout rule, or accessible control.
-Last verified: 2026-12-13.
+Last verified: 2026-12-14.
 
 The interface is one flat, solid surface. Album art supplies the colour, hairline borders separate regions, and a single accent marks the main action and the current location.
 
@@ -39,7 +39,7 @@ The interface is one flat, solid surface. Album art supplies the colour, hairlin
 | Chips                                              | `.filter-chip`                                                                       | Filter the current view. Chips never navigate.                                                                    |
 | Page header                                        | `.detail-header`, plain `h1` on main pages                                           | The title matches its navigation label. At 768px and below, artwork and text are centred on detail pages.         |
 | Rows and cards                                     | [js/ui/trackRows.js](js/ui/trackRows.js), [js/ui/mediaCards.js](js/ui/mediaCards.js) | All secondary actions sit in the one menu, which the three-dot button and right-click both open.                  |
-| Selection bar                                      | `.selection-bar`                                                                     | Replaces per-row actions while tracks are selected. Ctrl+click and Shift+click select.                            |
+| Selection bar                                      | `.selection-bar`                                                                     | Replaces per-row actions while tracks are selected. A track's selection button appears on keyboard focus.         |
 | Notices                                            | [js/notifications.js](js/notifications.js)                                           | The only notification system. Errors can carry a report link under the text.                                      |
 | Empty, missing, and unavailable pages              | `.empty-state`, `#page-not-found`, `#page-unavailable`                               | State what happened and offer one way forward.                                                                    |
 | Select, dialog, tooltip, colour picker, disclosure | [js/ui/components/](js/ui/components/index.ts)                                       | Replace every native control. Do not add `alert()`, bare `<select>` popups, `<details>`, or `title` attributes.   |
@@ -52,12 +52,21 @@ The interface is one flat, solid surface. Album art supplies the colour, hairlin
 - **Space separates, then borders.** Space inside a group is at most half the space between groups. Cards are never nested.
 - **Escape closes one layer at a time**: dialog, then side panel, then full-screen player.
 - **Motion** lasts 150ms or 220ms, only to show a state change, and stops under `prefers-reduced-motion`.
-- **Icons** come from `lucide-static`, and brand icons from `simple-icons` or `images/`.
+- **Icons** come from `lucide-static`, and brand icons from `simple-icons` or `images/`. Use a semantic icon alongside the label for actions and categories. Give icon-only actions an accessible name and a tooltip.
+
+### Keyboard Navigation
+
+- The first Tab reaches Skip to Main Content. In-app navigation moves focus to the new page title.
+- Left and Right move between tabs. Home and End reach the first or last tab. Enter or Space opens the focused tab.
+- Track title buttons play their track. The selection button uses Space or Enter. Media menus use Up, Down, Home, and End. Escape closes a menu and returns focus to its opener.
+- Player sliders use arrow keys for small steps, Page Up and Page Down for larger steps, and Home and End for the limits. In the queue, Alt + Up or Down moves the focused track one position.
+- The Queue and Lyrics panels place focus on their heading when opened. Left and Right resize the desktop panel when its separator has focus.
+- Tooltips appear on keyboard focus and pointer hover. Escape dismisses the tooltip, and the pointer can move onto its content. Tooltips use the shared opacity transition and respect reduced motion.
 
 ### Text
 
 - All user-facing text is in Title Case: labels, descriptions, notices, placeholders, tooltips, and `aria-label`.
-- These words stay lowercase inside a phrase: a, an, the, and, but, or, nor, for, of, on, in, to, at, by, as, per, via, vs.
+- These words stay lowercase inside a phrase: a, an, the, and, but, or, nor, for, from, of, on, in, to, at, by, as, per, via, vs, with.
 - Names, lyrics, user content, code, URLs, and units keep their own form.
 - Use US spelling, curly quotes, and an ellipsis character. Use no exclamation marks.
 - Errors say what went wrong and what to do next.
@@ -71,4 +80,4 @@ The interface is one flat, solid surface. Album art supplies the colour, hairlin
 - `--primary` and `--accent-text` are separate: green passes contrast as a fill under dark text, but not as text on white.
 - Album-art colours, the visualizer, and the CD cover are off by default: they override the theme, so the listener opts in.
 - Patterns taken from shipping music and work apps are recorded in [RESEARCH.md](RESEARCH.md#interface-references-2026-12-13).
-- Screenshots in [docs/screenshots](docs/screenshots) show six screens at 375px, 768px, and 1440px in both themes. Recapture them after a visual change with `scripts/capture_screenshots.mjs`.
+- Screenshots in [docs/screenshots](docs/screenshots) show 15 main, system, and empty-state screens at 375px, 768px, and 1440px in both themes. Use `scripts/capture_screenshots.mjs` with `--routes` to recapture a screen after a visual change.

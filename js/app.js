@@ -256,7 +256,11 @@ function initializeKeyboardShortcuts(player, _audioPlayer) {
     };
 
     document.addEventListener('keydown', (e) => {
-        if (e.target.matches('input, textarea, [contenteditable="true"]')) return;
+        if (e.defaultPrevented || e.isComposing || e.target.closest('input, textarea, select, [contenteditable]'))
+            return;
+        if ([' ', 'Enter'].includes(e.key) && e.target.closest('button, a[href], [role="button"], [role="menuitem"]'))
+            return;
+        if (hasOpenModal()) return;
 
         const shortcuts = keyboardShortcuts.getShortcuts();
         const pressedKey = (e.key || '').toLowerCase();
@@ -333,6 +337,10 @@ async function uploadCoverImage(file) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+    document.querySelector('.skip-link')?.addEventListener('click', (event) => {
+        event.preventDefault();
+        document.getElementById('main-content')?.focus();
+    });
     const syncInitialRoutePage = () => {
         const segment = window.location.pathname.split('/').filter(Boolean)[0] || 'home';
         const targetId = document.getElementById(`page-${segment}`) ? segment : 'home';
@@ -563,7 +571,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const isMobileTrackTap =
             window.matchMedia('(max-width: 768px)').matches &&
             Boolean(e.target.closest('.track-info')) &&
-            !e.target.closest('button');
+            !e.target.closest('button, a[href]');
         if (!e.target.closest('.cover') && !isFullscreenBtn && !isMobileTrackTap) return;
 
         if (!Player.instance.currentTrack) {
@@ -1202,10 +1210,19 @@ document.addEventListener('DOMContentLoaded', async () => {
             closeAllModals();
         }
 
+        const previousPath = shownPath;
         delete document.documentElement.dataset.routeReady;
         await router();
         shownPath = window.location.pathname;
         document.documentElement.dataset.routeReady = 'true';
+        if (event && shownPath !== previousPath) {
+            const heading = document.querySelector('#main-content .page.active h1');
+            const destination = heading?.checkVisibility() ? heading : document.getElementById('main-content');
+            if (destination) {
+                destination.tabIndex = -1;
+                destination.focus({ preventScroll: true });
+            }
+        }
         if (window.location.pathname.replace(/\/+$/, '') === '/about') {
             void fetchcontributors();
         }
@@ -1219,8 +1236,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (
             link &&
+            !e.defaultPrevented &&
+            !e.metaKey &&
+            !e.ctrlKey &&
+            !e.shiftKey &&
+            !e.altKey &&
             link.origin === window.location.origin &&
             link.target !== '_blank' &&
+            !link.hash &&
             !link.hasAttribute('download')
         ) {
             e.preventDefault();

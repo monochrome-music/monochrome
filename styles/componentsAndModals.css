@@ -515,6 +515,9 @@ input[type='range']:disabled {
 .artist-tab,
 .import-tab,
 .autoeq-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     flex-shrink: 0;
     min-height: 44px;
     border-bottom: 2px solid transparent;
@@ -561,6 +564,9 @@ input[type='range']:disabled {
 }
 
 .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     flex-shrink: 0;
     min-height: var(--control-height);
     padding: var(--space-1) var(--space-4);
@@ -872,6 +878,11 @@ input[type='range']:disabled {
 .lyrics-menu-item:is(:hover, :focus-visible) {
     background-color: var(--surface-hover);
     outline: none;
+}
+
+.menu :is(li, .menu-item):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
 }
 
 .menu li.danger {
@@ -1365,7 +1376,6 @@ kbd {
 
 /* Tooltips */
 .mono-tooltip,
-#custom-tooltip,
 #stream-info-tooltip,
 .seek-tooltip,
 .volume-tooltip {
@@ -1379,13 +1389,12 @@ kbd {
 }
 
 .mono-tooltip,
-#custom-tooltip,
 #stream-info-tooltip {
     position: fixed;
     top: 0;
     left: 0;
     z-index: var(--z-tooltip);
-    max-width: 280px;
+    max-width: min(280px, calc(100vw - 2 * var(--space-2)));
     padding: var(--space-2) var(--space-3);
     box-shadow: var(--shadow-overlay);
     opacity: 0;
@@ -1393,15 +1402,16 @@ kbd {
 }
 
 .mono-tooltip[data-open],
-#custom-tooltip.visible,
 #stream-info-tooltip.visible {
     opacity: 1;
 }
 
-#custom-tooltip {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+.mono-tooltip {
+    overflow-wrap: anywhere;
+}
+
+.mono-tooltip[data-open] {
+    pointer-events: auto;
 }
 
 #stream-info-tooltip {

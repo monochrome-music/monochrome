@@ -18,15 +18,16 @@ import { showNotification } from '../notifications.js';
 import { downloadTrackWithMetadata } from '../downloads.js';
 import { saveTracksToFavorites } from '../favorites.js';
 import { openPlaylistPicker } from '../playlistDialogs.js';
-import { navigate } from '../router.js';
+import { navigate } from '../navigation.js';
 import { db } from '../db.js';
-import { SVG_LEFT_ARROW } from '../icons.js';
+import { SVG_LEFT_ARROW, SVG_USER } from '../icons.js';
 import { partyManager } from '../listening-party.js';
 
 // Clicks, context menus, and shortcuts on track lists.
 
 /** Shows the menu entries that apply to the item, with labels that match its current state. */
 async function updateContextMenu(contextMenu, item) {
+    const request = contextMenu._request;
     const type = contextMenu._contextType || 'track';
     const id = type === 'playlist' ? item.uuid : item.id;
     const isTrack = type === 'track' || type === 'video';
@@ -71,6 +72,7 @@ async function updateContextMenu(contextMenu, item) {
         'block-artist':
             artistId && contentBlockingSettings.isArtistBlocked(artistId) ? 'Unblock Artist' : 'Block Artist',
     };
+    if (contextMenu._request !== request) return;
 
     let pendingSeparator = null;
     let hasVisibleEntry = false;
@@ -83,7 +85,7 @@ async function updateContextMenu(contextMenu, item) {
         const { action, typeFilter } = entry.dataset;
         const isShown = (!typeFilter || typeFilter.split(',').includes(type)) && isVisible[action] !== false;
         entry.style.display = isShown ? '' : 'none';
-        if (labels[action]) entry.textContent = labels[action];
+        if (labels[action]) entry.querySelector('.menu-label').textContent = labels[action];
         if (action === 'go-to-artist') entry.dataset.hasMultipleArtists = String(artists.length > 1);
         if (!isShown) return;
         hasVisibleEntry = true;
@@ -98,26 +100,38 @@ async function updateContextMenu(contextMenu, item) {
  * @param {HTMLElement} contextMenu
  * @param {object} item
  * @param {string} type Item type, as used in the menu's type filters
- * @param {{ x: number, y: number, anchorRect?: DOMRect|null, href?: string|null, source?: Element|null }} placement
+ * @param {{ x: number, y: number, anchorRect?: DOMRect|null, href?: string|null, source?: Element|null, trigger?: HTMLElement|null }} placement
  *   `source` is the row or card the menu was opened from.
  */
 export async function openContextMenu(
     contextMenu,
     item,
     type,
-    { x, y, anchorRect = null, href = null, source = null }
+    { x, y, anchorRect = null, href = null, source = null, trigger = null }
 ) {
     closeContextMenu(contextMenu);
+    const request = Symbol();
+    contextMenu._request = request;
+    contextMenu._trigger = trigger;
+    contextMenu._restore = trigger || document.activeElement;
     contextMenu._contextTrack = item;
     contextMenu._contextType = type;
     contextMenu._contextHref = href;
     contextMenu._contextPlaylistId = source?.closest('[data-owned-playlist-id]')?.dataset.ownedPlaylistId || null;
     contextMenu._selectedTracks = getSelectedTracks();
     await updateContextMenu(contextMenu, item);
-    positionMenu(contextMenu, x, y, anchorRect);
+    if (contextMenu._request !== request || (trigger && !trigger.isConnected)) return;
+    positionMenu(contextMenu, x, y, anchorRect, () => closeContextMenu(contextMenu, true));
+    trigger?.setAttribute('aria-expanded', 'true');
 }
 
-function closeContextMenu(contextMenu) {
+function closeContextMenu(contextMenu, restoreFocus = false) {
+    const trigger = contextMenu._trigger;
+    trigger?.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && contextMenu._restore?.isConnected) contextMenu._restore.focus({ preventScroll: true });
+    contextMenu._trigger = null;
+    contextMenu._restore = null;
+    contextMenu._request = null;
     if (contextMenu._originalHTML) contextMenu.innerHTML = contextMenu._originalHTML;
     contextMenu._originalHTML = null;
     contextMenu._contextType = null;
@@ -129,6 +143,13 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
     mainContent.addEventListener('touchstart', handleTrackTouchStart, { passive: true });
     mainContent.addEventListener('touchmove', handleTrackTouchMove, { passive: true });
     mainContent.addEventListener('touchend', handleTrackTouchEnd, { passive: true });
+    mainContent.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowDown' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const button = event.target.closest('[aria-controls="context-menu"][aria-haspopup="menu"]');
+        if (!button) return;
+        event.preventDefault();
+        button.click();
+    });
 
     mainContent.addEventListener('click', async (e) => {
         const actionBtn = e.target.closest('.track-action-btn, .like-btn, .play-btn');
@@ -187,7 +208,7 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
                 };
             if (item.isLocal) return;
             if (contextMenu.style.display === 'block' && contextMenu._contextTrack === item) {
-                closeContextMenu(contextMenu);
+                closeContextMenu(contextMenu, true);
                 return;
             }
             const anchorRect = menuBtn.getBoundingClientRect();
@@ -197,6 +218,7 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
                 anchorRect,
                 href: container?.dataset.href,
                 source: container,
+                trigger: menuBtn,
             });
             return;
         }
@@ -222,12 +244,12 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
             trackItem &&
             !trackItem.classList.contains('blocked') &&
             !trackItem.dataset.queueIndex &&
-            !e.target.closest('.artist-link, a, button')
+            (!e.target.closest('a, button') || e.target.closest('.track-play-btn'))
         ) {
             const clickedTrackId = trackItem.dataset.trackId;
             const isSearch = window.location.pathname.startsWith('/search/');
 
-            if (isMultiSelectToggle(e)) {
+            if (isMultiSelectToggle(e) || (trackSelection.isSelecting && e.target.closest('.track-play-btn'))) {
                 e.preventDefault();
                 toggleTrackSelection(trackItem, true, isMultiSelectRange(e));
                 return;
@@ -298,20 +320,6 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
             }
         }
 
-        // Handle artist link clicks in track lists
-        const artistLink = e.target.closest('.artist-link');
-        if (artistLink) {
-            e.stopPropagation();
-            const artistId = artistLink.dataset.artistId;
-            const trackerSheetId = artistLink.dataset.trackerSheetId;
-            if (trackerSheetId) {
-                navigate(`/unreleased/${trackerSheetId}`);
-            } else if (artistId) {
-                navigate(`/artist/${artistId}`);
-            }
-            return;
-        }
-
         const card = e.target.closest('.card');
         if (card) {
             const href = card.dataset.href;
@@ -340,9 +348,11 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
         if (!TYPE_LABELS[type]) return;
 
         e.preventDefault();
+        const anchorRect = e.clientX === 0 && e.clientY === 0 ? e.target.getBoundingClientRect() : null;
         await openContextMenu(contextMenu, item, type, {
-            x: e.clientX,
-            y: e.clientY,
+            x: anchorRect?.left ?? e.clientX,
+            y: anchorRect?.bottom ?? e.clientY,
+            anchorRect,
             href: card?.dataset.href,
             source: trackItem,
         });
@@ -357,7 +367,7 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
     });
 
     document.addEventListener('click', async (e) => {
-        if (contextMenu.style.display === 'block') closeContextMenu(contextMenu);
+        if (contextMenu._request) closeContextMenu(contextMenu);
 
         if (
             trackSelection.isSelecting &&
@@ -369,8 +379,8 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
         }
     });
 
-    document.addEventListener('keydown', async (e) => {
-        if (e.key === 'Escape' && trackSelection.isSelecting) {
+    document.addEventListener('keydown', (e) => {
+        if (!e.defaultPrevented && e.key === 'Escape' && trackSelection.isSelecting) {
             clearSelection();
         }
     });
@@ -392,15 +402,16 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
                     contextMenu._originalHTML = contextMenu.innerHTML;
                 }
 
-                contextMenu.innerHTML = `<ul>
-                    <li data-action="back-to-main-menu" class="menu-back">${SVG_LEFT_ARROW(18)} Back</li>
+                contextMenu.innerHTML = `<ul role="presentation">
+                    <li role="menuitem" tabindex="-1" data-action="back-to-main-menu" class="menu-back">${SVG_LEFT_ARROW(18)} Back</li>
                     ${artists
                         .map(
                             (artist) =>
-                                `<li data-action="go-to-artist" data-artist-id="${escapeHtml(String(artist.id))}">${escapeHtml(artist.name || 'Unknown Artist')}</li>`
+                                `<li role="menuitem" tabindex="-1" data-action="go-to-artist" data-artist-id="${escapeHtml(String(artist.id))}">${SVG_USER(18)} ${escapeHtml(artist.name || 'Unknown Artist')}</li>`
                         )
                         .join('')}
                 </ul>`;
+                contextMenu.querySelector('[role="menuitem"]')?.focus();
                 return;
             }
         }
@@ -409,11 +420,13 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
             contextMenu.innerHTML = contextMenu._originalHTML;
             contextMenu._originalHTML = null;
             await updateContextMenu(contextMenu, track);
+            contextMenu.querySelector('[data-action="go-to-artist"]')?.focus();
             return;
         }
 
+        const selectedTracks = contextMenu._selectedTracks || [];
+        closeContextMenu(contextMenu, true);
         if (action && track) {
-            const selectedTracks = contextMenu._selectedTracks || [];
             const isMultiSelect = selectedTracks.length > 1;
 
             if (isMultiSelect) {
@@ -462,53 +475,9 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
                 await handleTrackAction(action, track, player, api, lyricsManager, type, ui, scrobbler, target.dataset);
             }
         }
-
-        closeContextMenu(contextMenu);
     });
 
     // Now playing bar interactions
-    document.querySelector('.now-playing-bar .title')?.addEventListener('click', () => {
-        const track = player.currentTrack;
-        if (track?.album?.id) {
-            navigate(`/album/${track.album.id}`);
-        }
-    });
-
-    document.querySelector('.now-playing-bar .album')?.addEventListener('click', () => {
-        const track = player.currentTrack;
-        if (track?.album?.id) {
-            navigate(`/album/${track.album.id}`);
-        }
-    });
-
-    document.querySelector('.now-playing-bar .artist')?.addEventListener('click', (e) => {
-        const link = e.target.closest('.artist-link');
-        if (link) {
-            e.stopPropagation();
-            const artistId = link.dataset.artistId;
-            const trackerSheetId = link.dataset.trackerSheetId;
-            if (trackerSheetId) {
-                // Navigate to tracker artist page
-                navigate(`/unreleased/${trackerSheetId}`);
-            } else if (artistId) {
-                navigate(`/artist/${artistId}`);
-            }
-            return;
-        }
-
-        // Fallback for non-link clicks (e.g. separators) or single artist legacy
-        const track = player.currentTrack;
-        if (track) {
-            // Check if this is a tracker track
-            const isTracker = track.isTracker || (track.id && String(track.id).startsWith('tracker-'));
-            if (isTracker && track.trackerInfo?.sheetId) {
-                navigate(`/unreleased/${track.trackerInfo.sheetId}`);
-            } else if (track.artist?.id) {
-                navigate(`/artist/${track.artist.id}`);
-            }
-        }
-    });
-
     const nowPlayingLikeBtn = document.getElementById('now-playing-like-btn');
     if (nowPlayingLikeBtn) {
         nowPlayingLikeBtn.addEventListener('click', async (e) => {

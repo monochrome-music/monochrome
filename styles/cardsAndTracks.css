@@ -437,6 +437,28 @@
     font-weight: 500;
 }
 
+.track-play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+    color: inherit;
+    text-align: start;
+}
+
+.track-play-btn svg {
+    flex-shrink: 0;
+}
+
+.track-play-btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-play-btn:focus-visible {
+    outline-offset: -2px;
+}
+
 .video-item-icon {
     display: inline-flex;
     color: var(--muted-foreground);
@@ -506,22 +528,26 @@
 
 /* Selecting several rows swaps the number for a checkbox in the same place */
 .track-checkbox {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    color: var(--muted-foreground);
-    cursor: pointer;
+    position: absolute;
+    inset-inline-start: var(--space-3);
+    opacity: 0;
+    pointer-events: none;
 }
 
 .track-checkbox.checked {
     color: var(--accent-text);
 }
 
+.track-checkbox:focus-visible,
 .multi-select-mode .track-checkbox {
-    display: flex;
+    position: static;
+    grid-area: 1 / 1;
+    opacity: 1;
+    pointer-events: auto;
 }
 
-.multi-select-mode .track-item .track-number {
+.multi-select-mode .track-item:has(.track-checkbox) .track-number,
+.track-item:has(.track-checkbox:focus-visible) .track-number {
     display: none;
 }
 

@@ -14,12 +14,12 @@ export function setupBandControls(eq) {
             control.innerHTML = `
                 <div class="autoeq-band-header">
                     <span class="autoeq-band-number">${i + 1}</span>
-                    <select class="autoeq-type-select">
+                    <select class="autoeq-type-select" aria-label="Band ${i + 1} Filter Type">
                         <option value="peaking"${currentType === 'peaking' ? ' selected' : ''}>PK</option>
                         <option value="lowshelf"${currentType === 'lowshelf' ? ' selected' : ''}>LSF</option>
                         <option value="highshelf"${currentType === 'highshelf' ? ' selected' : ''}>HSF</option>
                     </select>
-                    <select class="autoeq-channel-select">
+                    <select class="autoeq-channel-select" aria-label="Band ${i + 1} Channel">
                         <option value="stereo"${currentChannel === 'stereo' ? ' selected' : ''}>ST</option>
                         <option value="mid"${currentChannel === 'mid' ? ' selected' : ''}>M</option>
                         <option value="side"${currentChannel === 'side' ? ' selected' : ''}>S</option>
@@ -38,9 +38,9 @@ export function setupBandControls(eq) {
                     </div>
                 </div>
                 <div class="autoeq-band-sliders">
-                    <input type="range" class="autoeq-band-slider autoeq-freq-slider" min="20" max="20000" step="1" value="${Math.round(band.freq)}" />
-                    <input type="range" class="autoeq-band-slider autoeq-gain-slider" min="-30" max="30" step="0.1" value="${band.gain.toFixed(1)}" />
-                    <input type="range" class="autoeq-band-slider autoeq-q-slider" min="0.1" max="10" step="0.01" value="${band.q.toFixed(2)}" />
+                    <input type="range" class="autoeq-band-slider autoeq-freq-slider" aria-label="Band ${i + 1} Frequency" min="20" max="20000" step="1" value="${Math.round(band.freq)}" />
+                    <input type="range" class="autoeq-band-slider autoeq-gain-slider" aria-label="Band ${i + 1} Gain" min="-30" max="30" step="0.1" value="${band.gain.toFixed(1)}" />
+                    <input type="range" class="autoeq-band-slider autoeq-q-slider" aria-label="Band ${i + 1} Q" min="0.1" max="10" step="0.01" value="${band.q.toFixed(2)}" />
                 </div>
             `;
             eq.autoeqBandsList.appendChild(control);

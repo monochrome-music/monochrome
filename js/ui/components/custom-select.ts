@@ -133,12 +133,15 @@ export function enhanceCustomSelect(select: HTMLSelectElement): void {
         }
     }
 
-    const associatedLabel = select.id
-        ? document.querySelector<HTMLLabelElement>(`label[for="${CSS.escape(select.id)}"]`)
-        : null;
+    const labelIds = select.getAttribute('aria-labelledby');
+    const descriptionIds = select.getAttribute('aria-describedby');
+    if (labelIds) trigger.setAttribute('aria-labelledby', labelIds);
+    if (descriptionIds) trigger.setAttribute('aria-describedby', descriptionIds);
+
+    const associatedLabel = [...(select.labels ?? [])].find((label) => label.textContent?.trim());
     if (associatedLabel) {
         associatedLabel.id ||= `${baseId}-label`;
-        trigger.setAttribute('aria-labelledby', `${associatedLabel.id} ${trigger.id}`);
+        if (!labelIds && !accessibleName) trigger.setAttribute('aria-labelledby', associatedLabel.id);
         associatedLabel.addEventListener('click', (e) => {
             e.preventDefault();
             trigger.focus();
@@ -162,6 +165,8 @@ export function enhanceCustomSelect(select: HTMLSelectElement): void {
     if (accessibleName) {
         listbox.setAttribute('aria-label', accessibleName);
     }
+    const listLabel = trigger.getAttribute('aria-labelledby');
+    if (listLabel) listbox.setAttribute('aria-labelledby', listLabel);
 
     select.classList.add('mono-native-select-plumbing');
     select.tabIndex = -1;

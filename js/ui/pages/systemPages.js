@@ -103,7 +103,7 @@ export const systemPages = {
         const token = params.get('token');
 
         if (!token) {
-            errorEl.textContent = 'This Reset Link Is Invalid. Request a New One From the Account Page.';
+            errorEl.textContent = 'This Reset Link Is Invalid. Request a New One from the Account Page.';
             errorEl.style.display = 'block';
             form.style.display = 'none';
             return;

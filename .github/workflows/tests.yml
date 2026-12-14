@@ -51,3 +51,6 @@ jobs:
 
             - name: Run vitest
               run: bun run test:headless
+
+            - name: Run Frontend Keyboard Tests
+              run: node --test tests/frontend-interactions.test.mjs

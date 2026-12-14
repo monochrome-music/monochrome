@@ -162,8 +162,14 @@ export const fullscreenPlayer = {
         }
 
         this.updateFullscreenQualityBadgePlacement(track, overlay);
-        if (artist) artist.textContent = getTrackArtists(track);
-        if (album) album.textContent = track.album?.title;
+        if (artist) {
+            artist.textContent = getTrackArtists(track);
+            artist.disabled = !track.artist?.id;
+        }
+        if (album) {
+            album.textContent = track.album?.title || '';
+            album.disabled = !track.album?.id;
+        }
 
         if (nextTrackEl) {
             if (nextTrack) {
@@ -184,6 +190,7 @@ export const fullscreenPlayer = {
         }
         const overlay = document.getElementById('fullscreen-cover-overlay');
         const isAlreadyOpen = overlay && window.getComputedStyle(overlay).display !== 'none';
+        if (!isAlreadyOpen) this.fullscreenOpener = document.activeElement;
         const nextTrackEl = document.getElementById('fullscreen-next-track');
         const lyricsPane = document.getElementById('fullscreen-lyrics-pane');
         const lyricsContent = document.getElementById('fullscreen-lyrics-content');
@@ -258,6 +265,11 @@ export const fullscreenPlayer = {
 
         this.setupFullscreenControls();
         overlay.style.display = 'flex';
+        if (!isAlreadyOpen) {
+            document.querySelector('.app-container').inert = true;
+            document.querySelector('.skip-link').inert = true;
+            document.getElementById('close-fullscreen-cover-btn')?.focus({ preventScroll: true });
+        }
 
         if (fullscreenCoverNoRoundSettings.isEnabled()) {
             overlay.classList.add('fullscreen-cover-no-round');
@@ -427,6 +439,10 @@ export const fullscreenPlayer = {
 
         const playerBar = document.querySelector('.now-playing-bar');
         if (playerBar) playerBar.style.removeProperty('display');
+        document.querySelector('.app-container').inert = false;
+        document.querySelector('.skip-link').inert = false;
+        if (this.fullscreenOpener?.isConnected) this.fullscreenOpener.focus({ preventScroll: true });
+        this.fullscreenOpener = null;
         const mainContent = document.querySelector('.main-content');
         if (mainContent instanceof HTMLElement) {
             const previousOverflow = this.fullscreenMainContentOverflow;

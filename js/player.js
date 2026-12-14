@@ -485,11 +485,13 @@ export class Player {
         const albumEl = document.querySelector('.now-playing-bar .album');
         if (albumEl) {
             const albumTitle = track.album?.title || '';
-            if (albumTitle && albumTitle !== trackTitle) {
+            if (track.album?.id && albumTitle && albumTitle !== trackTitle) {
                 albumEl.textContent = albumTitle;
+                albumEl.href = `/album/${encodeURIComponent(track.album.id)}`;
                 albumEl.style.display = 'block';
             } else {
                 albumEl.textContent = '';
+                albumEl.removeAttribute('href');
                 albumEl.style.display = 'none';
             }
         }
@@ -793,6 +795,10 @@ export class Player {
         document.querySelectorAll('#current-time, #fs-current-time').forEach((el) => (el.textContent = '0:00'));
         document.querySelectorAll('#total-duration, #fs-total-duration').forEach((el) => (el.textContent = '0:00'));
         document.querySelectorAll('#progress-bar, #fs-progress-bar').forEach((el) => {
+            el.setAttribute('aria-disabled', 'true');
+            el.setAttribute('aria-valuenow', '0');
+            el.setAttribute('aria-valuemax', '1');
+            el.removeAttribute('aria-valuetext');
             el.style.webkitMaskImage = '';
             el.style.maskImage = '';
             el.style.removeProperty('--waveform-mask-image');
@@ -1092,6 +1098,8 @@ export class Player {
         const titleEl = document.querySelector('.now-playing-bar .title');
         if (!titleEl) return;
         titleEl.innerHTML = `<span class="title-text"><span class="title-scroll">${escapeHtml(getTrackTitle(track))}</span></span>`;
+        if (track.album?.id) titleEl.href = `/album/${encodeURIComponent(track.album.id)}`;
+        else titleEl.removeAttribute('href');
         const info = this.currentStreamInfo;
         const known = info && info.codec && this.currentTrack?.id === track.id && !track.isLocal;
         const badgeEl = document.querySelector('.now-playing-bar .np-quality');

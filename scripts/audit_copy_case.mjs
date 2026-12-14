@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
-const small = new Set('a an the and but or nor for of on in to at by as per via vs'.split(' '));
+const small = new Set('a an the and but or nor for from of on in to at by as per via vs with'.split(' '));
 const isBad = (text) => {
     const t = text.replace(/&[a-z#0-9]+;/gi, ' ').trim();
     if (!/^[A-Z“]/.test(t) || !/\s/.test(t) || /https?:|[{}<>=;]|^\w+Error/.test(t)) return false;

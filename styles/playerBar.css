@@ -45,7 +45,6 @@
     overflow: hidden;
     font-size: var(--text-sm);
     font-weight: 600;
-    cursor: pointer;
 }
 
 .title-text {
@@ -93,12 +92,12 @@
     white-space: nowrap;
 }
 
-.track-info .details :is(.title, .album):hover {
+.track-info .details :is(.title, .album)[href]:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-.track-info .details .album {
+.track-info .details :is(.title, .album)[href] {
     cursor: pointer;
 }
 
@@ -558,7 +557,7 @@ body:has(#fullscreen-cover-overlay[style*='flex']) .side-panel {
 @media (max-width: 768px) {
     .now-playing-bar {
         position: relative;
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: minmax(0, 1fr) auto auto;
         gap: var(--space-2);
         padding-inline: var(--space-3) var(--space-1);
     }
@@ -571,7 +570,7 @@ body:has(#fullscreen-cover-overlay[style*='flex']) .side-panel {
     .track-info .details .album,
     .np-quality,
     #now-playing-like-btn,
-    .player-actions,
+    .player-actions > :not(#now-playing-fullscreen-btn),
     .progress-container > span,
     .player-controls .buttons > :not(.play-pause-btn, #next-btn) {
         display: none !important;
@@ -579,6 +578,10 @@ body:has(#fullscreen-cover-overlay[style*='flex']) .side-panel {
 
     .player-controls {
         position: static;
+    }
+
+    .player-actions {
+        gap: 0;
     }
 
     .player-controls .buttons .btn-icon {

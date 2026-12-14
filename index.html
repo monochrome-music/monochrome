@@ -187,46 +187,128 @@
         <audio id="audio-player" crossorigin="anonymous" style="display: none"></audio>
         <video id="video-player" crossorigin="anonymous" style="display: none"></video>
 
-        <div id="context-menu" class="menu">
-            <ul>
+        <div id="context-menu" class="menu" role="menu" aria-label="Media Actions">
+            <ul role="presentation">
                 <li data-action="play-next" data-type-filter="track,video,album,playlist,mix,user-playlist">
-                    Play Next
+                    <use svg="!lucide/list-start.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Play Next</span
+                    >
                 </li>
                 <li data-action="add-to-queue" data-type-filter="track,video,album,playlist,mix,user-playlist">
-                    Add to Queue
+                    <use svg="!lucide/list-end.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Add to Queue</span
+                    >
                 </li>
                 <li data-action="shuffle-play-card" data-type-filter="album,playlist,mix,user-playlist">
-                    Shuffle Play
+                    <use svg="!lucide/shuffle.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Shuffle Play</span
+                    >
                 </li>
                 <li data-action="start-infinite-radio" data-type-filter="track,album,playlist,user-playlist">
-                    Start Infinite Radio
+                    <use svg="!lucide/radio.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Start Infinite Radio</span
+                    >
                 </li>
-                <li data-action="start-mix" data-type-filter="track,video">Start Mix</li>
+                <li data-action="start-mix" data-type-filter="track,video">
+                    <use svg="!lucide/audio-waveform.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Start Mix</span
+                    >
+                </li>
                 <li class="separator"></li>
                 <li data-action="toggle-like" data-type-filter="track,video,album,artist,playlist,mix">
-                    Save to Library
+                    <use svg="!lucide/heart.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Save to Library</span
+                    >
                 </li>
-                <li data-action="add-to-playlist" data-type-filter="track,video">Add to Playlist</li>
-                <li data-action="remove-from-playlist" data-type-filter="track,video">Remove From Playlist</li>
-                <li data-action="toggle-pin" data-type-filter="album,artist,playlist,user-playlist">Pin to Sidebar</li>
-                <li data-action="download" data-type-filter="track,video,album,playlist,mix,user-playlist">Download</li>
+                <li data-action="add-to-playlist" data-type-filter="track,video">
+                    <use svg="!lucide/list-plus.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Add to Playlist</span
+                    >
+                </li>
+                <li data-action="remove-from-playlist" data-type-filter="track,video">
+                    <use svg="!lucide/list-minus.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Remove From Playlist</span
+                    >
+                </li>
+                <li data-action="toggle-pin" data-type-filter="album,artist,playlist,user-playlist">
+                    <use svg="!lucide/pin.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Pin to Sidebar</span
+                    >
+                </li>
+                <li data-action="download" data-type-filter="track,video,album,playlist,mix,user-playlist">
+                    <use svg="!lucide/download.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Download</span
+                    >
+                </li>
                 <li class="separator"></li>
-                <li data-action="go-to-artist" data-type-filter="track,album,video">Go to Artist</li>
-                <li data-action="go-to-album" data-type-filter="track,video">Go to Album</li>
-                <li data-action="track-info" data-type-filter="track,video">Track Info</li>
-                <li data-action="copy-link">Copy Link</li>
-                <li data-action="open-in-new-tab">Open in New Tab</li>
-                <li data-action="open-original-url" data-type-filter="track,video">Open Original URL</li>
-                <li data-action="open-in-harmony" data-type-filter="album">Open in Harmony</li>
-                <li data-action="request-song" data-type-filter="track,video">Request Song</li>
+                <li data-action="go-to-artist" data-type-filter="track,album,video">
+                    <use svg="!lucide/user.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Go to Artist</span
+                    >
+                </li>
+                <li data-action="go-to-album" data-type-filter="track,video">
+                    <use svg="!lucide/disc-3.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Go to Album</span
+                    >
+                </li>
+                <li data-action="track-info" data-type-filter="track,video">
+                    <use svg="!lucide/info.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Track Info</span
+                    >
+                </li>
+                <li data-action="copy-link">
+                    <use svg="!lucide/link.svg" size="18" aria-hidden="true" /><span class="menu-label">Copy Link</span>
+                </li>
+                <li data-action="open-in-new-tab">
+                    <use svg="!lucide/external-link.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Open in New Tab</span
+                    >
+                </li>
+                <li data-action="open-original-url" data-type-filter="track,video">
+                    <use svg="!lucide/external-link.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Open Original URL</span
+                    >
+                </li>
+                <li data-action="open-in-harmony" data-type-filter="album">
+                    <use svg="!lucide/music.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Open in Harmony</span
+                    >
+                </li>
+                <li data-action="request-song" data-type-filter="track,video">
+                    <use svg="!lucide/message-circle.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Request Song</span
+                    >
+                </li>
                 <li class="separator"></li>
-                <li data-action="edit-user-playlist" data-type-filter="user-playlist">Edit Playlist</li>
-                <li data-action="export-user-playlist" data-type-filter="user-playlist">Export Playlist</li>
-                <li data-action="block-track" data-type-filter="track">Block Track</li>
-                <li data-action="block-album" data-type-filter="album,track">Block Album</li>
-                <li data-action="block-artist" data-type-filter="track,album,artist">Block Artist</li>
+                <li data-action="edit-user-playlist" data-type-filter="user-playlist">
+                    <use svg="!lucide/pencil.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Edit Playlist</span
+                    >
+                </li>
+                <li data-action="export-user-playlist" data-type-filter="user-playlist">
+                    <use svg="!lucide/file-up.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Export Playlist</span
+                    >
+                </li>
+                <li data-action="block-track" data-type-filter="track">
+                    <use svg="!lucide/ban.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Block Track</span
+                    >
+                </li>
+                <li data-action="block-album" data-type-filter="album,track">
+                    <use svg="!lucide/ban.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Block Album</span
+                    >
+                </li>
+                <li data-action="block-artist" data-type-filter="track,album,artist">
+                    <use svg="!lucide/user-x.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Block Artist</span
+                    >
+                </li>
                 <li data-action="delete-user-playlist" data-type-filter="user-playlist" class="danger">
-                    Delete Playlist
+                    <use svg="!lucide/trash-2.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Delete Playlist</span
+                    >
                 </li>
             </ul>
         </div>
@@ -267,16 +349,33 @@
             </ul>
         </div>
 
-        <div id="side-panel" class="side-panel">
-            <div id="side-panel-resizer" class="side-panel-resizer"></div>
+        <div id="side-panel" class="side-panel" role="region" aria-labelledby="side-panel-title" inert>
+            <div
+                id="side-panel-resizer"
+                class="side-panel-resizer"
+                role="separator"
+                tabindex="0"
+                aria-label="Panel Width"
+                aria-orientation="vertical"
+                aria-controls="side-panel-content"
+                aria-valuemin="300"
+                aria-valuemax="420"
+                aria-valuenow="420"
+            ></div>
             <div class="side-panel-header">
-                <h3 id="side-panel-title">Panel</h3>
+                <h3 id="side-panel-title" tabindex="-1">Panel</h3>
                 <div class="panel-controls" id="side-panel-controls"></div>
             </div>
             <div id="side-panel-content" class="panel-content"></div>
         </div>
 
-        <div id="fullscreen-cover-overlay" style="display: none">
+        <div
+            id="fullscreen-cover-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Full Screen Player"
+            style="display: none"
+        >
             <div id="visualizer-container">
                 <canvas id="visualizer-canvas"></canvas>
             </div>
@@ -350,8 +449,8 @@
                                 <div class="fullscreen-track-text">
                                     <h2 id="fullscreen-track-title"></h2>
                                     <div id="fullscreen-track-subtext">
-                                        <h3 id="fullscreen-track-album"></h3>
-                                        <h3 id="fullscreen-track-artist"></h3>
+                                        <h3><button type="button" id="fullscreen-track-album" disabled></button></h3>
+                                        <h3><button type="button" id="fullscreen-track-artist" disabled></button></h3>
                                     </div>
                                 </div>
                                 <div id="fullscreen-next-track" style="display: none">
@@ -368,7 +467,17 @@
                                 ></div>
                                 <div class="fullscreen-progress-container">
                                     <span id="fs-current-time">0:00</span>
-                                    <div id="fs-progress-bar" class="progress-bar">
+                                    <div
+                                        id="fs-progress-bar"
+                                        class="progress-bar"
+                                        role="slider"
+                                        tabindex="0"
+                                        aria-label="Playback Position"
+                                        aria-valuemin="0"
+                                        aria-valuemax="1"
+                                        aria-valuenow="0"
+                                        aria-disabled="true"
+                                    >
                                         <div id="fs-progress-fill" class="progress-fill"></div>
                                         <div id="fs-seek-tooltip" class="seek-tooltip"></div>
                                     </div>
@@ -447,7 +556,16 @@
                                     >
                                         <use svg="!lucide/volume-1.svg" size="24" />
                                     </button>
-                                    <div id="fs-volume-bar" class="fs-volume-bar">
+                                    <div
+                                        id="fs-volume-bar"
+                                        class="fs-volume-bar"
+                                        role="slider"
+                                        tabindex="0"
+                                        aria-label="Volume"
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                        aria-valuenow="0"
+                                    >
                                         <div id="fs-volume-fill" class="fs-volume-fill"></div>
                                         <span id="fs-volume-tooltip" class="volume-tooltip"></span>
                                     </div>
@@ -542,20 +660,75 @@
                         </button>
                         <div id="import-section-body" class="form-stack import-section-body" hidden>
                             <div class="search-tabs" role="tablist" aria-label="File Format">
-                                <button type="button" class="import-tab active" role="tab" data-import-type="csv">
-                                    CSV
+                                <button
+                                    type="button"
+                                    class="import-tab active"
+                                    role="tab"
+                                    data-import-type="csv"
+                                    id="csv-import-panel-trigger"
+                                    aria-controls="csv-import-panel"
+                                    aria-selected="true"
+                                    tabindex="0"
+                                >
+                                    <use svg="!lucide/table-2.svg" size="16" aria-hidden="true" /><span>CSV</span>
                                 </button>
-                                <button type="button" class="import-tab" role="tab" data-import-type="jspf">
-                                    JSPF
+                                <button
+                                    type="button"
+                                    class="import-tab"
+                                    role="tab"
+                                    data-import-type="jspf"
+                                    id="jspf-import-panel-trigger"
+                                    aria-controls="jspf-import-panel"
+                                    aria-selected="false"
+                                    tabindex="-1"
+                                >
+                                    <use svg="!lucide/braces.svg" size="16" aria-hidden="true" /><span>JSPF</span>
                                 </button>
-                                <button type="button" class="import-tab" role="tab" data-import-type="xspf">
-                                    XSPF
+                                <button
+                                    type="button"
+                                    class="import-tab"
+                                    role="tab"
+                                    data-import-type="xspf"
+                                    id="xspf-import-panel-trigger"
+                                    aria-controls="xspf-import-panel"
+                                    aria-selected="false"
+                                    tabindex="-1"
+                                >
+                                    <use svg="!lucide/file-code.svg" size="16" aria-hidden="true" /><span>XSPF</span>
                                 </button>
-                                <button type="button" class="import-tab" role="tab" data-import-type="xml">XML</button>
-                                <button type="button" class="import-tab" role="tab" data-import-type="m3u">M3U</button>
+                                <button
+                                    type="button"
+                                    class="import-tab"
+                                    role="tab"
+                                    data-import-type="xml"
+                                    id="xml-import-panel-trigger"
+                                    aria-controls="xml-import-panel"
+                                    aria-selected="false"
+                                    tabindex="-1"
+                                >
+                                    <use svg="!lucide/file-code.svg" size="16" aria-hidden="true" /><span>XML</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    class="import-tab"
+                                    role="tab"
+                                    data-import-type="m3u"
+                                    id="m3u-import-panel-trigger"
+                                    aria-controls="m3u-import-panel"
+                                    aria-selected="false"
+                                    tabindex="-1"
+                                >
+                                    <use svg="!lucide/list-music.svg" size="16" aria-hidden="true" /><span>M3U</span>
+                                </button>
                             </div>
 
-                            <div id="csv-import-panel" class="import-panel form-stack">
+                            <div
+                                id="csv-import-panel"
+                                class="import-panel form-stack"
+                                role="tabpanel"
+                                aria-labelledby="csv-import-panel-trigger"
+                                tabindex="0"
+                            >
                                 <div class="chip-row">
                                     <button type="button" id="csv-spotify-btn" class="filter-chip">From Spotify</button>
                                     <button type="button" id="csv-apple-btn" class="filter-chip">
@@ -580,7 +753,11 @@
                                 </p>
                                 <div id="csv-input-container" style="display: none">
                                     <label class="file-picker">
-                                        <span class="btn-secondary">Choose CSV File</span>
+                                        <span class="btn-secondary"
+                                            ><use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
+                                                >Choose CSV File</span
+                                            ></span
+                                        >
                                         <span class="file-picker-name">No File Chosen</span>
                                         <input type="file" id="csv-file-input" class="visually-hidden" accept=".csv" />
                                     </label>
@@ -598,9 +775,20 @@
                                 </div>
                             </div>
 
-                            <div id="jspf-import-panel" class="import-panel" style="display: none">
+                            <div
+                                id="jspf-import-panel"
+                                class="import-panel"
+                                style="display: none"
+                                role="tabpanel"
+                                aria-labelledby="jspf-import-panel-trigger"
+                                tabindex="0"
+                            >
                                 <label class="file-picker">
-                                    <span class="btn-secondary">Choose JSPF File</span>
+                                    <span class="btn-secondary"
+                                        ><use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
+                                            >Choose JSPF File</span
+                                        ></span
+                                    >
                                     <span class="file-picker-name">No File Chosen</span>
                                     <input
                                         type="file"
@@ -612,9 +800,20 @@
                                 <p class="form-hint">JSON Playlists, Including MusicBrainz IDs.</p>
                             </div>
 
-                            <div id="xspf-import-panel" class="import-panel" style="display: none">
+                            <div
+                                id="xspf-import-panel"
+                                class="import-panel"
+                                style="display: none"
+                                role="tabpanel"
+                                aria-labelledby="xspf-import-panel-trigger"
+                                tabindex="0"
+                            >
                                 <label class="file-picker">
-                                    <span class="btn-secondary">Choose XSPF File</span>
+                                    <span class="btn-secondary"
+                                        ><use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
+                                            >Choose XSPF File</span
+                                        ></span
+                                    >
                                     <span class="file-picker-name">No File Chosen</span>
                                     <input
                                         type="file"
@@ -626,18 +825,40 @@
                                 <p class="form-hint">From VLC, Audacious, or Clementine.</p>
                             </div>
 
-                            <div id="xml-import-panel" class="import-panel" style="display: none">
+                            <div
+                                id="xml-import-panel"
+                                class="import-panel"
+                                style="display: none"
+                                role="tabpanel"
+                                aria-labelledby="xml-import-panel-trigger"
+                                tabindex="0"
+                            >
                                 <label class="file-picker">
-                                    <span class="btn-secondary">Choose XML File</span>
+                                    <span class="btn-secondary"
+                                        ><use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
+                                            >Choose XML File</span
+                                        ></span
+                                    >
                                     <span class="file-picker-name">No File Chosen</span>
                                     <input type="file" id="xml-file-input" class="visually-hidden" accept=".xml" />
                                 </label>
                                 <p class="form-hint">From iTunes or Winamp.</p>
                             </div>
 
-                            <div id="m3u-import-panel" class="import-panel" style="display: none">
+                            <div
+                                id="m3u-import-panel"
+                                class="import-panel"
+                                style="display: none"
+                                role="tabpanel"
+                                aria-labelledby="m3u-import-panel-trigger"
+                                tabindex="0"
+                            >
                                 <label class="file-picker">
-                                    <span class="btn-secondary">Choose M3U File</span>
+                                    <span class="btn-secondary"
+                                        ><use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
+                                            >Choose M3U File</span
+                                        ></span
+                                    >
                                     <span class="file-picker-name">No File Chosen</span>
                                     <input
                                         type="file"
@@ -656,10 +877,14 @@
 
                 <div class="modal-actions">
                     <button type="button" id="playlist-share-btn" class="btn-secondary" style="display: none">
-                        Copy Link
+                        <use svg="!lucide/copy.svg" size="16" aria-hidden="true" /><span>Copy Link</span>
                     </button>
-                    <button type="button" id="playlist-modal-cancel" class="btn-secondary">Cancel</button>
-                    <button type="button" id="playlist-modal-save" class="btn-primary">Save</button>
+                    <button type="button" id="playlist-modal-cancel" class="btn-secondary">
+                        <use svg="!lucide/x.svg" size="16" aria-hidden="true" /><span>Cancel</span>
+                    </button>
+                    <button type="button" id="playlist-modal-save" class="btn-primary">
+                        <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span>Save</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -801,8 +1026,12 @@
                     </div>
                 </div>
                 <div class="modal-actions">
-                    <button type="button" id="edit-profile-cancel" class="btn-secondary">Cancel</button>
-                    <button type="button" id="edit-profile-save" class="btn-primary">Save Profile</button>
+                    <button type="button" id="edit-profile-cancel" class="btn-secondary">
+                        <use svg="!lucide/x.svg" size="16" aria-hidden="true" /><span>Cancel</span>
+                    </button>
+                    <button type="button" id="edit-profile-save" class="btn-primary">
+                        <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span>Save Profile</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -829,8 +1058,12 @@
                     </div>
                 </div>
                 <div class="modal-actions">
-                    <button type="button" id="folder-modal-cancel" class="btn-secondary">Cancel</button>
-                    <button type="button" id="folder-modal-save" class="btn-primary">Create Folder</button>
+                    <button type="button" id="folder-modal-cancel" class="btn-secondary">
+                        <use svg="!lucide/x.svg" size="16" aria-hidden="true" /><span>Cancel</span>
+                    </button>
+                    <button type="button" id="folder-modal-save" class="btn-primary">
+                        <use svg="!lucide/folder-open.svg" size="16" aria-hidden="true" /><span>Create Folder</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -839,7 +1072,7 @@
             <div class="modal-overlay"></div>
             <div class="modal-content modal-sm">
                 <div class="modal-header">
-                    <h3 class="modal-title">Continue With Email</h3>
+                    <h3 class="modal-title">Continue with Email</h3>
                     <button type="button" class="modal-x" id="email-auth-modal-close" aria-label="Close">
                         <use svg="!lucide/x.svg" size="20" />
                     </button>
@@ -859,7 +1092,9 @@
                         <label for="auth-password">Password</label>
                         <input type="password" id="auth-password" class="text-input" autocomplete="current-password" />
                     </div>
-                    <button type="submit" id="email-signin-btn" class="btn-primary">Sign In</button>
+                    <button type="submit" id="email-signin-btn" class="btn-primary">
+                        <use svg="!lucide/log-in.svg" size="16" aria-hidden="true" /><span>Sign In</span>
+                    </button>
                     <div class="form-links">
                         <button type="button" id="email-signup-btn" class="btn-text">Create Account</button>
                         <button type="button" id="reset-password-btn" class="btn-text">Reset Password</button>
@@ -895,7 +1130,9 @@
                 </div>
                 <div id="shortcuts-list" class="modal-body shortcuts-list"></div>
                 <div class="modal-actions">
-                    <button type="button" id="reset-shortcuts-btn" class="btn-secondary">Reset to Defaults</button>
+                    <button type="button" id="reset-shortcuts-btn" class="btn-secondary">
+                        <use svg="!lucide/rotate-ccw.svg" size="16" aria-hidden="true" /><span>Reset to Defaults</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -918,9 +1155,11 @@
                     <ul id="missing-tracks-list-ul" class="missing-tracks-list"></ul>
                 </div>
                 <div class="modal-actions">
-                    <button type="button" class="btn-secondary" id="copy-missing-tracks-btn">Copy List</button>
+                    <button type="button" class="btn-secondary" id="copy-missing-tracks-btn">
+                        <use svg="!lucide/copy.svg" size="16" aria-hidden="true" /><span>Copy List</span>
+                    </button>
                     <button type="button" class="btn-secondary" id="export-missing-tracks-csv-btn">
-                        Export as CSV
+                        <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span>Export as CSV</span>
                     </button>
                 </div>
             </div>
@@ -942,8 +1181,12 @@
                             <div class="sleep-status-time"></div>
                         </div>
                         <div class="sleep-status-actions">
-                            <button type="button" id="sleep-extend-btn" class="btn-secondary">Add 15 Min</button>
-                            <button type="button" id="sleep-off-btn" class="btn-secondary">Turn Off</button>
+                            <button type="button" id="sleep-extend-btn" class="btn-secondary">
+                                <use svg="!lucide/plus.svg" size="16" aria-hidden="true" /><span>Add 15 Min</span>
+                            </button>
+                            <button type="button" id="sleep-off-btn" class="btn-secondary">
+                                <use svg="!lucide/x.svg" size="16" aria-hidden="true" /><span>Turn Off</span>
+                            </button>
                         </div>
                     </div>
                     <div class="sleep-presets"></div>
@@ -958,7 +1201,9 @@
                                 max="720"
                                 inputmode="numeric"
                             />
-                            <button type="button" class="btn-primary" id="custom-timer-btn">Start</button>
+                            <button type="button" class="btn-primary" id="custom-timer-btn">
+                                <use svg="!lucide/play.svg" size="16" aria-hidden="true" /><span>Start</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -989,8 +1234,12 @@
                     </label>
                 </div>
                 <div class="modal-actions">
-                    <button type="button" class="btn-secondary" id="cancel-discography-download">Cancel</button>
-                    <button type="button" class="btn-primary" id="start-discography-download">Download</button>
+                    <button type="button" class="btn-secondary" id="cancel-discography-download">
+                        <use svg="!lucide/x.svg" size="16" aria-hidden="true" /><span>Cancel</span>
+                    </button>
+                    <button type="button" class="btn-primary" id="start-discography-download">
+                        <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span>Download</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -1038,8 +1287,12 @@
                     <button type="button" id="custom-db-reset" class="btn-text modal-actions-start">
                         Reset to Defaults
                     </button>
-                    <button type="button" id="custom-db-cancel" class="btn-secondary">Cancel</button>
-                    <button type="button" id="custom-db-save" class="btn-primary">Save and Reload</button>
+                    <button type="button" id="custom-db-cancel" class="btn-secondary">
+                        <use svg="!lucide/x.svg" size="16" aria-hidden="true" /><span>Cancel</span>
+                    </button>
+                    <button type="button" id="custom-db-save" class="btn-primary">
+                        <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span>Save and Reload</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -1055,8 +1308,30 @@
                 </div>
 
                 <div class="search-tabs" role="tablist" aria-label="Theme Store Sections">
-                    <button type="button" class="search-tab active" role="tab" data-tab="browse">Browse</button>
-                    <button type="button" class="search-tab" role="tab" data-tab="upload">Upload</button>
+                    <button
+                        type="button"
+                        class="search-tab active"
+                        role="tab"
+                        data-tab="browse"
+                        id="theme-store-browse-trigger"
+                        aria-controls="theme-store-browse"
+                        aria-selected="true"
+                        tabindex="0"
+                    >
+                        <use svg="!lucide/store.svg" size="16" aria-hidden="true" /><span>Browse</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="search-tab"
+                        role="tab"
+                        data-tab="upload"
+                        id="theme-store-upload-trigger"
+                        aria-controls="theme-store-upload"
+                        aria-selected="false"
+                        tabindex="-1"
+                    >
+                        <use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span>Upload</span>
+                    </button>
                 </div>
 
                 <div id="theme-store-details" class="modal-body theme-details" style="display: none">
@@ -1074,13 +1349,21 @@
                                 <span id="theme-details-updated"></span>
                             </div>
                             <div class="form-hint"><span id="theme-details-installs">0</span> Installs</div>
-                            <button type="button" id="theme-details-apply-btn" class="btn-primary">Apply Theme</button>
+                            <button type="button" id="theme-details-apply-btn" class="btn-primary">
+                                <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span>Apply Theme</span>
+                            </button>
                         </div>
                     </div>
                     <p id="theme-details-desc" class="theme-details-description"></p>
                 </div>
 
-                <div id="theme-store-browse" class="modal-body search-tab-content active">
+                <div
+                    id="theme-store-browse"
+                    class="modal-body search-tab-content active"
+                    role="tabpanel"
+                    aria-labelledby="theme-store-browse-trigger"
+                    tabindex="0"
+                >
                     <div class="track-list-search-container">
                         <use svg="!lucide/search.svg" class="search-icon" size="18" />
                         <input
@@ -1098,10 +1381,18 @@
                     </div>
                 </div>
 
-                <div id="theme-store-upload" class="modal-body search-tab-content">
+                <div
+                    id="theme-store-upload"
+                    class="modal-body search-tab-content"
+                    role="tabpanel"
+                    aria-labelledby="theme-store-upload-trigger"
+                    tabindex="0"
+                >
                     <div id="theme-upload-auth-message" class="empty-state" hidden>
                         <p class="empty-state-text">Sign In to Upload Themes.</p>
-                        <button type="button" class="btn-primary" id="theme-store-login-btn">Sign In</button>
+                        <button type="button" class="btn-primary" id="theme-store-login-btn">
+                            <use svg="!lucide/log-in.svg" size="16" aria-hidden="true" /><span>Sign In</span>
+                        </button>
                     </div>
                     <form id="theme-upload-form" class="form-stack" novalidate>
                         <div class="form-field">
@@ -1204,7 +1495,9 @@
                                 <button type="button" id="te-insert-template" class="btn-secondary">
                                     Insert Template
                                 </button>
-                                <button type="button" id="te-toggle-preview" class="btn-secondary">Preview</button>
+                                <button type="button" id="te-toggle-preview" class="btn-secondary">
+                                    <use svg="!lucide/eye.svg" size="16" aria-hidden="true" /><span>Preview</span>
+                                </button>
                             </div>
                             <textarea
                                 id="theme-upload-css"
@@ -1216,9 +1509,11 @@
                         </div>
                         <div class="modal-actions">
                             <button type="button" id="theme-upload-cancel-edit" class="btn-secondary" hidden>
-                                Cancel Edit
+                                <use svg="!lucide/x.svg" size="16" aria-hidden="true" /><span>Cancel Edit</span>
                             </button>
-                            <button type="submit" id="theme-upload-submit-btn" class="btn-primary">Upload Theme</button>
+                            <button type="submit" id="theme-upload-submit-btn" class="btn-primary">
+                                <use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span>Upload Theme</span>
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -1240,8 +1535,12 @@
                     </p>
                 </div>
                 <div class="modal-actions">
-                    <button type="button" id="epilepsy-cancel-btn" class="btn-secondary">Turn Off Visualizer</button>
-                    <button type="button" id="epilepsy-accept-btn" class="btn-primary">Continue</button>
+                    <button type="button" id="epilepsy-cancel-btn" class="btn-secondary">
+                        <use svg="!lucide/x.svg" size="16" aria-hidden="true" /><span>Turn Off Visualizer</span>
+                    </button>
+                    <button type="button" id="epilepsy-accept-btn" class="btn-primary">
+                        <use svg="!lucide/play.svg" size="16" aria-hidden="true" /><span>Continue</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -1475,7 +1774,11 @@
                     <section id="home-welcome" class="empty-state" hidden>
                         <h2 class="empty-state-title">Start Listening in Lossless</h2>
                         <p class="empty-state-text">Play Something You Like and Recommendations Will Appear Here.</p>
-                        <a href="/discover" class="btn-primary">Discover Music</a>
+                        <a href="/discover" class="btn-primary"
+                            ><use svg="!lucide/compass.svg" size="16" aria-hidden="true" /><span
+                                >Discover Music</span
+                            ></a
+                        >
                     </section>
 
                     <div id="home-content" hidden>
@@ -1548,7 +1851,9 @@
                     </div>
                     <div id="parties-active-party" class="panel form-stack" style="display: none">
                         <p>You Are Already in a Listening Party.</p>
-                        <button type="button" id="parties-return-btn" class="btn-primary">Return to Party</button>
+                        <button type="button" id="parties-return-btn" class="btn-primary">
+                            <use svg="!lucide/users.svg" size="16" aria-hidden="true" /><span>Return to Party</span>
+                        </button>
                     </div>
                     <div id="parties-host-controls" class="panel form-stack" style="display: none">
                         <div class="form-field">
@@ -1560,7 +1865,9 @@
                                 placeholder="Friday Night Mix"
                             />
                         </div>
-                        <button type="button" id="create-party-btn" class="btn-primary">Create Party</button>
+                        <button type="button" id="create-party-btn" class="btn-primary">
+                            <use svg="!lucide/users.svg" size="16" aria-hidden="true" /><span>Create Party</span>
+                        </button>
                         <p id="parties-auth-required" class="form-hint" style="display: none">
                             You Are Hosting as a Guest. <a href="/account" class="text-link">Sign In</a> to Use Your
                             Profile Name in Chat.
@@ -1663,54 +1970,105 @@
                                 class="search-tab active"
                                 role="tab"
                                 data-tab="tracks"
+                                id="search-tab-tracks-trigger"
+                                aria-controls="search-tab-tracks"
                                 aria-selected="true"
+                                tabindex="0"
                             >
-                                Tracks
+                                <use svg="!lucide/music.svg" size="16" aria-hidden="true" /><span>Tracks</span>
                             </button>
-                            <button type="button" class="search-tab" role="tab" data-tab="albums" aria-selected="false">
-                                Albums
+                            <button
+                                type="button"
+                                class="search-tab"
+                                role="tab"
+                                data-tab="albums"
+                                id="search-tab-albums-trigger"
+                                aria-controls="search-tab-albums"
+                                aria-selected="false"
+                                tabindex="-1"
+                            >
+                                <use svg="!lucide/disc-3.svg" size="16" aria-hidden="true" /><span>Albums</span>
                             </button>
                             <button
                                 type="button"
                                 class="search-tab"
                                 role="tab"
                                 data-tab="artists"
+                                id="search-tab-artists-trigger"
+                                aria-controls="search-tab-artists"
                                 aria-selected="false"
+                                tabindex="-1"
                             >
-                                Artists
+                                <use svg="!lucide/users.svg" size="16" aria-hidden="true" /><span>Artists</span>
                             </button>
                             <button
                                 type="button"
                                 class="search-tab"
                                 role="tab"
                                 data-tab="playlists"
+                                id="search-tab-playlists-trigger"
+                                aria-controls="search-tab-playlists"
                                 aria-selected="false"
+                                tabindex="-1"
                             >
-                                Playlists
+                                <use svg="!lucide/list-music.svg" size="16" aria-hidden="true" /><span>Playlists</span>
                             </button>
                             <button
                                 type="button"
                                 class="search-tab"
                                 role="tab"
                                 data-tab="podcasts"
+                                id="search-tab-podcasts-trigger"
+                                aria-controls="search-tab-podcasts"
                                 aria-selected="false"
+                                tabindex="-1"
                             >
-                                Podcasts
+                                <use svg="!lucide/podcast.svg" size="16" aria-hidden="true" /><span>Podcasts</span>
                             </button>
                         </div>
-                        <div class="search-tab-content active" id="search-tab-tracks">
+                        <div
+                            class="search-tab-content active"
+                            id="search-tab-tracks"
+                            role="tabpanel"
+                            aria-labelledby="search-tab-tracks-trigger"
+                            tabindex="0"
+                        >
                             <div class="track-list" id="search-tracks-container"></div>
                         </div>
-                        <div class="search-tab-content" id="search-tab-albums">
+                        <div
+                            class="search-tab-content"
+                            id="search-tab-albums"
+                            role="tabpanel"
+                            aria-labelledby="search-tab-albums-trigger"
+                            tabindex="0"
+                        >
                             <div class="card-grid" id="search-albums-container"></div>
                         </div>
-                        <div class="search-tab-content" id="search-tab-artists">
+                        <div
+                            class="search-tab-content"
+                            id="search-tab-artists"
+                            role="tabpanel"
+                            aria-labelledby="search-tab-artists-trigger"
+                            tabindex="0"
+                        >
                             <div class="card-grid" id="search-artists-container"></div>
                         </div>
-                        <div class="search-tab-content" id="search-tab-playlists">
+                        <div
+                            class="search-tab-content"
+                            id="search-tab-playlists"
+                            role="tabpanel"
+                            aria-labelledby="search-tab-playlists-trigger"
+                            tabindex="0"
+                        >
                             <div class="card-grid" id="search-playlists-container"></div>
                         </div>
-                        <div class="search-tab-content" id="search-tab-podcasts">
+                        <div
+                            class="search-tab-content"
+                            id="search-tab-podcasts"
+                            role="tabpanel"
+                            aria-labelledby="search-tab-podcasts-trigger"
+                            tabindex="0"
+                        >
                             <div class="card-grid" id="search-podcasts-container"></div>
                         </div>
                     </div>
@@ -1750,21 +2108,60 @@
                             class="search-tab active"
                             role="tab"
                             data-tab="playlists"
+                            id="library-tab-playlists-trigger"
+                            aria-controls="library-tab-playlists"
                             aria-selected="true"
+                            tabindex="0"
                         >
-                            Playlists
+                            <use svg="!lucide/list-music.svg" size="16" aria-hidden="true" /><span>Playlists</span>
                         </button>
-                        <button type="button" class="search-tab" role="tab" data-tab="tracks" aria-selected="false">
-                            Liked Songs
+                        <button
+                            type="button"
+                            class="search-tab"
+                            role="tab"
+                            data-tab="tracks"
+                            id="library-tab-tracks-trigger"
+                            aria-controls="library-tab-tracks"
+                            aria-selected="false"
+                            tabindex="-1"
+                        >
+                            <use svg="!lucide/music.svg" size="16" aria-hidden="true" /><span>Liked Songs</span>
                         </button>
-                        <button type="button" class="search-tab" role="tab" data-tab="albums" aria-selected="false">
-                            Albums
+                        <button
+                            type="button"
+                            class="search-tab"
+                            role="tab"
+                            data-tab="albums"
+                            id="library-tab-albums-trigger"
+                            aria-controls="library-tab-albums"
+                            aria-selected="false"
+                            tabindex="-1"
+                        >
+                            <use svg="!lucide/disc-3.svg" size="16" aria-hidden="true" /><span>Albums</span>
                         </button>
-                        <button type="button" class="search-tab" role="tab" data-tab="artists" aria-selected="false">
-                            Artists
+                        <button
+                            type="button"
+                            class="search-tab"
+                            role="tab"
+                            data-tab="artists"
+                            id="library-tab-artists-trigger"
+                            aria-controls="library-tab-artists"
+                            aria-selected="false"
+                            tabindex="-1"
+                        >
+                            <use svg="!lucide/users.svg" size="16" aria-hidden="true" /><span>Artists</span>
                         </button>
-                        <button type="button" class="search-tab" role="tab" data-tab="local" aria-selected="false">
-                            Local Files
+                        <button
+                            type="button"
+                            class="search-tab"
+                            role="tab"
+                            data-tab="local"
+                            id="library-tab-local-trigger"
+                            aria-controls="library-tab-local"
+                            aria-selected="false"
+                            tabindex="-1"
+                        >
+                            <use svg="!lucide/folder-open.svg" size="16" aria-hidden="true" /><span>Local Files</span>
                         </button>
                     </div>
 
@@ -1785,10 +2182,22 @@
                         </button>
                     </div>
 
-                    <div class="search-tab-content active" id="library-tab-playlists">
+                    <div
+                        class="search-tab-content active"
+                        id="library-tab-playlists"
+                        role="tabpanel"
+                        aria-labelledby="library-tab-playlists-trigger"
+                        tabindex="0"
+                    >
                         <div class="card-grid" id="library-playlists-container"></div>
                     </div>
-                    <div class="search-tab-content" id="library-tab-tracks">
+                    <div
+                        class="search-tab-content"
+                        id="library-tab-tracks"
+                        role="tabpanel"
+                        aria-labelledby="library-tab-tracks-trigger"
+                        tabindex="0"
+                    >
                         <div id="library-liked-tracks-toolbar" class="list-toolbar" hidden>
                             <button type="button" id="shuffle-liked-tracks-btn" class="btn-secondary">
                                 <use svg="!lucide/shuffle.svg" size="18" />
@@ -1829,13 +2238,31 @@
                         </div>
                         <div class="track-list" id="library-tracks-container"></div>
                     </div>
-                    <div class="search-tab-content" id="library-tab-albums">
+                    <div
+                        class="search-tab-content"
+                        id="library-tab-albums"
+                        role="tabpanel"
+                        aria-labelledby="library-tab-albums-trigger"
+                        tabindex="0"
+                    >
                         <div class="card-grid" id="library-albums-container"></div>
                     </div>
-                    <div class="search-tab-content" id="library-tab-artists">
+                    <div
+                        class="search-tab-content"
+                        id="library-tab-artists"
+                        role="tabpanel"
+                        aria-labelledby="library-tab-artists-trigger"
+                        tabindex="0"
+                    >
                         <div class="card-grid" id="library-artists-container"></div>
                     </div>
-                    <div class="search-tab-content" id="library-tab-local">
+                    <div
+                        class="search-tab-content"
+                        id="library-tab-local"
+                        role="tabpanel"
+                        aria-labelledby="library-tab-local-trigger"
+                        tabindex="0"
+                    >
                         <div id="library-local-container">
                             <div id="local-files-intro" class="empty-state">
                                 <h2 class="empty-state-title">Play Music From Your Device</h2>
@@ -1864,7 +2291,9 @@
                             <div id="local-files-header" class="list-toolbar" style="display: none">
                                 <p id="local-files-count" class="list-toolbar-text"></p>
                                 <button type="button" id="change-local-folder-btn" class="btn-secondary">
-                                    Change Folder
+                                    <use svg="!lucide/folder-open.svg" size="16" aria-hidden="true" /><span
+                                        >Change Folder</span
+                                    >
                                 </button>
                             </div>
                             <div id="local-files-list" class="track-list"></div>
@@ -1896,7 +2325,7 @@
                         <div>
                             <h1 class="page-title">Unreleased</h1>
                             <p class="page-description">
-                                Songs and Details Come From
+                                Songs and Details Come from
                                 <a
                                     href="https://artistgrid.cx"
                                     target="_blank"
@@ -2041,7 +2470,9 @@
                     <section class="empty-state">
                         <h1 class="empty-state-title">Page Not Found</h1>
                         <p class="empty-state-text">This Link Is Broken or the Page Has Moved.</p>
-                        <a href="/" class="btn-primary">Go to Home</a>
+                        <a href="/" class="btn-primary"
+                            ><use svg="!lucide/house.svg" size="16" aria-hidden="true" /><span>Go to Home</span></a
+                        >
                     </section>
                 </div>
 
@@ -2051,7 +2482,9 @@
                         <p class="empty-state-text">
                             This Content Was Removed After a Copyright Notice, or You Blocked It.
                         </p>
-                        <a href="/" class="btn-primary">Go to Home</a>
+                        <a href="/" class="btn-primary"
+                            ><use svg="!lucide/house.svg" size="16" aria-hidden="true" /><span>Go to Home</span></a
+                        >
                     </section>
                 </div>
 
@@ -2384,43 +2817,71 @@
                             class="artist-tab active"
                             role="tab"
                             data-artist-tab="overview"
+                            id="artist-panel-overview-trigger"
+                            aria-controls="artist-panel-overview"
                             aria-selected="true"
+                            tabindex="0"
                         >
-                            Overview
+                            <use svg="!lucide/layout-grid.svg" size="16" aria-hidden="true" /><span>Overview</span>
                         </button>
                         <button
                             type="button"
                             class="artist-tab"
                             role="tab"
                             data-artist-tab="albums"
+                            id="artist-panel-albums-trigger"
+                            aria-controls="artist-panel-albums"
                             aria-selected="false"
+                            tabindex="-1"
                         >
-                            Albums
+                            <use svg="!lucide/disc-3.svg" size="16" aria-hidden="true" /><span>Albums</span>
                         </button>
-                        <button type="button" class="artist-tab" role="tab" data-artist-tab="eps" aria-selected="false">
-                            EPs and Singles
+                        <button
+                            type="button"
+                            class="artist-tab"
+                            role="tab"
+                            data-artist-tab="eps"
+                            id="artist-panel-eps-trigger"
+                            aria-controls="artist-panel-eps"
+                            aria-selected="false"
+                            tabindex="-1"
+                        >
+                            <use svg="!lucide/disc.svg" size="16" aria-hidden="true" /><span>EPs and Singles</span>
                         </button>
                         <button
                             type="button"
                             class="artist-tab"
                             role="tab"
                             data-artist-tab="similar"
+                            id="artist-panel-similar-trigger"
+                            aria-controls="artist-panel-similar"
                             aria-selected="false"
+                            tabindex="-1"
                         >
-                            Similar Artists
+                            <use svg="!lucide/users.svg" size="16" aria-hidden="true" /><span>Similar Artists</span>
                         </button>
                         <button
                             type="button"
                             class="artist-tab"
                             role="tab"
                             data-artist-tab="about"
+                            id="artist-panel-about-trigger"
+                            aria-controls="artist-panel-about"
                             aria-selected="false"
+                            tabindex="-1"
                         >
-                            About
+                            <use svg="!lucide/info.svg" size="16" aria-hidden="true" /><span>About</span>
                         </button>
                     </div>
 
-                    <div class="artist-tab-panel active" data-artist-panel="overview">
+                    <div
+                        class="artist-tab-panel active"
+                        data-artist-panel="overview"
+                        id="artist-panel-overview"
+                        role="tabpanel"
+                        aria-labelledby="artist-panel-overview-trigger"
+                        tabindex="0"
+                    >
                         <section class="content-section">
                             <div class="section-header">
                                 <h2 class="section-title">Popular Tracks</h2>
@@ -2450,19 +2911,47 @@
                         </section>
                     </div>
 
-                    <div class="artist-tab-panel" data-artist-panel="albums">
+                    <div
+                        class="artist-tab-panel"
+                        data-artist-panel="albums"
+                        id="artist-panel-albums"
+                        role="tabpanel"
+                        aria-labelledby="artist-panel-albums-trigger"
+                        tabindex="0"
+                    >
                         <div class="card-grid" id="artist-detail-albums"></div>
                     </div>
 
-                    <div class="artist-tab-panel" data-artist-panel="eps">
+                    <div
+                        class="artist-tab-panel"
+                        data-artist-panel="eps"
+                        id="artist-panel-eps"
+                        role="tabpanel"
+                        aria-labelledby="artist-panel-eps-trigger"
+                        tabindex="0"
+                    >
                         <div class="card-grid" id="artist-detail-eps"></div>
                     </div>
 
-                    <div class="artist-tab-panel" data-artist-panel="similar">
+                    <div
+                        class="artist-tab-panel"
+                        data-artist-panel="similar"
+                        id="artist-panel-similar"
+                        role="tabpanel"
+                        aria-labelledby="artist-panel-similar-trigger"
+                        tabindex="0"
+                    >
                         <div class="card-grid" id="artist-detail-similar"></div>
                     </div>
 
-                    <div class="artist-tab-panel" data-artist-panel="about">
+                    <div
+                        class="artist-tab-panel"
+                        data-artist-panel="about"
+                        id="artist-panel-about"
+                        role="tabpanel"
+                        aria-labelledby="artist-panel-about-trigger"
+                        tabindex="0"
+                    >
                         <div id="artist-detail-bio" class="artist-bio prose" hidden></div>
                         <section id="artist-section-load-unreleased" style="display: none">
                             <button type="button" id="load-unreleased-btn" class="btn-secondary">
@@ -2722,77 +3211,101 @@
                             type="button"
                             class="settings-tab active"
                             role="tab"
+                            data-tab="appearance"
+                            id="settings-tab-appearance-trigger"
                             aria-controls="settings-tab-appearance"
                             aria-selected="true"
-                            data-tab="appearance"
+                            tabindex="0"
                         >
-                            Appearance
+                            <use svg="!lucide/palette.svg" size="16" aria-hidden="true" /><span>Appearance</span>
                         </button>
                         <button
                             type="button"
                             class="settings-tab"
                             role="tab"
+                            data-tab="interface"
+                            id="settings-tab-interface-trigger"
                             aria-controls="settings-tab-interface"
                             aria-selected="false"
-                            data-tab="interface"
+                            tabindex="-1"
                         >
-                            Interface
+                            <use svg="!lucide/layout-panel-top.svg" size="16" aria-hidden="true" /><span
+                                >Interface</span
+                            >
                         </button>
                         <button
                             type="button"
                             class="settings-tab"
                             role="tab"
+                            data-tab="audio"
+                            id="settings-tab-audio-trigger"
                             aria-controls="settings-tab-audio"
                             aria-selected="false"
-                            data-tab="audio"
+                            tabindex="-1"
                         >
-                            Audio
+                            <use svg="!lucide/sliders-horizontal.svg" size="16" aria-hidden="true" /><span>Audio</span>
                         </button>
                         <button
                             type="button"
                             class="settings-tab"
                             role="tab"
+                            data-tab="scrobbling"
+                            id="settings-tab-scrobbling-trigger"
                             aria-controls="settings-tab-scrobbling"
                             aria-selected="false"
-                            data-tab="scrobbling"
+                            tabindex="-1"
                         >
-                            Scrobbling
+                            <use svg="!lucide/activity.svg" size="16" aria-hidden="true" /><span>Scrobbling</span>
                         </button>
                         <button
                             type="button"
                             class="settings-tab"
                             role="tab"
+                            data-tab="downloads"
+                            id="settings-tab-downloads-trigger"
                             aria-controls="settings-tab-downloads"
                             aria-selected="false"
-                            data-tab="downloads"
+                            tabindex="-1"
                         >
-                            Downloads
+                            <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span>Downloads</span>
                         </button>
                         <button
                             type="button"
                             class="settings-tab"
                             role="tab"
+                            data-tab="instances"
+                            id="settings-tab-instances-trigger"
                             aria-controls="settings-tab-instances"
                             aria-selected="false"
-                            data-tab="instances"
+                            tabindex="-1"
                         >
-                            Servers
+                            <use svg="!lucide/server.svg" size="16" aria-hidden="true" /><span>Servers</span>
                         </button>
                         <button
                             type="button"
                             class="settings-tab"
                             role="tab"
+                            data-tab="system"
+                            id="settings-tab-system-trigger"
                             aria-controls="settings-tab-system"
                             aria-selected="false"
-                            data-tab="system"
+                            tabindex="-1"
                         >
-                            System
+                            <use svg="!lucide/settings.svg" size="16" aria-hidden="true" /><span>System</span>
                         </button>
                     </div>
-                    <div class="settings-tab-content active" role="tabpanel" id="settings-tab-appearance">
+                    <div
+                        class="settings-tab-content active"
+                        id="settings-tab-appearance"
+                        role="tabpanel"
+                        aria-labelledby="settings-tab-appearance-trigger"
+                        tabindex="0"
+                    >
                         <div class="settings-list">
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Theme</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/palette.svg" size="18" aria-hidden="true" />Theme
+                                </h3>
                                 <div class="theme-picker" id="theme-picker" role="group" aria-label="Theme Selection">
                                     <button type="button" class="theme-option" data-theme="system" aria-pressed="false">
                                         System
@@ -2845,7 +3358,9 @@
                                     <div class="theme-color-grid" id="theme-color-grid"></div>
                                     <div class="setting-control">
                                         <button type="button" class="btn-secondary" id="apply-custom-theme">
-                                            Apply Theme
+                                            <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span
+                                                >Apply Theme</span
+                                            >
                                         </button>
                                         <button type="button" class="btn-text" id="reset-custom-theme">Reset</button>
                                     </div>
@@ -2869,12 +3384,14 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Typography</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/type.svg" size="18" aria-hidden="true" />Typography
+                                </h3>
                                 <div class="setting-item font-settings-container">
                                     <div class="info">
                                         <span class="label">Font</span>
                                         <span class="description"
-                                            >Choose From Presets, Google Fonts, URLs, or Upload Your Own</span
+                                            >Choose from Presets, Google Fonts, URLs, or Upload Your Own</span
                                         >
                                     </div>
                                     <div class="font-input-group">
@@ -2908,7 +3425,11 @@
                                                 placeholder="Google Fonts URL or Name"
                                                 class="font-input"
                                             />
-                                            <button id="font-google-apply" class="btn-secondary">Apply</button>
+                                            <button id="font-google-apply" class="btn-secondary">
+                                                <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span
+                                                    >Apply</span
+                                                >
+                                            </button>
                                         </div>
 
                                         <div id="font-url-section" class="font-section" style="display: none">
@@ -2926,7 +3447,11 @@
                                                 placeholder="Font Name (Optional)"
                                                 class="font-input font-name-input"
                                             />
-                                            <button id="font-url-apply" class="btn-secondary">Apply</button>
+                                            <button id="font-url-apply" class="btn-secondary">
+                                                <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span
+                                                    >Apply</span
+                                                >
+                                            </button>
                                         </div>
 
                                         <div id="font-upload-section" class="font-section" style="display: none">
@@ -2937,7 +3462,9 @@
                                                 hidden
                                             />
                                             <button type="button" id="font-upload-btn" class="btn-secondary">
-                                                Choose Font File
+                                                <use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
+                                                    >Choose Font File</span
+                                                >
                                             </button>
                                             <div id="uploaded-fonts-list" class="uploaded-fonts-list"></div>
                                         </div>
@@ -2952,6 +3479,7 @@
                                         <input
                                             type="range"
                                             id="font-size-slider"
+                                            aria-label="Font Size"
                                             min="50"
                                             max="200"
                                             value="100"
@@ -2975,14 +3503,18 @@
                                             class="btn-secondary"
                                             data-tooltip="Reset to Default"
                                         >
-                                            Reset
+                                            <use svg="!lucide/rotate-ccw.svg" size="16" aria-hidden="true" /><span
+                                                >Reset</span
+                                            >
                                         </button>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Effects</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/sparkles.svg" size="18" aria-hidden="true" />Effects
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Dynamic Colors</span>
@@ -3018,7 +3550,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Full Screen Player</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/maximize.svg" size="18" aria-hidden="true" />Full Screen Player
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Cover Click Action</span>
@@ -3065,7 +3599,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Visualizer</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/audio-waveform.svg" size="18" aria-hidden="true" />Visualizer
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Full Screen Visualizer</span>
@@ -3190,10 +3726,18 @@
                             </div>
                         </div>
                     </div>
-                    <div class="settings-tab-content" role="tabpanel" id="settings-tab-interface">
+                    <div
+                        class="settings-tab-content"
+                        id="settings-tab-interface"
+                        role="tabpanel"
+                        aria-labelledby="settings-tab-interface-trigger"
+                        tabindex="0"
+                    >
                         <div class="settings-list">
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Home Page</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/house.svg" size="18" aria-hidden="true" />Home Page
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Show Recommended Songs</span>
@@ -3263,7 +3807,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Cards and Tracks</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/layout-grid.svg" size="18" aria-hidden="true" />Cards and Tracks
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Compact Artists</span>
@@ -3311,7 +3857,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Now Playing</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/play.svg" size="18" aria-hidden="true" />Now Playing
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Album Art Click Action</span>
@@ -3336,7 +3884,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Navigation</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/compass.svg" size="18" aria-hidden="true" />Navigation
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Close Panels on Navigation</span>
@@ -3364,11 +3914,15 @@
                             </div>
 
                             <div class="settings-group" id="sidebar-order-settings-group">
-                                <h3 class="settings-group-title">Sidebar</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/panel-left.svg" size="18" aria-hidden="true" />Sidebar
+                                </h3>
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Notifications</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/bell.svg" size="18" aria-hidden="true" />Notifications
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Donation Reminders</span>
@@ -3382,10 +3936,18 @@
                             </div>
                         </div>
                     </div>
-                    <div class="settings-tab-content" role="tabpanel" id="settings-tab-audio">
+                    <div
+                        class="settings-tab-content"
+                        id="settings-tab-audio"
+                        role="tabpanel"
+                        aria-labelledby="settings-tab-audio-trigger"
+                        tabindex="0"
+                    >
                         <div class="settings-list">
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Playback</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/play.svg" size="18" aria-hidden="true" />Playback
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Streaming Quality</span>
@@ -3466,7 +4028,9 @@
                                             class="btn-secondary"
                                             data-tooltip="Reset to Default"
                                         >
-                                            Reset
+                                            <use svg="!lucide/rotate-ccw.svg" size="16" aria-hidden="true" /><span
+                                                >Reset</span
+                                            >
                                         </button>
                                     </div>
                                 </div>
@@ -3483,7 +4047,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Volume</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/volume-2.svg" size="18" aria-hidden="true" />Volume
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">ReplayGain Mode</span>
@@ -3525,7 +4091,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Spatial Audio</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/headphones.svg" size="18" aria-hidden="true" />Spatial Audio
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Binaural / Spatial DSP</span>
@@ -3611,7 +4179,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Equalizer</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/sliders-horizontal.svg" size="18" aria-hidden="true" />Equalizer
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">EQ Studio</span>
@@ -3902,7 +4472,9 @@
                                                 class="btn-secondary"
                                                 data-tooltip="Save Current EQ as a Preset"
                                             >
-                                                Save
+                                                <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span
+                                                    >Save</span
+                                                >
                                             </button>
                                             <button
                                                 id="legacy-geq-delete-preset-btn"
@@ -3910,7 +4482,9 @@
                                                 data-tooltip="Delete Selected Custom Preset"
                                                 style="display: none"
                                             >
-                                                Delete
+                                                <use svg="!lucide/trash-2.svg" size="16" aria-hidden="true" /><span
+                                                    >Delete</span
+                                                >
                                             </button>
                                         </div>
                                         <div class="graphic-eq-bands" id="legacy-graphic-eq-bands">
@@ -3939,28 +4513,36 @@
                                                 >
                                             </div>
                                             <button id="legacy-graphic-eq-reset-btn" class="btn-secondary">
-                                                Reset
+                                                <use svg="!lucide/rotate-ccw.svg" size="16" aria-hidden="true" /><span
+                                                    >Reset</span
+                                                >
                                             </button>
                                             <button
                                                 id="legacy-geq-import-btn"
                                                 class="btn-secondary"
                                                 data-tooltip="Import EQ From Text File (Frequency and Gain Pairs, Q Values Ignored)"
                                             >
-                                                Import
+                                                <use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
+                                                    >Import</span
+                                                >
                                             </button>
                                             <button
                                                 id="legacy-geq-export-btn"
                                                 class="btn-secondary"
                                                 data-tooltip="Export EQ to Text File"
                                             >
-                                                Export
+                                                <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span
+                                                    >Export</span
+                                                >
                                             </button>
                                             <button
                                                 id="legacy-geq-export-csv-btn"
                                                 class="btn-secondary"
                                                 data-tooltip="Export EQ as Equalizer APO GraphicEQ Config Line"
                                             >
-                                                Export APO
+                                                <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span
+                                                    >Export APO</span
+                                                >
                                             </button>
                                             <input
                                                 type="file"
@@ -4012,7 +4594,11 @@
                                                 <span class="slider"></span>
                                             </label>
                                         </div>
-                                        <button id="autoeq-run-btn" class="btn-primary" disabled>Run AutoEQ</button>
+                                        <button id="autoeq-run-btn" class="btn-primary" disabled>
+                                            <use svg="!lucide/play.svg" size="16" aria-hidden="true" /><span
+                                                >Run AutoEQ</span
+                                            >
+                                        </button>
                                     </div>
 
                                     <!-- Database Browser -->
@@ -4150,7 +4736,9 @@
 
                                         <div class="autoeq-actions-row">
                                             <button type="button" id="autoeq-download-btn" class="btn-secondary">
-                                                Export Settings
+                                                <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span
+                                                    >Export Settings</span
+                                                >
                                             </button>
                                         </div>
                                         <span
@@ -4177,7 +4765,11 @@
                                                     aria-label="AutoEQ Profile Name"
                                                     maxlength="50"
                                                 />
-                                                <button id="autoeq-save-btn" class="btn-secondary">Save</button>
+                                                <button id="autoeq-save-btn" class="btn-secondary">
+                                                    <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span
+                                                        >Save</span
+                                                    >
+                                                </button>
                                                 <button
                                                     class="btn-icon autoeq-collapse-btn"
                                                     id="autoeq-saved-collapse"
@@ -4212,14 +4804,18 @@
                                                     class="btn-secondary"
                                                     data-tooltip="Export All Channels as JSON"
                                                 >
-                                                    Export JSON
+                                                    <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span
+                                                        >Export JSON</span
+                                                    >
                                                 </button>
                                                 <button
                                                     id="speaker-import-btn"
                                                     class="btn-secondary"
                                                     data-tooltip="Import EQ Settings From JSON"
                                                 >
-                                                    Import JSON
+                                                    <use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
+                                                        >Import JSON</span
+                                                    >
                                                 </button>
                                                 <input
                                                     type="file"
@@ -4384,14 +4980,18 @@
                                             </div>
                                             <div class="speaker-eq-actions-row">
                                                 <button id="speaker-autoeq-btn" class="btn-primary" disabled>
-                                                    Run AutoEQ
+                                                    <use svg="!lucide/play.svg" size="16" aria-hidden="true" /><span
+                                                        >Run AutoEQ</span
+                                                    >
                                                 </button>
                                                 <button
                                                     id="speaker-autoeq-all-btn"
                                                     class="btn-secondary"
                                                     data-tooltip="Run AutoEQ on All Channels That Have Measurements"
                                                 >
-                                                    Run on All Channels
+                                                    <use svg="!lucide/play.svg" size="16" aria-hidden="true" /><span
+                                                        >Run on All Channels</span
+                                                    >
                                                 </button>
                                                 <button
                                                     id="speaker-measure-all-btn"
@@ -4426,7 +5026,11 @@
                                                     aria-label="Speaker EQ Profile Name"
                                                     maxlength="50"
                                                 />
-                                                <button id="speaker-save-btn" class="btn-secondary">Save</button>
+                                                <button id="speaker-save-btn" class="btn-secondary">
+                                                    <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span
+                                                        >Save</span
+                                                    >
+                                                </button>
                                                 <button
                                                     class="btn-icon autoeq-collapse-btn"
                                                     id="speaker-saved-collapse"
@@ -4523,7 +5127,11 @@
                                                             maxlength="50"
                                                         />
                                                         <button id="parametric-save-btn" class="btn-secondary">
-                                                            Save
+                                                            <use
+                                                                svg="!lucide/check.svg"
+                                                                size="16"
+                                                                aria-hidden="true"
+                                                            /><span>Save</span>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -4539,35 +5147,47 @@
                                                     class="btn-secondary"
                                                     data-tooltip="Import EQ From Text File"
                                                 >
-                                                    Import
+                                                    <use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
+                                                        >Import</span
+                                                    >
                                                 </button>
                                                 <button
                                                     id="parametric-export-btn"
                                                     class="btn-secondary"
                                                     data-tooltip="Export EQ to Text File"
                                                 >
-                                                    Export
+                                                    <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span
+                                                        >Export</span
+                                                    >
                                                 </button>
                                                 <button
                                                     id="autoeq-add-band-btn"
                                                     class="btn-secondary"
                                                     data-tooltip="Add a New EQ Band"
                                                 >
-                                                    Add Band
+                                                    <use svg="!lucide/plus.svg" size="16" aria-hidden="true" /><span
+                                                        >Add Band</span
+                                                    >
                                                 </button>
                                                 <button
                                                     id="autoeq-remove-band-btn"
                                                     class="btn-secondary"
                                                     data-tooltip="Remove Last EQ Band"
                                                 >
-                                                    Remove Band
+                                                    <use svg="!lucide/trash-2.svg" size="16" aria-hidden="true" /><span
+                                                        >Remove Band</span
+                                                    >
                                                 </button>
                                                 <button
                                                     id="autoeq-reset-bands-btn"
                                                     class="btn-secondary"
                                                     data-tooltip="Reset All Bands to Flat"
                                                 >
-                                                    Reset
+                                                    <use
+                                                        svg="!lucide/rotate-ccw.svg"
+                                                        size="16"
+                                                        aria-hidden="true"
+                                                    /><span>Reset</span>
                                                 </button>
                                             </div>
                                             <input
@@ -4592,10 +5212,18 @@
                             </div>
                         </div>
                     </div>
-                    <div class="settings-tab-content" role="tabpanel" id="settings-tab-scrobbling">
+                    <div
+                        class="settings-tab-content"
+                        id="settings-tab-scrobbling"
+                        role="tabpanel"
+                        aria-labelledby="settings-tab-scrobbling-trigger"
+                        tabindex="0"
+                    >
                         <div class="settings-list">
                             <div class="settings-group">
-                                <h3 class="settings-group-title">General</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/settings.svg" size="18" aria-hidden="true" />General
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Scrobble Threshold</span>
@@ -4623,7 +5251,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Sonosphere</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/radio.svg" size="18" aria-hidden="true" />Sonosphere
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Sonosphere Account</span>
@@ -4633,7 +5263,9 @@
                                     </div>
                                     <div id="sonosphere-controls">
                                         <button id="sonosphere-connect-btn" class="btn-secondary">
-                                            Connect Sonosphere
+                                            <use svg="!lucide/log-in.svg" size="16" aria-hidden="true" /><span
+                                                >Connect Sonosphere</span
+                                            >
                                         </button>
                                     </div>
                                 </div>
@@ -4660,7 +5292,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Last.fm</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/music.svg" size="18" aria-hidden="true" />Last.fm
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Last.fm Account</span>
@@ -4669,7 +5303,11 @@
                                         >
                                     </div>
                                     <div id="lastfm-controls">
-                                        <button id="lastfm-connect-btn" class="btn-secondary">Connect Last.fm</button>
+                                        <button id="lastfm-connect-btn" class="btn-secondary">
+                                            <use svg="!lucide/log-in.svg" size="16" aria-hidden="true" /><span
+                                                >Connect Last.fm</span
+                                            >
+                                        </button>
                                     </div>
                                 </div>
                                 <div id="lastfm-credential-auth" style="display: none">
@@ -4694,7 +5332,9 @@
                                         </div>
                                         <div class="setting-control">
                                             <button type="button" id="lastfm-login-credentials" class="btn-primary">
-                                                Sign In
+                                                <use svg="!lucide/log-in.svg" size="16" aria-hidden="true" /><span
+                                                    >Sign In</span
+                                                >
                                             </button>
                                             <button type="button" id="lastfm-use-oauth" class="btn-text">
                                                 Use the Browser Instead
@@ -4751,13 +5391,19 @@
                                             class="template-input"
                                         />
                                         <div class="setting-control">
-                                            <button id="lastfm-save-custom-creds" class="btn-secondary">Save</button>
+                                            <button id="lastfm-save-custom-creds" class="btn-secondary">
+                                                <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span
+                                                    >Save</span
+                                                >
+                                            </button>
                                             <button
                                                 id="lastfm-clear-custom-creds"
                                                 class="btn-secondary danger"
                                                 style="display: none"
                                             >
-                                                Clear
+                                                <use svg="!lucide/trash-2.svg" size="16" aria-hidden="true" /><span
+                                                    >Clear</span
+                                                >
                                             </button>
                                         </div>
                                     </div>
@@ -4765,7 +5411,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Libre.fm</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/music.svg" size="18" aria-hidden="true" />Libre.fm
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Libre.fm Account</span>
@@ -4774,7 +5422,11 @@
                                         >
                                     </div>
                                     <div id="librefm-controls">
-                                        <button id="librefm-connect-btn" class="btn-secondary">Connect Libre.fm</button>
+                                        <button id="librefm-connect-btn" class="btn-secondary">
+                                            <use svg="!lucide/log-in.svg" size="16" aria-hidden="true" /><span
+                                                >Connect Libre.fm</span
+                                            >
+                                        </button>
                                     </div>
                                 </div>
                                 <div class="setting-item" id="librefm-toggle-setting" style="display: none">
@@ -4800,7 +5452,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">ListenBrainz</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/music.svg" size="18" aria-hidden="true" />ListenBrainz
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">ListenBrainz Scrobbling</span>
@@ -4850,7 +5504,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Maloja</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/music.svg" size="18" aria-hidden="true" />Maloja
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Maloja Scrobbling</span>
@@ -4888,10 +5544,18 @@
                             </div>
                         </div>
                     </div>
-                    <div class="settings-tab-content" role="tabpanel" id="settings-tab-downloads">
+                    <div
+                        class="settings-tab-content"
+                        id="settings-tab-downloads"
+                        role="tabpanel"
+                        aria-labelledby="settings-tab-downloads-trigger"
+                        tabindex="0"
+                    >
                         <div class="settings-list">
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Quality</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/badge-check.svg" size="18" aria-hidden="true" />Quality
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Download Quality</span>
@@ -4929,7 +5593,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Bulk Downloads</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/download.svg" size="18" aria-hidden="true" />Bulk Downloads
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Bulk Download Method</span>
@@ -4957,7 +5623,11 @@
                                         <span class="label">Reset Saved Folder</span>
                                         <span class="description">Forget the Remembered Folder</span>
                                     </div>
-                                    <button id="reset-saved-folder-btn" class="btn-secondary">Reset</button>
+                                    <button id="reset-saved-folder-btn" class="btn-secondary">
+                                        <use svg="!lucide/rotate-ccw.svg" size="16" aria-hidden="true" /><span
+                                            >Reset</span
+                                        >
+                                    </button>
                                 </div>
                                 <div class="setting-item" id="single-to-folder-setting">
                                     <div class="info">
@@ -4986,7 +5656,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">File Naming</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/file-pen-line.svg" size="18" aria-hidden="true" />File Naming
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Filename Template</span>
@@ -5029,7 +5701,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Metadata and Extras</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/tags.svg" size="18" aria-hidden="true" />Metadata and Extras
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Write Artists Separately</span>
@@ -5065,7 +5739,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Playlist Files</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/list-music.svg" size="18" aria-hidden="true" />Playlist Files
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Generate M3U</span>
@@ -5107,7 +5783,7 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Generate JSON</span>
-                                        <span class="description">Include a JSON File With Full Metadata</span>
+                                        <span class="description">Include a JSON File with Full Metadata</span>
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="generate-json-toggle" />
@@ -5128,30 +5804,48 @@
                         </div>
                     </div>
 
-                    <div class="settings-tab-content" role="tabpanel" id="settings-tab-instances">
+                    <div
+                        class="settings-tab-content"
+                        id="settings-tab-instances"
+                        role="tabpanel"
+                        aria-labelledby="settings-tab-instances-trigger"
+                        tabindex="0"
+                    >
                         <div class="settings-list">
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Servers</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/server.svg" size="18" aria-hidden="true" />Servers
+                                </h3>
                                 <div id="api-instance-manager">
                                     <div class="setting-item">
                                         <div class="info">
                                             <span class="label">Server Order</span>
                                             <span class="description">Fastest Servers Are Used First</span>
                                         </div>
-                                        <button id="refresh-speed-test-btn" class="btn-secondary">Refresh List</button>
+                                        <button id="refresh-speed-test-btn" class="btn-secondary">
+                                            <use svg="!lucide/rotate-ccw.svg" size="16" aria-hidden="true" /><span
+                                                >Refresh List</span
+                                            >
+                                        </button>
                                     </div>
                                     <ul id="api-instance-list" class="instance-list"></ul>
                                 </div>
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Advanced</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/sliders-horizontal.svg" size="18" aria-hidden="true" />Advanced
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Custom Database and Sign-In</span>
                                         <span class="description">Use Your Own PocketBase and Auth Servers</span>
                                     </div>
-                                    <button id="custom-db-btn" class="btn-secondary">Configure</button>
+                                    <button id="custom-db-btn" class="btn-secondary">
+                                        <use svg="!lucide/settings.svg" size="16" aria-hidden="true" /><span
+                                            >Configure</span
+                                        >
+                                    </button>
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
@@ -5181,16 +5875,28 @@
                         </div>
                     </div>
 
-                    <div class="settings-tab-content" role="tabpanel" id="settings-tab-system">
+                    <div
+                        class="settings-tab-content"
+                        id="settings-tab-system"
+                        role="tabpanel"
+                        aria-labelledby="settings-tab-system-trigger"
+                        tabindex="0"
+                    >
                         <div class="settings-list">
                             <div class="settings-group">
-                                <h3 class="settings-group-title">General</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/settings.svg" size="18" aria-hidden="true" />General
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Keyboard Shortcuts</span>
                                         <span class="description">View and Customize Keyboard Shortcuts</span>
                                     </div>
-                                    <button id="customize-shortcuts-btn" class="btn-secondary">Customize</button>
+                                    <button id="customize-shortcuts-btn" class="btn-secondary">
+                                        <use svg="!lucide/settings.svg" size="16" aria-hidden="true" /><span
+                                            >Customize</span
+                                        >
+                                    </button>
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
@@ -5219,7 +5925,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Data</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/database.svg" size="18" aria-hidden="true" />Data
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Library Backup</span>
@@ -5228,8 +5936,16 @@
                                         >
                                     </div>
                                     <div class="setting-control">
-                                        <button id="export-library-btn" class="btn-secondary">Export</button>
-                                        <button id="import-library-btn" class="btn-secondary">Import</button>
+                                        <button id="export-library-btn" class="btn-secondary">
+                                            <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span
+                                                >Export</span
+                                            >
+                                        </button>
+                                        <button id="import-library-btn" class="btn-secondary">
+                                            <use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
+                                                >Import</span
+                                            >
+                                        </button>
                                         <input
                                             type="file"
                                             id="import-library-input"
@@ -5244,8 +5960,16 @@
                                         <span class="description">Export or Import All App Settings as JSON</span>
                                     </div>
                                     <div class="setting-control">
-                                        <button id="export-settings-btn" class="btn-secondary">Export</button>
-                                        <button id="import-settings-btn" class="btn-secondary">Import</button>
+                                        <button id="export-settings-btn" class="btn-secondary">
+                                            <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span
+                                                >Export</span
+                                            >
+                                        </button>
+                                        <button id="import-settings-btn" class="btn-secondary">
+                                            <use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
+                                                >Import</span
+                                            >
+                                        </button>
                                         <input
                                             type="file"
                                             id="import-settings-input"
@@ -5261,23 +5985,33 @@
                                             >Stores API Responses to Reduce Requests</span
                                         >
                                     </div>
-                                    <button id="clear-cache-btn" class="btn-secondary">Clear Cache</button>
+                                    <button id="clear-cache-btn" class="btn-secondary">
+                                        <use svg="!lucide/trash-2.svg" size="16" aria-hidden="true" /><span
+                                            >Clear Cache</span
+                                        >
+                                    </button>
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Blocked Content</span>
                                         <span class="description"
-                                            >Artists, Albums, and Tracks Hidden From Recommendations</span
+                                            >Artists, Albums, and Tracks Hidden from Recommendations</span
                                         >
                                     </div>
                                     <div class="setting-control">
-                                        <button id="manage-blocked-btn" class="btn-secondary">Manage</button>
+                                        <button id="manage-blocked-btn" class="btn-secondary">
+                                            <use svg="!lucide/settings.svg" size="16" aria-hidden="true" /><span
+                                                >Manage</span
+                                            >
+                                        </button>
                                         <button
                                             id="clear-all-blocked-btn"
                                             class="btn-secondary danger"
                                             style="display: none"
                                         >
-                                            Clear All
+                                            <use svg="!lucide/trash-2.svg" size="16" aria-hidden="true" /><span
+                                                >Clear All</span
+                                            >
                                         </button>
                                     </div>
                                 </div>
@@ -5301,7 +6035,9 @@
                             </div>
 
                             <div class="settings-group">
-                                <h3 class="settings-group-title">Danger Zone</h3>
+                                <h3 class="settings-group-title">
+                                    <use svg="!lucide/triangle-alert.svg" size="18" aria-hidden="true" />Danger Zone
+                                </h3>
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Reset Local Data</span>
@@ -5309,7 +6045,11 @@
                                             >Clear All Local Storage and Cache (Cloud Sync Is Kept)</span
                                         >
                                     </div>
-                                    <button id="reset-local-data-btn" class="btn-secondary danger">Reset</button>
+                                    <button id="reset-local-data-btn" class="btn-secondary danger">
+                                        <use svg="!lucide/rotate-ccw.svg" size="16" aria-hidden="true" /><span
+                                            >Reset</span
+                                        >
+                                    </button>
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
@@ -5319,7 +6059,9 @@
                                         >
                                     </div>
                                     <button id="auth-clear-cloud-btn" class="btn-secondary danger">
-                                        Clear Cloud Data
+                                        <use svg="!lucide/trash-2.svg" size="16" aria-hidden="true" /><span
+                                            >Clear Cloud Data</span
+                                        >
                                     </button>
                                 </div>
                             </div>
@@ -5382,12 +6124,12 @@
                         </div>
                         <div class="prose">
                             <p>
-                                This Is an Independent Client and Is Not Affiliated With or Endorsed by Any Music
+                                This Is an Independent Client and Is Not Affiliated with or Endorsed by Any Music
                                 Streaming Service.
                             </p>
                             <p>
                                 This Application Does Not Host, Store, or Distribute Any Media Files. All Content Comes
-                                From Third-Party Services and APIs That Are Publicly Available on the Internet. We Do
+                                from Third-Party Services and APIs That Are Publicly Available on the Internet. We Do
                                 Not Control Those Sources and Are Not Responsible for Their Accuracy, Availability, or
                                 Legality.
                             </p>
@@ -5422,16 +6164,34 @@
                         </div>
                     </header>
                     <div class="panel button-stack" id="auth-buttons-container">
-                        <button type="button" id="auth-connect-btn" class="btn-secondary">Continue With Google</button>
-                        <button type="button" id="auth-github-btn" class="btn-secondary">Continue With GitHub</button>
-                        <button type="button" id="auth-discord-btn" class="btn-secondary">Continue With Discord</button>
+                        <button type="button" id="auth-connect-btn" class="btn-secondary">
+                            <use svg="!lucide/log-in.svg" size="16" aria-hidden="true" /><span
+                                >Continue with Google</span
+                            >
+                        </button>
+                        <button type="button" id="auth-github-btn" class="btn-secondary">
+                            <use svg="!lucide/log-in.svg" size="16" aria-hidden="true" /><span
+                                >Continue with GitHub</span
+                            >
+                        </button>
+                        <button type="button" id="auth-discord-btn" class="btn-secondary">
+                            <use svg="!lucide/log-in.svg" size="16" aria-hidden="true" /><span
+                                >Continue with Discord</span
+                            >
+                        </button>
                         <button type="button" id="toggle-email-auth-btn" class="btn-secondary">
-                            Continue With Email
+                            <use svg="!lucide/log-in.svg" size="16" aria-hidden="true" /><span
+                                >Continue with Email</span
+                            >
                         </button>
                     </div>
                     <div class="panel button-stack" id="account-signed-in" hidden>
-                        <button type="button" id="view-my-profile-btn" class="btn-secondary">View Profile</button>
-                        <button type="button" id="auth-sign-out-btn" class="btn-secondary danger">Sign Out</button>
+                        <button type="button" id="view-my-profile-btn" class="btn-secondary">
+                            <use svg="!lucide/eye.svg" size="16" aria-hidden="true" /><span>View Profile</span>
+                        </button>
+                        <button type="button" id="auth-sign-out-btn" class="btn-secondary danger">
+                            <use svg="!lucide/log-out.svg" size="16" aria-hidden="true" /><span>Sign Out</span>
+                        </button>
                     </div>
                     <div class="prose" id="account-privacy">
                         <p>
@@ -5761,11 +6521,11 @@
                     />
                     <div class="details">
                         <div class="title-row">
-                            <div class="title">Select a Song</div>
+                            <a class="title">Select a Song</a>
                             <span class="np-quality"></span>
                         </div>
                         <div class="artist"></div>
-                        <div class="album"></div>
+                        <a class="album"></a>
                     </div>
                     <button
                         type="button"
@@ -5822,7 +6582,17 @@
                     </div>
                     <div class="progress-container">
                         <span id="current-time">0:00</span>
-                        <div id="progress-bar" class="progress-bar">
+                        <div
+                            id="progress-bar"
+                            class="progress-bar"
+                            role="slider"
+                            tabindex="0"
+                            aria-label="Playback Position"
+                            aria-valuemin="0"
+                            aria-valuemax="1"
+                            aria-valuenow="0"
+                            aria-disabled="true"
+                        >
                             <div id="progress-fill" class="progress-fill"></div>
                             <div id="seek-tooltip" class="seek-tooltip"></div>
                         </div>
@@ -5885,7 +6655,16 @@
                         <button type="button" id="volume-btn" class="btn-icon" aria-label="Mute" data-tooltip="Mute">
                             <use svg="!lucide/volume-2.svg" size="20" />
                         </button>
-                        <div id="volume-bar" class="volume-bar">
+                        <div
+                            id="volume-bar"
+                            class="volume-bar"
+                            role="slider"
+                            tabindex="0"
+                            aria-label="Volume"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                        >
                             <div id="volume-fill" class="volume-fill"></div>
                             <span id="volume-tooltip" class="volume-tooltip"></span>
                         </div>

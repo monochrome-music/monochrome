@@ -2,7 +2,8 @@ import { SVG_EYE, SVG_EYE_OFF, SVG_REPEAT_ONE, SVG_REPEAT, SVG_MUTE, SVG_VOLUME 
 import { sidePanelManager } from '../side-panel.js';
 import { navigate } from '../navigation.js';
 import { visualizerSettings } from '../storage.js';
-import { formatTime } from '../utils.js';
+import { formatTime, REPEAT_MODE } from '../utils.js';
+import { bindSliderKeys, updateSliderValue } from './components/slider.ts';
 
 export const setFullscreenUIToggleIcon = (button, visualizerOnlyMode) => {
     if (!button) return;
@@ -327,17 +328,18 @@ export const fullscreenControls = {
         shuffleBtn.onclick = () => {
             this.player.toggleShuffle();
             shuffleBtn.classList.toggle('active', this.player.shuffleActive);
+            shuffleBtn.setAttribute('aria-pressed', String(this.player.shuffleActive));
         };
 
-        repeatBtn.onclick = async () => {
-            const mode = await this.player.toggleRepeat();
-            repeatBtn.classList.toggle('active', mode !== 0);
-            if (mode === 2) {
-                repeatBtn.innerHTML = SVG_REPEAT_ONE(24);
-            } else {
-                repeatBtn.innerHTML = SVG_REPEAT(24);
-            }
+        const updateRepeat = (mode) => {
+            repeatBtn.classList.toggle('active', mode !== REPEAT_MODE.OFF);
+            repeatBtn.innerHTML = mode === REPEAT_MODE.ONE ? SVG_REPEAT_ONE(24) : SVG_REPEAT(24);
+            const label =
+                mode === REPEAT_MODE.ONE ? 'Repeat Track' : mode === REPEAT_MODE.ALL ? 'Repeat Queue' : 'Repeat';
+            repeatBtn.dataset.tooltip = label;
+            repeatBtn.setAttribute('aria-label', label);
         };
+        repeatBtn.onclick = async () => updateRepeat(await this.player.toggleRepeat());
 
         if (visualizerBtn) {
             visualizerBtn.onclick = async () => {
@@ -409,6 +411,18 @@ export const fullscreenControls = {
                 if (!isNaN(duration)) void this.player.seekTo(seekPosition * duration, { resume: wasFsPlaying });
             },
         });
+        bindSliderKeys(
+            progressBar,
+            5,
+            (value) => {
+                const { duration } = this.player.activeElement;
+                if (!Number.isFinite(duration) || duration <= 0) return;
+                const time = Math.min(value, duration);
+                updateSliderValue(progressBar, time, duration, formatTime(time));
+                void this.player.seekTo(time);
+            },
+            signal
+        );
 
         progressBar.addEventListener(
             'mousemove',
@@ -436,11 +450,8 @@ export const fullscreenControls = {
         }
 
         shuffleBtn.classList.toggle('active', this.player.shuffleActive);
-        const mode = this.player.repeatMode;
-        repeatBtn.classList.toggle('active', mode !== 0);
-        if (mode === 2) {
-            repeatBtn.innerHTML = SVG_REPEAT_ONE(24);
-        }
+        shuffleBtn.setAttribute('aria-pressed', String(this.player.shuffleActive));
+        updateRepeat(this.player.repeatMode);
 
         // Fullscreen volume controls
         const fsVolumeBtn = document.getElementById('fs-volume-btn');
@@ -455,6 +466,10 @@ export const fullscreenControls = {
                 fsVolumeBtn.innerHTML = muted || volume === 0 ? SVG_MUTE(20) : SVG_VOLUME(20);
                 fsVolumeBtn.classList.toggle('muted', muted || volume === 0);
                 const effectiveVolume = muted ? 0 : volume * 100;
+                const muteLabel = muted ? 'Unmute' : 'Mute';
+                fsVolumeBtn.setAttribute('aria-label', muteLabel);
+                fsVolumeBtn.dataset.tooltip = muteLabel;
+                updateSliderValue(fsVolumeBar, effectiveVolume, 100, `${Math.round(effectiveVolume)}%`);
                 fsVolumeFill.style.setProperty('--fs-volume-level', `${effectiveVolume}%`);
                 fsVolumeFill.style.width = `${effectiveVolume}%`;
             };
@@ -487,17 +502,17 @@ export const fullscreenControls = {
                 el.addEventListener('wheel', handleFsVolumeWheel, { passive: false, signal });
             });
 
-            bindBarDrag(fsVolumeBar, {
-                onMove: (volume) => {
-                    this.player.setVolume(volume);
-                    const activeEl = this.player.activeElement;
-                    if (activeEl.muted && volume > 0) {
-                        activeEl.muted = false;
-                        localStorage.setItem('muted', false);
-                    }
-                    updateFsVolumeUI();
-                },
-            });
+            const setVolume = (volume) => {
+                this.player.setVolume(volume);
+                const activeEl = this.player.activeElement;
+                if (activeEl.muted && volume > 0) {
+                    activeEl.muted = false;
+                    localStorage.setItem('muted', false);
+                }
+                updateFsVolumeUI();
+            };
+            bindBarDrag(fsVolumeBar, { onMove: setVolume });
+            bindSliderKeys(fsVolumeBar, 5, (value) => setVolume(value / 100), signal);
 
             this.player.activeElement.addEventListener('volumechange', updateFsVolumeUI, { signal });
             window.addEventListener('volume-change', updateFsVolumeUI, { signal });
@@ -511,12 +526,13 @@ export const fullscreenControls = {
             const duration = activeEl.duration || 0;
             const current = activeEl.currentTime || 0;
 
-            if (duration > 0 && !this.player.isLoadingTrack) {
+            if (Number.isFinite(duration) && duration > 0 && !this.player.isLoadingTrack) {
                 // Only update progress if not currently seeking (user is dragging)
                 if (!isFsSeeking) {
                     const percent = (current / duration) * 100;
                     progressFill.style.width = `${percent}%`;
                     currentTimeEl.textContent = formatTime(current);
+                    updateSliderValue(progressBar, current, duration, formatTime(current));
                 }
                 totalDurationEl.textContent = formatTime(duration);
             }

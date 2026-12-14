@@ -17,7 +17,16 @@ import { db } from './db.js';
 import { syncManager } from './accounts/pocketbase.js';
 import { showNotification } from './notifications.js';
 import { downloadTracks } from './downloads.js';
-import { SVG_CLOSE, SVG_DOWNLOAD, SVG_GRIP, SVG_HEART, SVG_HEART_FILLED, SVG_LIST_PLUS, SVG_TRASH } from './icons.js';
+import {
+    SVG_CLOSE,
+    SVG_DOWNLOAD,
+    SVG_GRIP,
+    SVG_HEART,
+    SVG_HEART_FILLED,
+    SVG_LIST_PLUS,
+    SVG_PLAY,
+    SVG_TRASH,
+} from './icons.js';
 import { hapticSuccess } from './haptics.js';
 import { getLocalFilesSupportInfo } from './platform-detection.js';
 
@@ -163,6 +172,10 @@ export function initializeUIInteractions(player, api, ui) {
         const isPlaying = index === player.currentQueueIndex;
         const isBlocked = contentBlockingSettings?.shouldHideTrack(track);
         const trackTitle = getTrackTitle(track);
+        const title = escapeHtml(trackTitle);
+        const playButton = isBlocked
+            ? `<span class="track-title">${title}</span>`
+            : `<button type="button" class="track-title track-play-btn" aria-label="Play ${title}" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" data-tooltip="Play Track. Move With Alt + Up or Down.">${SVG_PLAY(14)}<span>${title}</span></button>`;
         const trackArtists = getTrackArtists(track, { fallback: 'Unknown' });
         let qualityBadge = '';
         if (isPlaying && player.currentStreamInfo) {
@@ -190,7 +203,7 @@ export function initializeUIInteractions(player, api, ui) {
                 <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}" alt=""
                      class="track-item-cover" loading="lazy">
                 <div class="track-item-details">
-                    <div class="title"><span class="track-title">${escapeHtml(trackTitle)}</span>${qualityBadge}</div>
+                    <div class="title">${playButton}${qualityBadge}</div>
                     <div class="artist">${escapeHtml(trackArtists)}</div>
                 </div>
             </div>
@@ -352,6 +365,21 @@ export function initializeUIInteractions(player, api, ui) {
     const attachQueueListeners = async (container) => {
         if (container._queueListenersAttached) return;
 
+        container.addEventListener('keydown', async (e) => {
+            if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !['ArrowUp', 'ArrowDown'].includes(e.key)) return;
+            const button = e.target.closest('.track-play-btn');
+            if (!button) return;
+            e.preventDefault();
+            if (e.repeat) return;
+            const index = Number(button.closest('.queue-track-item').dataset.queueIndex);
+            const destination = index + (e.key === 'ArrowUp' ? -1 : 1);
+            if (destination < 0 || destination >= player.getCurrentQueue().length) return;
+            await player.moveInQueue(index, destination);
+            await refreshQueuePanel();
+            container.querySelector(`[data-queue-index="${destination}"] .track-play-btn`)?.focus();
+            showNotification(`Moved Track to Position ${destination + 1}`);
+        });
+
         container.addEventListener('click', async (e) => {
             const item = e.target.closest('.queue-track-item');
             if (!item) return;
@@ -360,8 +388,14 @@ export function initializeUIInteractions(player, api, ui) {
             const removeBtn = e.target.closest('.queue-remove-btn');
             if (removeBtn) {
                 e.stopPropagation();
+                const shouldRestoreFocus = document.activeElement === removeBtn;
                 player.removeFromQueue(index);
                 await refreshQueuePanel();
+                if (shouldRestoreFocus) {
+                    const nextIndex = Math.min(index, player.getCurrentQueue().length - 1);
+                    const destination = container.querySelector(`[data-queue-index="${nextIndex}"] .queue-remove-btn`);
+                    (destination || document.getElementById('side-panel-title'))?.focus();
+                }
                 return;
             }
 
@@ -384,8 +418,10 @@ export function initializeUIInteractions(player, api, ui) {
 
             if (item.classList.contains('blocked')) return;
 
+            const focusedPlay = e.target.closest('.track-play-btn') === document.activeElement;
             player.playAtIndex(index);
             await refreshQueuePanel();
+            if (focusedPlay) container.querySelector(`[data-queue-index="${index}"] .track-play-btn`)?.focus();
         });
 
         container.addEventListener('contextmenu', async (e) => {
@@ -588,85 +624,6 @@ export function initializeUIInteractions(player, api, ui) {
         if (name) name.textContent = e.target.files[0]?.name || 'No File Chosen';
     });
 
-    // Tooltip for truncated text (desktop hover only)
-    const canUseHoverTooltips = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    let tooltipEl = null;
-
-    if (canUseHoverTooltips) {
-        tooltipEl = document.getElementById('custom-tooltip');
-        if (!tooltipEl) {
-            tooltipEl = document.createElement('div');
-            tooltipEl.id = 'custom-tooltip';
-            document.body.appendChild(tooltipEl);
-        }
-
-        const updateTooltipPosition = (e) => {
-            const x = e.clientX + 15;
-            const y = e.clientY + 15;
-
-            // Prevent going off-screen
-            const rect = tooltipEl.getBoundingClientRect();
-            const winWidth = window.innerWidth;
-            const winHeight = window.innerHeight;
-
-            let finalX = x;
-            let finalY = y;
-
-            if (x + rect.width > winWidth) {
-                finalX = e.clientX - rect.width - 10;
-            }
-
-            if (y + rect.height > winHeight) {
-                finalY = e.clientY - rect.height - 10;
-            }
-
-            // Ensure it stays within viewport
-            if (finalX < 5) finalX = 5;
-            if (finalY < 5) finalY = 5;
-            if (finalX + rect.width > winWidth - 5) finalX = winWidth - rect.width - 5;
-            if (finalY + rect.height > winHeight - 5) finalY = winHeight - rect.height - 5;
-
-            tooltipEl.style.transform = `translate(${finalX}px, ${finalY}px)`;
-            // Reset top/left to 0 since we use transform
-            tooltipEl.style.top = '0';
-            tooltipEl.style.left = '0';
-        };
-
-        document.body.addEventListener('mouseover', (e) => {
-            const selector =
-                '.card-title a, .card-subtitle, .track-title, .track-item-details .artist, .now-playing-bar .artist, .now-playing-bar .album, .pinned-item-name';
-            const target = e.target.closest(selector);
-
-            if (target && !e.target.closest('.served-quality-badge')) {
-                // Remove native title if present to avoid double tooltip
-                if (target.hasAttribute('title')) {
-                    target.removeAttribute('title');
-                }
-
-                if (target.scrollWidth > target.clientWidth) {
-                    tooltipEl.innerHTML = target.innerHTML.trim();
-                    tooltipEl.classList.add('visible');
-                    updateTooltipPosition(e);
-
-                    const moveHandler = (moveEvent) => {
-                        updateTooltipPosition(moveEvent);
-                    };
-
-                    const outHandler = () => {
-                        tooltipEl.classList.remove('visible');
-                        target.removeEventListener('mousemove', moveHandler);
-                        target.removeEventListener('mouseleave', outHandler);
-                        target.removeEventListener('click', outHandler);
-                    };
-
-                    target.addEventListener('mousemove', moveHandler);
-                    target.addEventListener('mouseleave', outHandler);
-                    target.addEventListener('click', outHandler);
-                }
-            }
-        });
-    }
-
     document.body.addEventListener('mouseover', (e) => {
         const box = e.target.closest('.now-playing-bar .title-text');
         if (!box || box.classList.contains('marquee')) return;
@@ -739,17 +696,7 @@ export function initializeUIInteractions(player, api, ui) {
     );
     window.addEventListener('scroll', hideStreamInfo, true);
 
-    // Hide tooltip and context menu on any click to be safe
     document.addEventListener('mousedown', (e) => {
-        if (tooltipEl) {
-            tooltipEl.classList.remove('visible');
-        }
         if (!(e.target instanceof Element && e.target.closest('.served-quality-badge'))) hideStreamInfo();
-
-        if (e.target instanceof Element && e.target.closest('.track-menu-btn, [data-action="card-menu"]')) return;
-        const contextMenu = document.getElementById('context-menu');
-        if (contextMenu && contextMenu.style.display === 'block' && !contextMenu.contains(e.target)) {
-            contextMenu.style.display = 'none';
-        }
     });
 }
