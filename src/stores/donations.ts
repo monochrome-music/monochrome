@@ -31,6 +31,7 @@ interface DonationsState {
     selectCoin: (code: string) => void;
     submit: (request: Omit<DonationRequest, 'coin'>) => Promise<void>;
     open: (id: string) => void;
+    track: (id: string) => Promise<void>;
     reset: () => void;
     watch: () => () => void;
 }
@@ -144,6 +145,16 @@ export const useDonations = create<DonationsState>()((set, get) => {
                 }));
             } finally {
                 set({ creating: false });
+            }
+        },
+
+        track: async (id) => {
+            try {
+                const donation = await fetchDonation(id);
+                rememberDonation(donation);
+                set((state) => ({ donations: { ...state.donations, [id]: donation }, history: historyIds() }));
+            } catch {
+                return;
             }
         },
 

@@ -1,7 +1,7 @@
 import { formatCrypto } from './format';
 import type { Donation } from './types';
 
-export const DONATION_STEPS = ['Details', 'Send', 'Confirming', 'Received'] as const;
+const DONATION_STEPS = ['Details', 'Send', 'Confirming', 'Received'] as const;
 
 const DONE = new Set(['confirmed', 'sending', 'finished', 'partially_paid']);
 const DEAD = new Set(['failed', 'refunded', 'expired']);

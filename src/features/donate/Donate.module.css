@@ -310,3 +310,11 @@
         padding: var(--space-4);
     }
 }
+
+.embed {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color-scheme: dark;
+}

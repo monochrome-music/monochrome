@@ -32,11 +32,9 @@ function HistoryRow({ donation, current, onOpen }: { donation: Donation; current
     );
 }
 
-export function DonationHistory({ onOpen }: { onOpen: () => void }) {
+export function DonationHistory({ current, onOpen }: { current?: string; onOpen: (id: string) => void }) {
     const history = useDonations((state) => state.history);
     const donations = useDonations((state) => state.donations);
-    const viewing = useDonations((state) => state.viewing);
-    const open = useDonations((state) => state.open);
     const rows = history.flatMap((id) => donations[id] ?? []);
     if (!rows.length) return null;
     return (
@@ -48,11 +46,8 @@ export function DonationHistory({ onOpen }: { onOpen: () => void }) {
                 <HistoryRow
                     key={donation.id}
                     donation={donation}
-                    current={donation.id === viewing}
-                    onOpen={() => {
-                        onOpen();
-                        open(donation.id);
-                    }}
+                    current={donation.id === current}
+                    onOpen={() => onOpen(donation.id)}
                 />
             ))}
         </section>

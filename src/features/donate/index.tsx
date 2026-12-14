@@ -1,52 +1,53 @@
-import { useEffect } from 'react';
-import { useLocation } from 'wouter';
+import { useEffect, useState } from 'react';
+import { useLocation, useParams } from 'wouter';
 import type { ReminderMethod } from '@/engine/donations/types';
 import { useDonations } from '@/stores/donations';
-import { CardPanel } from './CardPanel';
-import { CryptoPanel } from './CryptoPanel';
 import styles from './Donate.module.css';
+import { DonateEmbed } from './DonateEmbed';
 import { DonateHero } from './DonateSide';
 import { DonationHistory } from './DonationHistory';
-import { MethodPicker } from './MethodPicker';
 import { OtherWays } from './OtherWays';
-import { ReminderModal } from './ReminderModal';
 import { ReminderSection } from './ReminderSection';
+
+const ID = /^[A-Za-z0-9]{8,40}$/;
 
 export default function DonatePage() {
     const [location, navigate] = useLocation();
+    const params = useParams<{ id?: string }>();
     const method: ReminderMethod = location === '/donate/card' ? 'card' : 'crypto';
+    const initial = params.id && (params.id === 'card' || ID.test(params.id)) ? params.id : '';
+    const [frame, setFrame] = useState({ path: initial, key: 0 });
 
     useEffect(() => {
-        const { loadGoal, loadCoins, loadHistory, watch } = useDonations.getState();
+        const { loadGoal, loadHistory } = useDonations.getState();
         void loadGoal(true);
-        void loadCoins();
         void loadHistory();
-        return watch();
     }, []);
 
-    const select = (next: ReminderMethod) => navigate(next === 'card' ? '/donate/card' : '/donate', { replace: true });
+    const onPath = (path: string) => {
+        const id = ID.test(path) ? path : '';
+        navigate(id ? `/donate/${id}` : '/donate', { replace: true });
+        if (id) void useDonations.getState().track(id);
+    };
+
+    const open = (id: string) => {
+        navigate(`/donate/${id}`, { replace: true });
+        setFrame((f) => ({ path: id, key: f.key + 1 }));
+    };
 
     return (
         <div className={styles.page}>
             <DonateHero />
             <div className={styles.layout}>
                 <div className={styles.main}>
-                    <MethodPicker value={method} onChange={select} />
-                    <section
-                        key={method}
-                        className={styles.panel}
-                        aria-label={method === 'crypto' ? 'Crypto' : 'Gift card'}
-                    >
-                        {method === 'crypto' ? <CryptoPanel /> : <CardPanel />}
-                    </section>
+                    <DonateEmbed key={frame.key} path={frame.path} onPath={onPath} />
                 </div>
                 <aside className={styles.aside}>
-                    <DonationHistory onOpen={() => select('crypto')} />
+                    <DonationHistory current={params.id} onOpen={open} />
                     <ReminderSection method={method} />
                     <OtherWays />
                 </aside>
             </div>
-            <ReminderModal />
         </div>
     );
 }
