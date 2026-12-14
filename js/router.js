@@ -43,7 +43,7 @@ export function createRouter(ui) {
             if (p.startsWith('monochrome/')) {
                 return { provider: 'tracks', id: p.slice(11) };
             }
-            return { provider: null, id: p };
+            return { provider: null, id: p.replace(/%3A/gi, ':') };
         };
 
         switch (page) {

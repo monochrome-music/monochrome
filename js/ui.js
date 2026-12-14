@@ -4288,6 +4288,14 @@ export class UIRenderer {
         `;
 
         try {
+            if (!provider && /^\d{1,12}$/.test(String(albumId))) {
+                const hint = await db.getFavorite('album', albumId);
+                const resolved = await this.api.resolveLegacyAlbum(albumId, hint).catch(() => null);
+                if (resolved && resolved !== albumId) {
+                    window.history.replaceState(window.history.state, '', `/album/${resolved}`);
+                    albumId = resolved;
+                }
+            }
             const { album, tracks } = await this.api.getAlbum(albumId, provider);
             this.currentAlbumId = albumId;
 

@@ -447,11 +447,25 @@ export class MusicAPI {
                 .toLowerCase()
                 .replace(/\s+/g, ' ')
                 .trim();
+        const loose = (v) =>
+            String(v || '')
+                .replace(/[º°ª]/g, '')
+                .normalize('NFKD')
+                .toLowerCase()
+                .replace(/\s*[([].*?[)\]]/g, '')
+                .replace(/\p{M}|[^\p{L}\p{N}]+/gu, '');
         const res = await this.searchAlbums(`${artist} ${title}`.trim()).catch(() => null);
-        const hit = (res?.items || []).find(
-            (a) => norm(a.title) === norm(title) && (!artist || norm(a.artist?.name || a.artists?.[0]?.name) === artist)
-        );
+        const items = res?.items || [];
+        const artistOf = (a) => a.artist?.name || a.artists?.[0]?.name;
+        const hit =
+            items.find((a) => norm(a.title) === norm(title) && (!artist || norm(artistOf(a)) === norm(artist))) ||
+            items.find((a) => loose(a.title) === loose(title) && (!artist || loose(artistOf(a)) === loose(artist)));
         return hit?.id ?? null;
+    }
+
+    async resolveLegacyAlbum(id, hint) {
+        if (!/^\d{1,12}$/.test(String(id)) || !hint?.title) return null;
+        return this.findAlbumByTitle({ album: { title: hint.title }, artist: hint.artist, artists: hint.artists });
     }
 
     isTracksId(id, type = null, provider = null) {
