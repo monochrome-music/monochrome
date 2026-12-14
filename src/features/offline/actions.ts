@@ -1,8 +1,8 @@
+import { currentDownloadQuality } from '@/engine/downloads';
 import { removeOffline, removeOfflineCollection, saveOffline } from '@/engine/offline/library';
 import { canSaveOffline } from '@/engine/offline/model';
 import type { Track } from '@/engine/types';
 import { collectionOffline, useOffline } from '@/stores/offline';
-import { usePlayer } from '@/stores/player';
 import { toast } from '@/ui';
 
 export const toggleOffline = async (tracks: readonly Track[], name: string, collection?: string): Promise<void> => {
@@ -29,7 +29,7 @@ export const toggleOffline = async (tracks: readonly Track[], name: string, coll
                 : `Downloading ${missing} tracks for offline`
         );
     }
-    const result = await saveOffline(eligible, { quality: usePlayer.getState().quality, collection });
+    const result = await saveOffline(eligible, { quality: currentDownloadQuality(), collection });
     if (result.failed) toast.error(`${result.failed} of ${result.failed + result.saved} offline downloads failed`);
     else if (result.saved || collection) {
         toast.success(

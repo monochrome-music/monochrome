@@ -10,4 +10,4 @@ export {
     updateDownloadSettings,
     type DownloadSettings,
 } from './settings';
-export { downloadManager, enqueueBulkDownload, enqueueTrackDownload } from './service';
+export { currentDownloadQuality, downloadManager, enqueueBulkDownload, enqueueTrackDownload } from './service';

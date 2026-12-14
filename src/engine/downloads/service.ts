@@ -14,7 +14,7 @@ import { runSingleDownload } from './single';
 
 export const downloadManager = new DownloadManager();
 
-const currentDownloadQuality = (): DownloadQuality => toDownloadQuality(getSetting(SETTINGS.downloadQuality));
+export const currentDownloadQuality = (): DownloadQuality => toDownloadQuality(getSetting(SETTINGS.downloadQuality));
 
 const PHASE_LABELS: Record<TrackProgress['phase'], string> = {
     resolving: 'Resolving',

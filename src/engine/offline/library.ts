@@ -1,6 +1,7 @@
 import { imageUrl } from '@/engine/api/images';
 import { SpeedMeter } from '@/engine/downloads/meter';
 import { downloadManager, trackReport } from '@/engine/downloads/service';
+import { streamQuality, type DownloadQuality } from '@/engine/downloads/formats';
 import { downloadTrackBlob, type TrackDownloadOptions } from '@/engine/downloads/track';
 import type { Quality, Track } from '@/engine/types';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
@@ -129,13 +130,13 @@ const dropFiles = async (files: readonly string[]) => {
     await deleteFiles(files);
 };
 
-const store = async (track: Track, quality: Quality, options: TrackDownloadOptions) => {
+const store = async (track: Track, quality: DownloadQuality, options: TrackDownloadOptions) => {
     const { blob, extension } = await downloadTrackBlob(track, quality, options);
     const file = `${fileBase(track.id)}.${extension}`;
     const size = await writeFile(file, blob);
     const art = await saveCover(track.album?.cover);
     const old = entries.get(track.id);
-    entries.set(track.id, { key: track.id, file, size, quality, addedAt: Date.now(), track, ...art });
+    entries.set(track.id, { key: track.id, file, size, quality: streamQuality(quality), addedAt: Date.now(), track, ...art });
     if (old && old.file !== file) await dropFiles([old.file]);
     await persist();
     emit();
@@ -153,7 +154,7 @@ const awaitJob = (id: string) =>
         });
     });
 
-const download = (track: Track, quality: Quality): Promise<void> => {
+const download = (track: Track, quality: DownloadQuality): Promise<void> => {
     const id = downloadManager.enqueue({
         key: `offline:${track.id}`,
         kind: 'offline',
@@ -169,7 +170,7 @@ const download = (track: Track, quality: Quality): Promise<void> => {
     return id ? awaitJob(id) : Promise.resolve();
 };
 
-const enqueue = (track: Track, quality: Quality): Promise<void> => {
+const enqueue = (track: Track, quality: DownloadQuality): Promise<void> => {
     const existing = pending.get(track.id);
     if (existing) return existing;
     const job = download(track, quality).finally(() => {
@@ -182,7 +183,7 @@ const enqueue = (track: Track, quality: Quality): Promise<void> => {
 
 export const saveOffline = async (
     tracks: readonly Track[],
-    { quality, collection }: { quality: Quality; collection?: string }
+    { quality, collection }: { quality: DownloadQuality; collection?: string }
 ): Promise<SaveResult> => {
     await initOffline();
     const eligible = tracks.filter(canSaveOffline);
