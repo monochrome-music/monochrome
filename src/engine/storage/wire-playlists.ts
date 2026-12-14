@@ -1,9 +1,13 @@
 import type { UserPlaylist } from '../types';
-import type { StoredUserPlaylist } from './stored';
+import type { StoredTrack, StoredUserPlaylist } from './stored';
 import { decodeTrack, encodeTrack } from './wire';
 
 export const decodeUserPlaylist = (raw: StoredUserPlaylist): UserPlaylist => {
-    const tracks = Array.isArray(raw.tracks) ? raw.tracks.map(decodeTrack) : [];
+    const tracks = Array.isArray(raw.tracks)
+        ? raw.tracks
+              .filter((track: StoredTrack | null) => track && typeof track === 'object' && track.id != null)
+              .map(decodeTrack)
+        : [];
     return {
         id: String(raw.id),
         name: raw.name || 'Untitled Playlist',
