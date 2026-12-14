@@ -143,7 +143,14 @@ export class PlayerCore {
                 element.playbackRate = 1;
             }
         }
-        element.preservesPitch = getSetting(SETTINGS.preservePitch);
+        const pitch = getSetting(SETTINGS.preservePitch);
+        if (element.preservesPitch === pitch) return;
+        element.preservesPitch = pitch;
+        if (element.paused || element.readyState < 2) return;
+        const { playbackRate, currentTime } = element;
+        element.playbackRate = playbackRate === 1 ? 1.001 : 1;
+        element.playbackRate = playbackRate;
+        element.currentTime = Math.max(0, currentTime - 0.01);
     }
 
     setMuted(muted: boolean): void {
