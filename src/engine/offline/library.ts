@@ -10,6 +10,7 @@ import { keepOfflineCovers, offlineCoverUrl, setOfflineCover } from './covers';
 import {
     clearFiles,
     deleteFiles,
+    fileUrl,
     listFiles,
     offlineSupported,
     readFile,
@@ -98,7 +99,7 @@ export const offlineStream = async (id: string): Promise<{ url: string; quality:
     if (!entry) return null;
     let url = audioUrls.get(entry.file);
     if (!url) {
-        url = URL.createObjectURL(await readFile(entry.file));
+        url = (await fileUrl(entry.file)) ?? URL.createObjectURL(await readFile(entry.file));
         audioUrls.set(entry.file, url);
     }
     return { url, quality: entry.quality };

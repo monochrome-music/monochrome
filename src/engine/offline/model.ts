@@ -1,3 +1,5 @@
+import type { StoredTrack } from '@/engine/storage/stored';
+import { decodeTrack } from '@/engine/storage/wire';
 import type { Quality, Track } from '@/engine/types';
 
 export interface OfflineEntry {
@@ -39,13 +41,23 @@ export const canSaveOffline = (track: Track): boolean => track.source.type === '
 export const isCollectionSaved = (keys: readonly string[] | undefined, saved: ReadonlySet<string>): boolean =>
     !!keys?.length && keys.every((key) => saved.has(key));
 
+const isTrack = (raw: unknown): raw is Track =>
+    !!raw && typeof raw === 'object' && (raw as Track).kind === 'track' && !!(raw as Track).source;
+
 export const restoreIndex = (index: OfflineIndex | null, sizes: ReadonlyMap<string, number>): RestoredIndex => {
     const entries: OfflineEntry[] = [];
     let dirty = false;
-    for (const { coverFile, ...entry } of index?.tracks ?? []) {
-        const size = sizes.get(entry.file);
-        if (size === undefined) dirty = true;
-        else entries.push(coverFile && sizes.has(coverFile) ? { ...entry, coverFile, size } : { ...entry, size });
+    for (const { coverFile, ...raw } of index?.tracks ?? []) {
+        const size = sizes.get(raw.file);
+        if (size === undefined || !raw.track) {
+            dirty = true;
+            continue;
+        }
+        const current = isTrack(raw.track);
+        if (!current) dirty = true;
+        const track = current ? raw.track : decodeTrack(raw.track as unknown as StoredTrack);
+        const entry = { ...raw, key: String(raw.key), track, quality: raw.quality || track.audioQuality };
+        entries.push(coverFile && sizes.has(coverFile) ? { ...entry, coverFile, size } : { ...entry, size });
     }
     const known = new Set(entries.flatMap((entry) => [entry.file, ...(entry.coverFile ? [entry.coverFile] : [])]));
     return {

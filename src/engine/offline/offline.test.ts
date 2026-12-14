@@ -87,6 +87,33 @@ describe('isCollectionSaved', () => {
 });
 
 describe('restoreIndex', () => {
+    test('upgrades entries written by the v1 desktop app', () => {
+        const legacy = {
+            key: '123456',
+            file: 'v1.flac',
+            size: 1,
+            quality: 'LOSSLESS',
+            addedAt: 5,
+            ext: 'flac',
+            track: { id: 123456, title: 'Old Song', duration: 180, artist: { id: 9, name: 'Old Artist' } },
+        };
+        const restored = restoreIndex(
+            { version: 1, tracks: [legacy as unknown as OfflineEntry], collections: {} },
+            new Map([['v1.flac', 42]])
+        );
+        expect(restored.dirty).toBe(true);
+        expect(restored.entries).toHaveLength(1);
+        const entry = restored.entries[0]!;
+        expect(entry.size).toBe(42);
+        expect(entry.track).toMatchObject({
+            kind: 'track',
+            id: '123456',
+            title: 'Old Song',
+            source: { type: 'catalog' },
+        });
+        expect(canSaveOffline(entry.track)).toBe(true);
+    });
+
     test('drops missing files, refreshes sizes and finds orphans', () => {
         const sizes = new Map([
             ['a.flac', 10],
