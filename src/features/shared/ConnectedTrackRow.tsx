@@ -4,7 +4,7 @@ import { shouldHideTrack } from '@/engine/storage/content-blocking';
 import type { Track } from '@/engine/types';
 import { OfflineBadge } from '@/features/offline/OfflineBadge';
 import { formatTime, yearOf } from '@/lib/format';
-import { TrackRow, type SortableHandleProps, type SortableItemProps } from '@/ui';
+import { TrackRow, outsideRow, type SortableHandleProps, type SortableItemProps } from '@/ui';
 import { TrackAlbumLink, TrackArtistLinks } from './ArtistLinks';
 import { blockReason } from './blocking';
 import styles from './ConnectedTrackList.module.css';
@@ -81,7 +81,7 @@ export function ConnectedTrackRow({
     const unavailable = track.unavailable || blocked;
     const year = yearOf(track.album?.releaseDate);
     const capture = (event: MouseEvent) => {
-        if (!onClickCapture(index, event)) return;
+        if (outsideRow(event) || !onClickCapture(index, event)) return;
         event.preventDefault();
         event.stopPropagation();
     };

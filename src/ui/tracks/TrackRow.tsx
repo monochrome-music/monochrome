@@ -8,7 +8,7 @@ import { PlayPauseIcon } from '../display/PlayPauseIcon';
 import { MenuPopover } from '../overlay/MenuPopover';
 import type { Anchor } from '../overlay/useAnchoredPosition';
 import styles from './Track.module.css';
-import { isInteractive, useRowPress } from './useRowPress';
+import { isInteractive, outsideRow, useRowPress } from './useRowPress';
 
 interface TrackRowProps {
     title: string;
@@ -144,7 +144,7 @@ export function TrackRow({
         if (!unavailable) onPlay?.();
     };
     const onClick = (event: MouseEvent<HTMLDivElement>) => {
-        if (!isInteractive(event.target) && event.detail <= 1) play();
+        if (!isInteractive(event.target) && !outsideRow(event) && event.detail <= 1) play();
     };
     const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
         if (event.key === 'Enter' && event.target === event.currentTarget) play();

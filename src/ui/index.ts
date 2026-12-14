@@ -49,4 +49,5 @@ export { Section } from './page/Section';
 export { TrackList, type TrackListRows } from './tracks/TrackList';
 export { TrackRow } from './tracks/TrackRow';
 export { TrackRowSkeleton } from './tracks/TrackRowSkeleton';
+export { outsideRow } from './tracks/useRowPress';
 export { withViewTransition } from './motion/viewTransition';

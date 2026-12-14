@@ -6,6 +6,9 @@ const LONG_PRESS_MS = 500;
 export const isInteractive = (target: EventTarget) =>
     target instanceof Element && target.closest('a, button, input') !== null;
 
+export const outsideRow = (event: { target: EventTarget; currentTarget: EventTarget }) =>
+    !(event.currentTarget instanceof Node && event.target instanceof Node && event.currentTarget.contains(event.target));
+
 interface RowPressOptions {
     disabled: boolean;
     hasMenu: boolean;
@@ -30,7 +33,7 @@ export function useRowPress({ disabled, hasMenu, onLongPress, openMenu }: RowPre
         const touch = event.touches[0];
         press.current.fired = false;
         cancelPress();
-        if (disabled || !touch || event.touches.length > 1 || isInteractive(event.target)) return;
+        if (disabled || !touch || event.touches.length > 1 || isInteractive(event.target) || outsideRow(event)) return;
         const { clientX, clientY } = touch;
         press.current.timer = window.setTimeout(() => longPress(clientX, clientY), LONG_PRESS_MS);
     };
@@ -41,6 +44,7 @@ export function useRowPress({ disabled, hasMenu, onLongPress, openMenu }: RowPre
         event.preventDefault();
     };
     const onContextMenu = (event: MouseEvent<HTMLElement>) => {
+        if (outsideRow(event)) return;
         if (press.current.timer !== null) {
             event.preventDefault();
             longPress(event.clientX, event.clientY);
