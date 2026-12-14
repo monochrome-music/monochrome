@@ -82,7 +82,7 @@ export class Player {
         this.preloadAbortController = null;
         this.currentTrack = null;
         this.currentStreamProvider = null;
-        this._failedStreamInfo = null;
+        this._handledStreamFailures = new WeakSet();
         this.safariSeekCorrectionSeconds = 0;
         this.seekSequence = 0;
         this.currentRgValues = null;
@@ -1016,6 +1016,9 @@ export class Player {
             await this.saveQueueState();
         }
 
+        if (this.currentTrack?.id !== track.id) {
+            this._handledStreamFailures = new WeakSet();
+        }
         this.currentTrack = track;
         this.currentStreamProvider = null;
         this.safariSeekCorrectionSeconds = 0;
@@ -1477,10 +1480,10 @@ export class Player {
     failover(element, reason, failed = this.currentStreamInfo) {
         const track = this.currentTrack;
         if (!track || track.isLocal || !failed?.listenId) return false;
-        if (this._failedStreamInfo === failed) return true;
+        if (this._handledStreamFailures.has(failed)) return true;
         const attempt = (failed.attempt || 0) + 1;
         if (attempt > 3) return false;
-        this._failedStreamInfo = failed;
+        this._handledStreamFailures.add(failed);
         this.listenRetry = { id: track.id, attempt };
         this.preloadCache.delete(track.id);
         for (const c of [this.api, this.api?.tracksStreamerAPI]) {

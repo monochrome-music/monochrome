@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from 'vitest';
 
 import { Player } from '../player.js';
-import { isUnsupportedMediaError } from '../playback-errors.js';
+import { isSamePlaybackGeneration, isUnsupportedMediaError } from '../playback-errors.js';
 
 vi.mock('../ui.js', () => ({ UIRenderer: class {} }));
 
@@ -9,7 +9,7 @@ function createFailoverPlayer(streamInfo = { listenId: 'stream-0', attempt: 0 })
     return {
         currentTrack: { id: 'track-1' },
         currentStreamInfo: streamInfo,
-        _failedStreamInfo: null,
+        _handledStreamFailures: new WeakSet(),
         api: {
             streamCache: new Map([
                 ['track-1', {}],
@@ -40,6 +40,14 @@ describe('playback error classification', () => {
         expect(isUnsupportedMediaError(new DOMException('blocked', 'NotAllowedError'))).toBe(false);
         expect(isUnsupportedMediaError(new DOMException('aborted', 'AbortError'))).toBe(false);
         expect(isUnsupportedMediaError({ target: { error: { code: 3 } } })).toBe(false);
+    });
+
+    test('detects when an asynchronous error belongs to an older playback', () => {
+        const player = { playbackSequence: 3 };
+
+        expect(isSamePlaybackGeneration(player, 3)).toBe(true);
+        player.playbackSequence = 4;
+        expect(isSamePlaybackGeneration(player, 3)).toBe(false);
     });
 });
 
@@ -88,10 +96,26 @@ describe('Player.failover', () => {
         const firstFailure = player.currentStreamInfo;
 
         Player.prototype.failover.call(player, { currentTime: 0 }, 'First failure');
+        const secondFailure = (player.currentStreamInfo = { listenId: 'stream-1', attempt: 1 });
+        Player.prototype.failover.call(player, { currentTime: 0 }, 'Second failure');
+
+        expect(player._handledStreamFailures.has(firstFailure)).toBe(true);
+        expect(player._handledStreamFailures.has(secondFailure)).toBe(true);
+        expect(player.listenRetry).toEqual({ id: 'track-1', attempt: 2 });
+        expect(player.playTrackFromQueue).toHaveBeenCalledTimes(2);
+    });
+
+    test('ignores a delayed error from an older source after a newer source already failed', () => {
+        const player = createFailoverPlayer();
+        const firstFailure = player.currentStreamInfo;
+
+        Player.prototype.failover.call(player, { currentTime: 0 }, 'First failure');
         player.currentStreamInfo = { listenId: 'stream-1', attempt: 1 };
         Player.prototype.failover.call(player, { currentTime: 0 }, 'Second failure');
 
-        expect(player._failedStreamInfo).not.toBe(firstFailure);
+        expect(Player.prototype.failover.call(player, { currentTime: 0 }, 'Delayed first failure', firstFailure)).toBe(
+            true
+        );
         expect(player.listenRetry).toEqual({ id: 'track-1', attempt: 2 });
         expect(player.playTrackFromQueue).toHaveBeenCalledTimes(2);
     });

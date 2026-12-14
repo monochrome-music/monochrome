@@ -24,6 +24,7 @@ import { showNotification, downloadTrackWithMetadata, downloadAlbum, downloadPla
 import { removeModal } from './modal.js';
 import { downloadQualitySettings } from './storage.js';
 import { clearPlaybackSession, isPlaybackSessionRejected, withPlaybackSession } from './playback-session.js';
+import { isSamePlaybackGeneration } from './playback-errors.js';
 import { updateTabTitle, navigate } from './router.js';
 import { db } from './db.js';
 import { syncManager } from './accounts/pocketbase.js';
@@ -527,10 +528,12 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
         if (!player.currentTrack) return;
         const failedSrc = element.currentSrc || element.src;
         const failedStreamInfo = player.currentStreamInfo;
+        const failedPlaybackSequence = player.playbackSequence;
         if (failedSrc && !retryStream.checkingSession && Date.now() - (retryStream.lastRenew || 0) > 60000) {
             retryStream.checkingSession = true;
             void isPlaybackSessionRejected(failedSrc)
                 .then((rejected) => {
+                    if (!isSamePlaybackGeneration(player, failedPlaybackSequence)) return;
                     if (!rejected) return failStream(element, reason, failedStreamInfo);
                     clearPlaybackSession();
                     retryStream.lastRenew = Date.now();
