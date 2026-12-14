@@ -37,7 +37,7 @@ export const systemTab: SettingsTab = {
                     kind: 'toggle',
                     setting: 'pwaAutoUpdate',
                     label: 'Auto-Update App',
-                    description: 'Reload automatically when a new version is available',
+                    description: 'Install new versions automatically',
                 },
                 {
                     kind: 'toggle',

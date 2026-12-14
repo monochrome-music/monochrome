@@ -50,3 +50,17 @@ export const attachDiscordPresence = (player: Player): Unsubscribe => {
         void invoke('discord_clear').catch(() => undefined);
     };
 };
+
+export const setDesktopAutoUpdate = (enabled: boolean): void => {
+    void tauri()?.('update_set_auto', { enabled }).catch(() => undefined);
+};
+
+export const checkDesktopUpdate = async (): Promise<string | null> => {
+    const invoke = tauri();
+    if (!invoke) return null;
+    return ((await invoke('update_check').catch(() => null)) as string | null) ?? null;
+};
+
+export const installDesktopUpdate = async (): Promise<void> => {
+    await tauri()?.('update_install');
+};
