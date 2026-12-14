@@ -1,7 +1,8 @@
 import { ShieldAlert } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
-import { useParams } from 'wouter';
+import { useLocation, useParams } from 'wouter';
 import { getAlbum } from '@/engine/api/catalog';
+import { resolveLegacyAlbum } from '@/engine/api/entity-id';
 import { isHardcodedBlockedAlbum, isHardcodedBlockedTrack } from '@/engine/storage/content-blocking';
 import type { AlbumPage as AlbumData, Track } from '@/engine/types';
 import { LoadError, useQuery } from '@/features/shared';
@@ -46,7 +47,12 @@ function AlbumView({ data }: { data: AlbumData }) {
 
 export default function AlbumPage() {
     const { id = '' } = useParams<{ id: string }>();
-    const { data, error, reload } = useQuery(`album:${id}`, (signal) => getAlbum(id, { signal }));
+    const [, navigate] = useLocation();
+    const { data, error, reload } = useQuery(`album:${id}`, async (signal) => {
+        const real = await resolveLegacyAlbum(id);
+        if (real && real !== id) navigate(`/album/${real}`, { replace: true });
+        return getAlbum(real ?? id, { signal });
+    });
     if (data) return <AlbumView key={id} data={data} />;
     if (error) return <LoadError error={error} what="Album" onRetry={reload} />;
     return <PageSkeleton />;

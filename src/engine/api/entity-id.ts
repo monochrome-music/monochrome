@@ -1,4 +1,5 @@
 import type { Id, Track } from '../types';
+import { getFavorite } from '../storage/favorites';
 import { matchCatalogTrack } from './catalog';
 import { searchAlbums } from './search';
 
@@ -10,13 +11,33 @@ const norm = (value: string | null | undefined): string => (value ?? '').toLower
 
 export const isLegacyEntityId = (id: Id): boolean => LEGACY_ID.test(id);
 
-const findAlbumByTitle = async (track: Track): Promise<Id | null> => {
-    const title = norm(track.album?.title);
+const loose = (value: string | null | undefined): string =>
+    (value ?? '')
+        .replace(/[º°ª]/g, '')
+        .normalize('NFKD')
+        .toLowerCase()
+        .replace(/\s*[([].*?[)\]]/g, '')
+        .replace(/\p{M}|[^\p{L}\p{N}]+/gu, '');
+
+const findAlbum = async (rawTitle: string | null | undefined, rawArtist: string | null | undefined): Promise<Id | null> => {
+    const title = norm(rawTitle);
     if (!title) return null;
-    const artist = norm(track.artist.name);
+    const artist = norm(rawArtist);
     const albums = await searchAlbums(`${artist} ${title}`.trim()).catch(() => []);
-    const hit = albums.find((album) => norm(album.title) === title && (!artist || norm(album.artist.name) === artist));
+    const hit =
+        albums.find((album) => norm(album.title) === title && (!artist || norm(album.artist.name) === artist)) ??
+        albums.find(
+            (album) => loose(album.title) === loose(title) && (!artist || loose(album.artist.name) === loose(artist))
+        );
     return hit?.id ?? null;
+};
+
+const findAlbumByTitle = (track: Track): Promise<Id | null> => findAlbum(track.album?.title, track.artist.name);
+
+export const resolveLegacyAlbum = async (id: Id): Promise<Id | null> => {
+    if (!isLegacyEntityId(id)) return null;
+    const saved = await getFavorite('album', id).catch(() => null);
+    return saved ? findAlbum(saved.title, saved.artist.name) : null;
 };
 
 export const catalogEntityId = async (track: Track, kind: EntityKind, id: Id): Promise<Id> => {

@@ -18,6 +18,17 @@ export const getFavorites = async <K extends FavoriteKind>(kind: K): Promise<Fav
     return raw.map((item) => decodeFavorite(kind, item)).sort((a, b) => b.addedAt - a.addedAt);
 };
 
+export const getFavorite = <K extends FavoriteKind>(kind: K, id: Id): Promise<Favorite<K> | null> => {
+    const name = FAVORITE_STORES[kind];
+    return transact(name, 'readonly', async (tx) => {
+        const store = tx.objectStore(name);
+        const key = await findKey(store, id);
+        if (key === null) return null;
+        const raw = await request<Stored<K> | undefined>(store.get(key));
+        return raw ? decodeFavorite(kind, raw) : null;
+    });
+};
+
 export const isFavorite = (kind: FavoriteKind, id: Id): Promise<boolean> => {
     const name = FAVORITE_STORES[kind];
     return transact(name, 'readonly', async (tx) => (await findKey(tx.objectStore(name), id)) !== null);
