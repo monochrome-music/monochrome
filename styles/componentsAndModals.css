@@ -251,6 +251,23 @@ textarea.text-input {
     gap: var(--space-4);
 }
 
+.email-verify-address {
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+}
+
+.text-input.email-verify-code {
+    font-family: ui-monospace, monospace;
+    font-size: 1.25rem;
+    letter-spacing: 0.4em;
+    text-align: center;
+}
+
+.form-links .btn-text:disabled {
+    color: var(--muted-foreground);
+    cursor: default;
+}
+
 .input-row,
 .upload-field,
 .setting-control {

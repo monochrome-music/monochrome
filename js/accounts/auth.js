@@ -117,6 +117,12 @@ function getErrorMessage(data, fallback) {
     return fallback;
 }
 
+function authError(error) {
+    const wrapped = new Error(error?.message || 'Request Failed');
+    wrapped.code = error?.code;
+    return wrapped;
+}
+
 function findOAuthUrl(data, response) {
     const candidates = [
         data?.url,
@@ -350,14 +356,28 @@ class AuthManager {
     async signInWithEmail(email, password) {
         try {
             const { data, error } = await authClient.signIn.email({ email, password });
-            if (error) throw new Error(error.message);
+            if (error) throw authError(error);
 
             return this._completeSignIn(data);
         } catch (error) {
-            console.error('Email Login failed:', error);
-            showNotification(`Sign In Failed: ${error.message}`, 'error');
+            if (error.code !== 'EMAIL_NOT_VERIFIED') {
+                console.error('Email Login failed:', error);
+                showNotification(`Sign In Failed: ${error.message}`, 'error');
+            }
             throw error;
         }
+    }
+
+    async verifyEmailCode(email, password, otp) {
+        const response = await fetch(`${AUTH_BASE_URL}/api/auth/email-otp/verify-email`, {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, otp }),
+        });
+        const data = await readAuthResponse(response);
+        if (!response.ok) throw authError({ ...data, message: getErrorMessage(data, 'Verification Failed') });
+        return this._completeSignIn(data);
     }
 
     async signUpWithEmail(email, password) {
@@ -367,12 +387,14 @@ class AuthManager {
                 password,
                 name: email.split('@')[0],
             });
-            if (error) throw new Error(error.message);
+            if (error) throw authError(error);
 
             return this._completeSignIn(data);
         } catch (error) {
-            console.error('Sign Up failed:', error);
-            showNotification(`Sign Up Failed: ${error.message}`, 'error');
+            if (error.code !== 'EMAIL_NOT_VERIFIED') {
+                console.error('Sign Up failed:', error);
+                showNotification(`Sign Up Failed: ${error.message}`, 'error');
+            }
             throw error;
         }
     }
@@ -448,10 +470,40 @@ class AuthManager {
             customDbBtn.closest('.setting-item').hidden = !!window.__AUTH_GATE__ && !!window.__POCKETBASE_URL__;
         }
 
+        const setUnavailable = (btn, label, unavailable) => {
+            if (!btn) return;
+            btn.disabled = unavailable;
+            const span = btn.querySelector('span');
+            if (span) {
+                span.textContent = unavailable ? `${label} (Temporarily Unavailable)` : label;
+            }
+            if (unavailable) {
+                btn.title = 'Temporarily Unavailable';
+            } else {
+                btn.removeAttribute('title');
+            }
+        };
+
+        const isDefaultAuth = AUTH_BASE_URL === 'https://api.monochrome.st';
+        setUnavailable(
+            document.getElementById('auth-connect-btn'),
+            'Continue with Google',
+            !isSignedIn && isDefaultAuth
+        );
+        setUnavailable(
+            document.getElementById('auth-github-btn'),
+            'Continue with GitHub',
+            !isSignedIn && isDefaultAuth
+        );
+
         if (options.dataset.bound) return;
         options.dataset.bound = 'true';
-        document.getElementById('auth-connect-btn').addEventListener('click', () => this.signInWithGoogle());
-        document.getElementById('auth-github-btn').addEventListener('click', () => this.signInWithGitHub());
+        document.getElementById('auth-connect-btn').addEventListener('click', () => {
+            if (!document.getElementById('auth-connect-btn').disabled) void this.signInWithGoogle();
+        });
+        document.getElementById('auth-github-btn').addEventListener('click', () => {
+            if (!document.getElementById('auth-github-btn').disabled) void this.signInWithGitHub();
+        });
         document.getElementById('auth-discord-btn').addEventListener('click', () => this.signInWithDiscord());
         document.getElementById('auth-sign-out-btn').addEventListener('click', () => this.signOut());
     }

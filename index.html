@@ -1077,7 +1077,7 @@
                         <use svg="!lucide/x.svg" size="20" />
                     </button>
                 </div>
-                <form class="modal-body form-stack" novalidate onsubmit="return false;">
+                <form class="modal-body form-stack" id="email-auth-form" novalidate onsubmit="return false;">
                     <div class="form-field">
                         <label for="auth-email">Email</label>
                         <input
@@ -1098,6 +1098,32 @@
                     <div class="form-links">
                         <button type="button" id="email-signup-btn" class="btn-text">Create Account</button>
                         <button type="button" id="reset-password-btn" class="btn-text">Reset Password</button>
+                    </div>
+                </form>
+                <form class="modal-body form-stack" id="email-verify-form" hidden novalidate onsubmit="return false;">
+                    <p class="form-hint">
+                        Enter the 6-Digit Code Sent to
+                        <strong class="email-verify-address" id="email-verify-address"></strong>.
+                    </p>
+                    <div class="form-field">
+                        <label for="auth-code">Verification Code</label>
+                        <input
+                            type="text"
+                            id="auth-code"
+                            class="text-input email-verify-code"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            maxlength="6"
+                            placeholder="000000"
+                        />
+                    </div>
+                    <p class="form-message text-danger" id="email-verify-error" role="alert" hidden></p>
+                    <button type="submit" id="email-verify-btn" class="btn-primary">
+                        <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span>Verify</span>
+                    </button>
+                    <div class="form-links">
+                        <button type="button" id="email-verify-resend" class="btn-text">Send a New Code</button>
+                        <button type="button" id="email-verify-back" class="btn-text">Back</button>
                     </div>
                 </form>
             </div>
