@@ -302,6 +302,24 @@
             "label": "크로스페이드 길이",
             "description": "곡이 겹치는 시간"
         },
+        "automix": {
+            "label": "오토믹스",
+            "description": "비트를 맞춘 DJ 전환으로 곡을 자연스럽게 이어 줍니다. 믹스가 불가능하면 크로스페이드를 사용합니다",
+            "keywords": "dj mix 믹스 비트 전환 템포"
+        },
+        "automixStyle": {
+            "label": "오토믹스 스타일",
+            "description": "전환의 길이와 과감함",
+            "options": {
+                "auto": "균형",
+                "smooth": "긴 블렌드",
+                "quick": "빠른 믹스"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "오토믹스 템포 맞춤",
+            "description": "비트를 맞추기 위해 템포를 최대 8%까지 조정합니다. 끄면 2%로 제한됩니다"
+        },
         "silenceRemoval": {
             "label": "무음 제거",
             "description": "곡 앞뒤의 무음 구간을 건너뛰어요"

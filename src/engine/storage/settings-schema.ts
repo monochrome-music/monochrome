@@ -1,4 +1,5 @@
 import { QUALITY_PRIORITY, type Quality } from '@/lib/quality';
+import { AUTOMIX_STYLES, type AutomixStyle } from '@/engine/automix/core';
 import { bool, json, num, obfuscated, oneOf, str } from './codecs';
 import { LANGUAGE_CODES } from '@/i18n/languages';
 import { defineSetting, type SettingDef } from './settings';
@@ -230,6 +231,13 @@ export const SETTINGS = {
         fallback: 5,
         normalize: (value: number) => clamp(1, 12)(value || 5),
     }),
+    automix: flag('automix-enabled', false),
+    automixStyle: defineSetting<AutomixStyle>({
+        key: 'automix-style',
+        codec: oneOf(AUTOMIX_STYLES),
+        fallback: 'auto',
+    }),
+    automixTempoMatch: flag('automix-tempo-match', true),
     monoAudio: flag('mono-audio-enabled', false),
     exponentialVolume: flag('exponential-volume-enabled', false),
     playbackSpeed: defineSetting({

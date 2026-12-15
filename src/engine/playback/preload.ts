@@ -22,6 +22,14 @@ export class Preloader {
         return this.cache.get(trackId) ?? null;
     }
 
+    store(trackId: string, stream: StreamInfo): void {
+        const cached = this.cache.get(trackId);
+        if (cached && cached !== stream && cached.preloader && cached.preloader !== stream.preloader) {
+            if (cached.preloader !== this.core.active) resetElement(cached.preloader);
+        }
+        this.cache.set(trackId, stream);
+    }
+
     discard(trackId: string, expected: StreamInfo | null = null): void {
         const cached = this.cache.get(trackId);
         if (!cached || (expected && cached !== expected)) return;

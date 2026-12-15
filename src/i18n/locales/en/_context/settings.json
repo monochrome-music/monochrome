@@ -99,5 +99,10 @@
     "eq.speaker.autoEqAll": "short; button",
     "eq.speaker.measureAll": "short; button",
     "eq.speaker.limitValue": "{{label}} is Bass Limit or Room Limit, {{value}} a frequency",
-    "eq.speaker.layout": "short; speaker layout such as 5.1"
+    "eq.speaker.layout": "short; speaker layout such as 5.1",
+    "audio.automix.label": "Feature name for automatic DJ-style beat-matched transitions between tracks; may stay as the brand-like word AutoMix",
+    "audio.automix.keywords": "Space-separated search terms, not shown in the UI; keep the English terms and add local ones",
+    "audio.automixStyle.options.auto": "short; AutoMix style option, a middle ground between long and quick transitions",
+    "audio.automixStyle.options.smooth": "short; AutoMix style option favouring long, gradual transitions",
+    "audio.automixStyle.options.quick": "short; AutoMix style option favouring short transitions"
 }

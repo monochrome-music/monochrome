@@ -302,6 +302,24 @@
             "label": "Pārejas ilgums",
             "description": "Cik ilgi dziesmas pārklājas"
         },
+        "automix": {
+            "label": "AutoMix",
+            "description": "Saplūdināt dziesmas ar ritmā saskaņotām dīdžeja pārejām. Ja miksēšana nav iespējama, tiek izmantota pārejas izbalināšana",
+            "keywords": "dj mix miksēt ritms pāreja temps"
+        },
+        "automixStyle": {
+            "label": "AutoMix stils",
+            "description": "Cik garas un drosmīgas ir pārejas",
+            "options": {
+                "auto": "Līdzsvarots",
+                "smooth": "Garas pārejas",
+                "quick": "Ātri miksi"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "AutoMix tempa saskaņošana",
+            "description": "Mainīt tempu līdz 8 %, lai saskaņotu ritmu; izslēgtā stāvoklī izmaiņas ir ierobežotas līdz 2 %"
+        },
         "silenceRemoval": {
             "label": "Noņemt klusumu",
             "description": "Izlaist klusumu dziesmas sākumā un beigās"

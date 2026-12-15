@@ -45,9 +45,17 @@ const pwa = VitePWA({
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
             {
-                urlPattern: ({ request }) => request.destination === 'script' || request.destination === 'worker',
+                urlPattern: ({ request }) =>
+                    request.destination === 'script' ||
+                    request.destination === 'worker' ||
+                    request.destination === 'audioworklet',
                 handler: 'CacheFirst',
                 options: { cacheName: 'scripts', expiration: { maxEntries: 200, maxAgeSeconds: 60 * DAY } },
+            },
+            {
+                urlPattern: ({ url }) => /\/segue-[\w-]+\.wasm$/.test(url.pathname),
+                handler: 'CacheFirst',
+                options: { cacheName: 'segue', expiration: { maxEntries: 2, maxAgeSeconds: 60 * DAY } },
             },
             {
                 urlPattern: ({ request }) => request.destination === 'style' || request.destination === 'font',

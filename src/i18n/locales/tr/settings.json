@@ -302,6 +302,24 @@
             "label": "Çapraz geçiş süresi",
             "description": "Parçaların ne kadar süre üst üste bineceği"
         },
+        "automix": {
+            "label": "Otomatik Mix",
+            "description": "Parçaları ritmi eşleştirilmiş DJ geçişleriyle harmanlar. Mix mümkün olmadığında çapraz geçişe döner",
+            "keywords": "dj mix miks ritim geçiş tempo"
+        },
+        "automixStyle": {
+            "label": "Otomatik Mix Stili",
+            "description": "Geçişlerin ne kadar uzun ve cesur olacağı",
+            "options": {
+                "auto": "Dengeli",
+                "smooth": "Uzun geçişler",
+                "quick": "Hızlı mixler"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "Otomatik Mix Tempo Eşleştirme",
+            "description": "Ritmi eşleştirmek için tempoyu %8'e kadar değiştirir; kapalıyken değişiklik %2 ile sınırlıdır"
+        },
         "silenceRemoval": {
             "label": "Sessizliği kaldır",
             "description": "Baştaki ve sondaki sessizliği atla"

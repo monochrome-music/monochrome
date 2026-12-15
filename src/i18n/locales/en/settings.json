@@ -302,6 +302,24 @@
             "label": "Crossfade Duration",
             "description": "How long tracks overlap"
         },
+        "automix": {
+            "label": "AutoMix",
+            "description": "Blend tracks with beat-matched DJ transitions. Falls back to crossfade when a mix isn't possible",
+            "keywords": "dj mix beatmatch transition segue blend tempo"
+        },
+        "automixStyle": {
+            "label": "AutoMix Style",
+            "description": "How long and how adventurous transitions are",
+            "options": {
+                "auto": "Balanced",
+                "smooth": "Long blends",
+                "quick": "Quick mixes"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "AutoMix Tempo Matching",
+            "description": "Nudge tempo by up to 8% to beatmatch; when off, changes are limited to 2%"
+        },
         "silenceRemoval": {
             "label": "Remove Silence",
             "description": "Skip leading and trailing silence"

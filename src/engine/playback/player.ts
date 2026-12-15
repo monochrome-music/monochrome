@@ -1,3 +1,4 @@
+import { AutomixController } from '@/engine/automix/controller';
 import { isIos } from '@/engine/audio/platform';
 import { getSetting, setSetting, subscribeSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
@@ -27,6 +28,7 @@ export class Player {
     private readonly extension = new QueueExtension(this.core, (tracks) => this.addToQueue(tracks));
     private readonly crossfade = createCrossfader(this.core);
     private readonly seeker = new Seeker(this.core);
+    readonly automix = new AutomixController();
     private readonly navigation: Navigation = {
         core: this.core,
         extension: this.extension,
@@ -54,6 +56,8 @@ export class Player {
             registerMediaSession: () => registerMediaSessionHandlers(this),
         });
         if (!isIos) registerMediaSessionHandlers(this);
+        core.mix = this.automix;
+        this.automix.attach(core);
         core.applyVolume();
         subscribeSetting(SETTINGS.playbackSpeed, () => core.applyEffects());
         subscribeSetting(SETTINGS.preservePitch, () => core.applyEffects());

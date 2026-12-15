@@ -21,10 +21,24 @@ import { SleepTimer } from './sleep-timer';
 import { loadElement, refreshSession, resetElement, resolveStream, waitForCanPlay, type StreamInfo } from './stream';
 import type { PlayerEvents } from './types';
 
-interface PreparedPlayback {
+export interface PreparedPlayback {
     element: HTMLAudioElement;
     stream: StreamInfo;
-    output: { disconnect(): void };
+    output?: { disconnect(): void };
+    automix?: boolean;
+}
+
+export interface VolumeParts {
+    curved: number;
+    scale: number;
+    sleep: number;
+}
+
+export interface MixHooks {
+    holding(): boolean;
+    suppressesEnded(element: HTMLMediaElement): boolean;
+    beforeTrackChange(prepared?: PreparedPlayback): void;
+    splitVolume(curved: number, scale: number, sleep: number): number | null;
 }
 
 interface PlayerHooks {
@@ -81,6 +95,12 @@ export class PlayerCore {
     quality: Quality = getSetting(SETTINGS.playbackQuality);
     hooks: PlayerHooks = { playNext: async () => undefined, recover: () => false, extendQueue: () => undefined };
     playGate: () => boolean = () => true;
+    mix: MixHooks = {
+        holding: () => false,
+        suppressesEnded: () => false,
+        beforeTrackChange: () => undefined,
+        splitVolume: () => null,
+    };
     private notifyQueued = false;
 
     get inactive(): HTMLAudioElement {
@@ -113,18 +133,24 @@ export class PlayerCore {
         this.notify();
     }
 
-    effectiveVolume(values: ReplayGainValues | null = this.rgValues): number {
+    volumeParts(values: ReplayGainValues | null = this.rgValues): VolumeParts {
         const mode = getSetting(SETTINGS.replayGainMode);
         const scale = getReplayGainScale(values, {
             mode: mode === 'off' || mode === 'album' ? mode : 'track',
             preampDb: getSetting(SETTINGS.replayGainPreamp),
         });
         const curved = volumeCurve(this.userVolume, getSetting(SETTINGS.exponentialVolume));
-        return Math.max(0, Math.min(1, curved * scale * this.sleep.fadeLevel));
+        return { curved, scale, sleep: this.sleep.fadeLevel };
+    }
+
+    effectiveVolume(values: ReplayGainValues | null = this.rgValues): number {
+        const { curved, scale, sleep } = this.volumeParts(values);
+        return Math.max(0, Math.min(1, curved * scale * sleep));
     }
 
     applyVolume(): void {
-        const volume = this.effectiveVolume();
+        const { curved, scale, sleep } = this.volumeParts();
+        const volume = this.mix.splitVolume(curved, scale, sleep) ?? this.effectiveVolume();
         if (audioGraph.isReady() && !isSafari) {
             this.active.volume = 1;
             audioGraph.setVolume(volume);
@@ -211,6 +237,7 @@ export class PlayerCore {
         const track = this.queue.current?.track;
         if (!track) return;
         if (!this.isPlayable(track)) return this.hooks.playNext();
+        this.mix.beforeTrackChange(prepared);
         this.error = null;
         this.setLoading(true);
         this.hooks.extendQueue();
@@ -221,7 +248,7 @@ export class PlayerCore {
         if (prepared) this.active = prepared.element;
         else resetElement(this.active);
         if (audioGraph.isReady()) audioGraph.changeSource(this.active);
-        prepared?.output.disconnect();
+        prepared?.output?.disconnect();
         setMediaMetadata(track);
         setMediaPlaybackState(!this.active.paused);
         const current = () => this.sequence === sequence;

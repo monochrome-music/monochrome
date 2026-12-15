@@ -10,7 +10,8 @@
         "lint": "eslint src",
         "format": "prettier --write src",
         "test": "vitest run",
-        "i18n:check": "node scripts/i18n-check.mjs"
+        "i18n:check": "node scripts/i18n-check.mjs",
+        "build:segue": "sh \"${SEGUE_DIR:-../segue}/build-wasm.sh\" && cp \"${SEGUE_DIR:-../segue}/dist/segue.wasm\" src/engine/automix/segue.wasm"
     },
     "dependencies": {
         "@base-ui/react": "^1.9.0",

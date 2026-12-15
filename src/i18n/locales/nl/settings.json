@@ -302,6 +302,24 @@
             "label": "Duur van crossfade",
             "description": "Hoe lang nummers overlappen"
         },
+        "automix": {
+            "label": "AutoMix",
+            "description": "Laat nummers in elkaar overlopen met beatgematchte dj-overgangen. Valt terug op crossfade als mixen niet lukt",
+            "keywords": "dj mix beatmatchen overgang tempo"
+        },
+        "automixStyle": {
+            "label": "AutoMix-stijl",
+            "description": "Hoe lang en hoe gewaagd de overgangen zijn",
+            "options": {
+                "auto": "Gebalanceerd",
+                "smooth": "Lange overgangen",
+                "quick": "Snelle mixen"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "AutoMix-tempoaanpassing",
+            "description": "Pas het tempo tot 8% aan om beats te matchen; uitgeschakeld is dit beperkt tot 2%"
+        },
         "silenceRemoval": {
             "label": "Stilte verwijderen",
             "description": "Sla stilte aan het begin en einde over"

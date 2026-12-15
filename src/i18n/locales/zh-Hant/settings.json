@@ -302,6 +302,24 @@
             "label": "交叉淡入淡出長度",
             "description": "歌曲重疊的時間長度"
         },
+        "automix": {
+            "label": "自動混音",
+            "description": "以節拍對齊的 DJ 式轉場銜接歌曲。無法混音時改用淡入淡出",
+            "keywords": "dj mix 混音 節拍 轉場 速度"
+        },
+        "automixStyle": {
+            "label": "自動混音風格",
+            "description": "轉場的長度與大膽程度",
+            "options": {
+                "auto": "均衡",
+                "smooth": "長轉場",
+                "quick": "快速混音"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "自動混音速度匹配",
+            "description": "最多調整 8% 的速度以對齊節拍；關閉時調整幅度限制在 2% 以內"
+        },
         "silenceRemoval": {
             "label": "移除靜音",
             "description": "略過開頭和結尾的靜音片段"
