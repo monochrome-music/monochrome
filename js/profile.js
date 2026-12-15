@@ -9,6 +9,7 @@ import { uploadMediaImage } from './mediaUpload.js';
 import { sanitizeHttpUrl } from './security.js';
 import { Player } from './player.js';
 import { SVG_CLOSE } from './icons.ts';
+import { coverQueryAttr } from './covers.js';
 
 const FALLBACK_IMAGE = '/images/user_placeholder.svg';
 const MAX_FAVORITE_ALBUMS = 5;
@@ -625,7 +626,7 @@ function renderEditFavoriteAlbums() {
         .map(
             (album, index) => `
         <div class="panel">
-            <div class="media-row">
+            <div class="media-row"${coverQueryAttr(album)}>
                 ${imageHTML(api.getCoverUrl(album.cover), 'media-row-image')}
                 <div class="media-row-text">
                     <div class="media-row-title">${escapeHtml(album.title)}</div>

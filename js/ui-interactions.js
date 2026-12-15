@@ -28,6 +28,7 @@ import {
     SVG_TRASH,
 } from './icons.js';
 import { hapticSuccess } from './haptics.js';
+import { coverQueryAttr } from './covers.js';
 import { getLocalFilesSupportInfo } from './platform-detection.js';
 
 export function updateLocalFilesSupportUI() {
@@ -200,7 +201,7 @@ export function initializeUIInteractions(player, api, ui) {
                 ${SVG_GRIP(16)}
             </div>
             <div class="track-item-info">
-                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}" alt=""
+                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}"${coverQueryAttr(track)} alt=""
                      class="track-item-cover" loading="lazy">
                 <div class="track-item-details">
                     <div class="title">${playButton}${qualityBadge}</div>

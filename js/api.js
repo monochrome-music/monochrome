@@ -3,6 +3,7 @@ import { ensurePlaybackSession, withPlaybackSession } from './playback-session.j
 import { tracksStreamerAPI } from './tracks-api.js';
 import { APICache } from './cache.js';
 import { delay, resolveImageUrl } from './utils.js';
+import { COVER_PLACEHOLDER, isLegacyCover, legacyCoverUrl } from './covers.js';
 import { devModeSettings } from './storage.js';
 
 import { catalogRecords } from './api/catalogRecords.js';
@@ -198,11 +199,13 @@ export class LosslessAPI {
     }
 
     getCoverUrl(id, size = '320') {
-        return resolveImageUrl(id, size) || '/images/cover_placeholder.svg';
+        if (isLegacyCover(id)) return legacyCoverUrl(id, size);
+        return resolveImageUrl(id, size) || COVER_PLACEHOLDER;
     }
 
     getArtistPictureUrl(id, size = '320') {
-        return resolveImageUrl(id, size) || '/images/cover_placeholder.svg';
+        if (isLegacyCover(id)) return legacyCoverUrl(id, size);
+        return resolveImageUrl(id, size) || COVER_PLACEHOLDER;
     }
 
     /** Animated covers have no public host of their own, so only full URLs count. */

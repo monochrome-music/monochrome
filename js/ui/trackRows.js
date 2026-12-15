@@ -1,5 +1,6 @@
 import { contentBlockingSettings } from '../storage.js';
 import { SVG_VIDEO, SVG_CHECKBOX, SVG_MENU, SVG_PLAY } from '../icons.js';
+import { coverQueryAttr } from '../covers.js';
 import {
     hasExplicitContent,
     createQualityBadgeHTML,
@@ -102,7 +103,7 @@ export const trackRows = {
                  data-track-id="${track.id}"
                  data-track-index="${index}"
                  ${isVideo ? 'data-type="video"' : 'data-type="track"'}
-                 ${track.isLocal ? 'data-is-local="true"' : ''}
+                 ${track.isLocal ? 'data-is-local="true"' : ''}${coverQueryAttr(track)}
                  ${isUnavailable ? 'data-tooltip="This Track Is Unavailable"' : ''}
                  ${blockedTitle}>
                 ${checkboxHTML}

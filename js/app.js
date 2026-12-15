@@ -44,19 +44,9 @@ import { importSelectedPlaylistFile, showMissingTracks } from './playlistImport.
 import { showCustomizeShortcuts } from './shortcutDialogs.js';
 import { modernSettings } from './ModernSettings.js';
 import { SVG_CLOSE, SVG_LEFT_ARROW, SVG_PLAY, SVG_RIGHT_ARROW } from './icons.js';
+import { installCoverRecovery } from './covers.js';
 
-// Any cover image that fails to load falls back to the placeholder once (covers set from JS have no inline onerror).
-document.addEventListener(
-    'error',
-    (e) => {
-        const img = e.target;
-        const fallback = '/images/cover_placeholder.svg';
-        if (!(img instanceof HTMLImageElement) || img.getAttribute('src') === fallback) return;
-        if (!/cover|card-image|artwork/i.test(img.className)) return;
-        img.src = fallback;
-    },
-    true
-);
+installCoverRecovery();
 
 document.addEventListener(
     'animationstart',

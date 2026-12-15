@@ -1,4 +1,5 @@
 import { SVG_PLAY, SVG_MENU, SVG_LEFT_ARROW, SVG_RIGHT_ARROW } from '../icons.js';
+import { coverQueryAttr } from '../covers.js';
 import { cardSettings, contentBlockingSettings } from '../storage.js';
 import {
     formatCount,
@@ -42,7 +43,7 @@ export const mediaCards = {
         }
 
         const loadingAttr = loading === 'eager' ? ' fetchpriority="high"' : ` loading="${loading}"`;
-        return `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${imageUrl}" class="${className}" alt="${alt}"${loadingAttr} onerror="this.src='${COVER_FALLBACK}';this.onerror=null;">`;
+        return `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${imageUrl}" class="${className}" alt="${alt}"${loadingAttr}>`;
     },
 
     // Every card has one layout: artwork with a play button, the title, and one menu button
@@ -100,6 +101,7 @@ export const mediaCards = {
             subtitle: escapeHtml(subtitle),
             imageHTML: `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${this.api.getCoverUrl(imageId)}" alt="${escapeHtml(playlist.title)}" class="card-image" loading="lazy">`,
             isCompact,
+            extraAttributes: coverQueryAttr(playlist).trim(),
         });
     },
 
@@ -134,6 +136,7 @@ export const mediaCards = {
             subtitle: escapeHtml(description),
             imageHTML: `<img crossorigin="anonymous" referrerpolicy="no-referrer" src="${imageSrc}" alt="${escapeHtml(mix.title)}" class="card-image" loading="lazy">`,
             isCompact,
+            extraAttributes: coverQueryAttr(mix).trim(),
         });
     },
 
@@ -233,9 +236,11 @@ export const mediaCards = {
             ),
             isCompact,
             extraClasses: isBlocked ? 'blocked' : '',
-            extraAttributes: isBlocked
-                ? `data-tooltip="${contentBlockingSettings.isAlbumBlocked(album.id) ? 'You Blocked This Album' : 'You Blocked This Artist'}"`
-                : '',
+            extraAttributes: `${
+                isBlocked
+                    ? `data-tooltip="${contentBlockingSettings.isAlbumBlocked(album.id) ? 'You Blocked This Album' : 'You Blocked This Artist'}"`
+                    : ''
+            }${coverQueryAttr(album)}`,
         });
     },
 
@@ -310,6 +315,7 @@ export const mediaCards = {
                 track.videoUrl || track.album?.videoCoverUrl
             ),
             isCompact,
+            extraAttributes: coverQueryAttr(track).trim(),
         });
     },
 
