@@ -1541,6 +1541,51 @@ kbd {
     background-color: var(--color-warning);
 }
 
+.download-tracks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.download-tracks:not(:empty) {
+    margin-top: var(--space-3);
+}
+
+.download-track-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-1);
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+}
+
+.download-track-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.download-track-pct {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.download-track-bar {
+    height: 2px;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background-color: var(--surface-active);
+}
+
+.download-track-fill {
+    width: 0;
+    height: 100%;
+    background-color: var(--muted-foreground);
+    transition: width 0.2s linear;
+}
+
 .support-banner-actions {
     display: flex;
     justify-content: flex-end;
