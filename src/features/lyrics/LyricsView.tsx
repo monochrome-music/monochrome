@@ -29,6 +29,10 @@ export function LyricsView({ track, large = false, onAvailability }: LyricsViewP
     useEffect(() => {
         const container = host.current;
         if (!container) return;
+        if (track.source.type === 'podcast') {
+            reportAvailability(false);
+            return;
+        }
         let dispose: (() => void) | null = null;
         let cancelled = false;
         void loadAmLyrics().then(() => {

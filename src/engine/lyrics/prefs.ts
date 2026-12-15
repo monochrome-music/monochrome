@@ -16,7 +16,16 @@ export const LYRICS_SETTINGS = {
     romajiMode: flag('lyricsRomajiMode'),
     romanize: toggleFlag('lyrics-romanize'),
     translate: toggleFlag('lyrics-translate'),
+    scale: defineSetting({ key: 'lyricsScale', codec: num, fallback: 1 }),
 };
+
+export const LYRICS_SCALE = { min: 0.6, max: 2, step: 0.1 };
+
+export const clampLyricsScale = (value: number): number =>
+    Math.round(Math.min(LYRICS_SCALE.max, Math.max(LYRICS_SCALE.min, value)) * 10) / 10;
+
+export const adjustLyricsScale = (delta: number | null): void =>
+    setSetting(LYRICS_SETTINGS.scale, delta === null ? 1 : clampLyricsScale(getSetting(LYRICS_SETTINGS.scale) + delta));
 
 export const OFFSET_STEP_MS = 500;
 

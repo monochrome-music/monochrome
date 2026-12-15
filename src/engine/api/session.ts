@@ -68,9 +68,9 @@ const createSession = async (solve: ChallengeSolver | null): Promise<PlaybackSes
     return current;
 };
 
-export const ensurePlaybackSession = async (): Promise<PlaybackSession | null> => {
+export const ensurePlaybackSession = async (force = false): Promise<PlaybackSession | null> => {
     if (isFresh(current) || (!solver && !ACCESS_KEY)) return current;
-    if (Date.now() - lastFailure < FAILURE_COOLDOWN_MS) return current;
+    if (!force && Date.now() - lastFailure < FAILURE_COOLDOWN_MS) return current;
     pending ??= createSession(solver)
         .catch(() => {
             lastFailure = Date.now();
@@ -101,12 +101,16 @@ export const withPlaybackSession = (url: string): string => {
     }
 };
 
-export const isPlaybackSessionRejected = async (url: string): Promise<boolean> => {
+export type SessionProblem = 'rejected' | 'limited';
+
+export const playbackSessionProblem = async (url: string): Promise<SessionProblem | null> => {
     try {
-        if (!isProtected(new URL(url))) return false;
+        if (!isProtected(new URL(url))) return null;
         const response = await fetch(url, { headers: { Range: 'bytes=0-0' } });
-        return response.status === 401;
+        if (response.status === 401) return 'rejected';
+        if (response.status === 429) return 'limited';
+        return null;
     } catch {
-        return false;
+        return null;
     }
 };

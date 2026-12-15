@@ -41,6 +41,10 @@ const upcomingTracks = (): Track[] => {
 };
 
 const probe = (track: Track, noBlur: boolean, keepAlive: boolean): (() => void) => {
+    if (track.source.type === 'podcast') {
+        setLyricsAvailability(track.id, false);
+        return () => {};
+    }
     let dispose: (() => void) | null = null;
     let cancelled = false;
     void loadAmLyrics().then(() => {

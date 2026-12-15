@@ -18,6 +18,8 @@
     "playback": {
         "unavailable": "\"{{title}}\" isn't available from any source right now.",
         "unavailableUntitled": "This track isn't available from any source right now.",
+        "sessionFailed": "Couldn't verify your playback session. Try again in a moment.",
+        "rateLimited": "Too many tracks too quickly. Try again in a few seconds.",
         "turnstile": "Quick check before playback"
     },
     "party": {

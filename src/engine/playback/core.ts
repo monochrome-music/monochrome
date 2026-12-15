@@ -1,5 +1,6 @@
 import { ContentBlockedError } from '@/engine/api/errors';
 import { probeStream } from '@/engine/api/probe';
+import type { SessionProblem } from '@/engine/api/session';
 import { audioGraph } from '@/engine/audio/graph';
 import { isSafari } from '@/engine/audio/platform';
 import { getReplayGainScale, type ReplayGainValues } from '@/engine/audio/replay-gain';
@@ -218,15 +219,20 @@ export class PlayerCore {
         });
     }
 
-    reportUnavailable(track: Track | null, cause?: unknown): void {
+    reportUnavailable(track: Track | null, cause?: unknown, session: SessionProblem | null = null): void {
         if (!track) return;
         if (this.midPlayRecovery?.id === track.id && this.hooks.recover()) return;
         const now = Date.now();
         if (isDuplicateUnavailable(this.lastUnavailable, track.id, now)) return;
         this.lastUnavailable = { id: track.id, at: now };
-        this.error = track.title
-            ? i18n.t('engine.playback.unavailable', { title: track.title })
-            : i18n.t('engine.playback.unavailableUntitled');
+        this.error =
+            session === 'rejected'
+                ? i18n.t('engine.playback.sessionFailed')
+                : session === 'limited'
+                  ? i18n.t('engine.playback.rateLimited')
+                  : track.title
+                    ? i18n.t('engine.playback.unavailable', { title: track.title })
+                    : i18n.t('engine.playback.unavailableUntitled');
         this.notify();
         this.events.emit('unavailable', track, this.error, cause);
     }

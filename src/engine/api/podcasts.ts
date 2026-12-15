@@ -1,153 +1,166 @@
 import type { Episode, Page, Podcast, Track } from '../types';
 import { LruCache } from './cache';
-import { getJson, type RequestOptions } from './http';
+import { API_ROOT, getJson, type RequestOptions } from './http';
 
-const BASE_URL = 'https://api.podcastindex.org/api/1.0';
-const API_KEY = 'YU5HMSDYBQQVYDF6QN4P';
-const API_SECRET = '8hCvpjSL7T$S7^5ftnf5MhqQwYUYVjM^fmUL3Ld$';
+const BASE_URL = `${API_ROOT}/podcasts`;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const EPISODE_PAGE_SIZE = 50;
 
-interface RawPodcast {
-    id: number;
-    podcastGuid?: string;
+interface RawShow {
+    id: string;
     title?: string;
-    author?: string;
-    ownerName?: string;
-    description?: string;
-    image?: string;
-    artwork?: string;
-    link?: string;
-    url?: string;
-    language?: string;
-    categories?: Record<string, string> | null;
+    author?: string | null;
+    description?: string | null;
+    image?: string | null;
+    link?: string | null;
+    language?: string | null;
     explicit?: boolean;
-    episodeCount?: number;
-    newestItemPubdate?: number;
-    newestItemPublishTime?: number;
+    genres?: string[];
+    categories?: string[];
+    episodeCount?: number | null;
+    latest?: string | null;
+    podcastGuid?: string | null;
 }
 
 interface RawEpisode {
-    id: number;
+    id: string;
+    guid?: string | null;
     title?: string;
-    description?: string;
-    link?: string;
-    guid?: string;
-    datePublished?: number;
-    enclosureUrl?: string;
-    enclosureType?: string;
-    enclosureLength?: number;
-    duration?: number;
-    explicit?: number | boolean;
-    episode?: number | null;
-    episodeType?: string;
+    description?: string | null;
+    published?: string | null;
+    duration?: number | null;
+    image?: string | null;
     season?: number | null;
-    image?: string;
-    feedImage?: string;
-    feedId?: number;
-    feedTitle?: string;
+    episode?: number | null;
+    type?: string | null;
+    explicit?: boolean;
+    mime?: string | null;
+    size?: number | null;
+    link?: string | null;
+    stream?: string | null;
+    show?: { id: string; title?: string } | null;
 }
 
-interface RawResponse {
-    status?: string | boolean;
-    count?: number;
-    feeds?: RawPodcast[];
-    feed?: RawPodcast;
-    items?: RawEpisode[];
+interface RawShowPage {
+    show: RawShow;
+    episodes: RawEpisode[];
+    total: number;
+    offset: number;
+    limit: number;
 }
 
-const cache = new LruCache<string, { at: number; data: RawResponse }>(100);
+export interface PodcastGenre {
+    id: number;
+    name: string;
+}
 
-const sha1Hex = async (text: string): Promise<string> => {
-    const digest = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
-};
+const cache = new LruCache<string, { at: number; data: unknown }>(100);
 
-const request = async (
+const request = async <T>(
     path: string,
-    params: Record<string, string | number | boolean | undefined>,
+    params: Record<string, string | number | undefined>,
     { signal }: RequestOptions
-): Promise<RawResponse | null> => {
+): Promise<T> => {
     const query = new URLSearchParams();
     for (const [key, value] of Object.entries(params)) {
-        if (value !== undefined && value !== false) query.set(key, value === true ? '' : String(value));
+        if (value !== undefined && value !== '') query.set(key, String(value));
     }
-    const url = `${BASE_URL}${path}?${query}`;
+    const qs = query.toString();
+    const url = `${BASE_URL}${path}${qs ? `?${qs}` : ''}`;
     const hit = cache.get(url);
-    if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.data;
-    const date = String(Math.floor(Date.now() / 1000));
-    const data = await getJson<RawResponse>(url, {
-        signal,
-        headers: {
-            'User-Agent': 'MonochromeMusic/1.0',
-            'X-Auth-Key': API_KEY,
-            'X-Auth-Date': date,
-            Authorization: await sha1Hex(API_KEY + API_SECRET + date),
-        },
-    });
-    if (String(data.status) !== 'true') return null;
+    if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.data as T;
+    const data = await getJson<T>(url, { signal });
     cache.set(url, { at: Date.now(), data });
     return data;
 };
 
-const toPodcast = (raw: RawPodcast): Podcast => ({
-    kind: 'podcast',
-    id: String(raw.id),
-    guid: raw.podcastGuid ?? '',
-    title: raw.title || 'Unknown Podcast',
-    author: raw.author || raw.ownerName || '',
-    description: raw.description ?? '',
-    image: raw.image || raw.artwork || null,
-    link: raw.link ?? '',
-    feedUrl: raw.url ?? '',
-    language: raw.language ?? '',
-    categories: raw.categories ?? {},
-    explicit: !!raw.explicit,
-    episodeCount: raw.episodeCount ?? 0,
-    newestEpisodeAt: raw.newestItemPubdate || raw.newestItemPublishTime || null,
-});
+const seconds = (iso: string | null | undefined): number => {
+    const ms = iso ? Date.parse(iso) : NaN;
+    return Number.isFinite(ms) ? Math.floor(ms / 1000) : 0;
+};
 
-const toEpisode = (raw: RawEpisode): Episode => ({
+const absolute = (path: string | null | undefined): string =>
+    !path ? '' : /^https?:/.test(path) ? path : `${API_ROOT}${path}`;
+
+const toPodcast = (raw: RawShow): Podcast => {
+    const categories = raw.categories ?? raw.genres ?? [];
+    return {
+        kind: 'podcast',
+        id: raw.id,
+        guid: raw.podcastGuid ?? '',
+        title: raw.title || 'Unknown Podcast',
+        author: raw.author ?? '',
+        description: raw.description ?? '',
+        image: raw.image || null,
+        link: raw.link ?? '',
+        feedUrl: '',
+        language: raw.language ?? '',
+        categories: Object.fromEntries(categories.map((name, index) => [String(index), name])),
+        explicit: !!raw.explicit,
+        episodeCount: raw.episodeCount ?? 0,
+        newestEpisodeAt: seconds(raw.latest) || null,
+    };
+};
+
+const toEpisode = (raw: RawEpisode, show?: Pick<RawShow, 'id' | 'title' | 'image'>): Episode => ({
     kind: 'episode',
-    id: String(raw.id),
+    id: raw.id,
     title: raw.title || 'Unknown Episode',
     description: raw.description ?? '',
     link: raw.link ?? '',
     guid: raw.guid ?? '',
-    publishedAt: raw.datePublished ?? 0,
-    audioUrl: raw.enclosureUrl ?? '',
-    mimeType: raw.enclosureType ?? '',
-    sizeBytes: raw.enclosureLength ?? 0,
+    publishedAt: seconds(raw.published),
+    audioUrl: absolute(raw.stream),
+    mimeType: raw.mime ?? '',
+    sizeBytes: raw.size ?? 0,
     duration: raw.duration ?? 0,
     explicit: !!raw.explicit,
     episode: raw.episode ?? null,
     season: raw.season ?? null,
-    episodeType: raw.episodeType || 'full',
-    image: raw.image || raw.feedImage || null,
-    feedId: String(raw.feedId ?? ''),
-    feedTitle: raw.feedTitle ?? '',
-    feedImage: raw.feedImage || null,
+    episodeType: raw.type || 'full',
+    image: raw.image || show?.image || null,
+    feedId: show?.id ?? raw.show?.id ?? '',
+    feedTitle: show?.title ?? raw.show?.title ?? '',
+    feedImage: show?.image || null,
 });
 
 interface PodcastSearchOptions extends RequestOptions {
     max?: number;
-    clean?: boolean;
-    byTitle?: boolean;
+    country?: string;
 }
 
 export const searchPodcasts = async (
     query: string,
-    { max = 20, clean = false, byTitle = false, signal }: PodcastSearchOptions = {}
+    { max = 40, country, signal }: PodcastSearchOptions = {}
 ): Promise<Podcast[]> => {
     if (!query.trim()) return [];
-    const path = byTitle ? '/search/bytitle' : '/search/byterm';
-    const data = await request(path, { q: query, max, clean, pretty: true }, { signal });
-    return (data?.feeds ?? []).map(toPodcast);
+    const data = await request<{ shows?: RawShow[] }>('/search', { q: query, limit: max, country }, { signal });
+    return (data.shows ?? []).map(toPodcast);
 };
 
-export const getPodcast = async (feedId: string, options: RequestOptions = {}): Promise<Podcast | null> => {
-    const data = await request('/podcasts/byfeedid', { id: feedId }, options);
-    return data?.feed ? toPodcast(data.feed) : null;
+export const searchEpisodes = async (
+    query: string,
+    { max = 50, country, signal }: PodcastSearchOptions = {}
+): Promise<Episode[]> => {
+    if (!query.trim()) return [];
+    const data = await request<{ episodes?: RawEpisode[] }>(
+        '/search/episodes',
+        { q: query, limit: max, country },
+        { signal }
+    );
+    return (data.episodes ?? []).map((raw) => toEpisode(raw));
+};
+
+const showPage = (feedId: string, max: number, offset: number, signal?: AbortSignal) =>
+    request<RawShowPage>(
+        `/shows/${encodeURIComponent(feedId)}`,
+        { limit: max, offset: offset || undefined },
+        { signal }
+    );
+
+export const getPodcast = async (feedId: string, { signal }: RequestOptions = {}): Promise<Podcast | null> => {
+    const data = await showPage(feedId, 1, 0, signal);
+    return data?.show ? toPodcast(data.show) : null;
 };
 
 interface EpisodeOptions extends RequestOptions {
@@ -159,24 +172,35 @@ export const getEpisodes = async (
     feedId: string,
     { max = EPISODE_PAGE_SIZE, offset = 0, signal }: EpisodeOptions = {}
 ): Promise<Page<Episode>> => {
-    const data = await request('/episodes/byfeedid', { id: feedId, max, offset: offset || undefined }, { signal });
-    const items = (data?.items ?? []).map(toEpisode);
-    return { items, total: data?.count ?? items.length, hasMore: items.length === max };
+    const data = await showPage(feedId, max, offset, signal);
+    const items = (data?.episodes ?? []).map((raw) => toEpisode(raw, data.show));
+    const total = data?.total ?? items.length;
+    return { items, total, hasMore: offset + items.length < total };
 };
 
-interface TrendingOptions extends RequestOptions {
+interface ChartOptions extends RequestOptions {
     max?: number;
-    lang?: string;
-    category?: string;
-    since?: number;
+    country?: string;
+    genre?: number | null;
 }
 
-export const getTrendingPodcasts = async ({ max = 20, lang, category, since, signal }: TrendingOptions = {}): Promise<
-    Podcast[]
-> => {
-    const data = await request('/podcasts/trending', { max, lang, cat: category, since }, { signal });
-    return (data?.feeds ?? []).map(toPodcast);
+export const getTopPodcasts = async ({ max = 50, country, genre, signal }: ChartOptions = {}): Promise<Podcast[]> => {
+    const data = await request<{ shows?: RawShow[] }>(
+        '/top',
+        { limit: max, country, genre: genre ?? undefined },
+        { signal }
+    );
+    return (data.shows ?? []).map(toPodcast);
 };
+
+export const getTrendingPodcasts = getTopPodcasts;
+
+export const getPodcastGenres = async ({ signal }: RequestOptions = {}): Promise<PodcastGenre[]> => {
+    const data = await request<{ genres?: PodcastGenre[] }>('/genres', {}, { signal });
+    return data.genres ?? [];
+};
+
+export const isPodcastStream = (url: string): boolean => url.startsWith(`${BASE_URL}/listen/`);
 
 export const episodeToTrack = (episode: Episode, podcast?: Pick<Podcast, 'title' | 'image'> | null): Track => {
     const author = { id: episode.feedId, name: podcast?.title || episode.feedTitle || 'Podcast' };

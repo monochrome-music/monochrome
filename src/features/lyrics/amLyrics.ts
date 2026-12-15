@@ -1,4 +1,4 @@
-import { LYRICS_SETTINGS, toRomaji } from '@/engine/lyrics';
+import { clampLyricsScale, LYRICS_SETTINGS, toRomaji } from '@/engine/lyrics';
 import { getSetting, subscribeSetting } from '@/engine/storage/settings';
 import type { Track } from '@/engine/types';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
@@ -39,6 +39,19 @@ const LARGE = `
 }
 .lyrics-line.active .lyrics-line-container { transform: scale(1.015); }
 `;
+
+const SCALE = `
+.lyrics-container { --lyplus-font-size-base: calc(34px * var(--mono-lyrics-scale, 1)) !important; }
+@container (max-width: 519px) {
+    .lyrics-container { --lyplus-font-size-base: calc(28px * var(--mono-lyrics-scale, 1)) !important; }
+}
+@container (min-width: 900px) {
+    .lyrics-container { --lyplus-font-size-base: calc(48px * var(--mono-lyrics-scale, 1)) !important; }
+}
+`;
+
+const applyScale = (element: HTMLElement, scale: number) =>
+    element.style.setProperty('--mono-lyrics-scale', String(clampLyricsScale(scale)));
 
 const KANA = /[぀-ヿ]/;
 const JAPANESE = /[぀-ヿ㐀-䶿一-鿿]/;
@@ -138,10 +151,14 @@ export function createAmLyrics(track: Track, { large, noBlur, romaji }: AmLyrics
     element.toggleAttribute('interpolate', true);
     element.toggleAttribute('no-blur', noBlur);
 
-    const cleanups: (() => void)[] = [keepTogglesInSync(element)];
+    applyScale(element, getSetting(LYRICS_SETTINGS.scale));
+    const cleanups: (() => void)[] = [
+        keepTogglesInSync(element),
+        subscribeSetting(LYRICS_SETTINGS.scale, (scale) => applyScale(element, scale)),
+    ];
     cleanups.push(
         withShadowRoot(element, (root) => {
-            injectStyle(root, large ? HIDE_HEADER + LARGE : HIDE_HEADER);
+            injectStyle(root, SCALE + (large ? HIDE_HEADER + LARGE : HIDE_HEADER));
             if (romaji) cleanups.push(observeRomaji(root));
         })
     );

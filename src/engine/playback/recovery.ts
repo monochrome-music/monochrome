@@ -1,4 +1,9 @@
-import { clearPlaybackSession, isPlaybackSessionRejected } from '@/engine/api/session';
+import {
+    clearPlaybackSession,
+    ensurePlaybackSession,
+    playbackSessionProblem,
+    type SessionProblem,
+} from '@/engine/api/session';
 import type { PlayerCore } from './core';
 import { decideMidPlayRecovery, failureKey, nextListenAttempt, shouldRenewSession } from './failover';
 
@@ -46,13 +51,15 @@ export class Recovery {
     async retryStream(): Promise<void> {
         const core = this.core;
         const src = core.active.currentSrc || core.active.src;
-        const now = Date.now();
-        if (src && !this.checkingSession && shouldRenewSession(this.lastRenewAt, now)) {
+        let problem: SessionProblem | null = null;
+        if (src && !this.checkingSession) {
             this.checkingSession = true;
             try {
-                if (await isPlaybackSessionRejected(src)) {
+                problem = await playbackSessionProblem(src);
+                if (problem === 'rejected' && shouldRenewSession(this.lastRenewAt, Date.now())) {
                     clearPlaybackSession();
                     this.lastRenewAt = Date.now();
+                    await ensurePlaybackSession(true);
                     await core.playFromQueue(core.active.currentTime || 0);
                     return;
                 }
@@ -60,18 +67,22 @@ export class Recovery {
                 this.checkingSession = false;
             }
         }
-        this.failStream();
+        this.failStream(problem);
     }
 
-    private failStream(): void {
+    private failStream(problem: SessionProblem | null = null): void {
         const core = this.core;
-        if (this.recoverMidPlay() || this.failover()) return;
+        if (!problem && (this.recoverMidPlay() || this.failover())) return;
         const key = failureKey(core.stream?.listenId ?? null, core.active.src, core.track?.id ?? null);
         if (key && key === this.lastFailureKey) return;
         this.lastFailureKey = key;
         core.active.pause();
         core.setLoading(false);
         const media = core.active.error;
-        core.reportUnavailable(core.track, media ? { code: media.code, message: media.message } : undefined);
+        core.reportUnavailable(
+            core.track,
+            media ? { code: media.code, message: media.message, session: problem } : undefined,
+            problem
+        );
     }
 }

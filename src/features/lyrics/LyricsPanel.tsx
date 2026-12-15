@@ -1,12 +1,14 @@
-import { Check, Download, Languages, Minus, Plus, RotateCcw, Speech } from 'lucide-react';
+import { AArrowDown, AArrowUp, Check, Download, Languages, Minus, Plus, RotateCcw, Speech } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLayout } from '@/app/layoutStore';
 import { saveBlob } from '@/engine/downloads';
 import {
+    adjustLyricsScale,
     buildLrc,
     buildTtml,
     containsAsianText,
     formatLyricsOffset,
+    LYRICS_SCALE,
     LYRICS_SETTINGS,
     OFFSET_STEP_MS,
     type LyricsData,
@@ -32,10 +34,32 @@ function LyricsMenu({ track, lyrics }: { track: Track; lyrics: LyricsData | null
     const offset = useLyricsOffset();
     const step = formatNumber(OFFSET_STEP_MS / 1000, { style: 'unit', unit: 'second', unitDisplay: 'narrow' });
     const romaji = useRomajiMode();
+    const [scale] = useDef(LYRICS_SETTINGS.scale);
     const lrc = lyrics ? buildLrc(lyrics, track) : null;
     const ttml = buildTtml(lyrics, track);
     return (
         <MoreMenu label={t('player.lyrics.options')} placement="bottom-end" variant="ghost" size="sm">
+            <MenuLabel>{t('player.lyrics.textSize', { size: formatNumber(scale, { style: 'percent' }) })}</MenuLabel>
+            <MenuItem
+                icon={<AArrowDown />}
+                keepOpen
+                disabled={scale <= LYRICS_SCALE.min}
+                onSelect={() => adjustLyricsScale(-LYRICS_SCALE.step)}
+            >
+                {t('player.lyrics.smaller')}
+            </MenuItem>
+            <MenuItem
+                icon={<AArrowUp />}
+                keepOpen
+                disabled={scale >= LYRICS_SCALE.max}
+                onSelect={() => adjustLyricsScale(LYRICS_SCALE.step)}
+            >
+                {t('player.lyrics.larger')}
+            </MenuItem>
+            <MenuItem icon={<RotateCcw />} keepOpen disabled={scale === 1} onSelect={() => adjustLyricsScale(null)}>
+                {t('player.lyrics.resetSize')}
+            </MenuItem>
+            <MenuSeparator />
             <MenuLabel>{t('player.lyrics.syncOffset', { offset: formatLyricsOffset(offset) })}</MenuLabel>
             <MenuItem icon={<Minus />} keepOpen onSelect={() => adjustLyricsOffset(-OFFSET_STEP_MS)}>
                 {t('player.lyrics.earlier', { step })}
