@@ -9,6 +9,7 @@ export interface StreamInfo {
     url: string;
     sourceUrl: string;
     listenId: string | null;
+    rid: string | null;
     attempt: number;
     quality: Quality | null;
     crossfadable: boolean;
@@ -20,6 +21,7 @@ const directInfo = (url: string): StreamInfo => ({
     url,
     sourceUrl: url,
     listenId: null,
+    rid: null,
     attempt: 0,
     quality: null,
     crossfadable: false,
@@ -40,7 +42,7 @@ const fetchBlobUrl = async (url: string): Promise<string> => {
 export const resolveStream = async (
     track: Track,
     quality: Quality,
-    { attempt = 0, signal }: { attempt?: number; signal?: AbortSignal } = {}
+    { attempt = 0, failed = null, signal }: { attempt?: number; failed?: string | null; signal?: AbortSignal } = {}
 ): Promise<StreamInfo> => {
     const source = track.source;
     if (source.type === 'podcast' && isPodcastStream(source.audioUrl)) {
@@ -54,11 +56,12 @@ export const resolveStream = async (
         if (!source.audioUrl) throw new NoSourceError();
         return directInfo(await fetchBlobUrl(source.audioUrl));
     }
-    const descriptor = await prepareListen(track, quality, { attempt, signal });
+    const descriptor = await prepareListen(track, quality, { attempt, failed, ...(signal ? { signal } : {}) });
     return {
         url: descriptor.url,
         sourceUrl: descriptor.sourceUrl,
         listenId: descriptor.listenId,
+        rid: descriptor.rid,
         attempt: descriptor.attempt,
         quality: descriptor.quality,
         crossfadable: true,

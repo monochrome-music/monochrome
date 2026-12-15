@@ -1,7 +1,7 @@
 import { Plus, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { recommendedTracks } from '@/engine/api/recommendations/recs';
+import { recommendedTracks } from '@/engine/api/discover';
 import type { Track, UserPlaylist } from '@/engine/types';
 import { coverSrc, playTracksFrom, TrackArtistLinks, TrackMenu, useQuery, type QueryResult } from '@/features/shared';
 import { i18n } from '@/i18n';

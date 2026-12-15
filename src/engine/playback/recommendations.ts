@@ -1,4 +1,4 @@
-import { recommendedTracks } from '@/engine/api/recommendations/recs';
+import { recommendedTracks } from '@/engine/api/discover';
 import { getArtist } from '@/engine/api/catalog';
 import { getFavorites } from '@/engine/storage/favorites';
 import { getHistory } from '@/engine/storage/history';

@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { getArtist } from '@/engine/api/catalog';
-import { similarAlbumsForArtist } from '@/engine/api/recommendations/recs';
-import { similarArtists } from '@/engine/api/similar-artists';
+import { similarAlbums, similarArtists } from '@/engine/api/discover';
 import { filterAlbums, filterArtists } from '@/engine/storage/content-blocking';
 import type { Album } from '@/engine/types';
 import { CardShelf, renderAlbum, renderArtist, useQuery } from '@/features/shared';
@@ -23,10 +22,10 @@ export function AlbumShelves({ album }: { album: Album }) {
     const name = album.artist.name;
     const discography = useQuery(artistId ? `artist:${artistId}` : null, (signal) => getArtist(artistId, { signal }));
     const artists = useQuery(name ? `similar-artists:${name}` : null, async () =>
-        filterArtists(await similarArtists([name]))
+        filterArtists(await similarArtists(album.artist))
     );
     const albums = useQuery(name ? `similar-albums:${name}` : null, async () =>
-        filterAlbums(await similarAlbumsForArtist(name))
+        filterAlbums(await similarAlbums(album.artist))
     );
     const page = discography.data;
     const more = { ...discography, data: page && related(page.albums, album) };

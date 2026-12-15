@@ -284,6 +284,8 @@ export interface ListenDescriptor {
     sourceUrl: string;
     listenId: Id;
     attempt: number;
+    rid: string | null;
+    source: string | null;
     qualityRequested: Quality;
     quality: Quality;
     playbackType: 'direct';

@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { explore, getGenres, type ExploreResults, type Genre } from '@/engine/api/recommendations/explore';
+import { explore, getGenres, type ExploreResults, type Genre } from '@/engine/api/discover';
 import { filterAlbums, filterTracks } from '@/engine/storage/content-blocking';
 import type { Album } from '@/engine/types';
 import { AlbumCard, ConnectedTrackList, SectionError, useQuery } from '@/features/shared';

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { similarArtists } from '@/engine/api/similar-artists';
+import { similarArtists } from '@/engine/api/discover';
 import { filterAlbums, filterArtists } from '@/engine/storage/content-blocking';
 import type { Album, ArtistPage } from '@/engine/types';
 import { AlbumCard, CardShelf, renderArtist, useQuery } from '@/features/shared';
@@ -24,9 +24,7 @@ function ReleaseShelf({ title, albums }: { title: string; albums: Album[] }) {
 export function ArtistDiscography({ page }: { page: ArtistPage }) {
     const { t } = useTranslation();
     const { artist } = page;
-    const similar = useQuery(`similar-artists:${artist.name}`, async () =>
-        filterArtists(await similarArtists([artist.name]))
-    );
+    const similar = useQuery(`similar-artists:${artist.name}`, async () => filterArtists(await similarArtists(artist)));
     const albums = filterAlbums(page.albums);
     const eps = filterAlbums(page.eps);
     const compilations = filterAlbums(page.compilations);

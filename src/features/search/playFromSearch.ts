@@ -1,4 +1,4 @@
-import { recommendedTracks } from '@/engine/api/recommendations/recs';
+import { recommendedTracks } from '@/engine/api/discover';
 import { refineRecommendations } from '@/engine/listening/smart';
 import { filterTracks } from '@/engine/storage/content-blocking';
 import type { Track } from '@/engine/types';

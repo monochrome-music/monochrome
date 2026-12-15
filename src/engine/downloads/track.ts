@@ -89,10 +89,9 @@ const downloadListen = async (
         } catch (error) {
             if (signal?.aborted) throw error;
             lastError = error;
-            const failure = hedgeFailure(error);
-            const alternateFailed = failure?.lane === 'alternate';
-            failed = (alternateFailed ? failure.alternateSource : opened.source) || null;
-            if (!alternateFailed) from = opened.descriptor.attempt + 1;
+            if (hedgeFailure(error)?.lane === 'alternate') continue;
+            failed = opened.descriptor.rid ?? failed;
+            from = opened.descriptor.attempt + 1;
         }
     }
     throw lastError ?? new Error('Download failed');
