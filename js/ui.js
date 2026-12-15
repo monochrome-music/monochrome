@@ -32,12 +32,14 @@ const NAV_PATH_BY_PAGE = {
     'tracker-artist': '/unreleased',
     'tracker-project': '/unreleased',
     'tracker-track': '/unreleased',
+    download: '/about',
 };
 // On mobile these live behind the More tab
 const MOBILE_MORE_PATHS = new Set([
     '/about',
     '/account',
     '/donate',
+    '/download',
     '/parties',
     '/podcasts',
     '/profile',

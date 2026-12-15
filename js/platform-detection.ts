@@ -1,5 +1,5 @@
 /** The original user agent string before spoofing. */
-const originalUserAgent = navigator.userAgent;
+export const originalUserAgent = navigator.userAgent;
 
 /** A lowercase version of the original user agent string. */
 const lowerCaseOriginalUserAgent = originalUserAgent.toLowerCase();

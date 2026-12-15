@@ -218,6 +218,16 @@ class CommandPalette {
                     navigate('/donate');
                 },
             },
+            {
+                id: 'nav-download',
+                group: 'Navigation',
+                icon: 'download',
+                label: 'Get the App',
+                keywords: ['download', 'app', 'android', 'ios', 'windows', 'macos', 'linux', 'desktop', 'mobile'],
+                action: () => {
+                    navigate('/download');
+                },
+            },
 
             {
                 id: 'play-pause',

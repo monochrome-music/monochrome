@@ -1,6 +1,7 @@
 //router.js
 import { getTrackArtists } from './utils.js';
 import { loadProfile } from './profile.js';
+import { renderDownloadPage } from './app-downloads.js';
 import { navigate } from './navigation.js';
 
 export { navigate };
@@ -129,6 +130,10 @@ export function createRouter(ui) {
                 break;
             case 'donate':
                 ui.showPage('donate');
+                break;
+            case 'download':
+                await ui.showPage('download');
+                await renderDownloadPage();
                 break;
             case 'user':
                 if (param && param.startsWith('@') && !param.includes('/')) {
