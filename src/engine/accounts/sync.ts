@@ -23,7 +23,9 @@ const mergeMissing = <T>(
 ): boolean => {
     let added = false;
     for (const item of items) {
-        const key = String(keyOf(item));
+        const raw = keyOf(item);
+        if (typeof raw === 'number' && !Number.isSafeInteger(raw)) continue;
+        const key = String(raw);
         if (target[key]) continue;
         target[key] = item;
         added = true;

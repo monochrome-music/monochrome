@@ -30,7 +30,8 @@ const BACKUP_STORES: readonly BackupStore[] = [
 
 type Row = { [key: string]: unknown };
 
-const isNumeric = (value: unknown): value is string => typeof value === 'string' && /^\d+$/.test(value);
+const isNumeric = (value: unknown): value is string =>
+    typeof value === 'string' && /^\d+$/.test(value) && Number.isSafeInteger(Number(value));
 
 const isKey = (value: unknown): boolean =>
     (typeof value === 'string' && value.length > 0) || (typeof value === 'number' && Number.isFinite(value));
