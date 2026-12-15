@@ -82,7 +82,7 @@
 }
 
 .slider:hover .fill,
-.slider:has(:focus-visible) .fill,
+.slider:not([data-pointer]):has(:focus-visible) .fill,
 .slider[data-scrubbing] .fill {
     background: var(--color-fg);
 }
@@ -102,7 +102,7 @@
 }
 
 .sm:hover .thumb,
-.sm:has(:focus-visible) .thumb,
+.sm:not([data-pointer]):has(:focus-visible) .thumb,
 .sm[data-scrubbing] .thumb {
     opacity: 1;
     transform: scale(1);
@@ -112,7 +112,7 @@
     opacity: 0;
 }
 
-.slider:has(:focus-visible) .track {
+.slider:not([data-pointer]):has(:focus-visible) .track {
     outline: var(--focus-width) solid var(--color-fg);
     outline-offset: var(--space-1);
 }
