@@ -1,5 +1,5 @@
 // functions/unreleased/[sheetId]/[projectName].js
-import { isBotRequest, renderBotMetaResponse, serveSpaFallback } from '../../_shared/botMeta.js';
+import { isBotRequest, renderBotMetaResponse, sanitizeHttpUrl, serveSpaFallback } from '../../_shared/botMeta.js';
 import { getSheetId, loadArtistsData } from '../../_shared/trackerCsv.js';
 
 const TRACKER_API_BASE = 'https://trackerapi.artistgrid.cx/sh/';
@@ -18,7 +18,14 @@ async function fetchTrackerData(sheetId) {
 export async function onRequest(context) {
     const { request, params, env } = context;
     const sheetId = params.sheetId;
-    const projectName = params.projectName ? decodeURIComponent(params.projectName) : null;
+    let projectName = null;
+    if (params.projectName) {
+        try {
+            projectName = decodeURIComponent(params.projectName);
+        } catch {
+            return serveSpaFallback(request, env);
+        }
+    }
 
     if (isBotRequest(request) && sheetId && projectName) {
         try {
@@ -28,7 +35,8 @@ export async function onRequest(context) {
 
             if (artist && artist.name && trackerData && trackerData.eras) {
                 const era = trackerData.eras.find((e) => e.name === projectName);
-                const imageUrl = era && era.cover_art ? era.cover_art : 'https://monochrome.tf/assets/appicon.png';
+                const imageUrl =
+                    sanitizeHttpUrl(era?.cover_art) || 'https://monochrome.tf/assets/appicon.png';
                 return renderBotMetaResponse({
                     title: `${projectName} - ${artist.name}`,
                     description: `Stream ${projectName} by ${artist.name} on Monochrome`,

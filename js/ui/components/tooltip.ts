@@ -1,12 +1,23 @@
+import { keyboardShortcuts } from '../../storage/layout.js';
+import type { ShortcutBinding } from '../../shortcutKeys.ts';
+import { applyAccessibleDefaults, resolveTooltipMeta } from './tooltipsCatalog.ts';
+
 const TOOLTIP_ID = 'mono-tooltip';
+const INTERACTIVE_LINKS =
+    '.nav-item a, .mobile-nav-item, .topbar-brand, .row-link, .text-link, .app-download-actions a, .app-download-sources a, .artist-social-link, a.btn-primary, a.btn-secondary';
 const ICON_CONTROL = ':is(button, a, [role="button"]):is([aria-label], [aria-labelledby])';
+const INTERACTIVE_CONTROLS =
+    'button, [role="button"], [role="tab"], [role="slider"], .toggle-switch, .mono-select-trigger, .mono-color-swatch, .filter-chip, .theme-option, .tile, input[type="range"], #page-settings .setting-item :is(input:not([type="hidden"]), textarea), #search-input, #command-palette-input, #track-list-search-input, #library-liked-tracks-search, #party-chat-input';
 const TRUNCATED_TEXT =
     '.card-title a, .card-subtitle, .track-title, .track-item-details .artist, .now-playing-bar .artist, .now-playing-bar .album, .pinned-item-name';
-const TARGET_SELECTOR = `[data-tooltip], ${ICON_CONTROL}, ${TRUNCATED_TEXT}`;
+const TARGET_SELECTOR = `[data-tooltip], [data-tooltip-description], ${ICON_CONTROL}, ${INTERACTIVE_LINKS}, ${INTERACTIVE_CONTROLS}, ${TRUNCATED_TEXT}`;
 
 let initialized = false;
 
 const normalize = (value: string | null | undefined): string => value?.replace(/\s+/g, ' ').trim() ?? '';
+
+const getShortcut = (action: string): ShortcutBinding | null =>
+    (keyboardShortcuts.getShortcutForAction(action) as ShortcutBinding | undefined) ?? null;
 
 function convertNativeTitle(el: Element): void {
     if (el.matches('iframe') || el.closest('svg')) return;
@@ -32,24 +43,71 @@ function accessibleName(target: HTMLElement): string {
     return normalize(referencedText) || normalize(target.getAttribute('aria-label')) || normalize(target.textContent);
 }
 
-function tooltipText(target: HTMLElement): string {
-    if (target.dataset.tooltip) return normalize(target.dataset.tooltip);
-    if (target.matches(TRUNCATED_TEXT) && target.scrollWidth > target.clientWidth) return normalize(target.textContent);
-    if (target.matches(ICON_CONTROL) && target.querySelector('svg, img') && !normalize(target.textContent)) {
-        return accessibleName(target);
+function getStructuredContent(target: HTMLElement) {
+    if (target.matches(TRUNCATED_TEXT) && !target.dataset.tooltip && !target.dataset.tooltipDescription) {
+        if (target.scrollWidth > target.clientWidth) {
+            return { title: normalize(target.textContent) };
+        }
+        return null;
     }
-    return '';
+
+    return resolveTooltipMeta(target, getShortcut);
+}
+
+function renderTooltipContent(tip: HTMLElement, meta: NonNullable<ReturnType<typeof getStructuredContent>>): void {
+    const header = document.createElement('div');
+    header.className = 'mono-tooltip-header';
+
+    const titleEl = document.createElement('span');
+    titleEl.className = 'mono-tooltip-title';
+    titleEl.textContent = meta.title;
+    header.append(titleEl);
+
+    if (meta.shortcutKeys?.length) {
+        const shortcutEl = document.createElement('span');
+        shortcutEl.className = 'mono-tooltip-shortcut';
+        for (const key of meta.shortcutKeys) {
+            const kbd = document.createElement('kbd');
+            kbd.textContent = key;
+            shortcutEl.append(kbd);
+        }
+        header.append(shortcutEl);
+    }
+
+    if (meta.description) {
+        const descEl = document.createElement('div');
+        descEl.className = 'mono-tooltip-description';
+        descEl.textContent = meta.description;
+        tip.replaceChildren(header, descEl);
+    } else {
+        tip.replaceChildren(header);
+    }
+
+    tip.setAttribute('aria-label', meta.title);
+}
+
+function signatureOf(meta: ReturnType<typeof getStructuredContent>): string {
+    if (!meta) return '';
+    return `${meta.title}|${meta.description || ''}|${(meta.shortcutKeys || []).join('+')}`;
 }
 
 function positionTooltip(target: HTMLElement, tip: HTMLElement): void {
     const rect = target.getBoundingClientRect();
     const { width, height } = tip.getBoundingClientRect();
     const inset = 8;
-    const top = rect.top - height >= inset ? rect.top - height : rect.bottom;
-    const left = rect.left + (rect.width - width) / 2;
-    const x = Math.max(inset, Math.min(left, window.innerWidth - width - inset));
-    const y = Math.max(inset, Math.min(top, window.innerHeight - height - inset));
-    tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+    const offset = 8;
+    const canPlaceAbove = rect.top - height - offset >= inset;
+    const rawTop = canPlaceAbove ? rect.top - height - offset : rect.bottom + offset;
+    const anchorCenter = rect.left + rect.width / 2;
+    const rawLeft = anchorCenter - width / 2;
+    const x = Math.round(Math.max(inset, Math.min(rawLeft, window.innerWidth - width - inset)));
+    const y = Math.round(Math.max(inset, Math.min(rawTop, window.innerHeight - height - inset)));
+    const arrowX = Math.round(Math.max(12, Math.min(width - 12, anchorCenter - x)));
+
+    tip.dataset.placement = canPlaceAbove ? 'top' : 'bottom';
+    tip.style.setProperty('--tip-x', `${x}px`);
+    tip.style.setProperty('--tip-y', `${y}px`);
+    tip.style.setProperty('--arrow-x', `${arrowX}px`);
 }
 
 export function initTooltips(): void {
@@ -57,6 +115,8 @@ export function initTooltips(): void {
     initialized = true;
 
     document.querySelectorAll('[title]').forEach(convertNativeTitle);
+    applyAccessibleDefaults(document, getShortcut);
+
     const tip = document.createElement('div');
     tip.id = TOOLTIP_ID;
     tip.className = 'mono-tooltip';
@@ -65,6 +125,7 @@ export function initTooltips(): void {
     document.body.append(tip);
 
     let active: HTMLElement | null = null;
+    let activeSignature = '';
     let hovered: HTMLElement | null = null;
     let focused: HTMLElement | null = null;
     let hoverTimer: ReturnType<typeof setTimeout> | undefined;
@@ -78,29 +139,35 @@ export function initTooltips(): void {
             else active.removeAttribute('aria-describedby');
         }
         active = null;
+        activeSignature = '';
         delete tip.dataset.open;
         tip.setAttribute('aria-hidden', 'true');
+        tip.removeAttribute('aria-label');
     }
 
     function show(target: HTMLElement): void {
-        const text = tooltipText(target);
-        if (!text || !target.isConnected || !target.checkVisibility()) return;
+        const meta = getStructuredContent(target);
+        if (!meta?.title || !target.isConnected || !target.checkVisibility()) return;
         if (active !== target) hide();
         active = target;
-        tip.textContent = text;
+        activeSignature = signatureOf(meta);
+        renderTooltipContent(tip, meta);
         positionTooltip(target, tip);
         tip.dataset.open = '';
         tip.removeAttribute('aria-hidden');
+
         const descriptions = normalize(target.getAttribute('aria-describedby'));
-        if (
-            accessibleName(target).toLowerCase() !== text.toLowerCase() &&
-            !descriptions.split(' ').includes(TOOLTIP_ID)
-        ) {
+        const hasExtra =
+            Boolean(meta.description) ||
+            Boolean(meta.shortcutKeys?.length) ||
+            accessibleName(target).toLowerCase() !== meta.title.toLowerCase();
+        if (hasExtra && !descriptions.split(' ').includes(TOOLTIP_ID)) {
             target.setAttribute('aria-describedby', [descriptions, TOOLTIP_ID].filter(Boolean).join(' '));
         }
     }
 
     new MutationObserver((mutations) => {
+        let addedNodesFound = false;
         for (const mutation of mutations) {
             if (
                 mutation.type === 'attributes' &&
@@ -112,18 +179,22 @@ export function initTooltips(): void {
             }
             for (const node of mutation.addedNodes) {
                 if (!(node instanceof Element)) continue;
+                addedNodesFound = true;
                 if (node.hasAttribute('title')) convertNativeTitle(node);
                 node.querySelectorAll('[title]').forEach(convertNativeTitle);
+                applyAccessibleDefaults(node, getShortcut);
             }
         }
+        if (addedNodesFound && active && !active.isConnected) hide();
         if (!active) return;
-        if (!active.isConnected || !active.checkVisibility() || !tooltipText(active)) hide();
-        else if (tooltipText(active) !== tip.textContent) show(active);
+        const meta = getStructuredContent(active);
+        if (!active.isConnected || !active.checkVisibility() || !meta?.title) hide();
+        else if (signatureOf(meta) !== activeSignature) show(active);
     }).observe(document.body, {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ['title', 'data-tooltip', 'aria-label', 'class', 'hidden'],
+        attributeFilter: ['title', 'data-tooltip', 'data-tooltip-description', 'aria-label', 'class', 'hidden'],
     });
 
     function targetOf(node: EventTarget | null): HTMLElement | null {
@@ -133,10 +204,10 @@ export function initTooltips(): void {
     document.addEventListener('pointerover', (event) => {
         if (event.pointerType === 'touch' || tip.contains(event.target as Node)) return;
         const target = targetOf(event.target);
-        if (!target || hovered === target || !tooltipText(target)) return;
+        if (!target || hovered === target || !getStructuredContent(target)?.title) return;
         clearTimeout(hoverTimer);
         hovered = target;
-        hoverTimer = setTimeout(() => show(target), 260);
+        hoverTimer = setTimeout(() => show(target), 220);
     });
 
     document.addEventListener('pointerout', (event) => {

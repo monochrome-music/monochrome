@@ -77,7 +77,7 @@
     width: 240px;
 }
 
-.setting-item > input.template-input {
+.setting-item > input:is(.template-input, .text-input):not(.template-input-sm) {
     flex-shrink: 0;
     width: 320px;
 }
@@ -277,7 +277,7 @@
 
     /* Wide controls drop under their label, switches and single buttons stay beside it */
     .setting-item:has(
-        > :is(.mono-select, .template-input, .font-input-group, .setting-control-stack, .setting-control input)
+        > :is(.mono-select, .template-input, .text-input, .font-input-group, .setting-control-stack, .setting-control input)
     ),
     .setting-item:has(> .setting-control > input[type='range']) {
         flex-direction: column;
@@ -285,7 +285,7 @@
         gap: var(--space-3);
     }
 
-    .setting-item > :is(.mono-select, input.template-input, .font-input-group, .setting-control-stack) {
+    .setting-item > :is(.mono-select, input.template-input, input.text-input, .font-input-group, .setting-control-stack) {
         width: 100%;
     }
 

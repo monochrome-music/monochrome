@@ -4,7 +4,7 @@ import { syncManager } from './accounts/pocketbase.js';
 import { navigate } from './navigation.js';
 import { MusicAPI } from './music-api.js';
 import { apiSettings } from './storage.js';
-import { debounce, escapeHtml, formatCount } from './utils.js';
+import { debounce, escapeHtml, formatCount, setButtonLabel } from './utils.js';
 import { uploadMediaImage } from './mediaUpload.js';
 import { sanitizeHttpUrl } from './security.js';
 import { Player } from './player.js';
@@ -486,7 +486,7 @@ async function saveProfile() {
 
     showUsernameError('');
     saveProfileBtn.disabled = true;
-    saveProfileBtn.textContent = 'Saving…';
+    setButtonLabel(saveProfileBtn, 'Saving…');
 
     try {
         await syncManager.updateProfile({
@@ -514,7 +514,7 @@ async function saveProfile() {
         showNotification('Your Profile Could Not Be Saved. Check Your Connection and Try Again.', 'error');
     } finally {
         saveProfileBtn.disabled = false;
-        saveProfileBtn.textContent = 'Save Profile';
+        setButtonLabel(saveProfileBtn, 'Save Profile');
     }
 }
 

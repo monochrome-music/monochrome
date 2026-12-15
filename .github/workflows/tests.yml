@@ -54,3 +54,6 @@ jobs:
 
             - name: Run Frontend Keyboard Tests
               run: node --test tests/frontend-interactions.test.mjs
+
+            - name: Run Exhaustive Backend and Frontend E2E Tests
+              run: npm run test:e2e

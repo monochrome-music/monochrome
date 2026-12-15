@@ -27,9 +27,11 @@ export async function onRequest(context) {
             try {
                 const title = album.title || album.name;
                 const artist = album.artist?.name || 'Unknown Artist';
-                const year = album.releaseDate ? new Date(album.releaseDate).getFullYear() : '';
+                const parsedYear = album.releaseDate ? new Date(album.releaseDate).getFullYear() : NaN;
+                const year = Number.isFinite(parsedYear) ? String(parsedYear) : '';
                 const trackCount = album.numberOfTracks || tracks.length;
-                const description = `Album by ${artist} • ${year} • ${trackCount} Tracks\nListen on Monochrome`;
+                const summary = [`Album by ${artist}`, year, `${trackCount} Tracks`].filter(Boolean).join(' • ');
+                const description = `${summary}\nListen on Monochrome`;
                 const imageUrl = album.cover
                     ? api.getCoverUrl(album.cover, '1280')
                     : 'https://monochrome.st/assets/appicon.png';

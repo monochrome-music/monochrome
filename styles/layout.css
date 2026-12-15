@@ -111,6 +111,7 @@ body.sidebar-collapsed #sidebar-toggle svg {
     border-radius: var(--radius-lg);
     background-color: var(--card);
     box-shadow: var(--shadow-overlay);
+    animation: surface-enter var(--duration-fast) var(--ease-out);
 }
 
 .search-history-item {
@@ -121,6 +122,7 @@ body.sidebar-collapsed #sidebar-toggle svg {
     padding-left: var(--space-3);
     border-radius: var(--radius);
     cursor: pointer;
+    transition: background-color var(--transition-fast);
 }
 
 .search-suggestion-item {
@@ -318,6 +320,7 @@ body.sidebar-collapsed .sidebar-heading {
 
 .page.active {
     display: block;
+    animation: panel-enter var(--duration-normal) var(--ease-out);
 }
 
 .page--narrow {
@@ -552,6 +555,13 @@ body.sidebar-collapsed .sidebar-heading {
         font-size: var(--text-xs);
         font-weight: 500;
         line-height: 1;
+        transition:
+            color var(--transition-fast),
+            transform var(--transition-fast);
+    }
+
+    .mobile-nav-item:active {
+        transform: scale(0.96);
     }
 
     .mobile-nav-item.active {

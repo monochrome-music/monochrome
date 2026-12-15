@@ -1,50 +1,11 @@
 import { SVG_RESET } from './icons.ts';
+import { getShortcutKeys } from './shortcutKeys.ts';
 import { keyboardShortcuts } from './storage.js';
+
+export { getShortcutKeys };
 
 const RECORDING_TIMEOUT_MS = 5000;
 const MODIFIER_KEYS = ['Control', 'Shift', 'Alt', 'Meta'];
-const KEY_LABELS = {
-    ' ': 'Space',
-    arrowup: '↑',
-    arrowdown: '↓',
-    arrowleft: '←',
-    arrowright: '→',
-    escape: 'Esc',
-    backspace: 'Backspace',
-    delete: 'Delete',
-    insert: 'Insert',
-    home: 'Home',
-    end: 'End',
-    pageup: 'Page Up',
-    pagedown: 'Page Down',
-    tab: 'Tab',
-    enter: 'Enter',
-    capslock: 'Caps Lock',
-    shift: 'Shift',
-    control: 'Ctrl',
-    alt: 'Alt',
-    meta: 'Meta',
-    contextmenu: 'Context Menu',
-};
-
-const formatKey = (key) => KEY_LABELS[key.toLowerCase()] || key.toUpperCase();
-
-/**
- * Lists the key labels of a shortcut, modifiers first, for example ['Shift', 'N'].
- *
- * @param {{ key?: string|null, shift?: boolean, ctrl?: boolean, alt?: boolean } | undefined} shortcut
- * @returns {string[]}
- */
-export function getShortcutKeys(shortcut) {
-    if (!shortcut?.key) return [];
-    const keys = [
-        shortcut.ctrl && 'Ctrl',
-        shortcut.alt && 'Alt',
-        shortcut.shift && 'Shift',
-        formatKey(shortcut.key),
-    ].filter(Boolean);
-    return [...new Set(keys)];
-}
 
 const keysHTML = (shortcut) =>
     getShortcutKeys(shortcut)

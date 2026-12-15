@@ -13,7 +13,7 @@ import { db } from '../db.js';
 import { authManager } from '../accounts/auth.js';
 import { syncManager } from '../accounts/pocketbase.js';
 import { modernSettings } from '../ModernSettings.js';
-import { escapeHtml } from '../utils.js';
+import { escapeHtml, setButtonLabel } from '../utils.js';
 import { showAlertDialog, showConfirmDialog, showPromptDialog } from '../ui/components/index.js';
 
 export async function initializeInstancesAndDataSettings({ api, ui }) {
@@ -586,12 +586,12 @@ function initializeBlockedContentManager() {
         const tracks = contentBlockingSettings.getBlockedTracks();
         const totalCount = artists.length + albums.length + tracks.length;
 
-        // Update manage button text
-        manageBtn.textContent = totalCount > 0 ? `Manage (${totalCount})` : 'Manage';
+        // Update manage button text while preserving its settings icon
+        setButtonLabel(manageBtn, totalCount > 0 ? `Manage (${totalCount})` : 'Manage');
 
-        // Show/hide clear all button
+        // Show/hide clear all button using default CSS flex layout
         if (clearAllBtn) {
-            clearAllBtn.style.display = totalCount > 0 ? 'inline-block' : 'none';
+            clearAllBtn.style.display = totalCount > 0 ? '' : 'none';
         }
 
         // Show/hide sections

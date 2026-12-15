@@ -9,6 +9,7 @@
         "test": "node scripts/test.mjs",
         "test:headless": "node scripts/test.mjs --headless",
         "test:security": "node --test tests/security-server.test.mjs",
+        "test:e2e": "node --test tests/backend-e2e.test.mjs tests/e2e-exhaustive.test.mjs",
         "test:watch": "node scripts/test.mjs --watch",
         "test:watch:headless": "node scripts/test.mjs --headless --watch",
         "install:playwright": "playwright install chromium",

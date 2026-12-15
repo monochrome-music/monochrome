@@ -1,5 +1,5 @@
 // functions/podcasts/[id].js
-import { isBotRequest, renderBotMetaResponse, serveSpaFallback } from '../_shared/botMeta.js';
+import { isBotRequest, renderBotMetaResponse, sanitizeHttpUrl, serveSpaFallback } from '../_shared/botMeta.js';
 
 const PODCASTINDEX_API_BASE = 'https://api.podcastindex.org/api/1.0';
 
@@ -50,7 +50,8 @@ export async function onRequest(context) {
                 return renderBotMetaResponse({
                     title: feed.title,
                     description,
-                    imageUrl: feed.image || feed.artwork || 'https://monochrome.tf/assets/appicon.png',
+                    imageUrl:
+                        sanitizeHttpUrl(feed.image || feed.artwork) || 'https://monochrome.tf/assets/appicon.png',
                     ogType: 'website',
                     pageUrl: new URL(request.url).href,
                 });

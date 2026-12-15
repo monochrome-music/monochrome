@@ -1,5 +1,5 @@
 // functions/userplaylist/[id].js
-import { isBotRequest, renderBotMetaResponse, serveSpaFallback } from '../_shared/botMeta.js';
+import { isBotRequest, renderBotMetaResponse, sanitizeHttpUrl, serveSpaFallback } from '../_shared/botMeta.js';
 import { getTidalCoverUrl } from '../_shared/tidalMetaApi.js';
 
 function safeParseTracks(tracksData) {
@@ -59,6 +59,8 @@ export async function onRequest(context) {
             if (record) {
                 const title = record.name || 'Untitled Playlist';
                 const tracks = safeParseTracks(record.tracks).map((track) => ({
+                    duration: track.duration,
+                    durationSeconds: track.durationSeconds,
                     ...(track.metadata || {}),
                     id: track.item_id,
                     type: track.item_type,
@@ -66,7 +68,7 @@ export async function onRequest(context) {
                 const trackCount = tracks.length;
                 const durationStr = formatDuration(calculatePlaylistDuration(tracks));
 
-                let imageUrl = record.cover_url || '';
+                let imageUrl = sanitizeHttpUrl(record.cover_url);
                 if (!imageUrl && tracks.length > 0) {
                     const firstCover = tracks.find((t) => t.album?.cover)?.album?.cover;
                     if (firstCover) imageUrl = getTidalCoverUrl(firstCover, '1080');

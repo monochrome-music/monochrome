@@ -569,7 +569,11 @@
     transform: translateX(-50%);
 }
 
-.selection-bar.visible,
+.selection-bar.visible {
+    display: flex;
+    animation: fade-in var(--duration-fast) var(--ease-out);
+}
+
 .selection-actions {
     display: flex;
 }

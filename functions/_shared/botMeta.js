@@ -36,6 +36,24 @@ export function isBotRequest(request) {
 }
 
 /**
+ * Returns the trimmed URL if it uses http: or https:, otherwise empty string.
+ *
+ * @param {unknown} value
+ * @returns {string}
+ */
+export function sanitizeHttpUrl(value) {
+    if (typeof value !== 'string') return '';
+    const trimmed = value.trim();
+    if (!trimmed) return '';
+    try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : '';
+    } catch {
+        return '';
+    }
+}
+
+/**
  * Serves the SPA root index.html via Cloudflare Pages static assets binding.
  *
  * @param {Request} request
@@ -71,17 +89,21 @@ export function renderBotMetaResponse({
     ogTitle,
     ogType = 'website',
     imageUrl = '',
-    twitterCard = imageUrl ? 'summary_large_image' : 'summary',
+    twitterCard,
     extraMetaTags = [],
     bodyHtml,
 }) {
+    const validatedImageUrl = sanitizeHttpUrl(imageUrl);
+    const validatedPageUrl = sanitizeHttpUrl(pageUrl);
+    const resolvedCard = twitterCard || (validatedImageUrl ? 'summary_large_image' : 'summary');
+
     const safeTitle = escapeHtml(title);
     const safeOgTitle = escapeHtml(ogTitle || title);
     const safeDescription = escapeHtml(description);
-    const safePageUrl = escapeHtml(pageUrl);
+    const safePageUrl = escapeHtml(validatedPageUrl);
     const safeOgType = escapeHtml(ogType);
-    const safeImageUrl = imageUrl ? escapeHtml(imageUrl) : '';
-    const safeTwitterCard = escapeHtml(twitterCard);
+    const safeImageUrl = validatedImageUrl ? escapeHtml(validatedImageUrl) : '';
+    const safeTwitterCard = escapeHtml(resolvedCard);
 
     const extraMetaHtml = extraMetaTags
         .filter((tag) => tag && tag.content !== undefined && tag.content !== null && tag.content !== '')

@@ -6,6 +6,14 @@ import { navigate } from './navigation.js';
 
 export { navigate };
 
+function safeDecode(value) {
+    try {
+        return decodeURIComponent(value);
+    } catch {
+        return value;
+    }
+}
+
 export function createRouter(ui) {
     const router = async () => {
         if (window.location.hash && window.location.hash.length > 1) {
@@ -52,7 +60,7 @@ export function createRouter(ui) {
                 await ui.renderPartyDetailPage(param);
                 break;
             case 'search':
-                await ui.renderSearchPage(decodeURIComponent(param));
+                await ui.renderSearchPage(safeDecode(param));
                 break;
             case 'album': {
                 const { provider, id } = extractProviderAndId(param);
@@ -99,7 +107,7 @@ export function createRouter(ui) {
                 if (param) {
                     const parts = param.split('/');
                     const sheetId = parts[0];
-                    const projectName = parts[1] ? decodeURIComponent(parts[1]) : null;
+                    const projectName = parts[1] ? safeDecode(parts[1]) : null;
                     if (projectName) {
                         await ui.renderTrackerProjectPage(sheetId, projectName);
                     } else {
@@ -138,7 +146,7 @@ export function createRouter(ui) {
             case 'user':
                 if (param && param.startsWith('@') && !param.includes('/')) {
                     await ui.showPage('profile');
-                    await loadProfile(decodeURIComponent(param.slice(1)));
+                    await loadProfile(safeDecode(param.slice(1)));
                 } else {
                     await ui.renderNotFoundPage();
                 }

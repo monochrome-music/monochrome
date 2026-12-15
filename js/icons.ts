@@ -12,6 +12,7 @@ export { default as SVG_CLOCK } from '!lucide/clock.svg?svg&icon';
 export { default as SVG_CLOSE } from '!lucide/x.svg?svg&icon';
 export { default as SVG_DISC } from '!lucide/disc.svg?svg&icon';
 export { default as SVG_DOWNLOAD } from '!lucide/download.svg?svg&icon';
+export { default as SVG_EXTERNAL_LINK } from '!lucide/external-link.svg?svg&icon';
 export { default as SVG_EYE } from '!lucide/eye.svg?svg&icon';
 export { default as SVG_EYE_OFF } from '!lucide/eye-off.svg?svg&icon';
 export { default as SVG_GRIP } from '!lucide/grip-vertical.svg?svg&icon';

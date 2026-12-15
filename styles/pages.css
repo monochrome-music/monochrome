@@ -1155,15 +1155,29 @@
 .app-download-actions .btn-secondary {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-2);
+    min-width: 0;
     padding: var(--space-2) var(--space-4);
     font-size: var(--text-sm);
     text-decoration: none;
 }
 
-.app-download-actions .btn-primary {
-    flex-basis: 100%;
+.app-download-actions .btn-primary,
+.app-download-actions .app-download-main {
+    flex: 1 1 100%;
     justify-content: center;
+}
+
+.app-download-actions .app-download-alt {
+    flex: 1 1 0;
+    justify-content: center;
+}
+
+.app-download-actions :is(.btn-primary, .btn-secondary) svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
 }
 
 .app-download-size {
@@ -1335,6 +1349,7 @@
     justify-content: center;
     padding: min(12vh, 120px) var(--space-4) var(--space-4);
     background-color: var(--scrim);
+    animation: fade-in var(--duration-fast) var(--ease-out);
 }
 
 .command-palette {
@@ -1348,6 +1363,7 @@
     border-radius: var(--radius-lg);
     background-color: var(--card);
     box-shadow: var(--shadow-overlay);
+    animation: surface-enter var(--duration-normal) var(--ease-out);
 }
 
 .command-palette-header {

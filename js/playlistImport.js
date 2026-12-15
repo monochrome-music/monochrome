@@ -3,7 +3,7 @@ import { db } from './db.js';
 import { MusicAPI } from './music-api.js';
 import { importToLibrary, parseDynamicCSV, parseJSPF, parseM3U, parseXML, parseXSPF } from './playlist-importer.js';
 import { showAlertDialog } from './ui/components/index.js';
-import { escapeHtml, formatCount, sanitizeForFilename } from './utils.js';
+import { escapeHtml, formatCount, sanitizeForFilename, setButtonLabel } from './utils.js';
 
 const PARSERS = { jspf: parseJSPF, xspf: parseXSPF, xml: parseXML, m3u: parseM3U };
 
@@ -130,8 +130,8 @@ export function showMissingTracks(missingTracks, playlistName) {
     const copyBtn = byId('copy-missing-tracks-btn');
     copyBtn.onclick = async () => {
         await navigator.clipboard.writeText(labels.join('\n'));
-        copyBtn.textContent = 'Copied';
-        setTimeout(() => (copyBtn.textContent = 'Copy List'), 2000);
+        setButtonLabel(copyBtn, 'Copied');
+        setTimeout(() => setButtonLabel(copyBtn, 'Copy List'), 2000);
     };
 
     byId('export-missing-tracks-csv-btn').onclick = () => {

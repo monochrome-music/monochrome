@@ -1,5 +1,5 @@
 // functions/track/[id].js
-import { escapeHtml, isBotRequest, renderBotMetaResponse, serveSpaFallback } from '../_shared/botMeta.js';
+import { escapeHtml, isBotRequest, renderBotMetaResponse, sanitizeHttpUrl, serveSpaFallback } from '../_shared/botMeta.js';
 import { fetchWithTidalFallback, isBlockedCopyright } from '../_shared/tidalMetaApi.js';
 
 function getTrackTitle(track, { fallback = 'Unknown Title' } = {}) {
@@ -40,10 +40,11 @@ export async function onRequest(context) {
                     ? api.getCoverUrl(track.album.cover, '1280')
                     : 'https://monochrome.st/assets/appicon.png';
 
-                let audioUrl = track.previewUrl || track.previewURL;
+                const rawAudioUrl = track.previewUrl || track.previewURL;
+                let audioUrl = sanitizeHttpUrl(rawAudioUrl);
                 if (!audioUrl && api) {
                     try {
-                        audioUrl = await api.getStreamUrl(trackId);
+                        audioUrl = sanitizeHttpUrl(await api.getStreamUrl(trackId));
                     } catch (e) {
                         console.error('Failed to fetch stream fallback:', e);
                     }

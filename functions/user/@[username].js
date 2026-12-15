@@ -1,5 +1,5 @@
 // functions/user/@[username].js
-import { escapeHtml, isBotRequest, renderBotMetaResponse, serveSpaFallback } from '../_shared/botMeta.js';
+import { escapeHtml, isBotRequest, renderBotMetaResponse, sanitizeHttpUrl, serveSpaFallback } from '../_shared/botMeta.js';
 
 export async function onRequest(context) {
     const { request, params, env } = context;
@@ -31,8 +31,9 @@ export async function onRequest(context) {
                     }
                 }
 
-                const imageUrl = profile.avatar_url || 'https://monochrome.tf/assets/appicon.png';
-                const bannerUrl = profile.banner_url || '';
+                const imageUrl =
+                    sanitizeHttpUrl(profile.avatar_url) || 'https://monochrome.tf/assets/appicon.png';
+                const bannerUrl = sanitizeHttpUrl(profile.banner_url);
                 const bodyHtml = `
                     <h1>${escapeHtml(title)}</h1>
                     <p>${escapeHtml(description)}</p>

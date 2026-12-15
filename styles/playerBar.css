@@ -270,6 +270,7 @@
     padding: var(--space-1) var(--space-2);
     opacity: 0;
     transform: translateX(-50%);
+    transition: opacity var(--transition-fast);
 }
 
 .volume-bar {

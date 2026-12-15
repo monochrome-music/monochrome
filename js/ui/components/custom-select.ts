@@ -100,7 +100,7 @@ function attachGlobalListeners(): void {
  * keeping the native <select> as visually hidden form plumbing so existing listeners work.
  */
 export function enhanceCustomSelect(select: HTMLSelectElement): void {
-    if (select.getAttribute(ENHANCED_ATTR) === '1' || select.multiple) return;
+    if (select.getAttribute(ENHANCED_ATTR) === '1' || select.multiple || select.hidden) return;
     select.setAttribute(ENHANCED_ATTR, '1');
     attachGlobalListeners();
 
@@ -132,6 +132,8 @@ export function enhanceCustomSelect(select: HTMLSelectElement): void {
             select.removeAttribute('title');
         }
     }
+    if (select.dataset.tooltip) trigger.dataset.tooltip = select.dataset.tooltip;
+    if (select.dataset.tooltipDescription) trigger.dataset.tooltipDescription = select.dataset.tooltipDescription;
 
     const labelIds = select.getAttribute('aria-labelledby');
     const descriptionIds = select.getAttribute('aria-describedby');

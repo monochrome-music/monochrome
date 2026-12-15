@@ -147,6 +147,10 @@ async function fetchAutoEqIndex() {
         }
 
         const data = await response.json();
+        if (!Array.isArray(data?.tree)) {
+            console.warn('[AutoEQ] Unexpected GitHub tree payload. Using fallback.');
+            return FALLBACK_INDEX;
+        }
         const entries = [];
 
         for (const item of data.tree) {

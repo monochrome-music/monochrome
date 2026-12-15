@@ -4,6 +4,7 @@ import { authManager } from './accounts/auth.js';
 import { authApi } from './accounts/authApi.js';
 import { navigate } from './navigation.js';
 import { SVG_BIN, SVG_SQUARE_PEN } from './icons.js';
+import { setButtonLabel } from './utils.js';
 import { showAlertDialog, showConfirmDialog } from './ui/components/index.js';
 import {
     sanitizeCssDeclarationValue,
@@ -576,8 +577,7 @@ export class ThemeStore {
         document.getElementById('theme-upload-website').value = theme.authorUrl || '';
         document.getElementById('theme-upload-css').value = theme.css;
 
-        const submitBtn = document.getElementById('theme-upload-submit-btn');
-        if (submitBtn) submitBtn.textContent = 'Update Theme';
+        setButtonLabel(document.getElementById('theme-upload-submit-btn'), 'Update Theme');
 
         document.getElementById('theme-upload-cancel-edit').hidden = false;
 
@@ -588,8 +588,7 @@ export class ThemeStore {
         this.editingThemeId = null;
         document.getElementById('theme-upload-form')?.reset();
 
-        const submitBtn = document.getElementById('theme-upload-submit-btn');
-        if (submitBtn) submitBtn.textContent = 'Upload Theme';
+        setButtonLabel(document.getElementById('theme-upload-submit-btn'), 'Upload Theme');
 
         document.getElementById('theme-upload-cancel-edit').hidden = true;
 
