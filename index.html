@@ -3576,14 +3576,9 @@
                                             step="1"
                                             class="font-size-number-input"
                                             aria-label="Font Size Percentage"
-                                            data-tooltip="Enter Font Size Percentage"
                                         />
                                         <span class="font-size-unit">%</span>
-                                        <button
-                                            id="font-size-reset"
-                                            class="btn-secondary"
-                                            data-tooltip="Reset to Default"
-                                        >
+                                        <button id="font-size-reset" class="btn-secondary">
                                             <use svg="!lucide/rotate-ccw.svg" size="16" aria-hidden="true" /><span
                                                 >Reset</span
                                             >
@@ -4124,11 +4119,7 @@
                                             class="playback-speed-number-input"
                                         />
                                         <span class="playback-speed-unit">x</span>
-                                        <button
-                                            id="playback-speed-reset"
-                                            class="btn-secondary"
-                                            data-tooltip="Reset to Default"
-                                        >
+                                        <button id="playback-speed-reset" class="btn-secondary">
                                             <use svg="!lucide/rotate-ccw.svg" size="16" aria-hidden="true" /><span
                                                 >Reset</span
                                             >
@@ -4568,11 +4559,7 @@
                                                     <option value="podcast">Speech</option>
                                                 </select>
                                             </div>
-                                            <button
-                                                id="legacy-geq-save-preset-btn"
-                                                class="btn-secondary"
-                                                data-tooltip="Save Current EQ as a Preset"
-                                            >
+                                            <button id="legacy-geq-save-preset-btn" class="btn-secondary">
                                                 <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span
                                                     >Save</span
                                                 >
@@ -4580,7 +4567,6 @@
                                             <button
                                                 id="legacy-geq-delete-preset-btn"
                                                 class="btn-secondary"
-                                                data-tooltip="Delete Selected Custom Preset"
                                                 style="display: none"
                                             >
                                                 <use svg="!lucide/trash-2.svg" size="16" aria-hidden="true" /><span
@@ -4618,29 +4604,17 @@
                                                     >Reset</span
                                                 >
                                             </button>
-                                            <button
-                                                id="legacy-geq-import-btn"
-                                                class="btn-secondary"
-                                                data-tooltip="Import EQ From Text File (Frequency and Gain Pairs, Q Values Ignored)"
-                                            >
+                                            <button id="legacy-geq-import-btn" class="btn-secondary">
                                                 <use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
                                                     >Import</span
                                                 >
                                             </button>
-                                            <button
-                                                id="legacy-geq-export-btn"
-                                                class="btn-secondary"
-                                                data-tooltip="Export EQ to Text File"
-                                            >
+                                            <button id="legacy-geq-export-btn" class="btn-secondary">
                                                 <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span
                                                     >Export</span
                                                 >
                                             </button>
-                                            <button
-                                                id="legacy-geq-export-csv-btn"
-                                                class="btn-secondary"
-                                                data-tooltip="Export EQ as Equalizer APO GraphicEQ Config Line"
-                                            >
+                                            <button id="legacy-geq-export-csv-btn" class="btn-secondary">
                                                 <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span
                                                     >Export APO</span
                                                 >
@@ -4900,20 +4874,12 @@
                                                     <option value="5.1">5.1 Surround</option>
                                                     <option value="7.1">7.1 Surround</option>
                                                 </select>
-                                                <button
-                                                    id="speaker-export-btn"
-                                                    class="btn-secondary"
-                                                    data-tooltip="Export All Channels as JSON"
-                                                >
+                                                <button id="speaker-export-btn" class="btn-secondary">
                                                     <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span
                                                         >Export JSON</span
                                                     >
                                                 </button>
-                                                <button
-                                                    id="speaker-import-btn"
-                                                    class="btn-secondary"
-                                                    data-tooltip="Import EQ Settings From JSON"
-                                                >
+                                                <button id="speaker-import-btn" class="btn-secondary">
                                                     <use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
                                                         >Import JSON</span
                                                     >
@@ -5085,20 +5051,12 @@
                                                         >Run AutoEQ</span
                                                     >
                                                 </button>
-                                                <button
-                                                    id="speaker-autoeq-all-btn"
-                                                    class="btn-secondary"
-                                                    data-tooltip="Run AutoEQ on All Channels That Have Measurements"
-                                                >
+                                                <button id="speaker-autoeq-all-btn" class="btn-secondary">
                                                     <use svg="!lucide/play.svg" size="16" aria-hidden="true" /><span
                                                         >Run on All Channels</span
                                                     >
                                                 </button>
-                                                <button
-                                                    id="speaker-measure-all-btn"
-                                                    class="btn-secondary"
-                                                    data-tooltip="Measure Once and Apply Averaged Result to All Channels"
-                                                >
+                                                <button id="speaker-measure-all-btn" class="btn-secondary">
                                                     Measure All Channels
                                                 </button>
                                                 <span
@@ -5243,47 +5201,27 @@
 
                                             <!-- Import/Export + Band Controls -->
                                             <div class="autoeq-filters-actions">
-                                                <button
-                                                    id="parametric-import-btn"
-                                                    class="btn-secondary"
-                                                    data-tooltip="Import EQ From Text File"
-                                                >
+                                                <button id="parametric-import-btn" class="btn-secondary">
                                                     <use svg="!lucide/upload.svg" size="16" aria-hidden="true" /><span
                                                         >Import</span
                                                     >
                                                 </button>
-                                                <button
-                                                    id="parametric-export-btn"
-                                                    class="btn-secondary"
-                                                    data-tooltip="Export EQ to Text File"
-                                                >
+                                                <button id="parametric-export-btn" class="btn-secondary">
                                                     <use svg="!lucide/download.svg" size="16" aria-hidden="true" /><span
                                                         >Export</span
                                                     >
                                                 </button>
-                                                <button
-                                                    id="autoeq-add-band-btn"
-                                                    class="btn-secondary"
-                                                    data-tooltip="Add a New EQ Band"
-                                                >
+                                                <button id="autoeq-add-band-btn" class="btn-secondary">
                                                     <use svg="!lucide/plus.svg" size="16" aria-hidden="true" /><span
                                                         >Add Band</span
                                                     >
                                                 </button>
-                                                <button
-                                                    id="autoeq-remove-band-btn"
-                                                    class="btn-secondary"
-                                                    data-tooltip="Remove Last EQ Band"
-                                                >
+                                                <button id="autoeq-remove-band-btn" class="btn-secondary">
                                                     <use svg="!lucide/trash-2.svg" size="16" aria-hidden="true" /><span
                                                         >Remove Band</span
                                                     >
                                                 </button>
-                                                <button
-                                                    id="autoeq-reset-bands-btn"
-                                                    class="btn-secondary"
-                                                    data-tooltip="Reset All Bands to Flat"
-                                                >
+                                                <button id="autoeq-reset-bands-btn" class="btn-secondary">
                                                     <use
                                                         svg="!lucide/rotate-ccw.svg"
                                                         size="16"

@@ -133,7 +133,6 @@ export function enhanceCustomSelect(select: HTMLSelectElement): void {
         }
     }
     if (select.dataset.tooltip) trigger.dataset.tooltip = select.dataset.tooltip;
-    if (select.dataset.tooltipDescription) trigger.dataset.tooltipDescription = select.dataset.tooltipDescription;
 
     const labelIds = select.getAttribute('aria-labelledby');
     const descriptionIds = select.getAttribute('aria-describedby');

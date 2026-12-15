@@ -1,16 +1,14 @@
 import { keyboardShortcuts } from '../../storage/layout.js';
 import type { ShortcutBinding } from '../../shortcutKeys.ts';
-import { applyAccessibleDefaults, resolveTooltipMeta } from './tooltipsCatalog.ts';
+import { applyAccessibleDefaults, resolveTooltipMeta, type TooltipMeta } from './tooltipsCatalog.ts';
 
 const TOOLTIP_ID = 'mono-tooltip';
-const INTERACTIVE_LINKS =
-    '.nav-item a, .mobile-nav-item, .topbar-brand, .row-link, .text-link, .app-download-actions a, .app-download-sources a, .artist-social-link, a.btn-primary, a.btn-secondary';
+const HOVER_DELAY_MS = 450;
+const SIDEBAR_NAV_LINK = '.sidebar-nav .nav-item a';
 const ICON_CONTROL = ':is(button, a, [role="button"]):is([aria-label], [aria-labelledby])';
-const INTERACTIVE_CONTROLS =
-    'button, [role="button"], [role="tab"], [role="slider"], .toggle-switch, .mono-select-trigger, .mono-color-swatch, .filter-chip, .theme-option, .tile, input[type="range"], #page-settings .setting-item :is(input:not([type="hidden"]), textarea), #search-input, #command-palette-input, #track-list-search-input, #library-liked-tracks-search, #party-chat-input';
 const TRUNCATED_TEXT =
     '.card-title a, .card-subtitle, .track-title, .track-item-details .artist, .now-playing-bar .artist, .now-playing-bar .album, .pinned-item-name';
-const TARGET_SELECTOR = `[data-tooltip], [data-tooltip-description], ${ICON_CONTROL}, ${INTERACTIVE_LINKS}, ${INTERACTIVE_CONTROLS}, ${TRUNCATED_TEXT}`;
+const TARGET_SELECTOR = `[data-tooltip], ${ICON_CONTROL}, ${SIDEBAR_NAV_LINK}, ${TRUNCATED_TEXT}`;
 
 let initialized = false;
 
@@ -43,25 +41,36 @@ function accessibleName(target: HTMLElement): string {
     return normalize(referencedText) || normalize(target.getAttribute('aria-label')) || normalize(target.textContent);
 }
 
-function getStructuredContent(target: HTMLElement) {
-    if (target.matches(TRUNCATED_TEXT) && !target.dataset.tooltip && !target.dataset.tooltipDescription) {
-        if (target.scrollWidth > target.clientWidth) {
-            return { title: normalize(target.textContent) };
+function getStructuredContent(target: HTMLElement): TooltipMeta | null {
+    if (target.matches(TRUNCATED_TEXT) && !target.dataset.tooltip) {
+        const textEl = target.matches('.track-play-btn') ? (target.querySelector('span') ?? target) : target;
+        if (textEl.scrollWidth > textEl.clientWidth) {
+            const title = normalize(textEl.textContent);
+            return title ? { title } : null;
         }
         return null;
     }
 
-    return resolveTooltipMeta(target, getShortcut);
+    if (target.matches(SIDEBAR_NAV_LINK) && !target.dataset.tooltip) {
+        if (!document.body.classList.contains('sidebar-collapsed')) return null;
+        return resolveTooltipMeta(target, getShortcut);
+    }
+
+    if (target.dataset.tooltip) {
+        return resolveTooltipMeta(target, getShortcut);
+    }
+
+    if (target.matches(ICON_CONTROL) && target.querySelector('svg, img') && !normalize(target.textContent)) {
+        return resolveTooltipMeta(target, getShortcut);
+    }
+
+    return null;
 }
 
-function renderTooltipContent(tip: HTMLElement, meta: NonNullable<ReturnType<typeof getStructuredContent>>): void {
-    const header = document.createElement('div');
-    header.className = 'mono-tooltip-header';
-
+function renderTooltipContent(tip: HTMLElement, meta: TooltipMeta): void {
     const titleEl = document.createElement('span');
     titleEl.className = 'mono-tooltip-title';
     titleEl.textContent = meta.title;
-    header.append(titleEl);
 
     if (meta.shortcutKeys?.length) {
         const shortcutEl = document.createElement('span');
@@ -71,24 +80,17 @@ function renderTooltipContent(tip: HTMLElement, meta: NonNullable<ReturnType<typ
             kbd.textContent = key;
             shortcutEl.append(kbd);
         }
-        header.append(shortcutEl);
-    }
-
-    if (meta.description) {
-        const descEl = document.createElement('div');
-        descEl.className = 'mono-tooltip-description';
-        descEl.textContent = meta.description;
-        tip.replaceChildren(header, descEl);
+        tip.replaceChildren(titleEl, shortcutEl);
     } else {
-        tip.replaceChildren(header);
+        tip.replaceChildren(titleEl);
     }
 
     tip.setAttribute('aria-label', meta.title);
 }
 
-function signatureOf(meta: ReturnType<typeof getStructuredContent>): string {
+function signatureOf(meta: TooltipMeta | null): string {
     if (!meta) return '';
-    return `${meta.title}|${meta.description || ''}|${(meta.shortcutKeys || []).join('+')}`;
+    return `${meta.title}|${(meta.shortcutKeys || []).join('+')}`;
 }
 
 function positionTooltip(target: HTMLElement, tip: HTMLElement): void {
@@ -102,7 +104,8 @@ function positionTooltip(target: HTMLElement, tip: HTMLElement): void {
     const rawLeft = anchorCenter - width / 2;
     const x = Math.round(Math.max(inset, Math.min(rawLeft, window.innerWidth - width - inset)));
     const y = Math.round(Math.max(inset, Math.min(rawTop, window.innerHeight - height - inset)));
-    const arrowX = Math.round(Math.max(12, Math.min(width - 12, anchorCenter - x)));
+    const edge = Math.min(12, Math.floor(width / 2));
+    const arrowX = Math.round(Math.max(edge, Math.min(width - edge, anchorCenter - x)));
 
     tip.dataset.placement = canPlaceAbove ? 'top' : 'bottom';
     tip.style.setProperty('--tip-x', `${x}px`);
@@ -158,9 +161,7 @@ export function initTooltips(): void {
 
         const descriptions = normalize(target.getAttribute('aria-describedby'));
         const hasExtra =
-            Boolean(meta.description) ||
-            Boolean(meta.shortcutKeys?.length) ||
-            accessibleName(target).toLowerCase() !== meta.title.toLowerCase();
+            Boolean(meta.shortcutKeys?.length) || accessibleName(target).toLowerCase() !== meta.title.toLowerCase();
         if (hasExtra && !descriptions.split(' ').includes(TOOLTIP_ID)) {
             target.setAttribute('aria-describedby', [descriptions, TOOLTIP_ID].filter(Boolean).join(' '));
         }
@@ -194,20 +195,26 @@ export function initTooltips(): void {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ['title', 'data-tooltip', 'data-tooltip-description', 'aria-label', 'class', 'hidden'],
+        attributeFilter: ['title', 'data-tooltip', 'aria-label', 'class', 'hidden'],
     });
 
-    function targetOf(node: EventTarget | null): HTMLElement | null {
-        return node instanceof Element ? node.closest<HTMLElement>(TARGET_SELECTOR) : null;
+    function resolveTarget(node: EventTarget | null): HTMLElement | null {
+        if (!(node instanceof Element)) return null;
+        let candidate = node.closest<HTMLElement>(TARGET_SELECTOR);
+        while (candidate) {
+            if (getStructuredContent(candidate)?.title) return candidate;
+            candidate = candidate.parentElement?.closest<HTMLElement>(TARGET_SELECTOR) ?? null;
+        }
+        return null;
     }
 
     document.addEventListener('pointerover', (event) => {
         if (event.pointerType === 'touch' || tip.contains(event.target as Node)) return;
-        const target = targetOf(event.target);
-        if (!target || hovered === target || !getStructuredContent(target)?.title) return;
+        const target = resolveTarget(event.target);
+        if (!target || hovered === target) return;
         clearTimeout(hoverTimer);
         hovered = target;
-        hoverTimer = setTimeout(() => show(target), 220);
+        hoverTimer = setTimeout(() => show(target), HOVER_DELAY_MS);
     });
 
     document.addEventListener('pointerout', (event) => {
@@ -225,7 +232,7 @@ export function initTooltips(): void {
     });
 
     document.addEventListener('focusin', (event) => {
-        const target = targetOf(event.target);
+        const target = resolveTarget(event.target);
         if (target && event.target instanceof Element && event.target.matches(':focus-visible')) {
             clearTimeout(hoverTimer);
             focused = target;
@@ -242,6 +249,14 @@ export function initTooltips(): void {
         'keydown',
         (event) => {
             if (event.key !== 'Escape' || !active) return;
+            hide();
+            clearTimeout(hoverTimer);
+        },
+        true
+    );
+    document.addEventListener(
+        'pointerdown',
+        () => {
             hide();
             clearTimeout(hoverTimer);
         },

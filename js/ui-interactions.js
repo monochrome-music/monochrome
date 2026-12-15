@@ -176,7 +176,7 @@ export function initializeUIInteractions(player, api, ui) {
         const title = escapeHtml(trackTitle);
         const playButton = isBlocked
             ? `<span class="track-title">${title}</span>`
-            : `<button type="button" class="track-title track-play-btn" aria-label="Play ${title}" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown" data-tooltip="Play Track. Move With Alt + Up or Down.">${SVG_PLAY(14)}<span>${title}</span></button>`;
+            : `<button type="button" class="track-title track-play-btn" aria-label="Play ${title}" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${SVG_PLAY(14)}<span>${title}</span></button>`;
         const trackArtists = getTrackArtists(track, { fallback: 'Unknown' });
         let qualityBadge = '';
         if (isPlaying && player.currentStreamInfo) {

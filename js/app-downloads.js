@@ -94,7 +94,7 @@ export function detectPlatform(ua = originalUserAgent, touchPoints = navigator.m
     return null;
 }
 
-function link(href, text, className, { iconFn = null, tooltip = '', description = '' } = {}) {
+function link(href, text, className, { iconFn = null } = {}) {
     const a = document.createElement('a');
     a.href = href;
     a.className = className;
@@ -106,23 +106,18 @@ function link(href, text, className, { iconFn = null, tooltip = '', description 
     const label = document.createElement('span');
     label.textContent = text;
     a.append(label);
-    if (tooltip) a.dataset.tooltip = tooltip;
-    if (description) a.dataset.tooltipDescription = description;
     return a;
 }
 
 function fillCard(card, platform, release) {
     const actions = card.querySelector('.app-download-actions');
     const meta = card.querySelector('.app-download-version');
-    const platformName = card.querySelector('.app-download-head h3')?.textContent?.trim() || platform.id;
     actions.replaceChildren();
     if (!release) {
         meta.textContent = '';
         actions.append(
             link(releasesUrl(platform.repo), 'View on GitHub', 'btn-secondary app-download-main', {
                 iconFn: SVG_EXTERNAL_LINK,
-                tooltip: `${platformName} Releases`,
-                description: `Open Latest ${platformName} Builds on GitHub`,
             })
         );
         return;
@@ -136,8 +131,6 @@ function fillCard(card, platform, release) {
         actions.append(
             link(releasesUrl(platform.repo), 'View on GitHub', 'btn-secondary app-download-main', {
                 iconFn: SVG_EXTERNAL_LINK,
-                tooltip: `${platformName} Releases`,
-                description: `Open Latest ${platformName} Builds on GitHub`,
             })
         );
         return;
@@ -145,11 +138,14 @@ function fillCard(card, platform, release) {
     const isRecommended = card.classList.contains('recommended');
     safeFiles.forEach((f, i) => {
         const size = formatSize(f.size);
-        const variant = isRecommended && i === 0 ? 'btn-primary app-download-main' : i === 0 ? 'btn-secondary app-download-main' : 'btn-secondary app-download-alt';
+        const variant =
+            isRecommended && i === 0
+                ? 'btn-primary app-download-main'
+                : i === 0
+                  ? 'btn-secondary app-download-main'
+                  : 'btn-secondary app-download-alt';
         const a = link(f.url, f.label, variant, {
             iconFn: SVG_DOWNLOAD,
-            tooltip: `Download ${f.label}`,
-            description: size ? `Download ${platformName} Package (${size})` : `Download ${platformName} Package`,
         });
         if (size) {
             const span = document.createElement('span');
@@ -165,14 +161,8 @@ function fillCard(card, platform, release) {
         const row = document.createElement('div');
         row.className = 'app-download-sources';
         row.append(
-            link(`altstore://source?url=${enc}`, 'Add to AltStore', 'app-download-source', {
-                tooltip: 'Add AltStore Source',
-                description: 'Subscribe to Automatic iOS Updates in AltStore',
-            }),
-            link(`sidestore://source?url=${enc}`, 'Add to SideStore', 'app-download-source', {
-                tooltip: 'Add SideStore Source',
-                description: 'Subscribe to Automatic iOS Updates in SideStore',
-            })
+            link(`altstore://source?url=${enc}`, 'Add to AltStore', 'app-download-source'),
+            link(`sidestore://source?url=${enc}`, 'Add to SideStore', 'app-download-source')
         );
         actions.append(row);
     }

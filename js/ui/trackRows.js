@@ -65,7 +65,7 @@ export const trackRows = {
         const playHTML =
             isUnavailable || isBlocked
                 ? `<span class="track-title">${escapedTitle}</span>`
-                : `<button type="button" class="track-title track-play-btn" aria-label="Play ${escapedTitle}" data-tooltip="Play Track">${SVG_PLAY(14)}<span>${escapedTitle}</span></button>`;
+                : `<button type="button" class="track-title track-play-btn" aria-label="Play ${escapedTitle}">${SVG_PLAY(14)}<span>${escapedTitle}</span></button>`;
         const isCurrentTrack = this.player?.currentTrack?.id === track.id;
 
         const yearDisplay = getTrackYearDisplay(track);

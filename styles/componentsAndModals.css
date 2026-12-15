@@ -1439,34 +1439,29 @@ kbd {
     top: 0;
     left: 0;
     z-index: var(--z-tooltip);
-    max-width: min(300px, calc(100vw - 2 * var(--space-2)));
-    padding: var(--space-2) var(--space-3);
+    max-width: min(280px, calc(100vw - 2 * var(--space-2)));
     box-shadow: var(--shadow-overlay);
     opacity: 0;
     visibility: hidden;
     transition:
         opacity var(--transition-fast),
-        visibility var(--transition-fast),
-        transform var(--transition-fast);
+        visibility var(--transition-fast);
 }
 
 .mono-tooltip {
-    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
     overflow-wrap: anywhere;
-    transform: translate3d(var(--tip-x, 0), var(--tip-y, 0), 0) scale(0.96);
-    transform-origin: var(--arrow-x, 50%) 100%;
-    will-change: transform, opacity;
-}
-
-.mono-tooltip[data-placement='bottom'] {
-    transform-origin: var(--arrow-x, 50%) 0%;
+    transform: translate3d(var(--tip-x, 0), var(--tip-y, 0), 0);
 }
 
 .mono-tooltip::after {
     position: absolute;
     left: var(--arrow-x, 50%);
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     background-color: var(--foreground);
     content: '';
     pointer-events: none;
@@ -1474,11 +1469,11 @@ kbd {
 }
 
 .mono-tooltip[data-placement='top']::after {
-    bottom: -4px;
+    bottom: -3px;
 }
 
 .mono-tooltip[data-placement='bottom']::after {
-    top: -4px;
+    top: -3px;
 }
 
 .mono-tooltip[data-open],
@@ -1489,18 +1484,6 @@ kbd {
 
 .mono-tooltip[data-open] {
     pointer-events: auto;
-    transform: translate3d(var(--tip-x, 0), var(--tip-y, 0), 0) scale(1);
-}
-
-.mono-tooltip-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-}
-
-.mono-tooltip-title {
-    font-weight: 600;
 }
 
 .mono-tooltip-shortcut {
@@ -1527,14 +1510,9 @@ kbd {
     line-height: 1;
 }
 
-.mono-tooltip-description {
-    margin-top: 2px;
-    font-weight: 400;
-    opacity: 0.85;
-}
-
 #stream-info-tooltip {
     min-width: 200px;
+    padding: var(--space-2) var(--space-3);
 }
 
 .stream-info-row {

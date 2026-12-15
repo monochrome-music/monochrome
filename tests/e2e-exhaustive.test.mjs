@@ -128,33 +128,86 @@ async function withMockedApp(run, { viewport = { width: 1440, height: 900 }, see
                     ? {
                           tag_name: 'v2.4.0',
                           assets: [
-                              { name: 'monochrome.apk', browser_download_url: 'https://github.com/monochrome-music/mobile/releases/download/v2.4.0/monochrome.apk', size: 28000000 },
-                              { name: 'monochrome.ipa', browser_download_url: 'https://github.com/monochrome-music/mobile/releases/download/v2.4.0/monochrome.ipa', size: 24000000 },
-                              { name: 'source.json', browser_download_url: 'https://github.com/monochrome-music/mobile/releases/download/v2.4.0/source.json', size: 4096 },
+                              {
+                                  name: 'monochrome.apk',
+                                  browser_download_url:
+                                      'https://github.com/monochrome-music/mobile/releases/download/v2.4.0/monochrome.apk',
+                                  size: 28000000,
+                              },
+                              {
+                                  name: 'monochrome.ipa',
+                                  browser_download_url:
+                                      'https://github.com/monochrome-music/mobile/releases/download/v2.4.0/monochrome.ipa',
+                                  size: 24000000,
+                              },
+                              {
+                                  name: 'source.json',
+                                  browser_download_url:
+                                      'https://github.com/monochrome-music/mobile/releases/download/v2.4.0/source.json',
+                                  size: 4096,
+                              },
                           ],
                       }
                     : {
                           tag_name: 'v1.8.0',
                           assets: [
-                              { name: 'monochrome-x64-setup.exe', browser_download_url: 'https://github.com/monochrome-music/desktop-app/releases/download/v1.8.0/setup.exe', size: 75000000 },
-                              { name: 'monochrome.msi', browser_download_url: 'https://github.com/monochrome-music/desktop-app/releases/download/v1.8.0/app.msi', size: 78000000 },
-                              { name: 'monochrome-aarch64.dmg', browser_download_url: 'https://github.com/monochrome-music/desktop-app/releases/download/v1.8.0/app.dmg', size: 69000000 },
-                              { name: 'monochrome.AppImage', browser_download_url: 'https://github.com/monochrome-music/desktop-app/releases/download/v1.8.0/app.AppImage', size: 92000000 },
-                              { name: 'monochrome.deb', browser_download_url: 'https://github.com/monochrome-music/desktop-app/releases/download/v1.8.0/app.deb', size: 64000000 },
-                              { name: 'monochrome.rpm', browser_download_url: 'https://github.com/monochrome-music/desktop-app/releases/download/v1.8.0/app.rpm', size: 65000000 },
+                              {
+                                  name: 'monochrome-x64-setup.exe',
+                                  browser_download_url:
+                                      'https://github.com/monochrome-music/desktop-app/releases/download/v1.8.0/setup.exe',
+                                  size: 75000000,
+                              },
+                              {
+                                  name: 'monochrome.msi',
+                                  browser_download_url:
+                                      'https://github.com/monochrome-music/desktop-app/releases/download/v1.8.0/app.msi',
+                                  size: 78000000,
+                              },
+                              {
+                                  name: 'monochrome-aarch64.dmg',
+                                  browser_download_url:
+                                      'https://github.com/monochrome-music/desktop-app/releases/download/v1.8.0/app.dmg',
+                                  size: 69000000,
+                              },
+                              {
+                                  name: 'monochrome.AppImage',
+                                  browser_download_url:
+                                      'https://github.com/monochrome-music/desktop-app/releases/download/v1.8.0/app.AppImage',
+                                  size: 92000000,
+                              },
+                              {
+                                  name: 'monochrome.deb',
+                                  browser_download_url:
+                                      'https://github.com/monochrome-music/desktop-app/releases/download/v1.8.0/app.deb',
+                                  size: 64000000,
+                              },
+                              {
+                                  name: 'monochrome.rpm',
+                                  browser_download_url:
+                                      'https://github.com/monochrome-music/desktop-app/releases/download/v1.8.0/app.rpm',
+                                  size: 65000000,
+                              },
                           ],
                       },
             });
         }
 
         if (url.pathname.includes('/album/')) {
-            return route.fulfill({ status: 200, headers, json: { data: SAMPLE_ALBUM, album: SAMPLE_ALBUM, tracks: [SAMPLE_TRACK] } });
+            return route.fulfill({
+                status: 200,
+                headers,
+                json: { data: SAMPLE_ALBUM, album: SAMPLE_ALBUM, tracks: [SAMPLE_TRACK] },
+            });
         }
         if (url.pathname.includes('/artist/')) {
             return route.fulfill({ status: 200, headers, json: SAMPLE_ARTIST });
         }
         if (url.pathname.includes('/playlist/')) {
-            return route.fulfill({ status: 200, headers, json: { playlist: SAMPLE_PLAYLIST, items: SAMPLE_PLAYLIST.tracks.map((t) => ({ item: t })) } });
+            return route.fulfill({
+                status: 200,
+                headers,
+                json: { playlist: SAMPLE_PLAYLIST, items: SAMPLE_PLAYLIST.tracks.map((t) => ({ item: t })) },
+            });
         }
         if (url.pathname.includes('/explore')) {
             const makeRelease = (idx) => ({
@@ -195,7 +248,11 @@ async function withMockedApp(run, { viewport = { width: 1440, height: 900 }, see
             });
         }
         if (url.pathname.includes('artists.csv')) {
-            return route.fulfill({ status: 200, headers: { ...headers, 'content-type': 'text/csv' }, body: 'name,url\n' });
+            return route.fulfill({
+                status: 200,
+                headers: { ...headers, 'content-type': 'text/csv' },
+                body: 'name,url\n',
+            });
         }
         return route.fulfill({ status: 200, headers, json: {} });
     });
@@ -212,7 +269,9 @@ async function withMockedApp(run, { viewport = { width: 1440, height: 900 }, see
 async function openRoute(page, pathname) {
     await page.goto(origin + pathname, { waitUntil: 'commit', timeout: 30000 });
     await page.waitForFunction(
-        () => document.documentElement.dataset.appReady === 'true' && document.documentElement.dataset.routeReady === 'true',
+        () =>
+            document.documentElement.dataset.appReady === 'true' &&
+            document.documentElement.dataset.routeReady === 'true',
         undefined,
         { timeout: 60000 }
     );
@@ -246,7 +305,11 @@ async function assertNoLayoutDefects(page, label) {
     });
     assert.equal(report.overflowX, false, `[${label}] horizontal overflow detected`);
     assert.deepEqual(report.squished, [], `[${label}] squished setting labels: ${report.squished.join(', ')}`);
-    assert.deepEqual(report.stackedButtons, [], `[${label}] icon stacked above text: ${report.stackedButtons.join(', ')}`);
+    assert.deepEqual(
+        report.stackedButtons,
+        [],
+        `[${label}] icon stacked above text: ${report.stackedButtons.join(', ')}`
+    );
 }
 
 await describe('Frontend Exhaustive E2E Suite', async () => {
@@ -296,7 +359,10 @@ await describe('Frontend Exhaustive E2E Suite', async () => {
                 // 4. About -> Get the App (/download) layout, icons, and recommendations
                 await openRoute(page, '/about');
                 await page.locator('a.row-link[href="/download"]').click();
-                await page.locator('#page-download.active .app-download-actions a').first().waitFor({ state: 'visible' });
+                await page
+                    .locator('#page-download.active .app-download-actions a')
+                    .first()
+                    .waitFor({ state: 'visible' });
                 const downloadAudit = await page.evaluate(() => {
                     const cards = [...document.querySelectorAll('#page-download .app-download-card')];
                     return cards.map((c) => {
@@ -311,7 +377,10 @@ await describe('Frontend Exhaustive E2E Suite', async () => {
                 });
                 assert.equal(downloadAudit.length, 5);
                 for (const item of downloadAudit) {
-                    assert.ok(item.primaryWidthRatio > 0.9, `Primary download link on ${item.platform} should span card width`);
+                    assert.ok(
+                        item.primaryWidthRatio > 0.9,
+                        `Primary download link on ${item.platform} should span card width`
+                    );
                     assert.ok(item.svgCount >= 1, `Download button on ${item.platform} should include icon`);
                 }
                 await assertNoLayoutDefects(page, 'download-page');
@@ -439,7 +508,7 @@ await describe('Frontend Exhaustive E2E Suite', async () => {
                 }
             );
 
-            // Exhaustive Tooltip verification: structured Title + Description + Shortcut badge
+            // Tooltip verification: concise Title + Shortcut badge, no descriptions, no obvious controls
             await openRoute(page, '/library');
             const queueBtn = page.locator('#queue-btn');
             await queueBtn.hover();
@@ -447,19 +516,36 @@ await describe('Frontend Exhaustive E2E Suite', async () => {
             await tip.waitFor({ state: 'visible' });
             const tipStructure = await page.evaluate(() => {
                 const el = document.getElementById('mono-tooltip');
+                const btnRect = document.getElementById('queue-btn').getBoundingClientRect();
+                const tipRect = el.getBoundingClientRect();
                 return {
                     title: el.querySelector('.mono-tooltip-title')?.textContent?.trim(),
-                    description: el.querySelector('.mono-tooltip-description')?.textContent?.trim(),
+                    description: el.querySelector('.mono-tooltip-description')?.textContent?.trim() ?? null,
                     shortcut: el.querySelector('.mono-tooltip-shortcut kbd')?.textContent?.trim(),
                     placement: el.dataset.placement,
+                    transitionProperty: getComputedStyle(el).transitionProperty,
+                    tipCenterX: tipRect.left + tipRect.width / 2,
+                    btnCenterX: btnRect.left + btnRect.width / 2,
+                    gapY: btnRect.top - tipRect.bottom,
                 };
             });
             assert.equal(tipStructure.title, 'Queue');
-            assert.ok(tipStructure.description && tipStructure.description.length > 5);
+            assert.equal(tipStructure.description, null);
             assert.equal(tipStructure.shortcut, 'Q');
             assert.ok(tipStructure.placement === 'top' || tipStructure.placement === 'bottom');
+            assert.equal(tipStructure.transitionProperty.includes('transform'), false);
+            assert.ok(Math.abs(tipStructure.tipCenterX - tipStructure.btnCenterX) <= 32);
             await page.keyboard.press('Escape');
             await tip.waitFor({ state: 'hidden' });
+
+            // Expanded sidebar link should not show a tooltip; collapsed sidebar link should
+            await page.locator('#sidebar-nav-home a').hover();
+            await page.waitForTimeout(550);
+            assert.equal(await page.locator('#mono-tooltip[data-open]').count(), 0);
+            await page.locator('#sidebar-toggle').click();
+            await page.locator('#sidebar-nav-home a').hover();
+            await page.getByRole('tooltip', { name: 'Home' }).waitFor({ state: 'visible' });
+            await page.locator('#sidebar-toggle').click();
 
             // Responsive mobile 375px layout check
             await page.setViewportSize({ width: 375, height: 812 });
