@@ -1,6 +1,7 @@
 import { prepareListen } from '@/engine/api/listen';
 import { NoSourceError } from '@/engine/api/errors';
-import { withPlaybackSession } from '@/engine/api/session';
+import { isPodcastStream } from '@/engine/api/podcasts';
+import { ensurePlaybackSession, withPlaybackSession } from '@/engine/api/session';
 import { offlineStream } from '@/engine/offline/library';
 import type { Quality, StreamProbe, Track } from '@/engine/types';
 
@@ -42,6 +43,10 @@ export const resolveStream = async (
     { attempt = 0, signal }: { attempt?: number; signal?: AbortSignal } = {}
 ): Promise<StreamInfo> => {
     const source = track.source;
+    if (source.type === 'podcast' && isPodcastStream(source.audioUrl)) {
+        await ensurePlaybackSession();
+        return directInfo(withPlaybackSession(source.audioUrl));
+    }
     if (source.type === 'podcast' || source.type === 'local') return directInfo(source.audioUrl);
     const offline = await offlineStream(track.id);
     if (offline) return { ...directInfo(offline.url), quality: offline.quality };

@@ -108,8 +108,9 @@
     transform: scale(1);
 }
 
-.slider[data-backdrop] .thumb {
+.slider[data-backdrop][data-backdrop][data-backdrop] .thumb {
     opacity: 0;
+    transform: none;
 }
 
 .slider:not([data-pointer]):has(:focus-visible) .track {
@@ -155,10 +156,10 @@
     }
 }
 
-.slider[data-backdrop] .track,
-.slider[data-backdrop] .hover,
-.slider[data-backdrop] .fill {
+.slider[data-backdrop][data-backdrop][data-backdrop] :is(.track, .hover, .fill) {
+    height: 100%;
     background: transparent;
+    box-shadow: none;
 }
 
 .loader {

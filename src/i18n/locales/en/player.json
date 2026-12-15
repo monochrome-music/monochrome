@@ -85,6 +85,10 @@
     },
     "lyrics": {
         "options": "Lyrics options",
+        "textSize": "Text size: {{size}}",
+        "smaller": "Smaller text",
+        "larger": "Larger text",
+        "resetSize": "Reset text size",
         "syncOffset": "Sync offset: {{offset}}",
         "earlier": "Earlier by {{step}}",
         "later": "Later by {{step}}",
