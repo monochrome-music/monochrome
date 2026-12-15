@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, Copy, Download, Link2, Save, Trash2, Upload } from 'lucide-react';
+import { Check, Download, Save, Search, Trash2, UploadCloud } from 'lucide-react';
 import type { MessageKey } from '@/i18n/keys';
 import { THEMES } from '@/engine/storage/settings-schema';
 import {
@@ -13,63 +13,72 @@ import {
     TEXT_CASES,
     THEME_PRESETS,
     cleanFont,
-    decodeTheme,
     encodeTheme,
     validateTheme,
     type ColorKey,
     type ThemeSpec,
 } from '@/engine/theme/model';
 import { THEME_LABELS, useActiveThemeSpec } from '@/features/theme/theme';
-import { copyText, shareUrl } from '@/lib/url';
+import {
+    countInstall,
+    deleteCommunityTheme,
+    listCommunityThemes,
+    publishTheme,
+    type CommunitySort,
+} from '@/engine/theme/community';
+import { useQuery } from '@/features/shared';
+import { useAuth } from '@/stores/auth';
 import { useSettingState } from '@/stores/settings';
-import { Button, IconButton, Input, Select, Slider, Switch, Textarea, toast } from '@/ui';
+import { Button, ButtonLink, IconButton, Input, Select, Slider, Switch, confirm, toast } from '@/ui';
 import styles from './ThemePicker.module.css';
 
 const P = 'settings.appearance.theme.studio';
 const key = (suffix: string) => `${P}.${suffix}` as MessageKey;
 
 const percent = (n: number) => `${Math.round(n * 100)}%`;
-const SWATCHES = ['surface2', 'text', 'accent'] as const;
 const SWITCHES = ['blur', 'shadows', 'borders'] as const;
 
 const sameTheme = (a: ThemeSpec, b: ThemeSpec) => encodeTheme(a) === encodeTheme(b);
-
-const themeShareLink = (spec: ThemeSpec) => shareUrl(`/settings#theme=${encodeTheme(spec)}`);
-
-function Swatches({ spec }: { spec: ThemeSpec }) {
-    return (
-        <span className={styles.swatches} style={{ background: spec.colors.background }}>
-            {SWATCHES.map((name) => (
-                <span key={name} style={{ background: spec.colors[name] }} />
-            ))}
-        </span>
-    );
-}
 
 function ThemeCard({
     spec,
     active,
     onApply,
     onDelete,
+    deleteLabel,
+    author,
+    installs,
 }: {
     spec: ThemeSpec;
     active: boolean;
     onApply: () => void;
     onDelete?: () => void;
+    deleteLabel?: string;
+    author?: string;
+    installs?: number;
 }) {
     const { t } = useTranslation();
     return (
         <div className={styles.card} data-active={active || undefined}>
             <button type="button" className={styles.cardMain} onClick={onApply} aria-pressed={active}>
-                <Swatches spec={spec} />
                 <span className={styles.cardText}>
                     <span className={styles.cardName}>{spec.name}</span>
-                    {spec.author && <span className={styles.cardAuthor}>{spec.author}</span>}
+                    {(author ?? spec.author) && <span className={styles.cardAuthor}>{author ?? spec.author}</span>}
                 </span>
+                {installs !== undefined && (
+                    <span className={styles.installs} title={t(key('installs'), { count: installs })}>
+                        <Download size={12} /> {installs}
+                    </span>
+                )}
                 {active && <Check size={16} />}
             </button>
             {onDelete && (
-                <IconButton size="sm" label={t(key('delete'))} onClick={onDelete} icon={<Trash2 size={14} />} />
+                <IconButton
+                    size="sm"
+                    label={deleteLabel ?? t(key('delete'))}
+                    onClick={onDelete}
+                    icon={<Trash2 size={14} />}
+                />
             )}
         </div>
     );
@@ -264,12 +273,14 @@ function Editor({ spec, onChange }: { spec: ThemeSpec; onChange: (spec: ThemeSpe
             <h4 className={styles.heading}>{t(key('effects'))}</h4>
             <div className={styles.row}>
                 {SWITCHES.map((name) => (
-                    <Switch
-                        key={name}
-                        label={t(key(name))}
-                        checked={spec.effects[name]}
-                        onCheckedChange={(on) => update({ effects: { ...spec.effects, [name]: on } })}
-                    />
+                    <label key={name} className={styles.toggle}>
+                        <span>{t(key(name))}</span>
+                        <Switch
+                            label={t(key(name))}
+                            checked={spec.effects[name]}
+                            onCheckedChange={(on) => update({ effects: { ...spec.effects, [name]: on } })}
+                        />
+                    </label>
                 ))}
                 <Range
                     field="glow"
@@ -282,50 +293,148 @@ function Editor({ spec, onChange }: { spec: ThemeSpec; onChange: (spec: ThemeSpe
     );
 }
 
-function Sharing({ spec, onImport }: { spec: ThemeSpec; onImport: (spec: ThemeSpec) => void }) {
+function Community({
+    active,
+    version,
+    onApply,
+}: {
+    active: ThemeSpec | null;
+    version: number;
+    onApply: (spec: ThemeSpec) => void;
+}) {
     const { t } = useTranslation();
-    const [code, setCode] = useState('');
-    const copy = async (text: string) =>
-        (await copyText(text)) ? toast.success(t(key('copied'))) : toast.error(t(key('copyFailed')));
-    const importCode = () => {
-        const parsed = decodeTheme(code);
-        if (!parsed) {
-            toast.error(t(key('invalid')));
-            return;
+    const [draft, setDraft] = useState('');
+    const [q, setQ] = useState('');
+    const [sort, setSort] = useState<CommunitySort>('popular');
+    const [pages, setPages] = useState(1);
+    const { data, loading, error, reload } = useQuery(
+        `community-themes:${sort}:${q}:${pages}:${version}`,
+        async (signal) => {
+            const items = [];
+            let more = false;
+            for (let page = 1; page <= pages; page++) {
+                const result = await listCommunityThemes({ q, sort, page }, signal);
+                items.push(...result.items);
+                more = result.more;
+            }
+            return { items, more };
         }
-        onImport(parsed);
-        setCode('');
-        toast.success(t(key('imported'), { name: parsed.name }));
+    );
+    return (
+        <>
+            <h4 className={styles.heading}>{t(key('community'))}</h4>
+            <form
+                className={styles.searchRow}
+                onSubmit={(event) => {
+                    event.preventDefault();
+                    setPages(1);
+                    setQ(draft.trim());
+                }}
+            >
+                <Input
+                    value={draft}
+                    placeholder={t(key('searchThemes'))}
+                    onChange={(event) => setDraft(event.target.value)}
+                    aria-label={t(key('searchThemes'))}
+                />
+                <IconButton size="sm" type="submit" label={t(key('searchThemes'))} icon={<Search size={14} />} />
+                <Select
+                    value={sort}
+                    onValueChange={(next) => {
+                        setPages(1);
+                        setSort(next as CommunitySort);
+                    }}
+                    options={[
+                        { value: 'popular', label: t(key('popular')) },
+                        { value: 'new', label: t(key('newest')) },
+                    ]}
+                />
+            </form>
+            {error && !data ? (
+                <div className={styles.actions}>
+                    <span className={styles.hint}>{t(key('loadFailed'))}</span>
+                    <Button size="sm" onClick={reload}>
+                        {t('common.actions.retry')}
+                    </Button>
+                </div>
+            ) : data && data.items.length === 0 && !loading ? (
+                <p className={styles.hint}>{t(key('noThemes'))}</p>
+            ) : (
+                <div className={styles.cards}>
+                    {data?.items.map((item) => (
+                        <ThemeCard
+                            key={item.id}
+                            spec={item.spec}
+                            author={item.author}
+                            installs={item.installs}
+                            active={active !== null && sameTheme(item.spec, active)}
+                            onApply={() => {
+                                countInstall(item.id);
+                                onApply(item.spec);
+                            }}
+                        />
+                    ))}
+                </div>
+            )}
+            {data?.more && (
+                <div className={styles.actions}>
+                    <Button size="sm" disabled={loading} onClick={() => setPages(pages + 1)}>
+                        {t(key('more'))}
+                    </Button>
+                </div>
+            )}
+        </>
+    );
+}
+
+function Published({
+    version,
+    active,
+    onApply,
+    onChange,
+}: {
+    version: number;
+    active: ThemeSpec | null;
+    onApply: (spec: ThemeSpec) => void;
+    onChange: () => void;
+}) {
+    const { t } = useTranslation();
+    const { data, reload } = useQuery(`community-themes:mine:${version}`, (signal) =>
+        listCommunityThemes({ mine: true, sort: 'new' }, signal)
+    );
+    if (!data?.items.length) return null;
+    const remove = async (id: string, name: string) => {
+        const ok = await confirm({
+            title: t(key('unpublishTitle'), { name }),
+            confirmLabel: t(key('unpublish')),
+            danger: true,
+        });
+        if (!ok) return;
+        try {
+            await deleteCommunityTheme(id);
+            reload();
+            onChange();
+        } catch {
+            toast.error(t(key('unpublishFailed')));
+        }
     };
     return (
-        <div className={styles.sharing}>
-            <div className={styles.actions}>
-                <Button size="sm" onClick={() => void copy(themeShareLink(spec))} icon={<Link2 size={14} />}>
-                    {t(key('copyLink'))}
-                </Button>
-                <Button size="sm" onClick={() => void copy(encodeTheme(spec))} icon={<Copy size={14} />}>
-                    {t(key('copyCode'))}
-                </Button>
-                <Button
-                    size="sm"
-                    onClick={() => void copy(JSON.stringify(spec, null, 2))}
-                    icon={<Download size={14} />}
-                >
-                    {t(key('copyJson'))}
-                </Button>
+        <>
+            <h4 className={styles.heading}>{t(key('published'))}</h4>
+            <div className={styles.cards}>
+                {data.items.map((item) => (
+                    <ThemeCard
+                        key={item.id}
+                        spec={item.spec}
+                        installs={item.installs}
+                        active={active !== null && sameTheme(item.spec, active)}
+                        onApply={() => onApply(item.spec)}
+                        onDelete={() => void remove(item.id, item.name)}
+                        deleteLabel={t(key('unpublish'))}
+                    />
+                ))}
             </div>
-            <Textarea
-                rows={2}
-                value={code}
-                placeholder={t(key('importPlaceholder'))}
-                onChange={(event) => setCode(event.target.value)}
-            />
-            <div className={styles.actions}>
-                <Button size="sm" disabled={!code.trim()} onClick={importCode} icon={<Upload size={14} />}>
-                    {t(key('import'))}
-                </Button>
-            </div>
-        </div>
+        </>
     );
 }
 
@@ -336,6 +445,9 @@ export function ThemePicker() {
     const [saved, setSaved] = useSettingState('savedThemes');
     const spec = useActiveThemeSpec();
     const custom = active === 'custom';
+    const signedIn = useAuth((state) => state.user !== null);
+    const [publishing, setPublishing] = useState(false);
+    const [version, setVersion] = useState(0);
 
     const apply = (next: ThemeSpec) => {
         setSpec(validateTheme(next));
@@ -344,6 +456,18 @@ export function ThemePicker() {
     const save = (next: ThemeSpec) => {
         const list = saved.filter((item) => item.name !== next.name);
         setSaved([validateTheme(next), ...list].slice(0, 50));
+    };
+    const publish = async () => {
+        setPublishing(true);
+        try {
+            await publishTheme(spec);
+            toast.success(t(key('publishedToast'), { name: spec.name }));
+            setVersion((v) => v + 1);
+        } catch (error) {
+            toast.error(error instanceof Error && error.message ? error.message : t(key('publishFailed')));
+        } finally {
+            setPublishing(false);
+        }
     };
 
     return (
@@ -399,6 +523,20 @@ export function ThemePicker() {
                         <Button size="sm" variant="primary" onClick={() => save(spec)} icon={<Save size={14} />}>
                             {t(key('save'))}
                         </Button>
+                        {signedIn ? (
+                            <Button
+                                size="sm"
+                                disabled={publishing}
+                                onClick={() => void publish()}
+                                icon={<UploadCloud size={14} />}
+                            >
+                                {t(key('publish'))}
+                            </Button>
+                        ) : (
+                            <ButtonLink size="sm" href="/account" icon={<UploadCloud size={14} />}>
+                                {t(key('signInToPublish'))}
+                            </ButtonLink>
+                        )}
                         <Button size="sm" onClick={() => setSpec(null)}>
                             {t('common.actions.reset')}
                         </Button>
@@ -406,14 +544,22 @@ export function ThemePicker() {
                 </>
             )}
 
-            <h4 className={styles.heading}>{t(key('share'))}</h4>
-            <Sharing
-                spec={spec}
-                onImport={(next) => {
+            <Community
+                active={custom ? spec : null}
+                version={version}
+                onApply={(next) => {
                     save(next);
                     apply(next);
                 }}
             />
+            {signedIn && (
+                <Published
+                    version={version}
+                    active={custom ? spec : null}
+                    onApply={apply}
+                    onChange={() => setVersion((v) => v + 1)}
+                />
+            )}
         </div>
     );
 }

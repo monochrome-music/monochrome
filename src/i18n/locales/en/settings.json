@@ -42,7 +42,6 @@
             "studio": {
                 "gallery": "Theme gallery",
                 "mine": "My themes",
-                "share": "Share & import",
                 "save": "Save to my themes",
                 "delete": "Delete theme",
                 "name": "Name",
@@ -99,18 +98,23 @@
                     "square": "Square",
                     "circle": "Circle"
                 },
-                "copyLink": "Copy share link",
-                "copyCode": "Copy theme code",
-                "copyJson": "Copy JSON",
-                "copied": "Copied to clipboard",
-                "copyFailed": "Couldn't copy",
-                "importPlaceholder": "Paste a theme code, link or JSON",
-                "import": "Import theme",
-                "imported": "Imported “{{name}}”",
-                "invalid": "That isn't a valid theme",
-                "applyTitle": "Apply theme “{{name}}”?",
-                "by": "By {{author}}",
-                "apply": "Apply"
+                "community": "Community themes",
+                "searchThemes": "Search themes",
+                "popular": "Popular",
+                "newest": "Newest",
+                "more": "Load more",
+                "noThemes": "No themes found.",
+                "loadFailed": "Couldn't load community themes.",
+                "installs_one": "{{count}} install",
+                "installs_other": "{{count}} installs",
+                "publish": "Publish",
+                "publishedToast": "Published “{{name}}”",
+                "publishFailed": "Couldn't publish this theme",
+                "signInToPublish": "Sign in to publish your theme",
+                "published": "Published by you",
+                "unpublish": "Unpublish",
+                "unpublishTitle": "Unpublish “{{name}}”?",
+                "unpublishFailed": "Couldn't unpublish this theme"
             }
         },
         "font": {

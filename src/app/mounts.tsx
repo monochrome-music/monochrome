@@ -26,7 +26,6 @@ import { QueuePanel } from '@/features/queue/QueuePanel';
 import { SharedModals, useAccentSync } from '@/features/shared';
 import { useThemeSync } from '@/features/theme/theme';
 import { useFontSync } from '@/features/theme/useFontSync';
-import { useThemeLink } from '@/features/theme/useThemeLink';
 import { toggleVisualizerCycle, visualizerNext, visualizerPrev } from '@/features/visualizer/controls';
 import { hapticLight } from '@/lib/haptics';
 import { useAuth } from '@/stores/auth';
@@ -159,7 +158,6 @@ export function GlobalMounts() {
     useClickHaptics();
     useThemeSync();
     useFontSync();
-    useThemeLink();
     useAccentSync();
     useLyricsPrefetch();
     usePaletteShortcut();
