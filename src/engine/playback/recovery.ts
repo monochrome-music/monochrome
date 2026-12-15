@@ -4,6 +4,7 @@ import {
     playbackSessionProblem,
     type SessionProblem,
 } from '@/engine/api/session';
+import { reportPlay } from '@/engine/api/listen-source';
 import type { PlayerCore } from './core';
 import { decideMidPlayRecovery, failureKey, nextListenAttempt, shouldRenewSession } from './failover';
 
@@ -41,7 +42,7 @@ export class Recovery {
         if (!track || !stream?.listenId) return false;
         const attempt = nextListenAttempt(stream.attempt);
         if (attempt === null) return false;
-        core.listenRetry = { id: track.id, attempt };
+        core.listenRetry = { id: track.id, attempt, failed: stream.rid };
         core.preloader.discard(track.id);
         core.setBuffering(true);
         void core.playFromQueue(core.active.currentTime || 0, { gesture: true });
@@ -76,6 +77,7 @@ export class Recovery {
         const key = failureKey(core.stream?.listenId ?? null, core.active.src, core.track?.id ?? null);
         if (key && key === this.lastFailureKey) return;
         this.lastFailureKey = key;
+        reportPlay(core.stream?.rid, { ok: false });
         core.active.pause();
         core.setLoading(false);
         const media = core.active.error;

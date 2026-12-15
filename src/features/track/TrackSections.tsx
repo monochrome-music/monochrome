@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { getAlbum } from '@/engine/api/catalog';
-import { recommendedTracks } from '@/engine/api/recommendations/recs';
+import { recommendedTracks } from '@/engine/api/discover';
 import { filterTracks } from '@/engine/storage/content-blocking';
 import type { Track } from '@/engine/types';
 import { ConnectedTrackList, type QueryResult, SectionError, useQuery } from '@/features/shared';

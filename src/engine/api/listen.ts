@@ -3,10 +3,9 @@ import { shouldHideTrack } from '../storage/content-blocking';
 import { matchCatalogTrack, withLabels } from './catalog';
 import { ContentBlockedError, NoSourceError } from './errors';
 import type { RequestOptions } from './http';
-import { listenDescriptor, type ListenOptions } from './listen-source';
-import { ensurePlaybackSession } from './session';
+import { requestPlay, type ListenOptions } from './listen-source';
 
-export { fetchListen, listenDescriptor } from './listen-source';
+export { fetchListen, requestPlay, reportPlay } from './listen-source';
 
 const SNOWFLAKE = /^\d{17,20}$/;
 const PREFIXED = /^(?:newapi|fallback2?|default|pooh|senl|x):[\w-]+$/;
@@ -43,9 +42,8 @@ export const resolveListenId = async (track: Track, options: RequestOptions = {}
 export const prepareListen = async (
     track: Track,
     quality: Quality,
-    { attempt = 0, signal }: ListenOptions & RequestOptions = {}
+    { attempt = 0, failed = null, signal }: ListenOptions = {}
 ): Promise<ListenDescriptor> => {
-    const id = await resolveListenId(track, { signal });
-    await ensurePlaybackSession();
-    return listenDescriptor(id, quality, { attempt });
+    const id = await resolveListenId(track, signal ? { signal } : {});
+    return requestPlay(id, quality, { attempt, failed, ...(signal ? { signal } : {}) });
 };

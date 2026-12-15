@@ -4,13 +4,7 @@ const TURNSTILE_SITE_KEY = '0x4AAAAAAGmew3RJQYpSCpQZ';
 export const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 const SESSION_ENDPOINT = `${API_ROOT}/session`;
-const PROTECTED_HOSTS = new Set([
-    'apiv2.monochrome.st',
-    'apiv2n2.monochrome.st',
-    'search-api.monochrome.st',
-    'tracks.monochrome.st',
-    'senl.monochrome.st',
-]);
+const PROTECTED_HOSTS = new Set([new URL(API_ROOT).hostname]);
 const STORAGE_KEY = 'playback-session';
 const RENEW_MARGIN_SECS = 30 * 60;
 const EMPTY_SESSION_GRACE_SECS = 600;

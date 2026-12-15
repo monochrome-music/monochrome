@@ -1,4 +1,5 @@
 import { ContentBlockedError } from '@/engine/api/errors';
+import { reportPlay } from '@/engine/api/listen-source';
 import { probeStream } from '@/engine/api/probe';
 import type { SessionProblem } from '@/engine/api/session';
 import { audioGraph } from '@/engine/audio/graph';
@@ -89,7 +90,8 @@ export class PlayerCore {
     autoplayBlocked = false;
     crossfading = false;
     crossfadeUnavailable = false;
-    listenRetry: { id: string; attempt: number } | null = null;
+    reported = new Set<string>();
+    listenRetry: { id: string; attempt: number; failed: string | null } | null = null;
     midPlayRecovery: MidPlayRecovery | null = null;
     lastUnavailable: { id: string; at: number } | null = null;
     userVolume = getSetting(SETTINGS.volume);
@@ -219,6 +221,13 @@ export class PlayerCore {
         });
     }
 
+    reportStarted(stream: StreamInfo, started: number): void {
+        if (!stream.rid || this.reported.has(stream.rid)) return;
+        this.reported.add(stream.rid);
+        if (this.reported.size > 200) this.reported.clear();
+        reportPlay(stream.rid, { ok: true, ms: Date.now() - started, lossless: stream.quality === 'LOSSLESS' });
+    }
+
     reportUnavailable(track: Track | null, cause?: unknown, session: SessionProblem | null = null): void {
         if (!track) return;
         if (this.midPlayRecovery?.id === track.id && this.hooks.recover()) return;
@@ -260,11 +269,15 @@ export class PlayerCore {
         const current = () => this.sequence === sequence;
         try {
             if (!prepared && gesture && this.preloader.startImmediately(track, startTime, sequence)) return;
-            const retry = this.listenRetry?.id === track.id ? this.listenRetry.attempt : 0;
+            const pending = this.listenRetry?.id === track.id ? this.listenRetry : null;
+            const retry = pending?.attempt ?? 0;
+            const started = Date.now();
             const cached = retry || prepared ? null : this.preloader.get(track.id);
             const stream =
                 prepared?.stream ??
-                (cached ? refreshSession(cached) : await resolveStream(track, this.quality, { attempt: retry }));
+                (cached
+                    ? refreshSession(cached)
+                    : await resolveStream(track, this.quality, { attempt: retry, failed: pending?.failed ?? null }));
             if (!current()) return;
             this.stream = stream;
             this.crossfading = false;
@@ -284,6 +297,7 @@ export class PlayerCore {
                 if (startTime > 0) this.active.currentTime = startTime;
                 if (!(await this.safePlay())) return;
             }
+            this.reportStarted(stream, started);
             this.preloader.request();
         } catch (error) {
             if (!current()) return;

@@ -1,4 +1,4 @@
-import { alternateListenUrl, fetchListen, requestListen, type ListenResponse } from '@/engine/api/listen-source';
+import { fetchAlternate, fetchListen, type ListenResponse } from '@/engine/api/listen-source';
 import type { ListenDescriptor, Quality } from '@/engine/types';
 
 const HEADERS_TIMEOUT_MS = 90_000;
@@ -16,10 +16,7 @@ export const openListen = (
     { signal, from = 0, failed = null }: OpenOptions = {}
 ): Promise<ListenResponse> => fetchListen(id, quality, { signal, from, failed, timeoutMs: HEADERS_TIMEOUT_MS });
 
-export const openAlternate = async (
+export const openAlternate = (
     descriptor: ListenDescriptor,
     signal: AbortSignal | undefined
-): Promise<Response | null> => {
-    const response = await requestListen(alternateListenUrl(descriptor), signal, ALTERNATE_TIMEOUT_MS);
-    return response.ok ? response : null;
-};
+): Promise<Response | null> => fetchAlternate(descriptor, signal, ALTERNATE_TIMEOUT_MS).catch(() => null);

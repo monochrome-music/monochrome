@@ -1,8 +1,7 @@
 import { Radio, RotateCw } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { recommendedAlbums, recommendedTracks } from '@/engine/api/recommendations/recs';
-import { similarArtists } from '@/engine/api/similar-artists';
+import { recommendedAlbums, recommendedTracks, similarArtists } from '@/engine/api/discover';
 import { refineRecommendations } from '@/engine/listening/smart';
 import { filterAlbums, filterArtists, filterTracks } from '@/engine/storage/content-blocking';
 import type { Track } from '@/engine/types';
@@ -114,7 +113,7 @@ function RecommendedArtists() {
         const library = await loadUserLibrary();
         const seed = homeSeeds(library).find((track) => track.artist.name);
         if (!seed) return [];
-        return filterArtists(unfollowedArtists(await similarArtists([seed.artist.name]), library)).slice(0, 12);
+        return filterArtists(unfollowedArtists(await similarArtists(seed.artist), library)).slice(0, 12);
     });
     return (
         <CardShelf

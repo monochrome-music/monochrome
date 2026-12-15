@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { API_ROOT } from '@/engine/api/http';
 import styles from './Donate.module.css';
 
-const DONATE_ORIGIN = 'https://apiv2.monochrome.st';
+const DONATE_ORIGIN = API_ROOT;
 
 export function DonateEmbed({ path, onPath }: { path: string; onPath: (path: string) => void }) {
     const { t } = useTranslation();

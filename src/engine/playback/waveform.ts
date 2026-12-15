@@ -1,5 +1,4 @@
-import { listenDescriptor, resolveListenId } from '@/engine/api/listen';
-import { ensurePlaybackSession } from '@/engine/api/session';
+import { requestPlay, resolveListenId } from '@/engine/api/listen';
 import type { Track } from '@/engine/types';
 
 const PEAKS_PER_SECOND = 4;
@@ -29,8 +28,7 @@ export const extractPeaks = (channel: Float32Array, duration: number): Float32Ar
 const sourceUrl = async (track: Track): Promise<string | null> => {
     if (track.source.type !== 'catalog') return null;
     const id = await resolveListenId(track);
-    await ensurePlaybackSession();
-    return listenDescriptor(id, 'LOW').url;
+    return (await requestPlay(id, 'LOW')).url;
 };
 
 const decode = async (url: string): Promise<Float32Array> => {
