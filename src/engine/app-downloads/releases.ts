@@ -70,6 +70,8 @@ const cache = new Map<RepoKey, Promise<Release>>();
 
 export const releasesUrl = (repo: RepoKey): string => `https://github.com/${REPOS[repo]}/releases/latest`;
 
+export const obtainiumLink = (repo: RepoKey): string => `obtainium://add/https://github.com/${REPOS[repo]}`;
+
 export const releasesPageUrl = (repo: RepoKey): string => `https://github.com/${REPOS[repo]}/releases`;
 
 export const fetchRelease = (repo: RepoKey, fetchImpl: typeof fetch = fetch): Promise<Release> => {

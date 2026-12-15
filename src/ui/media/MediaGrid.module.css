@@ -1,17 +1,17 @@
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--card-min) * var(--theme-cards, 1)), 1fr));
     gap: var(--space-6);
 }
 
 .dense {
-    grid-template-columns: repeat(auto-fill, minmax(calc(var(--card-min) * 0.75), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--card-min) * var(--theme-cards, 1) * 0.75), 1fr));
     gap: var(--space-4);
 }
 
 @media (max-width: 768px) {
     .grid {
-        grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min), 45%), 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--card-min) * var(--theme-cards, 1)), 45%), 1fr));
         gap: var(--space-3);
     }
 }

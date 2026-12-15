@@ -5,6 +5,7 @@ import {
     pickFiles,
     releasesUrl,
     sideloadLinks,
+    obtainiumLink,
     versionOf,
     type Platform,
     type Release,
@@ -62,6 +63,13 @@ function Actions({ platform, release }: { platform: Platform; release: Release |
                     </a>
                     <a href={sources.sidestore} className={styles.source}>
                         {t('shared.appDownload.addToSideStore')}
+                    </a>
+                </div>
+            )}
+            {platform.id === 'android' && (
+                <div className={styles.sources}>
+                    <a href={obtainiumLink(platform.repo)} className={styles.source}>
+                        {t('shared.appDownload.addToObtainium')}
                     </a>
                 </div>
             )}

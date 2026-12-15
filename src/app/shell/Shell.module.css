@@ -114,3 +114,38 @@
         border-inline-start: 0;
     }
 }
+
+@media (min-width: 769px) {
+    :global(:root[data-ui-sidebar='right']) .shell {
+        grid-template-areas: 'main sidebar';
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    :global(:root[data-ui-sidebar='right']) .player {
+        inset-inline-start: 2%;
+    }
+
+    :global(:root[data-ui-player='docked']) .player {
+        bottom: 0;
+        inset-inline-start: var(--sidebar-current);
+        width: calc(100% - var(--sidebar-current));
+        border-width: 1px 0 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    :global(:root[data-ui-player='docked'][data-ui-sidebar='right']) .player {
+        inset-inline-start: 0;
+    }
+
+    :global(:root[data-ui-player='docked']) .shell:has(.player:not(:empty)) .main {
+        padding-bottom: calc(var(--player-height) + var(--space-8));
+    }
+}
+
+:global(:root[data-ui-player='minimal']) .player {
+    border-color: transparent;
+    background: var(--color-bg);
+    box-shadow: none;
+    backdrop-filter: none;
+}

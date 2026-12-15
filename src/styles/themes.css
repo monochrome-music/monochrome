@@ -146,3 +146,35 @@
     --accent-rgb: var(--custom-accent-rgb);
     --color-on-primary: var(--custom-on-primary);
 }
+
+:root[data-theme-spec] h1,
+:root[data-theme-spec] h2,
+:root[data-theme-spec] h3 {
+    font-family: var(--font-display, inherit);
+}
+
+:root[data-ui-headings='upper'] :is(h1, h2, h3) {
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+}
+
+:root[data-ui-headings='lower'] :is(h1, h2, h3) {
+    text-transform: lowercase;
+}
+
+:root[data-ui-shadows='off'] {
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --shadow-xl: none;
+}
+
+:root[data-ui-borders='off'] {
+    --color-border: transparent;
+    --color-glass-border: transparent;
+}
+
+:root[data-ui-glow] :is(button, a)[aria-checked='true'],
+:root[data-ui-glow] :is(h1, h2) {
+    text-shadow: 0 0 calc(18px * var(--theme-glow, 0)) rgb(var(--accent-rgb) / calc(0.7 * var(--theme-glow, 0)));
+}
