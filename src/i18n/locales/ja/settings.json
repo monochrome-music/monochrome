@@ -302,6 +302,24 @@
             "label": "クロスフェードの長さ",
             "description": "曲を重ねる時間"
         },
+        "automix": {
+            "label": "オートミックス",
+            "description": "ビートを合わせたDJ風のつなぎで曲をミックスします。ミックスできない場合はクロスフェードになります",
+            "keywords": "dj mix ミックス ビート つなぎ テンポ"
+        },
+        "automixStyle": {
+            "label": "オートミックスのスタイル",
+            "description": "つなぎの長さと大胆さ",
+            "options": {
+                "auto": "バランス",
+                "smooth": "ロングミックス",
+                "quick": "クイックミックス"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "オートミックスのテンポ合わせ",
+            "description": "ビートを合わせるためにテンポを最大8%調整します。オフの場合は2%までに制限されます"
+        },
         "silenceRemoval": {
             "label": "無音部分を除去",
             "description": "曲の最初と最後の無音部分をスキップします"

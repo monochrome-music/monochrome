@@ -302,6 +302,24 @@
             "label": "Thời lượng chuyển tiếp",
             "description": "Thời gian hai bài chồng lên nhau"
         },
+        "automix": {
+            "label": "AutoMix",
+            "description": "Hòa trộn các bài hát bằng chuyển tiếp kiểu DJ khớp nhịp. Chuyển sang crossfade khi không thể mix",
+            "keywords": "dj mix trộn nhạc khớp nhịp chuyển tiếp tempo"
+        },
+        "automixStyle": {
+            "label": "Kiểu AutoMix",
+            "description": "Độ dài và mức táo bạo của các đoạn chuyển tiếp",
+            "options": {
+                "auto": "Cân bằng",
+                "smooth": "Hòa trộn dài",
+                "quick": "Mix nhanh"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "Khớp nhịp độ AutoMix",
+            "description": "Điều chỉnh nhịp độ tối đa 8% để khớp nhịp; khi tắt, mức thay đổi giới hạn ở 2%"
+        },
         "silenceRemoval": {
             "label": "Bỏ khoảng lặng",
             "description": "Bỏ qua khoảng lặng ở đầu và cuối bài"

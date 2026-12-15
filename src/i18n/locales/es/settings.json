@@ -302,6 +302,24 @@
             "label": "Duración del fundido",
             "description": "Cuánto tiempo se superponen las canciones"
         },
+        "automix": {
+            "label": "AutoMix",
+            "description": "Mezcla las canciones con transiciones de DJ sincronizadas al ritmo. Usa el fundido cruzado cuando no es posible mezclar",
+            "keywords": "dj mezcla beatmatch transición tempo"
+        },
+        "automixStyle": {
+            "label": "Estilo de AutoMix",
+            "description": "Duración y atrevimiento de las transiciones",
+            "options": {
+                "auto": "Equilibrado",
+                "smooth": "Mezclas largas",
+                "quick": "Mezclas rápidas"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "Ajuste de tempo de AutoMix",
+            "description": "Ajusta el tempo hasta un 8 % para sincronizar los ritmos; desactivado, el cambio se limita al 2 %"
+        },
         "silenceRemoval": {
             "label": "Quitar silencios",
             "description": "Omite el silencio al principio y al final"

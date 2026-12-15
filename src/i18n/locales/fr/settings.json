@@ -302,6 +302,24 @@
             "label": "Durée du fondu enchaîné",
             "description": "Durée de superposition des titres"
         },
+        "automix": {
+            "label": "AutoMix",
+            "description": "Enchaîne les titres avec des transitions de DJ calées sur le tempo. Revient au fondu enchaîné si le mix est impossible",
+            "keywords": "dj mix beatmatching transition tempo enchaînement"
+        },
+        "automixStyle": {
+            "label": "Style d'AutoMix",
+            "description": "Durée et audace des transitions",
+            "options": {
+                "auto": "Équilibré",
+                "smooth": "Longs enchaînements",
+                "quick": "Mix rapides"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "Calage du tempo AutoMix",
+            "description": "Ajuste le tempo jusqu'à 8 % pour caler les rythmes ; désactivé, la variation est limitée à 2 %"
+        },
         "silenceRemoval": {
             "label": "Supprimer les silences",
             "description": "Ignorer les silences au début et à la fin"

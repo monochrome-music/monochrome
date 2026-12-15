@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { getAutomixSupport } from '@/engine/automix/core';
 import { useSetting, useSettingState } from '@/stores/settings';
 import { Select } from '@/ui';
 import { secondsLong } from '../format';
@@ -9,7 +10,9 @@ const DURATIONS = [1, 2, 3, 4, 5, 6, 8, 10, 12];
 
 export function CrossfadeDurationRow() {
     const { t } = useTranslation();
-    const enabled = useSetting('crossfade');
+    const crossfade = useSetting('crossfade');
+    const automix = useSetting('automix');
+    const enabled = crossfade || (automix && getAutomixSupport().supported);
     const [duration, setDuration] = useSettingState('crossfadeDuration');
     const options = DURATIONS.map((value) => ({ value: String(value), label: secondsLong(value) }));
     return (

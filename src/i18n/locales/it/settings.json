@@ -302,6 +302,24 @@
             "label": "Durata della dissolvenza",
             "description": "Per quanto tempo i brani si sovrappongono"
         },
+        "automix": {
+            "label": "AutoMix",
+            "description": "Fondi i brani con transizioni da DJ a tempo. Ripiega sulla dissolvenza incrociata quando il mix non è possibile",
+            "keywords": "dj mix beatmatching transizione tempo"
+        },
+        "automixStyle": {
+            "label": "Stile AutoMix",
+            "description": "Quanto sono lunghe e audaci le transizioni",
+            "options": {
+                "auto": "Bilanciato",
+                "smooth": "Fusioni lunghe",
+                "quick": "Mix rapidi"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "Allineamento del tempo AutoMix",
+            "description": "Regola il tempo fino all'8% per allineare i battiti; se disattivato, la variazione è limitata al 2%"
+        },
         "silenceRemoval": {
             "label": "Rimuovi silenzio",
             "description": "Salta il silenzio iniziale e finale"

@@ -302,6 +302,24 @@
             "label": "淡入淡出时长",
             "description": "歌曲重叠的时长"
         },
+        "automix": {
+            "label": "自动混音",
+            "description": "以节拍对齐的 DJ 式过渡衔接歌曲。无法混音时改用淡入淡出",
+            "keywords": "dj mix 混音 节拍 过渡 速度"
+        },
+        "automixStyle": {
+            "label": "自动混音风格",
+            "description": "过渡的时长与大胆程度",
+            "options": {
+                "auto": "均衡",
+                "smooth": "长过渡",
+                "quick": "快速混音"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "自动混音速度匹配",
+            "description": "最多调整 8% 的速度以对齐节拍；关闭时调整幅度限制在 2% 以内"
+        },
         "silenceRemoval": {
             "label": "去除静音",
             "description": "跳过开头和结尾的静音部分"

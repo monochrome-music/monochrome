@@ -1,10 +1,42 @@
+import { getAutomixSupport } from '@/engine/automix/core';
 import { BinauralPanel } from '../panels/BinauralPanel';
 import { CrossfadeDurationRow } from '../panels/CrossfadeDurationRow';
 import { DeviceNameRow, DeviceSyncRow } from '../panels/DeviceSyncRows';
 import { PlaybackSpeedRow } from '../panels/PlaybackSpeedRow';
 import { StreamingQualityRow } from '../panels/StreamingQualityRow';
 import { EqStudio } from '../eq/EqStudio';
-import type { SettingsTab } from '../types';
+import type { SettingItem, SettingsTab } from '../types';
+
+const automixItems: readonly SettingItem[] = getAutomixSupport().supported
+    ? [
+          {
+              kind: 'toggle',
+              setting: 'automix',
+              label: 'settings.audio.automix.label',
+              description: 'settings.audio.automix.description',
+              keywords: 'settings.audio.automix.keywords',
+          },
+          {
+              kind: 'select',
+              setting: 'automixStyle',
+              label: 'settings.audio.automixStyle.label',
+              description: 'settings.audio.automixStyle.description',
+              showWhen: [{ setting: 'automix', equals: true }],
+              options: [
+                  { value: 'auto', label: 'settings.audio.automixStyle.options.auto' },
+                  { value: 'smooth', label: 'settings.audio.automixStyle.options.smooth' },
+                  { value: 'quick', label: 'settings.audio.automixStyle.options.quick' },
+              ],
+          },
+          {
+              kind: 'toggle',
+              setting: 'automixTempoMatch',
+              label: 'settings.audio.automixTempoMatch.label',
+              description: 'settings.audio.automixTempoMatch.description',
+              showWhen: [{ setting: 'automix', equals: true }],
+          },
+      ]
+    : [];
 
 export const audioTab: SettingsTab = {
     id: 'audio',
@@ -46,6 +78,7 @@ export const audioTab: SettingsTab = {
                     description: 'settings.audio.crossfadeDuration.description',
                     Component: CrossfadeDurationRow,
                 },
+                ...automixItems,
                 {
                     kind: 'toggle',
                     setting: 'silenceRemoval',

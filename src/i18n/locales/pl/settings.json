@@ -302,6 +302,24 @@
             "label": "Czas przenikania",
             "description": "Jak długo utwory się nakładają"
         },
+        "automix": {
+            "label": "AutoMix",
+            "description": "Łącz utwory płynnymi przejściami DJ-skimi dopasowanymi do rytmu. Gdy miks jest niemożliwy, używane jest przenikanie",
+            "keywords": "dj mix miks beatmatching przejście tempo"
+        },
+        "automixStyle": {
+            "label": "Styl AutoMix",
+            "description": "Jak długie i odważne są przejścia",
+            "options": {
+                "auto": "Zrównoważony",
+                "smooth": "Długie przejścia",
+                "quick": "Szybkie miksy"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "Dopasowanie tempa AutoMix",
+            "description": "Zmieniaj tempo o maks. 8%, aby dopasować rytm; po wyłączeniu zmiana jest ograniczona do 2%"
+        },
         "silenceRemoval": {
             "label": "Usuwanie ciszy",
             "description": "Pomijaj ciszę na początku i końcu utworu"

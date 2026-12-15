@@ -302,6 +302,24 @@
             "label": "Duração do crossfade",
             "description": "Por quanto tempo as músicas se sobrepõem"
         },
+        "automix": {
+            "label": "AutoMix",
+            "description": "Mescla as faixas com transições de DJ sincronizadas na batida. Usa o crossfade quando a mixagem não é possível",
+            "keywords": "dj mix mixagem batida transição tempo"
+        },
+        "automixStyle": {
+            "label": "Estilo do AutoMix",
+            "description": "Duração e ousadia das transições",
+            "options": {
+                "auto": "Equilibrado",
+                "smooth": "Transições longas",
+                "quick": "Mixagens rápidas"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "Ajuste de andamento do AutoMix",
+            "description": "Ajusta o andamento em até 8% para sincronizar as batidas; desativado, a mudança fica limitada a 2%"
+        },
         "silenceRemoval": {
             "label": "Remover silêncio",
             "description": "Pular o silêncio no início e no fim"

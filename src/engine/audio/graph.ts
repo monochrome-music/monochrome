@@ -45,6 +45,7 @@ class AudioGraph {
     private readonly sources = new WeakMap<HTMLMediaElement, MediaElementAudioSourceNode>();
     private element: HTMLMediaElement | null = null;
     private source: MediaElementAudioSourceNode | null = null;
+    private insertNode: AudioNode | null = null;
     private analyser: AnalyserNode | null = null;
     private volumeNode: GainNode | null = null;
     private mono: AudioStage | null = null;
@@ -68,6 +69,10 @@ class AudioGraph {
 
     get volumeParam(): AudioParam | null {
         return this.volumeNode?.gain ?? null;
+    }
+
+    get insert(): AudioNode | null {
+        return this.insertNode;
     }
 
     get binauralStatus() {
@@ -155,6 +160,14 @@ class AudioGraph {
         };
     }
 
+    setInsert(node: AudioNode | null): void {
+        if (this.insertNode === node) return;
+        const previous = this.insertNode;
+        this.insertNode = node;
+        this.connect();
+        if (previous) disconnect(previous);
+    }
+
     async resume(): Promise<boolean> {
         if (!this.ctx) return false;
         if (this.ctx.state === 'suspended') await this.ctx.resume().catch(() => undefined);
@@ -192,10 +205,15 @@ class AudioGraph {
         const stages: AudioStage[] = [this.mono, this.binaural, this.equalizer, this.graphicEq].filter(
             (s): s is AudioStage => s !== null
         );
-        disconnect(source, analyser, volumeNode);
+        const insert = this.insertNode;
+        disconnect(source, insert, analyser, volumeNode);
         for (const stage of stages) stage.detach();
         try {
             let last: AudioNode = source;
+            if (insert) {
+                source.connect(insert);
+                last = insert;
+            }
             if (this.monoEnabled && this.mono) last = this.mono.attach(last);
             if (this.binauralEnabled && this.binaural) last = this.binaural.attach(last);
             if (this.equalizer.enabled) last = this.equalizer.attach(last);

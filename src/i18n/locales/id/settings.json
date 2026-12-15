@@ -302,6 +302,24 @@
             "label": "Durasi Crossfade",
             "description": "Lama waktu lagu saling tumpang tindih"
         },
+        "automix": {
+            "label": "AutoMix",
+            "description": "Padukan lagu dengan transisi ala DJ yang selaras ketukan. Beralih ke crossfade jika mix tidak memungkinkan",
+            "keywords": "dj mix beatmatch transisi tempo campur"
+        },
+        "automixStyle": {
+            "label": "Gaya AutoMix",
+            "description": "Seberapa panjang dan berani transisinya",
+            "options": {
+                "auto": "Seimbang",
+                "smooth": "Paduan panjang",
+                "quick": "Mix cepat"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "Penyesuaian Tempo AutoMix",
+            "description": "Ubah tempo hingga 8% untuk menyelaraskan ketukan; jika nonaktif, perubahan dibatasi hingga 2%"
+        },
         "silenceRemoval": {
             "label": "Hapus Bagian Hening",
             "description": "Lewati bagian hening di awal dan akhir lagu"

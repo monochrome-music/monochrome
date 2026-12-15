@@ -302,6 +302,24 @@
             "label": "Dauer der Überblendung",
             "description": "Wie lange sich Titel überlappen"
         },
+        "automix": {
+            "label": "AutoMix",
+            "description": "Titel mit taktgenauen DJ-Übergängen ineinander mischen. Fällt auf Überblendung zurück, wenn kein Mix möglich ist",
+            "keywords": "dj mix beatmatching übergang tempo mischen"
+        },
+        "automixStyle": {
+            "label": "AutoMix-Stil",
+            "description": "Wie lang und wie experimentierfreudig die Übergänge sind",
+            "options": {
+                "auto": "Ausgewogen",
+                "smooth": "Lange Übergänge",
+                "quick": "Schnelle Mixe"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "AutoMix-Tempoanpassung",
+            "description": "Tempo um bis zu 8 % anpassen, um Beats anzugleichen; ausgeschaltet sind höchstens 2 % möglich"
+        },
         "silenceRemoval": {
             "label": "Stille entfernen",
             "description": "Stille am Anfang und Ende überspringen"

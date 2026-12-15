@@ -302,6 +302,24 @@
             "label": "Durata crossfade",
             "description": "Cât timp se suprapun piesele"
         },
+        "automix": {
+            "label": "AutoMix",
+            "description": "Îmbină piesele cu tranziții de DJ sincronizate pe ritm. Revine la crossfade când mixarea nu este posibilă",
+            "keywords": "dj mix mixare ritm tranziție tempo"
+        },
+        "automixStyle": {
+            "label": "Stil AutoMix",
+            "description": "Cât de lungi și de îndrăznețe sunt tranzițiile",
+            "options": {
+                "auto": "Echilibrat",
+                "smooth": "Tranziții lungi",
+                "quick": "Mixuri rapide"
+            }
+        },
+        "automixTempoMatch": {
+            "label": "Potrivirea tempoului AutoMix",
+            "description": "Ajustează tempoul cu până la 8% pentru a sincroniza ritmul; dezactivat, modificarea este limitată la 2%"
+        },
         "silenceRemoval": {
             "label": "Elimină liniștea",
             "description": "Sari peste liniștea de la început și de la final"

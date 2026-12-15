@@ -34,13 +34,14 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
     const onTimeUpdate = (element: HTMLAudioElement) => {
         if (core.loading) return;
         const { currentTime, duration } = element;
-        const silence = core.silence.enabled ? core.silence.current(core.track) : null;
+        const holding = core.mix.holding();
+        const silence = core.silence.enabled && !holding ? core.silence.current(core.track) : null;
         if (silence && !core.silence.skipped && silence.leading > MIN_LEADING_S && currentTime < silence.leading) {
             core.silence.skipped = true;
             element.currentTime = silence.leading;
         }
         const trailing = silence?.hasTrailing ? silence.trailingStart : null;
-        if (duration && getSetting(SETTINGS.crossfade) && !core.crossfading && !core.crossfadeUnavailable) {
+        if (!holding && duration && getSetting(SETTINGS.crossfade) && !core.crossfading && !core.crossfadeUnavailable) {
             const fadeStart = Math.max(0, (trailing ?? duration) - getSetting(SETTINGS.crossfadeDuration));
             if (currentTime >= fadeStart) {
                 core.crossfading = true;
@@ -149,7 +150,7 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
         });
         on('ended', () => {
             clearBuffering();
-            if (!isActive() || core.crossfading) return;
+            if (!isActive() || core.crossfading || core.mix.suppressesEnded(element)) return;
             startedTrackId = null;
             core.events.emit('ended');
             if (core.sleep.consumeTrackEnd()) return;
