@@ -1,4 +1,5 @@
 import { AutomixController } from '@/engine/automix/controller';
+import { audioGraph } from '@/engine/audio/graph';
 import { isIos } from '@/engine/audio/platform';
 import { getSetting, setSetting, subscribeSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
@@ -100,6 +101,7 @@ export class Player {
             return;
         }
         if (element.paused) {
+            void audioGraph.resume();
             await core.safePlay(element).catch(() => core.playFromQueue(0));
             return;
         }

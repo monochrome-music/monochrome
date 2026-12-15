@@ -170,7 +170,8 @@ class AudioGraph {
 
     async resume(): Promise<boolean> {
         if (!this.ctx) return false;
-        if (this.ctx.state === 'suspended') await this.ctx.resume().catch(() => undefined);
+        const state: string = this.ctx.state;
+        if (state !== 'running' && state !== 'closed') await this.ctx.resume().catch(() => undefined);
         if (this.ctx.state === 'running') this.connect();
         return this.ctx.state === 'running';
     }
