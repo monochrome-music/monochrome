@@ -1,3 +1,4 @@
+import { proxiedUrl } from '../api/thirdparty';
 import { i18n } from '@/i18n';
 import { readJson, readString, writeJson, writeString } from '../storage/local';
 import type { MemberProfile } from './types';
@@ -9,7 +10,7 @@ const memberKey = (partyId: string) => `party_guest_member_${partyId}`;
 const userProfileKey = (userId: string) => `party_user_profile_${userId}`;
 
 export const avatarFor = (name: string): string =>
-    `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(name)}`;
+    proxiedUrl(`https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(name)}`);
 
 export const nicknameProfile = (nickname: string): MemberProfile => {
     const name = nickname.trim() || i18n.t('engine.party.guest');
