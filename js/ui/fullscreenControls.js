@@ -305,10 +305,13 @@ export const fullscreenControls = {
 
         if (albumEl) {
             albumEl.style.cursor = 'pointer';
-            albumEl.onclick = () => {
-                if (this.player.currentTrack && this.player.currentTrack.album) {
+            albumEl.onclick = async () => {
+                const current = this.player.currentTrack;
+                if (current?.album) {
                     this.closeFullscreenCover();
-                    navigate(`/album/${this.player.currentTrack.album.id}`);
+                    const albumId =
+                        (await this.api.catalogEntityId?.(current, 'album', current.album.id)) ?? current.album.id;
+                    navigate(`/album/${albumId}`);
                 }
             };
         }
@@ -428,8 +431,10 @@ export const fullscreenControls = {
             'mousemove',
             (e) => {
                 if (isFsSeeking) return; // The time label already follows the drag
+                const duration = this.player.activeElement.duration;
+                if (!Number.isFinite(duration) || duration <= 0) return;
                 const position = getBarPosition(progressBar, e);
-                seekTooltip.textContent = formatTime(position * this.player.activeElement.duration);
+                seekTooltip.textContent = formatTime(position * duration);
                 seekTooltip.style.left = `${position * 100}%`;
                 seekTooltip.style.opacity = '1';
             },

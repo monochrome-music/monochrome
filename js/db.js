@@ -249,6 +249,17 @@ export class MusicDatabase {
         }
     }
 
+    async getFavorite(type, id) {
+        const plural = type === 'mix' ? 'mixes' : `${type}s`;
+        try {
+            const get = (key) => this.performTransaction(`favorites_${plural}`, 'readonly', (store) => store.get(key));
+            const numeric = /^\d{1,15}$/.test(String(id)) ? Number(id) : null;
+            return (await get(String(id))) || (numeric !== null ? await get(numeric) : null) || null;
+        } catch {
+            return null;
+        }
+    }
+
     async getFavorites(type) {
         const plural = type === 'mix' ? 'mixes' : `${type}s`;
         const storeName = `favorites_${plural}`;

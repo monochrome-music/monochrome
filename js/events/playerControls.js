@@ -1,8 +1,7 @@
 import { REPEAT_MODE, formatCount, formatTime } from '../utils.js';
 import { crossfadeSettings, donationPromptSettings, silenceRemovalSettings, waveformSettings } from '../storage.js';
 import { showNotification } from '../notifications.js';
-import { reportPlayback } from '../source-picker.js';
-import { clearPlaybackSession, isPlaybackSessionRejected } from '../playback-session.js';
+import { clearPlaybackSession, isPlaybackSessionRejected, withPlaybackSession } from '../playback-session.js';
 import { navigate, updateTabTitle } from '../router.js';
 import { db } from '../db.js';
 import { syncManager } from '../accounts/pocketbase.js';
@@ -138,12 +137,12 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
 
     const failStream = (element, reason) => {
         if (player.recoverMidPlay(element, reason)) return;
+        if (player.failover(element, reason)) return;
         const failed = player.currentStreamInfo;
-        const key = failed?.pickId || element.currentSrc || element.src || player.currentTrack?.id;
+        const key = failed?.listenId || element.currentSrc || element.src || player.currentTrack?.id;
         if (failStream.lastKey === key) return;
         failStream.lastKey = key;
         console.warn(`${reason}, giving up`);
-        reportPlayback(failed, false);
         element.pause();
         player.setLoadingState(false);
         player.reportUnavailable(player.currentTrack, new Error(reason));
@@ -500,6 +499,16 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
         return true;
     };
 
+    const waveformSourceUrl = (info) => {
+        if (info?.listenId && info.sourceUrl) {
+            const u = new URL(info.sourceUrl);
+            u.searchParams.set('q', 'low');
+            u.searchParams.delete('n');
+            return withPlaybackSession(u.toString());
+        }
+        return info?.url || player.activeElement?.currentSrc || null;
+    };
+
     const updateWaveform = async () => {
         const progressBar = document.getElementById('progress-bar');
         const playerControls = document.querySelector('.player-controls');
@@ -536,7 +545,14 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
                     player.currentWaveform ||
                     player.currentTrack?.waveform ||
                     null;
-                const waveData = await waveformGenerator.loadWaveformData(waveformObj, targetTrackId);
+                let waveData = await waveformGenerator.loadWaveformData(waveformObj, targetTrackId);
+                if (!waveData?.samples?.length && !waveData?.pngUrl && showWaveform) {
+                    waveData = await waveformGenerator.generateWaveformData(
+                        waveformSourceUrl(player.currentStreamInfo),
+                        targetTrackId,
+                        player.currentTrack.duration || null
+                    );
+                }
                 let samples = waveData?.samples || null;
                 if (!samples?.length && waveData?.pngUrl) {
                     samples = await waveformGenerator.loadWaveformPngSamples(waveData.pngUrl);
@@ -688,7 +704,9 @@ function initializeSmoothSliders(player) {
     const seekTooltip = document.getElementById('seek-tooltip');
     progressBar.addEventListener('mousemove', (e) => {
         if (isSeeking) return;
-        seekTooltip.textContent = formatTime(positionOn(progressBar, e) * player.activeElement.duration);
+        const duration = player.activeElement.duration;
+        if (!Number.isFinite(duration) || duration <= 0) return;
+        seekTooltip.textContent = formatTime(positionOn(progressBar, e) * duration);
         seekTooltip.style.left = `${e.clientX - progressBar.getBoundingClientRect().left}px`;
         seekTooltip.style.opacity = '1';
     });

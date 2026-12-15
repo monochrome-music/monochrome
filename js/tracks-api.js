@@ -1,4 +1,5 @@
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
+import { explicitFit, hasUnwantedVersion, preferExplicit } from './track-version.js';
 // js/tracks-api.js
 
 /**
@@ -6,11 +7,11 @@ import { ensurePlaybackSession, withPlaybackSession } from './playback-session.j
  * Public Host: https://tracks.monochrome.st
  */
 
-export const TRACKS_API_BASE_URL = 'https://search-api.monochrome.st/default';
-export const CATALOG_API_BASE_URL = 'https://search-api.monochrome.st/catalog';
+export const TRACKS_API_BASE_URL = 'https://apiv2.monochrome.st/default';
+export const CATALOG_API_BASE_URL = 'https://apiv2.monochrome.st/catalog';
 
-export const isSourceId = (id) => /^(?:newapi|fallback2?):[\w-]+$/.test(String(id || ''));
-const isForeignSourceId = (id) => /^fallback2?:[\w-]+$/.test(String(id || ''));
+export const isSourceId = (id) => /^(?:newapi|fallback2?|x):[\w-]+$/.test(String(id || ''));
+const isForeignSourceId = (id) => /^(?:fallback2?|x):[\w-]+$/.test(String(id || ''));
 
 const FLAC_TAG_WINDOW_BYTES = 64 * 1024;
 
@@ -391,6 +392,8 @@ export function extractTracksSuggestions(results, query) {
  * @param {Object} target
  * @returns {number} Score (higher is better, 100+ is a strong match)
  */
+const seconds = (d) => (d > 1000 ? Math.round(d / 1000) : Math.round(d || 0));
+
 export function scoreTrackCandidate(candidate, target) {
     if (!candidate || !target) return 0;
 
@@ -400,6 +403,11 @@ export function scoreTrackCandidate(candidate, target) {
     if (targetIsrc && candidateIsrc && targetIsrc === candidateIsrc) {
         return 200;
     }
+
+    if (hasUnwantedVersion(candidate.title, target.title)) return 0;
+    const targetDur = seconds(target.duration);
+    const candDur = seconds(candidate.duration);
+    if (targetDur > 0 && candDur > 0 && Math.abs(targetDur - candDur) > Math.max(10, targetDur * 0.05)) return 0;
 
     let score = 0;
     const targetTitleClean = cleanString(target.title);
@@ -426,18 +434,15 @@ export function scoreTrackCandidate(candidate, target) {
         }
     }
 
-    // Check duration similarity (within 6 seconds)
-    const targetDur = target.duration > 1000 ? Math.round(target.duration / 1000) : Math.round(target.duration || 0);
-    const candDur =
-        candidate.duration > 1000 ? Math.round(candidate.duration / 1000) : Math.round(candidate.duration || 0);
-
     if (targetDur > 0 && candDur > 0) {
         const diff = Math.abs(targetDur - candDur);
         if (diff <= 3) score += 25;
         else if (diff <= 7) score += 10;
     }
 
-    return score;
+    if (score > 0) score += explicitFit(candidate, target.explicit) * 15;
+
+    return Math.max(0, score);
 }
 
 /**
@@ -594,10 +599,16 @@ export class TracksStreamerAPI {
             return this.searchCache.get(cacheKey);
         }
 
-        return this.shareRequest(cacheKey, async () => {
-            const response = await this.fetchCatalog(`/search?q=${encodeURIComponent(cleanQuery)}`, {
-                signal: options.signal,
-            });
+        const hint = options.hint === true;
+        const pendingKey = hint ? `${cacheKey}:hint` : cacheKey;
+
+        return this.shareRequest(pendingKey, async () => {
+            const response = await this.fetchCatalog(
+                `/search?q=${encodeURIComponent(cleanQuery)}${hint ? '&hint=1' : ''}`,
+                {
+                    signal: options.signal,
+                }
+            );
             if (!response.ok) {
                 throw new Error(`Search request failed with status: ${response.status}`);
             }
@@ -617,6 +628,7 @@ export class TracksStreamerAPI {
                 this.artistCache.set(String(artist.tracksArtistId), artist);
             }
 
+            if (hint && !normalized.tracks.items.length) return normalized;
             this.searchCache.set(cacheKey, normalized);
             if (this.searchCache.size > 100) {
                 this.searchCache.delete(this.searchCache.keys().next().value);
@@ -1106,10 +1118,11 @@ export class TracksStreamerAPI {
                 return null;
             }
 
+            const scored = candidates.filter((c) => scoreTrackCandidate(c, inputTrack) > 0);
             let bestCandidate = null;
             let bestScore = 0;
 
-            for (const candidate of candidates) {
+            for (const candidate of preferExplicit(scored, inputTrack.explicit)) {
                 const score = scoreTrackCandidate(candidate, inputTrack);
                 if (score > bestScore) {
                     bestScore = score;

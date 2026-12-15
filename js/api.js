@@ -1,4 +1,4 @@
-import { pickStream, resolveCatalogId } from './source-picker.js';
+import { listenStream, resolveCatalogId } from './source-picker.js';
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 import { tracksStreamerAPI } from './tracks-api.js';
 import { APICache } from './cache.js';
@@ -14,7 +14,7 @@ import { trackDownload } from './api/trackDownload.js';
 export class LosslessAPI {
     constructor(settings, deps = {}) {
         this.settings = settings;
-        this.sourcePicker = deps.sourcePicker || { pickStream, resolveCatalogId };
+        this.sourcePicker = deps.sourcePicker || { listenStream, resolveCatalogId };
         this.playbackSession = deps.playbackSession || { ensurePlaybackSession, withPlaybackSession };
         this.tracksAPI = deps.tracksStreamerAPI || tracksStreamerAPI;
         this.cache = new APICache({

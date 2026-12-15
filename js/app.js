@@ -122,7 +122,7 @@ async function fetchcontributors() {
     if (contributorsLoaded) return;
     contributorsLoaded = true;
     try {
-        const response = await fetch('https://search-api.monochrome.st/default/contributors');
+        const response = await fetch('https://apiv2.monochrome.st/default/contributors');
         if (!response.ok) {
             contributorsLoaded = false;
             return;
@@ -605,8 +605,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         } else {
             // Default to 'album' mode - navigate to album
-            if (Player.instance.currentTrack.album?.id) {
-                navigate(`/album/${Player.instance.currentTrack.album.id}`);
+            const currentTrack = Player.instance.currentTrack;
+            if (currentTrack.album?.id) {
+                const albumId =
+                    (await MusicAPI.instance.catalogEntityId?.(currentTrack, 'album', currentTrack.album.id)) ??
+                    currentTrack.album.id;
+                navigate(`/album/${albumId}`);
             }
         }
     });
@@ -1059,7 +1063,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         } catch (error) {
             if (error.name !== 'AbortError') console.warn('Search suggestions failed:', error);
         }
-    }, 200);
+    }, 350);
 
     const handleExternalLink = (query) => {
         const isExternalLink = query.includes('monochrome.tf/') || query.includes('monochrome.samidy.com/');

@@ -1,5 +1,6 @@
 //js/utils.js
 import { modernSettings } from './ModernSettings.js';
+import { toSeconds } from './duration.js';
 import { qualityBadgeSettings, coverArtSizeSettings, trackDateSettings } from './storage.js';
 
 export const REPEAT_MODE = {
@@ -43,6 +44,7 @@ const QUALITY_TOKENS = {
 export const RATE_LIMIT_ERROR_MESSAGE = 'Too Many Requests. Please Wait a Moment and Try Again.';
 
 export const formatTime = (seconds) => {
+    if (typeof seconds === 'string') seconds = toSeconds(seconds);
     if (isNaN(seconds)) return '0:00';
     const h = Math.floor(seconds / 3600);
     const m = Math.floor((seconds % 3600) / 60);
@@ -584,7 +586,7 @@ const formatTemplate = (template, data) =>
 
 export const calculateTotalDuration = (tracks) => {
     if (!Array.isArray(tracks) || tracks.length === 0) return 0;
-    return tracks.reduce((total, track) => total + (track.duration || 0), 0);
+    return tracks.reduce((total, track) => total + toSeconds(track?.duration), 0);
 };
 
 /**
@@ -822,8 +824,33 @@ function enableMenuKeyboard(menu) {
     });
 }
 
+export async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+            ok = document.execCommand('copy');
+        } catch {
+            ok = false;
+        }
+        ta.remove();
+        return ok;
+    }
+}
+
 export const getShareUrl = (path) => {
-    const baseUrl = window.NL_MODE ? 'https://monochrome.tf' : window.location.origin;
+    const origin = window.location.origin;
+    const isApp =
+        window.NL_MODE || window.__TAURI_INTERNALS__ || !/^https?:/.test(origin) || /tauri\.localhost$/.test(origin);
+    const baseUrl = isApp ? 'https://monochrome.st' : origin;
     const safePath = path.startsWith('/') ? path : `/${path}`;
     return `${baseUrl}${safePath}`;
 };

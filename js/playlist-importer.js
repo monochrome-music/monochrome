@@ -1,3 +1,5 @@
+import { explicitFit, hasUnwantedVersion, parseExplicit, preferExplicit } from './track-version.js';
+
 function normalizeIsrc(isrc) {
     return String(isrc || '')
         .replace(/[^A-Za-z0-9]/g, '')
@@ -77,7 +79,15 @@ function scoreTrack(item, targetTitle, targetArtist, targetAlbum) {
     return { score, titleScore, artistScore, albumScore };
 }
 
-function findBestMatch(items, targetArtist, targetAlbum, importOptions, targetTitle, targetIsrc) {
+export function findBestMatch(
+    items,
+    targetArtist,
+    targetAlbum,
+    importOptions,
+    targetTitle,
+    targetIsrc,
+    targetExplicit = null
+) {
     if (!items || items.length === 0) return null;
 
     if (targetIsrc) {
@@ -87,20 +97,27 @@ function findBestMatch(items, targetArtist, targetAlbum, importOptions, targetTi
 
     if (!targetTitle) return null;
 
-    let best = null;
-    let bestScore = -1;
+    const eligible = [];
     for (const item of items) {
-        const { score, titleScore, artistScore } = scoreTrack(item, targetTitle, targetArtist, targetAlbum);
-        if (titleScore < 0.5) continue;
-        if (importOptions?.strictArtistMatch && targetArtist && artistScore < 0.5) continue;
+        if (hasUnwantedVersion(item.title, targetTitle)) continue;
+        const scored = scoreTrack(item, targetTitle, targetArtist, targetAlbum);
+        if (scored.titleScore < 0.5) continue;
+        if (importOptions?.strictArtistMatch && targetArtist && scored.artistScore < 0.5) continue;
+        eligible.push({ item, explicit: item.explicit, score: scored.score });
+    }
+
+    let best = null;
+    let bestScore = -Infinity;
+    for (const entry of preferExplicit(eligible, targetExplicit)) {
+        const score = entry.score + explicitFit(entry.item, targetExplicit) * 0.05;
         if (score > bestScore) {
             bestScore = score;
-            best = item;
+            best = entry;
         }
     }
 
-    if (!best || bestScore < 0.55) return null;
-    return best;
+    if (!best || best.score < 0.55) return null;
+    return best.item;
 }
 
 /**
@@ -119,6 +136,7 @@ const HEADER_MAPPINGS = {
     spotifyId: ['spotify - id', 'spotify id', 'spotify_id', 'spotifyid'],
     playlistName: ['playlist name', 'playlist', 'playlist title'],
     duration: ['duration', 'length', 'time'],
+    explicit: ['explicit', 'is explicit', 'explicit content', 'explicit lyrics', 'parental advisory', 'advisory'],
 };
 
 function normalizeHeader(header) {
@@ -272,6 +290,7 @@ export async function parseDynamicCSV(csvText, api, onProgress, options = {}) {
         const artistName = mappedHeaders.artist !== undefined ? values[mappedHeaders.artist] : '';
         const albumName = mappedHeaders.album !== undefined ? values[mappedHeaders.album] : '';
         const isrc = mappedHeaders.isrc !== undefined ? values[mappedHeaders.isrc] : '';
+        const explicit = mappedHeaders.explicit !== undefined ? parseExplicit(values[mappedHeaders.explicit]) : null;
         const playlistName = mappedHeaders.playlistName !== undefined ? values[mappedHeaders.playlistName] : '';
         const typeValue = mappedHeaders.type !== undefined ? values[mappedHeaders.type]?.toLowerCase().trim() : '';
         const isFavorite = typeValue.includes('favorite');
@@ -312,7 +331,15 @@ export async function parseDynamicCSV(csvText, api, onProgress, options = {}) {
                         const isrcHit = isrc ? searchResult.items.find((t) => isIsrcMatch(t.isrc, isrc)) : null;
                         foundTrack =
                             isrcHit ||
-                            findBestMatch(searchResult.items, artistName, albumName, options, trackName, isrc);
+                            findBestMatch(
+                                searchResult.items,
+                                artistName,
+                                albumName,
+                                options,
+                                trackName,
+                                isrc,
+                                explicit
+                            );
                     }
                 }
 

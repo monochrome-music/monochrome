@@ -76,7 +76,7 @@ export const apiSettings = {
             if (!data) {
                 if (urls.length) console.error('Failed to load instances from all uptime APIs:', fetchError);
                 this.defaultInstances = {
-                    api: [{ url: 'https://tracks.monochrome.st', version: '2.10' }],
+                    api: [{ url: 'https://apiv2.monochrome.st', version: '2.10' }],
                     streaming: [],
                 };
                 this.instancesLoaded = true;
@@ -102,7 +102,7 @@ export const apiSettings = {
             }
 
             if (groupedInstances.api.length === 0) {
-                groupedInstances.api = [{ url: 'https://tracks.monochrome.st', version: '2.10' }];
+                groupedInstances.api = [{ url: 'https://apiv2.monochrome.st', version: '2.10' }];
             }
 
             this.defaultInstances = groupedInstances;
@@ -286,5 +286,25 @@ export const devModeSettings = {
 
     setUrl(url) {
         localStorage.setItem(this.URL_KEY, url);
+    },
+};
+
+export const sourceLockSettings = {
+    KEY: 'source-lock',
+    VALUES: ['newapi', 'fallback', 'fallback2', 'index'],
+
+    get() {
+        try {
+            const v = localStorage.getItem(this.KEY) || '';
+            return this.VALUES.includes(v) ? v : '';
+        } catch {
+            return '';
+        }
+    },
+
+    set(value) {
+        const next = this.VALUES.includes(value) ? value : '';
+        if (next) localStorage.setItem(this.KEY, next);
+        else localStorage.removeItem(this.KEY);
     },
 };

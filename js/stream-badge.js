@@ -4,7 +4,7 @@
 
 import { escapeHtml } from './utils.js';
 
-const sourceName = (info) => info?.source || info?.provider || 'unknown';
+const sourceName = (info) => info?.source || info?.sourceName || 'Auto';
 
 const probeCache = new Map();
 
@@ -35,8 +35,9 @@ export async function probeStream(url, cacheKey = url) {
             if (!res.ok) return null;
             const bytes = new Uint8Array(await res.arrayBuffer()).slice(0, 42);
             const bitrate = Number(res.headers.get('X-Bitrate')) || null;
+            const source = res.headers.get('X-Source') || undefined;
             const parsed = parseHead(bytes);
-            return parsed ? { ...parsed, bitrateKbps: parsed.lossless ? null : bitrate } : null;
+            return parsed ? { ...parsed, source, bitrateKbps: parsed.lossless ? null : bitrate } : null;
         } catch {
             return null;
         }
@@ -53,7 +54,7 @@ const khz = (hz) => {
 };
 
 function servedLabel(info) {
-    if (!info) return '';
+    if (!info || (!info.codec && info.lossless == null)) return '';
     const codec = String(info.codec || '').toLowerCase();
     if (codec === 'flac' || (info.lossless && !codec)) {
         return info.bitDepth && info.sampleRateHz ? `FLAC ${info.bitDepth}/${khz(info.sampleRateHz)}` : 'FLAC';
@@ -75,7 +76,6 @@ function servedDetails(info) {
     }
     if (info?.channels)
         rows.push(['Channels', info.channels === 2 ? 'Stereo' : info.channels === 1 ? 'Mono' : String(info.channels)]);
-    if (info?.excluded?.length) rows.push(['Note', `Switched Here After ${info.excluded.join(', ')} Failed`]);
     return rows;
 }
 

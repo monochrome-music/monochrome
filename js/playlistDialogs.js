@@ -1,8 +1,9 @@
 import { db } from './db.js';
+import { authManager } from './accounts/auth.js';
 import { syncManager } from './accounts/pocketbase.js';
 import { showNotification } from './notifications.js';
 import { SVG_CHECK, SVG_PLUS } from './icons.ts';
-import { escapeHtml, formatCount, getShareUrl } from './utils.js';
+import { copyText, escapeHtml, formatCount, getShareUrl } from './utils.js';
 
 const IMPORT_TYPES = ['csv', 'jspf', 'xspf', 'xml', 'm3u'];
 
@@ -41,7 +42,16 @@ export function openPlaylistEditor({ playlist = null, pendingTracks = null, allo
     byId('playlist-modal-save').textContent = playlist ? 'Save' : 'Create Playlist';
     byId('playlist-name-input').value = playlist?.name || '';
     byId('playlist-description-input').value = playlist?.description || '';
-    byId('playlist-public-toggle').checked = Boolean(playlist?.isPublic);
+    const publicToggle = byId('playlist-public-toggle');
+    const publicDesc = byId('playlist-public-desc');
+    const signedIn = Boolean(authManager.user);
+    publicToggle.disabled = !signedIn;
+    if (publicDesc) {
+        publicDesc.textContent = signedIn
+            ? 'Anyone With the Link Can View It.'
+            : 'Sign In to Share Playlists. Public Links Only Work for Synced Playlists.';
+    }
+    publicToggle.checked = signedIn && Boolean(playlist?.isPublic);
 
     byId('playlist-cover-file-input').value = '';
     const coverInput = byId('playlist-cover-input');
@@ -51,10 +61,14 @@ export function openPlaylistEditor({ playlist = null, pendingTracks = null, allo
     byId('playlist-cover-upload-status').style.display = 'none';
 
     const shareBtn = byId('playlist-share-btn');
-    shareBtn.style.display = playlist?.isPublic ? '' : 'none';
+    shareBtn.style.display = signedIn && playlist?.isPublic ? '' : 'none';
     shareBtn.onclick = async () => {
-        await navigator.clipboard.writeText(getShareUrl(`/userplaylist/${playlist.id}`));
-        showNotification('Link Copied to Clipboard');
+        if (!authManager.user) {
+            showNotification('Sign In to Share Playlists. Public Links Only Work for Synced Playlists.');
+            return;
+        }
+        const url = getShareUrl(`/userplaylist/${playlist.id}`);
+        showNotification((await copyText(url)) ? 'Link Copied to Clipboard' : url);
     };
 
     byId('import-section').style.display = allowImport ? '' : 'none';

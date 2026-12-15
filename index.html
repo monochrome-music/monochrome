@@ -96,7 +96,7 @@
         <meta name="google-site-verification" content="ChAPlKFJ5Dk2YbWhiUfnH5sHgCC8SnNdCBtjVcahArY" />
 
         <!-- Preconnect to critical third-party origins -->
-        <link rel="preconnect" href="https://search-api.monochrome.st" crossorigin />
+        <link rel="preconnect" href="https://apiv2.monochrome.st" crossorigin />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
@@ -639,7 +639,7 @@
                     <div class="setting-item">
                         <div class="info">
                             <span class="label">Public</span>
-                            <span class="description">Anyone With the Link Can View It.</span>
+                            <span class="description" id="playlist-public-desc">Anyone With the Link Can View It.</span>
                         </div>
                         <label class="toggle-switch">
                             <input type="checkbox" id="playlist-public-toggle" />
@@ -6063,6 +6063,25 @@
                                             >Clear Cloud Data</span
                                         >
                                     </button>
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Debug</h3>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Lock Source</span>
+                                        <span class="description"
+                                            >Only Try One Audio Source and Fail If It Lacks the Track</span
+                                        >
+                                    </div>
+                                    <select id="source-lock-setting" aria-label="Lock Source">
+                                        <option value="">Auto</option>
+                                        <option value="newapi">newapi</option>
+                                        <option value="fallback">fallback</option>
+                                        <option value="fallback2">fallback2</option>
+                                        <option value="index">index</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>

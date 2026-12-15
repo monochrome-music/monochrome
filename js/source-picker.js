@@ -1,17 +1,7 @@
-// The backend picks the source for every stream (GET /play/{id}) and learns from
-// how playback went (POST /play/{id}/report). The client only shows which
-// source it got; there is no client-side choice.
+import { clearPlaybackSession, ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
+import { sourceLockSettings } from './storage.js';
 
-import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
-
-export const API_ROOT = 'https://search-api.monochrome.st';
-
-const CODEC = {
-    flac: { codec: 'flac', mimeType: 'audio/flac' },
-    mp3: { codec: 'mp3', mimeType: 'audio/mpeg' },
-    m4a: { codec: 'AAC', mimeType: 'audio/mp4' },
-    ogg: { codec: 'ogg', mimeType: 'audio/ogg' },
-};
+export const API_ROOT = 'https://apiv2.monochrome.st';
 
 const qualityParam = (quality) => {
     const q = String(quality || '').toUpperCase();
@@ -28,7 +18,7 @@ export function catalogId(id, track) {
     if (linked && /^\d{17,20}$/.test(String(linked))) return String(linked);
     const stripped = raw.replace(/^(?:tracks|mono):(?:track:)?/, '');
     if (/^\d{17,20}$/.test(stripped)) return stripped;
-    if (/^(?:newapi|fallback2?|default|pooh|senl):[\w-]+$/.test(raw)) return raw;
+    if (/^(?:newapi|fallback2?|default|pooh|senl|x):[\w-]+$/.test(raw)) return raw;
     return null;
 }
 
@@ -38,64 +28,119 @@ export async function resolveCatalogId(id, track, tracksStreamerAPI, quality) {
     if (direct || !track) return direct;
     const found = await tracksStreamerAPI.resolveTrackStream(id, quality, { track }).catch(() => null);
     const match = String(found?.sourceUrl || found?.url || '').match(
-        /\/track\/(\d{17,20}|(?:newapi|fallback2?):[\w-]+)/
+        /\/(?:track|stream)\/(\d{17,20}|(?:newapi|fallback2?|x):[\w-]+)/
     );
     return match ? match[1] : null;
 }
 
-/**
- * Asks the backend for the best stream for this track right now.
- * `exclude` lists sources that already failed for it. Resolves to null when no
- * source has the track; throws when the picker itself can't be reached.
- */
-export async function pickStream(id, quality, { track = null, exclude = [] } = {}) {
-    await ensurePlaybackSession();
-    const params = new URLSearchParams({ q: qualityParam(quality) });
-    if (exclude.length) params.set('exclude', [...new Set(exclude)].join(','));
-    const requestedAt = performance.now();
-    const res = await fetch(withPlaybackSession(`${API_ROOT}/play/${encodeURIComponent(id)}?${params}`));
-    if (res.status === 404) return null;
-    if (!res.ok) {
-        const err = new Error(`source picker returned ${res.status}`);
-        err.status = res.status;
-        throw err;
-    }
-    const pick = await res.json();
-    const sourceUrl = `${API_ROOT}${pick.url}`;
-    const format = CODEC[pick.format] || {};
-    const lossless = pick.lossless ?? qualityParam(quality) === 'lossless';
+/** Builds a backend /listen URL and stream metadata for one playback or download attempt. */
+export function listenStream(id, quality, { track = null, attempt = 0, failed = null } = {}) {
+    const q = qualityParam(quality);
+    const params = new URLSearchParams({ q });
+    if (attempt) params.set('n', String(attempt));
+    if (failed) params.set('failed', failed);
+    const only = sourceLockSettings.get();
+    if (only) params.set('only', only);
+    const sourceUrl = `${API_ROOT}/listen/${encodeURIComponent(id)}?${params}`;
+    const lossless = q === 'lossless';
     return {
         url: withPlaybackSession(sourceUrl),
         sourceUrl,
-        provider: pick.source,
-        source: pick.source,
-        pickId: id,
-        excluded: [...exclude],
-        requestedAt,
+        listenId: id,
+        attempt,
         qualityRequested: quality,
         playbackType: 'direct',
-        codec: format.codec || (lossless ? 'flac' : undefined),
-        mimeType: format.mimeType || (lossless ? 'audio/flac' : undefined),
         quality: lossless ? 'LOSSLESS' : 'HIGH',
-        lossless,
-        bitrateKbps: lossless ? null : pick.bitrate || null,
         rgInfo: track?.rgInfo || null,
         waveform: null,
     };
 }
 
-/** Tells the picker how a stream it chose actually played. Fire and forget. */
-export function reportPlayback(streamInfo, ok, extra = {}) {
-    if (!streamInfo?.pickId || !streamInfo.source) return;
-    if (ok && streamInfo.reported) return;
-    if (ok) streamInfo.reported = true;
-    const body = JSON.stringify({
-        source: streamInfo.source,
-        ok,
-        q: qualityParam(streamInfo.qualityRequested),
-        ...extra,
+const MAX_RETRY_WAIT_MS = 30000;
+const RATE_LIMIT_WAITS = 3;
+
+function retryAfterMs(res) {
+    const raw = res.headers.get('Retry-After');
+    const sec = Number(raw);
+    const ms = Number.isFinite(sec) ? sec * 1000 : Date.parse(raw) - Date.now();
+    return Math.min(MAX_RETRY_WAIT_MS, Math.max(1000, Number.isFinite(ms) ? ms : 3000));
+}
+
+function sleep(ms, signal) {
+    if (!ms || ms <= 0) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+        const done = () => {
+            signal?.removeEventListener('abort', onAbort);
+            resolve();
+        };
+        const onAbort = () => {
+            clearTimeout(id);
+            reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
+        };
+        const id = setTimeout(done, ms);
+        signal?.addEventListener('abort', onAbort, { once: true });
     });
-    const url = withPlaybackSession(`${API_ROOT}/play/${encodeURIComponent(streamInfo.pickId)}/report`);
-    // text/plain keeps this a simple request (no CORS preflight).
-    fetch(url, { method: 'POST', body, headers: { 'Content-Type': 'text/plain' }, keepalive: true }).catch(() => {});
+}
+
+/** Fetches a /listen stream across attempts, handling rate-limit waits, 401 session renewal, and backoff. */
+export async function fetchListen(id, quality, { track = null, signal, from = 0, timeoutMs = 0, failed = null } = {}) {
+    await ensurePlaybackSession();
+    let last = null;
+    let waits = 0;
+    let renewed = false;
+    for (let attempt = from; attempt < from + 4; attempt++) {
+        if (attempt > from && last) await sleep(Math.min(4000, 750 * (attempt - from)), signal);
+        const info = listenStream(id, quality, { track, attempt, failed });
+        const timer = timeoutMs ? new AbortController() : null;
+        const timeoutId = timer
+            ? setTimeout(() => timer.abort(new DOMException('Timed out', 'TimeoutError')), timeoutMs)
+            : 0;
+        const attemptSignal = timer ? (signal ? AbortSignal.any([signal, timer.signal]) : timer.signal) : signal;
+        try {
+            const res = await fetch(info.url, { cache: 'no-store', signal: attemptSignal });
+            clearTimeout(timeoutId);
+            if (res.ok) return { response: res, info: { ...info, source: res.headers.get('X-Source') || null } };
+            if (res.status === 404) break;
+            if (res.status === 429 && waits < RATE_LIMIT_WAITS) {
+                waits += 1;
+                last = null;
+                await sleep(retryAfterMs(res), signal);
+                attempt -= 1;
+                continue;
+            }
+            if (res.status === 401 && !renewed) {
+                renewed = true;
+                if (withPlaybackSession(info.url) === info.url) clearPlaybackSession();
+                await ensurePlaybackSession();
+                last = null;
+                attempt -= 1;
+                continue;
+            }
+            last = new Error(`Fetch failed: ${res.status}`);
+        } catch (err) {
+            clearTimeout(timeoutId);
+            if (signal?.aborted) throw err;
+            if (err?.name === 'AbortError' && !timer?.signal.aborted) throw err;
+            last = err;
+        }
+    }
+    throw last || Object.assign(new Error('This track is unavailable'), { code: 'NO_SOURCE' });
+}
+
+/** Opens an alternate stream lane when the primary download is slow. */
+export async function fetchAlternate(info, { signal, timeoutMs = 15000 } = {}) {
+    const url = new URL(withPlaybackSession(info.sourceUrl));
+    url.searchParams.set('alt', '1');
+    if (info.attempt) url.searchParams.set('n', String(info.attempt));
+    const timer = new AbortController();
+    const timeoutId = setTimeout(() => timer.abort(new DOMException('Timed out', 'TimeoutError')), timeoutMs);
+    try {
+        const res = await fetch(url, {
+            cache: 'no-store',
+            signal: signal ? AbortSignal.any([signal, timer.signal]) : timer.signal,
+        });
+        return res.ok ? res : null;
+    } finally {
+        clearTimeout(timeoutId);
+    }
 }

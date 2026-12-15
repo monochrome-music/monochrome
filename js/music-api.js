@@ -3,7 +3,8 @@
 import { LosslessAPI } from './api.js';
 import { PodcastsAPI } from './podcasts-api.js';
 import { musicProviderSettings, contentBlockingSettings } from './storage.js';
-import { pickStream, resolveCatalogId } from './source-picker.js';
+import { listenStream, resolveCatalogId } from './source-picker.js';
+import { ensurePlaybackSession } from './playback-session.js';
 import { TRACKS_API_BASE_URL, tracksStreamerAPI, extractTracksSuggestions, isSourceId } from './tracks-api.js';
 import { DeezerRecommendations } from './deezer-recs.js';
 
@@ -56,7 +57,8 @@ export class MusicAPI {
     constructor(settings, deps = {}) {
         this.catalogAPI = deps.catalogAPI || new LosslessAPI(settings, deps);
         this.tracksStreamerAPI = deps.tracksStreamerAPI || tracksStreamerAPI;
-        this.sourcePicker = deps.sourcePicker || { pickStream, resolveCatalogId };
+        this.sourcePicker = deps.sourcePicker || { listenStream, resolveCatalogId };
+        this.playbackSession = deps.playbackSession || { ensurePlaybackSession };
         this.deezerRecs = new DeezerRecommendations(this);
         this.podcastsAPI = new PodcastsAPI();
         this._settings = settings;
@@ -113,31 +115,10 @@ export class MusicAPI {
             }
         } catch (error) {
             if (error.name === 'AbortError') throw error;
-            if (import.meta.env.DEV) console.warn('[search] Tracks Streamer unavailable, trying fallbacks', error);
+            if (import.meta.env.DEV) console.warn('[search] catalog unavailable', error);
         }
-
-        const api = this.getAPI();
-        if (typeof api.search === 'function') return api.search(query, options);
-        return this.searchWithCurrentProvider(query, options);
-    }
-
-    async searchWithCurrentProvider(query, options = {}) {
-        const api = this.getAPI();
-        const [tracksResult, videosResult, artistsResult, albumsResult, playlistsResult] = await Promise.all([
-            api.searchTracks(query, options),
-            api.searchVideos ? api.searchVideos(query, options) : Promise.resolve({ items: [] }),
-            api.searchArtists(query, options),
-            api.searchAlbums(query, options),
-            api.searchPlaylists ? api.searchPlaylists(query, options) : Promise.resolve({ items: [] }),
-        ]);
-
-        return {
-            tracks: tracksResult,
-            videos: videosResult,
-            artists: artistsResult,
-            albums: albumsResult,
-            playlists: playlistsResult,
-        };
+        const empty = () => ({ items: [], limit: 0, offset: 0, totalNumberOfItems: 0 });
+        return { tracks: empty(), videos: empty(), artists: empty(), albums: empty(), playlists: empty() };
     }
 
     async searchTracks(query, options = {}) {
@@ -152,10 +133,9 @@ export class MusicAPI {
             }
         } catch (error) {
             if (error.name === 'AbortError') throw error;
-            if (import.meta.env.DEV)
-                console.warn('[searchTracks] Tracks Streamer unavailable, trying fallbacks', error);
+            if (import.meta.env.DEV) console.warn('[searchTracks] Tracks Streamer unavailable', error);
         }
-        return this.searchSection('tracks', 'songs', query, options, () => this.getAPI().searchTracks(query, options));
+        return { items: [], limit: 0, offset: 0, totalNumberOfItems: 0 };
     }
 
     async searchArtists(query, options = {}) {
@@ -169,12 +149,9 @@ export class MusicAPI {
             }
         } catch (error) {
             if (error.name === 'AbortError') throw error;
-            if (import.meta.env.DEV)
-                console.warn('[searchArtists] Tracks Streamer unavailable, trying fallbacks', error);
+            if (import.meta.env.DEV) console.warn('[searchArtists] Tracks Streamer unavailable', error);
         }
-        return this.searchSection('artists', 'artists', query, options, () =>
-            this.getAPI().searchArtists(query, options)
-        );
+        return { items: [], limit: 0, offset: 0, totalNumberOfItems: 0 };
     }
 
     async searchAlbums(query, options = {}) {
@@ -189,28 +166,25 @@ export class MusicAPI {
             }
         } catch (error) {
             if (error.name === 'AbortError') throw error;
-            if (import.meta.env.DEV)
-                console.warn('[searchAlbums] Tracks Streamer unavailable, trying fallbacks', error);
+            if (import.meta.env.DEV) console.warn('[searchAlbums] Tracks Streamer unavailable', error);
         }
-        return this.searchSection('albums', 'albums', query, options, () => this.getAPI().searchAlbums(query, options));
+        return { items: [], limit: 0, offset: 0, totalNumberOfItems: 0 };
     }
 
-    async searchPlaylists(query, options = {}) {
-        return this.searchSection('playlists', 'playlists', query, options, () =>
-            this.catalogAPI.searchPlaylists(query, options)
-        );
+    async searchPlaylists(_query, _options = {}) {
+        return { items: [], limit: 0, offset: 0, totalNumberOfItems: 0 };
     }
 
-    async searchVideos(query, options = {}) {
-        return this.searchSection('videos', 'music-videos', query, options, () =>
-            this.catalogAPI.searchVideos(query, options)
-        );
+    async searchVideos(_query, _options = {}) {
+        return { items: [], limit: 0, offset: 0, totalNumberOfItems: 0 };
     }
 
     async searchSuggestions(query, options = {}) {
         try {
-            const results = await this.searchTracks(query, { ...options, limit: options.limit || 8 });
-            const items = contentBlockingSettings.filterTracks(results?.items || []);
+            const results = await this.tracksStreamerAPI.search(query, { signal: options.signal, hint: true });
+            const items = contentBlockingSettings.filterTracks(
+                (results?.tracks?.items || []).slice(0, options.limit || 8)
+            );
             const suggestions = extractTracksSuggestions(items, query);
             if (suggestions && suggestions.length > 0) return suggestions;
         } catch (error) {
@@ -218,10 +192,6 @@ export class MusicAPI {
             if (import.meta.env.DEV) console.warn('[searchSuggestions] Tracks Streamer unavailable', error);
         }
         return [];
-    }
-
-    async searchSection(_section, _type, _query, _options, currentSearch) {
-        return currentSearch();
     }
 
     async searchPodcasts(query, options = {}) {
@@ -288,6 +258,11 @@ export class MusicAPI {
         if (tracksTrack) return tracksTrack;
         if (/^\d{17,20}$/.test(String(id))) {
             // Direct link to a track that has not been seen in search yet.
+            const fromCatalog = await this.tracksStreamerAPI.getTrack(id).catch(() => null);
+            if (fromCatalog) {
+                this.cacheTracks([fromCatalog]);
+                return fromCatalog;
+            }
             const fromStream = await this.tracksStreamerAPI.getTrackInfoFromStream(id).catch(() => null);
             if (fromStream) {
                 this.cacheTracks([fromStream]);
@@ -423,24 +398,11 @@ export class MusicAPI {
             throw error;
         }
 
-        // The backend picks the source; `options.exclude` lists sources that already failed here.
+        // The backend picks the source per /listen attempt.
         const cid = await this.sourcePicker.resolveCatalogId(id, track, this.tracksStreamerAPI, quality);
         if (!cid) throw new Error(`Could not resolve stream URL for track ID: ${id}`);
-        const exclude = options?.exclude || [];
-        try {
-            const picked = await this.sourcePicker.pickStream(cid, quality, { track, exclude });
-            if (picked) return picked;
-        } catch (error) {
-            // Picker unreachable: play from the default source directly rather than not at all.
-            console.warn('[source-picker] unavailable, using default source:', error);
-            if (!exclude.length && /^\d{17,20}$/.test(cid)) {
-                const direct = this.tracksStreamerAPI.getStreamUrl(cid, quality, { track });
-                if (direct?.url) return { ...direct, provider: 'default', source: 'default' };
-            }
-        }
-        const error = new Error(`No source has track ID: ${id}`);
-        error.code = 'NO_SOURCE';
-        throw error;
+        await this.playbackSession.ensurePlaybackSession();
+        return this.sourcePicker.listenStream(cid, quality, { track, attempt: options?.attempt || 0 });
     }
 
     usesSingleUsePlaybackUrls() {
@@ -482,6 +444,47 @@ export class MusicAPI {
 
     extractStreamUrlFromManifest(manifest) {
         return this.catalogAPI.extractStreamUrlFromManifest(manifest);
+    }
+
+    async catalogEntityId(track, kind, id) {
+        if (id == null || !/^\d{1,12}$/.test(String(id)) || !track?.title) return id;
+        const match = await this.tracksStreamerAPI.findTrackMatch(track).catch(() => null);
+        if (!match) return kind === 'album' ? ((await this.findAlbumByTitle(track)) ?? id) : id;
+        if (kind === 'album') return match.album?.id || id;
+        const artists = [match.artist, ...(match.artists || [])].filter((a) => a?.id);
+        const wanted = [track.artist, ...(track.artists || [])].find((a) => String(a?.id) === String(id))?.name;
+        const hit = wanted && artists.find((a) => a.name?.toLowerCase() === wanted.toLowerCase());
+        return (hit || artists[0])?.id || id;
+    }
+
+    async findAlbumByTitle(track) {
+        const title = track.album?.title;
+        if (!title) return null;
+        const artist = (track.artist?.name || track.artists?.[0]?.name || '').toLowerCase();
+        const norm = (v) =>
+            String(v || '')
+                .toLowerCase()
+                .replace(/\s+/g, ' ')
+                .trim();
+        const loose = (v) =>
+            String(v || '')
+                .replace(/[º°ª]/g, '')
+                .normalize('NFKD')
+                .toLowerCase()
+                .replace(/\s*[([].*?[)\]]/g, '')
+                .replace(/\p{M}|[^\p{L}\p{N}]+/gu, '');
+        const res = await this.searchAlbums(`${artist} ${title}`.trim()).catch(() => null);
+        const items = res?.items || [];
+        const artistOf = (a) => a.artist?.name || a.artists?.[0]?.name;
+        const hit =
+            items.find((a) => norm(a.title) === norm(title) && (!artist || norm(artistOf(a)) === norm(artist))) ||
+            items.find((a) => loose(a.title) === loose(title) && (!artist || loose(artistOf(a)) === loose(artist)));
+        return hit?.id ?? null;
+    }
+
+    async resolveLegacyAlbum(id, hint) {
+        if (!/^\d{1,12}$/.test(String(id)) || !hint?.title) return null;
+        return this.findAlbumByTitle({ album: { title: hint.title }, artist: hint.artist, artists: hint.artists });
     }
 
     // Helper methods

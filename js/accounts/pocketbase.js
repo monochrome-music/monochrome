@@ -2,6 +2,7 @@
 import { showNotification } from '../notifications.js';
 import PocketBase from 'pocketbase';
 import { db } from '../db.js';
+import { toSeconds } from '../duration.js';
 import { authManager } from './auth.js';
 import { authApi, dataApi } from './authApi.js';
 import { minifyLibraryItem } from './syncUtils.js';
@@ -350,6 +351,7 @@ const syncManager = {
                 ...(track.metadata || {}),
                 id: track.item_id,
                 type: track.item_type,
+                duration: toSeconds(track.metadata?.duration) || null,
             }));
             const finalCover = record.cover_url || '';
             let images = [];
@@ -538,7 +540,15 @@ const syncManager = {
                     };
 
                     localData.tracks.forEach((item) => mergeItem(library.tracks, item, 'track'));
-                    localData.albums.forEach((item) => mergeItem(library.albums, item, 'album'));
+                    const replacedAlbums = new Set(
+                        Object.values(library.albums)
+                            .map((a) => a?.legacyId)
+                            .filter(Boolean)
+                            .map(String)
+                    );
+                    localData.albums
+                        .filter((item) => !replacedAlbums.has(String(item.id)))
+                        .forEach((item) => mergeItem(library.albums, item, 'album'));
                     localData.artists.forEach((item) => mergeItem(library.artists, item, 'artist'));
                     localData.playlists.forEach((item) => mergeItem(library.playlists, item, 'playlist'));
                     localData.mixes.forEach((item) => mergeItem(library.mixes, item, 'mix'));

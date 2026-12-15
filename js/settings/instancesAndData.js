@@ -7,6 +7,7 @@ import {
     pwaUpdateSettings,
     contentBlockingSettings,
     analyticsSettings,
+    sourceLockSettings,
 } from '../storage.js';
 import { db } from '../db.js';
 import { authManager } from '../accounts/auth.js';
@@ -698,4 +699,12 @@ function initializeBlockedContentManager() {
 
     // Initial render
     renderBlockedLists();
+
+    const sourceLockSelect = document.getElementById('source-lock-setting');
+    if (sourceLockSelect) {
+        sourceLockSelect.value = sourceLockSettings.get();
+        sourceLockSelect.addEventListener('change', (e) => {
+            sourceLockSettings.set(e.target.value);
+        });
+    }
 }

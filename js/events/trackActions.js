@@ -1,4 +1,5 @@
 import {
+    copyText,
     createPlaceholder,
     escapeHtml,
     formatCount,
@@ -354,11 +355,11 @@ export async function handleTrackAction(
         if (trackerSheetId) {
             navigate(`/unreleased/${trackerSheetId}`);
         } else if (artistId) {
-            navigate(`/artist/${artistId}`);
+            navigate(`/artist/${(await api.catalogEntityId?.(item, 'artist', artistId)) ?? artistId}`);
         }
     } else if (action === 'go-to-album') {
         if (item.album?.id) {
-            navigate(`/album/${item.album.id}`);
+            navigate(`/album/${(await api.catalogEntityId?.(item, 'album', item.album.id)) ?? item.album.id}`);
         }
     } else if (action === 'copy-link' || action === 'share') {
         // Use stored href from card if available, otherwise construct URL
@@ -367,12 +368,9 @@ export async function handleTrackAction(
         const typeForUrl = type === 'user-playlist' ? 'userplaylist' : type;
         const url = getShareUrl(storedHref ? storedHref : `/${typeForUrl}/${item.id || item.uuid}`);
 
-        await navigator.clipboard
-            .writeText(url)
-            .then(() => {
-                showNotification('Link Copied to Clipboard');
-            })
-            .catch(console.error);
+        if (await copyText(url)) {
+            showNotification('Link Copied to Clipboard');
+        }
     } else if (action === 'open-in-new-tab') {
         // Use stored href from card if available, otherwise construct URL
         const contextMenu = document.getElementById('context-menu');

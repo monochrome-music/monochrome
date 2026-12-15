@@ -1,4 +1,5 @@
 // js/accounts/syncUtils.js
+import { toSeconds } from '../duration.js';
 
 /**
  * Minifies a music entity (track, video, album, artist, playlist, mix) for local DB or cloud sync storage.
@@ -51,7 +52,7 @@ export function minifyLibraryItem(type, item, options = {}) {
         const baseTrack = {
             ...base,
             title: item.title || null,
-            duration: item.duration || null,
+            duration: toSeconds(item.duration) || null,
             explicit: item.explicit || false,
             artist: item.artist || (item.artists && item.artists.length > 0 ? item.artists[0] : null) || null,
             artists: item.artists?.map((a) => ({ id: a.id, name: a.name || null })) || [],
@@ -88,7 +89,7 @@ export function minifyLibraryItem(type, item, options = {}) {
             ...base,
             type: 'video',
             title: item.title || null,
-            duration: item.duration || null,
+            duration: toSeconds(item.duration) || null,
             image: item.image || item.cover || null,
             artist: item.artist || (item.artists && item.artists.length > 0 ? item.artists[0] : null) || null,
             artists: item.artists?.map((a) => ({ id: a.id, name: a.name || null })) || [],

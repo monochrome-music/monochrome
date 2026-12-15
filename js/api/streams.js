@@ -298,12 +298,10 @@ export const catalogStreams = {
 
     async getStreamUrl(id, quality = 'LOSSLESS', options = {}) {
         const cacheKey = `stream_info_${id}_${quality}`;
-        // The backend picks the source; `options.exclude` lists sources that already failed here.
-        const exclude = options?.exclude || [];
 
         if (!devModeSettings.isEnabled()) await this.playbackSession.ensurePlaybackSession();
 
-        if (!exclude.length && this.streamCache.has(cacheKey)) {
+        if (!options?.attempt && this.streamCache.has(cacheKey)) {
             const cached = this.streamCache.get(cacheKey);
             return cached?.url ? { ...cached, url: this.playbackSession.withPlaybackSession(cached.url) } : cached;
         }
@@ -338,22 +336,7 @@ export const catalogStreams = {
         const cid = await this.sourcePicker.resolveCatalogId(id, track, this.tracksAPI, quality);
         if (!cid) throw new Error(`Could not resolve stream URL for track ID: ${id}`);
 
-        try {
-            const picked = await this.sourcePicker.pickStream(cid, quality, { track, exclude });
-            if (picked) {
-                if (!exclude.length) this.streamCache.set(cacheKey, picked);
-                return picked;
-            }
-        } catch (err) {
-            console.warn('[source-picker] unavailable, using default source:', err);
-            if (!exclude.length && /^\d{17,20}$/.test(cid)) {
-                const direct = this.tracksAPI.getStreamUrl(cid, quality, { track });
-                if (direct?.url) return { ...direct, provider: 'default', source: 'default' };
-            }
-        }
-        const error = new Error(`No source has track ID: ${id}`);
-        error.code = 'NO_SOURCE';
-        throw error;
+        return this.sourcePicker.listenStream(cid, quality, { track, attempt: options?.attempt || 0 });
     },
 
     async getVideoStreamUrl(id) {
