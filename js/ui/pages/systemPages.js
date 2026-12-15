@@ -1,4 +1,4 @@
-import { showNotification } from '../../notifications.js';
+import { showNotification as _showNotification } from '../../notifications.js';
 import { areListeningPartiesDisabled, partyManager } from '../../listening-party.js';
 import { navigate } from '../../navigation.js';
 import { authManager } from '../../accounts/auth.js';
@@ -16,28 +16,8 @@ import {
     isBlockedTrackerTrack as _isBlockedTrackerTrack,
 } from '../../content-filter.ts';
 
-/** Parties, unreleased, account recovery, More, donation, and server list pages. */
+/** Parties, unreleased, account recovery, More, and server list pages. */
 export const systemPages = {
-    setupCryptoCopy() {
-        const list = document.getElementById('donate-crypto-list');
-        if (!list || list.dataset.copyBound === 'true') return;
-        list.dataset.copyBound = 'true';
-
-        list.addEventListener('click', async (e) => {
-            const wallet = e.target.closest('.crypto-wallet');
-            if (!wallet) return;
-            const address = wallet.dataset.address;
-            if (!address) return;
-            try {
-                await navigator.clipboard.writeText(address);
-                showNotification(`Copied ${wallet.dataset.label || ''} Address`);
-            } catch (error) {
-                console.error('Failed to copy wallet address:', error);
-                showNotification('Could Not Copy the Address. Select It and Copy It Manually.', 'error');
-            }
-        });
-    },
-
     async renderPartiesPage() {
         await this.showPage('parties');
         const authRequired = document.getElementById('parties-auth-required');

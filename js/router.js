@@ -129,7 +129,7 @@ export function createRouter(ui) {
                 await ui.renderResetPasswordPage();
                 break;
             case 'donate':
-                ui.showPage('donate');
+                await ui.showPage('donate');
                 break;
             case 'download':
                 await ui.showPage('download');

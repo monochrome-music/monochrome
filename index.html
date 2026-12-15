@@ -1068,6 +1068,61 @@
             </div>
         </div>
 
+        <div id="donate-remind-modal" class="modal">
+            <div class="modal-overlay"></div>
+            <div
+                class="modal-content modal-sm dn-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="donate-remind-modal-title"
+            >
+                <div class="modal-header">
+                    <h3 class="modal-title" id="donate-remind-modal-title">Thank You for Donating</h3>
+                    <button type="button" class="modal-x" data-remind-close aria-label="Close">
+                        <use svg="!lucide/x.svg" size="20" />
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="dn-modal-sub">
+                        Want a Reminder to Donate Again Next Month? It Is One Message a Month, and You Can Unsubscribe
+                        at Any Time.
+                    </p>
+                    <form class="dn-form dn-remind-form" novalidate>
+                        <div class="dn-seg" role="radiogroup" aria-label="Reminder Payment Method">
+                            <button
+                                type="button"
+                                class="dn-seg-btn active"
+                                data-remind="crypto"
+                                role="radio"
+                                aria-checked="true"
+                            >
+                                Crypto
+                            </button>
+                            <button
+                                type="button"
+                                class="dn-seg-btn"
+                                data-remind="card"
+                                role="radio"
+                                aria-checked="false"
+                            >
+                                Gift Card
+                            </button>
+                        </div>
+                        <label class="dn-field">
+                            <span class="dn-label">Discord Username, User ID, or Email</span>
+                            <input class="dn-input dn-remind-contact" type="text" maxlength="254" autocomplete="off" />
+                        </label>
+                        <p class="dn-error" role="alert"></p>
+                        <p class="dn-ok" role="status" hidden></p>
+                        <div class="modal-actions">
+                            <button type="button" class="btn-secondary" data-remind-close>Not Now</button>
+                            <button type="submit" class="btn-primary dn-remind-submit">Set Reminder</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
         <div id="email-auth-modal" class="modal">
             <div class="modal-overlay"></div>
             <div class="modal-content modal-sm">
@@ -3978,7 +4033,8 @@
                                     <div class="info">
                                         <span class="label">Sync Across Devices</span>
                                         <span class="description"
-                                            >Mirror Playback Between Signed-In Devices and Switch Where Music Plays</span
+                                            >Mirror Playback Between Signed-In Devices and Switch Where Music
+                                            Plays</span
                                         >
                                     </div>
                                     <label class="toggle-switch">
@@ -6381,262 +6437,261 @@
                     </div>
                 </div>
 
-                <div id="page-donate" class="page page--narrow">
-                    <header class="page-header">
-                        <div>
-                            <h1 class="page-title">Donate</h1>
-                            <p class="page-description">
-                                Donations Cover Server and Domain Costs. Select an Address to Copy It.
+                <div id="page-donate" class="page">
+                    <div class="dn">
+                        <aside class="dn-side">
+                            <h1 class="dn-title">Support Monochrome</h1>
+                            <p class="dn-lede">
+                                Monochrome Is and Always Will Be Free with No Ads. Please Consider Donating to Help
+                                Cover Servers and Infrastructure.
                             </p>
+
+                            <section class="dn-goal" aria-label="Donation Goal">
+                                <p class="dn-goal-raised" id="donate-goal-raised">$0.00</p>
+                                <p class="dn-goal-target" id="donate-goal-target">Raised of $1,000.00 Goal</p>
+                                <div class="dn-goal-bar">
+                                    <div class="dn-goal-track">
+                                        <div class="dn-goal-fill" id="donate-goal-progress"></div>
+                                    </div>
+                                    <span class="dn-goal-pct" id="donate-goal-percent">0%</span>
+                                </div>
+                                <div class="dn-supporters" id="donate-supporters" hidden></div>
+                            </section>
+                        </aside>
+
+                        <div class="dn-main">
+                            <div class="dn-methods" role="tablist" aria-label="Payment Method">
+                                <button
+                                    type="button"
+                                    class="dn-method active"
+                                    role="tab"
+                                    data-method="crypto"
+                                    aria-selected="true"
+                                >
+                                    Crypto
+                                </button>
+                                <button
+                                    type="button"
+                                    class="dn-method"
+                                    role="tab"
+                                    data-method="card"
+                                    aria-selected="false"
+                                >
+                                    Gift Card
+                                </button>
+                            </div>
+
+                            <section class="dn-panel active" data-panel="crypto" role="tabpanel">
+                                <ol class="dn-steps" id="donate-steps"></ol>
+                                <form class="dn-form" id="donate-form" novalidate>
+                                    <div class="dn-field">
+                                        <span class="dn-label" id="donate-coin-label">Coin</span>
+                                        <select id="donate-coin" hidden></select>
+                                        <div class="dn-coin" id="donate-coin-picker">
+                                            <button
+                                                type="button"
+                                                class="dn-input dn-coin-btn"
+                                                aria-haspopup="listbox"
+                                                aria-expanded="false"
+                                                aria-labelledby="donate-coin-label"
+                                                disabled
+                                            >
+                                                <span class="dn-coin-current">Loading Coins…</span>
+                                                <use svg="!lucide/chevron-down.svg" size="16" class="dn-coin-chevron" />
+                                            </button>
+                                            <ul
+                                                class="dn-coin-list"
+                                                role="listbox"
+                                                aria-labelledby="donate-coin-label"
+                                                hidden
+                                            ></ul>
+                                        </div>
+                                        <p class="dn-min" id="donate-min"></p>
+                                    </div>
+                                    <label class="dn-field">
+                                        <span class="dn-label">Message <em>Optional</em></span>
+                                        <textarea
+                                            id="donate-message"
+                                            class="dn-input"
+                                            maxlength="500"
+                                            rows="2"
+                                        ></textarea>
+                                    </label>
+                                    <label class="dn-field">
+                                        <span class="dn-label">Discord Username or ID <em>Optional</em></span>
+                                        <input
+                                            id="donate-discord"
+                                            class="dn-input"
+                                            type="text"
+                                            maxlength="64"
+                                            autocomplete="off"
+                                        />
+                                        <span class="dn-hint"
+                                            >Adds You to the Supporters List and Grants the Donor Role.</span
+                                        >
+                                    </label>
+                                    <p class="dn-error" role="alert"></p>
+                                    <button type="submit" class="btn-primary dn-submit" id="donate-submit">
+                                        Continue
+                                    </button>
+                                </form>
+                                <div class="dn-pay" id="donate-pay" hidden></div>
+                            </section>
+
+                            <section class="dn-panel" data-panel="card" role="tabpanel">
+                                <p class="dn-intro">
+                                    Pay with a Credit or Debit Card by Buying a Gift Card and Sending the Code. Razer
+                                    and Apple Cards Have the Lowest Fees. Other Mainstream Gift Cards Also Work.
+                                </p>
+                                <div class="dn-seg" role="tablist" aria-label="Gift Card Type">
+                                    <button type="button" class="dn-seg-btn active" data-gift="razer" role="tab">
+                                        Razer
+                                    </button>
+                                    <button type="button" class="dn-seg-btn" data-gift="apple" role="tab">Apple</button>
+                                </div>
+                                <ol class="dn-guide active" data-guide="razer">
+                                    <li>
+                                        Open
+                                        <a
+                                            href="https://www.razer.com/gift-cards"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            >razer.com/gift-cards</a
+                                        >, Find <strong>Razer Gift Card (eGift)</strong>, Pick an Amount, and Select
+                                        <strong>Add to Cart</strong>. Cards Come in \$10, \$20, \$50, \$100, \$200, and
+                                        \$500. Combine Smaller Ones for Other Amounts.
+                                        <img
+                                            class="dn-shot"
+                                            src="/images/donate/razer-1.webp"
+                                            alt="Razer Gift Card eGift Section with Amount Picker and Add to Cart Button"
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    </li>
+                                    <li>
+                                        Select <strong>Checkout</strong> and Pay with Your Card.
+                                        <img
+                                            class="dn-shot"
+                                            src="/images/donate/razer-2.webp"
+                                            alt="Razer Cart with Checkout Button Highlighted"
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    </li>
+                                    <li>Send the Code Below.</li>
+                                </ol>
+                                <ol class="dn-guide" data-guide="apple">
+                                    <li>
+                                        Open the
+                                        <a
+                                            href="https://www.amazon.com/Apple-Gift-Card-accessories-Delivery/dp/B08F3C99KN/"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            >Apple Gift Card on Amazon</a
+                                        >
+                                        and Pick an Amount.
+                                    </li>
+                                    <li>
+                                        Under <strong>Delivery</strong>, Choose <strong>Shareable Link</strong>. Leave
+                                        the Gift Message Empty and Use Any Name.
+                                        <img
+                                            class="dn-shot"
+                                            src="/images/donate/apple-1.webp"
+                                            alt="Amazon Delivery Options with Shareable Link Selected"
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    </li>
+                                    <li>
+                                        Check Out. The Link Shows Up in Your Amazon Order Details Within a Few Minutes.
+                                    </li>
+                                    <li>Send the Link Below.</li>
+                                </ol>
+                                <div class="dn-send">
+                                    <a
+                                        class="btn-primary dn-submit"
+                                        href="https://cryptpad.disroot.org/form/#/2/form/view/n9jhTU0PlDwn9cK9Gz64YOmoTtdSoOMqM85BECSPOp8"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <span>Submit Gift Card</span>
+                                        <use svg="!lucide/external-link.svg" size="16" />
+                                    </a>
+                                    <button
+                                        type="button"
+                                        class="dn-row"
+                                        data-copy="waves@disroot.org"
+                                        data-label="Email"
+                                    >
+                                        <span class="dn-row-label">Or Email</span>
+                                        <span class="dn-row-value">waves@disroot.org</span>
+                                        <span class="dn-row-copy">Copy</span>
+                                    </button>
+                                    <p class="dn-hint">
+                                        Include Your Discord Username to Be Credited and Receive the Donor Role.
+                                    </p>
+                                </div>
+                                <div class="dn-after" data-remind-prompt>
+                                    <p>Sent a Gift Card? We Can Remind You Next Month.</p>
+                                    <button type="button" class="btn-secondary" data-remind-open="card">
+                                        Remind Me
+                                    </button>
+                                </div>
+                            </section>
+
+                            <section class="dn-history" id="donate-history" hidden></section>
                         </div>
-                    </header>
-                    <div class="donate-crypto-list" id="donate-crypto-list">
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Monero (XMR)"
-                            data-address="84QSJs6sq1GSS6f3HFL1Yc6QK3f73867aQduTnaxGdcvXTkpnduaU16f98akdwRo6HdPYfoNwn1GJijc3iLfGXhd5MLcfsk"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Monero (XMR)</span>
-                                <span class="crypto-wallet-addr"
-                                    >84QSJs6sq1GSS6f3HFL1Yc6QK3f73867aQduTnaxGdcvXTkpnduaU16f98akdwRo6HdPYfoNwn1GJijc3iLfGXhd5MLcfsk</span
+
+                        <section class="dn-remind" aria-label="Monthly Reminder">
+                            <label class="dn-check">
+                                <input type="checkbox" class="mono-checkbox" id="donate-remind" />
+                                <span class="dn-check-text">
+                                    <span class="dn-check-title">Receive Monthly Reminders</span>
+                                    <span class="dn-check-sub">May We Remind You Once a Month to Donate?</span>
+                                </span>
+                            </label>
+                            <form class="dn-form dn-remind-form" id="donate-remind-form" hidden novalidate>
+                                <div class="dn-seg" role="radiogroup" aria-label="Reminder Payment Method">
+                                    <button
+                                        type="button"
+                                        class="dn-seg-btn active"
+                                        data-remind="crypto"
+                                        role="radio"
+                                        aria-checked="true"
+                                    >
+                                        Crypto
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="dn-seg-btn"
+                                        data-remind="card"
+                                        role="radio"
+                                        aria-checked="false"
+                                    >
+                                        Gift Card
+                                    </button>
+                                </div>
+                                <label class="dn-field">
+                                    <span class="dn-label">Discord Username, User ID, or Email</span>
+                                    <input
+                                        id="donate-remind-contact"
+                                        class="dn-input dn-remind-contact"
+                                        type="text"
+                                        maxlength="254"
+                                        autocomplete="off"
+                                    />
+                                </label>
+                                <p class="dn-error" role="alert"></p>
+                                <p class="dn-ok" id="donate-remind-ok" role="status" hidden></p>
+                                <button
+                                    type="submit"
+                                    class="btn-secondary dn-submit dn-remind-submit"
+                                    id="donate-remind-submit"
                                 >
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Bitcoin (Active)"
-                            data-address="bc1qzl0kznz3xxdpmz2m77qe3mx8ds06tcvm7pk2t4"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Bitcoin · Active</span>
-                                <span class="crypto-wallet-addr">bc1qzl0kznz3xxdpmz2m77qe3mx8ds06tcvm7pk2t4</span>
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Bitcoin (P2WPKH)"
-                            data-address="bc1qf7elcxp394a7ly5pgqg0wsetzkkqn2xrlzpeh2"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Bitcoin · P2WPKH</span>
-                                <span class="crypto-wallet-addr">bc1qf7elcxp394a7ly5pgqg0wsetzkkqn2xrlzpeh2</span>
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Bitcoin (P2PKH)"
-                            data-address="1NnLbNBH8RcTfbfEpZyf1iW1ezXv3XBAQR"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Bitcoin · P2PKH</span>
-                                <span class="crypto-wallet-addr">1NnLbNBH8RcTfbfEpZyf1iW1ezXv3XBAQR</span>
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Bitcoin (P2SH)"
-                            data-address="3J3YpbRZtX7exyt962s5zbC9PMGQhZ4B7j"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Bitcoin · P2SH</span>
-                                <span class="crypto-wallet-addr">3J3YpbRZtX7exyt962s5zbC9PMGQhZ4B7j</span>
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Bitcoin (P2TR)"
-                            data-address="bc1p87xf6f8tnsnlt0tjkj9suysyq72kxz4a8fprgynggxk6p9mcr3wq5rhd43"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Bitcoin · P2TR (Taproot)</span>
-                                <span class="crypto-wallet-addr"
-                                    >bc1p87xf6f8tnsnlt0tjkj9suysyq72kxz4a8fprgynggxk6p9mcr3wq5rhd43</span
-                                >
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Bitcoin (P2WSH)"
-                            data-address="bc1q6luyymmww83d260925g6cvy8qjy4y4djg40cgqjcqszs9upes3xsy9nt6m"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Bitcoin · P2WSH</span>
-                                <span class="crypto-wallet-addr"
-                                    >bc1q6luyymmww83d260925g6cvy8qjy4y4djg40cgqjcqszs9upes3xsy9nt6m</span
-                                >
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Bitcoin (Silent Payments)"
-                            data-address="sp1qq0wnt8ehzg9hes4kyc23s5h4mc0gcr69fp6clm4m5yjuc78v0as4xq5j3wz03v9jw4yslcmue7xy7ek80sm3lnw8eq7ce9tkjfs3d0rj3yhj6lw6"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Bitcoin · Silent Payments</span>
-                                <span class="crypto-wallet-addr"
-                                    >sp1qq0wnt8ehzg9hes4kyc23s5h4mc0gcr69fp6clm4m5yjuc78v0as4xq5j3wz03v9jw4yslcmue7xy7ek80sm3lnw8eq7ce9tkjfs3d0rj3yhj6lw6</span
-                                >
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Bitcoin Lightning"
-                            data-address="oblongbalinese7350@cake.cash"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Bitcoin · Lightning</span>
-                                <span class="crypto-wallet-addr">oblongbalinese7350@cake.cash</span>
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Litecoin (Active)"
-                            data-address="ltc1qt9jspfdwcgas9q4sf5q9ajn7x9ka8mfywsehrr"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Litecoin · Active</span>
-                                <span class="crypto-wallet-addr">ltc1qt9jspfdwcgas9q4sf5q9ajn7x9ka8mfywsehrr</span>
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Litecoin (P2WPKH)"
-                            data-address="ltc1qqtsdhlae2rm67avrw7eal57j77845lz5kvz6qj"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Litecoin · P2WPKH</span>
-                                <span class="crypto-wallet-addr">ltc1qqtsdhlae2rm67avrw7eal57j77845lz5kvz6qj</span>
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Litecoin (MWEB)"
-                            data-address="ltcmweb1qq06pgdyw2xlwy64vhz3l903kmp84j0qgx9nu7er8ckr6tp2289r9sqe9ntqyzyd2usf298ln5cvpfc7wccsys320ajr5sx8hfy43eut74c2jae4c"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Litecoin · MWEB</span>
-                                <span class="crypto-wallet-addr"
-                                    >ltcmweb1qq06pgdyw2xlwy64vhz3l903kmp84j0qgx9nu7er8ckr6tp2289r9sqe9ntqyzyd2usf298ln5cvpfc7wccsys320ajr5sx8hfy43eut74c2jae4c</span
-                                >
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="EVM Address"
-                            data-address="0x078A47E9bbe2e0D7aEb2B2B09302ceB2af964593"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name"
-                                    >Ethereum / EVM · ETH · BNB · Polygon · Base · Arbitrum</span
-                                >
-                                <span class="crypto-wallet-addr">0x078A47E9bbe2e0D7aEb2B2B09302ceB2af964593</span>
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Solana (SOL)"
-                            data-address="2zdNcs4Uu2377Nzjc8P91qH7hHiyQs8E1f27A6icUSKx"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Solana (SOL)</span>
-                                <span class="crypto-wallet-addr">2zdNcs4Uu2377Nzjc8P91qH7hHiyQs8E1f27A6icUSKx</span>
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Zcash (ZEC)"
-                            data-address="u120zcwxlt9azs36d07uafdnj7fzsa62stwuk4f2eruk272e8he0czxvyjquakhp968mvm0tuzmqx6ln7c5k3qdw2qem2ypk4p6s3hgczx"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Zcash (ZEC)</span>
-                                <span class="crypto-wallet-addr"
-                                    >u120zcwxlt9azs36d07uafdnj7fzsa62stwuk4f2eruk272e8he0czxvyjquakhp968mvm0tuzmqx6ln7c5k3qdw2qem2ypk4p6s3hgczx</span
-                                >
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Tron (TRX)"
-                            data-address="TQU2kovh58VnnPr1PUjZUhNY2a3UfM4ERh"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Tron (TRX)</span>
-                                <span class="crypto-wallet-addr">TQU2kovh58VnnPr1PUjZUhNY2a3UfM4ERh</span>
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Dogecoin (DOGE)"
-                            data-address="DNpErVMo3yPM6UFAStSfWuBbHPvUwx95D9"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Dogecoin (DOGE)</span>
-                                <span class="crypto-wallet-addr">DNpErVMo3yPM6UFAStSfWuBbHPvUwx95D9</span>
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Bitcoin Cash (BCH)"
-                            data-address="bitcoincash:qzg8j4ddjew3ptcr9g503qk0345kdr332s5jmrzeym"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Bitcoin Cash (BCH)</span>
-                                <span class="crypto-wallet-addr"
-                                    >bitcoincash:qzg8j4ddjew3ptcr9g503qk0345kdr332s5jmrzeym</span
-                                >
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
-                        <button
-                            type="button"
-                            class="crypto-wallet"
-                            data-label="Nano (XNO)"
-                            data-address="nano_1qfmbi1b9tzocx9socbffy7z6te6r7z75byc7ofpfpqjpbfb1i3eaqe3etjz"
-                        >
-                            <span class="crypto-wallet-meta">
-                                <span class="crypto-wallet-name">Nano (XNO)</span>
-                                <span class="crypto-wallet-addr"
-                                    >nano_1qfmbi1b9tzocx9socbffy7z6te6r7z75byc7ofpfpqjpbfb1i3eaqe3etjz</span
-                                >
-                            </span>
-                            <use svg="!lucide/copy.svg" size="18" class="crypto-wallet-copy-icon" />
-                        </button>
+                                    Set Reminder
+                                </button>
+                            </form>
+                        </section>
                     </div>
                 </div>
 

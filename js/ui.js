@@ -4,6 +4,7 @@ import { SVG_HEART_FILLED, SVG_HEART } from './icons.js';
 import { getVibrantColorFromImage } from './vibrant-color.js';
 import { db } from './db.js';
 import { escapeHtml } from './utils.js';
+import { setupDonatePage } from './donations.js';
 
 import { trackRows } from './ui/trackRows.js';
 import { mediaCards } from './ui/mediaCards.js';
@@ -32,6 +33,7 @@ const NAV_PATH_BY_PAGE = {
     'tracker-artist': '/unreleased',
     'tracker-project': '/unreleased',
     'tracker-track': '/unreleased',
+    donate: '/about',
     download: '/about',
 };
 // On mobile these live behind the More tab
@@ -448,7 +450,7 @@ export class UIRenderer {
         }
 
         if (pageId === 'donate') {
-            this.setupCryptoCopy();
+            setupDonatePage();
         }
     }
 
