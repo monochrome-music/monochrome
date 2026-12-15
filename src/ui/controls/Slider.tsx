@@ -1,6 +1,6 @@
 import { Slider as BaseSlider } from '@base-ui/react/slider';
 import clsx from 'clsx';
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import styles from './Slider.module.css';
 import { useSliderInput } from './useSliderInput';
 
@@ -49,6 +49,7 @@ export function Slider({
         '--value': `${((shown - min) / range) * 100}%`,
         '--hover': `${(((tipValue ?? min) - min) / range) * 100}%`,
     } as CSSProperties;
+    const [pointer, setPointer] = useState(false);
 
     return (
         <BaseSlider.Root
@@ -60,6 +61,9 @@ export function Slider({
             data-scrubbing={scrubbing || undefined}
             data-backdrop={backdrop ? true : undefined}
             data-loading={loading || undefined}
+            data-pointer={pointer || undefined}
+            onPointerDownCapture={() => setPointer(true)}
+            onKeyDownCapture={() => setPointer(false)}
         >
             {backdrop && <div className={styles.backdrop}>{backdrop}</div>}
             <BaseSlider.Control className={styles.control} {...controlProps}>
