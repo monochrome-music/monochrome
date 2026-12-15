@@ -2,6 +2,7 @@
 import './sentry.js';
 import { hapticLight } from './haptics.js';
 import { MusicAPI } from './music-api.js';
+import { deviceConnect } from './device-connect.js';
 import { initPrefetch } from './prefetch.js';
 import {
     apiSettings,
@@ -539,6 +540,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.documentElement.dataset.appReady = 'true';
 
     await initializePlayerEvents(Player.instance, audioPlayer, scrobbler, UIRenderer.instance);
+    deviceConnect.init();
     initializeTrackInteractions(
         Player.instance,
         MusicAPI.instance,

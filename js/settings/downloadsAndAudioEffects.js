@@ -13,11 +13,25 @@ import {
     binauralDspSettings,
 } from '../storage.js';
 import { audioContextManager } from '../audio-context.js';
+import { connectSettings, defaultDeviceName, deviceConnect } from '../device-connect.js';
 import { db } from '../db.js';
 import { containerFormats, customFormats } from '../ffmpegFormats.ts';
 import { BulkDownloadMethod, modernSettings } from '../ModernSettings.js';
 
 export async function initializeDownloadsAndAudioEffectsSettings({ player }) {
+    const connectToggle = document.getElementById('connect-toggle');
+    if (connectToggle) {
+        connectToggle.checked = connectSettings.isEnabled();
+        connectToggle.addEventListener('change', (e) => deviceConnect.setEnabled(e.target.checked));
+    }
+
+    const connectName = document.getElementById('connect-device-name');
+    if (connectName) {
+        connectName.placeholder = defaultDeviceName();
+        connectName.value = localStorage.getItem('connect-device-name') || '';
+        connectName.addEventListener('change', (e) => deviceConnect.rename(e.target.value));
+    }
+
     // Streaming Quality setting
     const streamingQualitySetting = document.getElementById('streaming-quality-setting');
     if (streamingQualitySetting) {

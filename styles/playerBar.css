@@ -1,6 +1,7 @@
 /* Player bar, progress and volume bars, and the side panel for queue and lyrics */
 
 .now-playing-bar {
+    position: relative;
     grid-area: player;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
@@ -536,6 +537,193 @@ body:has(#fullscreen-cover-overlay[style*='flex']) .side-panel {
 
 .lyrics-menu-chip:hover {
     background-color: var(--surface-active);
+}
+
+/* Cross-device playback connect */
+.connect-btn.active {
+    color: var(--accent-text);
+}
+
+.connect-banner {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 90%;
+    padding: var(--space-1) var(--space-3);
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    transform: translate(-50%, -6px);
+}
+
+.connect-banner svg {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+}
+
+.connect-banner span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.connect-popover {
+    position: fixed;
+    z-index: var(--z-popover);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--card);
+    color: var(--card-foreground);
+    box-shadow: var(--shadow-overlay);
+}
+
+.connect-title {
+    font-size: var(--text-base);
+    font-weight: 700;
+}
+
+.connect-remote {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.connect-remote img {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+}
+
+.connect-remote-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.connect-remote-title,
+.connect-remote-artist {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.connect-remote-title {
+    font-weight: 600;
+}
+
+.connect-remote-artist {
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+}
+
+.connect-remote-bar {
+    height: 3px;
+    margin-top: var(--space-2);
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background-color: var(--muted);
+}
+
+.connect-remote-fill {
+    width: 0;
+    height: 100%;
+    background-color: var(--primary);
+    transition: width 1s linear;
+}
+
+.connect-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.connect-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2);
+    border: 0;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.connect-controls button:hover {
+    background-color: var(--surface-hover);
+}
+
+.connect-controls .connect-here {
+    margin-left: auto;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+
+.connect-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.connect-device {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-2);
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.connect-device:hover {
+    background-color: var(--surface-hover);
+}
+
+.connect-device.current {
+    color: var(--accent-text);
+}
+
+.connect-device svg {
+    flex-shrink: 0;
+}
+
+.connect-device-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.connect-live {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.connect-hint {
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
 }
 
 @media (max-width: 1280px) {
