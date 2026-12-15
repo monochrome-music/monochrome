@@ -145,21 +145,6 @@
     font-size: var(--text-xs);
 }
 
-.swatches {
-    display: flex;
-    flex-shrink: 0;
-    gap: 3px;
-    padding: 6px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-}
-
-.swatches span {
-    width: 10px;
-    height: 18px;
-    border-radius: 2px;
-}
-
 .colors {
     display: flex;
     flex-wrap: wrap;
@@ -180,6 +165,15 @@
     font-size: var(--text-sm);
 }
 
+.toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+    font-size: var(--text-sm);
+}
+
 .value {
     color: var(--color-muted);
 }
@@ -189,14 +183,27 @@
     font-size: var(--text-xs);
 }
 
-.sharing {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-}
-
 .actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+}
+
+.installs {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.searchRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.searchRow > :first-child {
+    flex: 1;
 }

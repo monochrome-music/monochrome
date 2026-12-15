@@ -232,9 +232,6 @@ export const decodeTheme = (input: string): ThemeSpec | null => {
     return null;
 };
 
-export const themeLink = (theme: ThemeSpec, origin = 'https://monochrome.st'): string =>
-    `${origin}/settings#theme=${encodeTheme(theme)}`;
-
 export const googleFontStylesheet = (families: string[]): string | null => {
     const names = [...new Set(families.map(cleanFont).filter(Boolean))];
     if (!names.length) return null;
