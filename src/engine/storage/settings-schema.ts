@@ -5,6 +5,7 @@ import { LANGUAGE_CODES } from '@/i18n/languages';
 import { defineSetting, type SettingDef } from './settings';
 import { DEFAULT_SHORTCUTS, type Shortcut, type ShortcutAction } from './shortcuts-schema';
 import type { StoredTrack } from './stored';
+import type { ThemeSpec } from '@/engine/theme/model';
 
 const flag = (key: string, fallback: boolean | (() => boolean), legacyKey?: string) =>
     defineSetting({ key, codec: bool, fallback, legacyKey });
@@ -163,6 +164,16 @@ export const SETTINGS = {
         key: 'monochrome-custom-theme',
         codec: json<CustomTheme>(),
         fallback: DEFAULT_CUSTOM_THEME,
+    }),
+    themeSpec: defineSetting<ThemeSpec | null>({
+        key: 'monochrome-theme-spec',
+        codec: json<ThemeSpec | null>(),
+        fallback: null,
+    }),
+    savedThemes: defineSetting<ThemeSpec[]>({
+        key: 'monochrome-saved-themes',
+        codec: json<ThemeSpec[]>(),
+        fallback: [],
     }),
     fullscreenCoverNoRound: flag('fullscreen-cover-no-round', true),
     fullscreenCoverTilt: flag('fullscreen-cover-vanilla-tilt', true),

@@ -9,7 +9,7 @@
 
 html {
     height: 100%;
-    font-size: var(--font-size-scale);
+    font-size: calc(var(--font-size-scale) * var(--theme-text, 1));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-size-adjust: 100%;
@@ -20,7 +20,7 @@ body {
     overflow: hidden;
     background-color: var(--color-bg);
     color: var(--color-fg);
-    font-family: var(--font-family);
+    font-family: var(--theme-font, var(--font-family));
     font-size: var(--text-base);
     line-height: var(--leading-normal);
 }
@@ -134,13 +134,16 @@ kbd {
 :root.disable-blur-effects,
 :root.disable-blur-effects *,
 :root.disable-blur-effects *::before,
-:root.disable-blur-effects *::after {
+:root.disable-blur-effects *::after,
+:root[data-ui-blur='off'] *,
+:root[data-ui-blur='off'] *::before,
+:root[data-ui-blur='off'] *::after {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
 }
 
 am-lyrics {
-    font-family: var(--font-family);
+    font-family: var(--theme-font, var(--font-family));
 }
 
 [dir='rtl'] .rtl-mirror {

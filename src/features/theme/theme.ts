@@ -1,5 +1,13 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
 import { DEFAULT_CUSTOM_THEME, type CustomTheme, type Theme } from '@/engine/storage/settings-schema';
+import {
+    googleFontStylesheet,
+    luminance,
+    mix,
+    normalizeHex,
+    validateTheme,
+    type ThemeSpec,
+} from '@/engine/theme/model';
 import type { MessageKey } from '@/i18n/keys';
 import { useSetting } from '@/stores/settings';
 
@@ -20,20 +28,6 @@ export const THEME_LABELS: Record<Theme, MessageKey> = {
 
 const LIGHT_THEMES = new Set<Theme>(['white', 'latte']);
 
-const CUSTOM_PROPERTIES = [
-    '--color-bg',
-    '--color-fg',
-    '--fg-rgb',
-    '--color-surface',
-    '--color-surface-2',
-    '--color-surface-3',
-    '--color-border',
-    '--color-muted',
-    '--custom-accent-rgb',
-    '--custom-on-primary',
-    '--logo-filter',
-] as const;
-
 const darkQuery = () => matchMedia('(prefers-color-scheme: dark)');
 
 const subscribeScheme = (onChange: () => void) => {
@@ -44,61 +38,123 @@ const subscribeScheme = (onChange: () => void) => {
 
 const useSystemDark = () => useSyncExternalStore(subscribeScheme, () => darkQuery().matches);
 
-const hexRgb = (hex: string): [number, number, number] => {
-    const value = Number.parseInt(hex.replace('#', '').padEnd(6, '0').slice(0, 6), 16);
-    return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+const hexRgb = (hex: string): string => {
+    const value = Number.parseInt(hex.slice(1), 16);
+    return [(value >> 16) & 255, (value >> 8) & 255, value & 255].join(' ');
 };
 
-const brightness = (hex: string) => {
-    const [r, g, b] = hexRgb(hex);
-    return (r * 299 + g * 587 + b * 114) / 1000;
+export const legacyTheme = (input: Partial<CustomTheme>): ThemeSpec => {
+    const theme = { ...DEFAULT_CUSTOM_THEME, ...input };
+    const shade = (amount: number) =>
+        mix(normalizeHex(theme.foreground) ?? '#fafafa', normalizeHex(theme.background) ?? '#000000', amount);
+    return validateTheme({
+        colors: {
+            background: theme.background,
+            surface: shade(0.06),
+            surface2: theme.secondary,
+            surface3: shade(0.16),
+            border: theme.border,
+            text: theme.foreground,
+            muted: shade(0.62),
+            accent: theme.highlight,
+            onAccent: luminance(normalizeHex(theme.highlight) ?? '#ffffff') > 0.4 ? '#000000' : '#ffffff',
+        },
+    });
 };
 
-export const withCustomDefaults = (theme: Partial<CustomTheme>): CustomTheme => ({ ...DEFAULT_CUSTOM_THEME, ...theme });
+export const useActiveThemeSpec = (): ThemeSpec => {
+    const spec = useSetting('themeSpec');
+    const legacy = useSetting('customTheme');
+    return useMemo(() => (spec ? validateTheme(spec) : legacyTheme(legacy)), [spec, legacy]);
+};
 
-const customThemeVars = (input: Partial<CustomTheme>): Record<(typeof CUSTOM_PROPERTIES)[number], string> => {
-    const theme = withCustomDefaults(input);
-    const mix = (amount: number) => `color-mix(in srgb, ${theme.foreground} ${amount}%, ${theme.background})`;
-    return {
-        '--color-bg': theme.background,
-        '--color-fg': theme.foreground,
-        '--fg-rgb': hexRgb(theme.foreground).join(' '),
-        '--color-surface': mix(6),
-        '--color-surface-2': theme.secondary,
-        '--color-surface-3': mix(16),
-        '--color-border': theme.border,
-        '--color-muted': mix(62),
-        '--custom-accent-rgb': hexRgb(theme.highlight).join(' '),
-        '--custom-on-primary': brightness(theme.highlight) > 128 ? '#000' : '#fff',
-        '--logo-filter': brightness(theme.background) > 128 ? 'invert(0.9)' : 'none',
+const COVER_RADIUS = { rounded: null, square: '0px', circle: '50%' } as const;
+const CARD_SCALE = { small: 0.78, medium: 1, large: 1.3 } as const;
+
+const specVars = (spec: ThemeSpec): Record<string, string> => {
+    const c = spec.colors;
+    const vars: Record<string, string> = {
+        '--color-bg': c.background,
+        '--color-fg': c.text,
+        '--fg-rgb': hexRgb(c.text),
+        '--color-surface': c.surface,
+        '--color-surface-2': c.surface2,
+        '--color-surface-3': c.surface3,
+        '--color-border': c.border,
+        '--color-muted': c.muted,
+        '--custom-accent-rgb': hexRgb(c.accent),
+        '--custom-on-primary': c.onAccent,
+        '--color-danger': c.danger,
+        '--color-like': c.danger,
+        '--logo-filter': spec.scheme === 'light' ? 'invert(0.9)' : 'none',
+        'color-scheme': spec.scheme,
+        '--theme-text': String(spec.scale.text),
+        '--theme-radius': String(spec.scale.radius),
+        '--theme-density': String(spec.scale.density),
+        '--theme-weight': String(spec.scale.weight),
+        '--theme-cards': String(CARD_SCALE[spec.layout.cards]),
+        '--theme-glow': String(spec.effects.glow),
+    };
+    const cover = COVER_RADIUS[spec.layout.covers];
+    if (cover) vars['--cover-radius'] = cover;
+    if (spec.fonts.body) vars['--theme-font'] = `'${spec.fonts.body}', var(--font-sans)`;
+    if (spec.fonts.display) vars['--font-display'] = `'${spec.fonts.display}', var(--theme-font, var(--font-family))`;
+    return vars;
+};
+
+const specAttributes = (spec: ThemeSpec): Record<string, string | null> => ({
+    'data-theme-spec': '',
+    'data-ui-sidebar': spec.layout.sidebar === 'left' ? null : spec.layout.sidebar,
+    'data-ui-player': spec.layout.player === 'floating' ? null : spec.layout.player,
+    'data-ui-headings': spec.layout.headings === 'normal' ? null : spec.layout.headings,
+    'data-ui-shadows': spec.effects.shadows ? null : 'off',
+    'data-ui-borders': spec.effects.borders ? null : 'off',
+    'data-ui-blur': spec.effects.blur ? null : 'off',
+    'data-ui-glow': spec.effects.glow > 0 ? '' : null,
+});
+
+export const applyThemeSpec = (spec: ThemeSpec): (() => void) => {
+    const root = document.documentElement;
+    const vars = specVars(spec);
+    for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
+    const attributes = specAttributes(spec);
+    for (const [name, value] of Object.entries(attributes)) if (value !== null) root.setAttribute(name, value);
+    const href = googleFontStylesheet([spec.fonts.body, spec.fonts.display].filter((font) => font !== 'Inter'));
+    let link: HTMLLinkElement | null = null;
+    if (href) {
+        link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        link.dataset.themeFonts = '';
+        document.head.append(link);
+    }
+    return () => {
+        for (const name of Object.keys(vars)) root.style.removeProperty(name);
+        for (const name of Object.keys(attributes)) root.removeAttribute(name);
+        link?.remove();
     };
 };
 
 export const useResolvedTheme = (): { theme: Exclude<Theme, 'system'>; light: boolean } => {
     const setting = useSetting('theme');
-    const custom = useSetting('customTheme');
+    const spec = useActiveThemeSpec();
     const systemDark = useSystemDark();
     const systemTheme = systemDark ? 'monochrome' : 'white';
     const theme = setting === 'system' ? systemTheme : setting;
-    const light =
-        theme === 'custom' ? brightness(withCustomDefaults(custom).background) > 128 : LIGHT_THEMES.has(theme);
+    const light = theme === 'custom' ? spec.scheme === 'light' : LIGHT_THEMES.has(theme);
     return { theme, light };
 };
 
 export const useThemeSync = (): void => {
     const { theme } = useResolvedTheme();
-    const custom = useSetting('customTheme');
+    const spec = useActiveThemeSpec();
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         const root = document.documentElement;
         root.setAttribute('data-theme', theme);
-        if (theme === 'custom') {
-            for (const [name, value] of Object.entries(customThemeVars(custom))) root.style.setProperty(name, value);
-        }
+        const cleanup = theme === 'custom' ? applyThemeSpec(spec) : null;
         const background = getComputedStyle(root).getPropertyValue('--color-bg').trim();
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
-        return () => {
-            if (theme === 'custom') for (const name of CUSTOM_PROPERTIES) root.style.removeProperty(name);
-        };
-    }, [theme, custom]);
+        return () => cleanup?.();
+    }, [theme, spec]);
 };

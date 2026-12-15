@@ -256,6 +256,7 @@
         "viewOnGithub": "View on GitHub",
         "addToAltStore": "Add to AltStore",
         "addToSideStore": "Add to SideStore",
+        "addToObtainium": "Add to Obtainium",
         "yourDevice": "Your device",
         "version": "v{{version}}",
         "notes": {

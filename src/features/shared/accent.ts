@@ -65,8 +65,8 @@ export const useAccentSync = (): void => {
     const enabled = useSetting('dynamicColor');
     const page = usePageAccentStore((state) => state.src);
     const cover = usePlayer((state) => coverSrc(state.track?.album?.cover, 80));
-    const { light } = useResolvedTheme();
-    const src = enabled ? (page ?? cover) : null;
+    const { light, theme } = useResolvedTheme();
+    const src = enabled && theme !== 'custom' ? (page ?? cover) : null;
 
     useEffect(() => {
         if (!src) return apply(null, light);

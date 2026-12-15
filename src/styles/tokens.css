@@ -27,21 +27,21 @@
     --color-glass-border: rgb(255 255 255 / 0.1);
     --color-player: color-mix(in srgb, var(--color-surface) 85%, transparent);
 
-    --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-lg: 14px;
+    --radius-sm: calc(4px * var(--theme-radius, 1));
+    --radius-md: calc(8px * var(--theme-radius, 1));
+    --radius-lg: calc(14px * var(--theme-radius, 1));
     --radius-full: 9999px;
 
     --space-0: 0;
-    --space-1: 0.25rem;
-    --space-2: 0.5rem;
-    --space-3: 0.75rem;
-    --space-4: 1rem;
-    --space-5: 1.25rem;
-    --space-6: 1.5rem;
-    --space-8: 2rem;
-    --space-12: 3rem;
-    --space-16: 4rem;
+    --space-1: calc(0.25rem * var(--theme-density, 1));
+    --space-2: calc(0.5rem * var(--theme-density, 1));
+    --space-3: calc(0.75rem * var(--theme-density, 1));
+    --space-4: calc(1rem * var(--theme-density, 1));
+    --space-5: calc(1.25rem * var(--theme-density, 1));
+    --space-6: calc(1.5rem * var(--theme-density, 1));
+    --space-8: calc(2rem * var(--theme-density, 1));
+    --space-12: calc(3rem * var(--theme-density, 1));
+    --space-16: calc(4rem * var(--theme-density, 1));
 
     --text-2xs: 0.625rem;
     --text-xs: 0.75rem;
@@ -53,11 +53,11 @@
     --text-2xl: 1.75rem;
     --text-display: 4rem;
 
-    --weight-regular: 400;
-    --weight-medium: 500;
-    --weight-semibold: 600;
-    --weight-bold: 700;
-    --weight-heavy: 800;
+    --weight-regular: min(900, calc(400 * var(--theme-weight, 1)));
+    --weight-medium: min(900, calc(500 * var(--theme-weight, 1)));
+    --weight-semibold: min(900, calc(600 * var(--theme-weight, 1)));
+    --weight-bold: min(900, calc(700 * var(--theme-weight, 1)));
+    --weight-heavy: min(900, calc(800 * var(--theme-weight, 1)));
 
     --leading-tight: 1.15;
     --leading-snug: 1.3;

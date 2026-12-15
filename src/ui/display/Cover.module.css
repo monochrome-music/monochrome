@@ -4,7 +4,7 @@
     place-items: center;
     flex-shrink: 0;
     overflow: hidden;
-    border-radius: var(--radius-md);
+    border-radius: var(--cover-radius, var(--radius-md));
     background: var(--color-surface-2);
     color: var(--color-subtle);
     aspect-ratio: 1;

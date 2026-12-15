@@ -23,7 +23,7 @@
 
 .media {
     position: relative;
-    border-radius: var(--radius-md);
+    border-radius: var(--cover-radius, var(--radius-md));
 }
 
 .round .media {

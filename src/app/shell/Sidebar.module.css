@@ -263,3 +263,10 @@
         pointer-events: auto;
     }
 }
+
+@media (min-width: 769px) {
+    :global(:root[data-ui-sidebar='right']) .sidebar {
+        border-inline-end: none;
+        border-inline-start: 1px solid var(--color-border);
+    }
+}
