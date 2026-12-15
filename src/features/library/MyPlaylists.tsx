@@ -49,7 +49,11 @@ export function MyPlaylists({ loaded }: { loaded: boolean }) {
                             </div>
                         ))}
                         {!folders.length && !playlists.length && (
-                            <CreateCard icon={<Plus />} title={t('library.myPlaylists.create')} onClick={() => openCreatePlaylist()} />
+                            <CreateCard
+                                icon={<Plus />}
+                                title={t('library.myPlaylists.create')}
+                                onClick={() => openCreatePlaylist()}
+                            />
                         )}
                     </>
                 ) : (

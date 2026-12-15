@@ -46,9 +46,7 @@ function FolderContents({ folder, playlists }: { folder: UserFolder; playlists: 
                 icon={<FolderOpen />}
                 title={t('library.folder.empty.title')}
                 description={
-                    folder.playlists.length
-                        ? t('library.folder.empty.missing')
-                        : t('library.folder.empty.description')
+                    folder.playlists.length ? t('library.folder.empty.missing') : t('library.folder.empty.description')
                 }
                 action={<AddPlaylistsMenu folder={folder} />}
                 compact
@@ -71,7 +69,9 @@ function AlbumFolderContents({ folder, albums }: { folder: UserFolder; albums: A
                 icon={<FolderOpen />}
                 title={t('library.folder.empty.title')}
                 description={
-                    folder.albums?.length ? t('library.albumFolder.emptyMissing') : t('library.albumFolder.emptyDescription')
+                    folder.albums?.length
+                        ? t('library.albumFolder.emptyMissing')
+                        : t('library.albumFolder.emptyDescription')
                 }
                 action={<AddAlbumsMenu folder={folder} />}
                 compact

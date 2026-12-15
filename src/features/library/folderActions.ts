@@ -16,7 +16,9 @@ export const confirmDeleteFolder = async (folder: UserFolder): Promise<boolean> 
     const confirmed = await confirm({
         title: i18n.t('library.folder.deleteConfirm.title', { name: folder.name }),
         description: i18n.t(
-            folder.kind === 'album' ? 'library.albumFolder.deleteDescription' : 'library.folder.deleteConfirm.description'
+            folder.kind === 'album'
+                ? 'library.albumFolder.deleteDescription'
+                : 'library.folder.deleteConfirm.description'
         ),
         confirmLabel: i18n.t('common.actions.delete'),
         danger: true,
