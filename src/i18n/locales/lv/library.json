@@ -148,5 +148,16 @@
         "empty": "Vēl nav atskaņota neviena dziesma.",
         "today": "Šodien",
         "yesterday": "Vakar"
+    },
+    "albumFolder": {
+        "added": "Albums pievienots mapei",
+        "addFailed": "Neizdevās pievienot albumu",
+        "deleteDescription": "Mape tiks noņemta. Tajā esošie albumi paliks tavā bibliotēkā.",
+        "emptyMissing": "Daži albumi, iespējams, ir noņemti no tavas bibliotēkas.",
+        "emptyDescription": "Pievieno albumus šeit vai ievelc kādu mapē cilnē Albumi.",
+        "manage": "Pārvaldīt albumus",
+        "add": "Pievienot albumus",
+        "inFolder": "Albumi šajā mapē",
+        "likeFirst": "Vispirms atzīmē albumu ar “Patīk”"
     }
 }

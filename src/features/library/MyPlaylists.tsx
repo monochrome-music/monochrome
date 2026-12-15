@@ -10,7 +10,7 @@ import styles from './Library.module.css';
 
 export function MyPlaylists({ loaded }: { loaded: boolean }) {
     const { t } = useTranslation();
-    const folders = useLibrary((state) => state.folders);
+    const folders = useLibrary((state) => state.folders).filter((folder) => folder.kind !== 'album');
     const playlists = useLibrary((state) => state.playlists);
     const foldered = new Set(folders.flatMap((folder) => folder.playlists));
     const loose = playlists.filter((playlist) => !foldered.has(playlist.id));

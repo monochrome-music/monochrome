@@ -144,5 +144,16 @@
         "empty": "아직 재생한 곡이 없어요.",
         "today": "오늘",
         "yesterday": "어제"
+    },
+    "albumFolder": {
+        "added": "앨범을 폴더에 추가했어요",
+        "addFailed": "앨범을 추가할 수 없어요",
+        "deleteDescription": "폴더가 삭제돼요. 안에 있는 앨범은 보관함에 남아 있어요.",
+        "emptyMissing": "일부 앨범이 보관함에서 삭제되었을 수 있어요.",
+        "emptyDescription": "여기에 앨범을 추가하거나 앨범 탭에서 폴더로 드래그하세요.",
+        "manage": "앨범 관리",
+        "add": "앨범 추가",
+        "inFolder": "이 폴더의 앨범",
+        "likeFirst": "먼저 앨범에 좋아요를 누르세요"
     }
 }

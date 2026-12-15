@@ -6,8 +6,8 @@ import type { UserFolder } from '@/engine/types';
 import { useSetting } from '@/stores/settings';
 import { ContextMenu, MediaCard, MenuItem, MoreMenu, useContextMenu } from '@/ui';
 import { FolderArt } from './FolderArt';
-import { confirmDeleteFolder, folderPath, playlistCount } from './folderActions';
-import { acceptsPlaylist, dropPlaylist } from './folderDrop';
+import { confirmDeleteFolder, folderCount, folderPath } from './folderActions';
+import { acceptsDrop, dropIntoFolder } from './folderDrop';
 import styles from './Library.module.css';
 
 export function FolderCard({ folder, onEdit }: { folder: UserFolder; onEdit: () => void }) {
@@ -30,17 +30,17 @@ export function FolderCard({ folder, onEdit }: { folder: UserFolder; onEdit: () 
     return (
         <div
             className={clsx(styles.dropTarget, over && styles.dropping)}
-            onDragOver={(event) => setOver(acceptsPlaylist(event))}
+            onDragOver={(event) => setOver(acceptsDrop(event, folder))}
             onDragLeave={() => setOver(false)}
             onDrop={(event) => {
                 setOver(false);
-                void dropPlaylist(event, folder.id);
+                void dropIntoFolder(event, folder);
             }}
         >
             <MediaCard
                 compact={compact}
                 title={folder.name}
-                subtitle={playlistCount(folder.playlists.length)}
+                subtitle={folderCount(folder)}
                 coverSlot={<FolderArt cover={folder.cover} />}
                 href={folderPath(folder.id)}
                 onContextMenu={context.onContextMenu}

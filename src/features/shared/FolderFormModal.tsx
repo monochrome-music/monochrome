@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { UserFolder } from '@/engine/types';
+import type { FolderKind, UserFolder } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { useLibrary } from '@/stores/library';
@@ -10,7 +10,7 @@ import { closeFolderForm, useModals } from './modals';
 
 const URL_PLACEHOLDER = 'https://';
 
-function FolderFormBody({ folder }: { folder: UserFolder | null }) {
+function FolderFormBody({ folder, kind }: { folder: UserFolder | null; kind: FolderKind }) {
     const [name, setName] = useState(folder?.name ?? '');
     const [cover, setCover] = useState(folder?.cover ?? '');
     const [saving, setSaving] = useState(false);
@@ -25,7 +25,7 @@ function FolderFormBody({ folder }: { folder: UserFolder | null }) {
         const library = useLibrary.getState();
         try {
             if (folder) await library.updateFolder(folder.id, { name: trimmed, cover: cover.trim() || null });
-            else await library.createFolder(trimmed, cover.trim() || null);
+            else await library.createFolder(trimmed, cover.trim() || null, kind);
             toast.success(
                 folder ? i18n.t('shared.folderForm.updated') : i18n.t('shared.folderForm.created', { name: trimmed })
             );
@@ -81,5 +81,5 @@ function FolderFormBody({ folder }: { folder: UserFolder | null }) {
 export function FolderFormModal() {
     const form = useModals((state) => state.folderForm);
     if (!form) return null;
-    return <FolderFormBody key={form.folder?.id ?? 'create'} folder={form.folder} />;
+    return <FolderFormBody key={form.folder?.id ?? 'create'} folder={form.folder} kind={form.kind} />;
 }

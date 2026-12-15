@@ -144,5 +144,16 @@
         "empty": "Kamu belum memutar lagu apa pun.",
         "today": "Hari ini",
         "yesterday": "Kemarin"
+    },
+    "albumFolder": {
+        "added": "Album ditambahkan ke folder",
+        "addFailed": "Tidak dapat menambahkan album",
+        "deleteDescription": "Folder akan dihapus. Album di dalamnya tetap ada di koleksimu.",
+        "emptyMissing": "Beberapa album mungkin telah dihapus dari koleksimu.",
+        "emptyDescription": "Tambahkan album di sini, atau seret album ke folder di tab Album.",
+        "manage": "Kelola album",
+        "add": "Tambahkan album",
+        "inFolder": "Album di folder ini",
+        "likeFirst": "Sukai sebuah album terlebih dahulu"
     }
 }

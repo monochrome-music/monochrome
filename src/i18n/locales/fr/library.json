@@ -148,5 +148,16 @@
         "empty": "Vous n'avez encore écouté aucun titre.",
         "today": "Aujourd'hui",
         "yesterday": "Hier"
+    },
+    "albumFolder": {
+        "added": "Album ajouté au dossier",
+        "addFailed": "Impossible d’ajouter l’album",
+        "deleteDescription": "Le dossier sera supprimé. Les albums qu’il contient restent dans ta bibliothèque.",
+        "emptyMissing": "Certains albums ont peut-être été retirés de ta bibliothèque.",
+        "emptyDescription": "Ajoute des albums ici, ou fais-en glisser un sur le dossier dans l’onglet Albums.",
+        "manage": "Gérer les albums",
+        "add": "Ajouter des albums",
+        "inFolder": "Albums dans ce dossier",
+        "likeFirst": "Aime d’abord un album"
     }
 }

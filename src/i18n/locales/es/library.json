@@ -148,5 +148,16 @@
         "empty": "Aún no has reproducido ninguna canción.",
         "today": "Hoy",
         "yesterday": "Ayer"
+    },
+    "albumFolder": {
+        "added": "Álbum añadido a la carpeta",
+        "addFailed": "No se pudo añadir el álbum",
+        "deleteDescription": "Se eliminará la carpeta. Los álbumes que contiene seguirán en tu biblioteca.",
+        "emptyMissing": "Puede que algunos álbumes se hayan quitado de tu biblioteca.",
+        "emptyDescription": "Añade álbumes aquí o arrastra uno a la carpeta en la pestaña Álbumes.",
+        "manage": "Gestionar álbumes",
+        "add": "Añadir álbumes",
+        "inFolder": "Álbumes en esta carpeta",
+        "likeFirst": "Primero dale me gusta a un álbum"
     }
 }

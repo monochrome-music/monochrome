@@ -148,5 +148,16 @@
         "empty": "Non hai ancora ascoltato nessun brano.",
         "today": "Oggi",
         "yesterday": "Ieri"
+    },
+    "albumFolder": {
+        "added": "Album aggiunto alla cartella",
+        "addFailed": "Impossibile aggiungere l’album",
+        "deleteDescription": "La cartella verrà rimossa. Gli album al suo interno restano nella tua libreria.",
+        "emptyMissing": "Alcuni album potrebbero essere stati rimossi dalla tua libreria.",
+        "emptyDescription": "Aggiungi qui degli album o trascinane uno sulla cartella nella scheda Album.",
+        "manage": "Gestisci album",
+        "add": "Aggiungi album",
+        "inFolder": "Album in questa cartella",
+        "likeFirst": "Metti prima “Mi piace” a un album"
     }
 }

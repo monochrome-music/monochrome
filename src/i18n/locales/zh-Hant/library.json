@@ -144,5 +144,16 @@
         "empty": "你還沒有播放過任何歌曲。",
         "today": "今天",
         "yesterday": "昨天"
+    },
+    "albumFolder": {
+        "added": "已將專輯加入資料夾",
+        "addFailed": "無法加入專輯",
+        "deleteDescription": "此資料夾將被移除。其中的專輯仍會保留在你的音樂庫中。",
+        "emptyMissing": "部分專輯可能已從你的音樂庫中移除。",
+        "emptyDescription": "在此加入專輯，或在「專輯」分頁中將專輯拖到資料夾上。",
+        "manage": "管理專輯",
+        "add": "加入專輯",
+        "inFolder": "此資料夾中的專輯",
+        "likeFirst": "請先喜歡一張專輯"
     }
 }

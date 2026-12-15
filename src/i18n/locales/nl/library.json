@@ -146,5 +146,16 @@
         "empty": "Je hebt nog geen nummers afgespeeld.",
         "today": "Vandaag",
         "yesterday": "Gisteren"
+    },
+    "albumFolder": {
+        "added": "Album toegevoegd aan map",
+        "addFailed": "Kan album niet toevoegen",
+        "deleteDescription": "De map wordt verwijderd. De albums erin blijven in je bibliotheek.",
+        "emptyMissing": "Sommige albums zijn mogelijk uit je bibliotheek verwijderd.",
+        "emptyDescription": "Voeg hier albums toe, of sleep er een naar de map op het tabblad Albums.",
+        "manage": "Albums beheren",
+        "add": "Albums toevoegen",
+        "inFolder": "Albums in deze map",
+        "likeFirst": "Like eerst een album"
     }
 }

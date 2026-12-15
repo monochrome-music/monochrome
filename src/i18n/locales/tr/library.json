@@ -146,5 +146,16 @@
         "empty": "Henüz hiç parça çalmadın.",
         "today": "Bugün",
         "yesterday": "Dün"
+    },
+    "albumFolder": {
+        "added": "Albüm klasöre eklendi",
+        "addFailed": "Albüm eklenemedi",
+        "deleteDescription": "Klasör kaldırılacak. İçindeki albümler kitaplığında kalır.",
+        "emptyMissing": "Bazı albümler kitaplığından kaldırılmış olabilir.",
+        "emptyDescription": "Buraya albüm ekle veya Albümler sekmesinde bir albümü klasörün üzerine sürükle.",
+        "manage": "Albümleri yönet",
+        "add": "Albüm ekle",
+        "inFolder": "Bu klasördeki albümler",
+        "likeFirst": "Önce bir albümü beğen"
     }
 }

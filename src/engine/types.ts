@@ -151,11 +151,15 @@ export interface UserPlaylist {
     isPublic: boolean;
 }
 
+export type FolderKind = 'playlist' | 'album';
+
 export interface UserFolder {
     id: Id;
     name: string;
     cover: string | null;
+    kind?: FolderKind;
     playlists: Id[];
+    albums?: Id[];
     createdAt: number;
     updatedAt: number;
 }

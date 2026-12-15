@@ -1,13 +1,13 @@
-import { Disc3, ListMusic, UserRound } from 'lucide-react';
+import { ListMusic, UserRound } from 'lucide-react';
 import { Fragment, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AlbumCard, ArtistCard, MixCard, NoMatches, PlaylistCard } from '@/features/shared';
+import { ArtistCard, MixCard, NoMatches, PlaylistCard } from '@/features/shared';
 import type { MessageKey } from '@/i18n/keys';
 import { useLibrary } from '@/stores/library';
 import { CardGridSkeleton, EmptyState, MediaGrid } from '@/ui';
 import { matchQuery } from './matchQuery';
 
-type Kind = 'albums' | 'artists' | 'playlists';
+type Kind = 'artists' | 'playlists';
 
 interface Entry {
     key: string;
@@ -17,20 +17,12 @@ interface Entry {
 }
 
 const EMPTY: Record<Kind, { icon: ReactNode; title: MessageKey }> = {
-    albums: { icon: <Disc3 />, title: 'library.favorites.emptyAlbums' },
     artists: { icon: <UserRound />, title: 'library.favorites.emptyArtists' },
     playlists: { icon: <ListMusic />, title: 'library.favorites.emptyPlaylists' },
 };
 
 function useEntries(kind: Kind): Entry[] {
     const favorites = useLibrary((state) => state.favorites);
-    if (kind === 'albums')
-        return favorites.album.map((album) => ({
-            key: album.id,
-            addedAt: album.addedAt,
-            text: [album.title, album.artist.name],
-            node: <AlbumCard album={album} />,
-        }));
     if (kind === 'artists')
         return favorites.artist.map((artist) => ({
             key: artist.id,

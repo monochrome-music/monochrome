@@ -144,5 +144,16 @@
         "empty": "你还没有播放过任何歌曲。",
         "today": "今天",
         "yesterday": "昨天"
+    },
+    "albumFolder": {
+        "added": "已将专辑添加到文件夹",
+        "addFailed": "无法添加专辑",
+        "deleteDescription": "该文件夹将被移除。其中的专辑仍会保留在你的音乐库中。",
+        "emptyMissing": "部分专辑可能已从你的音乐库中移除。",
+        "emptyDescription": "在此添加专辑，或在“专辑”标签页中将专辑拖到文件夹上。",
+        "manage": "管理专辑",
+        "add": "添加专辑",
+        "inFolder": "此文件夹中的专辑",
+        "likeFirst": "请先喜欢一张专辑"
     }
 }

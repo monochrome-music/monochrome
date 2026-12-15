@@ -150,5 +150,16 @@
         "empty": "Nie odtworzono jeszcze żadnych utworów.",
         "today": "Dzisiaj",
         "yesterday": "Wczoraj"
+    },
+    "albumFolder": {
+        "added": "Dodano album do folderu",
+        "addFailed": "Nie udało się dodać albumu",
+        "deleteDescription": "Folder zostanie usunięty. Albumy w nim pozostaną w Twojej bibliotece.",
+        "emptyMissing": "Niektóre albumy mogły zostać usunięte z Twojej biblioteki.",
+        "emptyDescription": "Dodaj tu albumy lub przeciągnij album na folder w karcie Albumy.",
+        "manage": "Zarządzaj albumami",
+        "add": "Dodaj albumy",
+        "inFolder": "Albumy w tym folderze",
+        "likeFirst": "Najpierw polub jakiś album"
     }
 }

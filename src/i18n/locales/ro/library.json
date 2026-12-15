@@ -148,5 +148,16 @@
         "empty": "Încă nu ai redat nicio piesă.",
         "today": "Astăzi",
         "yesterday": "Ieri"
+    },
+    "albumFolder": {
+        "added": "Album adăugat în dosar",
+        "addFailed": "Albumul nu a putut fi adăugat",
+        "deleteDescription": "Dosarul va fi eliminat. Albumele din el rămân în biblioteca ta.",
+        "emptyMissing": "Este posibil ca unele albume să fi fost eliminate din biblioteca ta.",
+        "emptyDescription": "Adaugă albume aici sau trage unul pe dosar în fila Albume.",
+        "manage": "Gestionează albumele",
+        "add": "Adaugă albume",
+        "inFolder": "Albume în acest dosar",
+        "likeFirst": "Apreciază mai întâi un album"
     }
 }

@@ -1,27 +1,35 @@
 import type { DragEvent } from 'react';
-import type { Id } from '@/engine/types';
+import type { UserFolder } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { useLibrary } from '@/stores/library';
 import { toast } from '@/ui';
 
 export const PLAYLIST_DRAG_TYPE = 'application/x-monochrome-playlist';
+export const ALBUM_DRAG_TYPE = 'application/x-monochrome-album';
 
-export const acceptsPlaylist = (event: DragEvent): boolean => {
-    if (!event.dataTransfer.types.includes(PLAYLIST_DRAG_TYPE)) return false;
+const dragType = (folder: UserFolder): string => (folder.kind === 'album' ? ALBUM_DRAG_TYPE : PLAYLIST_DRAG_TYPE);
+
+export const acceptsDrop = (event: DragEvent, folder: UserFolder): boolean => {
+    if (!event.dataTransfer.types.includes(dragType(folder))) return false;
     event.preventDefault();
     event.dataTransfer.dropEffect = 'copy';
     return true;
 };
 
-export const dropPlaylist = async (event: DragEvent, folderId: Id): Promise<void> => {
-    const playlistId = event.dataTransfer.getData(PLAYLIST_DRAG_TYPE);
-    if (!playlistId) return;
+export const dropIntoFolder = async (event: DragEvent, folder: UserFolder): Promise<void> => {
+    const id = event.dataTransfer.getData(dragType(folder));
+    if (!id) return;
     event.preventDefault();
+    const library = useLibrary.getState();
+    const album = folder.kind === 'album';
     try {
-        await useLibrary.getState().addPlaylistToFolder(folderId, playlistId);
-        toast.success(i18n.t('library.folder.playlistAdded'));
+        if (album) await library.addAlbumToFolder(folder.id, id);
+        else await library.addPlaylistToFolder(folder.id, id);
+        toast.success(i18n.t(album ? 'library.albumFolder.added' : 'library.folder.playlistAdded'));
     } catch (error) {
-        toast.error(i18n.t('library.folder.addFailed'), { description: errorMessage(error) });
+        toast.error(i18n.t(album ? 'library.albumFolder.addFailed' : 'library.folder.addFailed'), {
+            description: errorMessage(error),
+        });
     }
 };

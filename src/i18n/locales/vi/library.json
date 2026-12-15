@@ -144,5 +144,16 @@
         "empty": "Bạn chưa phát bài hát nào.",
         "today": "Hôm nay",
         "yesterday": "Hôm qua"
+    },
+    "albumFolder": {
+        "added": "Đã thêm album vào thư mục",
+        "addFailed": "Không thể thêm album",
+        "deleteDescription": "Thư mục sẽ bị xóa. Các album bên trong vẫn ở trong thư viện của bạn.",
+        "emptyMissing": "Một số album có thể đã bị xóa khỏi thư viện của bạn.",
+        "emptyDescription": "Thêm album tại đây, hoặc kéo một album vào thư mục trong tab Album.",
+        "manage": "Quản lý album",
+        "add": "Thêm album",
+        "inFolder": "Album trong thư mục này",
+        "likeFirst": "Hãy thích một album trước"
     }
 }

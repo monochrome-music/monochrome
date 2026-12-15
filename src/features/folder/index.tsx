@@ -1,13 +1,14 @@
 import { FolderOpen, Pencil, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useParams } from 'wouter';
-import type { UserFolder, UserPlaylist } from '@/engine/types';
+import type { Album, UserFolder, UserPlaylist } from '@/engine/types';
 import { FolderArt } from '@/features/library/FolderArt';
-import { confirmDeleteFolder, playlistCount } from '@/features/library/folderActions';
+import { albumCount, confirmDeleteFolder, playlistCount } from '@/features/library/folderActions';
 import { formatDate } from '@/i18n/format';
-import { NotFound, openFolderForm, UserPlaylistCard } from '@/features/shared';
+import { AlbumCard, NotFound, openFolderForm, UserPlaylistCard } from '@/features/shared';
 import { useLibrary } from '@/stores/library';
 import { ButtonLink, EmptyState, IconButton, MediaGrid, PageHeader, PageSkeleton } from '@/ui';
+import { AddAlbumsMenu } from './AddAlbumsMenu';
 import { AddPlaylistsMenu } from './AddPlaylistsMenu';
 
 const createdOn = (timestamp: number) => formatDate(timestamp, { year: 'numeric', month: 'long', day: 'numeric' });
@@ -20,7 +21,7 @@ function FolderActions({ folder }: { folder: UserFolder }) {
     };
     return (
         <>
-            <AddPlaylistsMenu folder={folder} />
+            {folder.kind === 'album' ? <AddAlbumsMenu folder={folder} /> : <AddPlaylistsMenu folder={folder} />}
             <IconButton
                 label={t('library.folder.rename')}
                 icon={<Pencil />}
@@ -62,12 +63,36 @@ function FolderContents({ folder, playlists }: { folder: UserFolder; playlists: 
     );
 }
 
+function AlbumFolderContents({ folder, albums }: { folder: UserFolder; albums: Album[] }) {
+    const { t } = useTranslation();
+    if (!albums.length)
+        return (
+            <EmptyState
+                icon={<FolderOpen />}
+                title={t('library.folder.empty.title')}
+                description={
+                    folder.albums?.length ? t('library.albumFolder.emptyMissing') : t('library.albumFolder.emptyDescription')
+                }
+                action={<AddAlbumsMenu folder={folder} />}
+                compact
+            />
+        );
+    return (
+        <MediaGrid>
+            {albums.map((album) => (
+                <AlbumCard key={album.id} album={album} />
+            ))}
+        </MediaGrid>
+    );
+}
+
 export default function FolderPage() {
     const { t } = useTranslation();
     const { id = '' } = useParams<{ id: string }>();
     const loaded = useLibrary((state) => state.loaded);
     const folder = useLibrary((state) => state.folders.find((entry) => entry.id === id));
     const allPlaylists = useLibrary((state) => state.playlists);
+    const likedAlbums = useLibrary((state) => state.favorites.album);
 
     if (!loaded) return <PageSkeleton body="cards" />;
     if (!folder)
@@ -79,7 +104,9 @@ export default function FolderPage() {
             />
         );
 
+    const isAlbums = folder.kind === 'album';
     const playlists = folder.playlists.flatMap((playlistId) => allPlaylists.filter((entry) => entry.id === playlistId));
+    const albums = (folder.albums ?? []).flatMap((albumId) => likedAlbums.filter((entry) => entry.id === albumId));
 
     return (
         <>
@@ -88,12 +115,16 @@ export default function FolderPage() {
                 type={t('library.folder.type')}
                 coverSlot={<FolderArt cover={folder.cover} size="hero" />}
                 meta={[
-                    playlistCount(playlists.length),
+                    isAlbums ? albumCount(albums.length) : playlistCount(playlists.length),
                     folder.createdAt > 0 && t('library.folder.created', { date: createdOn(folder.createdAt) }),
                 ]}
                 actions={<FolderActions folder={folder} />}
             />
-            <FolderContents folder={folder} playlists={playlists} />
+            {isAlbums ? (
+                <AlbumFolderContents folder={folder} albums={albums} />
+            ) : (
+                <FolderContents folder={folder} playlists={playlists} />
+            )}
         </>
     );
 }

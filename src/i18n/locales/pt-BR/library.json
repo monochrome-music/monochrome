@@ -148,5 +148,16 @@
         "empty": "Você ainda não tocou nenhuma música.",
         "today": "Hoje",
         "yesterday": "Ontem"
+    },
+    "albumFolder": {
+        "added": "Álbum adicionado à pasta",
+        "addFailed": "Não foi possível adicionar o álbum",
+        "deleteDescription": "A pasta será removida. Os álbuns dentro dela continuam na sua biblioteca.",
+        "emptyMissing": "Alguns álbuns podem ter sido removidos da sua biblioteca.",
+        "emptyDescription": "Adicione álbuns aqui ou arraste um para a pasta na aba Álbuns.",
+        "manage": "Gerenciar álbuns",
+        "add": "Adicionar álbuns",
+        "inFolder": "Álbuns nesta pasta",
+        "likeFirst": "Curta um álbum primeiro"
     }
 }

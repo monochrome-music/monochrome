@@ -146,5 +146,16 @@
         "empty": "You haven't played any tracks yet.",
         "today": "Today",
         "yesterday": "Yesterday"
+    },
+    "albumFolder": {
+        "added": "Album added to folder",
+        "addFailed": "Could not add album",
+        "deleteDescription": "The folder will be removed. Albums inside it stay in your library.",
+        "emptyMissing": "Some albums may have been removed from your library.",
+        "emptyDescription": "Add albums here, or drag one onto the folder in the Albums tab.",
+        "manage": "Manage albums",
+        "add": "Add albums",
+        "inFolder": "Albums in this folder",
+        "likeFirst": "Like an album first"
     }
 }

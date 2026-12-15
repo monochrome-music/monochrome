@@ -2,10 +2,12 @@ import { create } from 'zustand';
 import { onLibraryChange, type LibraryChange } from '@/engine/storage/events';
 import { getFavorites, toggleFavorite } from '@/engine/storage/favorites';
 import {
+    addAlbumToFolder,
     addPlaylistToFolder,
     createFolder,
     deleteFolder,
     getFolders,
+    removeAlbumFromFolder,
     removePlaylistFromFolder,
     updateFolder,
 } from '@/engine/storage/folders';
@@ -60,6 +62,8 @@ interface LibraryState {
     deleteFolder: typeof deleteFolder;
     addPlaylistToFolder: typeof addPlaylistToFolder;
     removePlaylistFromFolder: typeof removePlaylistFromFolder;
+    addAlbumToFolder: typeof addAlbumToFolder;
+    removeAlbumFromFolder: typeof removeAlbumFromFolder;
     togglePinned: typeof togglePinned;
     addRecent: <K extends keyof RecentActivity>(kind: K, item: RecentActivity[K][number]) => void;
     clearRecents: () => void;
@@ -142,6 +146,8 @@ export const useLibrary = create<LibraryState>()((set, get) => {
         deleteFolder,
         addPlaylistToFolder,
         removePlaylistFromFolder,
+        addAlbumToFolder,
+        removeAlbumFromFolder,
         togglePinned,
 
         addRecent: (kind, item) => {

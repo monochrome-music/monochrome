@@ -4,6 +4,7 @@ import type { MessageKey } from '@/i18n/keys';
 import { offlineSupported } from '@/engine/offline/files';
 import { useLibrary } from '@/stores/library';
 import { PageHeader, SearchInput, Tabs, type TabItem } from '@/ui';
+import { AlbumsTab } from './AlbumsTab';
 import { FavoritesTab } from './FavoritesTab';
 import styles from './Library.module.css';
 import { LikedTracksTab } from './LikedTracksTab';
@@ -23,6 +24,7 @@ const TABS: { value: Tab; label: MessageKey }[] = [
 ];
 
 function LibraryTabBody({ tab, loaded, query }: { tab: Tab; loaded: boolean; query: string }) {
+    if (tab === 'albums') return <AlbumsTab loaded={loaded} query={query} />;
     if (tab === 'tracks') return <LikedTracksTab loaded={loaded} query={query} />;
     if (tab === 'local') return <LocalFilesTab query={query} />;
     if (tab === 'offline') return <OfflineTab query={query} />;

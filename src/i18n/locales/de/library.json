@@ -146,5 +146,16 @@
         "empty": "Du hast noch keine Titel abgespielt.",
         "today": "Heute",
         "yesterday": "Gestern"
+    },
+    "albumFolder": {
+        "added": "Album zum Ordner hinzugefügt",
+        "addFailed": "Album konnte nicht hinzugefügt werden",
+        "deleteDescription": "Der Ordner wird entfernt. Die Alben darin bleiben in deiner Mediathek.",
+        "emptyMissing": "Einige Alben wurden möglicherweise aus deiner Mediathek entfernt.",
+        "emptyDescription": "Füge hier Alben hinzu oder ziehe eines im Tab „Alben“ auf den Ordner.",
+        "manage": "Alben verwalten",
+        "add": "Alben hinzufügen",
+        "inFolder": "Alben in diesem Ordner",
+        "likeFirst": "Like zuerst ein Album"
     }
 }
