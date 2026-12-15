@@ -17,6 +17,6 @@
         "skipLibCheck": true,
         "noEmit": true
     },
-    "include": ["**/*.ts", "*.ts", "**/*.js", "*.js"],
-    "exclude": ["**/node_modules/*"]
+    "include": ["**/*.ts", "*.ts", "**/*.js", "*.js", "**/*.mjs", "*.mjs"],
+    "exclude": ["**/node_modules/*", "**/dist/*", "**/dev-dist/*", "**/.cache/*", "**/.agent-local/*"]
 }

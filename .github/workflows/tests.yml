@@ -20,6 +20,11 @@ jobs:
               with:
                   fetch-depth: 1
 
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version: '22'
+
             - name: Setup Bun
               uses: oven-sh/setup-bun@v2
               with:
@@ -41,5 +46,14 @@ jobs:
             - name: Install playwright dependencies
               run: bun run install:playwright
 
+            - name: Run security server tests
+              run: npm run test:security
+
             - name: Run vitest
               run: bun run test:headless
+
+            - name: Run Frontend Keyboard Tests
+              run: node --test tests/frontend-interactions.test.mjs
+
+            - name: Run Exhaustive Backend and Frontend E2E Tests
+              run: npm run test:e2e

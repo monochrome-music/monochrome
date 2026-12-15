@@ -2,7 +2,7 @@ const BUDGET = 45;
 const SRC_TTL = 6 * 60 * 60 * 1000;
 const MIN_RUN_GAP = 20 * 1000;
 const DEEZER = 'https://api.deezer.com';
-const TRACKS = 'https://apiv2.monochrome.st';
+const TRACKS = 'https://apiv2.monochrome.st/default';
 const UA = 'Mozilla/5.0 (compatible; hot-new-worker)';
 const LIMITS = { fresh: 24, albums: 24, tracks: 30 };
 const MATCH_THRESHOLD = 140;
@@ -297,11 +297,12 @@ export default {
             }
             return json(rec.out, 200, rec.out.complete ? 600 : 30);
         } catch (err) {
-            return json({ error: String(err?.stack || err) }, 500, 0);
+            console.error('hot-new-worker error:', err);
+            return json({ error: 'Internal server error' }, 500, 0);
         }
     },
 
-    async scheduled(event, env, ctx) {
+    async scheduled(_event, env, ctx) {
         if (!env.EXPLORE) return;
         const rec = await env.EXPLORE.get('g:0', 'json');
         if (needsWork(rec)) ctx.waitUntil(runOnce(env, 0, rec));

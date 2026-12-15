@@ -1,24 +1,8 @@
 import { sanitizeForFilename } from './utils.js';
 
-/**
- * Generates M3U playlist content
- * @param {Object} playlist - Playlist metadata (title, artist, etc.)
- * @param {Array} tracks - Array of track objects
- * @param {boolean} _useRelativePaths - Unused; kept for API compatibility
- * @param {Function|null} pathResolver - Optional resolver for per-track relative path (used when trackPaths is null)
- * @param {string} audioExtension - Audio file extension for generated paths (used when trackPaths is null)
- * @param {Array|null} trackPaths - Actual per-track resolved paths; when provided, overrides pathResolver/audioExtension
- * @returns {string} M3U content
- */
-export function generateM3U(
-    playlist,
-    tracks,
-    _useRelativePaths = true,
-    pathResolver = null,
-    audioExtension = 'flac',
-    trackPaths = null
-) {
-    let content = '#EXTM3U\n';
+/** Writes the playlist tags and one entry per track. Tracks without a resolved path are left out. */
+function m3uEntries(playlist, tracks, { pathResolver, audioExtension, trackPaths, durationSuffix = '' }) {
+    let content = '';
 
     if (playlist.title) {
         content += `#PLAYLIST:${sanitizeForFilename(playlist.title)}\n`;
@@ -40,7 +24,7 @@ export function generateM3U(
         const title = track.title || 'Unknown Title';
         const displayName = `${artists} - ${title}`;
 
-        content += `#EXTINF:${duration},${displayName}\n`;
+        content += `#EXTINF:${duration}${durationSuffix},${displayName}\n`;
 
         const path =
             resolvedPath ??
@@ -53,6 +37,27 @@ export function generateM3U(
     });
 
     return content;
+}
+
+/**
+ * Generates M3U playlist content
+ * @param {Object} playlist - Playlist metadata (title, artist, etc.)
+ * @param {Array} tracks - Array of track objects
+ * @param {boolean} _useRelativePaths - Unused; kept for API compatibility
+ * @param {Function|null} pathResolver - Optional resolver for per-track relative path (used when trackPaths is null)
+ * @param {string} audioExtension - Audio file extension for generated paths (used when trackPaths is null)
+ * @param {Array|null} trackPaths - Actual per-track resolved paths; when provided, overrides pathResolver/audioExtension
+ * @returns {string} M3U content
+ */
+export function generateM3U(
+    playlist,
+    tracks,
+    _useRelativePaths = true,
+    pathResolver = null,
+    audioExtension = 'flac',
+    trackPaths = null
+) {
+    return '#EXTM3U\n' + m3uEntries(playlist, tracks, { pathResolver, audioExtension, trackPaths });
 }
 
 /**
@@ -80,37 +85,7 @@ export function generateM3U8(
     const maxDuration = Math.max(...tracks.map((track) => Math.round(track.duration || 0)));
     content += `#EXT-X-TARGETDURATION:${maxDuration}\n`;
 
-    if (playlist.title) {
-        content += `#PLAYLIST:${sanitizeForFilename(playlist.title)}\n`;
-    }
-
-    if (playlist.artist) {
-        content += `#ARTIST:${playlist.artist?.name || playlist.artist}\n`;
-    }
-
-    const date = new Date().toISOString().split('T')[0];
-    content += `#DATE:${date}\n\n`;
-
-    tracks.forEach((track, index) => {
-        const resolvedPath = trackPaths ? trackPaths[index] : null;
-        if (trackPaths && !resolvedPath) return;
-
-        const duration = Math.round(track.duration || 0);
-        const artists = getTrackArtists(track);
-        const title = track.title || 'Unknown Title';
-        const displayName = `${artists} - ${title}`;
-
-        content += `#EXTINF:${duration}.000,${displayName}\n`;
-
-        const path =
-            resolvedPath ??
-            (() => {
-                const filename = getTrackFilename(track, index + 1, audioExtension);
-                return typeof pathResolver === 'function' ? pathResolver(track, filename, index) : filename;
-            })();
-
-        content += `${path}\n\n`;
-    });
+    content += m3uEntries(playlist, tracks, { pathResolver, audioExtension, trackPaths, durationSuffix: '.000' });
 
     content += '#EXT-X-ENDLIST\n';
     return content;
@@ -158,6 +133,21 @@ export function generateCUE(album, tracks, _audioFilenameBase, trackPaths = null
     return content;
 }
 
+/** One NFO track entry. Albums add a track number line and playlists add an album line. */
+function nfoTrack(track, index, { afterArtist = '', afterDuration = '' }) {
+    return (
+        '  <track>\n' +
+        `    <position>${index + 1}</position>\n` +
+        `    <title>${escapeXml(track.title || '')}</title>\n` +
+        `    <artist>${escapeXml(getTrackArtists(track) || '')}</artist>\n` +
+        afterArtist +
+        `    <duration>${Math.round(track.duration || 0)}</duration>\n` +
+        afterDuration +
+        `    <musicbrainztrackid>${track.id || ''}</musicbrainztrackid>\n` +
+        '  </track>\n'
+    );
+}
+
 /**
  * Generates NFO file content for Kodi/media center compatibility
  * @param {Object} playlist - Playlist metadata
@@ -183,18 +173,8 @@ export function generateNFO(playlist, tracks, type = 'playlist') {
         xml += `  <dateadded>${date}</dateadded>\n`;
 
         tracks.forEach((track, index) => {
-            xml += '  <track>\n';
-            xml += `    <position>${index + 1}</position>\n`;
-            xml += `    <title>${escapeXml(track.title || '')}</title>\n`;
-            xml += `    <artist>${escapeXml(getTrackArtists(track) || '')}</artist>\n`;
-            xml += `    <duration>${Math.round(track.duration || 0)}</duration>\n`;
-
-            if (track.trackNumber) {
-                xml += `    <track>${track.trackNumber}</track>\n`;
-            }
-
-            xml += `    <musicbrainztrackid>${track.id || ''}</musicbrainztrackid>\n`;
-            xml += '  </track>\n';
+            const number = track.trackNumber ? `    <track>${track.trackNumber}</track>\n` : '';
+            xml += nfoTrack(track, index, { afterDuration: number });
         });
 
         xml += '</album>\n';
@@ -205,14 +185,8 @@ export function generateNFO(playlist, tracks, type = 'playlist') {
         xml += `  <dateadded>${date}</dateadded>\n`;
 
         tracks.forEach((track, index) => {
-            xml += '  <track>\n';
-            xml += `    <position>${index + 1}</position>\n`;
-            xml += `    <title>${escapeXml(track.title || '')}</title>\n`;
-            xml += `    <artist>${escapeXml(getTrackArtists(track) || '')}</artist>\n`;
-            xml += `    <album>${escapeXml(track.album?.title || '')}</album>\n`;
-            xml += `    <duration>${Math.round(track.duration || 0)}</duration>\n`;
-            xml += `    <musicbrainztrackid>${track.id || ''}</musicbrainztrackid>\n`;
-            xml += '  </track>\n';
+            const album = `    <album>${escapeXml(track.album?.title || '')}</album>\n`;
+            xml += nfoTrack(track, index, { afterArtist: album });
         });
 
         xml += '</musicplaylist>\n';

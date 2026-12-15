@@ -5,96 +5,8 @@
 import { isIos, isSafari } from './platform-detection.js';
 import { equalizerSettings, monoAudioSettings, binauralDspSettings } from './storage.js';
 import { BinauralDSP } from './binaural-dsp.js';
-import { isNativeAudio, makeNativeManager } from './native-audio.js';
-
-// Generate frequency array for given number of bands using logarithmic spacing
-function generateFrequencies(bandCount, minFreq = 20, maxFreq = 20000) {
-    const frequencies = [];
-    const safeMin = Math.max(10, minFreq);
-    const safeMax = Math.min(96000, maxFreq);
-
-    if (bandCount <= 1) {
-        // Single band: use geometric mean of range
-        frequencies.push(Math.round(Math.sqrt(safeMin * safeMax)));
-        return frequencies;
-    }
-
-    for (let i = 0; i < bandCount; i++) {
-        // Logarithmic interpolation
-        const t = i / (bandCount - 1);
-        const freq = safeMin * Math.pow(safeMax / safeMin, t);
-        frequencies.push(Math.round(freq));
-    }
-
-    return frequencies;
-}
-
-// Generate frequency labels for display
-function generateFrequencyLabels(frequencies) {
-    return frequencies.map((freq) => {
-        if (freq < 1000) {
-            return freq.toString();
-        } else if (freq < 10000) {
-            return (freq / 1000).toFixed(freq % 1000 === 0 ? 0 : 1) + 'K';
-        } else {
-            return (freq / 1000).toFixed(0) + 'K';
-        }
-    });
-}
-
-// EQ Presets (16-band default)
-const EQ_PRESETS_16 = {
-    flat: { name: 'Flat', gains: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
-    bass_boost: { name: 'Bass Boost', gains: [6, 5, 4.5, 4, 3, 2, 1, 0.5, 0, 0, 0, 0, 0, 0, 0, 0] },
-    bass_reducer: { name: 'Bass Reducer', gains: [-6, -5, -4, -3, -2, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
-    treble_boost: { name: 'Treble Boost', gains: [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 5.5, 6] },
-    treble_reducer: { name: 'Treble Reducer', gains: [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -2, -3, -4, -5, -5.5, -6] },
-    vocal_boost: { name: 'Vocal Boost', gains: [-2, -1, 0, 0, 1, 2, 3, 4, 4, 3, 2, 1, 0, 0, -1, -2] },
-    loudness: { name: 'Loudness', gains: [5, 4, 3, 1, 0, -1, -1, 0, 0, 1, 2, 3, 4, 4.5, 4, 3] },
-    rock: { name: 'Rock', gains: [4, 3.5, 3, 2, -1, -2, -1, 1, 2, 3, 3.5, 4, 4, 3, 2, 1] },
-    pop: { name: 'Pop', gains: [-1, 0, 1, 2, 3, 3, 2, 1, 0, 1, 2, 2, 2, 2, 1, 0] },
-    classical: { name: 'Classical', gains: [3, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 2] },
-    jazz: { name: 'Jazz', gains: [3, 2, 1, 1, -1, -1, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2] },
-    electronic: { name: 'Electronic', gains: [4, 3.5, 3, 1, 0, -1, 0, 1, 2, 3, 3, 2, 2, 3, 4, 3.5] },
-    hip_hop: { name: 'Hip-Hop', gains: [5, 4.5, 4, 3, 1, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2] },
-    r_and_b: { name: 'R&B', gains: [3, 5, 4, 2, 1, 0, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1] },
-    acoustic: { name: 'Acoustic', gains: [3, 2, 1, 1, 2, 2, 1, 0, 0, 1, 1, 2, 3, 3, 2, 1] },
-    podcast: { name: 'Podcast / Speech', gains: [-3, -2, -1, 0, 1, 2, 3, 4, 4, 3, 2, 1, 0, -1, -2, -3] },
-};
-
-// Interpolate 16-band preset to target band count
-function interpolatePreset(preset16, targetBands) {
-    if (targetBands === 16) return [...preset16];
-
-    const result = [];
-    for (let i = 0; i < targetBands; i++) {
-        const sourceIndex = (i / (targetBands - 1)) * (preset16.length - 1);
-        const indexLow = Math.floor(sourceIndex);
-        const indexHigh = Math.min(Math.ceil(sourceIndex), preset16.length - 1);
-        const fraction = sourceIndex - indexLow;
-
-        const lowValue = preset16[indexLow] || 0;
-        const highValue = preset16[indexHigh] || 0;
-        const interpolated = lowValue + (highValue - lowValue) * fraction;
-        result.push(Math.round(interpolated * 10) / 10);
-    }
-    return result;
-}
-
-// Get presets for given band count
-function getPresetsForBandCount(bandCount) {
-    const presets = {};
-    for (const [key, preset] of Object.entries(EQ_PRESETS_16)) {
-        presets[key] = {
-            name: preset.name,
-            gains: interpolatePreset(preset.gains, bandCount),
-        };
-    }
-    return presets;
-}
-
-// Default export for backwards compatibility (16 bands)
-const EQ_PRESETS = EQ_PRESETS_16;
+import { generateFrequencies, getPresetsForBandCount } from './equalizerPresets.js';
+import { calculateBiquadResponse } from './autoeq-engine.js';
 
 class AudioContextManager {
     constructor() {
@@ -441,14 +353,6 @@ class AudioContextManager {
         return baseQ * scalingFactor;
     }
 
-    _createSource(audioElement) {
-        return this.audioContext.createMediaElementSource(audioElement);
-    }
-
-    _autoResume() {
-        return true;
-    }
-
     /**
      * Register a callback to be called when audio graph is reconnected
      * @param {Function} callback - Function to call when graph changes
@@ -502,27 +406,23 @@ class AudioContextManager {
                 this.audioContext = new AudioContext();
             }
 
-            if (true) {
-                if (!this.sources.has(audioElement)) {
-                    this.sources.set(audioElement, this._createSource(audioElement));
-                }
-                this.source = this.sources.get(audioElement);
-
-                try {
-                    this.audioContext.destination.channelCount = Math.min(
-                        this.audioContext.destination.maxChannelCount,
-                        8
-                    );
-                    this.audioContext.destination.channelCountMode = 'explicit';
-                    // 'speakers' up-mixes mono sources to both ears; stereo and 5.1 map 1:1.
-                    this.audioContext.destination.channelInterpretation = 'speakers';
-                } catch {
-                    // Some browsers may not support changing destination channel count
-                }
-
-                this.binauralDsp = new BinauralDSP(this.audioContext);
-                void this._loadBinauralSettings();
+            if (!this.sources.has(audioElement)) {
+                const src = this.audioContext.createMediaElementSource(audioElement);
+                this.sources.set(audioElement, src);
             }
+            this.source = this.sources.get(audioElement);
+
+            try {
+                this.audioContext.destination.channelCount = Math.min(this.audioContext.destination.maxChannelCount, 8);
+                this.audioContext.destination.channelCountMode = 'explicit';
+                // 'speakers' up-mixes mono sources to both ears; stereo and 5.1 map 1:1.
+                this.audioContext.destination.channelInterpretation = 'speakers';
+            } catch {
+                // Some browsers may not support changing destination channel count
+            }
+
+            this.binauralDsp = new BinauralDSP(this.audioContext);
+            void this._loadBinauralSettings();
 
             this.analyser = this.audioContext.createAnalyser();
             this.analyser.fftSize = 1024;
@@ -550,7 +450,7 @@ class AudioContextManager {
                 if (this.audioContext.state === 'interrupted' || this.audioContext.state === 'suspended') {
                     console.log(`[AudioContext] State changed to ${this.audioContext.state}, attempting resume`);
                     setTimeout(() => {
-                        if (this.audioContext && this.audioContext.state !== 'running' && this._autoResume()) {
+                        if (this.audioContext && this.audioContext.state !== 'running' && (this.source || true)) {
                             this.audioContext.resume().catch((e) => {
                                 console.warn('[AudioContext] Auto-resume failed:', e);
                             });
@@ -572,31 +472,27 @@ class AudioContextManager {
         }
         if (this.audio === audioElement) return;
 
-        if (true) {
-            try {
-                if (this.source) {
-                    try {
-                        this.source.disconnect();
-                    } catch {
-                        // node may already be disconnected
-                    }
+        try {
+            if (this.source) {
+                try {
+                    this.source.disconnect();
+                } catch {
+                    // node may already be disconnected
                 }
-
-                this.audio = audioElement;
-
-                if (!this.sources.has(audioElement)) {
-                    this.sources.set(audioElement, this._createSource(audioElement));
-                }
-                this.source = this.sources.get(audioElement);
-
-                if (this.isInitialized) {
-                    this._connectGraph();
-                }
-            } catch (e) {
-                console.warn('changeSource failed:', e);
             }
-        } else {
+
             this.audio = audioElement;
+
+            if (!this.sources.has(audioElement)) {
+                this.sources.set(audioElement, this.audioContext.createMediaElementSource(audioElement));
+            }
+            this.source = this.sources.get(audioElement);
+
+            if (this.isInitialized) {
+                this._connectGraph();
+            }
+        } catch (e) {
+            console.warn('changeSource failed:', e);
         }
     }
 
@@ -605,7 +501,7 @@ class AudioContextManager {
 
         try {
             if (!this.sources.has(audioElement)) {
-                this.sources.set(audioElement, this._createSource(audioElement));
+                this.sources.set(audioElement, this.audioContext.createMediaElementSource(audioElement));
             }
             const source = this.sources.get(audioElement);
             const gainNode = this.audioContext.createGain();
@@ -1041,57 +937,6 @@ class AudioContextManager {
     }
 
     /**
-     * Calculate biquad filter magnitude response in dB at a given frequency
-     */
-    _biquadResponseDb(f, band, sr) {
-        if (!band.enabled || !band.type) return 0;
-        const w = (2 * Math.PI * band.freq) / sr;
-        const p = (2 * Math.PI * f) / sr;
-        const s = Math.sin(w) / (2 * band.q);
-        const A = Math.pow(10, band.gain / 40);
-        const c = Math.cos(w);
-        let b0, b1, b2, a0, a1, a2;
-        const t = band.type[0];
-        if (t === 'p') {
-            b0 = 1 + s * A;
-            b1 = -2 * c;
-            b2 = 1 - s * A;
-            a0 = 1 + s / A;
-            a1 = -2 * c;
-            a2 = 1 - s / A;
-        } else if (t === 'l') {
-            const sq = 2 * Math.sqrt(A) * s;
-            b0 = A * (A + 1 - (A - 1) * c + sq);
-            b1 = 2 * A * (A - 1 - (A + 1) * c);
-            b2 = A * (A + 1 - (A - 1) * c - sq);
-            a0 = A + 1 + (A - 1) * c + sq;
-            a1 = -2 * (A - 1 + (A + 1) * c);
-            a2 = A + 1 + (A - 1) * c - sq;
-        } else if (t === 'h') {
-            const sq = 2 * Math.sqrt(A) * s;
-            b0 = A * (A + 1 + (A - 1) * c + sq);
-            b1 = -2 * A * (A - 1 + (A + 1) * c);
-            b2 = A * (A + 1 + (A - 1) * c - sq);
-            a0 = A + 1 - (A - 1) * c + sq;
-            a1 = 2 * (A - 1 - (A + 1) * c);
-            a2 = A + 1 - (A - 1) * c - sq;
-        } else {
-            return 0;
-        }
-        const _a0 = 1 / a0;
-        const b0n = b0 * _a0,
-            b1n = b1 * _a0,
-            b2n = b2 * _a0;
-        const a1n = a1 * _a0,
-            a2n = a2 * _a0;
-        const cp = Math.cos(p),
-            c2p = Math.cos(2 * p);
-        const n = b0n * b0n + b1n * b1n + b2n * b2n + 2 * (b0n * b1n + b1n * b2n) * cp + 2 * b0n * b2n * c2p;
-        const d = 1 + a1n * a1n + a2n * a2n + 2 * (a1n + a1n * a2n) * cp + 2 * a2n * c2p;
-        return 10 * Math.log10(n / d);
-    }
-
-    /**
      * Clamp gain to valid range
      */
     _clampGain(gainDb) {
@@ -1241,7 +1086,7 @@ class AudioContextManager {
             for (let f = 20; f <= 20000; f *= Math.pow(2, 1 / 24)) {
                 let sum = 0;
                 for (const b of enabledBands) {
-                    sum += this._biquadResponseDb(f, b, sr);
+                    sum += calculateBiquadResponse(f, b, sr);
                 }
                 if (sum > cumulativePeak) cumulativePeak = sum;
             }
@@ -1631,16 +1476,4 @@ class AudioContextManager {
 }
 
 // Export singleton instance
-export const audioContextManager = isNativeAudio
-    ? new (makeNativeManager(AudioContextManager))()
-    : new AudioContextManager();
-
-// Export presets and helper functions for settings UI
-export {
-    EQ_PRESETS,
-    generateFrequencies,
-    generateFrequencyLabels,
-    getPresetsForBandCount,
-    interpolatePreset,
-    EQ_PRESETS_16,
-};
+export const audioContextManager = new AudioContextManager();

@@ -1,10 +1,9 @@
 // js/accounts/auth.js
+import { showNotification } from '../notifications.js';
 import { AUTH_BASE_URL, authClient } from './config.js';
 
 const LEGACY_AUTH_TOKEN_KEY = 'monochrome-auth-token';
 const NATIVE_OAUTH_HANDLED_URLS_KEY = 'monochrome-native-oauth-handled-urls';
-const NATIVE_OAUTH_SCHEME = 'monochrome';
-const NATIVE_OAUTH_HOST = 'auth-callback';
 let authToken = localStorage.getItem(LEGACY_AUTH_TOKEN_KEY) || '';
 
 function normalizeUser(user) {
@@ -29,10 +28,6 @@ function clearAuthToken() {
 
 function isCapacitorNative() {
     return !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() !== 'web');
-}
-
-function tauriInvoke() {
-    return window.__TAURI_INTERNALS__?.invoke;
 }
 
 function getCapacitorPlugin(name) {
@@ -122,6 +117,12 @@ function getErrorMessage(data, fallback) {
     return fallback;
 }
 
+function authError(error) {
+    const wrapped = new Error(error?.message || 'Request Failed');
+    wrapped.code = error?.code;
+    return wrapped;
+}
+
 function findOAuthUrl(data, response) {
     const candidates = [
         data?.url,
@@ -134,12 +135,6 @@ function findOAuthUrl(data, response) {
     ];
 
     return candidates.find((value) => typeof value === 'string' && /^https?:\/\//i.test(value));
-}
-
-function authError(error) {
-    const e = new Error(error?.message || 'Request failed');
-    e.code = error?.code;
-    return e;
 }
 
 async function readAuthResponse(response) {
@@ -155,41 +150,6 @@ async function readAuthResponse(response) {
         return text;
     }
 }
-function showDesktopSignIn(code, { reopen, cancel }) {
-    const overlay = document.createElement('div');
-    overlay.style.cssText =
-        'position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)';
-    const card = document.createElement('div');
-    card.style.cssText =
-        'max-width:340px;padding:28px;border-radius:16px;background:var(--card,#111);color:var(--foreground,#fff);border:1px solid var(--border,#333);text-align:center;font-family:inherit';
-    const title = document.createElement('h3');
-    title.textContent = 'Continue in your browser';
-    title.style.cssText = 'margin:0 0 8px;font-size:18px';
-    const hint = document.createElement('p');
-    hint.textContent = 'Finish signing in on the page that opened. Check that it shows this code:';
-    hint.style.cssText = 'margin:0;color:var(--muted-foreground,#aaa);font-size:14px';
-    const codeEl = document.createElement('div');
-    codeEl.textContent = code;
-    codeEl.style.cssText = 'margin:18px 0;font:600 26px ui-monospace,monospace;letter-spacing:4px';
-    const actions = document.createElement('div');
-    actions.style.cssText = 'display:flex;gap:8px;justify-content:center';
-    const again = document.createElement('button');
-    again.type = 'button';
-    again.className = 'btn-secondary';
-    again.textContent = 'Open again';
-    again.onclick = reopen;
-    const stop = document.createElement('button');
-    stop.type = 'button';
-    stop.className = 'btn-secondary';
-    stop.textContent = 'Cancel';
-    stop.onclick = cancel;
-    actions.append(again, stop);
-    card.append(title, hint, codeEl, actions);
-    overlay.append(card);
-    document.body.append(overlay);
-    return overlay;
-}
-
 async function openNativeOAuthUrl(url) {
     const Browser = await getBrowserPlugin();
     if (Browser?.open) {
@@ -223,7 +183,7 @@ async function getSessionFromBearerToken() {
         clearAuthToken();
         return null;
     }
-    if (!response.ok) throw new Error(`Session check failed: ${response.status}`);
+    if (!response.ok) throw new Error(`Session Check Failed: ${response.status}`);
     return response.json();
 }
 
@@ -238,7 +198,7 @@ async function getCurrentSession() {
     return getSessionFromBearerToken();
 }
 
-export class AuthManager {
+class AuthManager {
     constructor() {
         this.user = null;
         this.authListeners = [];
@@ -262,7 +222,7 @@ export class AuthManager {
         const nativeOAuthError = getNativeOAuthError(params);
         if (nativeOAuthError) {
             console.error('Native OAuth failed:', nativeOAuthError);
-            alert(`Login failed: ${nativeOAuthError}`);
+            showNotification(`Sign In Failed: ${nativeOAuthError}`, 'error');
             return true;
         }
 
@@ -307,7 +267,7 @@ export class AuthManager {
         });
 
         const launchEvent = await App.getLaunchUrl?.();
-        if (launchEvent?.url) this.handleNativeOAuthCallback(launchEvent.url);
+        if (launchEvent?.url) void this.handleNativeOAuthCallback(launchEvent.url);
     }
 
     async handleNativeOAuthCallback(url) {
@@ -339,74 +299,11 @@ export class AuthManager {
         }
     }
 
-    async _signInDesktop(provider, invoke) {
-        this._desktopSignIn?.cancel();
-        const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789';
-        const handoff = Array.from(crypto.getRandomValues(new Uint8Array(40)), (b) => alphabet[b % 36]).join('');
-        const code = `${handoff.slice(0, 3)}-${handoff.slice(3, 6)}`.toUpperCase();
-        const url = `${AUTH_BASE_URL}/api/desktop/login?provider=${encodeURIComponent(provider)}&h=${handoff}`;
-
-        let cancelled = false;
-        const overlay = showDesktopSignIn(code, {
-            reopen: () => invoke('open_external', { url }).catch(() => {}),
-            cancel: () => session.cancel(),
-        });
-        const session = {
-            cancel: () => {
-                cancelled = true;
-                overlay.remove();
-                if (this._desktopSignIn === session) this._desktopSignIn = null;
-            },
-        };
-        this._desktopSignIn = session;
-
-        try {
-            await invoke('open_external', { url });
-            const deadline = Date.now() + 10 * 60 * 1000;
-            while (!cancelled && Date.now() < deadline) {
-                await new Promise((r) => setTimeout(r, 1500));
-                if (cancelled) return;
-                let res;
-                try {
-                    res = await fetch(`${AUTH_BASE_URL}/api/desktop/poll?h=${handoff}`, { cache: 'no-store' });
-                } catch {
-                    continue;
-                }
-                if (res.status === 202) continue;
-                const data = await res.json().catch(() => null);
-                if (!res.ok || !data) continue;
-                session.cancel();
-                const params = new URLSearchParams();
-                for (const key of ['secret', 'userId', 'error', 'error_description']) {
-                    if (data[key]) params.set(key, data[key]);
-                }
-                const ok = params.has('secret') && !params.has('error');
-                this.applyOAuthParams(params);
-                if (ok) window.location.reload();
-                else await this.refreshAuthState();
-                return;
-            }
-            if (!cancelled) {
-                session.cancel();
-                alert('Login timed out. Please try again.');
-            }
-        } catch (error) {
-            session.cancel();
-            throw error;
-        }
-    }
-
     async _signInSocial(provider) {
         try {
-            const invoke = tauriInvoke();
-            const isNative = isCapacitorNative() || !!invoke;
+            const isNative = isCapacitorNative();
             const callbackURL = isNative ? getNativeOAuthCallbackURL() : window.location.origin + '/index.html';
             const errorCallbackURL = callbackURL;
-
-            if (invoke) {
-                await this._signInDesktop(provider, invoke);
-                return;
-            }
 
             if (isNative) {
                 const res = await fetch(`${AUTH_BASE_URL}/api/auth/sign-in/social`, {
@@ -424,7 +321,7 @@ export class AuthManager {
                 if (!res.ok || data?.error || data?.message) {
                     throw new Error(getErrorMessage(data, `OAuth URL fetch failed (${res.status})`));
                 }
-                throw new Error(`Unexpected response from auth server: ${JSON.stringify(data)}`);
+                throw new Error(`Unexpected Response From Auth Server: ${JSON.stringify(data)}`);
             }
 
             await authClient.signIn.social({
@@ -434,7 +331,7 @@ export class AuthManager {
             });
         } catch (error) {
             console.error('Login failed:', error);
-            alert(`Login failed: ${error.message}`);
+            showNotification(`Sign In Failed: ${error.message}`, 'error');
         }
     }
 
@@ -448,20 +345,24 @@ export class AuthManager {
         return this._signInSocial('discord');
     }
 
+    _completeSignIn(data) {
+        storeAuthToken(data?.token);
+        this.user = normalizeUser(data.user);
+        this.updateUI(this.user);
+        this.authListeners.forEach((listener) => listener(this.user));
+        return this.user;
+    }
+
     async signInWithEmail(email, password) {
         try {
             const { data, error } = await authClient.signIn.email({ email, password });
             if (error) throw authError(error);
 
-            storeAuthToken(data?.token);
-            this.user = normalizeUser(data.user);
-            this.updateUI(this.user);
-            this.authListeners.forEach((listener) => listener(this.user));
-            return this.user;
+            return this._completeSignIn(data);
         } catch (error) {
             if (error.code !== 'EMAIL_NOT_VERIFIED') {
                 console.error('Email Login failed:', error);
-                alert(`Login failed: ${error.message}`);
+                showNotification(`Sign In Failed: ${error.message}`, 'error');
             }
             throw error;
         }
@@ -475,12 +376,8 @@ export class AuthManager {
             body: JSON.stringify({ email, password, otp }),
         });
         const data = await readAuthResponse(response);
-        if (!response.ok) throw authError({ ...data, message: getErrorMessage(data, 'Verification failed') });
-        storeAuthToken(data?.token);
-        this.user = normalizeUser(data.user);
-        this.updateUI(this.user);
-        this.authListeners.forEach((listener) => listener(this.user));
-        return this.user;
+        if (!response.ok) throw authError({ ...data, message: getErrorMessage(data, 'Verification Failed') });
+        return this._completeSignIn(data);
     }
 
     async signUpWithEmail(email, password) {
@@ -492,15 +389,11 @@ export class AuthManager {
             });
             if (error) throw authError(error);
 
-            storeAuthToken(data?.token);
-            this.user = normalizeUser(data.user);
-            this.updateUI(this.user);
-            this.authListeners.forEach((listener) => listener(this.user));
-            return this.user;
+            return this._completeSignIn(data);
         } catch (error) {
             if (error.code !== 'EMAIL_NOT_VERIFIED') {
                 console.error('Sign Up failed:', error);
-                alert(`Sign Up failed: ${error.message}`);
+                showNotification(`Sign Up Failed: ${error.message}`, 'error');
             }
             throw error;
         }
@@ -513,17 +406,17 @@ export class AuthManager {
                 redirectTo: window.location.origin + '/reset-password',
             });
             if (error) throw new Error(error.message);
-            alert(`Password reset email sent to ${email}`);
+            showNotification(`Password Reset Email Sent to ${email}`, 'success');
         } catch (error) {
             console.error('Password reset failed:', error);
-            alert(`Failed to send reset email: ${error.message}`);
+            showNotification(`The Reset Email Could Not Be Sent. ${error.message}`, 'error');
             throw error;
         }
     }
 
     async resetPassword(token, password, confirmPassword) {
         if (password !== confirmPassword) {
-            throw new Error('Passwords do not match');
+            throw new Error('The Passwords Do Not Match. Enter the Same Password Twice.');
         }
         try {
             const { error } = await authClient.resetPassword({ newPassword: password, token });
@@ -554,91 +447,65 @@ export class AuthManager {
     }
 
     updateUI(user) {
-        const connectBtn = document.getElementById('auth-connect-btn');
-        const clearDataBtn = document.getElementById('auth-clear-cloud-btn');
-        const statusText = document.getElementById('auth-status');
-        const emailContainer = document.getElementById('email-auth-container');
-        const emailToggleBtn = document.getElementById('toggle-email-auth-btn');
-        const githubBtn = document.getElementById('auth-github-btn');
-        const discordBtn = document.getElementById('auth-discord-btn');
+        const options = document.getElementById('auth-buttons-container');
+        if (!options) return;
 
-        if (!connectBtn) return;
+        // Behind the sign-in gate nobody reaches this page signed out
+        const isSignedIn = !!user || !!window.__AUTH_GATE__;
+        options.hidden = isSignedIn;
+        document.getElementById('account-signed-in').hidden = !isSignedIn;
+        document.getElementById('account-privacy').hidden = isSignedIn;
+        document.getElementById('auth-status').textContent = user
+            ? `Signed In as ${user.email}`
+            : isSignedIn
+              ? 'Signed In'
+              : 'Sign In to Sync Your Library Across Devices.';
 
-        const setUnavailable = (btn, label, off) => {
+        const clearCloudBtn = document.getElementById('auth-clear-cloud-btn');
+        if (clearCloudBtn) clearCloudBtn.closest('.setting-item').hidden = !user;
+
+        // The server already chose the database
+        const customDbBtn = document.getElementById('custom-db-btn');
+        if (customDbBtn) {
+            customDbBtn.closest('.setting-item').hidden = !!window.__AUTH_GATE__ && !!window.__POCKETBASE_URL__;
+        }
+
+        const setUnavailable = (btn, label, unavailable) => {
             if (!btn) return;
-            btn.disabled = off;
-            btn.classList.toggle('auth-unavailable', off);
-            if (off) {
-                btn.textContent = `${label} (temporarily unavailable)`;
-                btn.title = 'Temporarily unavailable';
-                btn.onclick = null;
+            btn.disabled = unavailable;
+            const span = btn.querySelector('span');
+            if (span) {
+                span.textContent = unavailable ? `${label} (Temporarily Unavailable)` : label;
+            }
+            if (unavailable) {
+                btn.title = 'Temporarily Unavailable';
             } else {
                 btn.removeAttribute('title');
             }
         };
-        setUnavailable(connectBtn, '', false);
 
-        if (window.__AUTH_GATE__) {
-            connectBtn.textContent = 'Sign Out';
-            connectBtn.classList.add('danger');
-            connectBtn.onclick = () => this.signOut();
-            if (clearDataBtn) clearDataBtn.style.display = 'none';
-            if (emailContainer) emailContainer.style.display = 'none';
-            if (emailToggleBtn) emailToggleBtn.style.display = 'none';
-            if (githubBtn) githubBtn.style.display = 'none';
-            if (discordBtn) discordBtn.style.display = 'none';
-            if (statusText) statusText.textContent = user ? `Signed in as ${user.email}` : 'Signed in';
+        const isDefaultAuth = AUTH_BASE_URL === 'https://api.monochrome.st';
+        setUnavailable(
+            document.getElementById('auth-connect-btn'),
+            'Continue with Google',
+            !isSignedIn && isDefaultAuth
+        );
+        setUnavailable(
+            document.getElementById('auth-github-btn'),
+            'Continue with GitHub',
+            !isSignedIn && isDefaultAuth
+        );
 
-            const accountPage = document.getElementById('page-account');
-            if (accountPage) {
-                const title = accountPage.querySelector('.section-title');
-                if (title) title.textContent = 'Account';
-                accountPage.querySelectorAll('.account-content > p, .account-content > div').forEach((el) => {
-                    if (el.id !== 'auth-status' && el.id !== 'auth-buttons-container') {
-                        el.style.display = 'none';
-                    }
-                });
-            }
-
-            const customDbBtn = document.getElementById('custom-db-btn');
-            if (customDbBtn) {
-                const pbFromEnv = !!window.__POCKETBASE_URL__;
-                if (pbFromEnv) {
-                    const settingItem = customDbBtn.closest('.setting-item');
-                    if (settingItem) settingItem.style.display = 'none';
-                }
-            }
-
-            return;
-        }
-
-        if (user) {
-            connectBtn.textContent = 'Sign Out';
-            connectBtn.classList.add('danger');
-            connectBtn.onclick = () => this.signOut();
-
-            if (clearDataBtn) clearDataBtn.style.display = 'block';
-            if (emailContainer) emailContainer.style.display = 'none';
-            if (emailToggleBtn) emailToggleBtn.style.display = 'none';
-            if (githubBtn) githubBtn.style.display = 'none';
-            if (discordBtn) discordBtn.style.display = 'none';
-            if (statusText) statusText.textContent = `Signed in as ${user.email}`;
-        } else {
-            connectBtn.classList.remove('danger');
-            setUnavailable(connectBtn, 'Connect with Google', true);
-
-            if (clearDataBtn) clearDataBtn.style.display = 'none';
-            if (emailToggleBtn) emailToggleBtn.style.display = 'inline-block';
-            if (githubBtn) {
-                githubBtn.style.display = 'inline-block';
-                setUnavailable(githubBtn, 'Connect with GitHub', true);
-            }
-            if (discordBtn) {
-                discordBtn.style.display = 'inline-block';
-                discordBtn.onclick = () => this.signInWithDiscord();
-            }
-            if (statusText) statusText.textContent = 'Sync your library across devices';
-        }
+        if (options.dataset.bound) return;
+        options.dataset.bound = 'true';
+        document.getElementById('auth-connect-btn').addEventListener('click', () => {
+            if (!document.getElementById('auth-connect-btn').disabled) void this.signInWithGoogle();
+        });
+        document.getElementById('auth-github-btn').addEventListener('click', () => {
+            if (!document.getElementById('auth-github-btn').disabled) void this.signInWithGitHub();
+        });
+        document.getElementById('auth-discord-btn').addEventListener('click', () => this.signInWithDiscord());
+        document.getElementById('auth-sign-out-btn').addEventListener('click', () => this.signOut());
     }
 }
 

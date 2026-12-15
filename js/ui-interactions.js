@@ -1,29 +1,31 @@
 //js/ui-interactions.js
-import { toSeconds } from './duration.js';
 import {
-    formatTime,
     getTrackTitle,
     getTrackArtists,
     escapeHtml,
     createQualityBadgeHTML,
     formatQualityBadgeText,
-    positionMenu,
+    createPlaceholder,
+    formatCount,
 } from './utils.js';
 import { sidePanelManager } from './side-panel.js';
-import { removeModal } from './modal.js';
-import { downloadQualitySettings, contentBlockingSettings } from './storage.js';
+import { openContextMenu } from './events.js';
+import { saveTracksToFavorites } from './favorites.js';
+import { openPlaylistPicker } from './playlistDialogs.js';
+import { downloadQualitySettings, contentBlockingSettings, settingsUiState } from './storage.js';
 import { db } from './db.js';
 import { syncManager } from './accounts/pocketbase.js';
-import { showNotification, downloadTracks } from './downloads.js';
+import { showNotification } from './notifications.js';
+import { downloadTracks } from './downloads.js';
 import {
     SVG_CLOSE,
-    SVG_BIN,
-    SVG_HEART,
     SVG_DOWNLOAD,
-    SVG_HEART_FILLED,
-    SVG_SQUARE_PEN,
-    SVG_TRASH,
     SVG_GRIP,
+    SVG_HEART,
+    SVG_HEART_FILLED,
+    SVG_LIST_PLUS,
+    SVG_PLAY,
+    SVG_TRASH,
 } from './icons.js';
 import { hapticSuccess } from './haptics.js';
 import { coverQueryAttr } from './covers.js';
@@ -48,9 +50,6 @@ export function updateLocalFilesSupportUI() {
 }
 
 export function initializeUIInteractions(player, api, ui) {
-    const sidebar = document.querySelector('.sidebar');
-    const sidebarOverlay = document.getElementById('sidebar-overlay');
-    const hamburgerBtn = document.getElementById('hamburger-btn');
     const queueBtn = document.getElementById('queue-btn');
     const libraryPage = document.getElementById('page-library');
 
@@ -90,10 +89,8 @@ export function initializeUIInteractions(player, api, ui) {
                     const updatedFolder = await db.addPlaylistToFolder(folderId, playlistId);
                     await syncManager.syncUserFolder(updatedFolder, 'update');
                     const subtitle = folderCard.querySelector('.card-subtitle');
-                    if (subtitle) {
-                        subtitle.textContent = `${updatedFolder.playlists.length} playlists`;
-                    }
-                    showNotification('Playlist added to folder');
+                    if (subtitle) subtitle.textContent = formatCount(updatedFolder.playlists.length, 'Playlist');
+                    showNotification(`Added to ${updatedFolder.name}`);
                 }
             }
         };
@@ -111,48 +108,25 @@ export function initializeUIInteractions(player, api, ui) {
     const QUEUE_VIRTUALIZATION_THRESHOLD = 1500;
     const QUEUE_MAX_RENDERED = 1000;
     const QUEUE_CHUNK_SIZE = 200;
-    const ESTIMATED_ITEM_HEIGHT = 58;
-
-    // Sidebar mobile
-    hamburgerBtn.addEventListener('click', () => {
-        sidebar.classList.add('is-open');
-        sidebarOverlay.classList.add('is-visible');
-    });
-
-    const closeSidebar = () => {
-        sidebar.classList.remove('is-open');
-        sidebarOverlay.classList.remove('is-visible');
-    };
-
-    sidebarOverlay.addEventListener('click', closeSidebar);
-
-    sidebar.addEventListener('click', (e) => {
-        if (e.target.closest('a')) {
-            closeSidebar();
-        }
-    });
+    const ESTIMATED_ITEM_HEIGHT = 56;
 
     // Queue panel
     const renderQueueControls = async (container) => {
         const currentQueue = player.getCurrentQueue();
         const showActionBtns = currentQueue.length > 0;
 
+        const queueButton = (id, label, icon) =>
+            `<button type="button" id="${id}" class="btn-icon" aria-label="${label}" data-tooltip="${label}">${icon}</button>`;
         container.innerHTML = `
-            <button id="download-queue-btn" class="btn-icon" title="Download Queue" style="display: ${showActionBtns ? 'flex' : 'none'}">
-                ${SVG_DOWNLOAD(20)}
-            </button>
-            <button id="like-queue-btn" class="btn-icon" title="Add Queue to Liked" style="display: ${showActionBtns ? 'flex' : 'none'}">
-                ${SVG_HEART(20)}
-            </button>
-            <button id="add-queue-to-playlist-btn" class="btn-icon" title="Add Queue to Playlist" style="display: ${showActionBtns ? 'flex' : 'none'}">
-                ${SVG_SQUARE_PEN(20)}
-            </button>
-            <button id="clear-queue-btn" class="btn-icon" title="Clear Queue" style="display: ${showActionBtns ? 'flex' : 'none'}">
-                ${SVG_TRASH(20)}
-            </button>
-            <button id="close-side-panel-btn" class="btn-icon" title="Close">
-                ${SVG_CLOSE(20)}
-            </button>
+            ${
+                showActionBtns
+                    ? queueButton('download-queue-btn', 'Download Queue', SVG_DOWNLOAD(20)) +
+                      queueButton('like-queue-btn', 'Save Queue to Library', SVG_HEART(20)) +
+                      queueButton('add-queue-to-playlist-btn', 'Add Queue to Playlist', SVG_LIST_PLUS(20)) +
+                      queueButton('clear-queue-btn', 'Clear Queue', SVG_TRASH(20))
+                    : ''
+            }
+            ${queueButton('close-side-panel-btn', 'Close Queue', SVG_CLOSE(20))}
         `;
 
         container.querySelector('#close-side-panel-btn').addEventListener('click', () => {
@@ -169,20 +143,12 @@ export function initializeUIInteractions(player, api, ui) {
         const likeBtn = container.querySelector('#like-queue-btn');
         if (likeBtn) {
             likeBtn.addEventListener('click', async () => {
-                let addedCount = 0;
-                for (const track of currentQueue) {
-                    const wasAdded = await db.toggleFavorite('track', track);
-                    if (wasAdded) {
-                        await syncManager.syncLibraryItem('track', track, true);
-                        addedCount++;
-                    }
-                }
-
-                if (addedCount > 0) {
-                    showNotification(`Added ${addedCount} track${addedCount > 1 ? 's' : ''} to Liked`);
-                } else {
-                    showNotification('All tracks in queue are already liked');
-                }
+                const added = await saveTracksToFavorites(currentQueue);
+                showNotification(
+                    added > 0
+                        ? `Saved ${formatCount(added, 'Track')} to Library`
+                        : 'Every Track in the Queue Is Already Saved'
+                );
 
                 await refreshQueuePanel();
             });
@@ -190,71 +156,7 @@ export function initializeUIInteractions(player, api, ui) {
 
         const addToPlaylistBtn = container.querySelector('#add-queue-to-playlist-btn');
         if (addToPlaylistBtn) {
-            addToPlaylistBtn.addEventListener('click', async () => {
-                const playlists = await db.getPlaylists();
-                if (playlists.length === 0) {
-                    showNotification('No playlists yet. Create one first.');
-                    return;
-                }
-
-                const modal = document.createElement('div');
-                modal.className = 'modal active';
-                modal.innerHTML = `
-                    <div class="modal-overlay"></div>
-                    <div class="modal-content">
-                        <h3>Add Queue to Playlist</h3>
-                        <div class="modal-list">
-                            ${playlists
-                                .map(
-                                    (p) => `
-                                <div class="modal-option" data-id="${p.id}">${escapeHtml(p.name)}</div>
-                            `
-                                )
-                                .join('')}
-                        </div>
-                        <div class="modal-actions">
-                            <button class="btn-secondary cancel-btn">Cancel</button>
-                        </div>
-                    </div>
-                `;
-
-                document.body.appendChild(modal);
-
-                const closeModal = () => {
-                    removeModal(modal);
-                };
-
-                modal.addEventListener('click', async (e) => {
-                    if (e.target.classList.contains('modal-overlay') || e.target.classList.contains('cancel-btn')) {
-                        closeModal();
-                        return;
-                    }
-
-                    const option = e.target.closest('.modal-option');
-                    if (option) {
-                        const playlistId = option.dataset.id;
-                        const playlistName = option.textContent;
-
-                        try {
-                            let addedCount = 0;
-                            for (const track of currentQueue) {
-                                await db.addTrackToPlaylist(playlistId, track);
-                                addedCount++;
-                            }
-
-                            const updatedPlaylist = await db.getPlaylist(playlistId);
-                            await syncManager.syncUserPlaylist(updatedPlaylist, 'update');
-
-                            showNotification(`Added ${addedCount} tracks to playlist: ${playlistName}`);
-                        } catch (error) {
-                            console.error('Failed to add tracks to playlist:', error);
-                            showNotification('Failed to add tracks to playlist');
-                        }
-
-                        closeModal();
-                    }
-                });
-            });
+            addToPlaylistBtn.addEventListener('click', () => openPlaylistPicker(currentQueue));
         }
 
         const clearBtn = container.querySelector('#clear-queue-btn');
@@ -271,18 +173,22 @@ export function initializeUIInteractions(player, api, ui) {
         const isPlaying = index === player.currentQueueIndex;
         const isBlocked = contentBlockingSettings?.shouldHideTrack(track);
         const trackTitle = getTrackTitle(track);
+        const title = escapeHtml(trackTitle);
+        const playButton = isBlocked
+            ? `<span class="track-title">${title}</span>`
+            : `<button type="button" class="track-title track-play-btn" aria-label="Play ${title}" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${SVG_PLAY(14)}<span>${title}</span></button>`;
         const trackArtists = getTrackArtists(track, { fallback: 'Unknown' });
         let qualityBadge = '';
         if (isPlaying && player.currentStreamInfo) {
             const badgeText = formatQualityBadgeText(player.currentStreamInfo, null, player.quality);
             if (badgeText) {
-                qualityBadge = `<span class="quality-badge quality-hires" title="${escapeHtml(badgeText)}">${escapeHtml(badgeText)}</span>`;
+                qualityBadge = `<span class="quality-badge quality-hires" data-tooltip="${escapeHtml(badgeText)}">${escapeHtml(badgeText)}</span>`;
             }
         } else {
             qualityBadge = createQualityBadgeHTML(track);
         }
         const blockedTitle = isBlocked
-            ? `title="Blocked: ${contentBlockingSettings.isTrackBlocked(track.id) ? 'Track blocked' : contentBlockingSettings.isArtistBlocked(track.artist?.id) ? 'Artist blocked' : 'Album blocked'}"`
+            ? `data-tooltip="${contentBlockingSettings.isTrackBlocked(track.id) ? 'You Blocked This Track' : contentBlockingSettings.isArtistBlocked(track.artist?.id) ? 'You Blocked This Artist' : 'You Blocked This Album'}"`
             : '';
 
         const isVideo = track.type === 'video';
@@ -295,19 +201,18 @@ export function initializeUIInteractions(player, api, ui) {
                 ${SVG_GRIP(16)}
             </div>
             <div class="track-item-info">
-                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}"${coverQueryAttr(track)}
+                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}"${coverQueryAttr(track)} alt=""
                      class="track-item-cover" loading="lazy">
                 <div class="track-item-details">
-                    <div class="title">${escapeHtml(trackTitle)} ${qualityBadge}</div>
+                    <div class="title">${playButton}${qualityBadge}</div>
                     <div class="artist">${escapeHtml(trackArtists)}</div>
                 </div>
             </div>
-            <div class="track-item-duration">${isBlocked || !toSeconds(track.duration) ? '--:--' : formatTime(track.duration)}</div>
-            <button class="queue-like-btn" data-action="toggle-like" title="Add to Liked">
+            <button type="button" class="btn-icon queue-like-btn like-btn" data-action="toggle-like" aria-label="Save to Library" data-tooltip="Save to Library">
                 ${SVG_HEART(20)}
             </button>
-            <button class="queue-remove-btn" data-track-index="${index}" title="Remove from queue">
-                ${SVG_BIN(20)}
+            <button type="button" class="btn-icon queue-remove-btn" data-track-index="${index}" aria-label="Remove From Queue" data-tooltip="Remove From Queue">
+                ${SVG_CLOSE(20)}
             </button>
         </div>
     `;
@@ -461,6 +366,21 @@ export function initializeUIInteractions(player, api, ui) {
     const attachQueueListeners = async (container) => {
         if (container._queueListenersAttached) return;
 
+        container.addEventListener('keydown', async (e) => {
+            if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !['ArrowUp', 'ArrowDown'].includes(e.key)) return;
+            const button = e.target.closest('.track-play-btn');
+            if (!button) return;
+            e.preventDefault();
+            if (e.repeat) return;
+            const index = Number(button.closest('.queue-track-item').dataset.queueIndex);
+            const destination = index + (e.key === 'ArrowUp' ? -1 : 1);
+            if (destination < 0 || destination >= player.getCurrentQueue().length) return;
+            await player.moveInQueue(index, destination);
+            await refreshQueuePanel();
+            container.querySelector(`[data-queue-index="${destination}"] .track-play-btn`)?.focus();
+            showNotification(`Moved Track to Position ${destination + 1}`);
+        });
+
         container.addEventListener('click', async (e) => {
             const item = e.target.closest('.queue-track-item');
             if (!item) return;
@@ -469,8 +389,14 @@ export function initializeUIInteractions(player, api, ui) {
             const removeBtn = e.target.closest('.queue-remove-btn');
             if (removeBtn) {
                 e.stopPropagation();
+                const shouldRestoreFocus = document.activeElement === removeBtn;
                 player.removeFromQueue(index);
                 await refreshQueuePanel();
+                if (shouldRestoreFocus) {
+                    const nextIndex = Math.min(index, player.getCurrentQueue().length - 1);
+                    const destination = container.querySelector(`[data-queue-index="${nextIndex}"] .queue-remove-btn`);
+                    (destination || document.getElementById('side-panel-title'))?.focus();
+                }
                 return;
             }
 
@@ -486,15 +412,17 @@ export function initializeUIInteractions(player, api, ui) {
                     likeBtn.innerHTML = added ? SVG_HEART_FILLED(20) : SVG_HEART(20);
 
                     await hapticSuccess();
-                    showNotification(added ? `Added to Liked: ${track.title}` : `Removed from Liked: ${track.title}`);
+                    showNotification(added ? `Saved ${track.title} to Library` : `Removed ${track.title} From Library`);
                 }
                 return;
             }
 
             if (item.classList.contains('blocked')) return;
 
+            const focusedPlay = e.target.closest('.track-play-btn') === document.activeElement;
             player.playAtIndex(index);
             await refreshQueuePanel();
+            if (focusedPlay) container.querySelector(`[data-queue-index="${index}"] .track-play-btn`)?.focus();
         });
 
         container.addEventListener('contextmenu', async (e) => {
@@ -503,25 +431,12 @@ export function initializeUIInteractions(player, api, ui) {
 
             e.preventDefault();
             const index = parseInt(item.dataset.queueIndex);
-            const contextMenu = document.getElementById('context-menu');
-            if (contextMenu) {
-                const track = player.getCurrentQueue()[index];
-                if (track) {
-                    const isLiked = await db.isFavorite('track', track.id);
-                    const likeItem = contextMenu.querySelector('li[data-action="toggle-like"]');
-                    if (likeItem) {
-                        likeItem.textContent = isLiked ? 'Unlike' : 'Like';
-                    }
-
-                    const trackMixItem = contextMenu.querySelector('li[data-action="track-mix"]');
-                    if (trackMixItem) {
-                        const hasMix = track.mixes && track.mixes.TRACK_MIX;
-                        trackMixItem.style.display = hasMix ? 'block' : 'none';
-                    }
-
-                    positionMenu(contextMenu, e.clientX, e.clientY);
-                    contextMenu._contextTrack = track;
-                }
+            const track = player.getCurrentQueue()[index];
+            if (track && !track.isLocal) {
+                await openContextMenu(document.getElementById('context-menu'), track, track.type || 'track', {
+                    x: e.clientX,
+                    y: e.clientY,
+                });
             }
         });
 
@@ -534,7 +449,7 @@ export function initializeUIInteractions(player, api, ui) {
         const currentQueue = player.getCurrentQueue();
 
         if (currentQueue.length === 0) {
-            container.innerHTML = '<div class="placeholder-text">Queue is empty.</div>';
+            container.innerHTML = createPlaceholder('The Queue Is Empty. Play Something to Fill It.');
             queueStartIndex = 0;
             queueEndIndex = QUEUE_MAX_RENDERED;
             return;
@@ -555,7 +470,7 @@ export function initializeUIInteractions(player, api, ui) {
             const bottomSpacerHeight = (currentQueue.length - queueEndIndex) * ESTIMATED_ITEM_HEIGHT;
 
             container.innerHTML = `
-                <div class="queue-virtual-container" style="padding: 0.5rem">
+                <div class="queue-virtual-container">
                     <div id="queue-top-sentinel" style="height: 20px; margin-top: ${topSpacerHeight}px"></div>
                     <div class="queue-items-wrapper">
                         ${visibleTracks.map((track, i) => renderQueueItemHTML(track, queueStartIndex + i)).join('')}
@@ -596,7 +511,7 @@ export function initializeUIInteractions(player, api, ui) {
             topObserver.observe(container.querySelector('#queue-top-sentinel'));
             bottomObserver.observe(container.querySelector('#queue-bottom-sentinel'));
         } else {
-            container.innerHTML = `<div style="padding: 0.5rem">${currentQueue.map((track, index) => renderQueueItemHTML(track, index)).join('')}</div>`;
+            container.innerHTML = currentQueue.map((track, index) => renderQueueItemHTML(track, index)).join('');
             if (topObserver) topObserver.disconnect();
             if (bottomObserver) bottomObserver.disconnect();
         }
@@ -666,134 +581,49 @@ export function initializeUIInteractions(player, api, ui) {
                     const updatedFolder = await db.addPlaylistToFolder(folderId, playlistId);
                     await syncManager.syncUserFolder(updatedFolder, 'update');
                     window.dispatchEvent(new HashChangeEvent('hashchange'));
-                    showNotification('Playlist added to folder');
+                    showNotification(`Added to ${updatedFolder.name}`);
                 } catch (error) {
                     console.error('Failed to add playlist to folder:', error);
-                    showNotification('Failed to add playlist to folder', 'error');
+                    showNotification('Could Not Add the Playlist to This Folder. Try Again.', 'error');
                 }
             }
         });
     }
 
-    // Search and Library tabs
-    document.querySelectorAll('.search-tab').forEach((tab) => {
+    // Tabs of a page (search, library, podcasts, settings) show the panel named after the tab
+    const TAB_PANEL_PREFIXES = {
+        'page-library': 'library-tab-',
+        'page-podcasts-browse': 'podcasts-tab-',
+        'page-search': 'search-tab-',
+        'page-settings': 'settings-tab-',
+    };
+    document.querySelectorAll('.page .search-tab, .settings-tab').forEach((tab) => {
+        const page = tab.closest('.page');
+        const prefix = TAB_PANEL_PREFIXES[page.id];
+        if (!prefix) return;
+        tab.setAttribute('aria-controls', `${prefix}${tab.dataset.tab}`);
         tab.addEventListener('click', () => {
-            const page = tab.closest('.page');
-            if (!page) return;
+            tab.parentElement.querySelectorAll('[role="tab"]').forEach((other) => {
+                other.classList.toggle('active', other === tab);
+                other.setAttribute('aria-selected', String(other === tab));
+            });
+            page.querySelectorAll('.search-tab-content, .settings-tab-content').forEach((panel) => {
+                panel.classList.toggle('active', panel.id === `${prefix}${tab.dataset.tab}`);
+            });
 
-            page.querySelectorAll('.search-tab').forEach((t) => t.classList.remove('active'));
-            page.querySelectorAll('.search-tab-content').forEach((c) => c.classList.remove('active'));
-
-            tab.classList.add('active');
-
-            const prefix = page.id === 'page-library' ? 'library-tab-' : 'search-tab-';
-            const contentId = `${prefix}${tab.dataset.tab}`;
-            document.getElementById(contentId)?.classList.add('active');
-
-            if (tab.dataset.tab === 'local') {
-                updateLocalFilesSupportUI();
+            if (tab.dataset.tab === 'local') updateLocalFilesSupportUI();
+            if (page.id === 'page-settings') settingsUiState.setActiveTab(tab.dataset.tab);
+            if (page.id === 'page-library') {
+                document.getElementById('library-toolbar').hidden = ['tracks', 'local'].includes(tab.dataset.tab);
             }
         });
     });
 
-    // Settings tabs
-    document.querySelectorAll('.settings-tab').forEach((tab) => {
-        tab.addEventListener('click', () => {
-            document.querySelectorAll('.settings-tab').forEach((t) => t.classList.remove('active'));
-            document.querySelectorAll('.settings-tab-content').forEach((c) => c.classList.remove('active'));
-
-            tab.classList.add('active');
-
-            const contentId = `settings-tab-${tab.dataset.tab}`;
-            document.getElementById(contentId)?.classList.add('active');
-
-            // Save active tab
-            import('./storage.js')
-                .then(({ settingsUiState }) => {
-                    settingsUiState.setActiveTab(tab.dataset.tab);
-                })
-                .catch(console.error);
-        });
+    // Custom file pickers show the chosen file name next to their button
+    document.addEventListener('change', (e) => {
+        const name = e.target.closest?.('.file-picker')?.querySelector('.file-picker-name');
+        if (name) name.textContent = e.target.files[0]?.name || 'No File Chosen';
     });
-
-    // Tooltip for truncated text (desktop hover only)
-    const canUseHoverTooltips = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    let tooltipEl = null;
-
-    if (canUseHoverTooltips) {
-        tooltipEl = document.getElementById('custom-tooltip');
-        if (!tooltipEl) {
-            tooltipEl = document.createElement('div');
-            tooltipEl.id = 'custom-tooltip';
-            document.body.appendChild(tooltipEl);
-        }
-
-        const updateTooltipPosition = (e) => {
-            const x = e.clientX + 15;
-            const y = e.clientY + 15;
-
-            // Prevent going off-screen
-            const rect = tooltipEl.getBoundingClientRect();
-            const winWidth = window.innerWidth;
-            const winHeight = window.innerHeight;
-
-            let finalX = x;
-            let finalY = y;
-
-            if (x + rect.width > winWidth) {
-                finalX = e.clientX - rect.width - 10;
-            }
-
-            if (y + rect.height > winHeight) {
-                finalY = e.clientY - rect.height - 10;
-            }
-
-            // Ensure it stays within viewport
-            if (finalX < 5) finalX = 5;
-            if (finalY < 5) finalY = 5;
-            if (finalX + rect.width > winWidth - 5) finalX = winWidth - rect.width - 5;
-            if (finalY + rect.height > winHeight - 5) finalY = winHeight - rect.height - 5;
-
-            tooltipEl.style.transform = `translate(${finalX}px, ${finalY}px)`;
-            // Reset top/left to 0 since we use transform
-            tooltipEl.style.top = '0';
-            tooltipEl.style.left = '0';
-        };
-
-        document.body.addEventListener('mouseover', (e) => {
-            const selector =
-                '.card-title, .card-subtitle, .track-item-details .title, .track-item-details .artist, .now-playing-bar .artist, .now-playing-bar .album, .pinned-item-name';
-            const target = e.target.closest(selector);
-
-            if (target && !e.target.closest('.served-quality-badge')) {
-                // Remove native title if present to avoid double tooltip
-                if (target.hasAttribute('title')) {
-                    target.removeAttribute('title');
-                }
-
-                if (target.scrollWidth > target.clientWidth) {
-                    tooltipEl.innerHTML = target.innerHTML.trim();
-                    tooltipEl.classList.add('visible');
-                    updateTooltipPosition(e);
-
-                    const moveHandler = (moveEvent) => {
-                        updateTooltipPosition(moveEvent);
-                    };
-
-                    const outHandler = () => {
-                        tooltipEl.classList.remove('visible');
-                        target.removeEventListener('mousemove', moveHandler);
-                        target.removeEventListener('mouseleave', outHandler);
-                        target.removeEventListener('click', outHandler);
-                    };
-
-                    target.addEventListener('mousemove', moveHandler);
-                    target.addEventListener('mouseleave', outHandler);
-                    target.addEventListener('click', outHandler);
-                }
-            }
-        });
-    }
 
     document.body.addEventListener('mouseover', (e) => {
         const box = e.target.closest('.now-playing-bar .title-text');
@@ -835,25 +665,25 @@ export function initializeUIInteractions(player, api, ui) {
     };
 
     document.body.addEventListener('mouseover', (e) => {
-        const anchor = e.target.closest?.('.served-quality-badge');
+        const anchor = e.target instanceof Element ? e.target.closest('.served-quality-badge') : null;
         if (anchor) showStreamInfo(anchor);
     });
     document.body.addEventListener('mouseout', (e) => {
-        const anchor = e.target.closest?.('.served-quality-badge');
+        const anchor = e.target instanceof Element ? e.target.closest('.served-quality-badge') : null;
         if (anchor && !pinnedStreamInfo && !anchor.contains(e.relatedTarget)) hideStreamInfo();
     });
     document.body.addEventListener('focusin', (e) => {
-        const anchor = e.target.closest?.('.served-quality-badge');
+        const anchor = e.target instanceof Element ? e.target.closest('.served-quality-badge') : null;
         if (anchor) showStreamInfo(anchor);
     });
     document.body.addEventListener('focusout', (e) => {
-        if (e.target.closest?.('.served-quality-badge')) hideStreamInfo();
+        if (e.target instanceof Element && e.target.closest('.served-quality-badge')) hideStreamInfo();
     });
     // Capture phase so the click doesn't also trigger the title's navigation.
     document.addEventListener(
         'click',
         (e) => {
-            const anchor = e.target.closest?.('.served-quality-badge');
+            const anchor = e.target instanceof Element ? e.target.closest('.served-quality-badge') : null;
             if (!anchor) return;
             e.stopPropagation();
             if (pinnedStreamInfo) {
@@ -867,16 +697,7 @@ export function initializeUIInteractions(player, api, ui) {
     );
     window.addEventListener('scroll', hideStreamInfo, true);
 
-    // Hide tooltip and context menu on any click to be safe
     document.addEventListener('mousedown', (e) => {
-        if (tooltipEl) {
-            tooltipEl.classList.remove('visible');
-        }
-        if (!e.target.closest?.('.served-quality-badge')) hideStreamInfo();
-
-        const contextMenu = document.getElementById('context-menu');
-        if (contextMenu && contextMenu.style.display === 'block' && !contextMenu.contains(e.target)) {
-            contextMenu.style.display = 'none';
-        }
+        if (!(e.target instanceof Element && e.target.closest('.served-quality-badge'))) hideStreamInfo();
     });
 }

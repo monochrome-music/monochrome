@@ -71,44 +71,10 @@ export class PodcastsAPI {
                 `/search/byterm?q=${encodeURIComponent(query)}&max=${max}${clean}&pretty`,
                 options
             );
-
-            if (data.status !== 'true' || !data.feeds) {
-                return { items: [], total: 0 };
-            }
-
-            const podcasts = data.feeds.map((feed) => this.transformPodcast(feed));
-            return {
-                items: podcasts,
-                total: data.count || podcasts.length,
-            };
+            return this.toPodcastList(data);
         } catch (error) {
             if (error.name === 'AbortError') throw error;
             console.error('Podcast search failed:', error);
-            return { items: [], total: 0 };
-        }
-    }
-
-    async searchPodcastsByTitle(query, options = {}) {
-        try {
-            const max = options.max || 20;
-            const clean = options.clean ? '&clean' : '';
-            const data = await this.fetchWithRetry(
-                `/search/bytitle?q=${encodeURIComponent(query)}&max=${max}${clean}&pretty`,
-                options
-            );
-
-            if (data.status !== 'true' || !data.feeds) {
-                return { items: [], total: 0 };
-            }
-
-            const podcasts = data.feeds.map((feed) => this.transformPodcast(feed));
-            return {
-                items: podcasts,
-                total: data.count || podcasts.length,
-            };
-        } catch (error) {
-            if (error.name === 'AbortError') throw error;
-            console.error('Podcast search by title failed:', error);
             return { items: [], total: 0 };
         }
     }
@@ -167,16 +133,7 @@ export class PodcastsAPI {
             if (since) params.append('since', since);
             const queryString = params.toString().replace(/&pretty=$/, '');
             const data = await this.fetchWithRetry(`/podcasts/trending?${queryString}`, options);
-
-            if (data.status !== 'true' || !data.feeds) {
-                return { items: [], total: 0 };
-            }
-
-            const podcasts = data.feeds.map((feed) => this.transformPodcast(feed));
-            return {
-                items: podcasts,
-                total: data.count || podcasts.length,
-            };
+            return this.toPodcastList(data);
         } catch (error) {
             if (error.name === 'AbortError') throw error;
             console.error('Get trending podcasts failed:', error);
@@ -184,18 +141,10 @@ export class PodcastsAPI {
         }
     }
 
-    async testAuth() {
-        console.log('Testing PodcastIndex auth...');
-        try {
-            const response = await fetch(`${PODCASTINDEX_API_BASE}/hub/pubnotify?id=75075&pretty`, {
-                headers: await this.getAuthHeaders(),
-            });
-            const data = await response.json();
-            console.log('Test response:', data);
-            return data;
-        } catch (error) {
-            console.error('Auth test failed:', error);
-        }
+    toPodcastList(data) {
+        if (data.status !== 'true' || !data.feeds) return { items: [], total: 0 };
+        const items = data.feeds.map((feed) => this.transformPodcast(feed));
+        return { items, total: data.count || items.length };
     }
 
     transformPodcast(feed) {

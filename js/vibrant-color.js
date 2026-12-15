@@ -95,41 +95,21 @@ export function getVibrantColorFromImage(imgElement) {
 
     const imageData = ctx.getImageData(0, 0, w, h);
     const pixels = imageData.data;
-    const candidates = [];
 
-    // Iterate through pixels
-    for (let i = 0; i < pixels.length; i += 4) {
-        const r = pixels[i];
-        const g = pixels[i + 1];
-        const b = pixels[i + 2];
-        const a = pixels[i + 3];
-
-        if (a < 125) continue; // Skip transparent
-
-        const [h, s, l] = rgbToHsl(r, g, b);
-
-        // Filter out very dark, very bright, or very desaturated pixels for the "vibrant" candidate list
-        // Vibrant: High saturation (s > 0.3), Moderate lightness (0.3 < l < 0.8)
-        if (s >= 0.3 && l >= 0.3 && l <= 0.8) {
-            candidates.push({ r, g, b, h, s, l });
-        }
-    }
-
-    // If no candidates found with strict criteria, relax criteria
-    if (candidates.length === 0) {
+    const collectColors = (isUsable) => {
+        const colors = [];
         for (let i = 0; i < pixels.length; i += 4) {
-            const r = pixels[i];
-            const g = pixels[i + 1];
-            const b = pixels[i + 2];
-            const a = pixels[i + 3];
-            if (a < 125) continue;
+            const [r, g, b, a] = pixels.subarray(i, i + 4);
+            if (a < 125) continue; // Skip transparent
             const [h, s, l] = rgbToHsl(r, g, b);
-            // Allow anything not practically black or white
-            if (l > 0.1 && l < 0.95) {
-                candidates.push({ r, g, b, h, s, l });
-            }
+            if (isUsable(s, l)) colors.push({ r, g, b, h, s, l });
         }
-    }
+        return colors;
+    };
+
+    // Prefer vibrant colours. Without any, accept everything that is not practically black or white.
+    let candidates = collectColors((s, l) => s >= 0.3 && l >= 0.3 && l <= 0.8);
+    if (candidates.length === 0) candidates = collectColors((_s, l) => l > 0.1 && l < 0.95);
 
     // If still no candidates, return null (caller will handle fallback to default)
     if (candidates.length === 0) return null;

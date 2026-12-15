@@ -121,106 +121,6 @@ export function findBestMatch(
 }
 
 /**
- * Helper function to get track artists string
- */
-function getTrackArtists(track) {
-    if (track.artists && track.artists.length > 0) {
-        return track.artists.map((artist) => artist.name).join(', ');
-    }
-    return track.artist?.name || 'Unknown Artist';
-}
-
-/**
- * Generates CSV playlist export
- * @param {Object} _playlist - Playlist metadata
- * @param {Array} tracks - Array of track objects
- * @returns {string} CSV content
- */
-export function generateCSV(_playlist, tracks) {
-    const headers = ['Track Name', 'Artist Name(s)', 'Album', 'Duration'];
-    let content = headers.map((h) => `"${h}"`).join(',') + '\n';
-
-    tracks.forEach((track) => {
-        const title = (track.title || '').replace(/"/g, '""');
-        const artist = getTrackArtists(track).replace(/"/g, '""');
-        const album = (track.album?.title || '').replace(/"/g, '""');
-        const duration = formatDuration(track.duration || 0);
-
-        content += `"${title}","${artist}","${album}","${duration}"\n`;
-    });
-
-    return content;
-}
-
-/**
- * Generates XSPF (XML Shareable Playlist Format) export
- * @param {Object} playlist - Playlist metadata
- * @param {Array} tracks - Array of track objects
- * @returns {string} XSPF XML content
- */
-export function generateXSPF(playlist, tracks) {
-    const date = new Date().toISOString();
-
-    let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
-    xml += '<playlist xmlns="http://xspf.org/ns/0/" version="1">\n';
-    xml += `  <title>${escapeXml(playlist.title || 'Unknown Playlist')}</title>\n`;
-    xml += `  <creator>${escapeXml(playlist.artist || 'Various Artists')}</creator>\n`;
-    xml += `  <date>${date}</date>\n`;
-    xml += '  <trackList>\n';
-
-    tracks.forEach((track) => {
-        xml += '    <track>\n';
-        xml += `      <title>${escapeXml(track.title || 'Unknown Title')}</title>\n`;
-        xml += `      <creator>${escapeXml(getTrackArtists(track))}</creator>\n`;
-        if (track.album?.title) {
-            xml += `      <album>${escapeXml(track.album.title)}</album>\n`;
-        }
-        if (track.duration) {
-            xml += `      <duration>${Math.round(track.duration * 1000)}</duration>\n`;
-        }
-        xml += '    </track>\n';
-    });
-
-    xml += '  </trackList>\n';
-    xml += '</playlist>\n';
-
-    return xml;
-}
-
-/**
- * Generates generic XML playlist export
- * @param {Object} playlist - Playlist metadata
- * @param {Array} tracks - Array of track objects
- * @returns {string} XML content
- */
-export function generateXML(playlist, tracks) {
-    const date = new Date().toISOString();
-
-    let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
-    xml += '<playlist>\n';
-    xml += `  <name>${escapeXml(playlist.title || 'Unknown Playlist')}</name>\n`;
-    xml += `  <creator>${escapeXml(playlist.artist || 'Various Artists')}</creator>\n`;
-    xml += `  <created>${date}</created>\n`;
-    xml += `  <trackCount>${tracks.length}</trackCount>\n`;
-    xml += '  <tracks>\n';
-
-    tracks.forEach((track, index) => {
-        xml += '    <track>\n';
-        xml += `      <position>${index + 1}</position>\n`;
-        xml += `      <title>${escapeXml(track.title || '')}</title>\n`;
-        xml += `      <artist>${escapeXml(getTrackArtists(track) || '')}</artist>\n`;
-        xml += `      <album>${escapeXml(track.album?.title || '')}</album>\n`;
-        xml += `      <duration>${Math.round(track.duration || 0)}</duration>\n`;
-        xml += '    </track>\n';
-    });
-
-    xml += '  </tracks>\n';
-    xml += '</playlist>\n';
-
-    return xml;
-}
-
-/**
  * Parses CSV playlist format
  * @param {string} csvText - CSV content
  * @param {Function} api - API instance for searching tracks
@@ -399,7 +299,7 @@ export async function parseDynamicCSV(csvText, api, onProgress, options = {}) {
             onProgress({
                 current: i,
                 total: totalItems,
-                currentItem: trackName || artistName || albumName || 'Unknown item',
+                currentItem: trackName || artistName || albumName || 'Unknown Item',
                 type: itemType,
             });
         }
@@ -612,124 +512,6 @@ export async function importToLibrary(csvResult, db, onProgress, options = {}) {
     return results;
 }
 
-export async function parseCSV(csvText, api, onProgress, importOptions = {}) {
-    const lines = csvText.trim().split('\n');
-    if (lines.length < 2) return { tracks: [], missingTracks: [] };
-
-    const parseLine = (text) => {
-        const values = [];
-        let current = '';
-        let inQuote = false;
-
-        for (let i = 0; i < text.length; i++) {
-            const char = text[i];
-
-            if (char === '"') {
-                if (inQuote && text[i + 1] === '"') {
-                    current += '"';
-                    i++;
-                } else {
-                    inQuote = !inQuote;
-                }
-            } else if (char === ',' && !inQuote) {
-                values.push(current);
-                current = '';
-            } else {
-                current += char;
-            }
-        }
-        values.push(current);
-
-        return values.map((v) => v.trim().replace(/^"|"$/g, '').replace(/""/g, '"').trim());
-    };
-
-    const headers = parseLine(lines[0]);
-    const rows = lines.slice(1);
-
-    const tracks = [];
-    const missingTracks = [];
-    const totalTracks = rows.length;
-
-    for (let i = 0; i < rows.length; i++) {
-        const row = rows[i];
-        if (!row.trim()) continue;
-
-        const values = parseLine(row);
-
-        if (values.length >= headers.length) {
-            let trackTitle = '';
-            let artistNames = '';
-            let albumName = '';
-            let explicit = null;
-
-            headers.forEach((header, index) => {
-                const value = values[index];
-                if (!value) return;
-
-                const key = normalizeHeader(header);
-                if (HEADER_MAPPINGS.explicit.includes(key)) explicit = parseExplicit(value);
-                switch (key) {
-                    case 'track name':
-                    case 'title':
-                    case 'song':
-                    case 'name':
-                        trackTitle = value;
-                        break;
-                    case 'artist name(s)':
-                    case 'artist name':
-                    case 'artist':
-                    case 'artists':
-                    case 'creator':
-                        artistNames = value;
-                        break;
-                    case 'album':
-                    case 'album name':
-                        albumName = value;
-                        break;
-                }
-            });
-
-            if (onProgress) {
-                onProgress({
-                    current: i,
-                    total: totalTracks,
-                    currentTrack: trackTitle || 'Unknown track',
-                    currentArtist: artistNames || '',
-                });
-            }
-
-            if (trackTitle && artistNames) {
-                await new Promise((resolve) => setTimeout(resolve, 300));
-
-                try {
-                    const searchQuery = `"${trackTitle}" ${artistNames}`.trim();
-                    const searchResult = await api.searchTracks(searchQuery);
-
-                    if (searchResult.items && searchResult.items.length > 0) {
-                        const match = findBestMatch(
-                            searchResult.items,
-                            artistNames,
-                            albumName,
-                            importOptions,
-                            trackTitle,
-                            null,
-                            explicit
-                        );
-                        if (match) tracks.push(match);
-                        else missingTracks.push({ title: trackTitle, artist: artistNames, album: albumName });
-                    } else {
-                        missingTracks.push({ title: trackTitle, artist: artistNames, album: albumName });
-                    }
-                } catch {
-                    missingTracks.push({ title: trackTitle, artist: artistNames, album: albumName });
-                }
-            }
-        }
-    }
-
-    return { tracks, missingTracks };
-}
-
 /**
  * Parses JSPF (JSON Shareable Playlist Format)
  * @param {string} jspfText - JSPF JSON content
@@ -742,7 +524,7 @@ export async function parseJSPF(jspfText, api, onProgress) {
         const jspfData = JSON.parse(jspfText);
 
         if (!jspfData.playlist || !Array.isArray(jspfData.playlist.track)) {
-            throw new Error('Invalid JSPF format: missing playlist or track array');
+            throw new Error('Invalid JSPF Format: Missing Playlist or Track Array');
         }
 
         const playlist = jspfData.playlist;
@@ -760,7 +542,7 @@ export async function parseJSPF(jspfText, api, onProgress) {
                 onProgress({
                     current: i,
                     total: totalTracks,
-                    currentTrack: trackTitle || 'Unknown track',
+                    currentTrack: trackTitle || 'Unknown Track',
                     currentArtist: trackCreator || '',
                 });
             }
@@ -785,7 +567,7 @@ export async function parseJSPF(jspfText, api, onProgress) {
 
         return { tracks, missingTracks };
     } catch (error) {
-        throw new Error('Failed to parse JSPF: ' + error.message);
+        throw new Error('Failed to Parse JSPF: ' + error.message);
     }
 }
 
@@ -799,11 +581,11 @@ export async function parseJSPF(jspfText, api, onProgress) {
 export async function parseXSPF(xspfText, api, onProgress) {
     // Validate input to prevent potential XXE attacks
     if (!xspfText || typeof xspfText !== 'string' || xspfText.length > 10 * 1024 * 1024) {
-        throw new Error('Invalid XSPF content');
+        throw new Error('Invalid XSPF Content');
     }
     // Reject potential XXE payloads
     if (xspfText.includes('<!ENTITY') || xspfText.includes('<!DOCTYPE')) {
-        throw new Error('XSPF content contains potentially dangerous declarations');
+        throw new Error('XSPF Content Contains Potentially Dangerous Declarations');
     }
 
     const parser = new DOMParser();
@@ -824,7 +606,7 @@ export async function parseXSPF(xspfText, api, onProgress) {
             onProgress({
                 current: i,
                 total: totalTracks,
-                currentTrack: title || 'Unknown track',
+                currentTrack: title || 'Unknown Track',
                 currentArtist: creator || '',
             });
         }
@@ -860,11 +642,11 @@ export async function parseXSPF(xspfText, api, onProgress) {
 export async function parseXML(xmlText, api, onProgress) {
     // Validate input to prevent potential XXE attacks
     if (!xmlText || typeof xmlText !== 'string' || xmlText.length > 10 * 1024 * 1024) {
-        throw new Error('Invalid XML content');
+        throw new Error('Invalid XML Content');
     }
     // Reject potential XXE payloads
     if (xmlText.includes('<!ENTITY') || xmlText.includes('<!DOCTYPE')) {
-        throw new Error('XML content contains potentially dangerous declarations');
+        throw new Error('XML Content Contains Potentially Dangerous Declarations');
     }
 
     const parser = new DOMParser();
@@ -902,7 +684,7 @@ export async function parseXML(xmlText, api, onProgress) {
             onProgress({
                 current: i,
                 total: totalTracks,
-                currentTrack: title || 'Unknown track',
+                currentTrack: title || 'Unknown Track',
                 currentArtist: artist || '',
             });
         }
@@ -977,7 +759,7 @@ export async function parseM3U(m3uText, api, onProgress) {
             onProgress({
                 current: i,
                 total: totalTracks,
-                currentTrack: info.title || 'Unknown track',
+                currentTrack: info.title || 'Unknown Track',
                 currentArtist: info.artist || '',
             });
         }
@@ -1003,30 +785,4 @@ export async function parseM3U(m3uText, api, onProgress) {
     return { tracks, missingTracks };
 }
 
-/**
- * Formats duration in MM:SS format
- * @param {number} seconds - Duration in seconds
- * @returns {string} Formatted duration
- */
-function formatDuration(seconds) {
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
-}
-
-/**
- * Helper function to escape XML special characters
- */
-function escapeXml(text) {
-    if (!text) return '';
-    return text
-        .toString()
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-}
-
 // Export all functions
-export { getTrackArtists };

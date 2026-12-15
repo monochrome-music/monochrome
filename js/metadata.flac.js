@@ -1,8 +1,6 @@
-import { getCoverBlob, getTrackTitle } from './utils.js';
-import { getFullArtistString } from './utils.js';
 import { METADATA_STRINGS } from './METADATA_STRINGS.js';
 
-export const FLAC_MIME_TYPE = 'audio/flac';
+const FLAC_MIME_TYPE = 'audio/flac';
 const FLAC_BLOCK_TYPES = {
     /** This block has information about the whole stream, like sample rate, number of channels, total number of samples, etc. It must be present as the first metadata block in the stream. Other metadata blocks may follow, and ones that the decoder doesn't understand, it will skip. */
     StreamInfo: 0,
@@ -26,172 +24,7 @@ const FLAC_BLOCK_TYPES = {
     Picture: 6,
 };
 
-export async function readFlacMetadata(file, metadata) {
-    const arrayBuffer = await file.arrayBuffer();
-    const dataView = new DataView(arrayBuffer);
-
-    if (!isFlacFile(dataView)) return;
-
-    const blocks = parseFlacBlocks(dataView);
-    const vorbisBlock = blocks.find((b) => b.type === FLAC_BLOCK_TYPES.VorbisComment);
-    const pictureBlock = blocks.find((b) => b.type === FLAC_BLOCK_TYPES.Picture);
-    const streamInfo = blocks.find((b) => b.type === FLAC_BLOCK_TYPES.StreamInfo);
-
-    const artists = [];
-    if (vorbisBlock) {
-        const offset = vorbisBlock.offset;
-        const vendorLen = dataView.getUint32(offset, true);
-        let pos = offset + 4 + vendorLen;
-        const commentListLen = dataView.getUint32(pos, true);
-        pos += 4;
-
-        for (let i = 0; i < commentListLen; i++) {
-            const len = dataView.getUint32(pos, true);
-            pos += 4;
-            const comment = new TextDecoder().decode(new Uint8Array(arrayBuffer, pos, len));
-            pos += len;
-
-            const eqIdx = comment.indexOf('=');
-            if (eqIdx > -1) {
-                const key = comment.substring(0, eqIdx);
-                const value = comment.substring(eqIdx + 1);
-                const upperKey = key.toUpperCase();
-                if (upperKey === 'TITLE') metadata.title = value;
-                if (upperKey === 'ARTIST' || upperKey === 'ALBUMARTIST') {
-                    artists.push(value);
-                }
-                if (upperKey === 'ALBUM') metadata.album.title = value;
-                if (upperKey === 'ISRC') metadata.isrc = value;
-                if (upperKey === 'COPYRIGHT') metadata.copyright = value;
-                if (upperKey === 'ITUNESADVISORY') metadata.explicit = value === '1';
-            }
-        }
-    }
-
-    if (streamInfo) {
-        const offset = streamInfo.offset;
-
-        // Sample Rate is 20 bits spanning bytes 10, 11, and the first 4 bits of 12
-        const byte10 = dataView.getUint8(offset + 10);
-        const byte11 = dataView.getUint8(offset + 11);
-        const byte12 = dataView.getUint8(offset + 12);
-
-        // since data for some reason spans across multiple bytes, we need to combine them into one int
-        const sampleRate = (byte10 << 12) | (byte11 << 4) | (byte12 >> 4);
-
-        const byte13 = dataView.getUint8(offset + 13);
-        const tsHigh = byte13 & 0x0f;
-        const tsLow = dataView.getUint32(offset + 14, false);
-
-        // same thing for total samples
-        const totalSamples = tsHigh * 0x100000000 + tsLow;
-
-        if (sampleRate > 0) {
-            // beatiful
-            metadata.duration = totalSamples / sampleRate;
-        }
-    }
-
-    if (artists.length > 0) {
-        metadata.artists = artists.flatMap((a) => a.split(/; |\/|\\/)).map((name) => ({ name: name.trim() }));
-    }
-
-    if (pictureBlock) {
-        try {
-            let pos = pictureBlock.offset;
-            pos += 4;
-            const mimeLen = dataView.getUint32(pos, false);
-            pos += 4;
-            const mime = new TextDecoder().decode(new Uint8Array(arrayBuffer, pos, mimeLen));
-            pos += mimeLen;
-            const descLen = dataView.getUint32(pos, false);
-            pos += 4;
-            pos += descLen;
-            pos += 16;
-            const dataLen = dataView.getUint32(pos, false);
-            pos += 4;
-            const pictureData = new Uint8Array(arrayBuffer, pos, dataLen);
-            const blob = new Blob([pictureData], { type: mime });
-            metadata.album.cover = URL.createObjectURL(blob);
-        } catch (e) {
-            console.warn('Error parsing FLAC picture:', e);
-        }
-    }
-}
-
-/**
- * Adds Vorbis comment metadata to FLAC files
- */
-export async function addFlacMetadata(flacBlob, track, api) {
-    try {
-        const arrayBuffer = await flacBlob.arrayBuffer();
-        const dataView = new DataView(arrayBuffer);
-
-        // Verify FLAC signature
-        if (!isFlacFile(dataView)) {
-            console.warn('Not a valid FLAC file, returning original');
-            return flacBlob;
-        }
-
-        // Parse FLAC structure
-        const blocks = parseFlacBlocks(dataView);
-
-        // If parsing failed or no audio data found, return original
-        if (!blocks || blocks.length === 0 || blocks.audioDataOffset === undefined) {
-            console.warn('Failed to parse FLAC blocks, returning original');
-            return flacBlob;
-        }
-
-        // Check for STREAMINFO block (must be first, type 0)
-        if (blocks[0].type !== 0) {
-            console.warn('FLAC file missing STREAMINFO block, returning original');
-            return flacBlob;
-        }
-
-        // Create or update Vorbis comment block
-        const vorbisCommentBlock = createVorbisCommentBlock(track);
-
-        // Fetch album artwork if available
-        let pictureBlock = null;
-        if (track.album?.cover) {
-            try {
-                pictureBlock = await createFlacPictureBlock(track.album.cover, api);
-            } catch (error) {
-                console.warn('Failed to embed album art:', error);
-            }
-        }
-
-        // Rebuild FLAC file with new metadata
-        let newFlacData;
-        try {
-            newFlacData = rebuildFlacWithMetadata(dataView, blocks, vorbisCommentBlock, pictureBlock);
-        } catch (rebuildError) {
-            console.error('Failed to rebuild FLAC structure:', rebuildError);
-            return flacBlob;
-        }
-
-        // Validate the rebuilt file
-        const validationView = new DataView(newFlacData.buffer);
-        if (!isFlacFile(validationView)) {
-            console.error('Rebuilt FLAC has invalid signature, returning original');
-            return flacBlob;
-        }
-
-        // Validate new file has proper block structure
-        const newBlocks = parseFlacBlocks(validationView);
-        if (!newBlocks || newBlocks.length === 0 || newBlocks.audioDataOffset === undefined) {
-            console.error('Rebuilt FLAC has invalid block structure, returning original');
-            return flacBlob;
-        }
-
-        return new Blob([newFlacData], { type: 'audio/flac' });
-    } catch (error) {
-        console.error('Failed to add FLAC metadata:', error);
-        return flacBlob;
-    }
-}
-
-export function isFlacFile(dataView) {
+function isFlacFile(dataView) {
     // Check for "fLaC" signature at the beginning
     return (
         dataView.byteLength >= 4 &&
@@ -202,7 +35,7 @@ export function isFlacFile(dataView) {
     ); // 'C'
 }
 
-export function parseFlacBlocks(dataView) {
+function parseFlacBlocks(dataView) {
     const blocks = [];
     let offset = 4; // Skip "fLaC" signature
 
@@ -256,76 +89,7 @@ export function parseFlacBlocks(dataView) {
     return blocks;
 }
 
-export function createVorbisComments(track) {
-    // Vorbis comment structure
-    const comments = [];
-    const discNumber = track.volumeNumber ?? track.discNumber;
-
-    // Add standard tags
-    if (track.title) {
-        comments.push(['TITLE', getTrackTitle(track)]);
-    }
-    const artistStr = getFullArtistString(track);
-    if (artistStr) {
-        comments.push(['ARTIST', artistStr]);
-    }
-    if (track.album?.title) {
-        comments.push(['ALBUM', track.album.title]);
-    }
-    const albumArtist = track.album?.artist?.name ?? track.album?.artists?.[0]?.name ?? undefined;
-    if (albumArtist) {
-        comments.push(['ALBUMARTIST', albumArtist]);
-    }
-    if (track.trackNumber) {
-        comments.push(['TRACKNUMBER', String(track.trackNumber)]);
-    }
-    if (discNumber) {
-        comments.push(['DISCNUMBER', String(discNumber)]);
-    }
-    if (track.album?.numberOfTracks) {
-        comments.push(['TRACKTOTAL', String(track.album.numberOfTracks)]);
-    }
-    if (track.bpm != null) {
-        const bpm = Number(track.bpm);
-        if (Number.isFinite(bpm)) {
-            comments.push(['TEMPO', String(Math.round(bpm))]);
-        }
-    }
-    if (track.replayGain) {
-        const { albumReplayGain, albumPeakAmplitude, trackReplayGain, trackPeakAmplitude } = track.replayGain;
-        if (albumReplayGain) comments.push(['REPLAYGAIN_ALBUM_GAIN', String(albumReplayGain)]);
-        if (albumPeakAmplitude) comments.push(['REPLAYGAIN_ALBUM_PEAK', String(albumPeakAmplitude)]);
-        if (trackReplayGain) comments.push(['REPLAYGAIN_TRACK_GAIN', String(trackReplayGain)]);
-        if (trackPeakAmplitude) comments.push(['REPLAYGAIN_TRACK_PEAK', String(trackPeakAmplitude)]);
-    }
-
-    const releaseDateStr =
-        track.album?.releaseDate || (track.streamStartDate ? track.streamStartDate.split('T')[0] : '');
-    if (releaseDateStr) {
-        try {
-            const year = new Date(releaseDateStr).getFullYear();
-            if (!isNaN(year)) {
-                comments.push(['DATE', String(year)]);
-            }
-        } catch {
-            // Invalid date, skip
-        }
-    }
-
-    if (track.copyright) {
-        comments.push(['COPYRIGHT', track.copyright]);
-    }
-    if (track.isrc) {
-        comments.push(['ISRC', track.isrc]);
-    }
-    if (track.explicit) {
-        comments.push(['ITUNESADVISORY', '1']);
-    }
-
-    return comments;
-}
-
-export function createVorbisCommentBlock(comments = []) {
+function createVorbisCommentBlock(comments = []) {
     // Calculate total size
     const vendor = METADATA_STRINGS.VENDOR_STRING;
     const vendorBytes = new TextEncoder().encode(vendor);
@@ -376,100 +140,7 @@ export function createVorbisCommentBlock(comments = []) {
     return uint8Array;
 }
 
-export async function createFlacPictureBlock(coverId, api) {
-    try {
-        // Fetch album art
-        const imageBlob = await getCoverBlob(api, coverId);
-        if (!imageBlob) {
-            throw new Error('Failed to fetch album art');
-        }
-
-        const imageBytes = new Uint8Array(await imageBlob.arrayBuffer());
-
-        // Detect MIME type from blob or use default
-        const mimeType = imageBlob.type || 'image/jpeg';
-        const mimeBytes = new TextEncoder().encode(mimeType);
-        const description = '';
-        const descBytes = new TextEncoder().encode(description);
-
-        // Calculate total size
-        const totalSize =
-            4 + // picture type
-            4 +
-            mimeBytes.length + // mime length + mime
-            4 +
-            descBytes.length + // desc length + desc
-            4 + // width
-            4 + // height
-            4 + // color depth
-            4 + // indexed colors
-            4 +
-            imageBytes.length; // image length + image
-
-        const buffer = new ArrayBuffer(totalSize);
-        const view = new DataView(buffer);
-        const uint8Array = new Uint8Array(buffer);
-
-        let offset = 0;
-
-        // Picture type (3 = front cover)
-        view.setUint32(offset, 3, false);
-        offset += 4;
-
-        // MIME type length
-        view.setUint32(offset, mimeBytes.length, false);
-        offset += 4;
-
-        // MIME type
-        uint8Array.set(mimeBytes, offset);
-        offset += mimeBytes.length;
-
-        // Description length
-        view.setUint32(offset, descBytes.length, false);
-        offset += 4;
-
-        // Description (empty)
-        if (descBytes.length > 0) {
-            uint8Array.set(descBytes, offset);
-            offset += descBytes.length;
-        }
-
-        // Width (0 = unknown)
-        view.setUint32(offset, 0, false);
-        offset += 4;
-
-        // Height (0 = unknown)
-        view.setUint32(offset, 0, false);
-        offset += 4;
-
-        // Color depth (0 = unknown)
-        view.setUint32(offset, 0, false);
-        offset += 4;
-
-        // Indexed colors (0 = not indexed)
-        view.setUint32(offset, 0, false);
-        offset += 4;
-
-        // Image data length
-        view.setUint32(offset, imageBytes.length, false);
-        offset += 4;
-
-        // Image data
-        uint8Array.set(imageBytes, offset);
-
-        return uint8Array;
-    } catch (error) {
-        console.error('Failed to create FLAC picture block:', error);
-        return null;
-    }
-}
-
-export function rebuildFlacWithMetadata(
-    dataView,
-    blocks,
-    vorbisCommentBlock = createVorbisCommentBlock(),
-    pictureBlock
-) {
+function rebuildFlacWithMetadata(dataView, blocks, vorbisCommentBlock = createVorbisCommentBlock(), pictureBlock) {
     const originalArray = new Uint8Array(dataView.buffer);
 
     // Remove seek table, old Vorbis comment, and picture blocks
@@ -569,7 +240,7 @@ export function rebuildFlacWithMetadata(
     return newFile;
 }
 
-export function getFlacBlocks(dataView) {
+function getFlacBlocks(dataView) {
     // Verify FLAC signature
     if (!isFlacFile(dataView)) {
         throw new Error('Not a valid FLAC file');

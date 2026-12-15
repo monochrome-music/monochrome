@@ -1,37 +1,29 @@
-# Monochrome Theme Creation Guide
+# Monochrome Theme Guide
 
-Welcome to the Monochrome Theme Guide! This document explains how to create, style, and upload custom themes for Monochrome.
+Purpose: reference for creating, previewing, and publishing custom CSS themes in Monochrome. Read when: authoring community themes or adding new CSS tokens to `styles/tokens.css`.
+Last verified: 2026-12-13.
 
 ## Getting Started
 
-Themes in Monochrome are essentially CSS snippets that override the default CSS variables (custom properties). You can create a theme by defining these variables inside a `:root` block.
-
-### Basic Structure
+Custom themes override CSS custom properties inside a `:root` block. Notice that interactive accent text (`--accent-text`) and primary buttons (`--primary` / `--primary-foreground`) are defined independently so text remains readable on both dark and light backgrounds.
 
 ```css
 :root {
-    /* Base Colors */
-    --background: #0a0a0a;
-    --foreground: #ededed;
-
-    /* UI Elements */
-    --card: #1a1a1a;
-    --card-foreground: #ededed;
-    --border: #2a2a2a;
-
-    /* Accents */
-    --primary: #3b82f6;
-    --primary-foreground: #ffffff;
-    --secondary: #2a2a2a;
-    --secondary-foreground: #ededed;
-
-    /* Text */
-    --muted: #2a2a2a;
-    --muted-foreground: #a0a0a0;
-
-    /* Special */
-    --highlight: #3b82f6;
-    --ring: #3b82f6;
+    --background: #111;
+    --foreground: #f5f5f7;
+    --card: #181818;
+    --card-foreground: #f5f5f7;
+    --primary: #1ed760;
+    --primary-foreground: #060606;
+    --secondary: #222226;
+    --secondary-foreground: #e4e4e7;
+    --muted: #1e1e22;
+    --muted-foreground: #9e9ea7;
+    --border: rgb(255 255 255 / 0.08);
+    --input: #1b1b1e;
+    --highlight: #1ed760;
+    --accent-text: #1ed760;
+    --ring: #1ed760;
     --radius: 8px;
     --font-family: 'Inter', sans-serif;
 }
@@ -39,39 +31,37 @@ Themes in Monochrome are essentially CSS snippets that override the default CSS 
 
 ## CSS Variables Reference
 
-| Variable                 | Description                                               |
-| :----------------------- | :-------------------------------------------------------- |
-| `--background`           | The main background color for your theme.                 |
-| `--foreground`           | The main text color.                                      |
-| `--card`                 | Background color for cards, modals, and panels.           |
-| `--card-foreground`      | Text color inside cards.                                  |
-| `--border`               | Color for borders and separators.                         |
-| `--primary`              | Main accent color (buttons, active states).               |
-| `--primary-foreground`   | Text color on top of primary elements.                    |
-| `--secondary`            | Secondary background (hover states, secondary buttons).   |
-| `--secondary-foreground` | Text color on secondary elements.                         |
-| `--muted`                | Muted background color (placeholders, skeletons).         |
-| `--muted-foreground`     | Muted text color (subtitles, metadata).                   |
-| `--highlight`            | Color used for text highlighting and focus rings.         |
-| `--radius`               | Border radius for cards and buttons (e.g., `8px`, `0px`). |
-| `--font-family`          | Font stack for the theme.                                 |
+| Variable                 | Description                                                                  |
+| :----------------------- | :--------------------------------------------------------------------------- |
+| `--background`           | Background of the whole shell: page, sidebar, top bar, and mobile navigation |
+| `--foreground`           | Primary body text and headings                                               |
+| `--card`                 | Background of panels, dialogs, menus, notices, and the player bar            |
+| `--card-foreground`      | Text color inside cards                                                      |
+| `--primary`              | Primary CTA fill and play button fill                                        |
+| `--primary-foreground`   | Text and icons placed on `--primary`                                         |
+| `--secondary`            | Secondary button and control fill                                            |
+| `--secondary-foreground` | Text color on secondary elements                                             |
+| `--muted`                | Subtle container background fill                                             |
+| `--muted-foreground`     | Secondary metadata, timestamps, and labels                                   |
+| `--border`               | Hairline borders and panel dividers                                          |
+| `--input`                | Fill of text fields                                                          |
+| `--highlight`            | Active indicator fill, equalizer bars, and progress fill                     |
+| `--accent-text`          | Accessible accent text color (`#117a37` in light mode)                       |
+| `--ring`                 | `:focus-visible` focus outline color                                         |
+| `--radius`               | Corner radius of cards, rows, and artwork (for example `8px` or `0px`)       |
+| `--font-family`          | Font stack (validated by `js/security.js` for safe CSS values)               |
+
+Hover and pressed surfaces (`--surface-hover`, `--surface-active`) are mixed from `--foreground`, so a theme does not need to set them. Use solid colours. The interface has no gradients.
 
 ## Using the Theme Editor
 
-1.  **Open the Theme Store**: Go to Settings > Appearance > Open Theme Store.
-2.  **Go to Upload Tab**: Click on the "Upload" tab.
-3.  **Use the Toolbar**:
-    - **Colors**: Use the color pickers to quickly set the main colors.
-    - **Styles**: Use the dropdowns to set font and border radius.
-    - **Template**: Click "Template" to insert a starter CSS block.
-    - **Preview**: Click "Preview" to see your changes in real-time on a sample card.
-4.  **Manual Editing**: You can manually edit the CSS in the text area for fine-grained control.
+1. Open **Settings > Appearance** and select **Open Theme Store**.
+2. Switch to the **Upload** tab.
+3. Set theme colors with the color pickers and dropdowns, or select **Insert Template** to load the starter `:root` block.
+4. Select **Preview** to test contrast and styling in place before saving or publishing.
 
-## Uploading Your Theme
+## Uploading Themes
 
-1.  **Name & Description**: Give your theme a unique name and a brief description.
-2.  **Author Website**: Optionally provide a link to your website.
-    - _Note:_ If you have a Monochrome profile, your name will automatically link to it.
-3.  **Submit**: Click "Upload Theme".
-
-Once uploaded, your theme will be available for everyone to browse and apply!
+1. Enter a unique theme name and description.
+2. Optionally supply an author website link (signed-in profiles link automatically).
+3. Submit **Upload Theme**. Uploaded themes are sanitized by `sanitizeThemeCss` in [js/security.js](js/security.js) before rendering for community users.

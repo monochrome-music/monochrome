@@ -1,4 +1,6 @@
-import { toSeconds, normalizeTrackDurations } from './duration.js';
+import { adoptConnection } from './databaseConnection.js';
+import { minifyLibraryItem } from './accounts/syncUtils.js';
+
 // A value IndexedDB can use as a record key for a keyPath store.
 function isValidIDBKey(value) {
     if (value === null || value === undefined) return false;
@@ -28,19 +30,7 @@ export class MusicDatabase {
             };
 
             request.onsuccess = (event) => {
-                this.db = event.target.result;
-                // If another tab upgrades the schema (versionchange) or the
-                // connection closes, drop our reference so the next open()
-                // re-opens instead of using a closing connection.
-                this.db.onversionchange = () => {
-                    try {
-                        this.db?.close();
-                    } catch {}
-                    this.db = null;
-                };
-                this.db.onclose = () => {
-                    this.db = null;
-                };
+                adoptConnection(this, event.target.result);
                 resolve(this.db);
             };
 
@@ -292,124 +282,13 @@ export class MusicDatabase {
     }
 
     _minifyItem(type, item) {
-        if (!item) return item;
-        const normalizedType = (type || '').toLowerCase();
-
-        // Base properties to keep
-        const base = {
-            id: item.id,
-            addedAt: item.addedAt || null,
-        };
-
-        if (normalizedType === 'track') {
-            return {
-                ...base,
-                title: item.title || null,
-                duration: toSeconds(item.duration) || null,
-                explicit: item.explicit || false,
-                // Keep minimal artist info
-                artist: item.artist || (item.artists && item.artists.length > 0 ? item.artists[0] : null) || null,
-                artists: item.artists?.map((a) => ({ id: a.id, name: a.name || null })) || [],
-                // Keep minimal album info
-                album: item.album
-                    ? {
-                          id: item.album.id,
-                          title: item.album.title || null,
-                          cover: item.album.cover || null,
-                          releaseDate: item.album.releaseDate || null,
-                          vibrantColor: item.album.vibrantColor || null,
-                          artist: item.album.artist || null,
-                          numberOfTracks: item.album.numberOfTracks || null,
-                          mediaMetadata: item.album.mediaMetadata ? { tags: item.album.mediaMetadata.tags } : null,
-                      }
-                    : null,
-                copyright: item.copyright || null,
-                isrc: item.isrc || null,
-                trackNumber: item.trackNumber || null,
-                // Fallback date
-                streamStartDate: item.streamStartDate || null,
-                // Keep version if exists
-                version: item.version || null,
-                // Keep mix info
-                mixes: item.mixes || null,
-                isTracker: item.isTracker || (item.id && String(item.id).startsWith('tracker-')),
-                trackerInfo: item.trackerInfo || null,
-                isPodcast: item.isPodcast || (item.id && String(item.id).startsWith('podcast_')) || null,
-                enclosureUrl: item.enclosureUrl || null,
-                enclosureType: item.enclosureType || null,
-                enclosureLength: item.enclosureLength || null,
-                audioUrl: item.remoteUrl || item.audioUrl || null,
-                remoteUrl: item.remoteUrl || null,
-                audioQuality: item.audioQuality || null,
-                mediaMetadata: item.mediaMetadata ? { tags: item.mediaMetadata.tags } : null,
-            };
-        }
-
-        if (normalizedType === 'video') {
-            return {
-                ...base,
-                type: 'video',
-                title: item.title || null,
-                duration: toSeconds(item.duration) || null,
-                image: item.image || item.cover || null,
-                artist: item.artist || (item.artists && item.artists.length > 0 ? item.artists[0] : null) || null,
-                artists: item.artists?.map((a) => ({ id: a.id, name: a.name || null })) || [],
-                album: item.album || { title: 'Video', cover: item.image || item.cover },
-            };
-        }
-
-        if (type === 'album') {
-            return {
-                ...base,
-                title: item.title || null,
-                cover: item.cover || null,
-                releaseDate: item.releaseDate || null,
-                explicit: item.explicit || false,
-                // UI uses singular 'artist'
-                artist: item.artist
-                    ? { name: item.artist.name || null, id: item.artist.id }
-                    : item.artists?.[0]
-                      ? { name: item.artists[0].name || null, id: item.artists[0].id }
-                      : null,
-                // Keep type and track count for UI labels
-                type: item.type || null,
-                numberOfTracks: item.numberOfTracks || null,
-            };
-        }
-
-        if (type === 'artist') {
-            return {
-                ...base,
-                name: item.name || null,
-                picture: item.picture || item.image || null, // Handle both just in case
-            };
-        }
-
-        if (type === 'playlist') {
-            return {
-                uuid: item.uuid || item.id,
-                addedAt: item.addedAt || item.createdAt || null,
-                title: item.title || item.name || null,
-                // UI checks squareImage || image || uuid
-                image: item.image || item.squareImage || item.cover || null,
-                numberOfTracks: item.numberOfTracks || (item.tracks ? item.tracks.length : 0),
-                user: item.user ? { name: item.user.name || null } : null,
-            };
-        }
-
-        if (type === 'mix') {
-            return {
-                id: item.id,
-                addedAt: item.addedAt,
-                title: item.title,
-                subTitle: item.subTitle,
-                description: item.description,
-                mixType: item.mixType,
-                cover: item.cover,
-            };
-        }
-
-        return item;
+        return minifyLibraryItem(type, item, {
+            defaultAddedAtNow: false,
+            includeLocalTrackFields: true,
+            includeMediaMetadata: true,
+            playlistCreatedAtFallback: true,
+            includeMixDescription: true,
+        });
     }
 
     _minifyPinnedItem(item, type) {
@@ -643,6 +522,19 @@ export class MusicDatabase {
         return results.some((r) => r);
     }
 
+    async _getEditablePlaylist(playlistId) {
+        const playlist = await this.performTransaction('user_playlists', 'readonly', (store) => store.get(playlistId));
+        if (!playlist) throw new Error('Playlist not found');
+        playlist.tracks = playlist.tracks || [];
+        return playlist;
+    }
+
+    /** Stores a playlist whose tracks changed, then syncs it and tells the page. */
+    async _savePlaylistTracks(playlist) {
+        await this.updatePlaylist(playlist);
+        window.dispatchEvent(new CustomEvent('playlist-tracks-changed'));
+    }
+
     _updatePlaylistMetadata(playlist) {
         playlist.numberOfTracks = playlist.tracks ? playlist.tracks.length : 0;
 
@@ -696,27 +588,18 @@ export class MusicDatabase {
     }
 
     async addTrackToPlaylist(playlistId, track) {
-        const playlist = await this.performTransaction('user_playlists', 'readonly', (store) => store.get(playlistId));
-        if (!playlist) throw new Error('Playlist not found');
-        playlist.tracks = playlist.tracks || [];
+        const playlist = await this._getEditablePlaylist(playlistId);
         const trackWithDate = { ...track, addedAt: Date.now() };
         const minifiedTrack = this._minifyItem(track.type || 'track', trackWithDate);
         if (playlist.tracks.some((t) => t.id === track.id)) return;
         playlist.tracks.push(minifiedTrack);
-        playlist.updatedAt = Date.now();
-        this._updatePlaylistMetadata(playlist);
-        await this.performTransaction('user_playlists', 'readwrite', (store) => store.put(playlist));
-
-        this._dispatchPlaylistSync('update', playlist);
-        window.dispatchEvent(new CustomEvent('playlist-tracks-changed'));
+        await this._savePlaylistTracks(playlist);
 
         return playlist;
     }
 
     async addTracksToPlaylist(playlistId, tracks) {
-        const playlist = await this.performTransaction('user_playlists', 'readonly', (store) => store.get(playlistId));
-        if (!playlist) throw new Error('Playlist not found');
-        playlist.tracks = playlist.tracks || [];
+        const playlist = await this._getEditablePlaylist(playlistId);
 
         let addedCount = 0;
         for (const track of tracks) {
@@ -728,32 +611,21 @@ export class MusicDatabase {
         }
 
         if (addedCount > 0) {
-            playlist.updatedAt = Date.now();
-            this._updatePlaylistMetadata(playlist);
-            await this.performTransaction('user_playlists', 'readwrite', (store) => store.put(playlist));
-            this._dispatchPlaylistSync('update', playlist);
-            window.dispatchEvent(new CustomEvent('playlist-tracks-changed'));
+            await this._savePlaylistTracks(playlist);
         }
 
         return playlist;
     }
 
     async removeTrackFromPlaylist(playlistId, trackId, trackType = null) {
-        const playlist = await this.performTransaction('user_playlists', 'readonly', (store) => store.get(playlistId));
-        if (!playlist) throw new Error('Playlist not found');
-        playlist.tracks = playlist.tracks || [];
+        const playlist = await this._getEditablePlaylist(playlistId);
         playlist.tracks = playlist.tracks.filter((t) => {
             if (trackType) {
                 return !(t.id == trackId && (t.type || 'track') === trackType);
             }
             return t.id != trackId;
         });
-        playlist.updatedAt = Date.now();
-        this._updatePlaylistMetadata(playlist);
-        await this.performTransaction('user_playlists', 'readwrite', (store) => store.put(playlist));
-
-        this._dispatchPlaylistSync('update', playlist);
-        window.dispatchEvent(new CustomEvent('playlist-tracks-changed'));
+        await this._savePlaylistTracks(playlist);
 
         return playlist;
     }
@@ -767,13 +639,7 @@ export class MusicDatabase {
     }
 
     async getPlaylist(playlistId) {
-        const playlist = await this.performTransaction('user_playlists', 'readonly', (store) => store.get(playlistId));
-        if (playlist && normalizeTrackDurations(playlist.tracks)) {
-            await this.performTransaction('user_playlists', 'readwrite', (store) => store.put(playlist)).catch(
-                () => {}
-            );
-        }
-        return playlist;
+        return await this.performTransaction('user_playlists', 'readonly', (store) => store.get(playlistId));
     }
 
     async updatePlaylist(playlist) {
@@ -859,8 +725,6 @@ export class MusicDatabase {
                             this._updatePlaylistMetadata(playlist);
                             needsUpdate = true;
                         }
-
-                        if (normalizeTrackDurations(playlist.tracks)) needsUpdate = true;
 
                         if (needsUpdate) {
                             // We are in a readwrite transaction, so we can put back

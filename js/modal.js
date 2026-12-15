@@ -1,11 +1,5 @@
-const escapeHtml = (str) =>
-    String(str).replace(
-        /[&<>"']/g,
-        (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
-    );
-
-const SVG_X =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+import { SVG_CHECK, SVG_CLOSE, SVG_TRASH } from './icons.ts';
+import { escapeHtml } from './utils.js';
 
 const CLOSE_SELECTORS = [
     '[data-modal-close]',
@@ -69,11 +63,15 @@ function onOpened(el) {
 function onClosed(entry) {
     const i = stack.indexOf(entry);
     if (i === -1) return;
+    const wasTop = i === stack.length - 1;
     stack.splice(i, 1);
     if (!stack.length) document.documentElement.classList.remove('modal-open');
     const { restore } = entry;
-    if (restore?.isConnected && typeof restore.focus === 'function' && !stack.length) {
+    const remaining = topModal();
+    if (wasTop && restore?.isConnected && (!remaining || remaining.contains(restore))) {
         restore.focus({ preventScroll: true });
+    } else if (wasTop && remaining && isOpen(remaining)) {
+        contentOf(remaining).focus({ preventScroll: true });
     }
 }
 
@@ -101,13 +99,17 @@ export function closeModal(el) {
     if (!el.id) setTimeout(() => el.remove(), 160);
 }
 
-export function openModal(el) {
-    el?.classList.add('active');
-}
-
 export const topModal = () => stack.at(-1)?.el ?? null;
 
+export const hasOpenModal = () => Boolean(document.querySelector('.modal.active'));
+
+export function closeAllModals() {
+    for (let i = 0, top; i < 20 && (top = topModal()); i++) closeModal(top);
+    document.querySelectorAll('.modal.active').forEach((modal) => modal.classList.remove('active'));
+}
+
 function onKeydown(e) {
+    if (e.defaultPrevented) return;
     const top = topModal();
     if (!top) return;
     if (e.key === 'Escape') {
@@ -119,7 +121,10 @@ function onKeydown(e) {
     }
     if (e.key === 'Tab') {
         const content = contentOf(top);
-        const items = [...content.querySelectorAll(FOCUSABLE)].filter(visible);
+        const items = [...content.querySelectorAll(FOCUSABLE)].filter(
+            (item) =>
+                item.tabIndex >= 0 && !item.closest('[inert]') && item.checkVisibility({ checkVisibilityCSS: true })
+        );
         if (!items.length) {
             e.preventDefault();
             content.focus();
@@ -130,7 +135,7 @@ function onKeydown(e) {
         if (!content.contains(document.activeElement)) {
             e.preventDefault();
             first.focus();
-        } else if (e.shiftKey && document.activeElement === first) {
+        } else if (e.shiftKey && (document.activeElement === first || document.activeElement === content)) {
             e.preventDefault();
             last.focus();
         } else if (!e.shiftKey && document.activeElement === last) {
@@ -157,7 +162,7 @@ export function initModals() {
         attributes: true,
         attributeFilter: ['class', 'style'],
     });
-    document.addEventListener('keydown', onKeydown, true);
+    document.addEventListener('keydown', onKeydown);
     sync();
 }
 
@@ -173,7 +178,7 @@ export function createModal({ title, content, description, size = 'md', actions 
                     <h3 class="modal-title">${escapeHtml(title || '')}</h3>
                     ${description ? `<p class="modal-description">${escapeHtml(description)}</p>` : ''}
                 </div>
-                <button type="button" class="modal-x" aria-label="Close">${SVG_X}</button>
+                <button type="button" class="modal-x" aria-label="Close">${SVG_CLOSE(18)}</button>
             </div>
             <div class="modal-body"></div>
             ${actions.length ? '<div class="modal-actions"></div>' : ''}
@@ -198,8 +203,10 @@ export function createModal({ title, content, description, size = 'md', actions 
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className =
-            a.variant === 'primary' ? 'btn-primary' : a.variant === 'danger' ? 'btn-secondary danger' : 'btn-secondary';
-        btn.textContent = a.label;
+            a.variant === 'primary' ? 'btn-primary' : a.variant === 'danger' ? 'btn-danger' : 'btn-secondary';
+        const icon = a.variant === 'danger' ? SVG_TRASH : a.variant === 'primary' ? SVG_CHECK : SVG_CLOSE;
+        btn.innerHTML = icon(16, { 'aria-hidden': 'true' });
+        btn.append(a.label);
         btn.addEventListener('click', async () => {
             const keepOpen = (await a.onClick?.({ close, modal, body })) === false;
             if (a.close !== false && !keepOpen) close();
@@ -213,10 +220,4 @@ export function createModal({ title, content, description, size = 'md', actions 
     document.body.appendChild(modal);
     modal.classList.add('active');
     return { modal, body, close };
-}
-
-export function removeModal(el) {
-    if (!el) return;
-    el.classList.remove('active');
-    setTimeout(() => el.remove(), 160);
 }

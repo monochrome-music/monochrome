@@ -2,9 +2,10 @@ import { AUTH_BASE_URL } from './accounts/config.js';
 import { authManager, getAuthToken } from './accounts/auth.js';
 import { syncManager } from './accounts/pocketbase.js';
 import { Player } from './player.js';
-import { showNotification } from './downloads.js';
+import { showNotification } from './notifications.js';
 import { escapeHtml, getTrackArtists } from './utils.js';
 import { isLegacyCover, legacyCoverUrl } from './covers.js';
+import { sanitizeHttpUrl } from './security.js';
 
 const ENABLED_KEY = 'connect-enabled';
 const DEVICE_KEY = 'connect-device-id';
@@ -40,7 +41,7 @@ export function defaultDeviceName(ua = navigator.userAgent) {
                 : /Linux/.test(ua)
                   ? 'Linux'
                   : 'Device';
-    if (window.__TAURI__ || window.electron || /Electron|Tauri/.test(ua)) return `Desktop app on ${os}`;
+    if (window.__TAURI__ || window.electron || /Electron|Tauri/.test(ua)) return `Desktop App on ${os}`;
     const browser = /Edg\//.test(ua)
         ? 'Edge'
         : /Firefox\//.test(ua)
@@ -69,14 +70,21 @@ function socketUrl() {
 }
 
 function coverOf(track) {
-    const c = track?.album?.cover || track?.cover || track?.image || track?.artwork;
-    if (!c) return '/assets/appicon.png';
-    if (isLegacyCover(c)) return legacyCoverUrl(c, '160');
-    return /^https?:/.test(c) ? c : '/assets/appicon.png';
+    const cover = track?.album?.cover || track?.cover || track?.image || track?.artwork;
+    if (!cover) return '/images/cover_placeholder.svg';
+    if (isLegacyCover(cover)) return legacyCoverUrl(cover, '160');
+    return sanitizeHttpUrl(cover) || '/images/cover_placeholder.svg';
 }
 
-class DeviceConnect {
-    constructor() {
+export class DeviceConnect {
+    constructor({
+        getPlayer = () => Player.instance,
+        minifyTrack = (t) => syncManager._minifyItem('track', t),
+        notify = showNotification,
+    } = {}) {
+        this._getPlayer = getPlayer;
+        this._minifyTrack = minifyTrack;
+        this._notify = notify;
         this.ws = null;
         this.id = deviceId();
         this.devices = [];
@@ -118,10 +126,10 @@ class DeviceConnect {
     }
 
     rename(name) {
-        const v = String(name || '')
+        const value = String(name || '')
             .trim()
             .slice(0, 64);
-        if (v) localStorage.setItem(NAME_KEY, v);
+        if (value) localStorage.setItem(NAME_KEY, value);
         else localStorage.removeItem(NAME_KEY);
         this.send('rename', { name: this.name });
     }
@@ -154,13 +162,13 @@ class DeviceConnect {
             this.send('hello', { deviceId: this.id, name: this.name, kind: deviceKind() });
         };
         ws.onmessage = (e) => {
-            let m;
+            let msg;
             try {
-                m = JSON.parse(e.data);
+                msg = JSON.parse(e.data);
             } catch {
                 return;
             }
-            this.receive(m);
+            this.receive(msg);
         };
         ws.onclose = () => {
             if (this.ws !== ws) return;
@@ -199,46 +207,46 @@ class DeviceConnect {
         if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify({ type, payload }));
     }
 
-    receive(m) {
-        if (Number.isFinite(m.serverTime)) this.skew = Date.now() - m.serverTime;
-        switch (m.type) {
+    receive(msg) {
+        if (Number.isFinite(msg.serverTime)) this.skew = Date.now() - msg.serverTime;
+        switch (msg.type) {
             case 'welcome':
             case 'state':
-                if (m.devices) this.devices = m.devices;
-                this.active = m.active || null;
+                if (msg.devices) this.devices = msg.devices;
+                this.active = msg.active || null;
                 if (!this.isActive) {
-                    this.remote = m.state || null;
+                    this.remote = msg.state || null;
                     this.remoteAt = Date.now();
                 }
                 this.startHeartbeat();
                 break;
             case 'devices':
-                this.devices = m.devices || [];
+                this.devices = msg.devices || [];
                 this.active = this.devices.find((d) => d.active)?.id || null;
                 break;
             case 'release':
-                void this.release(m.by);
+                void this.release(msg.by);
                 break;
             case 'takeover':
-                void this.takeover(m.state || {}, m.play !== false);
+                void this.takeover(msg.state || {}, msg.play !== false);
                 break;
             case 'command':
-                void this.command(m.action, m.value);
+                void this.command(msg.action, msg.value);
                 break;
             case 'error':
-                if (m.error === 'unauthorized') this.close();
+                if (msg.error === 'unauthorized') this.close();
                 break;
         }
         this.render();
     }
 
     snapshot() {
-        const player = Player.instance;
+        const player = this._getPlayer();
         const el = player.activeElement;
         const queue = player.getCurrentQueue?.() || player.queue || [];
         const index = Math.max(0, player.currentQueueIndex);
         const start = Math.max(0, index - Math.floor(QUEUE_WINDOW / 2));
-        const mini = (t) => (t ? syncManager._minifyItem('track', t) : null);
+        const mini = (track) => (track ? this._minifyTrack(track) : null);
         return {
             track: mini(player.currentTrack),
             queue: queue.slice(start, start + QUEUE_WINDOW).map(mini),
@@ -255,7 +263,7 @@ class DeviceConnect {
     report(claim = false) {
         if (!this.ws || this.applying) return;
         if (!claim && !this.isActive) return;
-        if (!Player.instance?.currentTrack) return;
+        if (!this._getPlayer()?.currentTrack) return;
         this.send('state', { claim, state: this.snapshot() });
         if (claim) this.active = this.id;
     }
@@ -263,7 +271,7 @@ class DeviceConnect {
     startHeartbeat() {
         clearInterval(this.heartbeat);
         this.heartbeat = setInterval(() => {
-            const el = Player.instance?.activeElement;
+            const el = this._getPlayer()?.activeElement;
             if (this.isActive && el && !el.paused) this.report();
         }, HEARTBEAT_MS);
     }
@@ -271,7 +279,7 @@ class DeviceConnect {
     wirePlayer() {
         if (this.wired) return;
         this.wired = true;
-        const player = Player.instance;
+        const player = this._getPlayer();
         const els = [player.audio, player.video].filter(Boolean);
         for (const el of els) {
             el.addEventListener('play', () => {
@@ -289,8 +297,8 @@ class DeviceConnect {
         this.applying = true;
         try {
             await fn();
-        } catch (e) {
-            console.error('[connect]', e);
+        } catch (error) {
+            console.error('[connect]', error);
         } finally {
             setTimeout(() => {
                 this.applying = false;
@@ -299,29 +307,29 @@ class DeviceConnect {
     }
 
     async release(by) {
-        const player = Player.instance;
+        const player = this._getPlayer();
         const el = player.activeElement;
         if (this.active === this.id) this.active = by || null;
         if (el && !el.paused) {
             await this.withApplying(async () => el.pause());
             const target = this.devices.find((d) => d.id === by);
-            showNotification(`Playback moved to ${target?.name || 'another device'}`);
+            this._notify(`Playback Moved to ${target?.name || 'Another Device'}`);
         }
     }
 
     async takeover(state, play) {
-        const player = Player.instance;
+        const player = this._getPlayer();
         this.active = this.id;
         this.remote = null;
         if (!state.track) return;
         await this.withApplying(async () => {
-            const clean = (t) => {
-                if (!t) return t;
-                const c = { ...t };
-                delete c.audioUrl;
-                delete c.streamUrl;
-                delete c.remoteUrl;
-                return c;
+            const clean = (track) => {
+                if (!track) return track;
+                const copy = { ...track };
+                delete copy.audioUrl;
+                delete copy.streamUrl;
+                delete copy.remoteUrl;
+                return copy;
             };
             const queue = (state.queue?.length ? state.queue : [state.track]).map(clean).filter(Boolean);
             let index = Math.min(Math.max(0, state.index || 0), queue.length - 1);
@@ -338,7 +346,7 @@ class DeviceConnect {
     }
 
     async command(action, value) {
-        const player = Player.instance;
+        const player = this._getPlayer();
         const el = player.activeElement;
         if (!el) return;
         await this.withApplying(async () => {
@@ -383,11 +391,11 @@ class DeviceConnect {
     }
 
     remotePosition() {
-        const r = this.remote;
-        if (!r) return 0;
-        const base = r.position || 0;
-        if (!r.playing) return base;
-        const since = r.updatedAt ? Date.now() - this.skew - r.updatedAt : Date.now() - this.remoteAt;
+        const remote = this.remote;
+        if (!remote) return 0;
+        const base = remote.position || 0;
+        if (!remote.playing) return base;
+        const since = remote.updatedAt ? Date.now() - this.skew - remote.updatedAt : Date.now() - this.remoteAt;
         return base + Math.max(0, since) / 1000;
     }
 
@@ -395,20 +403,21 @@ class DeviceConnect {
         if (to === this.id && this.isActive) return;
         if (!this.active) {
             if (to === this.id) return;
-            const el = Player.instance?.activeElement;
+            const el = this._getPlayer()?.activeElement;
             this.send('state', { claim: true, state: { ...this.snapshot(), playing: !!(el && !el.paused) } });
         }
         this.send('transfer', { to, play: true });
     }
 
     wireUi() {
-        const row = document.querySelector('.now-playing-bar .player-actions-row');
+        const row = document.querySelector('.now-playing-bar .player-actions');
         if (!row || document.getElementById('connect-btn')) return;
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.id = 'connect-btn';
-        btn.className = 'connect-btn';
-        btn.title = 'Connect to a device';
-        btn.setAttribute('aria-label', 'Connect to a device');
+        btn.className = 'btn-icon connect-btn';
+        btn.dataset.tooltip = 'Connect to a Device';
+        btn.setAttribute('aria-label', 'Connect to a Device');
         btn.innerHTML = ICON_SPEAKER;
         btn.style.display = 'none';
         row.insertBefore(btn, document.getElementById('queue-btn'));
@@ -432,7 +441,9 @@ class DeviceConnect {
             this.render();
         });
         document.addEventListener('click', (e) => {
-            if (!pop.hidden && !pop.contains(e.target) && e.target !== btn) pop.hidden = true;
+            if (!pop.hidden && !pop.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
+                pop.hidden = true;
+            }
         });
         pop.addEventListener('click', (e) => {
             const t = e.target.closest('[data-connect]');
@@ -502,10 +513,10 @@ class DeviceConnect {
         if (pop.hidden) return;
 
         const others = this.devices.filter((d) => d.id !== this.id);
-        const rows = [{ id: this.id, name: `${this.name} (this device)`, kind: deviceKind() }, ...others]
+        const rows = [{ id: this.id, name: `${this.name} (This Device)`, kind: deviceKind() }, ...others]
             .map((d) => {
                 const isActive = d.id === this.active || (d.id === this.id && !this.active);
-                return `<button class="connect-device${isActive ? ' current' : ''}" data-connect="device" data-id="${escapeHtml(d.id)}">
+                return `<button type="button" class="connect-device${isActive ? ' current' : ''}" data-connect="device" data-id="${escapeHtml(d.id)}">
                     ${KIND_ICON[d.kind] || ICON_SPEAKER}<span class="connect-device-name">${escapeHtml(d.name)}</span>${isActive && this.active ? '<span class="connect-live">Playing</span>' : ''}
                 </button>`;
             })
@@ -514,6 +525,7 @@ class DeviceConnect {
         let now = '';
         if (remote && this.remote?.track) {
             const t = this.remote.track;
+            const toggleLabel = this.remote.playing ? 'Pause' : 'Play';
             now = `<div class="connect-remote">
                 <img src="${escapeHtml(coverOf(t))}" alt="" referrerpolicy="no-referrer" />
                 <div class="connect-remote-info">
@@ -523,15 +535,15 @@ class DeviceConnect {
                 </div>
             </div>
             <div class="connect-controls">
-                <button data-connect="previous" title="Previous">${ICON_PREV}</button>
-                <button data-connect="toggle" title="${this.remote.playing ? 'Pause' : 'Play'}">${this.remote.playing ? ICON_PAUSE : ICON_PLAY}</button>
-                <button data-connect="next" title="Next">${ICON_NEXT}</button>
-                <button data-connect="here" class="connect-here">Play here</button>
+                <button type="button" data-connect="previous" aria-label="Previous" data-tooltip="Previous">${ICON_PREV}</button>
+                <button type="button" data-connect="toggle" aria-label="${toggleLabel}" data-tooltip="${toggleLabel}">${this.remote.playing ? ICON_PAUSE : ICON_PLAY}</button>
+                <button type="button" data-connect="next" aria-label="Next" data-tooltip="Next">${ICON_NEXT}</button>
+                <button type="button" data-connect="here" class="connect-here">Play Here</button>
             </div>`;
         }
 
         pop.innerHTML = `<div class="connect-title">Devices</div>${now}<div class="connect-list">${rows}</div>
-            <div class="connect-hint">Turn off in Settings → Playback to play different songs on each device.</div>`;
+            <div class="connect-hint">Turn Off Sync Across Devices in Settings -> Playback to Play Different Songs on Each Device.</div>`;
         this.renderProgress();
     }
 }

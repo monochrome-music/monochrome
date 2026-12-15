@@ -1,4 +1,6 @@
+import { SVG_DOWNLOAD, SVG_EXTERNAL_LINK } from './icons.ts';
 import { originalUserAgent } from './platform-detection.js';
+import { sanitizeHttpUrl } from './security.js';
 
 const REPOS = {
     mobile: 'monochrome-music/mobile',
@@ -92,12 +94,18 @@ export function detectPlatform(ua = originalUserAgent, touchPoints = navigator.m
     return null;
 }
 
-function link(href, text, className) {
+function link(href, text, className, { iconFn = null } = {}) {
     const a = document.createElement('a');
     a.href = href;
-    a.textContent = text;
     a.className = className;
     a.rel = 'noopener noreferrer';
+    a.target = '_blank';
+    if (iconFn) {
+        a.innerHTML = iconFn(16);
+    }
+    const label = document.createElement('span');
+    label.textContent = text;
+    a.append(label);
     return a;
 }
 
@@ -107,18 +115,38 @@ function fillCard(card, platform, release) {
     actions.replaceChildren();
     if (!release) {
         meta.textContent = '';
-        actions.append(link(releasesUrl(platform.repo), 'View on GitHub', 'btn-secondary'));
+        actions.append(
+            link(releasesUrl(platform.repo), 'View on GitHub', 'btn-secondary app-download-main', {
+                iconFn: SVG_EXTERNAL_LINK,
+            })
+        );
         return;
     }
     const { files, sourceUrl } = pickFiles(platform, release);
+    const safeFiles = files
+        .map((f) => ({ ...f, url: sanitizeHttpUrl(f.url, { requireHttps: true }) }))
+        .filter((f) => f.url);
     meta.textContent = versionOf(release) ? `v${versionOf(release)}` : '';
-    if (!files.length) {
-        actions.append(link(releasesUrl(platform.repo), 'View on GitHub', 'btn-secondary'));
+    if (!safeFiles.length) {
+        actions.append(
+            link(releasesUrl(platform.repo), 'View on GitHub', 'btn-secondary app-download-main', {
+                iconFn: SVG_EXTERNAL_LINK,
+            })
+        );
         return;
     }
-    files.forEach((f, i) => {
-        const a = link(f.url, f.label, i === 0 ? 'btn-primary' : 'btn-secondary');
+    const isRecommended = card.classList.contains('recommended');
+    safeFiles.forEach((f, i) => {
         const size = formatSize(f.size);
+        const variant =
+            isRecommended && i === 0
+                ? 'btn-primary app-download-main'
+                : i === 0
+                  ? 'btn-secondary app-download-main'
+                  : 'btn-secondary app-download-alt';
+        const a = link(f.url, f.label, variant, {
+            iconFn: SVG_DOWNLOAD,
+        });
         if (size) {
             const span = document.createElement('span');
             span.className = 'app-download-size';
@@ -127,8 +155,9 @@ function fillCard(card, platform, release) {
         }
         actions.append(a);
     });
-    if (sourceUrl) {
-        const enc = encodeURIComponent(sourceUrl);
+    const safeSource = sanitizeHttpUrl(sourceUrl, { requireHttps: true });
+    if (safeSource) {
+        const enc = encodeURIComponent(safeSource);
         const row = document.createElement('div');
         row.className = 'app-download-sources';
         row.append(

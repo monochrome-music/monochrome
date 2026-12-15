@@ -229,33 +229,12 @@ export interface ExtraFile {
 }
 
 /**
- * Transcodes an audio blob using the specified custom format via ffmpeg.
+ * Transcodes an audio blob to a custom or container format via ffmpeg.
  * Throws if ffmpeg fails during transcoding.
  */
-export async function transcodeWithCustomFormat(
+export async function transcodeToFormat(
     audioBlob: Blob,
-    format: CustomFormat,
-    onProgress: ((progress: ProgressEvent) => void) | null = null,
-    signal: AbortSignal | null = null,
-    extraFiles: ExtraFile[] = []
-): Promise<Blob> {
-    return ffmpeg(audioBlob, {
-        args: format.ffmpegArgs,
-        outputName: format.outputFilename,
-        outputMime: format.outputMime,
-        onProgress,
-        signal,
-        extraFiles,
-    });
-}
-
-/**
- * Re-muxes / re-encodes an audio blob into the specified container format via ffmpeg.
- * Throws if ffmpeg fails during transcoding.
- */
-export async function transcodeWithContainerFormat(
-    audioBlob: Blob,
-    format: ContainerFormat,
+    format: CustomFormat | ContainerFormat,
     onProgress: ((progress: ProgressEvent) => void) | null = null,
     signal: AbortSignal | null = null,
     extraFiles: ExtraFile[] = []

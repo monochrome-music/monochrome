@@ -28,7 +28,7 @@ vi.mock('../cache.js', () => ({
     },
 }));
 
-vi.mock('../playback-session.js', () => ({
+vi.mock(import('../playback-session.js'), () => ({
     ensurePlaybackSession: vi.fn(() => Promise.resolve(null)),
     clearPlaybackSession: vi.fn(),
     withPlaybackSession: vi.fn((url) => url),
@@ -67,7 +67,7 @@ const { resolveTrackStreamMock, directStreamMock } = vi.hoisted(() => ({
     directStreamMock: vi.fn(),
 }));
 
-vi.mock('../tracks-api.js', () => ({
+vi.mock(import('../tracks-api.js'), () => ({
     TRACKS_API_BASE_URL: 'https://api.test',
     isSourceId: (id) => /^(?:newapi|fallback2?|x):[\w-]+$/.test(String(id || '')),
     tracksStreamerAPI: {
@@ -76,34 +76,86 @@ vi.mock('../tracks-api.js', () => ({
     },
 }));
 
+vi.mock(import('../source-picker.js'), async (importOriginal) => ({
+    ...(await importOriginal()),
+    catalogId: (id) => String(id ?? ''),
+    resolveCatalogId: async (id) => String(id ?? ''),
+}));
+
 const { LosslessAPI } = await import('../api.js');
 
 const ID = '158277974031556608';
 
-describe('LosslessAPI stream resolution (backend listen)', () => {
+describe('LosslessAPI stream resolution (backend /listen)', () => {
     let api;
 
     beforeEach(() => {
-        api = new LosslessAPI({ getInstances: vi.fn(async () => []) });
-        vi.spyOn(api, 'getTrackMetadata').mockResolvedValue({ id: ID, isrc: 'TESTISRC123' });
         resolveTrackStreamMock.mockReset();
         directStreamMock.mockReset();
+        api = new LosslessAPI(
+            { getInstances: vi.fn(async () => []) },
+            {
+                playbackSession: {
+                    ensurePlaybackSession: vi.fn(() => Promise.resolve(null)),
+                    withPlaybackSession: vi.fn((url) => url),
+                },
+                tracksStreamerAPI: {
+                    resolveTrackStream: resolveTrackStreamMock,
+                    getStreamUrl: directStreamMock,
+                },
+            }
+        );
+        vi.spyOn(api, 'getTrackMetadata').mockResolvedValue({ id: ID, isrc: 'TESTISRC123' });
     });
 
-    test('returns a single backend listen url', async () => {
+    test('streams directly through the backend /listen endpoint', async () => {
         const result = await api.getStreamUrl(ID, 'LOSSLESS');
+
         expect(result.sourceUrl).toBe(`https://apiv2.monochrome.st/listen/${ID}?q=lossless`);
         expect(result.listenId).toBe(ID);
     });
 
     test('retries bump the attempt counter', async () => {
         const retry = await api.getStreamUrl(ID, 'HIGH', { attempt: 2 });
+
         expect(retry.sourceUrl).toBe(`https://apiv2.monochrome.st/listen/${ID}?q=high&n=2`);
         expect(retry.attempt).toBe(2);
     });
 
-    test('opaque ids pass through', async () => {
+    test('opaque x: ids pass through', async () => {
         const result = await api.getStreamUrl('x:abc_DEF-123', 'LOSSLESS', { track: { id: 'x:abc_DEF-123' } });
+
         expect(result.sourceUrl).toBe('https://apiv2.monochrome.st/listen/x%3Aabc_DEF-123?q=lossless');
+    });
+});
+
+describe('LosslessAPI missing records', () => {
+    test('asks each server once when none of them has the record', async () => {
+        const fetchMock = vi
+            .spyOn(globalThis, 'fetch')
+            .mockImplementation(async () => new Response('', { status: 404 }));
+        const refreshInstances = vi.fn();
+        const api = new LosslessAPI(
+            { getInstances: vi.fn(async () => ['https://one.test', 'https://two.test']), refreshInstances },
+            {}
+        );
+
+        await expect(api.fetchWithRetry('/album/?id=1')).rejects.toMatchObject({ status: 404 });
+
+        expect(fetchMock.mock.calls.map(([url]) => new URL(url).hostname).sort()).toEqual(['one.test', 'two.test']);
+        expect(refreshInstances).not.toHaveBeenCalled();
+        fetchMock.mockRestore();
+    });
+
+    test('uses the server that has the record when another does not', async () => {
+        const fetchMock = vi
+            .spyOn(globalThis, 'fetch')
+            .mockImplementation(async (url) => new Response('ok', { status: url.includes('two.test') ? 200 : 404 }));
+        const api = new LosslessAPI({ getInstances: vi.fn(async () => ['https://one.test', 'https://two.test']) }, {});
+
+        const response = await api.fetchWithRetry('/album/?id=1');
+
+        expect(response.ok).toBe(true);
+        fetchMock.mockRestore();
     });
 });

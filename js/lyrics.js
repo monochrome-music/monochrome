@@ -1,4 +1,6 @@
 //js/lyrics.js
+import { triggerDownload } from './fileDownload.ts';
+import { showNotification } from './notifications.js';
 import { getTrackTitle, getTrackArtists, buildTrackFilename, escapeHtml } from './utils.js';
 import { SVG_CLOSE, SVG_MINUS, SVG_PLUS, SVG_RESET, SVG_LANGUAGES, SVG_ELLIPSIS, SVG_SPEECH } from './icons.js';
 import { sidePanelManager } from './side-panel.js';
@@ -194,7 +196,7 @@ export class LyricsManager {
 
             // Also patch fetch just in case
             if (!window._originalFetch) {
-                window._originalFetch = window.fetch;
+                window._originalFetch = window.fetch.bind(window);
                 window.fetch = async (url, options) => {
                     const urlStr = url instanceof URL ? url.toString() : url.url;
                     if (urlStr.includes('/dict/') && urlStr.includes('.dat.gz')) {
@@ -425,7 +427,7 @@ export class LyricsManager {
     getLRC(lyricsData, track) {
         const lrcContent = this.generateLRCContent(lyricsData, track);
         if (!lrcContent) {
-            alert('No synced lyrics available for this track');
+            showNotification('No Synced Lyrics Available for This Track', 'info');
             return;
         }
 
@@ -435,15 +437,15 @@ export class LyricsManager {
     }
 
     downloadLRC(lyricsData, track) {
-        const blob = this.getLRC(lyricsData, track);
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = blob.name;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        this.saveLyricsFile(this.getLRC(lyricsData, track));
+    }
+
+    saveLyricsFile(blob) {
+        if (!blob) {
+            showNotification('No Synced Lyrics Available for This Track', 'info');
+            return;
+        }
+        triggerDownload(blob, blob.name);
     }
 
     formatTTMLTime(seconds) {
@@ -513,19 +515,7 @@ export class LyricsManager {
     }
 
     downloadTTML(lyricsData, track) {
-        const blob = this.getTTML(lyricsData, track);
-        if (!blob) {
-            alert('No synced lyrics available for this track');
-            return;
-        }
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = blob.name;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        this.saveLyricsFile(this.getTTML(lyricsData, track));
     }
 
     getCurrentLine(currentTime) {
@@ -727,28 +717,28 @@ export function openLyricsPanel(track, audioPlayer, lyricsManager, forceOpen = f
         const asian = trackHasAsianText(track);
 
         container.innerHTML = `
-            <button type="button" class="btn-icon lyrics-ctl" data-ctl="romanize" title="Romanization" aria-pressed="false">
+            <button type="button" class="btn-icon lyrics-ctl" data-ctl="romanize" aria-label="Romanization" data-tooltip="Romanization" aria-pressed="false">
                 ${SVG_SPEECH(18)}
             </button>
-            <button type="button" class="btn-icon lyrics-ctl" data-ctl="translate" title="Translate to English" aria-pressed="false">
+            <button type="button" class="btn-icon lyrics-ctl" data-ctl="translate" aria-label="Translate to English" data-tooltip="Translate to English" aria-pressed="false">
                 ${SVG_LANGUAGES(18)}
             </button>
             <div class="lyrics-more">
-                <button type="button" class="btn-icon lyrics-ctl" data-ctl="more" title="More" aria-haspopup="menu" aria-expanded="false">
+                <button type="button" class="btn-icon lyrics-ctl" data-ctl="more" aria-label="More Lyrics Options" data-tooltip="More" aria-haspopup="menu" aria-expanded="false">
                     ${SVG_ELLIPSIS(18)}
                 </button>
                 <div class="lyrics-menu" role="menu" hidden>
-                    <div class="lyrics-menu-label">Sync offset</div>
+                    <div class="lyrics-menu-label">Sync Offset</div>
                     <div class="lyrics-menu-offset">
-                        <button type="button" class="btn-icon" data-ctl="offset-minus" title="Lyrics earlier (−0.5s)">${SVG_MINUS(16)}</button>
+                        <button type="button" class="btn-icon" data-ctl="offset-minus" aria-label="Lyrics Earlier (-0.5s)" data-tooltip="Lyrics Earlier (−0.5s)">${SVG_MINUS(16)}</button>
                         <span class="lyrics-timing-display" id="lyrics-timing-display"></span>
-                        <button type="button" class="btn-icon" data-ctl="offset-plus" title="Lyrics later (+0.5s)">${SVG_PLUS(16)}</button>
-                        <button type="button" class="btn-icon" data-ctl="offset-reset" title="Reset offset">${SVG_RESET(14)}</button>
+                        <button type="button" class="btn-icon" data-ctl="offset-plus" aria-label="Lyrics Later (+0.5s)" data-tooltip="Lyrics Later (+0.5s)">${SVG_PLUS(16)}</button>
+                        <button type="button" class="btn-icon" data-ctl="offset-reset" aria-label="Reset Offset" data-tooltip="Reset Offset">${SVG_RESET(14)}</button>
                     </div>
                     ${
                         asian
                             ? `<div class="lyrics-menu-sep"></div>
-                    <button type="button" class="lyrics-menu-item" role="menuitemcheckbox" data-ctl="romaji">Replace Japanese with romaji<span class="lyrics-menu-check"></span></button>`
+                    <button type="button" class="lyrics-menu-item" role="menuitemcheckbox" data-ctl="romaji">Replace Japanese With Romaji<span class="lyrics-menu-check"></span></button>`
                             : ''
                     }
                     <div class="lyrics-menu-sep"></div>
@@ -760,7 +750,7 @@ export function openLyricsPanel(track, audioPlayer, lyricsManager, forceOpen = f
                     </div>
                 </div>
             </div>
-            <button id="close-side-panel-btn" class="btn-icon" title="Close">
+            <button id="close-side-panel-btn" class="btn-icon" aria-label="Close Lyrics" data-tooltip="Close">
                 ${SVG_CLOSE(20)}
             </button>
         `;
@@ -998,7 +988,7 @@ function applySavedLyricsToggles(amLyrics) {
 }
 
 async function renderLyricsComponent(container, track, audioPlayer, lyricsManager) {
-    container.innerHTML = '<div class="lyrics-loading">Loading lyrics...</div>';
+    container.innerHTML = '<div class="lyrics-loading">Loading Lyrics…</div>';
 
     try {
         await lyricsManager.ensureComponentLoaded();
@@ -1102,7 +1092,7 @@ async function renderLyricsComponent(container, track, audioPlayer, lyricsManage
         return amLyrics;
     } catch (error) {
         console.error('Failed to load lyrics:', error);
-        container.innerHTML = '<div class="lyrics-error">Failed to load lyrics</div>';
+        container.innerHTML = '<div class="lyrics-error">Failed to Load Lyrics</div>';
         return null;
     }
 }

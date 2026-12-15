@@ -1,5 +1,6 @@
 const ISO = /^P(?:(\d+(?:\.\d+)?)D)?(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?)?$/i;
 
+/** Converts numeric, colon-separated, or ISO-8601 duration strings into seconds. */
 export function toSeconds(value) {
     if (typeof value === 'number') return Number.isFinite(value) && value > 0 ? value : 0;
     if (typeof value !== 'string') return 0;

@@ -13,6 +13,27 @@ const CROSSFEED_PRESETS = {
     high: { cutoff: 1000, crossGainDb: -3, delayMs: 0.4 },
 };
 
+const WIDENER_NODE_NAMES = [
+    '_wSplitter',
+    '_wOutputMerger',
+    '_wMidL',
+    '_wMidR',
+    '_wSideL',
+    '_wSideR',
+    '_wMidGain',
+    '_wSideGain',
+    '_wMidMix',
+    '_wSideMix',
+    '_wDecoderMidToL',
+    '_wDecoderSideToL',
+    '_wDecoderMidToR',
+    '_wDecoderSideToR',
+    '_wLMix',
+    '_wRMix',
+    '_wOutputNode',
+    '_wMerger',
+];
+
 export class BinauralDSP {
     /**
      * @param {AudioContext} audioContext
@@ -58,24 +79,7 @@ export class BinauralDSP {
         this._hrtfBuffers = null; // Map from generateHRTFSet
 
         // Stereo widener nodes
-        this._wSplitter = null;
-        this._wMerger = null;
-        this._wMidL = null;
-        this._wMidR = null;
-        this._wSideL = null;
-        this._wSideR = null;
-        this._wMidGain = null;
-        this._wSideGain = null;
-        this._wMidMix = null;
-        this._wSideMix = null;
-        this._wDecoderMidToL = null;
-        this._wDecoderSideToL = null;
-        this._wDecoderMidToR = null;
-        this._wDecoderSideToR = null;
-        this._wLMix = null;
-        this._wRMix = null;
-        this._wOutputMerger = null;
-        this._wOutputNode = null;
+        for (const name of WIDENER_NODE_NAMES) this[name] = null;
 
         // Initialize the internal bypass connection
         this._connectInternal();
@@ -526,49 +530,14 @@ export class BinauralDSP {
     }
 
     _destroyWidenerNodes() {
-        const nodes = [
-            this._wSplitter,
-            this._wOutputMerger,
-            this._wMidL,
-            this._wMidR,
-            this._wSideL,
-            this._wSideR,
-            this._wMidGain,
-            this._wSideGain,
-            this._wMidMix,
-            this._wSideMix,
-            this._wDecoderMidToL,
-            this._wDecoderSideToL,
-            this._wDecoderMidToR,
-            this._wDecoderSideToR,
-            this._wLMix,
-            this._wRMix,
-            this._wOutputNode,
-        ];
-        nodes.forEach((n) => {
+        for (const name of WIDENER_NODE_NAMES) {
             try {
-                n?.disconnect();
+                this[name]?.disconnect();
             } catch {
-                /* */
+                // The node was never connected
             }
-        });
-        this._wSplitter = null;
-        this._wOutputMerger = null;
-        this._wMidL = null;
-        this._wMidR = null;
-        this._wSideL = null;
-        this._wSideR = null;
-        this._wMidGain = null;
-        this._wSideGain = null;
-        this._wMidMix = null;
-        this._wSideMix = null;
-        this._wDecoderMidToL = null;
-        this._wDecoderSideToL = null;
-        this._wDecoderMidToR = null;
-        this._wDecoderSideToR = null;
-        this._wLMix = null;
-        this._wRMix = null;
-        this._wOutputNode = null;
+            this[name] = null;
+        }
     }
 
     _calcMidGain() {
@@ -742,5 +711,3 @@ export class BinauralDSP {
         this._hrtfBuffers = null;
     }
 }
-
-export { CROSSFEED_PRESETS, HRTF_PRESETS };

@@ -3,6 +3,7 @@ const VERSION_TAGS =
 
 const CLEAN_ALIASES = new Set(['edited', 'censored']);
 
+/** Extracts normalized version tags (such as live, remix, or clean) from a track title. */
 export const versionTags = (title) =>
     new Set(
         (
@@ -15,6 +16,7 @@ export const versionTags = (title) =>
         })
     );
 
+/** True when the candidate title introduces a version tag not requested by the target title. */
 export function hasUnwantedVersion(candidateTitle, targetTitle) {
     const wanted = versionTags(targetTitle);
     return [...versionTags(candidateTitle)].some((t) => !wanted.has(t));

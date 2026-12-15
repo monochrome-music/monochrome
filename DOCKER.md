@@ -1,63 +1,32 @@
 # Docker Deployment Guide
 
+Purpose: how to run Monochrome and optional PocketBase containers with Docker Compose. Read when: building, running, or deploying Monochrome via Docker or Portainer.
+Last verified: 2026-12-13.
+
 ## Quick Start
 
-### Monochrome Only
+Run commands from the repository root pointing at `docker/docker-compose.yml`:
 
-```bash
-docker compose up -d
-```
+- Production build (`http://localhost:3000` by default): `docker compose -f docker/docker-compose.yml up -d`
+- Development server with hot-reload (`http://localhost:5173`): `docker compose -f docker/docker-compose.yml --profile dev up -d`
 
-Visit `http://localhost:3000`
+## Profiles
 
-### Development
+Docker Compose profiles control which optional services start alongside `monochrome`:
 
-```bash
-docker compose --profile dev up -d
-```
+| Command                                                                                | Services Started                                 |
+| :------------------------------------------------------------------------------------- | :----------------------------------------------- |
+| `docker compose -f docker/docker-compose.yml up -d`                                    | `monochrome`                                     |
+| `docker compose -f docker/docker-compose.yml --profile pocketbase up -d`               | `monochrome` and `pocketbase`                    |
+| `docker compose -f docker/docker-compose.yml --profile dev up -d`                      | `monochrome` and `monochrome-dev`                |
+| `docker compose -f docker/docker-compose.yml --profile dev --profile pocketbase up -d` | `monochrome`, `monochrome-dev`, and `pocketbase` |
 
-Visit `http://localhost:5173` (hot-reload enabled)
+## Override File
 
----
-
-## How It Works
-
-### Profiles
-
-Docker Compose [profiles](https://docs.docker.com/compose/how-tos/profiles/) control which services start. A service with no profile always runs. A service with a profile only runs when that profile is activated.
-
-| Command                                                   | What starts                          |
-| --------------------------------------------------------- | ------------------------------------ |
-| `docker compose up -d`                                    | Monochrome                           |
-| `docker compose --profile pocketbase up -d`               | Monochrome + PocketBase              |
-| `docker compose --profile dev up -d`                      | Monochrome + Dev server              |
-| `docker compose --profile dev --profile pocketbase up -d` | Monochrome + Dev server + PocketBase |
-
-In `docker-compose.yml`, it looks like this:
+Docker Compose automatically merges `docker/docker-compose.override.yml` if present next to `docker/docker-compose.yml` (that override file is gitignored and excluded upstream). Use it in forks to attach reverse-proxy labels (such as Traefik routing to `pocketbase` on port `8090`) or extra sidecar containers on `monochrome-network`.
 
 ```yaml
-services:
-    monochrome: # no profile -- always starts
-
-    pocketbase:
-        profiles: ['pocketbase'] # opt-in
-
-    monochrome-dev:
-        profiles: ['dev'] # opt-in
-```
-
-### Override File
-
-Docker Compose automatically merges `docker-compose.override.yml` into `docker-compose.yml` if it exists in the same directory. No flags needed.
-
-This is useful for forks that need to add custom services or configuration (Traefik labels, extra containers, custom networks) without modifying the base `docker-compose.yml`.
-
-The override file does not exist in the upstream repo, don't search it!
-
-**Example** -- adding Traefik labels to PocketBase in your fork:
-
-```yaml
-# docker-compose.override.yml
+# docker/docker-compose.override.yml
 services:
     pocketbase:
         labels:
@@ -74,125 +43,53 @@ networks:
         external: true
 ```
 
-**Example** -- adding a custom service in your fork:
-
-```yaml
-# docker-compose.override.yml
-services:
-    my-custom-api:
-        image: my-api:latest
-        restart: unless-stopped
-        ports:
-            - '4000:4000'
-        networks:
-            - monochrome-network
-```
-
-Override files can extend existing services (add labels, env vars, networks) and define entirely new services. See the [Docker docs](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/) for the full merge behavior.
-
----
-
 ## Configuration
 
-The application is configured via environment variables. Copy `.env.example` to `.env` and edit it to match your setup.
+Copy `.env.example` to `.env` for runtime configuration:
 
-### Authentication (Better Auth)
-
-Monochrome uses Better Auth for user authentication (defaulting to `https://api.monochrome.st`). You can configure a custom auth instance using:
-
-- `AUTH_URL`: Your Better Auth endpoint (e.g., `https://api.monochrome.st`).
-
-### Database (PocketBase)
-
-Monochrome uses PocketBase to store user data (playlists, favorites, profiles, etc.), defaulting to `https://api.monochrome.st`. You can configure a custom database URL via `POCKETBASE_URL` or run your own instance alongside Monochrome using the `pocketbase` profile:
-
-```bash
-docker compose --profile pocketbase up -d
-```
-
-#### PocketBase Schema Note
-
-The current PocketBase collection schema is committed at [`database/pb_schema.json`](database/pb_schema.json). Import that schema into a fresh PocketBase instance when setting up account data storage.
-
----
+- **Better Auth**: defaults to `https://api.monochrome.st`, override via `AUTH_URL`.
+- **PocketBase**: defaults to `https://api.monochrome.st`, override via `POCKETBASE_URL` or start the `pocketbase` profile and set `PB_ADMIN_EMAIL` and `PB_ADMIN_PASSWORD` (the Compose definition fails immediately if omitted when `pocketbase` starts).
+- **Schema setup**: import [database/pb_schema.json](database/pb_schema.json) when initializing a fresh PocketBase instance.
 
 ## Portainer Deployment
 
-Portainer can deploy directly from your GitHub fork with auto-updates on push.
-
-### Setup
-
-1. In Portainer, go to **Stacks > Add Stack > Repository**
-2. Enter your fork URL and branch
-3. Compose path: `docker-compose.yml`
-4. If your fork has a `docker-compose.override.yml`, Portainer loads it automatically
-5. Under **Environment variables**, add:
-    - `COMPOSE_PROFILES=pocketbase` (to enable PocketBase -- omit if not needed)
-    - `PB_ADMIN_EMAIL=your@email.com`
-    - `PB_ADMIN_PASSWORD=your_secure_password`
-    - Any other variables from `.env.example`
-6. Enable **GitOps updates** to auto-redeploy on push
-
-> **Tip:** `COMPOSE_PROFILES` is a built-in Docker Compose variable. Setting it to `pocketbase` is equivalent to passing `--profile pocketbase` on the command line.
-
-> **Warning:** The `dev` profile is for **local development only**. It uses volume mounts to enable hot-reload, which requires the source code to be present on the host machine. Do **not** include `dev` in `COMPOSE_PROFILES` on Portainer deployments from GitHub - it will fail because there's no local source code to mount.
-
-### Fork Workflow
-
-To add custom services (Traefik, monitoring, etc.) to your fork:
-
-1. Create `docker-compose.override.yml` in your fork
-2. Remove the `docker-compose.override.yml` line from `.gitignore`
-3. Commit both changes to your fork
-4. Portainer will auto-load the override file alongside the base compose
-
-When pulling updates from upstream (`git pull upstream main`), there are no conflicts -- the upstream repo does not have an override file.
-
----
+1. In Portainer, open **Stacks > Add Stack > Repository** and set the repository URL and branch.
+2. Set the compose path to `docker/docker-compose.yml`.
+3. Add required environment variables under **Environment variables** (`COMPOSE_PROFILES=pocketbase`, `PB_ADMIN_EMAIL`, `PB_ADMIN_PASSWORD`, plus overrides from `.env.example`). Do not include `dev` in `COMPOSE_PROFILES` on remote Portainer stacks because the `dev` service mounts local source code (`..:/app`).
+4. Enable GitOps updates if auto-redeploy on push is needed.
 
 ## Common Operations
 
 ```bash
-# View logs
-docker compose logs -f
-docker compose logs -f pocketbase
+# View container logs
+docker compose -f docker/docker-compose.yml logs -f
+docker compose -f docker/docker-compose.yml logs -f pocketbase
 
 # Rebuild after code changes
-docker compose up -d --build
+docker compose -f docker/docker-compose.yml up -d --build
 
-# Stop everything (include all profiles you started)
-docker compose --profile pocketbase down
+# Stop all started profiles cleanly
+docker compose -f docker/docker-compose.yml --profile pocketbase down
 
-# Stop and remove volumes (data loss!)
-docker compose --profile pocketbase down -v
+# Stop and delete persisted container volumes (destructive: removes database data)
+docker compose -f docker/docker-compose.yml --profile pocketbase down -v
 
-# Backup PocketBase data
-docker compose exec pocketbase tar czf - /pb_data > backup.tar.gz
-
-# Restore PocketBase data
-docker compose exec pocketbase tar xzf - -C / < backup.tar.gz
+# Backup and restore PocketBase data volume
+docker compose -f docker/docker-compose.yml exec pocketbase tar czf - /pb_data > backup.tar.gz
+docker compose -f docker/docker-compose.yml exec pocketbase tar xzf - -C / < backup.tar.gz
 ```
 
----
+## Container Architecture
 
-## Architecture
+- **Production (`docker/Dockerfile`)**: Multi-stage build using `oven/bun:1.3.11-alpine` (`bun install --frozen-lockfile` and `bun run build`) copied into unprivileged `nginx:1.28.2-alpine` (`USER nginx`), configured by [nginx.conf](nginx.conf) on container port `4173` (mapped to host `${MONOCHROME_PORT:-3000}`) with `/health` check. Build args include only public frontend options (`AUTH_ENABLED`, `AUTH_URL`, `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID`, `POCKETBASE_URL`, `SESSION_MAX_AGE`) and exclude secrets such as `AUTH_SECRET`.
+- **Development (`docker/Dockerfile.dev`)**: Uses `node:lts-alpine`, mounts the repository root at `/app`, and runs Vite hot-reload on port `5173` (`${MONOCHROME_DEV_PORT:-5173}`).
 
-### Production (Dockerfile)
-
-Node.js Alpine image (multi-arch: amd64 + arm64). Installs dependencies, runs `vite build`, then serves the built files with `vite preview` on port 4173.
-
-### Development (Dockerfile.dev)
-
-Node.js Alpine image with source code mounted as a volume for hot-reload.
-
-### Files
-
-| File                          | Purpose                       | In upstream repo |
-| ----------------------------- | ----------------------------- | :--------------: |
-| `docker-compose.yml`          | All services with profiles    |       Yes        |
-| `docker-compose.override.yml` | Fork-specific customizations  |        No        |
-| `.env.example`                | Environment variable template |       Yes        |
-| `.env`                        | Your local configuration      |        No        |
-| `Dockerfile`                  | Production build              |       Yes        |
-| `Dockerfile.dev`              | Development build             |       Yes        |
-| `.dockerignore`               | Build context exclusions      |       Yes        |
+| File                                 | Purpose                                                | Tracked Upstream |
+| :----------------------------------- | :----------------------------------------------------- | :--------------- |
+| `docker/docker-compose.yml`          | Service, network, healthcheck, and profile definitions | Yes              |
+| `docker/docker-compose.override.yml` | Fork-specific container overrides                      | No               |
+| `.env.example`                       | Environment variable template                          | Yes              |
+| `.env`                               | Local configuration values                             | No               |
+| `docker/Dockerfile`                  | Bun build + Nginx production image                     | Yes              |
+| `docker/Dockerfile.dev`              | Node dev hot-reload image                              | Yes              |
+| `.dockerignore`                      | Docker build context exclusions                        | Yes              |

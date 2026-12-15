@@ -1,13 +1,17 @@
+//router.js
 import { getTrackArtists } from './utils.js';
 import { loadProfile } from './profile.js';
 import { renderDownloadPage } from './app-downloads.js';
+import { navigate } from './navigation.js';
 
-export function navigate(path) {
-    if (path === window.location.pathname) {
-        return;
+export { navigate };
+
+function safeDecode(value) {
+    try {
+        return decodeURIComponent(value);
+    } catch {
+        return value;
     }
-    window.history.pushState({}, '', path);
-    window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
 export function createRouter(ui) {
@@ -30,6 +34,8 @@ export function createRouter(ui) {
         const page = parts[0];
         const param = parts.slice(1).join('/');
 
+        // Helper to extract provider prefix and ID from params
+        // Supports formats like: /track/t/123 (legacy), /track/123 (default)
         const extractProviderAndId = (p) => {
             if (p.startsWith('t/')) {
                 return { provider: 'legacy', id: p.slice(2) };
@@ -54,7 +60,7 @@ export function createRouter(ui) {
                 await ui.renderPartyDetailPage(param);
                 break;
             case 'search':
-                await ui.renderSearchPage(decodeURIComponent(param));
+                await ui.renderSearchPage(safeDecode(param));
                 break;
             case 'album': {
                 const { provider, id } = extractProviderAndId(param);
@@ -101,7 +107,7 @@ export function createRouter(ui) {
                 if (param) {
                     const parts = param.split('/');
                     const sheetId = parts[0];
-                    const projectName = parts[1] ? decodeURIComponent(parts[1]) : null;
+                    const projectName = parts[1] ? safeDecode(parts[1]) : null;
                     if (projectName) {
                         await ui.renderTrackerProjectPage(sheetId, projectName);
                     } else {
@@ -121,11 +127,17 @@ export function createRouter(ui) {
             case 'home':
                 await ui.renderHomePage();
                 break;
+            case 'discover':
+                await ui.renderDiscoverPage();
+                break;
+            case 'me':
+                await ui.renderMePage();
+                break;
             case 'reset-password':
                 await ui.renderResetPasswordPage();
                 break;
             case 'donate':
-                ui.showPage('donate');
+                await ui.showPage('donate');
                 break;
             case 'download':
                 await ui.showPage('download');
@@ -133,11 +145,15 @@ export function createRouter(ui) {
                 break;
             case 'user':
                 if (param && param.startsWith('@') && !param.includes('/')) {
-                    await loadProfile(decodeURIComponent(param.slice(1)));
+                    await ui.showPage('profile');
+                    await loadProfile(safeDecode(param.slice(1)));
+                } else {
+                    await ui.renderNotFoundPage();
                 }
                 break;
             default:
-                ui.showPage(page);
+                if (document.getElementById(`page-${page}`)) await ui.showPage(page);
+                else await ui.renderNotFoundPage();
                 break;
         }
     };

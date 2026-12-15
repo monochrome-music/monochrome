@@ -83,7 +83,7 @@ export function getButterchurnPresets() {
 /**
  * Register callback for when presets are loaded
  */
-export function onButterchurnPresetsLoaded(callback) {
+function onButterchurnPresetsLoaded(callback) {
     if (cachedPresets) {
         callback(cachedPresets, cachedPresetKeys);
     } else {
@@ -136,7 +136,7 @@ export class ButterchurnPreset {
 
                 // If visualizer already initialized, load a preset
                 if (this.isInitialized && this.visualizer) {
-                    this.loadNextPreset();
+                    this.nextPreset();
                 }
             });
         }
@@ -212,7 +212,7 @@ export class ButterchurnPreset {
             }
 
             // Load initial preset
-            this.loadNextPreset();
+            this.nextPreset();
 
             this.lastPresetChange = performance.now();
             this.isInitialized = true;
@@ -258,43 +258,46 @@ export class ButterchurnPreset {
         }
     }
 
-    /**
-     * Load next preset based on settings (sequential or random)
-     */
-    loadNextPreset() {
-        if (!this.visualizer || this.presetKeys.length === 0) return;
-
+    /** Moves through the presets, in shuffled or listed order, until one loads. Stops after trying each one once. */
+    stepPreset(step) {
+        if (!this.visualizer) return;
         const randomize = visualizerSettings.isButterchurnRandomizeEnabled();
 
-        if (randomize) {
-            if (this.shuffledQueue.length === 0) {
-                this.generateShuffledQueue();
+        for (let tried = 0; tried < this.presetKeys.length; tried++) {
+            if (randomize) {
+                if (this.shuffledQueue.length === 0) this.generateShuffledQueue();
+                const count = this.shuffledQueue.length;
+                this.shuffledIndex = (this.shuffledIndex + step + count) % count;
+                if (step > 0 && this.shuffledIndex === 0) {
+                    // Every preset was shown, so start a new order
+                    this.generateShuffledQueue();
+                    this.shuffledIndex = 0;
+                }
+                this.currentPresetIndex = this.shuffledQueue[this.shuffledIndex];
+            } else {
+                const count = this.presetKeys.length;
+                this.currentPresetIndex = (this.currentPresetIndex + step + count) % count;
             }
-            this.shuffledIndex = (this.shuffledIndex + 1) % this.shuffledQueue.length;
-            if (this.shuffledIndex === 0) {
-                // Re-shuffle when we've gone through all presets
-                this.generateShuffledQueue();
-                this.shuffledIndex = 0;
-            }
-            this.currentPresetIndex = this.shuffledQueue[this.shuffledIndex];
-        } else {
-            this.currentPresetIndex = (this.currentPresetIndex + 1) % this.presetKeys.length;
-        }
 
-        const presetKey = this.presetKeys[this.currentPresetIndex];
-        const preset = this.presets[presetKey];
-
-        if (preset) {
+            const presetKey = this.presetKeys[this.currentPresetIndex];
+            const preset = this.presets[presetKey];
+            if (!preset) continue;
             try {
                 this.visualizer.loadPreset(preset, this.blendDuration);
+                break;
             } catch (error) {
                 console.warn('[Butterchurn] Failed to load preset:', presetKey, error);
-                // Try next preset
-                if (this.presetKeys.length > 1) {
-                    this.loadNextPreset();
-                }
             }
         }
+        this.lastPresetChange = performance.now();
+    }
+
+    nextPreset() {
+        this.stepPreset(1);
+    }
+
+    prevPreset() {
+        this.stepPreset(-1);
     }
 
     /**
@@ -329,72 +332,6 @@ export class ButterchurnPreset {
     getCurrentPresetName() {
         const index = this.getCurrentIndex();
         return this.presetKeys[index] || 'Unknown';
-    }
-
-    /**
-     * Skip to next preset (manually triggered)
-     * Uses shuffled queue in random mode, sequential in normal mode
-     */
-    nextPreset() {
-        if (!this.visualizer || this.presetKeys.length === 0) return;
-
-        const randomize = visualizerSettings.isButterchurnRandomizeEnabled();
-
-        if (randomize) {
-            this.shuffledIndex = (this.shuffledIndex + 1) % this.shuffledQueue.length;
-            if (this.shuffledIndex === 0) {
-                // Re-shuffle when we've gone through all presets
-                this.generateShuffledQueue();
-                this.shuffledIndex = 0;
-            }
-            this.currentPresetIndex = this.shuffledQueue[this.shuffledIndex];
-        } else {
-            this.currentPresetIndex = (this.currentPresetIndex + 1) % this.presetKeys.length;
-        }
-
-        const presetKey = this.presetKeys[this.currentPresetIndex];
-        const preset = this.presets[presetKey];
-
-        if (preset) {
-            try {
-                this.visualizer.loadPreset(preset, this.blendDuration);
-            } catch (error) {
-                console.warn('[Butterchurn] Failed to load preset:', presetKey, error);
-                if (this.presetKeys.length > 1) {
-                    this.nextPreset();
-                }
-            }
-        }
-        this.lastPresetChange = performance.now();
-    }
-
-    /**
-     * Skip to previous preset (manually triggered)
-     * Uses shuffled queue in random mode, sequential in normal mode
-     */
-    prevPreset() {
-        if (!this.visualizer || this.presetKeys.length === 0) return;
-
-        const randomize = visualizerSettings.isButterchurnRandomizeEnabled();
-
-        if (randomize) {
-            this.shuffledIndex = (this.shuffledIndex - 1 + this.shuffledQueue.length) % this.shuffledQueue.length;
-            this.currentPresetIndex = this.shuffledQueue[this.shuffledIndex];
-        } else {
-            this.currentPresetIndex = (this.currentPresetIndex - 1 + this.presetKeys.length) % this.presetKeys.length;
-        }
-
-        const presetKey = this.presetKeys[this.currentPresetIndex];
-        const preset = this.presets[presetKey];
-
-        if (preset) {
-            try {
-                this.visualizer.loadPreset(preset, this.blendDuration);
-            } catch (error) {
-                console.warn('[Butterchurn] Failed to load preset:', presetKey, error);
-            }
-        }
-        this.lastPresetChange = performance.now();
     }
 
     /**
@@ -433,7 +370,7 @@ export class ButterchurnPreset {
         if (isCycleEnabled) {
             const cycleDuration = this.getPresetDuration();
             if (cycleDuration > 0 && now - this.lastPresetChange > cycleDuration) {
-                this.loadNextPreset();
+                this.nextPreset();
                 this.lastPresetChange = now;
             }
         }

@@ -4,11 +4,11 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const STORE = 'cover-heal-v1';
 const MISS_TTL = 6 * 3600 * 1000;
 const MAX_ENTRIES = 3000;
-const COVER_CLASS = /cover|card-image|artwork/i;
+const COVER_CLASS = /cover|card-image|artwork|media-row-image/i;
 const RETRY_DELAYS = [1000, 4000];
 const WAKE_GAP_MS = 20000;
 
-export const COVER_PLACEHOLDER = '/images/cover-placeholder.svg';
+export const COVER_PLACEHOLDER = '/images/cover_placeholder.svg';
 
 export const isLegacyCover = (id) => typeof id === 'string' && UUID.test(id);
 
@@ -21,7 +21,7 @@ const norm = (s) =>
     String(s || '')
         .toLowerCase()
         .normalize('NFKD')
-        .replace(/[̀-ͯ]/g, '')
+        .replace(/[\u0300-\u036f]/g, '')
         .replace(/\s*[([].*?[)\]]\s*/g, ' ')
         .replace(/[^a-z0-9]+/g, ' ')
         .trim();

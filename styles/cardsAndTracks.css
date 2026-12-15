@@ -1,0 +1,985 @@
+/* Cards, shelves, track rows and detail page headers */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: var(--space-4) var(--space-2);
+    margin-inline: calc(-1 * var(--space-3));
+}
+
+.card-grid--wide {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.card-shelf {
+    display: grid;
+    grid-auto-columns: 184px;
+    grid-auto-flow: column;
+    gap: var(--space-2);
+    margin-inline: calc(-1 * var(--space-3));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 0;
+    scrollbar-width: none;
+}
+
+.card-shelf > * {
+    scroll-snap-align: start;
+}
+
+:is(.card-grid, .card-shelf) > .placeholder-text {
+    margin-inline: var(--space-3);
+}
+
+.card-shelf:has(> .placeholder-text) {
+    display: block;
+}
+
+/* Card: artwork, one link, one play button and one menu */
+.card {
+    position: relative;
+    min-width: 0;
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.card-image-wrapper {
+    position: relative;
+    margin-bottom: var(--space-3);
+    aspect-ratio: 1;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: var(--muted);
+    object-fit: cover;
+}
+
+.card.artist .card-image {
+    border-radius: var(--radius-full);
+}
+
+.video-card .card-image-wrapper {
+    aspect-ratio: 16 / 9;
+}
+
+.card-collage,
+.detail-header-collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+}
+
+.card-collage img,
+.detail-header-collage img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+}
+
+.card-collage.items-3 img:first-child {
+    grid-row: span 2;
+}
+
+.card-info {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1);
+}
+
+.card-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-title,
+.card-subtitle {
+    overflow: hidden;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 600;
+}
+
+/* Long names shorten, badges stay whole */
+.card-title > :first-child,
+.track-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* The whole card is the target, the real link stays keyboard reachable */
+.card-title a::after {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    content: '';
+}
+
+.card-title a:focus-visible {
+    outline: none;
+}
+
+.card-title a:focus-visible::after {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+
+.card-subtitle {
+    color: var(--muted-foreground);
+}
+
+.card-menu-btn {
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    margin: 0 calc(-1 * var(--space-2)) 0 0;
+}
+
+.card-play-btn {
+    position: absolute;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    transition: opacity var(--transition-fast);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+    .card:hover {
+        background-color: var(--surface-hover);
+    }
+
+    .card-play-btn,
+    .card-menu-btn {
+        opacity: 0;
+    }
+
+    .card:is(:hover, :focus-within) :is(.card-play-btn, .card-menu-btn) {
+        opacity: 1;
+    }
+}
+
+@media (hover: none), (max-width: 768px) {
+    /* Tapping the artwork opens the item, the detail page has the play button */
+    .card-play-btn {
+        display: none;
+    }
+}
+
+.card.drag-over,
+.drag-over-folder-page {
+    outline: 2px solid var(--accent-text);
+    outline-offset: -2px;
+}
+
+.card.blocked,
+.track-item:is(.blocked, .unavailable),
+.queue-track-item.blocked {
+    opacity: 0.5;
+}
+
+/* Compact cards and the library list view share one row layout */
+.card.compact,
+.library-list-mode .card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+}
+
+.card.compact .card-image-wrapper,
+.library-list-mode .card-image-wrapper {
+    flex-shrink: 0;
+    width: 48px;
+    margin-bottom: 0;
+}
+
+.card.compact .card-image,
+.library-list-mode .card-image {
+    border-radius: var(--radius-sm);
+}
+
+.card.compact.artist .card-image,
+.library-list-mode .card.artist .card-image {
+    border-radius: var(--radius-full);
+}
+
+.card.compact .card-info,
+.library-list-mode .card-info {
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+}
+
+.card.compact .card-play-btn,
+.library-list-mode .card-play-btn {
+    display: none;
+}
+
+.library-list-mode .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+}
+
+.library-list-mode .view-icon-list,
+#page-library:not(.library-list-mode) .view-icon-grid {
+    display: none;
+}
+
+/* Genre tiles */
+.tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
+    gap: var(--space-3);
+}
+
+.tile {
+    display: flex;
+    align-items: center;
+    min-height: 72px;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--card);
+    font-size: var(--text-base);
+    font-weight: 600;
+    text-align: left;
+    transition: background-color var(--transition-fast);
+}
+
+.tile:hover {
+    background-color: var(--surface-active);
+}
+
+/* Discover spotlight */
+.discover-spotlight {
+    margin-top: var(--space-6);
+}
+
+.discover-spotlight:empty {
+    display: none;
+}
+
+.spotlight,
+.discover-spotlight > .skeleton {
+    border-radius: var(--radius-lg);
+}
+
+.spotlight {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    background-color: var(--card);
+}
+
+.spotlight.card:hover {
+    background-color: var(--card);
+}
+
+.spotlight-cover {
+    flex-shrink: 0;
+    width: 200px;
+    height: 200px;
+    border-radius: var(--radius);
+    background-color: var(--muted);
+    object-fit: cover;
+}
+
+.spotlight-info {
+    min-width: 0;
+}
+
+.spotlight-title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+
+.spotlight-meta {
+    margin-top: var(--space-2);
+    color: var(--muted-foreground);
+}
+
+.spotlight-actions,
+.detail-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+}
+
+.spotlight-actions {
+    position: relative;
+    z-index: 1;
+}
+
+/* Track rows: number or cover, title, duration, actions. The columns never wrap. */
+.track-list {
+    display: flex;
+    flex-direction: column;
+    margin-inline: calc(-1 * var(--space-3));
+}
+
+.track-list > :is(.placeholder-text, .empty-state, .loading-block) {
+    margin-inline: var(--space-3);
+}
+
+.track-item,
+.track-list-header {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto 80px;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-2) var(--space-3);
+}
+
+.track-item {
+    position: relative;
+    min-height: 56px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+    user-select: none;
+}
+
+.track-list-header {
+    margin-bottom: var(--space-2);
+    border-bottom: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+
+.track-list-header-index {
+    text-align: center;
+}
+
+.track-list-group {
+    margin: var(--space-6) var(--space-3) var(--space-2);
+    font-size: var(--text-base);
+    font-weight: 600;
+}
+
+.track-list-group:first-child {
+    margin-top: 0;
+}
+
+.track-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.track-item-cover {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background-color: var(--muted);
+    object-fit: cover;
+}
+
+.track-item-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+.track-item-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.track-item-details > * {
+    overflow: hidden;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.track-item-details .title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.track-play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+    color: inherit;
+    text-align: start;
+}
+
+.track-play-btn svg {
+    flex-shrink: 0;
+}
+
+.track-play-btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-play-btn:focus-visible {
+    outline-offset: -2px;
+}
+
+.video-item-icon {
+    display: inline-flex;
+    color: var(--muted-foreground);
+    vertical-align: -2px;
+}
+
+.track-item-details .artist,
+.track-lyric-snippet,
+.track-item-note {
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+}
+
+.track-item-note,
+.track-item-duration {
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.artist-link {
+    cursor: pointer;
+}
+
+.artist-link:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.track-item-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.track-item.playing :is(.title, .track-number) {
+    color: var(--accent-text);
+}
+
+.track-item.unavailable {
+    cursor: not-allowed;
+}
+
+.track-item.selected,
+.track-item.playing {
+    background-color: var(--surface-hover);
+}
+
+.lastfm-track {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+    .track-item:hover {
+        background-color: var(--surface-hover);
+    }
+
+    .track-item-actions .btn-icon:not(.active) {
+        opacity: 0;
+    }
+
+    .track-item:is(:hover, :focus-within) .track-item-actions .btn-icon {
+        opacity: 1;
+    }
+}
+
+/* Selecting several rows swaps the number for a checkbox in the same place */
+.track-checkbox {
+    position: absolute;
+    inset-inline-start: var(--space-3);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.track-checkbox.checked {
+    color: var(--accent-text);
+}
+
+.track-checkbox:focus-visible,
+.multi-select-mode .track-checkbox {
+    position: static;
+    grid-area: 1 / 1;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.multi-select-mode .track-item:has(.track-checkbox) .track-number,
+.track-item:has(.track-checkbox:focus-visible) .track-number {
+    display: none;
+}
+
+.selection-bar {
+    position: fixed;
+    bottom: calc(var(--player-height) + var(--space-4));
+    left: 50%;
+    z-index: var(--z-panel);
+    display: none;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background-color: var(--card);
+    box-shadow: var(--shadow-overlay);
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
+.selection-bar.visible {
+    display: flex;
+    animation: fade-in var(--duration-fast) var(--ease-out);
+}
+
+.selection-actions {
+    display: flex;
+}
+
+/* Two columns only where a short list would leave the row half empty */
+@media (min-width: 1280px) {
+    #home-recommended-songs,
+    #artist-detail-tracks,
+    #playlist-detail-recommended,
+    #track-detail-similar-tracks {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--space-8);
+    }
+
+    :is(#home-recommended-songs, #artist-detail-tracks, #playlist-detail-recommended, #track-detail-similar-tracks)
+        > :is(.placeholder-text, .empty-state) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Detail header: the same block for albums, playlists, artists, tracks, podcasts and profiles */
+.detail-header {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-8);
+    margin-bottom: var(--space-8);
+}
+
+.detail-header-image {
+    flex-shrink: 0;
+    width: 216px;
+    height: 216px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: var(--muted);
+    object-fit: cover;
+}
+
+.detail-header-image.artist {
+    border-radius: var(--radius-full);
+}
+
+.detail-header-image > * {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.detail-header-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-header-info .type {
+    margin-bottom: var(--space-2);
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+.detail-header-info .title {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+}
+
+.detail-header-info .title:is(.long-title, .very-long-title) {
+    font-size: var(--text-xl);
+}
+
+.detail-header-info .title :is(.explicit-badge, .quality-badge) {
+    margin-left: var(--space-2);
+    letter-spacing: 0;
+}
+
+.detail-header-info .meta {
+    margin-top: var(--space-2);
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+}
+
+.detail-header-info .meta:empty,
+.detail-description:empty,
+.artist-socials:empty {
+    display: none;
+}
+
+.detail-header-info .meta a {
+    color: var(--foreground);
+    font-weight: 500;
+}
+
+.detail-header-info .meta a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.detail-description {
+    display: -webkit-box;
+    max-width: 68ch;
+    margin-top: var(--space-3);
+    overflow: hidden;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+/* Artist links */
+.artist-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+}
+
+.social-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background-color: var(--secondary);
+    color: var(--muted-foreground);
+}
+
+.social-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+.social-link:is(:hover, [aria-expanded='true']) {
+    background-color: var(--surface-active);
+    color: var(--foreground);
+}
+
+.social-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 16px;
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-full);
+    background-color: var(--foreground);
+    color: var(--background);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+
+.social-menu {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.social-menu-title,
+.lyrics-menu-label {
+    padding: var(--space-2) var(--space-3);
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+
+.social-menu-icon {
+    display: inline-flex;
+    color: var(--muted-foreground);
+}
+
+.social-menu-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.social-sub-count {
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+}
+
+.social-sub-list {
+    padding-left: var(--space-6);
+}
+
+.social-sub-item {
+    color: var(--muted-foreground);
+}
+
+.artist-bio {
+    margin-bottom: var(--space-8);
+}
+
+.artist-bio .btn-secondary {
+    align-self: flex-start;
+}
+
+@media (max-width: 1024px) {
+    .detail-header {
+        gap: var(--space-6);
+    }
+
+    .detail-header-image {
+        width: 168px;
+        height: 168px;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: var(--space-2) 0;
+        margin-inline: calc(-1 * var(--space-2));
+    }
+
+    .card-grid--wide {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+
+    .card-shelf {
+        grid-auto-columns: 152px;
+        gap: 0;
+        margin-inline: calc(-1 * var(--page-gutter));
+        padding-inline: var(--space-2);
+        scroll-padding-inline: var(--space-2);
+    }
+
+    .card {
+        padding: var(--space-2);
+    }
+
+    .card-image-wrapper {
+        margin-bottom: var(--space-2);
+    }
+
+    .card-menu-btn {
+        width: 44px;
+        height: 44px;
+        margin: -4px calc(-1 * var(--space-3)) 0 0;
+    }
+
+    .card.compact,
+    .library-list-mode .card {
+        padding: var(--space-2);
+    }
+
+    .tile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tile {
+        min-height: 64px;
+        font-size: var(--text-sm);
+    }
+
+    .discover-spotlight {
+        margin-top: var(--space-4);
+    }
+
+    .spotlight {
+        gap: var(--space-4);
+        padding: var(--space-4);
+    }
+
+    .spotlight-cover {
+        width: clamp(72px, 26vw, 96px);
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .spotlight-title {
+        font-size: var(--text-lg);
+    }
+
+    .spotlight-meta {
+        font-size: var(--text-sm);
+    }
+
+    .spotlight-actions {
+        flex-wrap: nowrap;
+        gap: var(--space-1);
+        margin-top: var(--space-3);
+    }
+
+    .track-list {
+        margin-inline: calc(-1 * var(--space-2));
+    }
+
+    .track-list-header {
+        display: none;
+    }
+
+    /* Phones show cover, title and the menu. Everything else lives in that menu. */
+    .track-item {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: var(--space-3);
+        min-height: 60px;
+        padding: var(--space-2);
+    }
+
+    .track-number {
+        min-width: 24px;
+    }
+
+    .track-item-cover {
+        width: 44px;
+        height: 44px;
+    }
+
+    .track-item-details .title {
+        font-size: var(--text-base);
+    }
+
+    .track-item-duration,
+    .track-item-actions .like-btn {
+        display: none;
+    }
+
+    .track-item-actions {
+        margin-right: calc(-1 * var(--space-2));
+    }
+
+    .selection-bar {
+        bottom: calc(var(--player-height) + var(--mobile-nav-height) + env(safe-area-inset-bottom) + var(--space-3));
+        gap: var(--space-2);
+        padding-left: var(--space-4);
+        font-size: var(--text-sm);
+    }
+
+    .detail-header {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-4);
+        margin-bottom: var(--space-6);
+        text-align: center;
+    }
+
+    .detail-header-image {
+        width: min(208px, 56vw);
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .detail-header-info {
+        width: 100%;
+    }
+
+    .detail-header-info .title:is(.long-title, .very-long-title) {
+        font-size: 1.5rem;
+    }
+
+    .detail-description {
+        margin-inline: auto;
+    }
+
+    .detail-header-actions,
+    .artist-socials {
+        justify-content: center;
+    }
+
+    .detail-header-actions {
+        margin-top: var(--space-4);
+    }
+}
+
+@media (max-width: 480px) {
+    .selection-bar {
+        right: var(--space-2);
+        left: var(--space-2);
+        justify-content: space-between;
+        transform: none;
+    }
+
+    .selection-actions .btn-icon {
+        width: 40px;
+    }
+
+    /* Keeps every action of an album or playlist on one row */
+    .detail-header-actions {
+        gap: var(--space-1);
+    }
+
+    .detail-header-actions .btn-secondary:has(+ .btn-icon) {
+        width: var(--control-height);
+        padding: 0;
+    }
+
+    .detail-header-actions .btn-secondary:has(+ .btn-icon) span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+/* A page that failed to load has nothing to play, save or share */
+.has-failed :is(.detail-header-actions, .artist-tabs, .content-section > .section-header, .content-section > h2) {
+    display: none;
+}
