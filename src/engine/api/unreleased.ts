@@ -1,4 +1,5 @@
 import { parseCsv } from '@/lib/csv';
+import { trackerAudioUrl } from '@/lib/trackerAudio';
 import type { TrackerArtist, TrackerEra, TrackerProject } from '../tracker-types';
 import type { Track, TrackerInfo } from '../types';
 import { RequestDeduper } from './cache';
@@ -9,7 +10,6 @@ import { fetchWithRetry, getJson, type RequestOptions } from './http';
 const ARTISTS_CSV_URL = 'https://artists.artistgrid.cx/artists.csv';
 const TRACKER_API_BASE = 'https://trackerapi.artistgrid.cx/sh/';
 const ASSETS_BASE_URL = 'https://assets.artistgrid.cx';
-const AUDIO_EXTENSIONS = ['.mp3', '.m4a', '.flac', '.wav', '.ogg', '.aac'];
 
 type ArtistImageFormat = 'jxl' | 'webp' | 'jpg';
 
@@ -86,16 +86,13 @@ const parseDuration = (value: string | undefined): number => {
     return (parseInt(minutes ?? '', 10) || 0) * 60 + (parseInt(seconds, 10) || 0);
 };
 
-const directAudioUrl = (url: string): string | null =>
-    AUDIO_EXTENSIONS.some((ext) => url.toLowerCase().includes(ext)) ? url : null;
-
 const eraSubtitle = (era: RawTrackerEra) => era.aka?.[0] || 'Unreleased';
 
 const trackerTrackId = (sheetId: string, era: string, index: number): string => `tracker-${sheetId}-${era}-${index}`;
 
 const toTrack = (song: RawTrackerSong, era: RawTrackerEra, artist: TrackerArtist, index: number): Track => {
     const link = song.links?.find((l) => typeof l.url === 'string' && l.url.trim())?.url?.trim() ?? '';
-    const audioUrl = link ? directAudioUrl(link) : null;
+    const audioUrl = trackerAudioUrl(link);
     const quality = song.quality && song.quality !== 'Not Available' ? song.quality : '';
     const tracker: TrackerInfo = {
         sheetId: artist.sheetId,

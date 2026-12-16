@@ -67,6 +67,14 @@ describe('detectAutomixSupport', () => {
             'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Safari/605.1.15';
         expect(detect(desktopWin, { ...desktopNav, userAgent: wkwebview }).reason).toBe('webkit');
         expect(detect(desktopWin, { ...desktopNav, userAgent: webkitgtk }).reason).toBe('webkit');
+        expect(
+            detectAutomixSupport({ win: desktopWin, nav: { ...desktopNav, userAgent: wkwebview }, desktop: true })
+                .supported
+        ).toBe(true);
+        expect(
+            detectAutomixSupport({ win: desktopWin, nav: { ...desktopNav, userAgent: webkitgtk }, desktop: true })
+                .supported
+        ).toBe(true);
         expect(isWebKitEngine({ userAgent: chromeUa })).toBe(false);
         expect(isWebKitEngine({ userAgent: `${chromeUa} Edg/131.0` })).toBe(false);
         expect(

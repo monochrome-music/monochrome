@@ -1,6 +1,7 @@
 import { toSeconds } from '@/lib/duration';
 import { normalizeQualityToken } from '@/lib/quality';
 import { textOf as text } from '@/lib/text';
+import { trackerAudioUrl } from '@/lib/trackerAudio';
 import type {
     Album,
     AlbumRef,
@@ -59,7 +60,8 @@ const trackerInfo = (raw: Partial<TrackerInfo> | null | undefined): TrackerInfo 
 const decodeSource = (raw: StoredTrack): TrackSource => {
     const id = String(raw.id);
     if (raw.isTracker || id.startsWith('tracker-')) {
-        return { type: 'tracker', audioUrl: raw.audioUrl ?? null, tracker: trackerInfo(raw.trackerInfo) };
+        const tracker = trackerInfo(raw.trackerInfo);
+        return { type: 'tracker', audioUrl: raw.audioUrl ?? trackerAudioUrl(tracker.sourceUrl), tracker };
     }
     if (raw.isPodcast || id.startsWith('podcast')) {
         return {
