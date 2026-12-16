@@ -2,7 +2,7 @@ import { GripVertical, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { shouldHideTrack } from '@/engine/storage/content-blocking';
 import type { StreamProbe, Track } from '@/engine/types';
-import { coverSrc, LikeButton, QualityBadge, TrackArtistLinks, TrackMenu } from '@/features/shared';
+import { coverSrc, LikeButton, QualityBadge, TrackArtistLinks, TrackQualityBadge, TrackMenu } from '@/features/shared';
 import { blockReason } from '@/features/shared/blocking';
 import { formatTime } from '@/lib/format';
 import { hapticSuccess } from '@/lib/haptics';
@@ -40,9 +40,7 @@ export function QueueRow({ track, index, current, playing, served, handle }: Que
             title={track.title}
             cover={coverSrc(track.album?.cover, 160)}
             explicit={track.explicit}
-            badges={
-                current && served ? <QualityBadge served={served} /> : <QualityBadge quality={track.audioQuality} />
-            }
+            badges={current && served ? <QualityBadge served={served} /> : <TrackQualityBadge track={track} />}
             artists={<TrackArtistLinks track={track} />}
             duration={rowDuration(track, blocked)}
             active={current}

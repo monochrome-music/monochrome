@@ -12,7 +12,7 @@ import { blockReason } from './blocking';
 import styles from './ConnectedTrackList.module.css';
 import { LikeButton } from './LikeButton';
 import { coverSrc, trackTitle } from './paths';
-import { QualityBadge } from './QualityBadge';
+import { TrackQualityBadge } from './QualityBadge';
 import { TrackMenu } from './TrackMenu';
 
 interface ConnectedTrackRowProps {
@@ -98,7 +98,7 @@ export function ConnectedTrackRow({
                 explicit={track.explicit}
                 badges={
                     <>
-                        <QualityBadge quality={track.audioQuality} />
+                        <TrackQualityBadge track={track} />
                         <OfflineBadge id={track.id} />
                     </>
                 }

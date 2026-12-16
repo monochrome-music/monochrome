@@ -25,7 +25,7 @@ const parseHead = (bytes: Uint8Array): HeadInfo | null => {
     return null;
 };
 
-const parseStreamHead = (bytes: Uint8Array, headers?: Headers): StreamProbe | null => {
+export const parseStreamHead = (bytes: Uint8Array, headers?: Headers): StreamProbe | null => {
     const head = parseHead(bytes);
     if (!head) return null;
     const bitrate = Number(headers?.get('X-Bitrate')) || null;
@@ -39,16 +39,32 @@ const parseStreamHead = (bytes: Uint8Array, headers?: Headers): StreamProbe | nu
     };
 };
 
+const readHead = async (response: Response): Promise<Uint8Array> => {
+    const reader = response.body?.getReader();
+    if (!reader) return new Uint8Array(await response.arrayBuffer()).slice(0, PROBE_BYTES);
+    const head = new Uint8Array(PROBE_BYTES);
+    let filled = 0;
+    while (filled < PROBE_BYTES) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const take = Math.min(value.length, PROBE_BYTES - filled);
+        head.set(value.subarray(0, take), filled);
+        filled += take;
+    }
+    void reader.cancel().catch(() => undefined);
+    return head.slice(0, filled);
+};
+
 export const probeStream = (url: string, cacheKey = url): Promise<StreamProbe | null> => {
-    if (!/^https?:/.test(url)) return Promise.resolve(null);
+    if (!url || url.startsWith('data:')) return Promise.resolve(null);
     const cached = cache.get(cacheKey);
     if (cached) return cached;
     const request = (async () => {
         try {
-            const response = await fetch(url, { headers: { Range: `bytes=0-${PROBE_BYTES - 1}` } });
+            const ranged = /^https?:/.test(url);
+            const response = await fetch(url, ranged ? { headers: { Range: `bytes=0-${PROBE_BYTES - 1}` } } : {});
             if (!response.ok) return null;
-            const bytes = new Uint8Array(await response.arrayBuffer()).slice(0, PROBE_BYTES);
-            return parseStreamHead(bytes, response.headers);
+            return parseStreamHead(await readHead(response), ranged ? response.headers : undefined);
         } catch {
             return null;
         }

@@ -1,6 +1,6 @@
 import type { StoredTrack } from '@/engine/storage/stored';
 import { decodeTrack } from '@/engine/storage/wire';
-import type { Quality, Track } from '@/engine/types';
+import type { Quality, StreamProbe, Track } from '@/engine/types';
 
 export interface OfflineEntry {
     key: string;
@@ -11,6 +11,7 @@ export interface OfflineEntry {
     track: Track;
     cover?: string;
     coverFile?: string;
+    probe?: StreamProbe;
 }
 
 export interface OfflineIndex {

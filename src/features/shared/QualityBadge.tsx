@@ -2,10 +2,11 @@ import { Popover } from '@base-ui/react/popover';
 import { use } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatKhz, pcmKbps, qualityTier, servedLabel, type QualityTier } from '@/engine/api/probe';
-import type { Quality, StreamProbe } from '@/engine/types';
+import type { Quality, StreamProbe, Track } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { formatNumber } from '@/i18n/format';
 import type { MessageKey } from '@/i18n/keys';
+import { useOfflineProbe } from '@/stores/offline';
 import { useSetting } from '@/stores/settings';
 import { PortalContext } from '@/ui/overlay/portalContext';
 import styles from './QualityBadge.module.css';
@@ -101,4 +102,9 @@ export function QualityBadge({ quality, served }: QualityBadgeProps) {
     if (!visible) return null;
     if (served) return <ServedBadge served={served} />;
     return <span className={styles.badge}>{quality === 'LOSSLESS' ? 'FLAC' : 'AAC'}</span>;
+}
+
+export function TrackQualityBadge({ track }: { track: Track }) {
+    const probe = useOfflineProbe(track.id);
+    return probe ? <QualityBadge served={probe} /> : <QualityBadge quality={track.audioQuality} />;
 }

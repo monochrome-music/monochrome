@@ -8,7 +8,7 @@ import {
     downloadTracks,
     LikeButton,
     openAddToPlaylist,
-    QualityBadge,
+    TrackQualityBadge,
     shareLink,
     TrackAlbumLink,
     TrackArtistLinks,
@@ -42,7 +42,7 @@ export function TrackHero({ track }: { track: Track }) {
                 <span className={styles.type}>
                     {t('catalog.track.type')}
                     {track.explicit && <ExplicitBadge />}
-                    <QualityBadge quality={track.audioQuality} />
+                    <TrackQualityBadge track={track} />
                 </span>
             }
             cover={coverSrc(track.album?.cover, 640)}

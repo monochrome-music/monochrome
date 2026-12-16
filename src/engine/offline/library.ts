@@ -1,9 +1,10 @@
 import { imageUrl } from '@/engine/api/images';
+import { parseStreamHead, probeStream } from '@/engine/api/probe';
 import { SpeedMeter } from '@/engine/downloads/meter';
 import { downloadManager, trackReport } from '@/engine/downloads/service';
 import { streamQuality, type DownloadQuality } from '@/engine/downloads/formats';
 import { downloadTrackBlob, type TrackDownloadOptions } from '@/engine/downloads/track';
-import type { Quality, Track } from '@/engine/types';
+import type { Quality, StreamProbe, Track } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
 import { keepOfflineCovers, offlineCoverUrl, setOfflineCover } from './covers';
@@ -33,6 +34,7 @@ export interface OfflineSnapshot {
     pending: ReadonlySet<string>;
     collections: ReadonlyMap<string, readonly string[]>;
     tracks: readonly Track[];
+    probes: ReadonlyMap<string, StreamProbe>;
     usage: number;
 }
 
@@ -49,6 +51,8 @@ const listeners = new Set<() => void>();
 let ready: Promise<void> | null = null;
 let writing: Promise<unknown> = Promise.resolve();
 
+const labelled = (probe: StreamProbe): StreamProbe => ({ ...probe, source: i18n.t('engine.offline.device') });
+
 const emit = () => listeners.forEach((listener) => listener());
 
 export const subscribeOffline = (listener: () => void): (() => void) => {
@@ -61,6 +65,9 @@ export const offlineSnapshot = (): OfflineSnapshot => ({
     pending: new Set(pending.keys()),
     collections: new Map(collections),
     tracks: newestFirst(entries.values()),
+    probes: new Map(
+        [...entries.values()].flatMap((entry) => (entry.probe ? [[entry.key, labelled(entry.probe)] as const] : []))
+    ),
     usage: totalSize(entries.values()),
 });
 
@@ -76,6 +83,38 @@ const loadCover = async (entry: OfflineEntry) => {
     if (entry.cover && entry.coverFile) setOfflineCover(entry.cover, await readFile(entry.coverFile));
 };
 
+const PROBE_BYTES = 42;
+
+const usableProbe = (probe: StreamProbe | null, quality: Quality): StreamProbe | undefined =>
+    probe && (probe.lossless || quality !== 'LOSSLESS') ? probe : undefined;
+
+const blobProbe = async (blob: Blob, quality: Quality): Promise<StreamProbe | undefined> =>
+    usableProbe(parseStreamHead(new Uint8Array(await blob.slice(0, PROBE_BYTES).arrayBuffer())), quality);
+
+const fileProbe = async (entry: OfflineEntry): Promise<StreamProbe | undefined> => {
+    const url = await fileUrl(entry.file);
+    if (url) return usableProbe(await probeStream(url, `offline:${entry.file}`), entry.quality);
+    return blobProbe(await readFile(entry.file), entry.quality);
+};
+
+const backfillProbes = async () => {
+    let changed = false;
+    for (const entry of [...entries.values()]) {
+        if (entry.probe) continue;
+        try {
+            const probe = await fileProbe(entry);
+            if (!probe || entries.get(entry.key) !== entry) continue;
+            entries.set(entry.key, { ...entry, probe });
+            changed = true;
+        } catch {
+            continue;
+        }
+    }
+    if (!changed) return;
+    await persist();
+    emit();
+};
+
 const load = async () => {
     const [index, sizes] = await Promise.all([readIndex(), listFiles()]);
     const restored = restoreIndex(index, sizes);
@@ -85,6 +124,7 @@ const load = async () => {
     if (restored.orphans.length) await deleteFiles(restored.orphans);
     if (restored.dirty) await persist();
     emit();
+    void backfillProbes();
 };
 
 export const initOffline = (): Promise<void> => {
@@ -93,7 +133,9 @@ export const initOffline = (): Promise<void> => {
     return ready;
 };
 
-export const offlineStream = async (id: string): Promise<{ url: string; quality: Quality } | null> => {
+export const offlineStream = async (
+    id: string
+): Promise<{ url: string; quality: Quality; probe: StreamProbe | null } | null> => {
     await initOffline();
     const entry = entries.get(id);
     if (!entry) return null;
@@ -102,7 +144,7 @@ export const offlineStream = async (id: string): Promise<{ url: string; quality:
         url = (await fileUrl(entry.file)) ?? URL.createObjectURL(await readFile(entry.file));
         audioUrls.set(entry.file, url);
     }
-    return { url, quality: entry.quality };
+    return { url, quality: entry.quality, probe: entry.probe ? labelled(entry.probe) : null };
 };
 
 const saveCover = async (cover: string | null | undefined): Promise<Pick<OfflineEntry, 'cover' | 'coverFile'>> => {
@@ -138,14 +180,17 @@ const store = async (track: Track, quality: DownloadQuality, options: TrackDownl
     const size = await writeFile(file, blob);
     const art = await saveCover(track.album?.cover);
     const old = entries.get(track.id);
+    const kept = streamQuality(quality);
+    const probe = await blobProbe(blob, kept).catch(() => undefined);
     entries.set(track.id, {
         key: track.id,
         file,
         size,
-        quality: streamQuality(quality),
+        quality: kept,
         addedAt: Date.now(),
         track,
         ...art,
+        ...(probe ? { probe } : {}),
     });
     if (old && old.file !== file) await dropFiles([old.file]);
     await persist();

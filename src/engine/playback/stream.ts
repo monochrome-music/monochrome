@@ -51,7 +51,7 @@ export const resolveStream = async (
     }
     if (source.type === 'podcast' || source.type === 'local') return directInfo(source.audioUrl);
     const offline = await offlineStream(track.id);
-    if (offline) return { ...directInfo(offline.url), quality: offline.quality };
+    if (offline) return { ...directInfo(offline.url), quality: offline.quality, probe: offline.probe };
     if (source.type === 'tracker') {
         if (!source.audioUrl) throw new NoSourceError();
         return directInfo(await fetchBlobUrl(source.audioUrl));

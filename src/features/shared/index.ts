@@ -21,7 +21,7 @@ export {
     userPlaylistPath,
 } from './paths';
 export { playTracksFrom, type PlaySource } from './playSource';
-export { QualityBadge } from './QualityBadge';
+export { QualityBadge, TrackQualityBadge } from './QualityBadge';
 export { SharedModals } from './SharedModals';
 export { TrackMenu } from './TrackMenu';
 export { playCollection, usePlayCollection } from './usePlayCollection';
