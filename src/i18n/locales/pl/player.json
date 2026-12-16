@@ -136,5 +136,9 @@
         "playing": "Odtwarza",
         "remoteProgress": "Postęp zdalny",
         "playHere": "Odtwarzaj tutaj"
+    },
+    "miniplayer": {
+        "open": "Otwórz miniodtwarzacz",
+        "close": "Zamknij miniodtwarzacz"
     }
 }

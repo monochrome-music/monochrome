@@ -2,6 +2,7 @@ import { clampLyricsScale, LYRICS_SETTINGS, toRomaji } from '@/engine/lyrics';
 import { getSetting, subscribeSetting } from '@/engine/storage/settings';
 import type { Track } from '@/engine/types';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
+import { fetchLyricSources, trackLookup, type LyricsLookup, type WireSource } from '@/engine/lyrics/remote';
 
 export interface AmLyricsElement extends HTMLElement {
     currentTime: number;
@@ -128,6 +129,184 @@ const keepTogglesInSync = (element: AmLyricsElement): (() => void) => {
     };
 };
 
+type Lines = unknown[];
+
+interface SourceResult {
+    lines: Lines;
+    source: string;
+    originalTTML?: string;
+    byModel?: boolean;
+    isrc?: string;
+    songwriters?: string;
+    [key: string]: unknown;
+}
+
+interface AmLyricsStatics {
+    parseTTML(ttml: string): { lines: Lines; songwriters?: string } | null;
+    parseLrcRedJson(song: unknown): Lines;
+    convertKPoeLyrics(payload: unknown): Lines | null;
+    parseLrcSubtitles(lrc: string): Lines;
+    prototype: { fetchLyrics(): Promise<void>; discoverAlternativeSources(): Promise<void> };
+}
+
+interface AmLyricsInternals {
+    isConnected: boolean;
+    noAutoAlternates: boolean;
+    availableSources: SourceResult[];
+    fetchAbortController?: AbortController;
+    hasFetchedAllProviders: boolean;
+    hasFetchedSpicyLyrics: boolean;
+    isFetchingAlternatives: boolean;
+    sourceSwitchPending: boolean;
+    isLoading: boolean;
+    lyrics?: Lines;
+    lyricsSource: string | null;
+    currentSourceIndex: number;
+    selectedSourceKey: string | null;
+    sourceUpgrade: boolean;
+    clockAdvancing: boolean;
+    lastHostTime?: number;
+    programmaticScrollUntil: number;
+    heldPlaybackAnimations: Set<unknown>;
+    cancelPlaybackTick(): void;
+    publishAvailableSources(sources: SourceResult[], signal?: AbortSignal): Promise<boolean>;
+    autoProcessLyrics(): Promise<void>;
+    _updateFooter(): void;
+}
+
+const plainLines = (text: string): Lines =>
+    text
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line) => ({
+            text: [{ text: line, part: false, timestamp: 0, endtime: 0 }],
+            background: false,
+            backgroundText: [],
+            oppositeTurn: false,
+            timestamp: 0,
+            endtime: 0,
+            isWordSynced: false,
+        }));
+
+const toSource = (Am: AmLyricsStatics, wire: WireSource): SourceResult | null => {
+    let lines: Lines | null = null;
+    let originalTTML: string | undefined;
+    let songwriters: string | undefined;
+    const body = wire.body;
+    if (wire.kind === 'ttml' && typeof body === 'string') {
+        const parsed = Am.parseTTML(body);
+        lines = parsed?.lines ?? null;
+        songwriters = parsed?.songwriters;
+        originalTTML = body;
+    } else if (wire.kind === 'lrcred') lines = Am.parseLrcRedJson(body);
+    else if (wire.kind === 'kpoe') lines = Am.convertKPoeLyrics(body);
+    else if (wire.kind === 'lrc' && typeof body === 'string') lines = Am.parseLrcSubtitles(body);
+    else if (wire.kind === 'plain' && typeof body === 'string') lines = plainLines(body);
+    if (!lines?.length) return null;
+    return {
+        songwriters,
+        ...wire.extra,
+        lines,
+        source: wire.source,
+        originalTTML,
+        byModel: wire.byModel,
+        isrc: wire.isrc,
+    };
+};
+
+const resetForFetch = (el: AmLyricsInternals): AbortController => {
+    el.cancelPlaybackTick();
+    el.clockAdvancing = false;
+    el.lastHostTime = undefined;
+    el.programmaticScrollUntil = 0;
+    el.heldPlaybackAnimations.clear();
+    el.fetchAbortController?.abort();
+    const controller = new AbortController();
+    el.fetchAbortController = controller;
+    el.isLoading = true;
+    el.sourceUpgrade = false;
+    el.lyrics = undefined;
+    el.lyricsSource = null;
+    el.availableSources = [];
+    el.currentSourceIndex = 0;
+    el.isFetchingAlternatives = false;
+    el.sourceSwitchPending = false;
+    el.selectedSourceKey = null;
+    el.hasFetchedAllProviders = false;
+    el.hasFetchedSpicyLyrics = true;
+    el._updateFooter();
+    return controller;
+};
+
+const routeThroughBackend = (element: AmLyricsElement, lookup: LyricsLookup) => {
+    const Am = customElements.get('am-lyrics') as unknown as AmLyricsStatics | undefined;
+    if (!Am?.prototype?.fetchLyrics || typeof Am.convertKPoeLyrics !== 'function') return;
+    const original = Am.prototype;
+    const convert = (sources: WireSource[]) =>
+        sources.map((wire) => toSource(Am, wire)).filter((s): s is SourceResult => s !== null);
+
+    Object.assign(element, {
+        async fetchLyrics(this: AmLyricsInternals) {
+            const controller = resetForFetch(this);
+            let data;
+            try {
+                data = await fetchLyricSources(lookup, false, controller.signal);
+            } catch {
+                return;
+            }
+            if (controller.signal.aborted) return;
+            if (!data) return original.fetchLyrics.call(this);
+            try {
+                const sources = convert(data.sources);
+                this.hasFetchedAllProviders = data.complete || sources.length === 0;
+                const published =
+                    sources.length > 0 && (await this.publishAvailableSources(sources, controller.signal));
+                if (controller.signal.aborted) return;
+                if (published && !this.noAutoAlternates) await this.autoProcessLyrics();
+                if (!published) {
+                    this.lyrics = undefined;
+                    this.lyricsSource = null;
+                }
+            } finally {
+                if (!controller.signal.aborted) {
+                    this.isLoading = false;
+                    this.isFetchingAlternatives = false;
+                    this.sourceSwitchPending = false;
+                    this._updateFooter();
+                }
+            }
+        },
+        async discoverAlternativeSources(this: AmLyricsInternals) {
+            const controller = this.fetchAbortController;
+            const current = () =>
+                this.isConnected && controller === this.fetchAbortController && !controller?.signal.aborted;
+            this.isFetchingAlternatives = true;
+            this._updateFooter();
+            let data;
+            try {
+                data = await fetchLyricSources(lookup, true, controller?.signal);
+            } catch {
+                data = null;
+            }
+            if (!current()) return;
+            if (!data) {
+                this.isFetchingAlternatives = false;
+                return original.discoverAlternativeSources.call(this);
+            }
+            const sources = convert(data.sources);
+            if (sources.length)
+                await this.publishAvailableSources([...this.availableSources, ...sources], controller?.signal);
+            if (current()) {
+                this.hasFetchedAllProviders = true;
+                this.isFetchingAlternatives = false;
+                this.sourceSwitchPending = false;
+                this._updateFooter();
+            }
+        },
+    });
+};
+
 interface AmLyricsOptions {
     large: boolean;
     noBlur: boolean;
@@ -150,6 +329,8 @@ export function createAmLyrics(track: Track, { large, noBlur, romaji }: AmLyrics
     element.toggleAttribute('autoscroll', true);
     element.toggleAttribute('interpolate', true);
     element.toggleAttribute('no-blur', noBlur);
+    const lookup = trackLookup(track);
+    if (lookup) routeThroughBackend(element, lookup);
 
     applyScale(element, getSetting(LYRICS_SETTINGS.scale));
     const cleanups: (() => void)[] = [

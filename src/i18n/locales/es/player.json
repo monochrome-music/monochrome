@@ -134,5 +134,9 @@
         "playing": "Reproduciendo",
         "remoteProgress": "Progreso remoto",
         "playHere": "Reproducir aquí"
+    },
+    "miniplayer": {
+        "open": "Abrir minirreproductor",
+        "close": "Cerrar minirreproductor"
     }
 }

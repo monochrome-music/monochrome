@@ -134,5 +134,9 @@
         "playing": "Skan",
         "remoteProgress": "Attālās ierīces progress",
         "playHere": "Atskaņot šeit"
+    },
+    "miniplayer": {
+        "open": "Atvērt minipleijeri",
+        "close": "Aizvērt minipleijeri"
     }
 }

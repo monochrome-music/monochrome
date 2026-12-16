@@ -132,5 +132,9 @@
         "playing": "Speelt af",
         "remoteProgress": "Voortgang op afstand",
         "playHere": "Hier afspelen"
+    },
+    "miniplayer": {
+        "open": "Minispeler openen",
+        "close": "Minispeler sluiten"
     }
 }

@@ -134,5 +134,9 @@
         "playing": "Se redă",
         "remoteProgress": "Progres la distanță",
         "playHere": "Redă aici"
+    },
+    "miniplayer": {
+        "open": "Deschide miniplayerul",
+        "close": "Închide miniplayerul"
     }
 }

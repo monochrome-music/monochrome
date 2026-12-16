@@ -136,5 +136,9 @@
         "playing": "Playing",
         "remoteProgress": "Remote progress",
         "playHere": "Play here"
+    },
+    "miniplayer": {
+        "open": "Open miniplayer",
+        "close": "Close miniplayer"
     }
 }

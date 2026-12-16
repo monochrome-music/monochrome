@@ -5,6 +5,7 @@ import { ConnectBanner, ConnectButton } from '@/features/connect';
 import { LikeButton } from '@/features/shared';
 import { usePlayer } from '@/stores/player';
 import { IconButton } from '@/ui';
+import { MiniplayerButton, MiniplayerHost } from './Miniplayer';
 import { PartyButton } from './PartyButton';
 import { PanelToggle, TrackActions } from './PlayerActions';
 import styles from './PlayerBar.module.css';
@@ -26,6 +27,7 @@ export function PlayerBar() {
     if (!track) return null;
     return (
         <div className={styles.bar} role="region" aria-label={t('player.bar.label')}>
+            <MiniplayerHost />
             <ConnectBanner />
             <RadioIndicator />
             <div className={styles.info}>
@@ -41,6 +43,7 @@ export function PlayerBar() {
                     <TrackActions track={track} />
                     <PanelToggle view="lyrics" />
                     <ConnectButton />
+                    <MiniplayerButton />
                     <PanelToggle view="queue" />
                 </div>
                 <div className={styles.output}>

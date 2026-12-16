@@ -134,5 +134,9 @@
         "playing": "En lecture",
         "remoteProgress": "Progression à distance",
         "playHere": "Lire ici"
+    },
+    "miniplayer": {
+        "open": "Ouvrir le mini-lecteur",
+        "close": "Fermer le mini-lecteur"
     }
 }

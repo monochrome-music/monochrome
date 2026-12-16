@@ -1,3 +1,4 @@
+import { API_ROOT } from '@/engine/api/http';
 import { getOne, putOne } from '@/engine/storage/idb';
 import { parseRawData } from './autoeq-parse';
 import type { FrequencyPoint } from './biquad';
@@ -146,16 +147,32 @@ const toEntry = (path: string): HeadphoneEntry | null => {
     };
 };
 
+const fetchServerIndex = async (): Promise<HeadphoneEntry[] | null> => {
+    try {
+        const response = await fetchWithTimeout(`${API_ROOT}/v2/autoeq/index`);
+        if (!response.ok) return null;
+        const { entries } = (await response.json()) as { entries?: HeadphoneEntry[] };
+        return entries?.length ? entries : null;
+    } catch {
+        return null;
+    }
+};
+
+const fetchGithubIndex = async (): Promise<HeadphoneEntry[] | null> => {
+    const response = await fetchWithTimeout(`https://api.github.com/repos/${REPO}/git/trees/master?recursive=1`);
+    if (!response.ok) return null;
+    const { tree } = (await response.json()) as TreeResponse;
+    const entries = tree.map((item) => toEntry(item.path)).filter((e): e is HeadphoneEntry => e !== null);
+    entries.sort((a, b) => a.name.localeCompare(b.name));
+    return entries;
+};
+
 export const fetchAutoEqIndex = async (): Promise<readonly HeadphoneEntry[]> => {
     const cached = await readCache();
     if (cached?.data && Date.now() - cached.timestamp < CACHE_TTL) return cached.data;
     try {
-        const response = await fetchWithTimeout(`https://api.github.com/repos/${REPO}/git/trees/master?recursive=1`);
-        if (!response.ok) return cached?.data ?? FALLBACK_INDEX;
-        const { tree } = (await response.json()) as TreeResponse;
-        const entries = tree.map((item) => toEntry(item.path)).filter((e): e is HeadphoneEntry => e !== null);
-        if (!entries.length) return FALLBACK_INDEX;
-        entries.sort((a, b) => a.name.localeCompare(b.name));
+        const entries = (await fetchServerIndex()) ?? (await fetchGithubIndex());
+        if (!entries?.length) return cached?.data ?? FALLBACK_INDEX;
         await putOne('settings', { timestamp: Date.now(), data: entries } satisfies CachedIndex, CACHE_KEY).catch(
             () => undefined
         );
@@ -168,7 +185,9 @@ export const fetchAutoEqIndex = async (): Promise<readonly HeadphoneEntry[]> => 
 export const fetchHeadphoneData = async (headphone: HeadphoneEntry): Promise<FrequencyPoint[]> => {
     const path = headphone.path.split('/').map(encodeURIComponent).join('/');
     const file = encodeURIComponent(headphone.fileName);
+    const query = new URLSearchParams({ path: headphone.path, file: headphone.fileName });
     const urls = [
+        `${API_ROOT}/v2/autoeq/profile?${query}`,
         `https://raw.githubusercontent.com/${REPO}/master/results/${path}/${file}`,
         `https://cdn.jsdelivr.net/gh/${REPO}@master/results/${path}/${file}`,
     ];

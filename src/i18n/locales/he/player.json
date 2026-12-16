@@ -134,5 +134,9 @@
         "playing": "מתנגן",
         "remoteProgress": "התקדמות מרחוק",
         "playHere": "ניגון כאן"
+    },
+    "miniplayer": {
+        "open": "פתיחת נגן מוקטן",
+        "close": "סגירת נגן מוקטן"
     }
 }

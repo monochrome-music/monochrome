@@ -130,5 +130,9 @@
         "playing": "Memutar",
         "remoteProgress": "Posisi pemutaran jarak jauh",
         "playHere": "Putar di sini"
+    },
+    "miniplayer": {
+        "open": "Buka pemutar mini",
+        "close": "Tutup pemutar mini"
     }
 }
