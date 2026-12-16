@@ -40,6 +40,7 @@ const pwa = VitePWA({
         skipWaiting: true,
         clientsClaim: true,
         globPatterns: ['index.html', 'manifest.json'],
+        navigateFallbackDenylist: [/^\/challenge(\.html)?$/, /^\/discord(\.html)?$/],
         importScripts: ['media-readahead.js'],
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
