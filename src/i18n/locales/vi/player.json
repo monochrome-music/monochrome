@@ -130,5 +130,9 @@
         "playing": "Đang phát",
         "remoteProgress": "Tiến trình từ xa",
         "playHere": "Phát tại đây"
+    },
+    "miniplayer": {
+        "open": "Mở trình phát mini",
+        "close": "Đóng trình phát mini"
     }
 }

@@ -134,5 +134,9 @@
         "playing": "Tocando",
         "remoteProgress": "Progresso remoto",
         "playHere": "Tocar aqui"
+    },
+    "miniplayer": {
+        "open": "Abrir miniplayer",
+        "close": "Fechar miniplayer"
     }
 }

@@ -1,0 +1,146 @@
+:global(body[data-miniplayer]) {
+    overflow: hidden;
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+}
+
+.root {
+    position: fixed;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    justify-content: flex-end;
+    inset: 0;
+    user-select: none;
+}
+
+.backdrop {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    filter: blur(32px) saturate(1.3);
+    inset: 0;
+    object-fit: cover;
+    opacity: 0.55;
+    scale: 1.2;
+}
+
+.art {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: contain;
+}
+
+.shade {
+    position: absolute;
+    background: linear-gradient(to bottom, transparent 30%, rgb(0 0 0 / 55%) 60%, rgb(0 0 0 / 85%));
+    inset: 0;
+    opacity: 0.35;
+    transition: opacity 200ms ease;
+}
+
+.panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-3) var(--space-3) var(--space-2);
+    --color-fg: #f5f5f5;
+    --fg-rgb: 245 245 245;
+    --color-muted: rgb(245 245 245 / 70%);
+
+    color: var(--color-fg);
+    gap: var(--space-1);
+    opacity: 0;
+    transition: opacity 200ms ease;
+}
+
+.root:hover .shade,
+.root:focus-within .shade {
+    opacity: 1;
+}
+
+.root:hover .panel,
+.root:focus-within .panel {
+    opacity: 1;
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.text {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.title,
+.artist {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.title {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.artist {
+    color: rgb(245 245 245 / 70%);
+    font-size: 0.8rem;
+}
+
+.progress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.time {
+    color: rgb(245 245 245 / 70%);
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.bar {
+    position: relative;
+    height: 4px;
+    flex: 1;
+    border-radius: var(--radius-full);
+    background: rgb(245 245 245 / 25%);
+    cursor: pointer;
+    touch-action: none;
+}
+
+.bar::before {
+    position: absolute;
+    content: '';
+    inset: -6px 0;
+}
+
+.fill {
+    height: 100%;
+    border-radius: inherit;
+    background: #f5f5f5;
+}
+
+@media (max-height: 180px) {
+    .art {
+        display: none;
+    }
+
+    .shade {
+        opacity: 1;
+    }
+
+    .panel {
+        opacity: 1;
+    }
+}

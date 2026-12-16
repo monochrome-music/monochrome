@@ -132,5 +132,9 @@
         "playing": "Çalıyor",
         "remoteProgress": "Uzak cihazdaki ilerleme",
         "playHere": "Burada çal"
+    },
+    "miniplayer": {
+        "open": "Mini oynatıcıyı aç",
+        "close": "Mini oynatıcıyı kapat"
     }
 }

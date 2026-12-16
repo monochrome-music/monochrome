@@ -130,5 +130,9 @@
         "playing": "播放中",
         "remoteProgress": "遠端播放進度",
         "playHere": "在此播放"
+    },
+    "miniplayer": {
+        "open": "開啟迷你播放器",
+        "close": "關閉迷你播放器"
     }
 }

@@ -132,5 +132,9 @@
         "playing": "Läuft",
         "remoteProgress": "Fortschritt auf anderem Gerät",
         "playHere": "Hier abspielen"
+    },
+    "miniplayer": {
+        "open": "Miniplayer öffnen",
+        "close": "Miniplayer schließen"
     }
 }

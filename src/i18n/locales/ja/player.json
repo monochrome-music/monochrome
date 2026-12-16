@@ -130,5 +130,9 @@
         "playing": "再生中",
         "remoteProgress": "リモートの再生位置",
         "playHere": "ここで再生"
+    },
+    "miniplayer": {
+        "open": "ミニプレーヤーを開く",
+        "close": "ミニプレーヤーを閉じる"
     }
 }

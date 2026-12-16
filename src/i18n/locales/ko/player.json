@@ -130,5 +130,9 @@
         "playing": "재생 중",
         "remoteProgress": "원격 재생 위치",
         "playHere": "여기서 재생"
+    },
+    "miniplayer": {
+        "open": "미니 플레이어 열기",
+        "close": "미니 플레이어 닫기"
     }
 }

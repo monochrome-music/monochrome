@@ -1,37 +1,20 @@
 import { API_ROOT } from './http';
 import { withPlaybackSession } from './session';
 
-const LYRICS = ['/'];
-
 const ROUTES: Record<string, { paths: string[]; open?: boolean }> = {
-    'lrc.red': { paths: LYRICS },
-    'lrclib.net': { paths: LYRICS },
-    'api.spicylyrics.org': { paths: LYRICS },
-    'unison.boidu.dev': { paths: LYRICS },
-    'unison.betterlyrics.org': { paths: LYRICS },
-    'lyricsplus.binimum.org': { paths: LYRICS },
-    'lyrics-api.binimum.org': { paths: LYRICS },
-    'lyricsplus.prjktla.workers.dev': { paths: LYRICS },
-    'lyricsplus-seven.vercel.app': { paths: LYRICS },
-    'lyrics-plus-backend.vercel.app': { paths: LYRICS },
-    'fetch-genius.samidy.workers.dev': { paths: LYRICS },
-    'link.binimum.org': { paths: ['/api/'] },
     'translate.googleapis.com': { paths: ['/translate_a/single'] },
-    'api.spotify.com': { paths: ['/v1/search'] },
     'artists.artistgrid.cx': { paths: ['/artists.csv'], open: true },
     'trackerapi.artistgrid.cx': { paths: ['/sh/'], open: true },
-    'api.github.com': { paths: ['/repos/monochrome-music/', '/repos/jaakkopasanen/AutoEq/'], open: true },
-    'raw.githubusercontent.com': { paths: ['/jaakkopasanen/AutoEq/'], open: true },
-    'cdn.jsdelivr.net': { paths: ['/gh/jaakkopasanen/AutoEq@'], open: true },
+    'api.github.com': { paths: ['/repos/monochrome-music/'], open: true },
     'api.dicebear.com': { paths: ['/9.x/identicon/svg'], open: true },
 };
 
-const TOKEN_URL = 'https://flxgjwpkztgpdywkgckk.supabase.co/functions/v1/spotify-token';
 const PROXY_ROOT = `${API_ROOT}/v2/x/`;
 
 const rewrite = (url: URL): string | null => {
     const route = ROUTES[url.hostname];
-    if (url.protocol !== 'https:' || !route || !route.paths.some((prefix) => url.pathname.startsWith(prefix))) return null;
+    if (url.protocol !== 'https:' || !route || !route.paths.some((prefix) => url.pathname.startsWith(prefix)))
+        return null;
     const proxied = `${PROXY_ROOT}${url.hostname}${url.pathname}${url.search}`;
     if (route.open) return proxied;
     const signed = withPlaybackSession(proxied);
@@ -54,11 +37,6 @@ const target = (input: RequestInfo | URL, init?: RequestInit): string | null => 
         url = new URL(request?.url ?? String(input), location.href);
     } catch {
         return null;
-    }
-    if (method === 'POST' && url.href === TOKEN_URL) {
-        const unsigned = `${PROXY_ROOT}${url.hostname}${url.pathname}`;
-        const signed = withPlaybackSession(unsigned);
-        return signed === unsigned ? null : signed;
     }
     return method === 'GET' ? rewrite(url) : null;
 };
