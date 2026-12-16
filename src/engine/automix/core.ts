@@ -107,14 +107,16 @@ export const detectAutomixSupport = ({
     nav,
     isIos = false,
     isSafari = false,
+    desktop = false,
 }: {
     win: WindowInfo;
     nav: NavigatorInfo;
     isIos?: boolean;
     isSafari?: boolean;
+    desktop?: boolean;
 }): AutomixSupport => {
     if (isMobileEnvironment(nav, isIos)) return unsupported('mobile');
-    if (isWebKitEngine(nav, isSafari)) return unsupported('webkit');
+    if (!desktop && isWebKitEngine(nav, isSafari)) return unsupported('webkit');
     const Ctx = win.AudioContext ?? win.webkitAudioContext;
     if (typeof Ctx !== 'function' || typeof win.AudioWorkletNode !== 'function') return unsupported('audio-worklet');
     const proto = (Ctx as { prototype?: object }).prototype;
@@ -141,7 +143,13 @@ export const getAutomixSupport = (): AutomixSupport => {
     support ??=
         typeof window === 'undefined' || typeof navigator === 'undefined'
             ? unsupported('no-window')
-            : detectAutomixSupport({ win: window as WindowInfo, nav: navigator as NavigatorInfo, isIos, isSafari });
+            : detectAutomixSupport({
+                  win: window as WindowInfo,
+                  nav: navigator as NavigatorInfo,
+                  isIos,
+                  isSafari,
+                  desktop: '__TAURI_INTERNALS__' in window,
+              });
     return support;
 };
 
