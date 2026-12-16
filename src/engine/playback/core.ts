@@ -212,7 +212,7 @@ export class PlayerCore {
     }
 
     refreshServedQuality(stream: StreamInfo): void {
-        if (!stream.listenId) return;
+        if (stream.probe || (!stream.listenId && !stream.url.startsWith('blob:'))) return;
         void probeStream(stream.url, stream.sourceUrl).then((probe) => {
             if (!probe || this.stream !== stream) return;
             stream.probe = probe;
