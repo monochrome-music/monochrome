@@ -116,10 +116,6 @@
         margin-bottom: calc(var(--space-6) - var(--space-3));
     }
 
-    .header .hamburger {
-        display: inline-flex;
-    }
-
     .history {
         display: none;
     }

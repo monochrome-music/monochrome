@@ -153,6 +153,7 @@
     --content-padding: var(--space-8);
     --player-height: 90px;
     --player-inset: 15px;
+    --tabbar-space: 0px;
     --panel-width: 600px;
     --drawer-width: 320px;
     --hero-cover: 200px;
@@ -179,6 +180,8 @@
         --sidebar-width: 260px;
         --content-padding: var(--space-4);
         --player-height: 130px;
+        --tabbar-height: 58px;
+        --tabbar-space: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
         --hero-cover: 120px;
         --card-min: 150px;
     }
