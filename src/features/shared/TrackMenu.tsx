@@ -1,6 +1,7 @@
 import {
     Ban,
     Disc3,
+    Ellipsis,
     Download,
     Heart,
     HeartOff,
@@ -9,6 +10,7 @@ import {
     ListPlus,
     ListStart,
     MicVocal,
+    Plus,
     Podcast,
     Radio,
     Share2,
@@ -24,9 +26,9 @@ import { TrackOfflineItem } from '@/features/offline/OfflineMenuItems';
 import { openTrackInfo } from '@/features/track/trackInfo';
 import { i18n } from '@/i18n';
 import type { MessageKey } from '@/i18n/keys';
-import { useIsFavorite } from '@/stores/library';
+import { useIsFavorite, useLibrary } from '@/stores/library';
 import { useParty } from '@/stores/party';
-import { MenuItem, MenuLabel, MenuSeparator, toast } from '@/ui';
+import { MenuItem, MenuLabel, MenuSeparator, MenuSubmenu, toast } from '@/ui';
 import { addToQueue, downloadTracks, likeTracks, playNext, shareLink, startRadio, toggleLike } from './actions';
 import { toggleTrackBlock } from './blocking';
 import { needsCatalogLookup, useCatalogNavigate } from './catalogLinks';
@@ -37,7 +39,8 @@ import {
     OpenInNewTabItem,
     RemoveFromPlaylistItem,
 } from './CommonMenuItems';
-import { openAddToPlaylist } from './modals';
+import { addTracksTo } from './addToPlaylist';
+import { openAddToPlaylist, openCreatePlaylist } from './modals';
 import { trackAlbumPath, trackArtistPath, trackArtists, trackLinkPath } from './paths';
 
 type RemoveTracks = (tracks: readonly Track[]) => void;
@@ -46,6 +49,38 @@ interface TrackMenuProps {
     track: Track;
     selection?: readonly Track[];
     onRemove?: RemoveTracks;
+}
+
+const QUICK_PLAYLISTS = 8;
+
+function PlaylistSubmenu({ tracks }: { tracks: readonly Track[] }) {
+    const { t } = useTranslation();
+    const playlists = useLibrary((state) => state.playlists);
+    if (!playlists.length) {
+        return (
+            <MenuItem icon={<ListPlus />} onSelect={() => openAddToPlaylist(tracks)}>
+                {t('common.actions.addToPlaylist')}
+            </MenuItem>
+        );
+    }
+    return (
+        <MenuSubmenu icon={<ListPlus />} label={t('common.actions.addToPlaylist')}>
+            <MenuItem icon={<Plus />} onSelect={() => openCreatePlaylist(tracks)}>
+                {t('shared.addToPlaylist.newPlaylist')}
+            </MenuItem>
+            <MenuSeparator />
+            {playlists.slice(0, QUICK_PLAYLISTS).map((playlist) => (
+                <MenuItem key={playlist.id} onSelect={() => void addTracksTo(playlist, tracks)}>
+                    {playlist.name}
+                </MenuItem>
+            ))}
+            {playlists.length > QUICK_PLAYLISTS && (
+                <MenuItem icon={<Ellipsis />} onSelect={() => openAddToPlaylist(tracks)}>
+                    {t('shared.addToPlaylist.more')}
+                </MenuItem>
+            )}
+        </MenuSubmenu>
+    );
 }
 
 function QueueItems({ tracks }: { tracks: readonly Track[] }) {
@@ -58,9 +93,7 @@ function QueueItems({ tracks }: { tracks: readonly Track[] }) {
             <MenuItem icon={<ListEnd />} onSelect={() => void addToQueue(tracks)}>
                 {t('common.actions.addToQueue')}
             </MenuItem>
-            <MenuItem icon={<ListPlus />} onSelect={() => openAddToPlaylist(tracks)}>
-                {t('common.actions.addToPlaylist')}
-            </MenuItem>
+            <PlaylistSubmenu tracks={tracks} />
         </>
     );
 }

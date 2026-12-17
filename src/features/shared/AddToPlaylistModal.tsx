@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getPlaylists } from '@/engine/storage/playlists';
 import type { Track, UserPlaylist } from '@/engine/types';
-import { i18n } from '@/i18n';
 import { useLibrary } from '@/stores/library';
-import { Cover, EmptyState, Modal, SearchInput, toast } from '@/ui';
+import { Cover, EmptyState, Modal, SearchInput } from '@/ui';
 import styles from './AddToPlaylistModal.module.css';
+import { addTracksTo } from './addToPlaylist';
 import { closeAddToPlaylist, openCreatePlaylist, useModals } from './modals';
 import { coverSrc } from './paths';
 
@@ -98,11 +98,7 @@ export function AddToPlaylistModal() {
     const pick = async (playlist: UserPlaylist) => {
         if (!tracks) return;
         close();
-        const before = playlist.numberOfTracks;
-        const updated = await useLibrary.getState().addTracksToPlaylist(playlist.id, tracks);
-        const count = updated.tracks.length - before;
-        if (count) toast.success(i18n.t('shared.addToPlaylist.added', { count, playlist: playlist.name }));
-        else toast(i18n.t('shared.addToPlaylist.alreadyIn', { playlist: playlist.name }));
+        await addTracksTo(playlist, tracks);
     };
 
     return (

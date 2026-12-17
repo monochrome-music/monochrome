@@ -143,6 +143,7 @@ export function PlaylistActions({ playlist, tracks, owned, sort, onSortChange }:
                     <>
                         <CollectionOfflineItem
                             collection={source.key}
+                            tracks={tracks}
                             onSelect={() => void toggleOffline(tracks, playlist.name, source.key)}
                         />
                         {owned && <OwnerMenuItems playlist={playlist} empty={empty} onDelete={() => void remove()} />}

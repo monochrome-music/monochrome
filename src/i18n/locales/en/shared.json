@@ -35,6 +35,7 @@
     "addToPlaylist": {
         "alreadyAdded": "Already added",
         "newPlaylist": "New playlist",
+        "more": "More playlists...",
         "filter": "Filter playlists",
         "noMatches": "No matching playlists",
         "added_one": "Added {{count}} track to {{playlist}}",
@@ -272,6 +273,8 @@
         "removeDownload": "Remove download",
         "downloading": "Downloading for offline...",
         "download": "Download for offline",
+        "downloadNew_one": "Download {{count}} new track",
+        "downloadNew_other": "Download {{count}} new tracks",
         "removedFromCollection_one": "Removed {{count}} download from {{name}}",
         "removedFromCollection_other": "Removed {{count}} downloads from {{name}}",
         "nothingEligible": "Nothing here can be downloaded for offline listening",

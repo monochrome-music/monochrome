@@ -16,6 +16,8 @@ interface FfmpegOptions {
     onLog?: (line: string) => void;
 }
 
+const STALL_MS = 90_000;
+
 const absolute = (url: string) => new URL(url, self.location.href).href;
 
 let wasmBlobURL: Promise<string> | null = null;
@@ -49,9 +51,18 @@ export const runFfmpeg = async (
     const [buffer, wasm] = await Promise.all([input.arrayBuffer(), resolveWasmURL()]);
     const worker = new Worker(new URL('./ffmpeg.worker.ts', import.meta.url), { type: 'module' });
     return new Promise<Blob>((resolve, reject) => {
+        let stall: ReturnType<typeof setTimeout> | undefined;
         const finish = () => {
+            clearTimeout(stall);
             signal?.removeEventListener('abort', onAbort);
             worker.terminate();
+        };
+        const watch = () => {
+            clearTimeout(stall);
+            stall = setTimeout(() => {
+                finish();
+                reject(new FfmpegError('FFmpeg stalled'));
+            }, STALL_MS);
         };
         const onAbort = () => {
             finish();
@@ -59,6 +70,7 @@ export const runFfmpeg = async (
         };
         signal?.addEventListener('abort', onAbort, { once: true });
         worker.onmessage = ({ data }: MessageEvent<FfmpegMessage>) => {
+            watch();
             if (data.type === 'log') onLog?.(data.message);
             else if (data.type === 'progress') onProgress?.({ stage: data.stage, percent: data.percent });
             else if (data.type === 'complete') {
@@ -74,6 +86,7 @@ export const runFfmpeg = async (
             reject(new FfmpegError(event.message || 'FFmpeg worker crashed'));
         };
         const job: FfmpegJob = { input: buffer, args, output, coreURL: absolute(coreURL), wasmURL: wasm };
+        watch();
         worker.postMessage(job, [buffer]);
     });
 };

@@ -35,7 +35,7 @@ export { confirm } from './overlay/confirmStore';
 export { ContextMenu } from './overlay/ContextMenu';
 export { Drawer } from './overlay/Drawer';
 export { Menu } from './overlay/Menu';
-export { MenuItem, MenuLabel, MenuSeparator } from './overlay/MenuItem';
+export { MenuItem, MenuLabel, MenuSeparator, MenuSubmenu } from './overlay/MenuItem';
 export { MoreMenu } from './overlay/MoreMenu';
 export { Modal } from './overlay/Modal';
 export { PanelHeader } from './overlay/PanelHeader';
