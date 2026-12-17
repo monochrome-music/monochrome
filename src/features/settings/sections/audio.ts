@@ -68,6 +68,13 @@ export const audioTab: SettingsTab = {
                 },
                 {
                     kind: 'toggle',
+                    setting: 'continuePlayback',
+                    label: 'settings.audio.continuePlayback.label',
+                    description: 'settings.audio.continuePlayback.description',
+                    keywords: 'settings.audio.continuePlayback.keywords',
+                },
+                {
+                    kind: 'toggle',
                     setting: 'crossfade',
                     label: 'settings.audio.crossfade.label',
                     description: 'settings.audio.crossfade.description',
