@@ -17,6 +17,7 @@ import { SupportBanner } from '@/features/donate/SupportBanner';
 import { DownloadsIndicator } from '@/features/downloads/DownloadsIndicator';
 import { LyricsPanel } from '@/features/lyrics/LyricsPanel';
 import { useLyricsPrefetch } from '@/features/lyrics/prefetch';
+import { attachOfflinePlaylistSync } from '@/features/offline/sync';
 import { useOfflineNotice } from '@/features/offline/useOfflineNotice';
 import { NowPlaying } from '@/features/player/NowPlaying';
 import { useNowPlaying } from '@/features/player/nowPlayingStore';
@@ -122,6 +123,7 @@ const usePlaybackEngine = () => {
             attachListeningTracker(createPlaybackEvents(player)),
             attachDiscordPresence(player),
             attachDesktopTray(),
+            attachOfflinePlaylistSync(),
             installShortcuts(shortcutActions),
         ];
         void useAuth.getState().init();

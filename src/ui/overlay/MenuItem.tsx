@@ -1,8 +1,9 @@
 import { Menu as BaseMenu } from '@base-ui/react/menu';
 import clsx from 'clsx';
-import { Check } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { Check, ChevronRight } from 'lucide-react';
+import { use, type ReactNode } from 'react';
 import styles from './Menu.module.css';
+import { PortalContext } from './portalContext';
 
 interface MenuItemProps {
     icon?: ReactNode;
@@ -56,5 +57,23 @@ export function MenuLabel({ children }: { children: ReactNode }) {
         <div role="presentation" className={styles.label}>
             {children}
         </div>
+    );
+}
+
+export function MenuSubmenu({ icon, label, children }: { icon?: ReactNode; label: ReactNode; children: ReactNode }) {
+    const root = use(PortalContext);
+    return (
+        <BaseMenu.SubmenuRoot>
+            <BaseMenu.SubmenuTrigger className={styles.item}>
+                {icon && <span className={styles.icon}>{icon}</span>}
+                <span className={styles.text}>{label}</span>
+                <ChevronRight className={styles.hint} aria-hidden="true" />
+            </BaseMenu.SubmenuTrigger>
+            <BaseMenu.Portal container={root ?? undefined}>
+                <BaseMenu.Positioner className={styles.positioner} side="right" align="start" collisionPadding={8}>
+                    <BaseMenu.Popup className={styles.menu}>{children}</BaseMenu.Popup>
+                </BaseMenu.Positioner>
+            </BaseMenu.Portal>
+        </BaseMenu.SubmenuRoot>
     );
 }

@@ -8,7 +8,8 @@ import { toast } from '@/ui';
 
 export const toggleOffline = async (tracks: readonly Track[], name: string, collection?: string): Promise<void> => {
     const state = useOffline.getState();
-    if (collection && collectionOffline(state, collection)) {
+    const unsaved = tracks.filter((track) => canSaveOffline(track) && !state.saved.has(track.id)).length;
+    if (collection && collectionOffline(state, collection) && !unsaved) {
         const count = await removeOfflineCollection(collection);
         toast(i18n.t('shared.offline.removedFromCollection', { count, name }));
         return;

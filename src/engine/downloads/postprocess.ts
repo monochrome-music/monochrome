@@ -78,7 +78,13 @@ export const applyAudioPostProcessing = async (blob: Blob, options: PostProcessO
     const stated = (options.sourceQuality || options.quality).endsWith('LOSSLESS');
     const lossless = await isLosslessSource(blob, extension, options, stated);
     if (isCustomFormat(options.quality)) {
-        return lossless ? encode(blob, CUSTOM_FORMATS[options.quality], options) : blob;
+        if (!lossless) return blob;
+        try {
+            return await encode(blob, CUSTOM_FORMATS[options.quality], options);
+        } catch (error) {
+            if (cancelled(error, options.signal)) throw error;
+            return blob;
+        }
     }
     if (lossless && !stated) return toLossy(blob, options);
     if (!stated || !lossless) return blob;
