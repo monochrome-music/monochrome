@@ -14,7 +14,11 @@ export interface Navigation {
 const extendQueue = async (nav: Navigation, gesture: boolean, atEnd: boolean): Promise<boolean> => {
     const ext = nav.extension;
     const fetch =
-        atEnd && ext.radioEnabled ? ext.fetchRadio() : atEnd && ext.autoplayEnabled ? ext.fetchAutoplay() : null;
+        atEnd && ext.radioEnabled
+            ? ext.fetchRadio()
+            : atEnd && ext.autoplayEnabled && ext.continueEnabled
+              ? ext.fetchAutoplay()
+              : null;
     if (fetch) {
         void fetch.then(() => {
             if (!nav.core.queue.isLast) return playNext(nav, 0, gesture);

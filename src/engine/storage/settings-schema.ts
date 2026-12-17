@@ -269,6 +269,7 @@ export const SETTINGS = {
     devModeUrl: text('dev-mode-url', ''),
     radio: flag('radio-enabled', false),
     autoplay: flag('autoplay-enabled', false),
+    continuePlayback: flag('continue-playback', true),
     smartRecommendations: flag('smart-recommendations-enabled', true),
     analytics: flag('analytics-enabled', true),
 

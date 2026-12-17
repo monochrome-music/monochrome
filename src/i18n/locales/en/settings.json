@@ -371,6 +371,11 @@
             "description": "Default quality for streams",
             "keywords": "lossless high low"
         },
+        "continuePlayback": {
+            "label": "Keep playing when the queue ends",
+            "description": "Play more from the same artist after the last song",
+            "keywords": "autoplay auto play continue stop end of queue"
+        },
         "crossfade": {
             "label": "Crossfade",
             "description": "Overlap the end and start of tracks"

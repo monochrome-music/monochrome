@@ -33,8 +33,12 @@ export class QueueExtension {
         return getSetting(SETTINGS.autoplay);
     }
 
+    get continueEnabled(): boolean {
+        return getSetting(SETTINGS.continuePlayback);
+    }
+
     get canExtendArtist(): boolean {
-        return !!this.artist.artistId && this.artist.hasMore;
+        return this.continueEnabled && !!this.artist.artistId && this.artist.hasMore;
     }
 
     setRadioSeeds(seeds: Track[]): void {
