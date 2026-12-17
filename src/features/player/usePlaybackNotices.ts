@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { NoSourceError } from '@/engine/api/errors';
 import { getPlayer } from '@/engine/playback/player';
 import { i18n } from '@/i18n';
 import { buildErrorReportUrl } from '@/lib/error-report';
@@ -10,6 +11,10 @@ export function usePlaybackNotices() {
     useEffect(
         () =>
             getPlayer().core.events.on('unavailable', (track, message, cause) => {
+                if (cause instanceof NoSourceError && cause.missing) {
+                    toast.error(message, { duration: ERROR_DURATION_MS });
+                    return;
+                }
                 const details = { trackId: track.id, source: track.source.type, error: cause };
                 toast.error(message, {
                     duration: ERROR_DURATION_MS,
