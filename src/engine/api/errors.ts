@@ -30,9 +30,11 @@ export class ContentBlockedError extends Error {
 
 export class NoSourceError extends Error {
     readonly code = 'NO_SOURCE';
+    readonly missing: boolean;
 
     constructor(message?: string) {
         super(message ?? i18n.t('engine.errors.trackUnavailable'));
         this.name = 'NoSourceError';
+        this.missing = message === undefined;
     }
 }
