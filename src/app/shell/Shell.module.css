@@ -105,13 +105,23 @@
     }
 
     .player {
+        bottom: calc(var(--tabbar-space) + var(--space-2));
         inset-inline: var(--space-2);
         width: auto;
+    }
+
+    .mobile .main {
+        padding-bottom: calc(var(--tabbar-space) + var(--space-12));
+    }
+
+    .mobile:has(.player:not(:empty)) .main {
+        padding-bottom: calc(var(--tabbar-space) + var(--player-height) + var(--space-2) + var(--space-12));
     }
 
     .panel {
         width: 100vw;
         border-inline-start: 0;
+        bottom: var(--tabbar-space);
     }
 }
 

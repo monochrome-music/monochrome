@@ -73,7 +73,7 @@ const toLosslessContainer = async (blob: Blob, extension: string, options: PostP
     }
 };
 
-export const applyAudioPostProcessing = async (blob: Blob, options: PostProcessOptions): Promise<Blob> => {
+const postProcess = async (blob: Blob, options: PostProcessOptions): Promise<Blob> => {
     const extension = await extensionFromBlob(blob);
     const stated = (options.sourceQuality || options.quality).endsWith('LOSSLESS');
     const lossless = await isLosslessSource(blob, extension, options, stated);
@@ -89,4 +89,35 @@ export const applyAudioPostProcessing = async (blob: Blob, options: PostProcessO
     if (lossless && !stated) return toLossy(blob, options);
     if (!stated || !lossless) return blob;
     return toLosslessContainer(blob, extension, options);
+};
+
+const STALL_MS = 120_000;
+
+export const applyAudioPostProcessing = (blob: Blob, options: PostProcessOptions): Promise<Blob> => {
+    const { signal, onProgress } = options;
+    const controller = new AbortController();
+    const onAbort = () => controller.abort(signal?.reason);
+    signal?.addEventListener('abort', onAbort, { once: true });
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    return new Promise<Blob>((resolve, reject) => {
+        const arm = () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                controller.abort();
+                resolve(blob);
+            }, STALL_MS);
+        };
+        arm();
+        postProcess(blob, {
+            ...options,
+            signal: controller.signal,
+            onProgress: (progress) => {
+                arm();
+                onProgress?.(progress);
+            },
+        }).then(resolve, (error: unknown) => (signal?.aborted ? reject(error) : resolve(blob)));
+    }).finally(() => {
+        clearTimeout(timer);
+        signal?.removeEventListener('abort', onAbort);
+    });
 };

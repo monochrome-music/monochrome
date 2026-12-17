@@ -1,0 +1,237 @@
+.root {
+    display: contents;
+}
+
+.bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: calc(var(--z-sidebar) + 1);
+    display: flex;
+    align-items: stretch;
+    height: var(--tabbar-space);
+    padding: 0 var(--space-1) env(safe-area-inset-bottom);
+    border-top: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: blur(var(--blur-lg)) saturate(1.4);
+    touch-action: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tab {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    padding: var(--space-1) 0 0;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tabIcon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 28px;
+    border-radius: var(--radius-full);
+    transition:
+        background var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+}
+
+.tabIcon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.tab:active .tabIcon {
+    transform: scale(0.9);
+}
+
+.tabLabel {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tabActive {
+    color: var(--color-fg);
+}
+
+.tabActive .tabIcon {
+    background: color-mix(in srgb, var(--color-fg) 12%, transparent);
+}
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-sidebar) - 1);
+    background: var(--color-scrim);
+    backdrop-filter: blur(var(--blur-sm));
+    touch-action: none;
+}
+
+.sheet {
+    position: fixed;
+    inset-inline: 0;
+    bottom: var(--tabbar-space);
+    z-index: var(--z-sidebar);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-height: calc(100dvh - var(--tabbar-space) - env(safe-area-inset-top) - var(--space-12));
+    padding: var(--space-2) var(--space-4) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-xl);
+    touch-action: none;
+    user-select: none;
+    will-change: transform;
+}
+
+.sheet::after {
+    position: absolute;
+    inset-inline: -1px;
+    top: 100%;
+    height: 100vh;
+    background: var(--color-surface);
+    content: '';
+}
+
+.handle {
+    flex: none;
+    align-self: center;
+    width: 40px;
+    height: 5px;
+    margin-block: var(--space-1) 0;
+    border-radius: var(--radius-full);
+    background: color-mix(in srgb, var(--color-fg) 25%, transparent);
+}
+
+.grid {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: var(--space-2);
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-width: 0;
+    padding: var(--space-3) var(--space-2);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--color-fg) 6%, transparent);
+    color: var(--color-fg);
+    text-decoration: none;
+    transition:
+        background var(--duration-fast) var(--ease-out),
+        transform var(--duration-fast) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tile:active {
+    transform: scale(0.96);
+}
+
+.tileIcon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.tileLabel {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tileActive {
+    background: color-mix(in srgb, var(--color-fg) 14%, transparent);
+}
+
+.pinned {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-height: 0;
+}
+
+.pinnedHeader {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.pinnedList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+}
+
+.pinnedRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    color: var(--color-fg);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pinnedRow:active {
+    background: color-mix(in srgb, var(--color-fg) 8%, transparent);
+}
+
+.pinnedCover {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+}
+
+.round {
+    border-radius: var(--radius-full);
+}
+
+.pinnedName {
+    min-width: 0;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:global(:root[data-now-playing]) .root > * {
+    visibility: hidden !important;
+}

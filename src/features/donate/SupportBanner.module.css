@@ -1,7 +1,7 @@
 .banner {
     position: fixed;
     inset-inline-end: var(--space-5);
-    bottom: calc(var(--player-height) + var(--player-inset) * 2);
+    bottom: calc(var(--tabbar-space) + var(--player-height) + var(--player-inset) * 2);
     z-index: var(--z-toast);
     display: flex;
     flex-direction: column;

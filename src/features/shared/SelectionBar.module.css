@@ -1,6 +1,6 @@
 .bar {
     position: fixed;
-    bottom: calc(var(--player-height) + var(--player-inset) + var(--space-4));
+    bottom: calc(var(--tabbar-space) + var(--player-height) + var(--player-inset) + var(--space-4));
     left: 50%;
     z-index: var(--z-panel);
     display: flex;
