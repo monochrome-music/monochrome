@@ -16,6 +16,7 @@ import styles from './Track.module.css';
 const VIRTUALIZE_ABOVE = 100;
 const ESTIMATE = 62;
 const OVERSCAN = 10;
+const SAMPLE_LIMIT = 64;
 
 export interface TrackListRows {
     count: number;
@@ -76,6 +77,8 @@ function VirtualRows({ rows, label, className }: RowsProps) {
     const [margin, setMargin] = useState(0);
     const [gap, setGap] = useState(0);
     const [focused, setFocused] = useState<string | number | null>(null);
+    const [typical, setTypical] = useState<number | null>(null);
+    const sampled = useRef(0);
 
     useLayoutEffect(() => {
         const node = list.current;
@@ -99,13 +102,21 @@ function VirtualRows({ rows, label, className }: RowsProps) {
     const virtualizer = useVirtualizer({
         count: rows.count,
         getScrollElement: () => scroller,
-        estimateSize: () => rows.estimate ?? ESTIMATE,
+        estimateSize: () => typical ?? rows.estimate ?? ESTIMATE,
         overscan: OVERSCAN,
         scrollMargin: margin,
         gap,
         getItemKey: rows.rowKey,
         rangeExtractor: (range) => withPinned(range, [...(rows.pinned ?? []), focusedIndex]),
         enabled: scroller !== null,
+        onChange: (instance) => {
+            const sizes = instance.itemSizeCache;
+            if (sizes.size === sampled.current || sizes.size > SAMPLE_LIMIT) return;
+            sampled.current = sizes.size;
+            const sorted = [...sizes.values()].sort((a, b) => a - b);
+            const median = sorted[sorted.length >> 1];
+            if (median && Math.abs(median - (typical ?? 0)) >= 1) setTypical(median);
+        },
     });
 
     const reveal = useEffectEvent((index: number) => virtualizer.scrollToIndex(index, { align: 'auto' }));
