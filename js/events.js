@@ -554,7 +554,7 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
         console.warn(`${reason}, giving up`);
         element.pause();
         player.setLoadingState(false);
-        player.reportUnavailable(player.currentTrack, new Error(reason));
+        player.reportUnavailable(player.currentTrack, new Error(reason), true);
     };
 
     const STALL_TIMEOUT_MS = 12000;

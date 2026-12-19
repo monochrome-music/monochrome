@@ -20,6 +20,8 @@ const setManager = (m) => {
     manager = m;
 };
 let chain = Promise.resolve();
+let nativeNetFails = 0;
+let preferWeb = false;
 let cur = null;
 
 const invoke = (cmd, args, options) => T.invoke(cmd, args, options);
@@ -245,8 +247,25 @@ function bindGen(S, tok, gen) {
     }
 }
 
+function useWeb(S, why) {
+    if (S.triedWeb || !MEDIA_PROTO) return false;
+    S.triedWeb = true;
+    console.warn('[native-audio] falling back to web playback:', why);
+    enterWeb(S);
+    return true;
+}
+
+function noteNetFail() {
+    nativeNetFails += 1;
+    if (nativeNetFails >= 2 && !preferWeb) {
+        preferWeb = true;
+        console.warn('[native-audio] native engine cannot reach streams, using web playback for this session');
+    }
+}
+
 function loadFailed(S, tok, err, code = 2) {
     if (tok !== S.token) return;
+    if (useWeb(S, err)) return;
     console.warn('[native-audio] load failed:', err);
     S.error = makeError(code, String(err?.message || err || ''));
     S.networkState = 3;
@@ -255,6 +274,7 @@ function loadFailed(S, tok, err, code = 2) {
 }
 
 function startNative(S, tok) {
+    if (preferWeb && useWeb(S, 'session prefers web')) return;
     S.deferred = false;
     S.networkState = 2;
     S.attached = true;
@@ -300,6 +320,7 @@ function runLoad(S) {
     const tok = S.token;
     abortWaiters(S);
     const hadNetwork = S.networkState !== 0;
+    S.triedWeb = false;
     if (S.web) exitWeb(S);
     if (S.gen != null) GENS.delete(S.gen);
     S.gen = null;
@@ -540,12 +561,9 @@ function handleDeckEvent(S, ev) {
         }
         case 'error': {
             const code = Number(ev.code) || 3;
-            if (code === 4 && !S.triedWeb && MEDIA_PROTO) {
-                S.triedWeb = true;
-                console.warn('[native-audio] unsupported by native engine, using WebKit:', ev.message);
-                enterWeb(S);
-                break;
-            }
+            const unreachable = code === 2 && !Number(ev.status) && !S.nativePlaying && !S.loadedData;
+            if (unreachable) noteNetFail();
+            if ((code === 4 || unreachable) && useWeb(S, ev.message)) break;
             S.error = makeError(code, ev.message);
             S.networkState = code === 4 ? 3 : 1;
             S.nativePlaying = false;
@@ -1551,6 +1569,9 @@ if (isNativeAudio) {
             engineInfo = info;
             return info;
         })
-    ).catch((e) => console.warn('[native-audio] init failed:', e));
+    ).catch((e) => {
+        preferWeb = true;
+        console.warn('[native-audio] init failed, using web playback:', e);
+    });
     installMediaSession();
 }
