@@ -47,6 +47,7 @@ import {
 import { LyricsManager } from './lyrics.js';
 import { Player } from './player.js';
 import { UIRenderer } from './ui.js';
+import { createStreamErrorHandler } from './stream-error-handler.js';
 
 let currentTrackIdForWaveform = null;
 let copiedTracks = [];
@@ -524,27 +525,6 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
     let _previousTrackId = null;
     let _trackPlayStartTime = null;
 
-    const retryStream = (element, reason) => {
-        if (!player.currentTrack) return;
-        const failedSrc = element.currentSrc || element.src;
-        if (failedSrc && !retryStream.checkingSession && Date.now() - (retryStream.lastRenew || 0) > 60000) {
-            retryStream.checkingSession = true;
-            void isPlaybackSessionRejected(failedSrc)
-                .then((rejected) => {
-                    if (!rejected) return failStream(element, reason);
-                    clearPlaybackSession();
-                    retryStream.lastRenew = Date.now();
-                    console.warn(`${reason}: playback session rejected, renewing`);
-                    player.playTrackFromQueue(element.currentTime || 0);
-                })
-                .finally(() => {
-                    retryStream.checkingSession = false;
-                });
-            return;
-        }
-        failStream(element, reason);
-    };
-
     const failStream = (element, reason) => {
         if (player.recoverMidPlay(element, reason)) return;
         if (player.failover(element, reason)) return;
@@ -557,6 +537,13 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
         player.setLoadingState(false);
         player.reportUnavailable(player.currentTrack, new Error(reason), true);
     };
+
+    const retryStream = createStreamErrorHandler({
+        player,
+        isPlaybackSessionRejected,
+        clearPlaybackSession,
+        failStream,
+    });
 
     const STALL_TIMEOUT_MS = 12000;
 
