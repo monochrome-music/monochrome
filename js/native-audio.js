@@ -1,4 +1,4 @@
-import { binauralDspSettings } from './storage.js';
+import { binauralDspSettings, exclusiveModeSettings } from './storage.js';
 import { CROSSFEED_PRESETS } from './binaural-dsp.js';
 
 const T = typeof window !== 'undefined' ? window.__TAURI_INTERNALS__ : null;
@@ -10,6 +10,9 @@ export const isNativeAudio = (() => {
         return false;
     }
 })();
+
+export const isWindowsDesktop =
+    isNativeAudio && typeof navigator !== 'undefined' && /Windows/i.test(navigator.userAgent || '');
 
 const STATES = new WeakMap();
 const DECKS = [];
@@ -23,6 +26,7 @@ let chain = Promise.resolve();
 let nativeNetFails = 0;
 let preferWeb = false;
 let cur = null;
+let output = null;
 
 const invoke = (cmd, args, options) => T.invoke(cmd, args, options);
 
@@ -108,6 +112,10 @@ function onEvent(ev) {
             break;
         case 'device':
             if (ev.error) console.warn('[native-audio] output:', ev.error);
+            if (ev.mode) {
+                output = ev;
+                notifyOutput();
+            }
             break;
         case 'rate':
             if (engineInfo && ev.sampleRate) engineInfo.sampleRate = ev.sampleRate;
@@ -148,6 +156,36 @@ function makeChannel(cb) {
 
 export function getNativeEngineInfo() {
     return engineInfo;
+}
+
+export function getOutputStatus() {
+    const S = manager?.audio ? STATES.get(manager.audio) : null;
+    const web = !isNativeAudio || preferWeb || !!S?.web;
+    const exclusive = !web && output?.mode === 'exclusive';
+    return {
+        ...(output || {}),
+        mode: web ? 'web' : output?.mode || 'shared',
+        web,
+        exclusive,
+        bitPerfect: exclusive && !!output?.bitPerfect,
+    };
+}
+
+export function isExclusiveActive() {
+    return getOutputStatus().exclusive;
+}
+
+function notifyOutput() {
+    if (typeof window === 'undefined') return;
+    window.dispatchEvent(new CustomEvent('native-output', { detail: getOutputStatus() }));
+}
+
+export function setExclusiveMode(enabled) {
+    if (!isWindowsDesktop) return Promise.resolve(false);
+    return invoke('audio_exclusive', { enabled: !!enabled }).catch((e) => {
+        console.warn('[native-audio] exclusive mode:', e);
+        return false;
+    });
 }
 
 const MEDIA_PROTO = typeof HTMLMediaElement !== 'undefined' ? HTMLMediaElement.prototype : null;
@@ -260,6 +298,7 @@ function noteNetFail() {
     if (nativeNetFails >= 2 && !preferWeb) {
         preferWeb = true;
         console.warn('[native-audio] native engine cannot reach streams, using web playback for this session');
+        notifyOutput();
     }
 }
 
@@ -416,6 +455,7 @@ function enterWeb(S) {
         console.warn('[native-audio] web fallback failed:', e);
     }
     manager?._onWebMode?.(el);
+    notifyOutput();
 }
 
 function exitWeb(S) {
@@ -428,6 +468,7 @@ function exitWeb(S) {
     } catch {}
     S.web = false;
     manager?._onWebMode?.(el);
+    notifyOutput();
 }
 
 function finishSeek(S, tok) {
@@ -1195,6 +1236,7 @@ export function makeNativeManager(Base) {
             super.changeSource(el);
             if (this._isNative(el)) op({ cmd: 'main', deck: nativeDeckOf(el) });
             this._syncCtx();
+            notifyOutput();
         }
 
         _onDeckPlay(el) {
@@ -1567,11 +1609,13 @@ if (isNativeAudio) {
     enqueue(() =>
         invoke('audio_init', { channel }).then((info) => {
             engineInfo = info;
+            if (isWindowsDesktop && exclusiveModeSettings.isEnabled()) void setExclusiveMode(true);
             return info;
         })
     ).catch((e) => {
         preferWeb = true;
         console.warn('[native-audio] init failed, using web playback:', e);
+        notifyOutput();
     });
     installMediaSession();
 }

@@ -3627,6 +3627,31 @@ body.multi-select-mode .track-item:hover {
     text-wrap: pretty;
 }
 
+.setting-item .exclusive-mode-status:empty {
+    display: none;
+}
+
+.setting-item .exclusive-mode-status.ok {
+    color: var(--foreground);
+}
+
+.setting-item .exclusive-mode-status.warn {
+    color: var(--color-warning);
+}
+
+.exclusive-locked {
+    opacity: 0.5;
+    pointer-events: none;
+    user-select: none;
+}
+
+.exclusive-locked-note {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--color-warning);
+}
+
 .setting-item select,
 .setting-item input[type='number'] {
     background-color: var(--input);

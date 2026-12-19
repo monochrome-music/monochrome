@@ -23,6 +23,7 @@ import {
 import { showNotification, downloadTrackWithMetadata, downloadAlbum, downloadPlaylist } from './downloads.js';
 import { removeModal } from './modal.js';
 import { downloadQualitySettings } from './storage.js';
+import { isExclusiveActive } from './native-audio.js';
 import { clearPlaybackSession, isPlaybackSessionRejected, withPlaybackSession } from './playback-session.js';
 import { updateTabTitle, navigate } from './router.js';
 import { db } from './db.js';
@@ -673,8 +674,9 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
                 progressFill.style.width = `${(currentTime / duration) * 100}%`;
                 currentTimeEl.textContent = formatTime(currentTime);
 
-                const removeSilence = silenceRemovalSettings.isEnabled();
-                const crossfadeEnabled = crossfadeSettings.isEnabled();
+                const exclusive = isExclusiveActive();
+                const removeSilence = !exclusive && silenceRemovalSettings.isEnabled();
+                const crossfadeEnabled = !exclusive && crossfadeSettings.isEnabled();
                 if (duration && (removeSilence || crossfadeEnabled)) {
                     const {
                         leadingSilenceSeconds = 0,

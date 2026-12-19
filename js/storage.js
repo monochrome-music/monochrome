@@ -923,6 +923,22 @@ export const crossfadeSettings = {
     },
 };
 
+export const exclusiveModeSettings = {
+    STORAGE_KEY: 'exclusive-mode-enabled',
+
+    isEnabled() {
+        try {
+            return localStorage.getItem(this.STORAGE_KEY) === 'true';
+        } catch {
+            return false;
+        }
+    },
+
+    setEnabled(enabled) {
+        localStorage.setItem(this.STORAGE_KEY, enabled ? 'true' : 'false');
+    },
+};
+
 export const donationPromptSettings = {
     STORAGE_KEY: 'donation-prompts-enabled',
 

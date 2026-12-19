@@ -21,7 +21,7 @@ import {
 } from './storage.js';
 import { audioContextManager } from './audio-context.js';
 import { isIos, isSafari } from './platform-detection.js';
-import { isNativeAudio, nativizeMediaElement } from './native-audio.js';
+import { isNativeAudio, nativizeMediaElement, isExclusiveActive } from './native-audio.js';
 import { db } from './db.js';
 import { getProxyUrl } from './proxy-utils.js';
 import { getReplayGainScale } from './replay-gain.js';
@@ -295,10 +295,12 @@ export class Player {
 
     getEffectiveVolume(rgValues = null) {
         const mode = replayGainSettings.getMode(); // 'off', 'track', 'album'
-        const scale = getReplayGainScale(rgValues, {
-            mode,
-            preampDb: replayGainSettings.getPreamp(),
-        });
+        const scale = isExclusiveActive()
+            ? 1
+            : getReplayGainScale(rgValues, {
+                  mode,
+                  preampDb: replayGainSettings.getPreamp(),
+              });
 
         // Apply exponential volume curve if enabled
         const curvedVolume = exponentialVolumeSettings.applyCurve(this.userVolume);
