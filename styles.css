@@ -3441,6 +3441,67 @@ body.multi-select-mode .track-item:hover {
     min-width: 0;
 }
 
+.lyrics-priority-setting {
+    align-items: flex-start;
+}
+
+.lyrics-provider-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--spacing-sm);
+}
+
+.lyrics-provider-order {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    min-width: 13rem;
+    counter-reset: lp;
+}
+
+.lyrics-provider-order li {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.3rem 0.25rem 0.3rem 0.6rem;
+    border-radius: var(--radius-sm, 6px);
+    counter-increment: lp;
+}
+
+.lyrics-provider-order li:nth-child(odd) {
+    background: var(--secondary);
+}
+
+.lyrics-provider-order li span {
+    flex: 1;
+    font-size: 0.875rem;
+}
+
+.lyrics-provider-order li span::before {
+    content: counter(lp) '. ';
+    color: var(--muted-foreground);
+}
+
+.lyrics-provider-move {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: none;
+    border-radius: var(--radius-sm, 6px);
+    background: transparent;
+    color: var(--foreground);
+    cursor: pointer;
+}
+
+.lyrics-provider-move:hover:not(:disabled) {
+    background: var(--muted);
+}
+
+.lyrics-provider-move:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
 .settings-group-title {
     margin: 0;
     font-size: 0.75rem;

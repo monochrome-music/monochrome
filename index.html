@@ -3445,6 +3445,30 @@
                                         <span class="slider"></span>
                                     </label>
                                 </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Prefer Best Synced Lyrics</span>
+                                        <span class="description"
+                                            >Use word-synced lyrics over line-synced ones before source priority</span
+                                        >
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="lyrics-prefer-sync-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item lyrics-priority-setting">
+                                    <div class="info">
+                                        <span class="label">Lyrics Source Priority</span>
+                                        <span class="description">Sources higher up are used first</span>
+                                    </div>
+                                    <div class="lyrics-provider-wrap">
+                                        <ol id="lyrics-provider-order" class="lyrics-provider-order"></ol>
+                                        <button type="button" id="lyrics-provider-reset" class="btn-secondary">
+                                            Reset
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="settings-group">

@@ -19,7 +19,7 @@
         "@kawarp/core": "^1.1.1",
         "@sentry/browser": "^10.70.0",
         "@types/wicg-file-system-access": "^2023.10.7",
-        "@uimaxbai/am-lyrics": "^1.11.0",
+        "@uimaxbai/am-lyrics": "1.11.2",
         "better-auth": "^1.6.26",
         "butterchurn": "^2.6.7",
         "butterchurn-presets": "^2.4.7",
@@ -530,6 +530,8 @@
 
     "@sindresorhus/merge-streams": ["@sindresorhus/merge-streams@4.0.0", "", {}, "sha512-tlqY9xq5ukxTUZBmoOp+m61cqwQD5pHJtFY3Mn8CA8ps6yghLH/Hw8UPdqg4OLmFW3IFlcXnQNmo/dh8HzXYIQ=="],
 
+    "@spicylyrics/client-sdk": ["@spicylyrics/client-sdk@0.0.2", "", {}, "sha512-O7U4fMRPGlqruW74G4dk1zwDamCjk7wcrEuRo71p0jy5I5a2iomxzyoTIVL7oqqoDTs2LYghQjdtY5GuHZ9pIg=="],
+
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
     "@surma/rollup-plugin-off-main-thread": ["@surma/rollup-plugin-off-main-thread@2.2.3", "", { "dependencies": { "ejs": "^3.1.6", "json5": "^2.2.0", "magic-string": "^0.25.0", "string.prototype.matchall": "^4.0.6" } }, "sha512-lR8q/9W7hZpMWweNiAKU7NQerBnzQQLvi8qnTDU/fxItPhtZVMbPV3lbCwjhIlNBe9Bbr5V+KHshvWmVSG9cxQ=="],
@@ -576,7 +578,7 @@
 
     "@typescript-eslint/visitor-keys": ["@typescript-eslint/visitor-keys@8.58.0", "", { "dependencies": { "@typescript-eslint/types": "8.58.0", "eslint-visitor-keys": "^5.0.0" } }, "sha512-XJ9UD9+bbDo4a4epraTwG3TsNPeiB9aShrUneAVXy8q4LuwowN+qu89/6ByLMINqvIMeI9H9hOHQtg/ijrYXzQ=="],
 
-    "@uimaxbai/am-lyrics": ["@uimaxbai/am-lyrics@1.11.0", "", { "dependencies": { "@babel/runtime": "^7.27.6", "lit": "^3.1.4" }, "peerDependencies": { "@lit/react": "^1.0.0", "react": ">=17.0.0" }, "optionalPeers": ["@lit/react", "react"] }, "sha512-ElzZjNb4ebMd52Il0YcMJG32STw839pxQXGZzDZRKUUmMmveI2iNvpXfTo2g3ddwE7gfQcMFsWKYI3+P/cWWZA=="],
+    "@uimaxbai/am-lyrics": ["@uimaxbai/am-lyrics@1.11.2", "", { "dependencies": { "@babel/runtime": "^7.27.6", "@spicylyrics/client-sdk": "^0.0.2", "lit": "^3.1.4" }, "peerDependencies": { "@lit/react": "^1.0.0", "react": ">=17.0.0" }, "optionalPeers": ["@lit/react", "react"] }, "sha512-B/y5i1THBBTYnl+cV9yqy1sxD0BuG1PAZ7YFu/MrjPUyS0TXaN/APFGxub5LUu8ZVXPHXOU/9CFoNCpiBCO1NA=="],
 
     "@vitest/browser": ["@vitest/browser@4.1.2", "", { "dependencies": { "@blazediff/core": "1.9.1", "@vitest/mocker": "4.1.2", "@vitest/utils": "4.1.2", "magic-string": "^0.30.21", "pngjs": "^7.0.0", "sirv": "^3.0.2", "tinyrainbow": "^3.1.0", "ws": "^8.19.0" }, "peerDependencies": { "vitest": "4.1.2" } }, "sha512-CwdIf90LNf1Zitgqy63ciMAzmyb4oIGs8WZ40VGYrWkssQKeEKr32EzO8MKUrDPPcPVHFI9oQ5ni2Hp24NaNRQ=="],
 

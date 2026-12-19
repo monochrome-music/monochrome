@@ -2,7 +2,7 @@
 import { getTrackTitle, getTrackArtists, buildTrackFilename, escapeHtml } from './utils.js';
 import { SVG_CLOSE, SVG_MINUS, SVG_PLUS, SVG_RESET, SVG_LANGUAGES, SVG_ELLIPSIS, SVG_SPEECH } from './icons.js';
 import { sidePanelManager } from './side-panel.js';
-import { disableBlurEffectsSettings } from './storage.js';
+import { disableBlurEffectsSettings, lyricsSettings } from './storage.js';
 
 function applyBlurEffectsPreferenceToLyrics() {
     // am-lyrics renders its blur styles inside a shadow root.
@@ -340,10 +340,64 @@ export class LyricsManager {
         }
     }
 
+    harvest(el) {
+        const lines = el?.lyrics;
+        if (!lines?.length) return null;
+        const word = lines.some((l) => l.isWordSynced !== false);
+        if (!word && lines.every((l) => !l.timestamp)) return null;
+        const src = el.availableSources?.[el.currentSourceIndex];
+        const ttml = word ? (src?.source === el.lyricsSource && src.originalTTML) || el.generateTTML?.() || null : null;
+        const subtitles = (el.generateLRC?.() || '')
+            .split('\n')
+            .filter((l) => /^\[\d+:\d+\.\d+\]/.test(l))
+            .join('\n');
+        if (!ttml && !subtitles) return null;
+        return { subtitles, ttml, lyricsProvider: el.lyricsSource || 'Unknown' };
+    }
+
+    async fetchWordSynced(track) {
+        await this.ensureComponentLoaded();
+        const run = async () => {
+            const el = document.createElement('am-lyrics');
+            applyLyricsQuery(el, track);
+            el.setAttribute('no-auto-alternates', '');
+            el.setAttribute('aria-hidden', 'true');
+            el.style.cssText =
+                'position:fixed;left:-10000px;top:0;width:480px;height:320px;visibility:hidden;pointer-events:none';
+            document.body.appendChild(el);
+            try {
+                const until = Date.now() + 20000;
+                await new Promise((res) => setTimeout(res, 50));
+                while (
+                    Date.now() < until &&
+                    (el.isLoading || el.isFetchingAlternatives || (!el.lyrics && !el.hasFetchedAllProviders))
+                ) {
+                    await new Promise((res) => setTimeout(res, 150));
+                }
+                await applyProviderPriority(el);
+                return this.harvest(el);
+            } finally {
+                el.remove();
+            }
+        };
+        const next = (this.headless || Promise.resolve()).then(run, run);
+        this.headless = next.catch(() => null);
+        return next;
+    }
+
     async fetchLyrics(trackId, track = null) {
         if (track) {
             if (this.lyricsCache.has(trackId)) {
                 return this.lyricsCache.get(trackId);
+            }
+
+            const rich = await this.fetchWordSynced(track).catch((e) => {
+                console.warn('Lyrics component fetch failed:', e);
+                return null;
+            });
+            if (rich) {
+                this.lyricsCache.set(trackId, rich);
+                return rich;
             }
 
             try {
@@ -423,6 +477,7 @@ export class LyricsManager {
     }
 
     getLRC(lyricsData, track) {
+        if (!lyricsData?.subtitles) return undefined;
         const lrcContent = this.generateLRCContent(lyricsData, track);
         if (!lrcContent) {
             alert('No synced lyrics available for this track');
@@ -459,6 +514,7 @@ export class LyricsManager {
     }
 
     generateTTMLContent(lyricsData, track) {
+        if (lyricsData?.ttml) return lyricsData.ttml;
         if (!lyricsData || !lyricsData.subtitles) return null;
         const lines = this.parseSyncedLyrics(lyricsData.subtitles);
         if (!lines.length) return null;
@@ -997,6 +1053,55 @@ function applySavedLyricsToggles(amLyrics) {
     }, 250);
 }
 
+export async function applyProviderPriority(el) {
+    if (!lyricsSettings.isProviderOrderCustom() || !el?.lyrics?.length) return false;
+    const run = el.fetchAbortController;
+    if (!el.hasFetchedAllProviders) await el.discoverAlternativeSources?.().catch(() => {});
+    if (!el.isConnected || el.fetchAbortController !== run) return false;
+    const order = lyricsSettings.getProviderOrder();
+    const sync = lyricsSettings.preferBestSync();
+    const prio = (s) => {
+        const i = order.indexOf(lyricsSettings.providerKey(s.source));
+        return i < 0 ? order.length : i;
+    };
+    const timing = (s) => el.constructor.getTimingRank?.(s.lines) ?? 1;
+    const score = (s) => (sync ? [timing(s), s.byModel ? 1 : 0, prio(s)] : [prio(s), timing(s), s.byModel ? 1 : 0]);
+    const less = (a, b) => {
+        for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i];
+        return false;
+    };
+    let best = -1;
+    let bestScore = null;
+    (el.availableSources || []).forEach((s, i) => {
+        if (!s?.lines?.length) return;
+        const sc = score(s);
+        if (best < 0 || less(sc, bestScore)) {
+            best = i;
+            bestScore = sc;
+        }
+    });
+    if (best < 0 || best === el.currentSourceIndex) return false;
+    await el.applySourceAtIndex(best);
+    return true;
+}
+
+function applyLyricsQuery(el, track) {
+    const title = getTrackTitle(track);
+    const artist = getTrackArtists(track);
+    const album = track.album?.title;
+    const durationMs = track.duration ? Math.round(track.duration * 1000) : undefined;
+    const isrc = (track.isrc || track.mediaMetadata?.isrc || track.audioQuality?.isrc || '').trim();
+    const isTracker = track.isTracker || (track.id && String(track.id).startsWith('tracker-'));
+    const queryTitle = isTracker ? cleanTrackerSearch(title) : title;
+    const queryArtist = isTracker ? cleanTrackerSearch(artist) : artist;
+    el.setAttribute('song-title', queryTitle);
+    el.setAttribute('song-artist', queryArtist);
+    if (album) el.setAttribute('song-album', album);
+    if (durationMs) el.setAttribute('song-duration', durationMs);
+    el.setAttribute('query', `${queryTitle} ${queryArtist}`.trim());
+    if (isrc) el.setAttribute('isrc', isrc);
+}
+
 async function renderLyricsComponent(container, track, audioPlayer, lyricsManager) {
     container.innerHTML = '<div class="lyrics-loading">Loading lyrics...</div>';
 
@@ -1007,29 +1112,9 @@ async function renderLyricsComponent(container, track, audioPlayer, lyricsManage
         lyricsManager.isRomajiMode = lyricsManager.getRomajiMode();
         lyricsManager.currentTrackId = track.id;
 
-        const title = getTrackTitle(track);
-        const artist = getTrackArtists(track);
-        const album = track.album?.title;
-        const durationMs = track.duration ? Math.round(track.duration * 1000) : undefined;
-        const isrc = (track.isrc || track.mediaMetadata?.isrc || track.audioQuality?.isrc || '').trim();
-
-        const isTracker = track.isTracker || (track.id && String(track.id).startsWith('tracker-'));
-        let queryTitle = title;
-        let queryArtist = artist;
-
-        if (isTracker) {
-            queryTitle = cleanTrackerSearch(title);
-            queryArtist = cleanTrackerSearch(artist);
-        }
-
         container.innerHTML = '';
         const amLyrics = document.createElement('am-lyrics');
-        amLyrics.setAttribute('song-title', queryTitle);
-        amLyrics.setAttribute('song-artist', queryArtist);
-        if (album) amLyrics.setAttribute('song-album', album);
-        if (durationMs) amLyrics.setAttribute('song-duration', durationMs);
-        amLyrics.setAttribute('query', `${queryTitle} ${queryArtist}`.trim());
-        if (isrc) amLyrics.setAttribute('isrc', isrc);
+        applyLyricsQuery(amLyrics, track);
 
         amLyrics.setAttribute('highlight-color', getLyricsHighlightColor(container));
         amLyrics.setAttribute('hover-background-color', 'color-mix(in srgb, var(--primary) 16%, transparent)');
@@ -1052,7 +1137,6 @@ async function renderLyricsComponent(container, track, audioPlayer, lyricsManage
             await lyricsManager.loadKuroshiro();
         }
 
-        lyricsManager.fetchLyrics(track.id, track).catch((e) => console.warn('Background lyrics fetch failed', e));
 
         // Wait for lyrics to appear, then do an immediate conversion
         const waitForLyrics = () => {
@@ -1085,6 +1169,16 @@ async function renderLyricsComponent(container, track, audioPlayer, lyricsManage
         };
 
         await waitForLyrics();
+        const harvested = lyricsManager.harvest(amLyrics);
+        if (harvested) lyricsManager.lyricsCache.set(track.id, harvested);
+        applyProviderPriority(amLyrics)
+            .then((changed) => {
+                if (!changed) return;
+                const h = lyricsManager.harvest(amLyrics);
+                if (h) lyricsManager.lyricsCache.set(track.id, h);
+                if (lyricsManager.isRomajiMode) lyricsManager.convertLyricsContent(amLyrics);
+            })
+            .catch(() => {});
 
         // Convert immediately after lyrics detected
         if (lyricsManager.isRomajiMode) {

@@ -1310,13 +1310,16 @@ export async function downloadTrackWithMetadata(
             try {
                 const lyricsData = await lyricsManager.fetchLyrics(track.id, track);
                 if (lyricsData) {
-                    await folderWriter.write(
-                        singleWriterEntry({
-                            name: [...entryName.split('.').slice(0, -1), 'lrc'].join('.'),
-                            lastModified: new Date(),
-                            input: lyricsManager.getLRC(lyricsData, track),
-                        })
-                    );
+                    const lrcFile = lyricsManager.getLRC(lyricsData, track);
+                    if (lrcFile) {
+                        await folderWriter.write(
+                            singleWriterEntry({
+                                name: [...entryName.split('.').slice(0, -1), 'lrc'].join('.'),
+                                lastModified: new Date(),
+                                input: lrcFile,
+                            })
+                        );
+                    }
                     const ttmlFile = lyricsManager.getTTML(lyricsData, track);
                     if (ttmlFile) {
                         await folderWriter.write(

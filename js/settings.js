@@ -5968,6 +5968,57 @@ export async function initializeSettings(scrobbler, player, api, ui) {
         });
     }
 
+    const preferSyncToggle = document.getElementById('lyrics-prefer-sync-toggle');
+    if (preferSyncToggle) {
+        preferSyncToggle.checked = lyricsSettings.preferBestSync();
+        preferSyncToggle.addEventListener('change', (e) => lyricsSettings.setPreferBestSync(e.target.checked));
+    }
+
+    const providerList = document.getElementById('lyrics-provider-order');
+    if (providerList) {
+        const names = Object.fromEntries(lyricsSettings.PROVIDERS);
+        const render = () => {
+            const order = lyricsSettings.getProviderOrder();
+            providerList.replaceChildren(
+                ...order.map((key, i) => {
+                    const li = document.createElement('li');
+                    const label = document.createElement('span');
+                    label.textContent = names[key];
+                    const btn = (dir, text, title, disabled) => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'lyrics-provider-move';
+                        b.textContent = text;
+                        b.title = title;
+                        b.setAttribute('aria-label', `${title}: ${names[key]}`);
+                        b.disabled = disabled;
+                        b.dataset.index = i;
+                        b.dataset.dir = dir;
+                        return b;
+                    };
+                    li.append(label, btn(-1, '↑', 'Move up', i === 0), btn(1, '↓', 'Move down', i === order.length - 1));
+                    return li;
+                })
+            );
+        };
+        providerList.addEventListener('click', (e) => {
+            const b = e.target.closest('.lyrics-provider-move');
+            if (!b || b.disabled) return;
+            const order = lyricsSettings.getProviderOrder();
+            const i = Number(b.dataset.index);
+            const j = i + Number(b.dataset.dir);
+            [order[i], order[j]] = [order[j], order[i]];
+            lyricsSettings.setProviderOrder(order);
+            render();
+            providerList.querySelector(`[data-index="${j}"][data-dir="${b.dataset.dir}"]:not(:disabled)`)?.focus();
+        });
+        document.getElementById('lyrics-provider-reset')?.addEventListener('click', () => {
+            localStorage.removeItem(lyricsSettings.PROVIDER_ORDER);
+            render();
+        });
+        render();
+    }
+
     // Romaji Lyrics Toggle
     const romajiLyricsToggle = document.getElementById('romaji-lyrics-toggle');
     if (romajiLyricsToggle) {
