@@ -371,6 +371,43 @@
             "description": "Default quality for streams",
             "keywords": "lossless high low"
         },
+        "exclusiveMode": {
+            "label": "Exclusive Mode (WASAPI)",
+            "description": "Play through the desktop audio engine with exclusive access to the output device for bit-perfect playback",
+            "keywords": "wasapi exclusive bit-perfect bitperfect native output device",
+            "locked": "Bypassed in exclusive mode to keep output bit-perfect",
+            "status": {
+                "opening": "Opening exclusive output…",
+                "unavailable": "Native audio engine unavailable, using web playback",
+                "web": "Using web playback for this session",
+                "noDevice": "No output device found",
+                "shared": "Shared mode",
+                "sharedReason": "Shared mode ({{reason}})",
+                "bits": "{{bits}}-bit",
+                "float": "32-bit float",
+                "bitPerfect": "Bit-perfect: {{depth}} / {{rate}}",
+                "resampled": "Exclusive, resampled to {{rate}}",
+                "exclusive": "Exclusive: {{depth}} / {{rate}}",
+                "notBitPerfect": "Exclusive: {{depth}} / {{rate}}, not bit-perfect ({{why}})",
+                "softwareVolume": "Device has no hardware volume, so volume is applied in software"
+            },
+            "why": {
+                "lossy": "lossy source",
+                "softwareVolume": "software volume",
+                "dithered": "dithered to {{bits}}-bit",
+                "converted": "format converted"
+            },
+            "reasons": {
+                "busy": "device in use by another app",
+                "notAllowed": "exclusive mode not allowed for this device",
+                "format": "format not supported by the device",
+                "unavailable": "device unavailable",
+                "stalled": "device stopped responding",
+                "resources": "not enough system resources",
+                "stream": "stream error",
+                "error": "device error"
+            }
+        },
         "continuePlayback": {
             "label": "Keep playing when the queue ends",
             "description": "Play more from the same artist after the last song",
@@ -837,7 +874,8 @@
         "decibels": "{{value}} dB",
         "hertz": "{{value}} Hz",
         "kilo": "{{value}}k",
-        "metaSuffix": " · {{meta}}"
+        "metaSuffix": " · {{meta}}",
+        "kilohertz": "{{value}} kHz"
     },
     "resetValue": "Reset {{label}}",
     "eq": {

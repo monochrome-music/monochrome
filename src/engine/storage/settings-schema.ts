@@ -250,6 +250,7 @@ export const SETTINGS = {
     }),
     automixTempoMatch: flag('automix-tempo-match', true),
     monoAudio: flag('mono-audio-enabled', false),
+    exclusiveMode: flag('exclusive-mode-enabled', false),
     exponentialVolume: flag('exponential-volume-enabled', false),
     playbackSpeed: defineSetting({
         key: 'audio-effects-speed',

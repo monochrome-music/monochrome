@@ -14,6 +14,7 @@ import { volumeCurve } from '@/lib/volume';
 import { createEmitter } from './emitter';
 import { isDuplicateUnavailable, type MidPlayRecovery } from './failover';
 import { setMediaMetadata, setMediaPlaybackState, setMediaPosition } from './media-session';
+import { nativeOutput } from './native';
 import { loadPosition, saveQueue } from './persistence';
 import { Preloader } from './preload';
 import { QueueModel } from './queue-model';
@@ -110,6 +111,10 @@ export class PlayerCore {
         return this.elements[0] === this.active ? this.elements[1] : this.elements[0];
     }
 
+    get native(): boolean {
+        return nativeOutput.engaged;
+    }
+
     notify(): void {
         if (this.notifyQueued) return;
         this.notifyQueued = true;
@@ -138,10 +143,12 @@ export class PlayerCore {
 
     volumeParts(values: ReplayGainValues | null = this.rgValues): VolumeParts {
         const mode = getSetting(SETTINGS.replayGainMode);
-        const scale = getReplayGainScale(values, {
-            mode: mode === 'off' || mode === 'album' ? mode : 'track',
-            preampDb: getSetting(SETTINGS.replayGainPreamp),
-        });
+        const scale = this.native
+            ? 1
+            : getReplayGainScale(values, {
+                  mode: mode === 'off' || mode === 'album' ? mode : 'track',
+                  preampDb: getSetting(SETTINGS.replayGainPreamp),
+              });
         const curved = volumeCurve(this.userVolume, getSetting(SETTINGS.exponentialVolume));
         return { curved, scale, sleep: this.sleep.fadeLevel };
     }
@@ -154,7 +161,10 @@ export class PlayerCore {
     applyVolume(): void {
         const { curved, scale, sleep } = this.volumeParts();
         const volume = this.mix.splitVolume(curved, scale, sleep) ?? this.effectiveVolume();
-        if (audioGraph.isReady() && !isSafari) {
+        if (nativeOutput.owns(this.active)) {
+            audioGraph.setVolume(1);
+            this.active.volume = volume;
+        } else if (audioGraph.isReady() && !isSafari) {
             this.active.volume = 1;
             audioGraph.setVolume(volume);
         } else {
@@ -164,6 +174,10 @@ export class PlayerCore {
     }
 
     applyEffects(element: HTMLMediaElement = this.active): void {
+        if (nativeOutput.owns(element)) {
+            if (element.playbackRate !== 1) element.playbackRate = 1;
+            return;
+        }
         const speed = Math.max(0.0625, Math.min(16, getSetting(SETTINGS.playbackSpeed)));
         if (element.playbackRate !== speed) {
             try {
@@ -246,12 +260,24 @@ export class PlayerCore {
         this.events.emit('unavailable', track, this.error, cause);
     }
 
-    async playFromQueue(startTime = 0, { gesture = false, prepared }: PlayOptions = {}): Promise<void> {
+    private nativeHandoff(trackId: string, startTime: number): PreparedPlayback | undefined {
+        const element = this.inactive;
+        if (startTime > 0 || this.listenRetry?.id === trackId || !this.native || !nativeOutput.owns(element))
+            return undefined;
+        const stream = this.preloader.get(trackId);
+        if (!stream || stream.preloader !== element || !element.src || element.error) return undefined;
+        stream.preloader = null;
+        resetElement(this.active);
+        return { element, stream };
+    }
+
+    async playFromQueue(startTime = 0, { gesture = false, prepared: given }: PlayOptions = {}): Promise<void> {
         this.resumePosition = 0;
         const sequence = ++this.sequence;
         const track = this.queue.current?.track;
         if (!track) return;
         if (!this.isPlayable(track)) return this.hooks.playNext();
+        const prepared = given ?? this.nativeHandoff(track.id, startTime);
         this.mix.beforeTrackChange(prepared);
         this.error = null;
         this.setLoading(true);

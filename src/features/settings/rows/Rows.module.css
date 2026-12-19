@@ -37,6 +37,36 @@
     opacity: 0.5;
 }
 
+.locked {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: var(--space-3);
+}
+
+.lockedControl {
+    opacity: 0.5;
+}
+
+.lockNote {
+    padding: 0 var(--space-4);
+    color: var(--color-warning);
+    font-size: var(--text-sm);
+}
+
+.outputStatus {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--color-fg);
+}
+
+.outputStatus[data-tone='ok'] {
+    color: var(--color-success);
+}
+
+.outputStatus[data-tone='warn'] {
+    color: var(--color-warning);
+}
+
 .text {
     display: flex;
     flex-direction: column;

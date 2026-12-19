@@ -2,6 +2,7 @@ import { probeStream } from '@/engine/api/probe';
 import { audioGraph } from '@/engine/audio/graph';
 import type { ReplayGainValues } from '@/engine/audio/replay-gain';
 import type { PlayerCore, PreparedPlayback } from '@/engine/playback/core';
+import { nativeOutput } from '@/engine/playback/native';
 import { refreshSession, resolveStream, type StreamInfo } from '@/engine/playback/stream';
 import { getSetting, subscribeSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
@@ -243,7 +244,7 @@ export class AutomixController {
     }
 
     isEnabled(): boolean {
-        return this.support.supported && getSetting(SETTINGS.automix);
+        return this.support.supported && getSetting(SETTINGS.automix) && !this.core?.native;
     }
 
     holding(): boolean {
@@ -281,6 +282,7 @@ export class AutomixController {
             element.addEventListener('ratechange', () => this.onRateChange(element));
         }
         if (!this.support.supported) return;
+        nativeOutput.subscribe(() => this.refresh());
         subscribeSetting(SETTINGS.automix, () => this.refresh());
         subscribeSetting(SETTINGS.automixStyle, () => this.invalidatePlan());
         subscribeSetting(SETTINGS.automixTempoMatch, () => this.invalidatePlan());

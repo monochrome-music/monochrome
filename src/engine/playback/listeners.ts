@@ -35,13 +35,14 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
         if (core.loading) return;
         const { currentTime, duration } = element;
         const holding = core.mix.holding();
-        const silence = core.silence.enabled && !holding ? core.silence.current(core.track) : null;
+        const silence = core.silence.enabled && !holding && !core.native ? core.silence.current(core.track) : null;
         if (silence && !core.silence.skipped && silence.leading > MIN_LEADING_S && currentTime < silence.leading) {
             core.silence.skipped = true;
             element.currentTime = silence.leading;
         }
         const trailing = silence?.hasTrailing ? silence.trailingStart : null;
-        if (!holding && duration && getSetting(SETTINGS.crossfade) && !core.crossfading && !core.crossfadeUnavailable) {
+        const crossfade = getSetting(SETTINGS.crossfade) && !core.native;
+        if (!holding && duration && crossfade && !core.crossfading && !core.crossfadeUnavailable) {
             const fadeStart = Math.max(0, (trailing ?? duration) - getSetting(SETTINGS.crossfadeDuration));
             if (currentTime >= fadeStart) {
                 core.crossfading = true;
@@ -123,7 +124,7 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
         on('play', () => {
             if (!isActive()) return;
             if (element.readyState < 3) core.setBuffering(true);
-            if (!audioGraph.isReady()) {
+            if (!audioGraph.isReady() && !core.native) {
                 audioGraph.init(element);
                 core.applyVolume();
             }
@@ -194,7 +195,7 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
             return;
         }
         if (playing) {
-            if (!audioGraph.isReady()) audioGraph.init(core.active);
+            if (!audioGraph.isReady() && !core.native) audioGraph.init(core.active);
             void audioGraph.resume();
         } else if (core.autoplayBlocked) {
             void core.safePlay();
