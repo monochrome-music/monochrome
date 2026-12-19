@@ -769,6 +769,15 @@
             "imported": "Library imported",
             "nothingNew": "Nothing new to import"
         },
+        "customDatabase": {
+            "label": "Custom Database",
+            "description": "Use your own PocketBase and auth server for accounts and sync",
+            "keywords": "pocketbase self-host server database sync",
+            "pocketbase": "PocketBase URL",
+            "auth": "Auth server URL",
+            "save": "Save & reload",
+            "reset": "Reset to default"
+        },
         "settingsBackup": {
             "label": "Settings Backup",
             "description": "Export or import all app settings as JSON",

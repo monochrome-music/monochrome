@@ -4,6 +4,7 @@ import type { Stored } from '../storage/stored';
 import { encodeFavorite, encodeTrack, favoriteKey } from '../storage/wire';
 import { encodeUserPlaylist } from '../storage/wire-playlists';
 import type { FavoriteKind } from '../types';
+import { dataApi } from './client';
 import { fetchCloudRecord, forgetCloudRecord, patchCloudRecord, type CloudLibrary, type CloudPatch } from './cloud';
 
 const HISTORY_LIMIT = 100;
@@ -98,9 +99,55 @@ const runMerge = async (): Promise<void> => {
     );
 };
 
+interface LegacyStatus {
+    status?: string;
+}
+
+const LEGACY_POLL_MS = 5000;
+const LEGACY_MAX_POLLS = 720;
+let migrating = false;
+
+const legacyStatus = (method: 'GET' | 'POST'): Promise<LegacyStatus | null> =>
+    dataApi<LegacyStatus>('/api/sync/legacy', { method }).catch(() => null);
+
+const reloadFromCloud = async (): Promise<void> => {
+    const cloud = await fetchCloudRecord({ fresh: true });
+    await importLibrary(
+        {
+            favorites_tracks: Object.values(cloud.library.tracks),
+            favorites_albums: Object.values(cloud.library.albums),
+            favorites_artists: Object.values(cloud.library.artists),
+            favorites_playlists: Object.values(cloud.library.playlists),
+            favorites_mixes: Object.values(cloud.library.mixes),
+            history_tracks: cloud.history,
+            user_playlists: Object.values(cloud.userPlaylists),
+            user_folders: Object.values(cloud.userFolders),
+        },
+        { clear: true }
+    );
+};
+
+const migrateLegacyIds = async (): Promise<void> => {
+    if (migrating) return;
+    migrating = true;
+    try {
+        let state = await legacyStatus('POST');
+        if (state?.status !== 'running') return;
+        for (let i = 0; i < LEGACY_MAX_POLLS && state?.status === 'running'; i++) {
+            await new Promise((resolve) => setTimeout(resolve, LEGACY_POLL_MS));
+            state = (await legacyStatus('GET')) ?? state;
+        }
+        await (syncing ?? Promise.resolve());
+        await reloadFromCloud();
+    } finally {
+        migrating = false;
+    }
+};
+
 export const mergeCloudLibrary = (): Promise<void> => {
     syncing ??= runMerge().finally(() => {
         syncing = null;
+        void migrateLegacyIds().catch(() => undefined);
     });
     return syncing;
 };

@@ -7,6 +7,7 @@ import { ClearCacheRow, LibraryBackupRow, SettingsBackupRow } from '../panels/Da
 import { ShortcutsRow } from '../panels/ShortcutsRow';
 import { literal } from '../label';
 import type { SettingsTab } from '../types';
+import { CustomDatabaseRow } from '../panels/CustomDatabaseRow';
 
 export const systemTab: SettingsTab = {
     id: 'system',
@@ -64,6 +65,13 @@ export const systemTab: SettingsTab = {
                     description: 'settings.system.settingsBackup.description',
                     keywords: 'settings.system.settingsBackup.keywords',
                     Component: SettingsBackupRow,
+                },
+                {
+                    kind: 'custom',
+                    label: 'settings.system.customDatabase.label',
+                    description: 'settings.system.customDatabase.description',
+                    keywords: 'settings.system.customDatabase.keywords',
+                    Component: CustomDatabaseRow,
                 },
                 {
                     kind: 'custom',

@@ -13,6 +13,35 @@ import styles from './Panels.module.css';
 const SETTING_KEYS = new Set(Object.values(SETTINGS).map((def) => def.key));
 const isSettingKey = (key: string) => SETTING_KEYS.has(key) || key.startsWith('monochrome-');
 
+const LIBRARY_KEYS = [
+    'favorites_tracks',
+    'favorites_albums',
+    'favorites_artists',
+    'favorites_playlists',
+    'favorites_mixes',
+    'history_tracks',
+    'user_playlists',
+    'user_folders',
+];
+
+const isLibraryBackup = (data: Record<string, unknown>) => LIBRARY_KEYS.some((key) => key in data);
+
+const applySettings = (data: Record<string, unknown>): number => {
+    let count = 0;
+    for (const [key, value] of Object.entries(data)) {
+        if (!isSettingKey(key) || value === undefined) continue;
+        localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+        count++;
+    }
+    return count;
+};
+
+const importLibraryData = async (data: Record<string, unknown>) => {
+    const changed = await importLibrary(data);
+    if (changed) toast.success(i18n.t('settings.system.libraryBackup.imported'));
+    else toast(i18n.t('settings.system.libraryBackup.nothingNew'));
+};
+
 const readJson = async (): Promise<unknown> => {
     const text = await pickTextFile('application/json,.json');
     return text === null ? null : JSON.parse(text);
@@ -31,9 +60,11 @@ const importLibraryFile = async () => {
         const data = await readJson();
         if (data === null) return;
         if (!isRecord(data)) throw new Error(i18n.t('settings.system.libraryBackup.invalid'));
-        const changed = await importLibrary(data);
-        if (changed) toast.success(i18n.t('settings.system.libraryBackup.imported'));
-        else toast(i18n.t('settings.system.libraryBackup.nothingNew'));
+        if (!isLibraryBackup(data) && applySettings(data)) {
+            window.location.reload();
+            return;
+        }
+        await importLibraryData(data);
     } catch (error) {
         toast.error(error instanceof Error ? error.message : i18n.t('settings.system.importFailed'));
     }
@@ -55,9 +86,11 @@ const importSettingsFile = async () => {
         const data = await readJson();
         if (data === null) return;
         if (!isRecord(data)) throw new Error(i18n.t('settings.system.settingsBackup.invalid'));
-        for (const [key, value] of Object.entries(data)) {
-            if (isSettingKey(key)) localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+        if (isLibraryBackup(data)) {
+            await importLibraryData(data);
+            return;
         }
+        if (!applySettings(data)) throw new Error(i18n.t('settings.system.settingsBackup.invalid'));
         window.location.reload();
     } catch (error) {
         toast.error(error instanceof Error ? error.message : i18n.t('settings.system.importFailed'));
