@@ -4,12 +4,14 @@ import { isIos } from '@/engine/audio/platform';
 import type { Track } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
+import { nativeOutput } from './native';
 import type { Player } from './player';
 
 const session = (): MediaSession | null =>
     typeof navigator !== 'undefined' && 'mediaSession' in navigator ? navigator.mediaSession : null;
 
 const setHandler = (action: MediaSessionAction, handler: MediaSessionActionHandler): void => {
+    nativeOutput.setMediaHandler(action, handler);
     try {
         session()?.setActionHandler(action, handler);
     } catch {
@@ -20,7 +22,7 @@ const setHandler = (action: MediaSessionAction, handler: MediaSessionActionHandl
 export const registerMediaSessionHandlers = (player: Player): void => {
     const core = player.core;
     setHandler('play', () => {
-        if (!audioGraph.isReady()) audioGraph.init(core.active);
+        if (!audioGraph.isReady() && !core.native) audioGraph.init(core.active);
         void audioGraph.resume().then(() => core.safePlay().catch(() => player.togglePlay()));
     });
     setHandler('pause', () => player.pause());
@@ -41,22 +43,30 @@ export const registerMediaSessionHandlers = (player: Player): void => {
 
 export const setMediaMetadata = (track: Track | null): void => {
     const ms = session();
-    if (!ms || typeof MediaMetadata === 'undefined') return;
-    if (!track) {
-        ms.metadata = null;
-        return;
-    }
-    const cover = track.album?.cover;
-    ms.metadata = new MediaMetadata({});
-    ms.metadata = new MediaMetadata({
+    const cover = track?.album?.cover;
+    const info = track && {
         title: getTrackTitle(track) || i18n.t('engine.unknown.title'),
         artist: getTrackArtists(track) || i18n.t('engine.unknown.artist'),
         album: track.album?.title || i18n.t('engine.unknown.album'),
-        artwork: cover ? [{ src: imageUrl(cover, 1280), sizes: '1280x1280', type: 'image/jpeg' }] : [],
+        artwork: cover ? imageUrl(cover, 1280) : null,
+    };
+    nativeOutput.setMediaInfo(info);
+    if (!ms || typeof MediaMetadata === 'undefined') return;
+    if (!info) {
+        ms.metadata = null;
+        return;
+    }
+    ms.metadata = new MediaMetadata({});
+    ms.metadata = new MediaMetadata({
+        title: info.title,
+        artist: info.artist,
+        album: info.album,
+        artwork: info.artwork ? [{ src: info.artwork, sizes: '1280x1280', type: 'image/jpeg' }] : [],
     });
 };
 
 export const setMediaPlaybackState = (playing: boolean): void => {
+    nativeOutput.setMediaPlaying(playing);
     const ms = session();
     if (ms) ms.playbackState = playing ? 'playing' : 'paused';
 };
@@ -64,7 +74,9 @@ export const setMediaPlaybackState = (playing: boolean): void => {
 export const setMediaPosition = (element: HTMLMediaElement): void => {
     const ms = session();
     const duration = element.duration;
-    if (!ms || !Number.isFinite(duration) || duration <= 0) return;
+    if (!Number.isFinite(duration) || duration <= 0) return;
+    nativeOutput.setMediaPosition(duration, Math.min(element.currentTime, duration), element.playbackRate || 1);
+    if (!ms) return;
     try {
         ms.setPositionState({
             duration,

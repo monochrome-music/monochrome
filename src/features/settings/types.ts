@@ -34,6 +34,7 @@ interface ItemBase {
     keywords?: MessageKey;
     showWhen?: Condition[];
     disableWhen?: Condition[];
+    exclusiveLock?: boolean;
 }
 
 export type SettingItem =

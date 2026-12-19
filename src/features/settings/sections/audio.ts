@@ -1,17 +1,32 @@
 import { getAutomixSupport } from '@/engine/automix/core';
+import { nativeOutput } from '@/engine/playback/native';
 import { BinauralPanel } from '../panels/BinauralPanel';
 import { CrossfadeDurationRow } from '../panels/CrossfadeDurationRow';
 import { DeviceNameRow, DeviceSyncRow } from '../panels/DeviceSyncRows';
+import { ExclusiveModeRow } from '../panels/ExclusiveModeRow';
 import { PlaybackSpeedRow } from '../panels/PlaybackSpeedRow';
 import { StreamingQualityRow } from '../panels/StreamingQualityRow';
 import { EqStudio } from '../eq/EqStudio';
 import type { SettingItem, SettingsTab } from '../types';
+
+const exclusiveItems: readonly SettingItem[] = nativeOutput.supported
+    ? [
+          {
+              kind: 'custom',
+              label: 'settings.audio.exclusiveMode.label',
+              description: 'settings.audio.exclusiveMode.description',
+              keywords: 'settings.audio.exclusiveMode.keywords',
+              Component: ExclusiveModeRow,
+          },
+      ]
+    : [];
 
 const automixItems: readonly SettingItem[] = getAutomixSupport().supported
     ? [
           {
               kind: 'toggle',
               setting: 'automix',
+              exclusiveLock: true,
               label: 'settings.audio.automix.label',
               description: 'settings.audio.automix.description',
               keywords: 'settings.audio.automix.keywords',
@@ -19,6 +34,7 @@ const automixItems: readonly SettingItem[] = getAutomixSupport().supported
           {
               kind: 'select',
               setting: 'automixStyle',
+              exclusiveLock: true,
               label: 'settings.audio.automixStyle.label',
               description: 'settings.audio.automixStyle.description',
               showWhen: [{ setting: 'automix', equals: true }],
@@ -31,6 +47,7 @@ const automixItems: readonly SettingItem[] = getAutomixSupport().supported
           {
               kind: 'toggle',
               setting: 'automixTempoMatch',
+              exclusiveLock: true,
               label: 'settings.audio.automixTempoMatch.label',
               description: 'settings.audio.automixTempoMatch.description',
               showWhen: [{ setting: 'automix', equals: true }],
@@ -66,6 +83,7 @@ export const audioTab: SettingsTab = {
                     keywords: 'settings.audio.streamingQuality.keywords',
                     Component: StreamingQualityRow,
                 },
+                ...exclusiveItems,
                 {
                     kind: 'toggle',
                     setting: 'continuePlayback',
@@ -76,6 +94,7 @@ export const audioTab: SettingsTab = {
                 {
                     kind: 'toggle',
                     setting: 'crossfade',
+                    exclusiveLock: true,
                     label: 'settings.audio.crossfade.label',
                     description: 'settings.audio.crossfade.description',
                 },
@@ -84,11 +103,13 @@ export const audioTab: SettingsTab = {
                     label: 'settings.audio.crossfadeDuration.label',
                     description: 'settings.audio.crossfadeDuration.description',
                     Component: CrossfadeDurationRow,
+                    exclusiveLock: true,
                 },
                 ...automixItems,
                 {
                     kind: 'toggle',
                     setting: 'silenceRemoval',
+                    exclusiveLock: true,
                     label: 'settings.audio.silenceRemoval.label',
                     description: 'settings.audio.silenceRemoval.description',
                 },
@@ -97,10 +118,12 @@ export const audioTab: SettingsTab = {
                     label: 'settings.audio.playbackSpeed.label',
                     description: 'settings.audio.playbackSpeed.description',
                     Component: PlaybackSpeedRow,
+                    exclusiveLock: true,
                 },
                 {
                     kind: 'toggle',
                     setting: 'preservePitch',
+                    exclusiveLock: true,
                     label: 'settings.audio.preservePitch.label',
                     description: 'settings.audio.preservePitch.description',
                 },
@@ -112,6 +135,7 @@ export const audioTab: SettingsTab = {
                 {
                     kind: 'select',
                     setting: 'replayGainMode',
+                    exclusiveLock: true,
                     label: 'settings.audio.replayGainMode.label',
                     description: 'settings.audio.replayGainMode.description',
                     options: [
@@ -123,6 +147,7 @@ export const audioTab: SettingsTab = {
                 {
                     kind: 'number',
                     setting: 'replayGainPreamp',
+                    exclusiveLock: true,
                     label: 'settings.audio.replayGainPreamp.label',
                     description: 'settings.audio.replayGainPreamp.description',
                     step: 0.5,
@@ -137,6 +162,7 @@ export const audioTab: SettingsTab = {
                 {
                     kind: 'toggle',
                     setting: 'monoAudio',
+                    exclusiveLock: true,
                     label: 'settings.audio.monoAudio.label',
                     description: 'settings.audio.monoAudio.description',
                 },
@@ -151,6 +177,7 @@ export const audioTab: SettingsTab = {
                     description: 'settings.audio.binaural.description',
                     keywords: 'settings.audio.binaural.keywords',
                     Component: BinauralPanel,
+                    exclusiveLock: true,
                 },
             ],
         },
@@ -163,6 +190,7 @@ export const audioTab: SettingsTab = {
                     description: 'settings.audio.eqStudio.description',
                     keywords: 'settings.audio.eqStudio.keywords',
                     Component: EqStudio,
+                    exclusiveLock: true,
                 },
             ],
         },

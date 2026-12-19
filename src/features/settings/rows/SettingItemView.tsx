@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+import { useExclusiveLock } from '@/stores/output';
 import { useConditions } from '../conditions';
 import { useLabel } from '../label';
 import type { SettingItem } from '../types';
@@ -6,6 +8,7 @@ import { SelectSetting } from './SelectSetting';
 import { SliderSetting } from './SliderSetting';
 import { TextSetting } from './TextSetting';
 import { ToggleSetting } from './ToggleSetting';
+import styles from './Rows.module.css';
 
 function ItemControl({ item, disabled }: { item: SettingItem; disabled: boolean }) {
     const translate = useLabel();
@@ -65,6 +68,16 @@ function ItemControl({ item, disabled }: { item: SettingItem; disabled: boolean 
 export function SettingItemView({ item }: { item: SettingItem }) {
     const visible = useConditions(item.showWhen, true);
     const disabled = useConditions(item.disableWhen, false);
+    const exclusive = useExclusiveLock();
+    const { t } = useTranslation();
     if (!visible) return null;
-    return <ItemControl item={item} disabled={disabled} />;
+    if (!item.exclusiveLock || !exclusive) return <ItemControl item={item} disabled={disabled} />;
+    return (
+        <div className={styles.locked}>
+            <div className={styles.lockedControl} inert>
+                <ItemControl item={item} disabled />
+            </div>
+            <span className={styles.lockNote}>{t('settings.audio.exclusiveMode.locked')}</span>
+        </div>
+    );
 }

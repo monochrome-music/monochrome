@@ -9,6 +9,7 @@ import { createCrossfader } from './crossfade-runner';
 import { QueueExtension } from './extension';
 import { attachListeners } from './listeners';
 import { registerMediaSessionHandlers } from './media-session';
+import { nativeOutput } from './native';
 import { playNext, playPrevious, type Navigation } from './navigation';
 import { loadQueue } from './persistence';
 import * as edits from './queue-actions';
@@ -62,6 +63,40 @@ export class Player {
         core.applyVolume();
         subscribeSetting(SETTINGS.playbackSpeed, () => core.applyEffects());
         subscribeSetting(SETTINGS.preservePitch, () => core.applyEffects());
+        if (nativeOutput.supported) {
+            nativeOutput.attach(core.elements, () => core.active);
+            nativeOutput.subscribe(() => {
+                core.applyVolume();
+                core.applyEffects();
+                core.notify();
+            });
+            subscribeSetting(SETTINGS.exclusiveMode, () => this.syncNativeOutput());
+            this.syncNativeOutput();
+        }
+    }
+
+    private nativeSync: Promise<void> = Promise.resolve();
+
+    private syncNativeOutput(): void {
+        this.nativeSync = this.nativeSync.then(() => this.switchNativeOutput()).catch(() => undefined);
+    }
+
+    private async switchNativeOutput(): Promise<void> {
+        const wanted = () => getSetting(SETTINGS.exclusiveMode);
+        if (wanted() === nativeOutput.isEnabled) return;
+        if (wanted() && !(await nativeOutput.ready())) return;
+        if (wanted() === nativeOutput.isEnabled) return;
+        const core = this.core;
+        const element = core.active;
+        const loaded = !!core.track && !!(element.src || element.currentSrc) && !element.error;
+        const position = loaded ? element.currentTime || 0 : core.resumePosition;
+        const playing = loaded && !element.paused;
+        if (wanted()) nativeOutput.enable();
+        else nativeOutput.disable();
+        core.applyVolume();
+        if (playing) return core.playFromQueue(position);
+        core.resumePosition = position;
+        core.notify();
     }
 
     setPlayGate(gate: () => boolean): void {
