@@ -27,7 +27,7 @@ export const clampLyricsScale = (value: number): number =>
 export const adjustLyricsScale = (delta: number | null): void =>
     setSetting(LYRICS_SETTINGS.scale, delta === null ? 1 : clampLyricsScale(getSetting(LYRICS_SETTINGS.scale) + delta));
 
-export const OFFSET_STEP_MS = 500;
+export const OFFSET_STEP_MS = 100;
 
 const offsetSetting = (trackId: string) =>
     defineSetting({ key: `lyrics-offset-${trackId}`, codec: num, fallback: 0, normalize: Math.trunc });
