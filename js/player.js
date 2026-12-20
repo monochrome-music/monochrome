@@ -798,14 +798,16 @@ export class Player {
         return true;
     }
 
-    reportUnavailable(track, error) {
+    reportUnavailable(track, error, { duringPlayback = false } = {}) {
         if (!track || track.isLocal) return;
         if (this.midPlayRecovery?.id === track.id && this.recoverMidPlay(this.activeElement, 'Retry failed')) return;
         const now = Date.now();
         if (this.lastUnavailable?.id === track.id && now - this.lastUnavailable.at < 30000) return;
         this.lastUnavailable = { id: track.id, at: now };
         const title = track.title ? `“${track.title}”` : 'This Track';
-        const message = `${title} Is Not Available From Any Source Right Now`;
+        const message = duringPlayback
+            ? `Could Not Play ${title} on This Device. Try Playing It Again.`
+            : `${title} Is Not Available From Any Source Right Now`;
         showNotification(message, { type: 'error', reportIssue: true, error });
     }
 

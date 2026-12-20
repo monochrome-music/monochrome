@@ -12,10 +12,13 @@ Last verified: 2026-12-14.
 
 ### Fixed
 
+- ZIP and Folder Downloads Preserve Word-Level Timing in TTML Sidecars When the Lyrics Panel Has Loaded Word-Synced Lyrics.
+- Playback Errors Distinguish Device Playback Failures From Unavailable Tracks.
 - Skip to Main Content Stays on the Current Page. In-App Navigation Moves Focus to the Destination.
 - Tabs, Media Menus, Dialogs, and Player Panels Manage Keyboard Focus More Consistently.
 - Tooltips Appear on Keyboard Focus and Remain Visible When Hovered. Mute Controls Announce the Current Action.
 
 ### Security
 
+- Require Vite 7.3.8 or Later in the 7.x Series to Fix a Development Server Vulnerability.
 - Update Locked Dependencies and Run the Production Audit Against the Committed Bun Lockfile.

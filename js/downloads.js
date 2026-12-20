@@ -1240,31 +1240,10 @@ export async function downloadTrackWithMetadata(
         // Write to folder using IBulkDownloadWriter.write() via singleWriterEntry().
         await folderWriter.write(singleWriterEntry({ name: entryName, lastModified: new Date(), input: blob }));
 
-        if (lyricsManager && lyricsSettings.shouldDownloadLyrics()) {
-            try {
-                const lyricsData = await lyricsManager.fetchLyrics(track.id, track);
-                if (lyricsData) {
-                    await folderWriter.write(
-                        singleWriterEntry({
-                            name: [...entryName.split('.').slice(0, -1), 'lrc'].join('.'),
-                            lastModified: new Date(),
-                            input: lyricsManager.getLRC(lyricsData, track),
-                        })
-                    );
-                    const ttmlFile = lyricsManager.getTTML(lyricsData, track);
-                    if (ttmlFile) {
-                        await folderWriter.write(
-                            singleWriterEntry({
-                                name: [...entryName.split('.').slice(0, -1), 'ttml'].join('.'),
-                                lastModified: new Date(),
-                                input: ttmlFile,
-                            })
-                        );
-                    }
-                }
-            } catch {
-                console.log('Could not download lyrics for track');
-            }
+        try {
+            await folderWriter.write(lyricsEntries(track, entryName, lyricsManager, (name) => name));
+        } catch {
+            console.log('Could not download lyrics for track');
         }
 
         // If the target is the local media folder, do a cheap partial update:

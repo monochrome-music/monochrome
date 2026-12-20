@@ -65,7 +65,7 @@ npm run dev
 
 | Tool / Library              | Version                          | Purpose                                                   | Where Used                                                                |
 | --------------------------- | -------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Vite                        | `^7.3.1`                         | Dev server, bundler, middleware plugins                   | `vite.config.ts`, `vite-plugin-*.js`                                      |
+| Vite                        | `^7.3.8`                         | Dev server, bundler, middleware plugins                   | `vite.config.ts`, `vite-plugin-*.js`                                      |
 | TypeScript / ES Modules     | `^5.9.3`                         | Browser UI modules and custom accessible components       | `js/`, `js/ui/components/`                                                |
 | PocketBase SDK              | `^0.26.8`                        | Account data, profiles, playlists, community themes       | `js/accounts/pocketbase.js`                                               |
 | Better Auth                 | `^1.6.26`                        | OAuth and email session client                            | `js/accounts/`                                                            |

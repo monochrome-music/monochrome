@@ -16,6 +16,24 @@ function applyBlurEffectsPreferenceToLyrics() {
 
 window.addEventListener('disable-blur-effects-changed', applyBlurEffectsPreferenceToLyrics);
 
+function getDisplayedWordSyncedLyrics(trackId) {
+    for (const element of document.querySelectorAll('am-lyrics[data-track-id]')) {
+        if (element.dataset.trackId !== String(trackId) || !element.lyrics?.length) continue;
+        if (!element.constructor.hasWordSyncedLyrics?.(element.lyrics)) continue;
+
+        const source = element.availableSources?.[element.currentSourceIndex];
+        const ttml = (source?.source === element.lyricsSource && source?.originalTTML) || element.generateTTML?.();
+        if (!ttml) continue;
+
+        const subtitles = (element.generateLRC?.() || '')
+            .split('\n')
+            .filter((line) => /^\[\d+:\d+\.\d+\]/.test(line))
+            .join('\n');
+        return { ttml, subtitles, lyricsProvider: element.lyricsSource };
+    }
+    return null;
+}
+
 let amLyricsRequested = false;
 const loadAmLyrics = () => {
     if (amLyricsRequested) return;
@@ -344,6 +362,9 @@ export class LyricsManager {
 
     async fetchLyrics(trackId, track = null) {
         if (track) {
+            const displayed = getDisplayedWordSyncedLyrics(trackId);
+            if (displayed) return displayed;
+
             if (this.lyricsCache.has(trackId)) {
                 return this.lyricsCache.get(trackId);
             }
@@ -461,6 +482,7 @@ export class LyricsManager {
     }
 
     generateTTMLContent(lyricsData, track) {
+        if (lyricsData?.ttml) return lyricsData.ttml;
         if (!lyricsData || !lyricsData.subtitles) return null;
         const lines = this.parseSyncedLyrics(lyricsData.subtitles);
         if (!lines.length) return null;
@@ -1014,6 +1036,7 @@ async function renderLyricsComponent(container, track, audioPlayer, lyricsManage
 
         container.innerHTML = '';
         const amLyrics = document.createElement('am-lyrics');
+        amLyrics.dataset.trackId = String(track.id);
         amLyrics.setAttribute('song-title', queryTitle);
         amLyrics.setAttribute('song-artist', queryArtist);
         if (album) amLyrics.setAttribute('song-album', album);
