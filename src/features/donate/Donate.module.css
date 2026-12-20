@@ -58,6 +58,7 @@
 }
 
 .bar {
+    position: relative;
     height: 6px;
     overflow: hidden;
     border-radius: var(--radius-full);
@@ -65,11 +66,18 @@
 }
 
 .fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
     display: block;
     width: var(--fill);
     height: 100%;
     border-radius: inherit;
     background: var(--color-fg);
+}
+
+.oneTime {
+    opacity: 0.45;
 }
 
 .supporters {

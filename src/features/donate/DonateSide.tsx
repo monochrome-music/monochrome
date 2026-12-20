@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
+import clsx from 'clsx';
 import { Trans, useTranslation } from 'react-i18next';
-import { goalPercent, uniqueSupporters } from '@/engine/donations/format';
+import { goalPercent, recurringPercent, uniqueSupporters } from '@/engine/donations/format';
 import { formatList, formatNumber } from '@/i18n/format';
 import { useDonations } from '@/stores/donations';
 import { Avatar } from '@/ui';
@@ -47,6 +48,7 @@ function Goal() {
     const { t } = useTranslation();
     const goal = useDonations((state) => state.goal);
     const percent = goal ? goalPercent(goal) : 0;
+    const recurring = goal ? recurringPercent(goal) : 0;
     const count = goal ? Number(goal.count) || 0 : 0;
     return (
         <section className={styles.goal} aria-label={t('account.donate.goal')}>
@@ -67,9 +69,18 @@ function Goal() {
                 aria-valuemax={100}
                 aria-valuenow={Math.round(percent)}
             >
-                <span className={styles.fill} style={{ '--fill': `${Math.max(percent, 1)}%` } as CSSProperties} />
+                <span
+                    className={clsx(styles.fill, styles.oneTime)}
+                    style={{ '--fill': `${Math.max(percent, 1)}%` } as CSSProperties}
+                />
+                {recurring > 0 && (
+                    <span className={styles.fill} style={{ '--fill': `${recurring}%` } as CSSProperties} />
+                )}
             </div>
-            <p className={styles.goalMeta}>{count ? t('account.donate.count', { count }) : t('account.donate.none')}</p>
+            <p className={styles.goalMeta}>
+                {count ? t('account.donate.count', { count }) : t('account.donate.none')}
+                {goal?.recurring ? ` · ${t('account.donate.recurring', { amount: formatUsd(goal.recurring) })}` : null}
+            </p>
             <SupporterStack />
         </section>
     );

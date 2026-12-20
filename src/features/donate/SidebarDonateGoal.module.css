@@ -12,11 +12,30 @@
 }
 
 .track {
+    position: relative;
     flex: 1;
     max-width: var(--size-xl);
+    height: var(--space-1);
+    overflow: hidden;
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, currentcolor 25%, transparent);
 }
 
-.track > div {
+.oneTime,
+.recurring {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-radius: inherit;
     background: currentcolor;
+    transition: width var(--duration-normal) var(--ease-out);
+}
+
+.oneTime {
+    width: var(--total);
+    opacity: 0.45;
+}
+
+.recurring {
+    width: var(--recurring);
 }

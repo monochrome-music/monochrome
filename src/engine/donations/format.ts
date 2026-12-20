@@ -38,6 +38,9 @@ export const formatUsd = (value: number): string => formatNumber(Number(value), 
 
 export const goalPercent = (goal: DonationGoal): number => Math.max(0, Math.min(100, Number(goal.percent) || 0));
 
+export const recurringPercent = (goal: DonationGoal): number =>
+    Math.max(0, Math.min(goalPercent(goal), Number(goal.recurringPercent) || 0));
+
 export const goalTarget = (goal: DonationGoal): string => {
     const count = Number(goal.count) || 0;
     const target = formatUsd(goal.goal);

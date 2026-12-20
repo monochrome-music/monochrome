@@ -154,6 +154,7 @@
         "count_one": "{{count}} donation",
         "count_other": "{{count}} donations",
         "none": "No donations yet",
+        "recurring": "{{amount}} of this is monthly",
         "thanks": "Thanks to <b>{{names}}</b>",
         "thanksMore_one": "Thanks to <b>{{names}}</b> and {{count}} more",
         "thanksMore_other": "Thanks to <b>{{names}}</b> and {{count}} more",

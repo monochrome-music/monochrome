@@ -16,6 +16,8 @@ export interface DonationGoal {
     raised: number;
     goal: number;
     count: number;
+    recurring?: number;
+    recurringPercent?: number;
     supporters: Supporter[];
 }
 
