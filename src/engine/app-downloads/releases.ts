@@ -111,9 +111,13 @@ export const formatSize = (bytes: number): string => {
     return mb >= 10 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
 };
 
-export const sideloadLinks = (sourceUrl: string): { altstore: string; sidestore: string } => {
+export const sideloadLinks = (sourceUrl: string): { altstore: string; sidestore: string; flarestore: string } => {
     const enc = encodeURIComponent(sourceUrl);
-    return { altstore: `altstore://source?url=${enc}`, sidestore: `sidestore://source?url=${enc}` };
+    return {
+        altstore: `altstore://source?url=${enc}`,
+        sidestore: `sidestore://source?url=${enc}`,
+        flarestore: `flarestore://addRepo=${sourceUrl}`,
+    };
 };
 
 export const detectPlatform = (

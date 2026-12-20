@@ -29,7 +29,7 @@ export default tseslint.config(
                 {
                     mode: 'jsx-only',
                     'jsx-attributes': { include: ['^(label|title|placeholder|alt|aria-label|aria-description|description|tooltip|heading|subtitle|emptyText|confirmLabel|cancelLabel)$'] },
-                    words: { exclude: ['^[\\s\\d\\p{P}\\p{S}]*$', '^(Monochrome|Last\\.fm|ListenBrainz|Libre\\.fm|Maloja|Discord|GitHub|AutoEQ|FLAC|AAC|MP3|EQ|Hz|kHz|dB|kbps|ALAC|Opus|Ogg|ID3|URL|API|ms|x)$'] },
+                    words: { exclude: ['^[\\s\\d\\p{P}\\p{S}]*$', '^(Monochrome|Last\\.fm|ListenBrainz|Libre\\.fm|Sonosphere|Maloja|Discord|GitHub|AutoEQ|FLAC|AAC|MP3|EQ|Hz|kHz|dB|kbps|ALAC|Opus|Ogg|ID3|URL|API|ms|x)$'] },
                 },
             ],
         },

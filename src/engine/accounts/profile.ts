@@ -37,6 +37,7 @@ const toProfile = (raw: RawProfile): Profile => {
         },
         lastfmUsername: raw.lastfm_username ?? null,
         librefmUsername: raw.librefm_username ?? null,
+        sonosphereUsername: raw.sonosphere_username || null,
         favoriteAlbums: Array.isArray(albums)
             ? albums
                   .filter((a) => a?.id)
@@ -56,6 +57,7 @@ const toWire = (patch: Partial<Profile>): RawProfile => {
     if (patch.website !== undefined) wire.website = patch.website;
     if (patch.lastfmUsername !== undefined) wire.lastfm_username = patch.lastfmUsername;
     if (patch.librefmUsername !== undefined) wire.librefm_username = patch.librefmUsername;
+    if (patch.sonosphereUsername !== undefined) wire.sonosphere_username = patch.sonosphereUsername;
     if (patch.privacy) {
         wire.privacy_playlists = patch.privacy.playlists;
         wire.privacy_lastfm = patch.privacy.lastfm;

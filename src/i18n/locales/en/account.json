@@ -99,8 +99,9 @@
             "bannerUrl": "Banner URL",
             "website": "Website",
             "lastfmUsername": "Last.fm username",
+            "sonosphereUsername": "Sonosphere username",
             "showPlaylists": "Show my playlists on my profile",
-            "showLastfm": "Show my Last.fm link on my profile"
+            "showLastfm": "Show my Last.fm and Sonosphere links on my profile"
         },
         "username": {
             "label": "Username",

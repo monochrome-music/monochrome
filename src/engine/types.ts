@@ -228,6 +228,7 @@ export interface Profile {
     privacy: { playlists: ProfilePrivacy; lastfm: ProfilePrivacy };
     lastfmUsername: string | null;
     librefmUsername: string | null;
+    sonosphereUsername: string | null;
     favoriteAlbums: Album[];
 }
 

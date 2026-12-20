@@ -257,12 +257,13 @@
         "viewOnGithub": "View on GitHub",
         "addToAltStore": "Add to AltStore",
         "addToSideStore": "Add to SideStore",
+        "addToFlareStore": "Add to FlareStore",
         "addToObtainium": "Add to Obtainium",
         "yourDevice": "Your device",
         "version": "v{{version}}",
         "notes": {
             "android": "Install the APK. You may need to allow installs from your browser.",
-            "ios": "Unsigned IPA. Sideload it with AltStore, SideStore or a similar tool.",
+            "ios": "Unsigned IPA. Sideload it with AltStore, SideStore, FlareStore or a similar tool.",
             "windows": "Windows 10 and 11, 64-bit.",
             "macos": "Macs with Apple Silicon.",
             "linux": "64-bit. AppImage runs on most distributions."

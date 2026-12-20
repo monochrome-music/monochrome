@@ -64,6 +64,7 @@ describe('app downloads', () => {
         expect(sideloadLinks('https://dl/source.json')).toEqual({
             altstore: 'altstore://source?url=https%3A%2F%2Fdl%2Fsource.json',
             sidestore: 'sidestore://source?url=https%3A%2F%2Fdl%2Fsource.json',
+            flarestore: 'flarestore://addRepo=https://dl/source.json',
         });
     });
 

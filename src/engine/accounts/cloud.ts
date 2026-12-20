@@ -25,6 +25,7 @@ export interface RawProfile {
     privacy_lastfm?: string | null;
     lastfm_username?: string | null;
     librefm_username?: string | null;
+    sonosphere_username?: string | null;
     favorite_albums?: unknown;
     user_playlists?: unknown;
 }

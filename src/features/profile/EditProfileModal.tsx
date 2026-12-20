@@ -115,6 +115,14 @@ function ProfileFields({ draft, check, set }: { draft: Profile; check: UsernameC
                     onChange={(value) => set('lastfmUsername', value)}
                 />
             </div>
+            <div className={styles.row}>
+                <TextField
+                    label={t('account.profile.fields.sonosphereUsername')}
+                    value={draft.sonosphereUsername ?? ''}
+                    onChange={(value) => set('sonosphereUsername', value)}
+                />
+                <div />
+            </div>
             <PrivacyToggle
                 label={t('account.profile.fields.showPlaylists')}
                 shown={draft.privacy.playlists === 'public'}
@@ -137,6 +145,7 @@ const normalizeDraft = (draft: Profile): Profile => ({
     banner: draft.banner?.trim() || null,
     website: draft.website.trim(),
     lastfmUsername: draft.lastfmUsername?.trim() || null,
+    sonosphereUsername: draft.sonosphereUsername?.trim() || null,
 });
 
 function EditProfileForm({ initial, onSaved }: { initial: Profile; onSaved: ((profile: Profile) => void) | null }) {

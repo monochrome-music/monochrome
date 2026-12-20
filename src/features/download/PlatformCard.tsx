@@ -64,6 +64,9 @@ function Actions({ platform, release }: { platform: Platform; release: Release |
                     <a href={sources.sidestore} className={styles.source}>
                         {t('shared.appDownload.addToSideStore')}
                     </a>
+                    <a href={sources.flarestore} className={styles.source}>
+                        {t('shared.appDownload.addToFlareStore')}
+                    </a>
                 </div>
             )}
             {platform.id === 'android' && (

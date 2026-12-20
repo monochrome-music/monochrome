@@ -18,7 +18,9 @@ const webLink = (raw: string) => {
 export function ProfileHeader({ profile, onEdit }: { profile: Profile; onEdit?: () => void }) {
     const { t } = useTranslation();
     const name = profile.displayName || profile.username;
-    const lastfm = profile.lastfmUsername && profile.privacy.lastfm !== 'private' ? profile.lastfmUsername : null;
+    const showScrobbles = profile.privacy.lastfm !== 'private';
+    const lastfm = showScrobbles ? profile.lastfmUsername : null;
+    const sonosphere = showScrobbles ? profile.sonosphereUsername : null;
     const banner = profile.banner
         ? ({ '--banner': `url(${JSON.stringify(profile.banner)})` } as CSSProperties)
         : undefined;
@@ -33,7 +35,7 @@ export function ProfileHeader({ profile, onEdit }: { profile: Profile; onEdit?: 
                 <span className={styles.username}>{`@${profile.username}`}</span>
                 <ProfileStatus status={profile.status} />
                 {profile.about && <p className={styles.about}>{profile.about}</p>}
-                {(website || lastfm) && (
+                {(website || lastfm || sonosphere) && (
                     <div className={styles.links}>
                         {website && (
                             <TextLink href={website.href} external>
@@ -43,6 +45,11 @@ export function ProfileHeader({ profile, onEdit }: { profile: Profile; onEdit?: 
                         {lastfm && (
                             <TextLink href={`https://www.last.fm/user/${encodeURIComponent(lastfm)}`} external>
                                 Last.fm
+                            </TextLink>
+                        )}
+                        {sonosphere && (
+                            <TextLink href={`https://sonosphere.fm/user/${encodeURIComponent(sonosphere)}`} external>
+                                Sonosphere
                             </TextLink>
                         )}
                     </div>
