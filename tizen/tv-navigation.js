@@ -42,8 +42,11 @@
     ].join(',');
 
     const candidates = [];
+    // Arrow keys replayed for the website's own shortcuts must not be captured
+    // (and replayed again) by this layer.
+    const replayedEvents = new WeakSet();
     let dirty = true;
-    let lastMutation = 0;
+    let _lastMutation = 0;
 
     function log(...args) {
         console.log('[tizen-tv-nav]', ...args);
@@ -346,6 +349,7 @@
     }
 
     function onKeyDown(event) {
+        if (replayedEvents.has(event)) return;
         if (event.defaultPrevented) return;
         if (event.ctrlKey || event.altKey || event.metaKey) return;
 
@@ -403,6 +407,7 @@
                 // The website's shortcut handler assumes an Element target
                 // (e.target.matches); document is not one.
                 const replayTarget = event.target instanceof Element ? event.target : document.body;
+                replayedEvents.add(replay);
                 replayTarget.dispatchEvent(replay);
             }
             return;
@@ -438,7 +443,7 @@
         };
         const observer = new MutationObserver(() => {
             dirty = true;
-            lastMutation = performance.now();
+            _lastMutation = performance.now();
             scheduleRebuild();
         });
         observer.observe(document.body, { childList: true, subtree: true });

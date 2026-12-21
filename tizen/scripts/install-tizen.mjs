@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Installs the signed WGT on the first connected Tizen device (TV emulator or TV).
-import fs from 'node:fs';
-import { wgtPath, findSdb, capture, runTizen, isFile, fail } from './tizen-env.mjs';
+import { wgtPath, findSdb, capture, runTizen, isFile, fail, parseSerialArg } from './tizen-env.mjs';
 
 const args = process.argv.slice(2);
-const argSerial = (() => {
-    const i = args.indexOf('--serial');
-    return i >= 0 ? args[i + 1] : null;
-})();
+const serialArg = parseSerialArg(args);
+if (serialArg.present && !serialArg.serial) {
+    fail('--serial requires a device serial. Run "sdb devices" to list connected devices.');
+}
+const argSerial = serialArg.serial;
 
 if (!isFile(wgtPath)) fail('release/MonochromeMusic.wgt not found. Run "bun run package:tizen" first.');
 const sdb = findSdb();

@@ -63,6 +63,17 @@ Pass `--profile <name>` to `package:tizen` to use a profile other than the
 active one. The script never creates a fake certificate and never reports an
 unsigned package as signed.
 
+## Debug bridge
+
+`build:tizen:debug` injects the debug bridge and marks the staged `index.html`.
+`package:tizen` refuses to sign such a build unless `--allow-debug` is passed,
+so a diagnostic WGT cannot be released by accident.
+
+The bridge authenticates every request with a shared token, read from
+`TIZEN_DEBUG_TOKEN` or `dist/tizen-debug.token` (`debug:serve` creates the file
+when needed). Browser origins are restricted to `TIZEN_DEBUG_ORIGINS`
+(default `null`, the `file://` app origin); CORS is not used as access control.
+
 ## Installing on a Samsung TV
 
 1. On the TV: Apps → type `12345` → Developer mode On → set Host PC IP →

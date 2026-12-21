@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Launches Monochrome Music on the first connected Tizen device.
-import { findSdb, capture, runTizen, APP_ID, PACKAGE_ID, fail } from './tizen-env.mjs';
+import { findSdb, capture, runTizen, APP_ID, fail, parseSerialArg } from './tizen-env.mjs';
 
 const args = process.argv.slice(2);
-const argSerial = (() => {
-    const i = args.indexOf('--serial');
-    return i >= 0 ? args[i + 1] : null;
-})();
+const serialArg = parseSerialArg(args);
+if (serialArg.present && !serialArg.serial) {
+    fail('--serial requires a device serial. Run "sdb devices" to list connected devices.');
+}
+const argSerial = serialArg.serial;
 
 const sdb = findSdb();
 if (!sdb) fail('sdb not found. Install Tizen Studio or set SDB.');

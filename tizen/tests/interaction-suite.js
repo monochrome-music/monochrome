@@ -1,6 +1,7 @@
 // Interaction suite executed inside the running Monochrome app through the
 // Tizen debug bridge. Read-only with respect to user data: it never deletes
 // playlists, logs out, downloads, donates or starts a stream.
+// eslint-disable-next-line @typescript-eslint/no-floating-promises -- evaluated/awaited by the debug bridge
 (async () => {
     const results = [];
     const errors = [];
@@ -178,16 +179,22 @@
 
     // -------------------------------------------------------- player toggles
     await nav('/');
-    await test('P-mute', 'player', 'mute and restore', (r) => r.before === r.afterRestore, async () => {
-        const audio = document.getElementById('audio-player');
-        const before = audio?.muted;
-        document.getElementById('volume-btn')?.click();
-        await wait(400);
-        const muted = audio?.muted;
-        document.getElementById('volume-btn')?.click();
-        await wait(400);
-        return { before, muted, afterRestore: audio?.muted };
-    });
+    await test(
+        'P-mute',
+        'player',
+        'mute toggles and restores',
+        (r) => typeof r.before === 'boolean' && r.muted !== r.before && r.afterRestore === r.before,
+        async () => {
+            const audio = document.getElementById('audio-player');
+            const before = audio?.muted;
+            document.getElementById('volume-btn')?.click();
+            await wait(400);
+            const muted = audio?.muted;
+            document.getElementById('volume-btn')?.click();
+            await wait(400);
+            return { before, muted, afterRestore: audio?.muted };
+        }
+    );
     await test('P-shuffle', 'player', 'shuffle toggles active', (r) => r.after !== r.before, async () => {
         // Re-query after each click: the player bar may re-render the button.
         const read = () => document.getElementById('shuffle-btn')?.className;
@@ -211,8 +218,18 @@
     await test('P-queue', 'player', 'queue panel opens', 'opened', async () => {
         document.getElementById('queue-btn')?.click();
         await settle();
-        const opened = [...document.querySelectorAll('[id*="queue"], .queue-panel, .side-panel')].some(visible);
-        key('Escape', { keyCode: 27, which: 27 });
+        const panel = document.getElementById('side-panel');
+        const content = document.getElementById('side-panel-content');
+        // The queue button is always visible, so only the side panel itself
+        // (queue view with rendered content) proves that the panel opened.
+        const opened =
+            !!panel &&
+            panel.classList.contains('active') &&
+            panel.dataset.view === 'queue' &&
+            visible(panel) &&
+            !!content?.children.length;
+        // Clicking the queue button again closes the same view.
+        if (panel?.classList.contains('active')) document.getElementById('queue-btn')?.click();
         await wait(300);
         return opened ? 'opened' : 'not visible';
     });
@@ -224,11 +241,23 @@
         await wait(300);
         return opened ? 'opened' : 'not visible';
     });
-    await test('P-play-no-track', 'player', 'play/pause is safe', 'ok', async () => {
-        document.getElementById('play-pause-btn')?.click();
-        await wait(300);
-        return 'ok';
-    });
+    // Only exercise play/pause when nothing is loaded: with a current track the
+    // click would start a stream. Production builds do not expose the Player
+    // instance, so fall back to the now-playing bar (its default title stays
+    // until a track is set).
+    const currentTrack = () => {
+        const player = window.monochrome?.Player?.instance;
+        if (player) return player.currentTrack;
+        const title = document.querySelector('.now-playing-bar .title')?.textContent?.trim() || '';
+        return !title || title === 'Select a song' ? null : title;
+    };
+    if (!currentTrack()) {
+        await test('P-play-no-track', 'player', 'play/pause is safe', 'ok', async () => {
+            document.querySelector('.now-playing-bar .play-pause-btn')?.click();
+            await wait(300);
+            return 'ok';
+        });
+    }
 
     // -------------------------------------------------------- menus / modals
     await test('M-account', 'account menu', 'account dropdown opens', (state) => state === 'active', async () => {

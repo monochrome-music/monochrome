@@ -10,6 +10,9 @@ import {
     distDir,
     stagingDir,
     tizenConfigDir,
+    debugMarker,
+    debugTokenFile,
+    resolveDebugToken,
     isFile,
     run,
     fail,
@@ -31,11 +34,13 @@ const debugPort = argValue('--debug-port') || process.env.TIZEN_DEBUG_PORT || '8
 
 // Tizen-only diagnostics: reports console/network/long-task/memory data to the
 // host debug server. Injected into the staged copy only, never into the source.
-function debugClient(host, port) {
+function debugClient(host, port, token) {
     const endpoint = `http://${host}:${port}`;
     return `
 (() => {
   const HOST = ${JSON.stringify(endpoint)};
+  const TOKEN = ${JSON.stringify(token)};
+  const AUTH = { Authorization: 'Bearer ' + TOKEN };
   const pending = [];
   const originalFetch = window.fetch.bind(window);
   const safe = (value) => { try { return typeof value === 'string' ? value : JSON.stringify(value); } catch { return String(value); } };
@@ -68,18 +73,18 @@ function debugClient(host, port) {
   const flush = () => {
     if (!pending.length) return;
     const batch = pending.splice(0, pending.length);
-    originalFetch(HOST + '/log', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(batch) }).catch(() => {});
+    originalFetch(HOST + '/log', { method: 'POST', headers: { 'Content-Type': 'text/plain', ...AUTH }, body: JSON.stringify(batch) }).catch(() => {});
   };
   setInterval(flush, 1000);
   setInterval(async () => {
     try {
-      const response = await originalFetch(HOST + '/cmd', { cache: 'no-store' });
+      const response = await originalFetch(HOST + '/cmd', { cache: 'no-store', headers: AUTH });
       if (!response.ok) return;
-      const cmd = await response.text();
-      if (!cmd) return;
+      const job = await response.json();
+      if (!job || !job.js) return;
       let value;
-      try { value = await (0, eval)(cmd); } catch (error) { value = 'EVAL ERROR: ' + ((error && error.stack) || error); }
-      originalFetch(HOST + '/result', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ cmd, value: safe(value) }) }).catch(() => {});
+      try { value = await (0, eval)(job.js); } catch (error) { value = 'EVAL ERROR: ' + ((error && error.stack) || error); }
+      originalFetch(HOST + '/result', { method: 'POST', headers: { 'Content-Type': 'text/plain', ...AUTH }, body: JSON.stringify({ id: job.id, cmd: job.js, value: safe(value) }) }).catch(() => {});
     } catch {}
   }, 1500);
   const snapshot = (kind) => {
@@ -171,6 +176,8 @@ function copyTree(src, dest) {
     const rel = path.relative(distDir, src);
     // Never copy the staging directory into itself.
     if (rel === 'tizen-wgt' || rel.startsWith(`tizen-wgt${path.sep}`)) return;
+    // Debug-bridge credentials must never end up in a package.
+    if (src === debugTokenFile) return;
     // Build tooling output, not an application resource.
     if (rel === path.join('assets', 'bundle-stats.html')) return;
     if (rel.endsWith('.map')) return;
@@ -223,10 +230,16 @@ fs.copyFileSync(navigationSrc, path.join(stagingDir, 'tizen-tv-navigation.js'));
 }
 
 if (debugBridge) {
-    const tag = `<script>${debugClient(debugHost, debugPort)}</script>`;
+    // The token is shared with debug-server/debug-cmd via TIZEN_DEBUG_TOKEN or
+    // dist/tizen-debug.token; packaging refuses this marker without --allow-debug.
+    const token = resolveDebugToken({ create: true });
+    const tag = `<script>${debugClient(debugHost, debugPort, token)}</script>`;
     const before = indexHtml;
     indexHtml = indexHtml.replace(/(<script\b[^>]*\btype="module")/i, `${tag}\n$1`);
     if (indexHtml === before) indexHtml = indexHtml.replace('</body>', `${tag}\n</body>`);
+    indexHtml = indexHtml.includes('</head>')
+        ? indexHtml.replace('</head>', `    ${debugMarker}\n</head>`)
+        : `${debugMarker}\n${indexHtml}`;
     console.log(`      injected the Tizen debug bridge (host ${debugHost}:${debugPort})`);
     warn('Tizen debug bridge enabled - this staging build is for diagnostics only, not for release');
 }

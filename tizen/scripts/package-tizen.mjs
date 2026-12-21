@@ -9,6 +9,7 @@ import {
     stagingDir,
     releaseDir,
     wgtPath,
+    debugMarker,
     findTizenCli,
     findTizenStudio,
     runTizen,
@@ -23,6 +24,7 @@ const argProfile = (() => {
     const i = args.indexOf('--profile');
     return i >= 0 ? args[i + 1] : null;
 })();
+const allowDebug = args.includes('--allow-debug');
 
 console.log('== Monochrome Music - Tizen WGT packaging ==');
 
@@ -31,6 +33,18 @@ console.log('== Monochrome Music - Tizen WGT packaging ==');
 // ---------------------------------------------------------------------------
 if (!isFile(path.join(stagingDir, 'index.html')) || !isFile(path.join(stagingDir, 'config.xml'))) {
     fail('Tizen staging directory is missing or incomplete. Run "bun run build:tizen" (or "npm run build:tizen") first.');
+}
+
+// Refuse to sign a diagnostic build (build:tizen --debug) by accident.
+const stagedIndex = fs.readFileSync(path.join(stagingDir, 'index.html'), 'utf8');
+if (stagedIndex.includes(debugMarker)) {
+    if (!allowDebug) {
+        fail(
+            'The staged build contains the Tizen debug bridge (build:tizen:debug). ' +
+                'Rebuild with "bun run build:tizen" or pass --allow-debug to package it anyway.'
+        );
+    }
+    console.log('   [WARN] Packaging a debug build (--allow-debug). Do not distribute this WGT.');
 }
 
 const tizenCli = findTizenCli();
@@ -98,8 +112,12 @@ if (list.stdout.trim()) console.log(list.stdout.trim().split('\n').map((l) => ` 
 // ---------------------------------------------------------------------------
 console.log('\nPackaging (tizen package -t wgt)...');
 fs.mkdirSync(releaseDir, { recursive: true });
-// Remove an older package so a failed run can never be mistaken for a fresh one.
-fs.rmSync(wgtPath, { force: true });
+// Remove every older package so a failed run can never be mistaken for a fresh one.
+for (const entry of fs.readdirSync(releaseDir)) {
+    if (entry.toLowerCase().endsWith('.wgt')) {
+        fs.rmSync(path.join(releaseDir, entry), { force: true });
+    }
+}
 
 const status = runTizen([
     'package',
@@ -113,6 +131,13 @@ const status = runTizen([
     stagingDir,
 ]);
 
+if (status !== 0) {
+    fail(
+        `tizen package failed with exit code ${status}. ` +
+            'Check the certificate profile and the output above.'
+    );
+}
+
 // tizen package may name the output after the staging folder; normalise it.
 const produced = fs
     .readdirSync(releaseDir)
@@ -120,12 +145,6 @@ const produced = fs
     .map((f) => path.join(releaseDir, f));
 if (produced.length === 1 && produced[0] !== wgtPath) {
     fs.renameSync(produced[0], wgtPath);
-}
-if (status !== 0 && !isFile(wgtPath)) {
-    fail(
-        `tizen package failed with exit code ${status}. ` +
-            'The WGT was not created. Check the certificate profile and the output above.'
-    );
 }
 if (!isFile(wgtPath)) {
     fail('tizen package reported success but no .wgt file was produced.');

@@ -1,6 +1,7 @@
 // Shared helpers for the Tizen packaging scripts.
 // These scripts only wrap the existing Vite build; they never modify the web app.
 import { spawnSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,12 @@ export const stagingDir = path.join(distDir, 'tizen-wgt');
 export const releaseDir = path.join(projectRoot, 'release', 'tizen');
 export const wgtPath = path.join(releaseDir, 'MonochromeMusic.wgt');
 export const tizenConfigDir = path.join(projectRoot, 'tizen');
+
+// Debug bridge coordination files. The token authenticates every bridge
+// request; the marker is written into the staged index.html so packaging can
+// refuse to sign a diagnostic build by accident.
+export const debugTokenFile = path.join(distDir, 'tizen-debug.token');
+export const debugMarker = '<meta name="tizen-debug-bridge" content="enabled" />';
 
 export const APP_ID = 'MonoMusic1.Monochrome';
 export const PACKAGE_ID = 'MonoMusic1';
@@ -27,6 +34,52 @@ export function isFile(p) {
     } catch {
         return false;
     }
+}
+
+/**
+ * Reads the shared debug-bridge token. The environment wins, then the token
+ * file written next to the debug log.
+ */
+export function readDebugToken() {
+    if (process.env.TIZEN_DEBUG_TOKEN) return process.env.TIZEN_DEBUG_TOKEN;
+    try {
+        return fs.readFileSync(debugTokenFile, 'utf8').trim() || null;
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * Returns the shared token, optionally creating (and persisting) one when no
+ * token exists yet. Everyone talking to the bridge resolves it the same way.
+ */
+export function resolveDebugToken({ create = false } = {}) {
+    const existing = readDebugToken();
+    if (existing) {
+        if (create) writeDebugToken(existing);
+        return existing;
+    }
+    if (!create) return null;
+    const token = crypto.randomBytes(32).toString('hex');
+    writeDebugToken(token);
+    return token;
+}
+
+function writeDebugToken(token) {
+    fs.mkdirSync(distDir, { recursive: true });
+    fs.writeFileSync(debugTokenFile, token, { mode: 0o600 });
+}
+
+/**
+ * Distinguishes "--serial" being absent (first connected device is fine) from
+ * "--serial" being supplied without a value (always an error).
+ */
+export function parseSerialArg(args) {
+    const index = args.indexOf('--serial');
+    if (index < 0) return { present: false, serial: null };
+    const value = args[index + 1];
+    if (!value || value.startsWith('-')) return { present: true, serial: null };
+    return { present: true, serial: value };
 }
 
 function where(exe) {
@@ -89,7 +142,14 @@ export function run(cmd, args, options = {}) {
 
 export function capture(cmd, args, options = {}) {
     const r = spawnSync(cmd, args, { encoding: 'utf8', ...options });
-    if (r.error) throw r.error;
+    if (r.error) {
+        // A timeout kills the child on purpose (e.g. stopping "sdb dlog" at the
+        // end of a capture window). Callers that asked for a timeout get the
+        // output collected so far; every other spawn failure still throws.
+        const timedOut = Boolean(options.timeout) && (r.error.code === 'ETIMEDOUT' || r.signal === 'SIGTERM');
+        if (!timedOut) throw r.error;
+        return { status: 'timeout', stdout: r.stdout || '', stderr: r.stderr || '' };
+    }
     return { status: r.status ?? 1, stdout: r.stdout || '', stderr: r.stderr || '' };
 }
 
