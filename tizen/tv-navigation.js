@@ -4,9 +4,9 @@
  * The website is a pointer-first web app: most controls are <div> elements with
  * click handlers and nothing is focusable, so a TV remote cannot operate it.
  * This file adds spatial navigation with the remote's arrow keys, Enter/Space
- * activation, Back handling and media keys. It does not change the layout,
- * styling or behaviour of the website; it only makes the existing controls
- * reachable with a D-pad and draws a focus ring around the focused control.
+ * activation, Back handling and media keys. It keeps the website's layout and
+ * behavior intact, but scales base typography for 10-foot TV readability and
+ * draws a focus ring around the focused control.
  *
  * Loaded only by the Tizen packaging build (dist/tizen-wgt).
  */
@@ -14,6 +14,8 @@
     'use strict';
 
     const FOCUS_CSS = `
+        /* 10-foot TV readability: larger base typography for the Tizen package only. */
+        html { font-size: 125% !important; }
         :focus { outline: 3px solid #6cb6ff !important; outline-offset: 2px !important; }
         :focus:not(:focus-visible) { outline: 3px solid #6cb6ff !important; }
     `;
