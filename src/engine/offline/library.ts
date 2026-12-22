@@ -205,17 +205,11 @@ const store = async (track: Track, quality: DownloadQuality, options: TrackDownl
     emit();
 };
 
-const awaitJob = (id: string) =>
-    new Promise<void>((resolve, reject) => {
-        const off = downloadManager.subscribe((jobs) => {
-            const job = jobs.find((candidate) => candidate.id === id);
-            if (job?.status === 'queued' || job?.status === 'running') return;
-            off();
-            if (job?.status !== 'completed') return reject(new Error(job?.error ?? i18n.t('engine.offline.failed')));
-            resolve();
-            setTimeout(() => downloadManager.remove(id), 2500);
-        });
-    });
+const awaitJob = async (id: string): Promise<void> => {
+    const job = await downloadManager.waitForCompletion(id);
+    if (job?.status !== 'completed') throw new Error(job?.error ?? i18n.t('engine.offline.failed'));
+    setTimeout(() => downloadManager.remove(id), 2500);
+};
 
 const download = (track: Track, quality: DownloadQuality): Promise<void> => {
     const id = downloadManager.enqueue({

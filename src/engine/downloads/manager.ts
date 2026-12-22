@@ -77,6 +77,7 @@ export class DownloadManager {
     private readonly specs = new Map<string, JobSpec>();
     private readonly controllers = new Map<string, AbortController>();
     private readonly listeners = new Set<JobsListener>();
+    private readonly waiters = new Map<string, Set<(job: DownloadJob) => void>>();
 
     constructor(private concurrency = 2) {}
 
@@ -112,6 +113,16 @@ export class DownloadManager {
         if (!restored.length) return;
         this.jobs = [...restored, ...this.jobs];
         this.emit();
+    }
+
+    waitForCompletion(id: string): Promise<DownloadJob | undefined> {
+        const job = this.find(id);
+        if (!job || !ACTIVE.has(job.status)) return Promise.resolve(job);
+        return new Promise((resolve) => {
+            const waiting = this.waiters.get(id) ?? new Set();
+            waiting.add(resolve);
+            this.waiters.set(id, waiting);
+        });
     }
 
     isActive(key: string): boolean {
@@ -200,7 +211,16 @@ export class DownloadManager {
     }
 
     private update(id: string, patch: Partial<DownloadJob>) {
-        this.jobs = this.jobs.map((job) => (job.id === id ? { ...job, ...patch } : job));
+        const index = this.jobs.findIndex((job) => job.id === id);
+        const job = this.jobs[index];
+        if (!job) return;
+        const next = { ...job, ...patch };
+        this.jobs = this.jobs.slice();
+        this.jobs[index] = next;
+        if (!ACTIVE.has(next.status)) {
+            this.waiters.get(id)?.forEach((resolve) => resolve(next));
+            this.waiters.delete(id);
+        }
         this.emit();
     }
 

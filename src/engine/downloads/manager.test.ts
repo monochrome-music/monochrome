@@ -100,6 +100,30 @@ describe('DownloadManager', () => {
         expect(runs).toBe(2);
     });
 
+    test('resolves only the requested job and handles removal, late waiters and retries', async () => {
+        const manager = new DownloadManager(1);
+        const gate = deferred();
+        const a = manager.enqueue(spec('a', () => gate.promise))!;
+        const b = manager.enqueue(spec('b', async () => undefined))!;
+        const c = manager.enqueue(spec('c', async () => undefined))!;
+        const first = manager.waitForCompletion(a);
+        const second = manager.waitForCompletion(a);
+        const cancelled = manager.waitForCompletion(b);
+        const removed = manager.waitForCompletion(c);
+        manager.remove(c);
+        manager.cancel(b);
+        manager.retry(b);
+        expect((await cancelled)?.status).toBe('cancelled');
+        expect((await removed)?.status).toBe('cancelled');
+        expect(await manager.waitForCompletion(c)).toBeUndefined();
+        const retried = manager.waitForCompletion(b);
+        gate.resolve();
+        expect(await first).toMatchObject({ id: a, status: 'completed' });
+        expect(await second).toBe(await first);
+        expect(await manager.waitForCompletion(a)).toBe(await first);
+        expect(await retried).toMatchObject({ id: b, status: 'completed' });
+    });
+
     test('a job fails when every track failed and is partial when some did', async () => {
         const manager = new DownloadManager(2);
         manager.enqueue(spec('partial', async () => ({ total: 3, failed: 1, firstError: 'nope' })));
