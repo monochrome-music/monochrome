@@ -55,7 +55,8 @@
             "detectedAmount": "Đã phát hiện {{amount}}",
             "confirming": "Đang chờ mạng xác nhận. Bạn có thể đóng trang này và quay lại kiểm tra bất cứ lúc nào.",
             "waiting": "Đang chờ thanh toán của bạn",
-            "waitingDetail": "Trang này sẽ tự cập nhật khi giao dịch xuất hiện trên mạng."
+            "waitingDetail": "Trang này sẽ tự cập nhật khi giao dịch xuất hiện trên mạng.",
+            "cardWaitingDetail": "Đang kiểm tra thanh toán bằng thẻ của bạn. Nếu bạn chưa hoàn tất, hãy bắt đầu lại. Bạn chưa bị trừ tiền."
         },
         "label": {
             "received": "Đã nhận",

@@ -55,7 +55,8 @@
             "detectedAmount": "{{amount}} gedetecteerd",
             "confirming": "Wachten op netwerkbevestigingen. Je kunt deze pagina sluiten en later terugkomen.",
             "waiting": "Wachten op je betaling",
-            "waitingDetail": "Deze pagina wordt vanzelf bijgewerkt zodra de betaling op het netwerk zichtbaar is."
+            "waitingDetail": "Deze pagina wordt vanzelf bijgewerkt zodra de betaling op het netwerk zichtbaar is.",
+            "cardWaitingDetail": "Je kaartbetaling wordt gecontroleerd. Heb je die niet afgerond? Begin dan opnieuw. Er is niets afgeschreven."
         },
         "label": {
             "received": "Ontvangen",

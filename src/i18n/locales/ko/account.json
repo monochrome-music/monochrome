@@ -148,6 +148,7 @@
         "raisedOf": "모금 (목표 {{goal}})",
         "count_other": "후원 {{count}}건",
         "none": "아직 후원이 없어요",
+        "recurring": "이 중 {{amount}}는 매월 후원",
         "thanks": "<b>{{names}}</b>님께 감사드려요",
         "thanksMore_other": "<b>{{names}}</b>님 외 {{count}}명께 감사드려요",
         "history": "내 후원 내역",
@@ -160,17 +161,131 @@
             "share": "Monochrome 공유하기"
         },
         "methods": {
+            "label": "결제 수단",
+            "card": "카드",
             "crypto": "암호화폐",
-            "card": "기프트 카드"
+            "gift": "기프트 카드"
         },
         "reminder": {
             "title": "월간 알림",
             "detail": "한 달에 한 번 메시지를 보내요. 언제든 구독을 취소할 수 있어요.",
-            "method": "알림 결제 수단",
             "contact": "Discord 사용자 이름, 사용자 ID 또는 이메일",
             "contactRequired": "Discord 사용자 이름, 사용자 ID 또는 이메일을 입력하세요.",
-            "set": "알림 설정",
-            "setting": "알림 설정 중…"
+            "set": "알림 설정"
+        },
+        "retry": "다시 시도",
+        "amount": {
+            "label": "금액",
+            "frequency": "후원 주기",
+            "monthly": "매월",
+            "once": "한 번",
+            "perMonth": "/ 월",
+            "invalid": "{{min}}~{{max}} 사이의 금액을 입력하세요."
+        },
+        "email": {
+            "label": "이메일",
+            "hint": "영수증을 보내 드려요.",
+            "hintMonthly": "영수증과 언제든 해지할 수 있는 링크를 보내 드려요.",
+            "invalid": "올바른 이메일 주소를 입력하세요."
+        },
+        "coin": {
+            "label": "코인",
+            "quote": "보낼 금액은 약 {{amount}}예요.",
+            "raised": "{{coin}} 최소 금액보다 적어서 보낼 금액이 {{amount}}로 조정돼요."
+        },
+        "gift": {
+            "type": "기프트 카드 종류",
+            "other": "기타",
+            "razer1": "<a>razer.com/gift-cards</a>를 열고 <b>Razer Gift Card (eGift)</b>를 찾으세요.",
+            "razer2": "금액을 고르고 장바구니에 담아 결제하세요.",
+            "razer3": "Razer에서 이메일로 코드를 보내 줘요. 아래에 입력하세요.",
+            "apple1": "<a>Amazon의 Apple Gift Card</a>를 열고 금액을 고르세요.",
+            "apple2": "전송 방식을 <b>Shareable link(공유 가능한 링크)</b>로 선택하고 결제하세요.",
+            "apple3": "Amazon 주문 내역에서 링크를 복사해 아래에 입력하세요.",
+            "other1": "주요 스토어에서 디지털 기프트 카드를 구매하세요.",
+            "other2": "어떤 기프트 카드인지 알려 주고 아래에 코드를 입력하세요.",
+            "pictures": "스크린샷 보기",
+            "which": "어떤 기프트 카드인가요?",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "어떤 기프트 카드인지 입력하세요.",
+            "code": "기프트 카드 코드",
+            "codeHint": "카드가 여러 장이면 코드를 한 줄에 하나씩 입력하세요.",
+            "link": "공유 링크",
+            "codeRequired": "기프트 카드의 코드나 링크를 입력하세요.",
+            "amount": "기프트 카드 금액",
+            "amountRequired": "기프트 카드 금액을 입력하세요."
+        },
+        "extras": {
+            "title": "이름이나 메시지 추가",
+            "name": "이름",
+            "message": "메시지",
+            "discord": "Discord 계정",
+            "discordHint": "Discord 서버에서 감사 인사를 전할게요.",
+            "search": "사용자 이름으로 검색",
+            "nobody": "서버에 일치하는 사용자가 없어요.",
+            "remove": "Discord 계정 삭제"
+        },
+        "submit": {
+            "card": "결제 진행하기",
+            "crypto": "주소 받기",
+            "gift": "기프트 카드 보내기",
+            "browser": "브라우저에서 계속",
+            "browserHint": "카드 결제는 웹사이트에서 진행돼요."
+        },
+        "card": {
+            "monthly": "매월 {{amount}}",
+            "once": "{{amount}} 한 번",
+            "payMonthly": "매월 {{amount}} 후원하기",
+            "pay": "{{amount}} 후원하기",
+            "secure": "결제는 Stripe에서 처리해요. 저희는 카드 정보를 볼 수 없어요.",
+            "agree": "후원하면 해지할 때까지 Monochrome이 매월 카드로 {{amount}}씩 청구하는 데 동의하게 돼요.",
+            "loadFailed": "카드 입력 양식을 불러오지 못했어요. 인터넷 연결이나 광고 차단기를 확인하세요.",
+            "failed": "결제가 완료되지 않았어요. 다시 시도하세요.",
+            "confirming": "결제를 확인하고 있어요",
+            "fewSeconds": "보통 몇 초 정도 걸려요."
+        },
+        "pay": {
+            "change": "변경",
+            "qr": "이 결제의 QR 코드",
+            "copy": "{{label}} 복사",
+            "address": "주소",
+            "memo": "메모",
+            "tag": "데스티네이션 태그",
+            "memoNeeded": "{{memo}} 입력은 필수예요. 빠뜨리면 보낸 금액을 잃게 돼요.",
+            "only": "<b>{{network}}</b> 네트워크로 <b>{{coin}}</b>만 보내세요.",
+            "wallet": "지갑에서 열기",
+            "expires": "주소 만료까지 {{time}}"
+        },
+        "done": {
+            "monthly": "월간 후원이 설정됐어요. 모든 영수증에 후원을 관리하거나 해지할 수 있는 링크가 있어요.",
+            "again": "다시 후원하기",
+            "startOver": "처음부터 다시",
+            "giftTitle": "감사합니다!",
+            "giftDetail": "기프트 카드를 받았어요. 저희가 카드를 등록하면 후원 목표에 반영돼요."
+        },
+        "manage": {
+            "link": "월간 후원 관리",
+            "title": "내 월간 후원",
+            "find": "후원할 때 사용한 이메일을 입력하면 관리하거나 해지할 수 있는 링크를 보내 드려요.",
+            "broken": "링크가 작동하지 않아요. 후원할 때 사용한 이메일을 입력하면 새 링크를 보내 드려요.",
+            "send": "이메일로 링크 받기",
+            "sentTitle": "받은편지함을 확인하세요",
+            "sentDetail": "{{email}} 주소로 등록된 월간 후원이 있으면 곧 링크가 도착해요. 스팸함도 확인해 보세요.",
+            "back": "후원 페이지로 돌아가기",
+            "since": "시작일",
+            "given": "지금까지 후원한 금액",
+            "next": "다음 결제",
+            "ends": "종료일",
+            "state": {
+                "active": "Monochrome을 계속 운영할 수 있게 도와주셔서 감사해요.",
+                "canceling": "해지됐어요. 더 이상 청구되지 않아요.",
+                "ended": "이 월간 후원은 종료됐어요."
+            },
+            "cancel": "후원 해지",
+            "cancelTitle": "월간 후원을 해지할까요?",
+            "cancelDetail": "더 이상 청구되지 않아요. 언제든 다시 후원할 수 있어요.",
+            "keep": "계속 후원하기",
+            "resume": "월간 후원 계속하기"
         },
         "banner": {
             "title": "Monochrome 후원하기",

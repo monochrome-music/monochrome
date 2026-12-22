@@ -148,6 +148,7 @@
         "raisedOf": "terkumpul dari {{goal}}",
         "count_other": "{{count}} donasi",
         "none": "Belum ada donasi",
+        "recurring": "{{amount}} di antaranya bulanan",
         "thanks": "Terima kasih kepada <b>{{names}}</b>",
         "thanksMore_other": "Terima kasih kepada <b>{{names}}</b> dan {{count}} lainnya",
         "history": "Donasimu",
@@ -160,17 +161,131 @@
             "share": "Bagikan Monochrome"
         },
         "methods": {
+            "label": "Metode pembayaran",
+            "card": "Kartu",
             "crypto": "Kripto",
-            "card": "Kartu hadiah"
+            "gift": "Kartu hadiah"
         },
         "reminder": {
             "title": "Pengingat bulanan",
             "detail": "Satu pesan per bulan, bisa berhenti berlangganan kapan saja.",
-            "method": "Metode pembayaran pengingat",
             "contact": "Nama pengguna Discord, ID pengguna, atau email",
             "contactRequired": "Masukkan nama pengguna Discord, ID pengguna, atau email.",
-            "set": "Atur pengingat",
-            "setting": "Mengatur pengingat…"
+            "set": "Atur pengingat"
+        },
+        "retry": "Coba lagi",
+        "amount": {
+            "label": "Jumlah",
+            "frequency": "Seberapa sering",
+            "monthly": "Bulanan",
+            "once": "Sekali",
+            "perMonth": "/ bulan",
+            "invalid": "Masukkan jumlah antara {{min}} dan {{max}}."
+        },
+        "email": {
+            "label": "Email",
+            "hint": "Untuk mengirim tanda terima.",
+            "hintMonthly": "Untuk mengirim tanda terima dan link pembatalan kapan saja.",
+            "invalid": "Masukkan alamat email yang valid."
+        },
+        "coin": {
+            "label": "Koin",
+            "quote": "Kamu akan mengirim sekitar {{amount}}.",
+            "raised": "Jumlah itu di bawah minimum {{coin}}, jadi kamu akan mengirim {{amount}}."
+        },
+        "gift": {
+            "type": "Jenis kartu hadiah",
+            "other": "Lainnya",
+            "razer1": "Buka <a>razer.com/gift-cards</a> dan cari <b>Razer Gift Card (eGift)</b>.",
+            "razer2": "Pilih nominal, masukkan ke keranjang, lalu checkout.",
+            "razer3": "Razer akan mengirim kode lewat email. Masukkan kodenya di bawah.",
+            "apple1": "Buka <a>Apple Gift Card di Amazon</a> dan pilih nominal.",
+            "apple2": "Atur pengiriman ke <b>Shareable link (link yang bisa dibagikan)</b>, lalu checkout.",
+            "apple3": "Salin link dari pesanan Amazon kamu dan masukkan di bawah.",
+            "other1": "Beli kartu hadiah digital dari toko besar mana pun.",
+            "other2": "Beri tahu kami jenis kartu hadiahnya dan masukkan kodenya di bawah.",
+            "pictures": "Tampilkan screenshot",
+            "which": "Kartu hadiah apa?",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "Beri tahu kami jenis kartu hadiahnya.",
+            "code": "Kode kartu hadiah",
+            "codeHint": "Lebih dari satu kartu hadiah? Tulis setiap kode di baris terpisah.",
+            "link": "Link berbagi",
+            "codeRequired": "Masukkan kode atau link kartu hadiah.",
+            "amount": "Nominal kartu hadiah",
+            "amountRequired": "Masukkan nominal kartu hadiah."
+        },
+        "extras": {
+            "title": "Tambahkan nama atau pesan",
+            "name": "Nama",
+            "message": "Pesan",
+            "discord": "Akun Discord",
+            "discordHint": "Kami akan berterima kasih kepadamu di server Discord kami.",
+            "search": "Cari nama pengguna",
+            "nobody": "Tidak ada yang cocok di server kami.",
+            "remove": "Hapus akun Discord"
+        },
+        "submit": {
+            "card": "Lanjut ke pembayaran",
+            "crypto": "Dapatkan alamat",
+            "gift": "Kirim kartu hadiah",
+            "browser": "Lanjutkan di browser",
+            "browserHint": "Pembayaran dengan kartu dibuka di situs web kami."
+        },
+        "card": {
+            "monthly": "{{amount}} per bulan",
+            "once": "{{amount}} sekali",
+            "payMonthly": "Donasi {{amount}} per bulan",
+            "pay": "Donasi {{amount}}",
+            "secure": "Pembayaran diproses oleh Stripe. Kami tidak pernah melihat detail kartumu.",
+            "agree": "Dengan berdonasi, kamu mengizinkan Monochrome menagih kartumu sebesar {{amount}} setiap bulan sampai kamu membatalkannya.",
+            "loadFailed": "Gagal memuat formulir kartu. Periksa koneksi atau pemblokir iklanmu.",
+            "failed": "Pembayaran tidak berhasil. Coba lagi.",
+            "confirming": "Mengonfirmasi pembayaranmu",
+            "fewSeconds": "Biasanya hanya butuh beberapa detik."
+        },
+        "pay": {
+            "change": "Ubah",
+            "qr": "Kode QR untuk pembayaran ini",
+            "copy": "Salin {{label}}",
+            "address": "Alamat",
+            "memo": "Memo",
+            "tag": "Tag tujuan",
+            "memoNeeded": "Sertakan {{memo}}. Tanpa itu, pembayaranmu akan hilang.",
+            "only": "Kirim hanya <b>{{coin}}</b> di jaringan <b>{{network}}</b>.",
+            "wallet": "Buka di dompet",
+            "expires": "Alamat kedaluwarsa dalam {{time}}"
+        },
+        "done": {
+            "monthly": "Donasi bulananmu sudah aktif. Setiap tanda terima berisi link untuk mengelola atau membatalkannya.",
+            "again": "Donasi lagi",
+            "startOver": "Mulai dari awal",
+            "giftTitle": "Terima kasih!",
+            "giftDetail": "Kartu hadiahmu sudah kami terima. Nilainya akan masuk ke target donasi setelah kami tukarkan."
+        },
+        "manage": {
+            "link": "Kelola donasi bulanan",
+            "title": "Donasi bulananmu",
+            "find": "Masukkan email yang kamu pakai saat berdonasi. Kami akan mengirim link untuk mengelola atau membatalkannya.",
+            "broken": "Link itu tidak berfungsi. Masukkan email yang kamu pakai saat berdonasi dan kami akan mengirim link baru.",
+            "send": "Kirim link ke email",
+            "sentTitle": "Periksa kotak masukmu",
+            "sentDetail": "Jika {{email}} punya donasi bulanan, link akan segera tiba. Periksa juga folder spam.",
+            "back": "Kembali ke donasi",
+            "since": "Sejak",
+            "given": "Total donasi sejauh ini",
+            "next": "Pembayaran berikutnya",
+            "ends": "Berakhir",
+            "state": {
+                "active": "Terima kasih sudah membantu Monochrome tetap berjalan.",
+                "canceling": "Dibatalkan. Kamu tidak akan ditagih lagi.",
+                "ended": "Donasi bulanan ini sudah berakhir."
+            },
+            "cancel": "Batalkan donasi",
+            "cancelTitle": "Batalkan donasi bulananmu?",
+            "cancelDetail": "Kamu tidak akan ditagih lagi. Kamu bisa berdonasi lagi kapan saja.",
+            "keep": "Tetap berdonasi",
+            "resume": "Lanjutkan donasi bulanan"
         },
         "banner": {
             "title": "Dukung Monochrome",

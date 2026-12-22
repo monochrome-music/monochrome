@@ -1,6 +1,17 @@
 import { i18n } from '@/i18n';
 import { authBaseUrl } from '../accounts/config';
-import type { Coin, Donation, DonationGoal, DonationRequest, Reminder, ReminderMethod } from './types';
+import type {
+    CardRequest,
+    CoinList,
+    CryptoRequest,
+    DiscordMember,
+    Donation,
+    DonationGoal,
+    GiftRequest,
+    Reminder,
+    ReminderMethod,
+    Subscription,
+} from './types';
 
 interface ErrorBody {
     message?: string;
@@ -33,11 +44,27 @@ export const isNotFound = (error: unknown): boolean => error instanceof Donation
 
 export const fetchGoal = (): Promise<DonationGoal> => call<DonationGoal>('/goal');
 
-export const fetchCoins = async (): Promise<Coin[]> => (await call<{ coins: Coin[] }>('/coins')).coins;
+export const fetchCoins = (): Promise<CoinList> => call<CoinList>('/coins');
 
 export const fetchDonation = (id: string): Promise<Donation> => call<Donation>(`/${encodeURIComponent(id)}`);
 
-export const createDonation = (request: DonationRequest): Promise<Donation> => post<Donation>('', request);
+export const createCryptoDonation = (request: CryptoRequest): Promise<Donation> => post<Donation>('', request);
+
+export const createCardDonation = (request: CardRequest): Promise<Donation> =>
+    post<Donation>('/card', { ...request, ui: 'elements' });
+
+export const sendGiftCard = (request: GiftRequest): Promise<unknown> => post('/giftcard', { ...request, email: '' });
+
+export const searchMembers = async (query: string, signal: AbortSignal): Promise<DiscordMember[]> =>
+    (await call<{ members: DiscordMember[] }>(`/members?q=${encodeURIComponent(query)}`, { signal })).members;
+
+export const fetchSubscription = (id: string, token: string): Promise<Subscription> =>
+    call<Subscription>(`/manage/${encodeURIComponent(id)}?t=${encodeURIComponent(token)}`);
+
+export const changeSubscription = (id: string, token: string, action: 'cancel' | 'resume'): Promise<Subscription> =>
+    post<Subscription>(`/manage/${encodeURIComponent(id)}`, { t: token, action });
+
+export const sendManageLink = (email: string): Promise<unknown> => post('/manage-link', { email });
 
 export const createReminder = (contact: string, method: ReminderMethod): Promise<Reminder> =>
     post<Reminder>('/remind', { contact, method });

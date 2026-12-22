@@ -55,7 +55,8 @@
             "detectedAmount": "Algılanan: {{amount}}",
             "confirming": "Ağ onayları bekleniyor. Bu sayfayı kapatıp istediğin zaman tekrar bakabilirsin.",
             "waiting": "Ödemen bekleniyor",
-            "waitingDetail": "Ödeme ağda görüldüğünde bu sayfa kendiliğinden güncellenir."
+            "waitingDetail": "Ödeme ağda görüldüğünde bu sayfa kendiliğinden güncellenir.",
+            "cardWaitingDetail": "Kart ödemen kontrol ediliyor. Ödemeyi tamamlamadıysan baştan başla. Senden ücret alınmadı."
         },
         "label": {
             "received": "Alındı",

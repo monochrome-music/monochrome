@@ -55,7 +55,8 @@
             "detectedAmount": "已偵測到 {{amount}}",
             "confirming": "正在等待網路確認。你可以關閉此頁面，稍後隨時回來查看。",
             "waiting": "正在等待你的付款",
-            "waitingDetail": "網路上偵測到付款後，此頁面會自動更新。"
+            "waitingDetail": "網路上偵測到付款後，此頁面會自動更新。",
+            "cardWaitingDetail": "正在查詢你的信用卡付款。如果你沒有完成付款，請重新開始。你尚未被扣款。"
         },
         "label": {
             "received": "已收到",

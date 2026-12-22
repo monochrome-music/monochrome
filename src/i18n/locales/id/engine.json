@@ -55,7 +55,8 @@
             "detectedAmount": "{{amount}} terdeteksi",
             "confirming": "Menunggu konfirmasi jaringan. Kamu boleh menutup halaman ini dan memeriksanya lagi kapan saja.",
             "waiting": "Menunggu pembayaranmu",
-            "waitingDetail": "Halaman ini akan diperbarui otomatis begitu pembayaran terlihat di jaringan."
+            "waitingDetail": "Halaman ini akan diperbarui otomatis begitu pembayaran terlihat di jaringan.",
+            "cardWaitingDetail": "Memeriksa pembayaran kartumu. Jika kamu belum menyelesaikannya, mulai dari awal. Kamu belum ditagih."
         },
         "label": {
             "received": "Diterima",

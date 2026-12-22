@@ -148,6 +148,7 @@
         "raisedOf": "が集まりました（目標：{{goal}}）",
         "count_other": "寄付{{count}}件",
         "none": "まだ寄付はありません",
+        "recurring": "うち{{amount}}は毎月の寄付",
         "thanks": "ご支援ありがとうございます：<b>{{names}}</b>",
         "thanksMore_other": "ご支援ありがとうございます：<b>{{names}}</b>、他{{count}}人",
         "history": "あなたの寄付",
@@ -160,17 +161,131 @@
             "share": "Monochromeを共有"
         },
         "methods": {
+            "label": "支払い方法",
+            "card": "カード",
             "crypto": "暗号資産",
-            "card": "ギフトカード"
+            "gift": "ギフトカード"
         },
         "reminder": {
             "title": "毎月のリマインダー",
             "detail": "月に1回メッセージをお送りします。いつでも配信停止できます。",
-            "method": "リマインダーの支払い方法",
             "contact": "Discordのユーザー名、ユーザーID、またはメールアドレス",
             "contactRequired": "Discordのユーザー名、ユーザーID、またはメールアドレスを入力してください。",
-            "set": "リマインダーを設定",
-            "setting": "リマインダーを設定中…"
+            "set": "リマインダーを設定"
+        },
+        "retry": "再試行",
+        "amount": {
+            "label": "金額",
+            "frequency": "寄付の頻度",
+            "monthly": "毎月",
+            "once": "1回のみ",
+            "perMonth": "/ 月",
+            "invalid": "{{min}}から{{max}}までの金額を入力してください。"
+        },
+        "email": {
+            "label": "メールアドレス",
+            "hint": "領収書の送付に使用します。",
+            "hintMonthly": "領収書と、いつでも停止できるリンクをお送りします。",
+            "invalid": "有効なメールアドレスを入力してください。"
+        },
+        "coin": {
+            "label": "通貨",
+            "quote": "送金額は約{{amount}}です。",
+            "raised": "{{coin}}の最低額を下回るため、送金額は{{amount}}になります。"
+        },
+        "gift": {
+            "type": "ギフトカードの種類",
+            "other": "その他",
+            "razer1": "<a>razer.com/gift-cards</a>を開き、<b>Razer Gift Card (eGift)</b>を探します。",
+            "razer2": "金額を選んでカートに入れ、購入手続きをします。",
+            "razer3": "Razerからメールで届くコードを下に入力してください。",
+            "apple1": "<a>AmazonのApple Gift Card</a>を開き、金額を選びます。",
+            "apple2": "配送方法で<b>Shareable link（共有可能なリンク）</b>を選び、購入手続きをします。",
+            "apple3": "Amazonの注文画面からリンクをコピーし、下に入力してください。",
+            "other1": "大手ストアのデジタルギフトカードを購入します。",
+            "other2": "ギフトカードの種類とコードを下に入力してください。",
+            "pictures": "スクリーンショットを表示",
+            "which": "どのギフトカードですか？",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "ギフトカードの種類を入力してください。",
+            "code": "ギフトカードのコード",
+            "codeHint": "複数ある場合は、1行に1つずつコードを入力してください。",
+            "link": "共有リンク",
+            "codeRequired": "ギフトカードのコードまたはリンクを入力してください。",
+            "amount": "ギフトカードの金額",
+            "amountRequired": "ギフトカードの金額を入力してください。"
+        },
+        "extras": {
+            "title": "名前やメッセージを追加",
+            "name": "名前",
+            "message": "メッセージ",
+            "discord": "Discordアカウント",
+            "discordHint": "Discordサーバーでお礼をお伝えします。",
+            "search": "ユーザー名で検索",
+            "nobody": "サーバー内に一致するユーザーがいません。",
+            "remove": "Discordアカウントを削除"
+        },
+        "submit": {
+            "card": "支払いに進む",
+            "crypto": "アドレスを取得",
+            "gift": "ギフトカードを送る",
+            "browser": "ブラウザで続ける",
+            "browserHint": "カードでのお支払いはウェブサイトで行います。"
+        },
+        "card": {
+            "monthly": "毎月{{amount}}",
+            "once": "{{amount}}（1回のみ）",
+            "payMonthly": "毎月{{amount}}を寄付",
+            "pay": "{{amount}}を寄付",
+            "secure": "決済はStripeが処理します。カード情報が当方に伝わることはありません。",
+            "agree": "寄付すると、停止するまで毎月{{amount}}をMonochromeがカードに請求することに同意したものとみなされます。",
+            "loadFailed": "カード入力フォームを読み込めませんでした。接続または広告ブロッカーを確認してください。",
+            "failed": "支払いが完了しませんでした。もう一度お試しください。",
+            "confirming": "支払いを確認しています",
+            "fewSeconds": "通常は数秒で完了します。"
+        },
+        "pay": {
+            "change": "変更",
+            "qr": "この支払いのQRコード",
+            "copy": "{{label}}をコピー",
+            "address": "アドレス",
+            "memo": "メモ",
+            "tag": "宛先タグ",
+            "memoNeeded": "{{memo}}を必ず入力してください。入力しないと送金した資金が失われます。",
+            "only": "<b>{{network}}</b>ネットワークで<b>{{coin}}</b>のみを送金してください。",
+            "wallet": "ウォレットで開く",
+            "expires": "アドレスの有効期限：残り{{time}}"
+        },
+        "done": {
+            "monthly": "毎月の寄付を設定しました。領収書に記載のリンクから、いつでも管理や停止ができます。",
+            "again": "もう一度寄付",
+            "startOver": "最初からやり直す",
+            "giftTitle": "ありがとうございます！",
+            "giftDetail": "ギフトカードを受け取りました。こちらで引き換えた後、目標額に加算されます。"
+        },
+        "manage": {
+            "link": "毎月の寄付を管理",
+            "title": "あなたの毎月の寄付",
+            "find": "寄付の際に使用したメールアドレスを入力してください。管理や停止ができるリンクをお送りします。",
+            "broken": "リンクが無効です。寄付の際に使用したメールアドレスを入力すると、新しいリンクをお送りします。",
+            "send": "リンクをメールで受け取る",
+            "sentTitle": "受信トレイを確認してください",
+            "sentDetail": "{{email}}で毎月の寄付が登録されている場合は、まもなくリンクが届きます。迷惑メールフォルダもご確認ください。",
+            "back": "寄付ページに戻る",
+            "since": "開始日",
+            "given": "これまでの寄付額",
+            "next": "次回の支払い",
+            "ends": "終了日",
+            "state": {
+                "active": "Monochromeの運営を支えてくださり、ありがとうございます。",
+                "canceling": "停止しました。今後請求されることはありません。",
+                "ended": "この毎月の寄付は終了しました。"
+            },
+            "cancel": "寄付を停止",
+            "cancelTitle": "毎月の寄付を停止しますか？",
+            "cancelDetail": "今後請求されることはありません。いつでもまた寄付できます。",
+            "keep": "寄付を続ける",
+            "resume": "毎月の寄付を続ける"
         },
         "banner": {
             "title": "Monochromeを支援",

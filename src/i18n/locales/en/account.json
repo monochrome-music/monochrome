@@ -168,17 +168,131 @@
             "share": "Share Monochrome"
         },
         "methods": {
+            "label": "Payment method",
+            "card": "Card",
             "crypto": "Crypto",
-            "card": "Gift card"
+            "gift": "Gift card"
         },
         "reminder": {
             "title": "Monthly reminder",
             "detail": "One message a month, unsubscribe any time.",
-            "method": "Reminder payment method",
             "contact": "Discord username, user ID, or email",
             "contactRequired": "Enter your Discord username, user ID, or email.",
-            "set": "Set reminder",
-            "setting": "Setting reminder…"
+            "set": "Set reminder"
+        },
+        "retry": "Try again",
+        "amount": {
+            "label": "Amount",
+            "frequency": "How often",
+            "monthly": "Monthly",
+            "once": "One-time",
+            "perMonth": "/ month",
+            "invalid": "Enter an amount between {{min}} and {{max}}."
+        },
+        "email": {
+            "label": "Email",
+            "hint": "For your receipt.",
+            "hintMonthly": "For receipts and the link to cancel any time.",
+            "invalid": "Enter a valid email address."
+        },
+        "coin": {
+            "label": "Coin",
+            "quote": "You'll send about {{amount}}.",
+            "raised": "That's below the {{coin}} minimum, so you'll send {{amount}}."
+        },
+        "gift": {
+            "type": "Gift card type",
+            "other": "Other",
+            "razer1": "Open <a>razer.com/gift-cards</a> and find <b>Razer Gift Card (eGift)</b>.",
+            "razer2": "Pick an amount, add it to your cart and check out.",
+            "razer3": "Razer emails you a code. Enter it below.",
+            "apple1": "Open the <a>Apple Gift Card on Amazon</a> and pick an amount.",
+            "apple2": "Set delivery to <b>Shareable link</b> and check out.",
+            "apple3": "Copy the link from your Amazon order and enter it below.",
+            "other1": "Buy a digital gift card from any major store.",
+            "other2": "Tell us which one it is and enter the code below.",
+            "pictures": "Show screenshots",
+            "which": "Which gift card?",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "Tell us which gift card it is.",
+            "code": "Gift card code",
+            "codeHint": "More than one card? Put each code on its own line.",
+            "link": "Shareable link",
+            "codeRequired": "Enter the code or link for the gift card.",
+            "amount": "Amount on the card",
+            "amountRequired": "Enter how much is on the card."
+        },
+        "extras": {
+            "title": "Add a name or message",
+            "name": "Name",
+            "message": "Message",
+            "discord": "Discord account",
+            "discordHint": "We'll thank you in our Discord server.",
+            "search": "Search by username",
+            "nobody": "Nobody in our server matches that.",
+            "remove": "Remove Discord account"
+        },
+        "submit": {
+            "card": "Continue to payment",
+            "crypto": "Get address",
+            "gift": "Send gift card",
+            "browser": "Continue in browser",
+            "browserHint": "Card payments open on our website."
+        },
+        "card": {
+            "monthly": "{{amount}} a month",
+            "once": "{{amount}} one-time",
+            "payMonthly": "Donate {{amount}} monthly",
+            "pay": "Donate {{amount}}",
+            "secure": "Stripe handles the payment. We never see your card details.",
+            "agree": "By donating, you allow Monochrome to charge your card {{amount}} every month until you cancel.",
+            "loadFailed": "Couldn't load the card form. Check your connection or ad blocker.",
+            "failed": "The payment didn't go through. Try again.",
+            "confirming": "Confirming your payment",
+            "fewSeconds": "This usually takes a few seconds."
+        },
+        "pay": {
+            "change": "Change",
+            "qr": "QR code for this payment",
+            "copy": "Copy {{label}}",
+            "address": "Address",
+            "memo": "Memo",
+            "tag": "Destination tag",
+            "memoNeeded": "Include the {{memo}}, or the payment will be lost.",
+            "only": "Send only <b>{{coin}}</b> on the <b>{{network}}</b> network.",
+            "wallet": "Open in wallet",
+            "expires": "Address expires in {{time}}"
+        },
+        "done": {
+            "monthly": "Your monthly donation is set up. Every receipt has a link to manage or cancel it.",
+            "again": "Donate again",
+            "startOver": "Start over",
+            "giftTitle": "Thank you!",
+            "giftDetail": "We got your gift card. It counts toward the goal once we redeem it."
+        },
+        "manage": {
+            "link": "Manage monthly donation",
+            "title": "Your monthly donation",
+            "find": "Enter the email you donated with and we'll send you a link to manage or cancel.",
+            "broken": "That link didn't work. Enter the email you donated with and we'll send you a new one.",
+            "send": "Email me a link",
+            "sentTitle": "Check your inbox",
+            "sentDetail": "If {{email}} has a monthly donation, a link is on its way. Check your spam folder too.",
+            "back": "Back to donating",
+            "since": "Since",
+            "given": "Given so far",
+            "next": "Next payment",
+            "ends": "Ends",
+            "state": {
+                "active": "Thank you for keeping Monochrome running.",
+                "canceling": "Canceled. You won't be charged again.",
+                "ended": "This monthly donation has ended."
+            },
+            "cancel": "Cancel donation",
+            "cancelTitle": "Cancel your monthly donation?",
+            "cancelDetail": "You won't be charged again. You can donate again any time.",
+            "keep": "Keep donating",
+            "resume": "Keep donating monthly"
         },
         "banner": {
             "title": "Support Monochrome",

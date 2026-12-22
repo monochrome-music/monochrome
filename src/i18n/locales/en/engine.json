@@ -57,7 +57,8 @@
             "detectedAmount": "{{amount}} detected",
             "confirming": "Waiting for network confirmations. You can close this page and check back any time.",
             "waiting": "Waiting for your payment",
-            "waitingDetail": "This page updates by itself once the payment is seen on the network."
+            "waitingDetail": "This page updates by itself once the payment is seen on the network.",
+            "cardWaitingDetail": "Checking your card payment. If you didn't finish it, start over. You haven't been charged."
         },
         "label": {
             "received": "Received",

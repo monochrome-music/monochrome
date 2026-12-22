@@ -55,7 +55,8 @@
             "detectedAmount": "Rilevati {{amount}}",
             "confirming": "In attesa delle conferme della rete. Puoi chiudere questa pagina e ricontrollare in qualsiasi momento.",
             "waiting": "In attesa del tuo pagamento",
-            "waitingDetail": "Questa pagina si aggiorna da sola non appena il pagamento viene rilevato sulla rete."
+            "waitingDetail": "Questa pagina si aggiorna da sola non appena il pagamento viene rilevato sulla rete.",
+            "cardWaitingDetail": "Stiamo verificando il pagamento con carta. Se non l'hai completato, ricomincia. Non ti è stato addebitato nulla."
         },
         "label": {
             "received": "Ricevuta",

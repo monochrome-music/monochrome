@@ -1,15 +1,19 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+    cleanAmount,
     coinIcon,
     coinTicker,
     formatCountdown,
     formatCrypto,
     goalTarget,
     networkIcon,
+    parseAmount,
+    paymentUri,
+    quoteCoin,
     uniqueSupporters,
 } from './format';
 import { donationHeadline, donationLabel, donationStage, isSettled, pollDelay } from './status';
-import { claimReminderPrompt, readHistory, rememberDonation, writeReminderContact } from './storage';
+import { readHistory, rememberDonation } from './storage';
 import type { Donation } from './types';
 
 const donation = (patch: Partial<Donation> = {}): Donation => ({
@@ -36,6 +40,9 @@ describe('donation status', () => {
         expect(donationHeadline(donation({ status: 'partially_paid', actuallyPaid: 0.25 })).title).toBe(
             'Received 0.25 BTC'
         );
+        expect(
+            donationHeadline(donation({ coin: 'card', currency: 'eur', status: 'finished', actuallyPaid: 5 })).title
+        ).toBe('Received €5');
         expect(donationHeadline(donation({ status: 'expired' })).title).toBe('Payment expired');
         expect(donationHeadline(donation({ status: 'refunded' })).kind).toBe('dead');
         expect(donationHeadline(donation({ status: 'confirming' })).title).toBe('Payment detected');
@@ -64,6 +71,27 @@ describe('donation format', () => {
         expect(formatCountdown(65)).toBe('1:05');
     });
 
+    it('turns euros into a coin amount without going under the minimum', () => {
+        const btc = { code: 'btc', name: 'Bitcoin', min: 0.0001, usd: 50_000 };
+        expect(quoteCoin(btc, 10, 1.1)).toEqual({ amount: 0.00022, raised: false });
+        expect(quoteCoin(btc, 2, 1.1)).toEqual({ amount: 0.0001, raised: true });
+        expect(quoteCoin({ ...btc, usd: undefined }, 10, 1.1)).toEqual({ amount: 0.0001, raised: false });
+    });
+
+    it('puts the chosen amount in the wallet link', () => {
+        expect(paymentUri('addr', 'bitcoin:addr?amount=0.1&label=x', 0.2, 0.1)).toBe('bitcoin:addr?amount=0.2&label=x');
+        expect(paymentUri('addr', 'bitcoin:addr?amount=0.1', 0.1, 0.1)).toBe('bitcoin:addr?amount=0.1');
+        expect(paymentUri('addr', 'ethereum:addr?value=1e17', 0.2, 0.1)).toBe('addr');
+        expect(paymentUri('addr', undefined, 0.2, 0.1)).toBe('addr');
+    });
+
+    it('cleans typed amounts', () => {
+        expect(cleanAmount('12,345')).toBe('12.34');
+        expect(cleanAmount('€1a0')).toBe('10');
+        expect(parseAmount('7.5')).toBe(7.5);
+        expect(parseAmount('')).toBe(0);
+    });
+
     it('summarises the goal and dedupes supporters', () => {
         expect(goalTarget({ percent: 1, raised: 10, goal: 1000, count: 1, supporters: [] })).toBe(
             'raised of $1,000.00 goal · 1 donation'
@@ -84,10 +112,9 @@ describe('donation storage', () => {
         expect(ids.filter((id) => id === 'd5')).toHaveLength(1);
     });
 
-    it('prompts for a reminder once per donation until subscribed', () => {
-        expect(claimReminderPrompt('d1')).toBe(true);
-        expect(claimReminderPrompt('d1')).toBe(false);
-        writeReminderContact('someone');
-        expect(claimReminderPrompt('d2')).toBe(false);
+    it('keeps the chosen crypto amount when a donation is seen again', () => {
+        rememberDonation(donation({ send: 0.002 }));
+        rememberDonation(donation());
+        expect(readHistory()[0]?.send).toBe(0.002);
     });
 });

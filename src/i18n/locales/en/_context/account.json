@@ -19,7 +19,11 @@
     "donate.raisedOf": "Shown after the raised amount, e.g. '$120.00 raised of $500.00'",
     "donate.thanks": "Keep <b></b> around the list of supporter names",
     "donate.thanksMore": "Keep <b></b> around the list of supporter names; {{count}} is how many others",
-    "donate.methods.card": "short; tab for paying with a gift card",
+    "donate.methods.card": "short; tab for paying with a debit or credit card (not a gift card)",
     "donate.methods.crypto": "short; tab for paying with cryptocurrency",
-    "donate.banner.later": "short; dismiss button"
+    "donate.banner.later": "short; dismiss button",
+    "donate.methods.gift": "short; tab for paying with a gift card",
+    "donate.amount.perMonth": "short; shown right after a big amount, e.g. '€5 / month'",
+    "donate.pay.copy": "{{label}} is the name of a field, e.g. Address or Amount",
+    "donate.pay.memoNeeded": "{{memo}} is the Memo or Destination tag label"
 }

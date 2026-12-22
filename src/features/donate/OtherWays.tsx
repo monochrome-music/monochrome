@@ -1,5 +1,5 @@
 import { siDiscord, siGithub } from 'simple-icons';
-import { Share2 } from 'lucide-react';
+import { CalendarHeart, Share2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { i18n } from '@/i18n';
 import { copyText } from '@/lib/url';
@@ -20,7 +20,7 @@ const share = async () => {
     else toast.error(i18n.t('account.donate.copyFailed'));
 };
 
-export function OtherWays() {
+export function OtherWays({ managing, onManage }: { managing: boolean; onManage: () => void }) {
     const { t } = useTranslation();
     return (
         <section className={styles.card} aria-labelledby="donate-other-ways">
@@ -28,6 +28,12 @@ export function OtherWays() {
                 {t('account.donate.otherWays.title')}
             </h2>
             <div className={styles.ways}>
+                {!managing && (
+                    <button type="button" className={styles.way} onClick={onManage}>
+                        <CalendarHeart aria-hidden="true" />
+                        {t('account.donate.manage.link')}
+                    </button>
+                )}
                 <a
                     className={styles.way}
                     href="https://github.com/monochrome-music/monochrome"

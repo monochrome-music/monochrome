@@ -1,6 +1,6 @@
 import { i18n } from '@/i18n';
 import type { MessageKey } from '@/i18n/keys';
-import { formatCrypto } from './format';
+import { coinTicker, formatCrypto, formatMoney } from './format';
 import type { Donation } from './types';
 
 const DONATION_STEPS = ['Details', 'Send', 'Confirming', 'Received'] as const;
@@ -38,8 +38,15 @@ const DEAD_LABELS: Record<string, MessageKey> = {
     expired: 'engine.donations.label.expired',
 };
 
+export const isCard = (donation: Donation): boolean => donation.coin === 'card';
+
+export const isMonthly = (donation: Donation): boolean => isCard(donation) && donation.payAddress !== 'once';
+
+export const donationAmount = (donation: Donation, value: number): string =>
+    isCard(donation) ? formatMoney(value, donation.currency) : `${formatCrypto(value)} ${coinTicker(donation.coin)}`;
+
 const paid = (donation: Donation): string =>
-    donation.actuallyPaid > 0 ? `${formatCrypto(donation.actuallyPaid)} ${donation.coin.toUpperCase()}` : '';
+    donation.actuallyPaid > 0 ? donationAmount(donation, donation.actuallyPaid) : '';
 
 export const donationHeadline = (donation: Donation): DonationHeadline => {
     const got = paid(donation);
@@ -74,7 +81,9 @@ export const donationHeadline = (donation: Donation): DonationHeadline => {
     return {
         kind: 'waiting',
         title: i18n.t('engine.donations.status.waiting'),
-        detail: i18n.t('engine.donations.status.waitingDetail'),
+        detail: i18n.t(
+            isCard(donation) ? 'engine.donations.status.cardWaitingDetail' : 'engine.donations.status.waitingDetail'
+        ),
     };
 };
 

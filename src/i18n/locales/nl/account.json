@@ -153,6 +153,7 @@
         "count_one": "{{count}} donatie",
         "count_other": "{{count}} donaties",
         "none": "Nog geen donaties",
+        "recurring": "waarvan {{amount}} maandelijks",
         "thanks": "Met dank aan <b>{{names}}</b>",
         "thanksMore_one": "Met dank aan <b>{{names}}</b> en nog {{count}}",
         "thanksMore_other": "Met dank aan <b>{{names}}</b> en nog {{count}}",
@@ -166,17 +167,131 @@
             "share": "Monochrome delen"
         },
         "methods": {
+            "label": "Betaalmethode",
+            "card": "Betaalkaart",
             "crypto": "Crypto",
-            "card": "Cadeaukaart"
+            "gift": "Cadeaukaart"
         },
         "reminder": {
             "title": "Maandelijkse herinnering",
             "detail": "Eén bericht per maand, op elk moment af te melden.",
-            "method": "Betaalmethode voor herinnering",
             "contact": "Discord-gebruikersnaam, gebruikers-ID of e-mailadres",
             "contactRequired": "Vul je Discord-gebruikersnaam, gebruikers-ID of e-mailadres in.",
-            "set": "Herinnering instellen",
-            "setting": "Herinnering instellen…"
+            "set": "Herinnering instellen"
+        },
+        "retry": "Opnieuw proberen",
+        "amount": {
+            "label": "Bedrag",
+            "frequency": "Hoe vaak",
+            "monthly": "Maandelijks",
+            "once": "Eenmalig",
+            "perMonth": "/ maand",
+            "invalid": "Vul een bedrag tussen {{min}} en {{max}} in."
+        },
+        "email": {
+            "label": "E-mailadres",
+            "hint": "Voor je betaalbewijs.",
+            "hintMonthly": "Voor betaalbewijzen en de link om op elk moment te stoppen.",
+            "invalid": "Vul een geldig e-mailadres in."
+        },
+        "coin": {
+            "label": "Cryptomunt",
+            "quote": "Je verstuurt ongeveer {{amount}}.",
+            "raised": "Dat is minder dan het minimum voor {{coin}}, dus je verstuurt {{amount}}."
+        },
+        "gift": {
+            "type": "Soort cadeaukaart",
+            "other": "Anders",
+            "razer1": "Open <a>razer.com/gift-cards</a> en zoek <b>Razer Gift Card (eGift)</b>.",
+            "razer2": "Kies een bedrag, leg de cadeaukaart in je winkelwagen en reken af.",
+            "razer3": "Razer mailt je een code. Vul die hieronder in.",
+            "apple1": "Open de <a>Apple-cadeaukaart op Amazon</a> en kies een bedrag.",
+            "apple2": "Kies <b>Shareable link</b> (deelbare link) als bezorgmethode en reken af.",
+            "apple3": "Kopieer de link uit je Amazon-bestelling en vul die hieronder in.",
+            "other1": "Koop een digitale cadeaukaart bij een grote winkel naar keuze.",
+            "other2": "Laat ons weten welke het is en vul de code hieronder in.",
+            "pictures": "Schermafbeeldingen tonen",
+            "which": "Welke cadeaukaart?",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "Laat ons weten welke cadeaukaart het is.",
+            "code": "Code van de cadeaukaart",
+            "codeHint": "Meer dan één cadeaukaart? Zet elke code op een eigen regel.",
+            "link": "Deelbare link",
+            "codeRequired": "Vul de code of link van de cadeaukaart in.",
+            "amount": "Bedrag op de cadeaukaart",
+            "amountRequired": "Vul in hoeveel er op de cadeaukaart staat."
+        },
+        "extras": {
+            "title": "Naam of bericht toevoegen",
+            "name": "Naam",
+            "message": "Bericht",
+            "discord": "Discord-account",
+            "discordHint": "We bedanken je in onze Discord-server.",
+            "search": "Zoeken op gebruikersnaam",
+            "nobody": "Niemand gevonden in onze server.",
+            "remove": "Discord-account verwijderen"
+        },
+        "submit": {
+            "card": "Verder naar betaling",
+            "crypto": "Adres ophalen",
+            "gift": "Cadeaukaart versturen",
+            "browser": "Verder in browser",
+            "browserHint": "Kaartbetalingen worden op onze website geopend."
+        },
+        "card": {
+            "monthly": "{{amount}} per maand",
+            "once": "{{amount}} eenmalig",
+            "payMonthly": "Maandelijks {{amount}} doneren",
+            "pay": "{{amount}} doneren",
+            "secure": "Stripe verwerkt de betaling. Wij krijgen je kaartgegevens nooit te zien.",
+            "agree": "Door te doneren geef je Monochrome toestemming om elke maand {{amount}} van je kaart af te schrijven totdat je stopt.",
+            "loadFailed": "Het kaartformulier kon niet worden geladen. Controleer je verbinding of adblocker.",
+            "failed": "De betaling is niet gelukt. Probeer het opnieuw.",
+            "confirming": "Je betaling wordt bevestigd",
+            "fewSeconds": "Dit duurt meestal een paar seconden."
+        },
+        "pay": {
+            "change": "Wijzigen",
+            "qr": "QR-code voor deze betaling",
+            "copy": "{{label}} kopiëren",
+            "address": "Adres",
+            "memo": "Memo",
+            "tag": "Destination tag",
+            "memoNeeded": "Vermeld de {{memo}}, anders gaat de betaling verloren.",
+            "only": "Verstuur alleen <b>{{coin}}</b> via het <b>{{network}}</b>-netwerk.",
+            "wallet": "Openen in wallet",
+            "expires": "Adres verloopt over {{time}}"
+        },
+        "done": {
+            "monthly": "Je maandelijkse donatie is ingesteld. In elk betaalbewijs staat een link om je donatie te beheren of stop te zetten.",
+            "again": "Nog eens doneren",
+            "startOver": "Opnieuw beginnen",
+            "giftTitle": "Dank je wel!",
+            "giftDetail": "We hebben je cadeaukaart ontvangen. Die telt mee voor het donatiedoel zodra we hem hebben ingewisseld."
+        },
+        "manage": {
+            "link": "Maandelijkse donatie beheren",
+            "title": "Jouw maandelijkse donatie",
+            "find": "Vul het e-mailadres in waarmee je hebt gedoneerd. Dan sturen we je een link om je donatie te beheren of stop te zetten.",
+            "broken": "Die link werkte niet. Vul het e-mailadres in waarmee je hebt gedoneerd, dan sturen we je een nieuwe.",
+            "send": "Mail me een link",
+            "sentTitle": "Check je inbox",
+            "sentDetail": "Als er een maandelijkse donatie bij {{email}} hoort, is er een link onderweg. Kijk ook in je spammap.",
+            "back": "Terug naar doneren",
+            "since": "Sinds",
+            "given": "Tot nu toe gedoneerd",
+            "next": "Volgende betaling",
+            "ends": "Eindigt op",
+            "state": {
+                "active": "Bedankt dat je Monochrome draaiende houdt.",
+                "canceling": "Stopgezet. Er wordt niets meer afgeschreven.",
+                "ended": "Deze maandelijkse donatie is beëindigd."
+            },
+            "cancel": "Donatie stopzetten",
+            "cancelTitle": "Je maandelijkse donatie stopzetten?",
+            "cancelDetail": "Er wordt niets meer afgeschreven. Je kunt altijd weer doneren.",
+            "keep": "Blijven doneren",
+            "resume": "Maandelijks blijven doneren"
         },
         "banner": {
             "title": "Steun Monochrome",

@@ -55,7 +55,8 @@
             "detectedAmount": "{{amount}} erkannt",
             "confirming": "Warte auf Bestätigungen im Netzwerk. Du kannst diese Seite schließen und jederzeit wiederkommen.",
             "waiting": "Warte auf deine Zahlung",
-            "waitingDetail": "Diese Seite aktualisiert sich automatisch, sobald die Zahlung im Netzwerk sichtbar ist."
+            "waitingDetail": "Diese Seite aktualisiert sich automatisch, sobald die Zahlung im Netzwerk sichtbar ist.",
+            "cardWaitingDetail": "Deine Kartenzahlung wird geprüft. Falls du sie nicht abgeschlossen hast, beginne von vorn. Dir wurde nichts berechnet."
         },
         "label": {
             "received": "Erhalten",

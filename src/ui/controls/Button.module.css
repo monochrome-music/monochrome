@@ -33,6 +33,7 @@
 }
 
 .label {
+    line-height: var(--leading-normal);
     overflow: hidden;
     text-overflow: ellipsis;
 }

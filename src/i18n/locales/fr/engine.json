@@ -55,7 +55,8 @@
             "detectedAmount": "Détecté : {{amount}}",
             "confirming": "En attente des confirmations du réseau. Vous pouvez fermer cette page et revenir plus tard.",
             "waiting": "En attente de votre paiement",
-            "waitingDetail": "Cette page se met à jour automatiquement dès que le paiement apparaît sur le réseau."
+            "waitingDetail": "Cette page se met à jour automatiquement dès que le paiement apparaît sur le réseau.",
+            "cardWaitingDetail": "Vérification de votre paiement par carte. Si vous ne l'avez pas terminé, recommencez. Vous n'avez pas été débité."
         },
         "label": {
             "received": "Reçu",

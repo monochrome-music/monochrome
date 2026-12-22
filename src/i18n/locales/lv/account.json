@@ -154,12 +154,11 @@
         "goal": "Ziedojumu mērķis",
         "progress": "Ziedojumu mērķa progress",
         "raisedOf": "savākts no {{goal}}",
-        "count_zero": "{{count}} ziedojumi",
         "count_one": "{{count}} ziedojums",
         "count_other": "{{count}} ziedojumi",
         "none": "Vēl nav ziedojumu",
+        "recurring": "no tiem {{amount}} ik mēnesi",
         "thanks": "Paldies: <b>{{names}}</b>",
-        "thanksMore_zero": "Paldies: <b>{{names}}</b> un vēl {{count}}",
         "thanksMore_one": "Paldies: <b>{{names}}</b> un vēl {{count}}",
         "thanksMore_other": "Paldies: <b>{{names}}</b> un vēl {{count}}",
         "history": "Tavi ziedojumi",
@@ -172,22 +171,138 @@
             "share": "Kopīgot Monochrome"
         },
         "methods": {
+            "label": "Maksājuma veids",
+            "card": "Bankas karte",
             "crypto": "Kripto",
-            "card": "Dāvanu karte"
+            "gift": "Dāvanu karte"
         },
         "reminder": {
             "title": "Ikmēneša atgādinājums",
             "detail": "Viena ziņa mēnesī, atteikties var jebkurā laikā.",
-            "method": "Atgādinājuma maksājuma veids",
             "contact": "Discord lietotājvārds, lietotāja ID vai e-pasts",
             "contactRequired": "Ievadi savu Discord lietotājvārdu, lietotāja ID vai e-pastu.",
-            "set": "Iestatīt atgādinājumu",
-            "setting": "Iestata atgādinājumu…"
+            "set": "Iestatīt atgādinājumu"
+        },
+        "retry": "Mēģināt vēlreiz",
+        "amount": {
+            "label": "Summa",
+            "frequency": "Cik bieži",
+            "monthly": "Katru mēnesi",
+            "once": "Vienreiz",
+            "perMonth": "/ mēnesī",
+            "invalid": "Ievadi summu no {{min}} līdz {{max}}."
+        },
+        "email": {
+            "label": "E-pasts",
+            "hint": "Uz to nosūtīsim čeku.",
+            "hintMonthly": "Uz to sūtīsim čekus un saiti, ar kuru atcelt jebkurā laikā.",
+            "invalid": "Ievadi derīgu e-pasta adresi."
+        },
+        "coin": {
+            "label": "Kriptovalūta",
+            "quote": "Tev būs jānosūta aptuveni {{amount}}.",
+            "raised": "Tas ir mazāk par {{coin}} minimumu, tāpēc tev būs jānosūta {{amount}}."
+        },
+        "gift": {
+            "type": "Dāvanu kartes veids",
+            "other": "Cita",
+            "razer1": "Atver <a>razer.com/gift-cards</a> un atrodi <b>Razer Gift Card (eGift)</b>.",
+            "razer2": "Izvēlies summu, pievieno karti grozam un samaksā.",
+            "razer3": "Razer atsūtīs kodu uz e-pastu. Ievadi to zemāk.",
+            "apple1": "Atver <a>Apple dāvanu karti Amazon veikalā</a> un izvēlies summu.",
+            "apple2": "Kā piegādes veidu izvēlies <b>Shareable link</b> (kopīgojama saite) un samaksā.",
+            "apple3": "Nokopē saiti no sava Amazon pasūtījuma un ievadi to zemāk.",
+            "other1": "Nopērc digitālo dāvanu karti jebkurā lielā veikalā.",
+            "other2": "Norādi, kas tā ir par karti, un ievadi kodu zemāk.",
+            "pictures": "Rādīt ekrānuzņēmumus",
+            "which": "Kura dāvanu karte?",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "Norādi, kas tā ir par dāvanu karti.",
+            "code": "Dāvanu kartes kods",
+            "codeHint": "Vairākas kartes? Raksti katru kodu savā rindā.",
+            "link": "Kopīgojama saite",
+            "codeRequired": "Ievadi dāvanu kartes kodu vai saiti.",
+            "amount": "Summa kartē",
+            "amountRequired": "Ievadi, cik naudas ir kartē."
+        },
+        "extras": {
+            "title": "Pievienot vārdu vai ziņu",
+            "name": "Vārds",
+            "message": "Ziņa",
+            "discord": "Discord konts",
+            "discordHint": "Mēs tev pateiksimies savā Discord serverī.",
+            "search": "Meklēt pēc lietotājvārda",
+            "nobody": "Mūsu serverī neviens tāds nav atrasts.",
+            "remove": "Noņemt Discord kontu"
+        },
+        "submit": {
+            "card": "Turpināt uz maksājumu",
+            "crypto": "Saņemt adresi",
+            "gift": "Nosūtīt dāvanu karti",
+            "browser": "Turpināt pārlūkā",
+            "browserHint": "Karšu maksājumi tiek atvērti mūsu vietnē."
+        },
+        "card": {
+            "monthly": "{{amount}} mēnesī",
+            "once": "{{amount}} vienreiz",
+            "payMonthly": "Ziedot {{amount}} mēnesī",
+            "pay": "Ziedot {{amount}}",
+            "secure": "Maksājumu apstrādā Stripe. Mēs nekad neredzam tavas kartes datus.",
+            "agree": "Ziedojot tu atļauj Monochrome katru mēnesi iekasēt {{amount}} no tavas kartes, līdz ziedojumu atcelsi.",
+            "loadFailed": "Neizdevās ielādēt kartes veidlapu. Pārbaudi savienojumu vai reklāmu bloķētāju.",
+            "failed": "Maksājums neizdevās. Mēģini vēlreiz.",
+            "confirming": "Apstiprinām tavu maksājumu",
+            "fewSeconds": "Parasti tas aizņem dažas sekundes."
+        },
+        "pay": {
+            "change": "Mainīt",
+            "qr": "Šī maksājuma QR kods",
+            "copy": "Kopēt: {{label}}",
+            "address": "Adrese",
+            "memo": "Memo",
+            "tag": "Galamērķa tags",
+            "memoNeeded": "Noteikti aizpildi lauku “{{memo}}”, citādi maksājums pazudīs.",
+            "only": "Sūti tikai <b>{{coin}}</b> tīklā <b>{{network}}</b>.",
+            "wallet": "Atvērt makā",
+            "expires": "Adreses derīgums beigsies pēc {{time}}"
+        },
+        "done": {
+            "monthly": "Tavs ikmēneša ziedojums ir iestatīts. Katrā čekā ir saite, ar kuru to pārvaldīt vai atcelt.",
+            "again": "Ziedot vēlreiz",
+            "startOver": "Sākt no jauna",
+            "giftTitle": "Paldies!",
+            "giftDetail": "Mēs saņēmām tavu dāvanu karti. Tā tiks ieskaitīta mērķī, kad to izmantosim."
+        },
+        "manage": {
+            "link": "Pārvaldīt ikmēneša ziedojumu",
+            "title": "Tavs ikmēneša ziedojums",
+            "find": "Ievadi e-pastu, ko norādīji ziedojot, un mēs nosūtīsim saiti ziedojuma pārvaldībai vai atcelšanai.",
+            "broken": "Šī saite nedarbojās. Ievadi e-pastu, ko norādīji ziedojot, un mēs nosūtīsim jaunu.",
+            "send": "Nosūtīt man saiti",
+            "sentTitle": "Pārbaudi e-pastu",
+            "sentDetail": "Ja ar adresi {{email}} ir saistīts ikmēneša ziedojums, saite jau ir ceļā. Pārbaudi arī mēstuļu mapi.",
+            "back": "Atpakaļ uz ziedošanu",
+            "since": "Kopš",
+            "given": "Līdz šim ziedots",
+            "next": "Nākamais maksājums",
+            "ends": "Beidzas",
+            "state": {
+                "active": "Paldies, ka palīdzi Monochrome darboties.",
+                "canceling": "Atcelts. Nauda vairs netiks iekasēta.",
+                "ended": "Šis ikmēneša ziedojums ir beidzies."
+            },
+            "cancel": "Atcelt ziedojumu",
+            "cancelTitle": "Vai atcelt ikmēneša ziedojumu?",
+            "cancelDetail": "Nauda vairs netiks iekasēta. Vari ziedot atkal jebkurā laikā.",
+            "keep": "Turpināt ziedot",
+            "resume": "Turpināt ik mēnesi"
         },
         "banner": {
             "title": "Atbalsti Monochrome",
             "text": "Patīk mūzika? Monochrome ir bezmaksas, bez reklāmām un pastāv tikai no ziedojumiem.",
             "later": "Varbūt vēlāk"
-        }
+        },
+        "count_zero": "{{count}} ziedojumi",
+        "thanksMore_zero": "Paldies: <b>{{names}}</b> un vēl {{count}}"
     }
 }

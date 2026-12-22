@@ -148,6 +148,7 @@
         "raisedOf": "đã quyên góp trên {{goal}}",
         "count_other": "{{count}} lượt ủng hộ",
         "none": "Chưa có khoản ủng hộ nào",
+        "recurring": "trong đó {{amount}} là hằng tháng",
         "thanks": "Cảm ơn <b>{{names}}</b>",
         "thanksMore_other": "Cảm ơn <b>{{names}}</b> và {{count}} người khác",
         "history": "Các khoản ủng hộ của bạn",
@@ -160,17 +161,131 @@
             "share": "Chia sẻ Monochrome"
         },
         "methods": {
+            "label": "Phương thức thanh toán",
+            "card": "Thẻ ngân hàng",
             "crypto": "Tiền mã hóa",
-            "card": "Thẻ quà tặng"
+            "gift": "Thẻ quà tặng"
         },
         "reminder": {
             "title": "Lời nhắc hằng tháng",
             "detail": "Mỗi tháng một tin nhắn, hủy đăng ký bất cứ lúc nào.",
-            "method": "Phương thức thanh toán cho lời nhắc",
             "contact": "Tên người dùng Discord, ID người dùng hoặc email",
             "contactRequired": "Nhập tên người dùng Discord, ID người dùng hoặc email của bạn.",
-            "set": "Đặt lời nhắc",
-            "setting": "Đang đặt lời nhắc…"
+            "set": "Đặt lời nhắc"
+        },
+        "retry": "Thử lại",
+        "amount": {
+            "label": "Số tiền",
+            "frequency": "Tần suất",
+            "monthly": "Hằng tháng",
+            "once": "Một lần",
+            "perMonth": "/ tháng",
+            "invalid": "Nhập số tiền từ {{min}} đến {{max}}."
+        },
+        "email": {
+            "label": "Email",
+            "hint": "Để gửi biên nhận cho bạn.",
+            "hintMonthly": "Để gửi biên nhận và liên kết hủy bất cứ lúc nào.",
+            "invalid": "Nhập địa chỉ email hợp lệ."
+        },
+        "coin": {
+            "label": "Đồng coin",
+            "quote": "Bạn sẽ gửi khoảng {{amount}}.",
+            "raised": "Số tiền này thấp hơn mức tối thiểu của {{coin}}, nên bạn sẽ gửi {{amount}}."
+        },
+        "gift": {
+            "type": "Loại thẻ quà tặng",
+            "other": "Khác",
+            "razer1": "Mở <a>razer.com/gift-cards</a> và tìm <b>Razer Gift Card (eGift)</b>.",
+            "razer2": "Chọn mệnh giá, thêm vào giỏ hàng rồi thanh toán.",
+            "razer3": "Razer sẽ gửi mã qua email cho bạn. Nhập mã vào bên dưới.",
+            "apple1": "Mở <a>Apple Gift Card trên Amazon</a> và chọn mệnh giá.",
+            "apple2": "Chọn hình thức gửi là <b>Shareable link (liên kết có thể chia sẻ)</b> rồi thanh toán.",
+            "apple3": "Sao chép liên kết từ đơn hàng Amazon và nhập vào bên dưới.",
+            "other1": "Mua thẻ quà tặng điện tử từ bất kỳ cửa hàng lớn nào.",
+            "other2": "Cho chúng tôi biết đó là thẻ quà tặng nào và nhập mã vào bên dưới.",
+            "pictures": "Xem ảnh chụp màn hình",
+            "which": "Thẻ quà tặng nào?",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "Cho chúng tôi biết đó là thẻ quà tặng nào.",
+            "code": "Mã thẻ quà tặng",
+            "codeHint": "Có nhiều thẻ quà tặng? Nhập mỗi mã trên một dòng.",
+            "link": "Liên kết chia sẻ",
+            "codeRequired": "Nhập mã hoặc liên kết của thẻ quà tặng.",
+            "amount": "Mệnh giá thẻ quà tặng",
+            "amountRequired": "Nhập mệnh giá của thẻ quà tặng."
+        },
+        "extras": {
+            "title": "Thêm tên hoặc lời nhắn",
+            "name": "Tên",
+            "message": "Lời nhắn",
+            "discord": "Tài khoản Discord",
+            "discordHint": "Chúng tôi sẽ cảm ơn bạn trong máy chủ Discord.",
+            "search": "Tìm theo tên người dùng",
+            "nobody": "Không tìm thấy ai phù hợp trong máy chủ.",
+            "remove": "Gỡ tài khoản Discord"
+        },
+        "submit": {
+            "card": "Tiếp tục thanh toán",
+            "crypto": "Lấy địa chỉ",
+            "gift": "Gửi thẻ quà tặng",
+            "browser": "Tiếp tục trong trình duyệt",
+            "browserHint": "Thanh toán bằng thẻ ngân hàng sẽ mở trên trang web của chúng tôi."
+        },
+        "card": {
+            "monthly": "{{amount}} mỗi tháng",
+            "once": "{{amount}} một lần",
+            "payMonthly": "Ủng hộ {{amount}} mỗi tháng",
+            "pay": "Ủng hộ {{amount}}",
+            "secure": "Stripe xử lý thanh toán. Chúng tôi không bao giờ thấy thông tin thẻ của bạn.",
+            "agree": "Khi ủng hộ, bạn cho phép Monochrome trừ {{amount}} từ thẻ của bạn mỗi tháng cho đến khi bạn hủy.",
+            "loadFailed": "Không thể tải biểu mẫu thẻ. Hãy kiểm tra kết nối hoặc trình chặn quảng cáo.",
+            "failed": "Thanh toán không thành công. Hãy thử lại.",
+            "confirming": "Đang xác nhận thanh toán",
+            "fewSeconds": "Thường chỉ mất vài giây."
+        },
+        "pay": {
+            "change": "Thay đổi",
+            "qr": "Mã QR cho khoản thanh toán này",
+            "copy": "Sao chép {{label}}",
+            "address": "Địa chỉ",
+            "memo": "Memo",
+            "tag": "Tag đích",
+            "memoNeeded": "Nhớ điền {{memo}}, nếu không khoản tiền sẽ bị mất.",
+            "only": "Chỉ gửi <b>{{coin}}</b> trên mạng <b>{{network}}</b>.",
+            "wallet": "Mở trong ví",
+            "expires": "Địa chỉ hết hạn sau {{time}}"
+        },
+        "done": {
+            "monthly": "Khoản ủng hộ hằng tháng đã được thiết lập. Mỗi biên nhận đều có liên kết để quản lý hoặc hủy.",
+            "again": "Ủng hộ lần nữa",
+            "startOver": "Bắt đầu lại",
+            "giftTitle": "Cảm ơn bạn!",
+            "giftDetail": "Chúng tôi đã nhận được thẻ quà tặng của bạn. Số tiền sẽ được tính vào mục tiêu sau khi chúng tôi đổi thẻ."
+        },
+        "manage": {
+            "link": "Quản lý ủng hộ hằng tháng",
+            "title": "Khoản ủng hộ hằng tháng của bạn",
+            "find": "Nhập email bạn đã dùng khi ủng hộ, chúng tôi sẽ gửi liên kết để quản lý hoặc hủy.",
+            "broken": "Liên kết đó không hoạt động. Nhập email bạn đã dùng khi ủng hộ, chúng tôi sẽ gửi liên kết mới.",
+            "send": "Gửi liên kết cho tôi",
+            "sentTitle": "Kiểm tra hộp thư đến",
+            "sentDetail": "Nếu {{email}} có khoản ủng hộ hằng tháng, liên kết sẽ sớm được gửi đến. Hãy kiểm tra cả thư mục spam.",
+            "back": "Quay lại trang ủng hộ",
+            "since": "Từ ngày",
+            "given": "Đã ủng hộ đến nay",
+            "next": "Lần thanh toán tới",
+            "ends": "Kết thúc",
+            "state": {
+                "active": "Cảm ơn bạn đã giúp Monochrome tiếp tục hoạt động.",
+                "canceling": "Đã hủy. Bạn sẽ không bị trừ tiền nữa.",
+                "ended": "Khoản ủng hộ hằng tháng này đã kết thúc."
+            },
+            "cancel": "Hủy ủng hộ",
+            "cancelTitle": "Hủy khoản ủng hộ hằng tháng?",
+            "cancelDetail": "Bạn sẽ không bị trừ tiền nữa. Bạn có thể ủng hộ lại bất cứ lúc nào.",
+            "keep": "Tiếp tục ủng hộ",
+            "resume": "Tiếp tục ủng hộ hằng tháng"
         },
         "banner": {
             "title": "Ủng hộ Monochrome",

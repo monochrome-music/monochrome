@@ -55,7 +55,8 @@
             "detectedAmount": "Detectado: {{amount}}",
             "confirming": "Esperando confirmaciones de la red. Puedes cerrar esta página y volver cuando quieras.",
             "waiting": "Esperando tu pago",
-            "waitingDetail": "Esta página se actualiza sola cuando el pago aparece en la red."
+            "waitingDetail": "Esta página se actualiza sola cuando el pago aparece en la red.",
+            "cardWaitingDetail": "Estamos comprobando tu pago con tarjeta. Si no lo completaste, empieza de nuevo. No se te ha cobrado nada."
         },
         "label": {
             "received": "Recibida",

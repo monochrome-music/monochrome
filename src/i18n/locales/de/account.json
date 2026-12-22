@@ -153,6 +153,7 @@
         "count_one": "{{count}} Spende",
         "count_other": "{{count}} Spenden",
         "none": "Noch keine Spenden",
+        "recurring": "davon {{amount}} monatlich",
         "thanks": "Danke an <b>{{names}}</b>",
         "thanksMore_one": "Danke an <b>{{names}}</b> und {{count}} weitere Person",
         "thanksMore_other": "Danke an <b>{{names}}</b> und {{count}} weitere Personen",
@@ -166,17 +167,131 @@
             "share": "Monochrome teilen"
         },
         "methods": {
+            "label": "Zahlungsmethode",
+            "card": "Karte",
             "crypto": "Krypto",
-            "card": "Geschenkkarte"
+            "gift": "Geschenkkarte"
         },
         "reminder": {
             "title": "Monatliche Erinnerung",
             "detail": "Eine Nachricht pro Monat, jederzeit abbestellbar.",
-            "method": "Zahlungsmethode für die Erinnerung",
             "contact": "Discord-Benutzername, Nutzer-ID oder E-Mail",
             "contactRequired": "Gib deinen Discord-Benutzernamen, deine Nutzer-ID oder E-Mail ein.",
-            "set": "Erinnerung einrichten",
-            "setting": "Erinnerung wird eingerichtet…"
+            "set": "Erinnerung einrichten"
+        },
+        "retry": "Erneut versuchen",
+        "amount": {
+            "label": "Betrag",
+            "frequency": "Wie oft",
+            "monthly": "Monatlich",
+            "once": "Einmalig",
+            "perMonth": "/ Monat",
+            "invalid": "Gib einen Betrag zwischen {{min}} und {{max}} ein."
+        },
+        "email": {
+            "label": "E-Mail",
+            "hint": "Für deine Quittung.",
+            "hintMonthly": "Für Quittungen und den Link, mit dem du jederzeit kündigen kannst.",
+            "invalid": "Gib eine gültige E-Mail-Adresse ein."
+        },
+        "coin": {
+            "label": "Kryptowährung",
+            "quote": "Du sendest ungefähr {{amount}}.",
+            "raised": "Das liegt unter dem Mindestbetrag für {{coin}}, daher sendest du {{amount}}."
+        },
+        "gift": {
+            "type": "Art der Geschenkkarte",
+            "other": "Andere",
+            "razer1": "Öffne <a>razer.com/gift-cards</a> und suche nach <b>Razer Gift Card (eGift)</b>.",
+            "razer2": "Wähle einen Betrag, leg die Karte in den Warenkorb und schließ den Kauf ab.",
+            "razer3": "Razer schickt dir einen Code per E-Mail. Gib ihn unten ein.",
+            "apple1": "Öffne die <a>Apple Gift Card bei Amazon</a> und wähle einen Betrag.",
+            "apple2": "Wähle als Versandart <b>Shareable link</b> (teilbarer Link) und schließ den Kauf ab.",
+            "apple3": "Kopiere den Link aus deiner Amazon-Bestellung und gib ihn unten ein.",
+            "other1": "Kauf eine digitale Geschenkkarte bei einem beliebigen großen Händler.",
+            "other2": "Sag uns, welche es ist, und gib unten den Code ein.",
+            "pictures": "Screenshots anzeigen",
+            "which": "Welche Geschenkkarte?",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "Sag uns, welche Geschenkkarte es ist.",
+            "code": "Geschenkkartencode",
+            "codeHint": "Mehr als eine Geschenkkarte? Schreib jeden Code in eine eigene Zeile.",
+            "link": "Teilbarer Link",
+            "codeRequired": "Gib den Code oder Link der Geschenkkarte ein.",
+            "amount": "Guthaben der Geschenkkarte",
+            "amountRequired": "Gib ein, wie viel Guthaben auf der Geschenkkarte ist."
+        },
+        "extras": {
+            "title": "Name oder Nachricht hinzufügen",
+            "name": "Name",
+            "message": "Nachricht",
+            "discord": "Discord-Konto",
+            "discordHint": "Wir bedanken uns bei dir auf unserem Discord-Server.",
+            "search": "Nach Benutzername suchen",
+            "nobody": "Auf unserem Server wurde niemand gefunden.",
+            "remove": "Discord-Konto entfernen"
+        },
+        "submit": {
+            "card": "Weiter zur Zahlung",
+            "crypto": "Adresse abrufen",
+            "gift": "Geschenkkarte senden",
+            "browser": "Im Browser fortfahren",
+            "browserHint": "Kartenzahlungen werden auf unserer Website geöffnet."
+        },
+        "card": {
+            "monthly": "{{amount}} pro Monat",
+            "once": "{{amount}} einmalig",
+            "payMonthly": "Monatlich {{amount}} spenden",
+            "pay": "{{amount}} spenden",
+            "secure": "Stripe wickelt die Zahlung ab. Wir sehen deine Kartendaten nie.",
+            "agree": "Mit deiner Spende erlaubst du Monochrome, deine Karte jeden Monat mit {{amount}} zu belasten, bis du kündigst.",
+            "loadFailed": "Das Kartenformular konnte nicht geladen werden. Prüfe deine Verbindung oder deinen Werbeblocker.",
+            "failed": "Die Zahlung hat nicht geklappt. Versuch es noch einmal.",
+            "confirming": "Zahlung wird bestätigt",
+            "fewSeconds": "Das dauert normalerweise nur ein paar Sekunden."
+        },
+        "pay": {
+            "change": "Ändern",
+            "qr": "QR-Code für diese Zahlung",
+            "copy": "{{label}} kopieren",
+            "address": "Adresse",
+            "memo": "Memo",
+            "tag": "Destination Tag",
+            "memoNeeded": "Unbedingt angeben: {{memo}}. Sonst geht die Zahlung verloren.",
+            "only": "Sende nur <b>{{coin}}</b> über das Netzwerk <b>{{network}}</b>.",
+            "wallet": "In Wallet öffnen",
+            "expires": "Adresse läuft in {{time}} ab"
+        },
+        "done": {
+            "monthly": "Deine monatliche Spende ist eingerichtet. In jeder Quittung findest du einen Link, um sie zu verwalten oder zu kündigen.",
+            "again": "Noch mal spenden",
+            "startOver": "Neu beginnen",
+            "giftTitle": "Vielen Dank!",
+            "giftDetail": "Wir haben deine Geschenkkarte erhalten. Sie zählt zum Spendenziel, sobald wir sie eingelöst haben."
+        },
+        "manage": {
+            "link": "Monatliche Spende verwalten",
+            "title": "Deine monatliche Spende",
+            "find": "Gib die E-Mail-Adresse ein, mit der du gespendet hast. Wir schicken dir dann einen Link zum Verwalten oder Kündigen.",
+            "broken": "Der Link hat nicht funktioniert. Gib die E-Mail-Adresse ein, mit der du gespendet hast, und wir schicken dir einen neuen.",
+            "send": "Link zusenden",
+            "sentTitle": "Schau in dein Postfach",
+            "sentDetail": "Falls es zu {{email}} eine monatliche Spende gibt, ist ein Link unterwegs. Schau auch im Spam-Ordner nach.",
+            "back": "Zurück zum Spenden",
+            "since": "Seit",
+            "given": "Bisher gespendet",
+            "next": "Nächste Zahlung",
+            "ends": "Endet am",
+            "state": {
+                "active": "Danke, dass du Monochrome am Laufen hältst.",
+                "canceling": "Gekündigt. Es wird nichts mehr abgebucht.",
+                "ended": "Diese monatliche Spende ist beendet."
+            },
+            "cancel": "Spende kündigen",
+            "cancelTitle": "Monatliche Spende kündigen?",
+            "cancelDetail": "Es wird nichts mehr abgebucht. Du kannst jederzeit wieder spenden.",
+            "keep": "Weiter spenden",
+            "resume": "Monatlich weiterspenden"
         },
         "banner": {
             "title": "Monochrome unterstützen",

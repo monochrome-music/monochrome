@@ -159,14 +159,11 @@
         "progress": "Postęp zbiórki",
         "raisedOf": "zebrano z {{goal}}",
         "count_one": "{{count}} darowizna",
-        "count_few": "{{count}} darowizny",
-        "count_many": "{{count}} darowizn",
         "count_other": "{{count}} darowizny",
         "none": "Brak darowizn",
+        "recurring": "z tego {{amount}} co miesiąc",
         "thanks": "Dziękujemy: <b>{{names}}</b>",
         "thanksMore_one": "Dziękujemy: <b>{{names}}</b> i {{count}} innej osobie",
-        "thanksMore_few": "Dziękujemy: <b>{{names}}</b> i {{count}} innym osobom",
-        "thanksMore_many": "Dziękujemy: <b>{{names}}</b> i {{count}} innym osobom",
         "thanksMore_other": "Dziękujemy: <b>{{names}}</b> i {{count}} innej osoby",
         "history": "Twoje darowizny",
         "linkCopied": "Skopiowano link",
@@ -178,22 +175,140 @@
             "share": "Poleć Monochrome"
         },
         "methods": {
+            "label": "Metoda płatności",
+            "card": "Karta płatnicza",
             "crypto": "Krypto",
-            "card": "Karta podarunkowa"
+            "gift": "Karta podarunkowa"
         },
         "reminder": {
             "title": "Comiesięczne przypomnienie",
             "detail": "Jedna wiadomość w miesiącu, rezygnacja w każdej chwili.",
-            "method": "Metoda płatności w przypomnieniu",
             "contact": "Nazwa użytkownika Discord, ID użytkownika lub e-mail",
             "contactRequired": "Podaj nazwę użytkownika Discord, ID użytkownika lub e-mail.",
-            "set": "Ustaw przypomnienie",
-            "setting": "Ustawianie przypomnienia…"
+            "set": "Ustaw przypomnienie"
+        },
+        "retry": "Spróbuj ponownie",
+        "amount": {
+            "label": "Kwota",
+            "frequency": "Jak często",
+            "monthly": "Co miesiąc",
+            "once": "Jednorazowo",
+            "perMonth": "/ mies.",
+            "invalid": "Podaj kwotę od {{min}} do {{max}}."
+        },
+        "email": {
+            "label": "E-mail",
+            "hint": "Wyślemy na niego potwierdzenie.",
+            "hintMonthly": "Wyślemy na niego potwierdzenia i link do rezygnacji w każdej chwili.",
+            "invalid": "Podaj prawidłowy adres e-mail."
+        },
+        "coin": {
+            "label": "Kryptowaluta",
+            "quote": "Do wysłania: około {{amount}}.",
+            "raised": "To mniej niż minimum dla {{coin}}, więc do wysłania będzie {{amount}}."
+        },
+        "gift": {
+            "type": "Rodzaj karty podarunkowej",
+            "other": "Inna",
+            "razer1": "Otwórz <a>razer.com/gift-cards</a> i znajdź <b>Razer Gift Card (eGift)</b>.",
+            "razer2": "Wybierz kwotę, dodaj kartę do koszyka i zapłać.",
+            "razer3": "Razer wyśle Ci kod e-mailem. Wpisz go poniżej.",
+            "apple1": "Otwórz <a>kartę podarunkową Apple na Amazonie</a> i wybierz kwotę.",
+            "apple2": "Jako sposób dostawy wybierz <b>Shareable link</b> (link do udostępnienia) i zapłać.",
+            "apple3": "Skopiuj link ze swojego zamówienia na Amazonie i wklej go poniżej.",
+            "other1": "Kup cyfrową kartę podarunkową w dowolnym dużym sklepie.",
+            "other2": "Napisz, jaka to karta, i wpisz kod poniżej.",
+            "pictures": "Pokaż zrzuty ekranu",
+            "which": "Jaka to karta podarunkowa?",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "Napisz, jaka to karta podarunkowa.",
+            "code": "Kod karty podarunkowej",
+            "codeHint": "Masz więcej niż jedną kartę? Wpisz każdy kod w osobnym wierszu.",
+            "link": "Link do udostępnienia",
+            "codeRequired": "Podaj kod lub link do karty podarunkowej.",
+            "amount": "Kwota na karcie",
+            "amountRequired": "Podaj, ile jest na karcie."
+        },
+        "extras": {
+            "title": "Dodaj imię lub wiadomość",
+            "name": "Imię",
+            "message": "Wiadomość",
+            "discord": "Konto Discord",
+            "discordHint": "Podziękujemy Ci na naszym serwerze Discord.",
+            "search": "Szukaj po nazwie użytkownika",
+            "nobody": "Nie ma takiej osoby na naszym serwerze.",
+            "remove": "Usuń konto Discord"
+        },
+        "submit": {
+            "card": "Przejdź do płatności",
+            "crypto": "Pokaż adres",
+            "gift": "Wyślij kartę",
+            "browser": "Otwórz w przeglądarce",
+            "browserHint": "Płatności kartą otwierają się na naszej stronie."
+        },
+        "card": {
+            "monthly": "{{amount}} miesięcznie",
+            "once": "{{amount}} jednorazowo",
+            "payMonthly": "Wpłacaj {{amount}} miesięcznie",
+            "pay": "Wpłać {{amount}}",
+            "secure": "Płatność obsługuje Stripe. Nigdy nie widzimy danych Twojej karty.",
+            "agree": "Przekazując darowiznę, zgadzasz się, aby Monochrome co miesiąc pobierał z Twojej karty {{amount}}, dopóki nie zrezygnujesz.",
+            "loadFailed": "Nie udało się wczytać formularza karty. Sprawdź połączenie lub bloker reklam.",
+            "failed": "Płatność się nie powiodła. Spróbuj ponownie.",
+            "confirming": "Potwierdzamy płatność",
+            "fewSeconds": "Zwykle trwa to kilka sekund."
+        },
+        "pay": {
+            "change": "Zmień",
+            "qr": "Kod QR do tej płatności",
+            "copy": "Kopiuj: {{label}}",
+            "address": "Adres",
+            "memo": "Memo",
+            "tag": "Tag docelowy",
+            "memoNeeded": "Wypełnij pole „{{memo}}”, inaczej płatność przepadnie.",
+            "only": "Wysyłaj tylko <b>{{coin}}</b> w sieci <b>{{network}}</b>.",
+            "wallet": "Otwórz w portfelu",
+            "expires": "Adres wygaśnie za {{time}}"
+        },
+        "done": {
+            "monthly": "Twoja comiesięczna darowizna jest ustawiona. W każdym potwierdzeniu znajdziesz link, by nią zarządzać lub ją anulować.",
+            "again": "Wpłać ponownie",
+            "startOver": "Zacznij od nowa",
+            "giftTitle": "Dziękujemy!",
+            "giftDetail": "Mamy Twoją kartę podarunkową. Doliczymy ją do celu, gdy ją zrealizujemy."
+        },
+        "manage": {
+            "link": "Zarządzaj comiesięczną darowizną",
+            "title": "Twoja comiesięczna darowizna",
+            "find": "Podaj e-mail użyty przy darowiźnie, a wyślemy Ci link do zarządzania nią lub jej anulowania.",
+            "broken": "Ten link nie zadziałał. Podaj e-mail użyty przy darowiźnie, a wyślemy Ci nowy.",
+            "send": "Wyślij mi link",
+            "sentTitle": "Sprawdź skrzynkę",
+            "sentDetail": "Jeśli z adresem {{email}} jest powiązana comiesięczna darowizna, link jest już w drodze. Sprawdź też folder ze spamem.",
+            "back": "Wróć do wpłaty",
+            "since": "Od",
+            "given": "Wpłacono dotąd",
+            "next": "Następna płatność",
+            "ends": "Koniec",
+            "state": {
+                "active": "Dziękujemy, że pomagasz utrzymać Monochrome.",
+                "canceling": "Anulowano. Nie pobierzemy już żadnej opłaty.",
+                "ended": "Ta comiesięczna darowizna się zakończyła."
+            },
+            "cancel": "Anuluj darowiznę",
+            "cancelTitle": "Anulować comiesięczną darowiznę?",
+            "cancelDetail": "Nie pobierzemy już żadnej opłaty. Zawsze możesz wesprzeć nas ponownie.",
+            "keep": "Wspieraj dalej",
+            "resume": "Wspieraj dalej co miesiąc"
         },
         "banner": {
             "title": "Wesprzyj Monochrome",
             "text": "Podoba Ci się muzyka? Monochrome jest darmowy, nie ma reklam i działa wyłącznie dzięki darowiznom.",
             "later": "Może później"
-        }
+        },
+        "count_few": "{{count}} darowizny",
+        "count_many": "{{count}} darowizn",
+        "thanksMore_few": "Dziękujemy: <b>{{names}}</b> i {{count}} innym osobom",
+        "thanksMore_many": "Dziękujemy: <b>{{names}}</b> i {{count}} innym osobom"
     }
 }

@@ -155,12 +155,11 @@
         "progress": "Progresul obiectivului de donații",
         "raisedOf": "strânși din {{goal}}",
         "count_one": "{{count}} donație",
-        "count_few": "{{count}} donații",
         "count_other": "{{count}} de donații",
         "none": "Încă nu există donații",
+        "recurring": "din care {{amount}} lunar",
         "thanks": "Mulțumim: <b>{{names}}</b>",
         "thanksMore_one": "Mulțumim: <b>{{names}}</b> și încă {{count}} persoană",
-        "thanksMore_few": "Mulțumim: <b>{{names}}</b> și încă {{count}} persoane",
         "thanksMore_other": "Mulțumim: <b>{{names}}</b> și încă {{count}} de persoane",
         "history": "Donațiile tale",
         "linkCopied": "Link copiat",
@@ -172,22 +171,138 @@
             "share": "Distribuie Monochrome"
         },
         "methods": {
+            "label": "Metodă de plată",
+            "card": "Card bancar",
             "crypto": "Cripto",
-            "card": "Card cadou"
+            "gift": "Card cadou"
         },
         "reminder": {
             "title": "Memento lunar",
             "detail": "Un mesaj pe lună, te poți dezabona oricând.",
-            "method": "Metodă de plată pentru memento",
             "contact": "Nume de utilizator Discord, ID de utilizator sau e-mail",
             "contactRequired": "Introdu numele de utilizator Discord, ID-ul de utilizator sau adresa de e-mail.",
-            "set": "Setează mementoul",
-            "setting": "Se setează mementoul…"
+            "set": "Setează mementoul"
+        },
+        "retry": "Încearcă din nou",
+        "amount": {
+            "label": "Sumă",
+            "frequency": "Cât de des",
+            "monthly": "Lunar",
+            "once": "O singură dată",
+            "perMonth": "/ lună",
+            "invalid": "Introdu o sumă între {{min}} și {{max}}."
+        },
+        "email": {
+            "label": "E-mail",
+            "hint": "Pentru chitanță.",
+            "hintMonthly": "Pentru chitanțe și linkul cu care poți anula oricând.",
+            "invalid": "Introdu o adresă de e-mail validă."
+        },
+        "coin": {
+            "label": "Criptomonedă",
+            "quote": "Vei trimite aproximativ {{amount}}.",
+            "raised": "Suma e sub minimul pentru {{coin}}, așa că vei trimite {{amount}}."
+        },
+        "gift": {
+            "type": "Tipul cardului cadou",
+            "other": "Altul",
+            "razer1": "Deschide <a>razer.com/gift-cards</a> și caută <b>Razer Gift Card (eGift)</b>.",
+            "razer2": "Alege o sumă, adaugă cardul cadou în coș și finalizează comanda.",
+            "razer3": "Razer îți trimite un cod pe e-mail. Introdu-l mai jos.",
+            "apple1": "Deschide pagina pentru <a>cardul cadou Apple pe Amazon</a> și alege o sumă.",
+            "apple2": "La livrare, alege <b>Shareable link</b> (link de distribuit) și finalizează comanda.",
+            "apple3": "Copiază linkul din comanda ta Amazon și introdu-l mai jos.",
+            "other1": "Cumpără un card cadou digital de la orice magazin mare.",
+            "other2": "Spune-ne ce card cadou este și introdu codul mai jos.",
+            "pictures": "Arată capturile de ecran",
+            "which": "Ce card cadou?",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "Spune-ne ce card cadou este.",
+            "code": "Codul cardului cadou",
+            "codeHint": "Ai mai multe carduri cadou? Scrie fiecare cod pe un rând separat.",
+            "link": "Link de distribuit",
+            "codeRequired": "Introdu codul sau linkul cardului cadou.",
+            "amount": "Suma de pe cardul cadou",
+            "amountRequired": "Introdu suma de pe cardul cadou."
+        },
+        "extras": {
+            "title": "Adaugă un nume sau un mesaj",
+            "name": "Nume",
+            "message": "Mesaj",
+            "discord": "Cont Discord",
+            "discordHint": "Îți vom mulțumi pe serverul nostru de Discord.",
+            "search": "Caută după numele de utilizator",
+            "nobody": "Nu am găsit pe nimeni pe serverul nostru.",
+            "remove": "Elimină contul Discord"
+        },
+        "submit": {
+            "card": "Continuă spre plată",
+            "crypto": "Obține adresa",
+            "gift": "Trimite cardul cadou",
+            "browser": "Continuă în browser",
+            "browserHint": "Plățile cu cardul se deschid pe site-ul nostru."
+        },
+        "card": {
+            "monthly": "{{amount}} pe lună",
+            "once": "{{amount}} o singură dată",
+            "payMonthly": "Donează {{amount}} lunar",
+            "pay": "Donează {{amount}}",
+            "secure": "Plata este procesată de Stripe. Nu vedem niciodată datele cardului tău.",
+            "agree": "Donând, permiți ca Monochrome să îți debiteze cardul cu {{amount}} în fiecare lună, până când anulezi.",
+            "loadFailed": "Formularul pentru card nu s-a putut încărca. Verifică conexiunea sau programul de blocare a reclamelor.",
+            "failed": "Plata nu a reușit. Încearcă din nou.",
+            "confirming": "Se confirmă plata",
+            "fewSeconds": "De obicei durează câteva secunde."
+        },
+        "pay": {
+            "change": "Schimbă",
+            "qr": "Cod QR pentru această plată",
+            "copy": "Copiază: {{label}}",
+            "address": "Adresă",
+            "memo": "Memo",
+            "tag": "Tag de destinație",
+            "memoNeeded": "Nu uita să incluzi: {{memo}}. Altfel, plata se va pierde.",
+            "only": "Trimite doar <b>{{coin}}</b> prin rețeaua <b>{{network}}</b>.",
+            "wallet": "Deschide în portofel",
+            "expires": "Adresa expiră în {{time}}"
+        },
+        "done": {
+            "monthly": "Donația ta lunară este activă. Fiecare chitanță conține un link prin care o poți gestiona sau anula.",
+            "again": "Donează din nou",
+            "startOver": "Ia-o de la capăt",
+            "giftTitle": "Îți mulțumim!",
+            "giftDetail": "Am primit cardul tău cadou. Va conta pentru obiectiv după ce îl folosim."
+        },
+        "manage": {
+            "link": "Gestionează donația lunară",
+            "title": "Donația ta lunară",
+            "find": "Introdu adresa de e-mail cu care ai donat și îți vom trimite un link pentru a gestiona sau anula donația.",
+            "broken": "Linkul nu a funcționat. Introdu adresa de e-mail cu care ai donat și îți vom trimite unul nou.",
+            "send": "Trimite-mi un link",
+            "sentTitle": "Verifică-ți e-mailul",
+            "sentDetail": "Dacă există o donație lunară pentru {{email}}, un link este pe drum. Verifică și dosarul de spam.",
+            "back": "Înapoi la donare",
+            "since": "Din",
+            "given": "Donat până acum",
+            "next": "Următoarea plată",
+            "ends": "Se încheie pe",
+            "state": {
+                "active": "Îți mulțumim că ajuți Monochrome să funcționeze.",
+                "canceling": "Anulată. Nu ți se vor mai retrage bani.",
+                "ended": "Această donație lunară s-a încheiat."
+            },
+            "cancel": "Anulează donația",
+            "cancelTitle": "Anulezi donația lunară?",
+            "cancelDetail": "Nu ți se vor mai retrage bani. Poți dona din nou oricând.",
+            "keep": "Continuă să donezi",
+            "resume": "Continuă să donezi lunar"
         },
         "banner": {
             "title": "Susține Monochrome",
             "text": "Îți place muzica? Monochrome este gratuit, nu are reclame și funcționează exclusiv din donații.",
             "later": "Poate mai târziu"
-        }
+        },
+        "count_few": "{{count}} donații",
+        "thanksMore_few": "Mulțumim: <b>{{names}}</b> și încă {{count}} persoane"
     }
 }

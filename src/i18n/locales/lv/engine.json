@@ -55,7 +55,8 @@
             "detectedAmount": "Konstatēts: {{amount}}",
             "confirming": "Gaida tīkla apstiprinājumus. Vari aizvērt šo lapu un atgriezties jebkurā laikā.",
             "waiting": "Gaida tavu maksājumu",
-            "waitingDetail": "Šī lapa atjaunināsies pati, tiklīdz maksājums būs redzams tīklā."
+            "waitingDetail": "Šī lapa atjaunināsies pati, tiklīdz maksājums būs redzams tīklā.",
+            "cardWaitingDetail": "Pārbaudām tavu kartes maksājumu. Ja to nepabeidzi, sāc no jauna. Nauda nav iekasēta."
         },
         "label": {
             "received": "Saņemts",

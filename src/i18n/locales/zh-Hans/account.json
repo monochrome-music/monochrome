@@ -148,6 +148,7 @@
         "raisedOf": "已筹集，目标 {{goal}}",
         "count_other": "{{count}} 笔捐助",
         "none": "暂无捐助",
+        "recurring": "其中 {{amount}} 为每月捐款",
         "thanks": "感谢 <b>{{names}}</b>",
         "thanksMore_other": "感谢 <b>{{names}}</b> 及另外 {{count}} 位支持者",
         "history": "你的捐助",
@@ -160,17 +161,131 @@
             "share": "分享 Monochrome"
         },
         "methods": {
+            "label": "付款方式",
+            "card": "银行卡",
             "crypto": "加密货币",
-            "card": "礼品卡"
+            "gift": "礼品卡"
         },
         "reminder": {
             "title": "每月提醒",
             "detail": "每月一条消息，可随时退订。",
-            "method": "提醒付款方式",
             "contact": "Discord 用户名、用户 ID 或邮箱",
             "contactRequired": "请输入你的 Discord 用户名、用户 ID 或邮箱。",
-            "set": "设置提醒",
-            "setting": "正在设置提醒…"
+            "set": "设置提醒"
+        },
+        "retry": "重试",
+        "amount": {
+            "label": "金额",
+            "frequency": "捐助频率",
+            "monthly": "每月",
+            "once": "单次",
+            "perMonth": "/ 月",
+            "invalid": "请输入 {{min}} 到 {{max}} 之间的金额。"
+        },
+        "email": {
+            "label": "邮箱",
+            "hint": "用于接收收据。",
+            "hintMonthly": "用于接收收据和取消链接，可随时取消。",
+            "invalid": "请输入有效的邮箱地址。"
+        },
+        "coin": {
+            "label": "币种",
+            "quote": "你将发送约 {{amount}}。",
+            "raised": "该金额低于 {{coin}} 的最低限额，因此你将发送 {{amount}}。"
+        },
+        "gift": {
+            "type": "礼品卡类型",
+            "other": "其他",
+            "razer1": "打开 <a>razer.com/gift-cards</a>，找到 <b>Razer Gift Card (eGift)</b>。",
+            "razer2": "选择金额，加入购物车并结账。",
+            "razer3": "Razer 会通过邮件把卡密发给你，请在下方输入。",
+            "apple1": "打开 <a>Amazon 上的 Apple 礼品卡</a>，选择金额。",
+            "apple2": "将发送方式设为 <b>Shareable link（可分享的链接）</b>，然后结账。",
+            "apple3": "从 Amazon 订单中复制链接，并在下方输入。",
+            "other1": "在任意大型商店购买一张电子礼品卡。",
+            "other2": "告诉我们是哪种礼品卡，并在下方输入卡密。",
+            "pictures": "查看截图",
+            "which": "哪种礼品卡？",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "请告诉我们是哪种礼品卡。",
+            "code": "礼品卡卡密",
+            "codeHint": "不止一张？每行填写一个卡密。",
+            "link": "分享链接",
+            "codeRequired": "请输入礼品卡的卡密或链接。",
+            "amount": "礼品卡面额",
+            "amountRequired": "请输入礼品卡的面额。"
+        },
+        "extras": {
+            "title": "添加名字或留言",
+            "name": "名字",
+            "message": "留言",
+            "discord": "Discord 账号",
+            "discordHint": "我们会在 Discord 服务器里向你致谢。",
+            "search": "按用户名搜索",
+            "nobody": "服务器里没有匹配的用户。",
+            "remove": "移除 Discord 账号"
+        },
+        "submit": {
+            "card": "继续付款",
+            "crypto": "获取地址",
+            "gift": "发送礼品卡",
+            "browser": "在浏览器中继续",
+            "browserHint": "银行卡付款将在我们的网站上进行。"
+        },
+        "card": {
+            "monthly": "每月 {{amount}}",
+            "once": "单次 {{amount}}",
+            "payMonthly": "每月捐助 {{amount}}",
+            "pay": "捐助 {{amount}}",
+            "secure": "付款由 Stripe 处理，我们不会看到你的银行卡信息。",
+            "agree": "捐助即表示你允许 Monochrome 每月从你的银行卡扣款 {{amount}}，直到你取消为止。",
+            "loadFailed": "无法加载银行卡表单。请检查网络连接或广告拦截器。",
+            "failed": "付款未成功，请重试。",
+            "confirming": "正在确认付款",
+            "fewSeconds": "通常只需几秒钟。"
+        },
+        "pay": {
+            "change": "更改",
+            "qr": "此次付款的二维码",
+            "copy": "复制{{label}}",
+            "address": "地址",
+            "memo": "备注（Memo）",
+            "tag": "目标标签（Tag）",
+            "memoNeeded": "请务必填写{{memo}}，否则款项将会丢失。",
+            "only": "请只通过 <b>{{network}}</b> 网络发送 <b>{{coin}}</b>。",
+            "wallet": "在钱包中打开",
+            "expires": "地址将在 {{time}} 后失效"
+        },
+        "done": {
+            "monthly": "每月捐助已设置好。每封收据里都有管理或取消捐助的链接。",
+            "again": "再次捐助",
+            "startOver": "重新开始",
+            "giftTitle": "谢谢你！",
+            "giftDetail": "我们已收到你的礼品卡。兑换后，金额会计入捐助目标。"
+        },
+        "manage": {
+            "link": "管理每月捐助",
+            "title": "你的每月捐助",
+            "find": "输入你捐助时使用的邮箱，我们会给你发送用于管理或取消的链接。",
+            "broken": "该链接无效。输入你捐助时使用的邮箱，我们会给你发送新链接。",
+            "send": "发送链接到邮箱",
+            "sentTitle": "请查看收件箱",
+            "sentDetail": "如果 {{email}} 有每月捐助，链接很快就会送达。也请检查一下垃圾邮件。",
+            "back": "返回捐助页面",
+            "since": "开始日期",
+            "given": "累计捐助",
+            "next": "下次付款",
+            "ends": "结束日期",
+            "state": {
+                "active": "感谢你让 Monochrome 持续运营。",
+                "canceling": "已取消，不会再向你扣款。",
+                "ended": "这项每月捐助已结束。"
+            },
+            "cancel": "取消捐助",
+            "cancelTitle": "要取消每月捐助吗？",
+            "cancelDetail": "不会再向你扣款。你可以随时再次捐助。",
+            "keep": "继续捐助",
+            "resume": "继续每月捐助"
         },
         "banner": {
             "title": "支持 Monochrome",

@@ -55,7 +55,8 @@
             "detectedAmount": "Wykryto {{amount}}",
             "confirming": "Oczekiwanie na potwierdzenia w sieci. Możesz zamknąć tę stronę i wrócić w dowolnym momencie.",
             "waiting": "Oczekiwanie na płatność",
-            "waitingDetail": "Ta strona zaktualizuje się sama, gdy płatność pojawi się w sieci."
+            "waitingDetail": "Ta strona zaktualizuje się sama, gdy płatność pojawi się w sieci.",
+            "cardWaitingDetail": "Sprawdzamy płatność kartą. Jeśli nie została dokończona, zacznij od nowa. Nic nie pobraliśmy."
         },
         "label": {
             "received": "Otrzymano",

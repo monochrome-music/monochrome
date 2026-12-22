@@ -86,10 +86,10 @@ function Goal() {
     );
 }
 
-export function DonateHero() {
+export function DonateIntro() {
     const { t } = useTranslation();
     return (
-        <header className={styles.hero}>
+        <header className={styles.intro}>
             <h1 className={styles.title}>{t('account.donate.title')}</h1>
             <p className={styles.lede}>{t('account.donate.lede')}</p>
             <Goal />

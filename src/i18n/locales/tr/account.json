@@ -153,6 +153,7 @@
         "count_one": "{{count}} bağış",
         "count_other": "{{count}} bağış",
         "none": "Henüz bağış yok",
+        "recurring": "{{amount}} kadarı aylık",
         "thanks": "Teşekkürler: <b>{{names}}</b>",
         "thanksMore_one": "Teşekkürler: <b>{{names}}</b> ve {{count}} kişi daha",
         "thanksMore_other": "Teşekkürler: <b>{{names}}</b> ve {{count}} kişi daha",
@@ -166,17 +167,131 @@
             "share": "Monochrome'u paylaş"
         },
         "methods": {
+            "label": "Ödeme yöntemi",
+            "card": "Kart",
             "crypto": "Kripto",
-            "card": "Hediye kartı"
+            "gift": "Hediye kartı"
         },
         "reminder": {
             "title": "Aylık hatırlatıcı",
             "detail": "Ayda bir mesaj; istediğin zaman abonelikten çık.",
-            "method": "Hatırlatıcı ödeme yöntemi",
             "contact": "Discord kullanıcı adı, kullanıcı kimliği veya e-posta",
             "contactRequired": "Discord kullanıcı adını, kullanıcı kimliğini veya e-posta adresini gir.",
-            "set": "Hatırlatıcı ayarla",
-            "setting": "Hatırlatıcı ayarlanıyor…"
+            "set": "Hatırlatıcı ayarla"
+        },
+        "retry": "Tekrar dene",
+        "amount": {
+            "label": "Tutar",
+            "frequency": "Ne sıklıkla",
+            "monthly": "Aylık",
+            "once": "Tek seferlik",
+            "perMonth": "/ ay",
+            "invalid": "{{min}} ile {{max}} arasında bir tutar gir."
+        },
+        "email": {
+            "label": "E-posta",
+            "hint": "Makbuzun için.",
+            "hintMonthly": "Makbuzlar ve istediğin zaman iptal edebileceğin bağlantı için.",
+            "invalid": "Geçerli bir e-posta adresi gir."
+        },
+        "coin": {
+            "label": "Kripto para",
+            "quote": "Yaklaşık {{amount}} göndereceksin.",
+            "raised": "Bu tutar {{coin}} için alt sınırın altında, bu yüzden {{amount}} göndereceksin."
+        },
+        "gift": {
+            "type": "Hediye kartı türü",
+            "other": "Diğer",
+            "razer1": "<a>razer.com/gift-cards</a> sayfasını aç ve <b>Razer Gift Card (eGift)</b> ürününü bul.",
+            "razer2": "Bir tutar seç, sepetine ekle ve ödemeyi tamamla.",
+            "razer3": "Razer sana e-postayla bir kod gönderir. Kodu aşağıya gir.",
+            "apple1": "<a>Amazon'daki Apple hediye kartını</a> aç ve bir tutar seç.",
+            "apple2": "Teslimat için <b>Shareable link</b> (paylaşılabilir bağlantı) seçeneğini seç ve ödemeyi tamamla.",
+            "apple3": "Amazon siparişindeki bağlantıyı kopyala ve aşağıya gir.",
+            "other1": "Herhangi bir büyük mağazadan dijital hediye kartı satın al.",
+            "other2": "Hangi kart olduğunu belirt ve kodu aşağıya gir.",
+            "pictures": "Ekran görüntülerini göster",
+            "which": "Hangi hediye kartı?",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "Hangi hediye kartı olduğunu belirt.",
+            "code": "Hediye kartı kodu",
+            "codeHint": "Birden fazla kartın mı var? Her kodu ayrı satıra yaz.",
+            "link": "Paylaşılabilir bağlantı",
+            "codeRequired": "Hediye kartının kodunu veya bağlantısını gir.",
+            "amount": "Karttaki tutar",
+            "amountRequired": "Kartta ne kadar olduğunu gir."
+        },
+        "extras": {
+            "title": "Ad veya mesaj ekle",
+            "name": "Ad",
+            "message": "Mesaj",
+            "discord": "Discord hesabı",
+            "discordHint": "Discord sunucumuzda sana teşekkür edeceğiz.",
+            "search": "Kullanıcı adıyla ara",
+            "nobody": "Sunucumuzda eşleşen kimse yok.",
+            "remove": "Discord hesabını kaldır"
+        },
+        "submit": {
+            "card": "Ödemeye geç",
+            "crypto": "Adresi al",
+            "gift": "Hediye kartını gönder",
+            "browser": "Tarayıcıda devam et",
+            "browserHint": "Kartla ödeme web sitemizde açılır."
+        },
+        "card": {
+            "monthly": "Ayda {{amount}}",
+            "once": "Tek seferlik {{amount}}",
+            "payMonthly": "Ayda {{amount}} bağışla",
+            "pay": "{{amount}} bağışla",
+            "secure": "Ödemeyi Stripe işler. Kart bilgilerini hiçbir zaman görmeyiz.",
+            "agree": "Bağış yaparak, sen iptal edene kadar Monochrome'un kartından her ay {{amount}} çekmesine izin verirsin.",
+            "loadFailed": "Kart formu yüklenemedi. Bağlantını veya reklam engelleyicini kontrol et.",
+            "failed": "Ödeme gerçekleşmedi. Tekrar dene.",
+            "confirming": "Ödemen onaylanıyor",
+            "fewSeconds": "Bu genellikle birkaç saniye sürer."
+        },
+        "pay": {
+            "change": "Değiştir",
+            "qr": "Bu ödemenin QR kodu",
+            "copy": "Kopyala: {{label}}",
+            "address": "Adres",
+            "memo": "Memo",
+            "tag": "Hedef etiketi",
+            "memoNeeded": "“{{memo}}” alanını mutlaka doldur, yoksa ödeme kaybolur.",
+            "only": "<b>{{network}}</b> ağında yalnızca <b>{{coin}}</b> gönder.",
+            "wallet": "Cüzdanda aç",
+            "expires": "Adresin geçerliliği için kalan süre: {{time}}"
+        },
+        "done": {
+            "monthly": "Aylık bağışın ayarlandı. Her makbuzda bağışını yönetebileceğin veya iptal edebileceğin bir bağlantı var.",
+            "again": "Tekrar bağış yap",
+            "startOver": "Baştan başla",
+            "giftTitle": "Teşekkürler!",
+            "giftDetail": "Hediye kartını aldık. Kartı kullandığımızda hedefe eklenecek."
+        },
+        "manage": {
+            "link": "Aylık bağışı yönet",
+            "title": "Aylık bağışın",
+            "find": "Bağış yaparken kullandığın e-postayı gir, sana yönetim veya iptal için bir bağlantı gönderelim.",
+            "broken": "Bu bağlantı çalışmadı. Bağış yaparken kullandığın e-postayı gir, sana yenisini gönderelim.",
+            "send": "Bağlantı gönder",
+            "sentTitle": "Gelen kutunu kontrol et",
+            "sentDetail": "{{email}} adresine ait aylık bir bağış varsa bağlantı yolda. Spam klasörünü de kontrol et.",
+            "back": "Bağışa dön",
+            "since": "Başlangıç",
+            "given": "Şimdiye kadar bağışlanan",
+            "next": "Sonraki ödeme",
+            "ends": "Bitiş",
+            "state": {
+                "active": "Monochrome'u ayakta tuttuğun için teşekkürler.",
+                "canceling": "İptal edildi. Senden bir daha ücret alınmayacak.",
+                "ended": "Bu aylık bağış sona erdi."
+            },
+            "cancel": "Bağışı iptal et",
+            "cancelTitle": "Aylık bağışın iptal edilsin mi?",
+            "cancelDetail": "Senden bir daha ücret alınmayacak. İstediğin zaman yeniden bağış yapabilirsin.",
+            "keep": "Bağışa devam et",
+            "resume": "Aylık bağışa devam et"
         },
         "banner": {
             "title": "Monochrome'u destekle",

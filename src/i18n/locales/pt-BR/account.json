@@ -156,12 +156,11 @@
         "raisedOf": "arrecadados de {{goal}}",
         "count_one": "{{count}} doação",
         "count_other": "{{count}} doações",
-        "count_many": "{{count}} doações",
         "none": "Nenhuma doação ainda",
+        "recurring": "{{amount}} são mensais",
         "thanks": "Obrigado a <b>{{names}}</b>",
         "thanksMore_one": "Obrigado a <b>{{names}}</b> e mais {{count}}",
         "thanksMore_other": "Obrigado a <b>{{names}}</b> e mais {{count}}",
-        "thanksMore_many": "Obrigado a <b>{{names}}</b> e mais {{count}}",
         "history": "Suas doações",
         "linkCopied": "Link copiado",
         "copyFailed": "Falha ao copiar",
@@ -172,22 +171,138 @@
             "share": "Compartilhar o Monochrome"
         },
         "methods": {
+            "label": "Forma de pagamento",
+            "card": "Cartão",
             "crypto": "Cripto",
-            "card": "Cartão-presente"
+            "gift": "Cartão-presente"
         },
         "reminder": {
             "title": "Lembrete mensal",
             "detail": "Uma mensagem por mês; cancele a inscrição quando quiser.",
-            "method": "Forma de pagamento do lembrete",
             "contact": "Nome de usuário do Discord, ID de usuário ou e-mail",
             "contactRequired": "Informe seu nome de usuário do Discord, ID de usuário ou e-mail.",
-            "set": "Ativar lembrete",
-            "setting": "Ativando lembrete…"
+            "set": "Ativar lembrete"
+        },
+        "retry": "Tentar novamente",
+        "amount": {
+            "label": "Valor",
+            "frequency": "Frequência",
+            "monthly": "Mensal",
+            "once": "Única",
+            "perMonth": "/ mês",
+            "invalid": "Informe um valor entre {{min}} e {{max}}."
+        },
+        "email": {
+            "label": "E-mail",
+            "hint": "Para enviar seu recibo.",
+            "hintMonthly": "Para os recibos e o link para cancelar quando quiser.",
+            "invalid": "Informe um e-mail válido."
+        },
+        "coin": {
+            "label": "Criptomoeda",
+            "quote": "Você vai enviar cerca de {{amount}}.",
+            "raised": "Isso está abaixo do mínimo de {{coin}}, então você vai enviar {{amount}}."
+        },
+        "gift": {
+            "type": "Tipo de cartão-presente",
+            "other": "Outro",
+            "razer1": "Abra <a>razer.com/gift-cards</a> e procure por <b>Razer Gift Card (eGift)</b>.",
+            "razer2": "Escolha um valor, adicione ao carrinho e finalize a compra.",
+            "razer3": "A Razer vai enviar um código por e-mail. Digite-o abaixo.",
+            "apple1": "Abra o <a>cartão-presente da Apple na Amazon</a> e escolha um valor.",
+            "apple2": "Na forma de entrega, escolha <b>Shareable link</b> (link compartilhável) e finalize a compra.",
+            "apple3": "Copie o link do seu pedido na Amazon e cole abaixo.",
+            "other1": "Compre um cartão-presente digital em qualquer grande loja.",
+            "other2": "Diga qual é e digite o código abaixo.",
+            "pictures": "Mostrar capturas de tela",
+            "which": "Qual cartão-presente?",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "Diga qual é o cartão-presente.",
+            "code": "Código do cartão-presente",
+            "codeHint": "Mais de um cartão-presente? Coloque cada código em uma linha.",
+            "link": "Link compartilhável",
+            "codeRequired": "Informe o código ou o link do cartão-presente.",
+            "amount": "Valor do cartão-presente",
+            "amountRequired": "Informe o valor do cartão-presente."
+        },
+        "extras": {
+            "title": "Adicionar nome ou mensagem",
+            "name": "Nome",
+            "message": "Mensagem",
+            "discord": "Conta do Discord",
+            "discordHint": "Vamos agradecer a você no nosso servidor do Discord.",
+            "search": "Buscar por nome de usuário",
+            "nobody": "Ninguém encontrado no nosso servidor.",
+            "remove": "Remover conta do Discord"
+        },
+        "submit": {
+            "card": "Ir para o pagamento",
+            "crypto": "Gerar endereço",
+            "gift": "Enviar cartão-presente",
+            "browser": "Continuar no navegador",
+            "browserHint": "Os pagamentos com cartão abrem no nosso site."
+        },
+        "card": {
+            "monthly": "{{amount}} por mês",
+            "once": "{{amount}} uma única vez",
+            "payMonthly": "Doar {{amount}} por mês",
+            "pay": "Doar {{amount}}",
+            "secure": "O pagamento é processado pela Stripe. Nunca vemos os dados do seu cartão.",
+            "agree": "Ao doar, você autoriza o Monochrome a cobrar {{amount}} no seu cartão todo mês até você cancelar.",
+            "loadFailed": "Não foi possível carregar o formulário do cartão. Verifique sua conexão ou seu bloqueador de anúncios.",
+            "failed": "O pagamento não foi concluído. Tente novamente.",
+            "confirming": "Confirmando seu pagamento",
+            "fewSeconds": "Isso costuma levar alguns segundos."
+        },
+        "pay": {
+            "change": "Alterar",
+            "qr": "QR code deste pagamento",
+            "copy": "Copiar {{label}}",
+            "address": "Endereço",
+            "memo": "Memo",
+            "tag": "Tag de destino",
+            "memoNeeded": "Não se esqueça de incluir: {{memo}}. Sem isso, o pagamento será perdido.",
+            "only": "Envie apenas <b>{{coin}}</b> pela rede <b>{{network}}</b>.",
+            "wallet": "Abrir na carteira",
+            "expires": "O endereço expira em {{time}}"
+        },
+        "done": {
+            "monthly": "Sua doação mensal está ativa. Todo recibo tem um link para gerenciar ou cancelar.",
+            "again": "Doar novamente",
+            "startOver": "Recomeçar",
+            "giftTitle": "Agradecemos!",
+            "giftDetail": "Recebemos seu cartão-presente. Ele vai contar para a meta assim que o resgatarmos."
+        },
+        "manage": {
+            "link": "Gerenciar doação mensal",
+            "title": "Sua doação mensal",
+            "find": "Informe o e-mail que você usou para doar e enviaremos um link para gerenciar ou cancelar.",
+            "broken": "Esse link não funcionou. Informe o e-mail que você usou para doar e enviaremos um novo.",
+            "send": "Receber link",
+            "sentTitle": "Confira seu e-mail",
+            "sentDetail": "Se {{email}} tiver uma doação mensal, um link está a caminho. Confira também a pasta de spam.",
+            "back": "Voltar para a doação",
+            "since": "Desde",
+            "given": "Doado até agora",
+            "next": "Próximo pagamento",
+            "ends": "Termina em",
+            "state": {
+                "active": "Agradecemos por manter o Monochrome no ar.",
+                "canceling": "Cancelada. Você não será cobrado novamente.",
+                "ended": "Esta doação mensal foi encerrada."
+            },
+            "cancel": "Cancelar doação",
+            "cancelTitle": "Cancelar sua doação mensal?",
+            "cancelDetail": "Você não será cobrado novamente. Você pode voltar a doar quando quiser.",
+            "keep": "Continuar doando",
+            "resume": "Continuar doando todo mês"
         },
         "banner": {
             "title": "Apoie o Monochrome",
             "text": "Curtindo a música? O Monochrome é gratuito, não tem anúncios e se mantém só com doações.",
             "later": "Agora não"
-        }
+        },
+        "count_many": "{{count}} doações",
+        "thanksMore_many": "Obrigado a <b>{{names}}</b> e mais {{count}}"
     }
 }

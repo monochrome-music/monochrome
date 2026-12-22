@@ -87,6 +87,7 @@ export function AppRoutes() {
                         <Route path="/parties" component={Parties} />
                         <Route path="/party/:id" component={Party} />
                         <Route path="/donate" component={Donate} />
+                        <Route path="/donate/manage/:sub" component={Donate} />
                         <Route path="/donate/:id" component={Donate} />
                         <Route path="/settings" component={Settings} />
                         <Route path="/about" component={About} />

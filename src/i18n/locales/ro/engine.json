@@ -55,7 +55,8 @@
             "detectedAmount": "Detectat: {{amount}}",
             "confirming": "Se așteaptă confirmările din rețea. Poți închide această pagină și reveni oricând.",
             "waiting": "Se așteaptă plata ta",
-            "waitingDetail": "Pagina se actualizează singură când plata apare în rețea."
+            "waitingDetail": "Pagina se actualizează singură când plata apare în rețea.",
+            "cardWaitingDetail": "Se verifică plata cu cardul. Dacă nu ai finalizat-o, ia-o de la capăt. Nu ți s-au retras bani."
         },
         "label": {
             "received": "Primită",

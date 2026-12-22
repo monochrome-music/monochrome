@@ -148,6 +148,7 @@
         "raisedOf": "已募得（目標 {{goal}}）",
         "count_other": "{{count}} 筆贊助",
         "none": "目前還沒有贊助",
+        "recurring": "其中 {{amount}} 為每月捐款",
         "thanks": "感謝 <b>{{names}}</b>",
         "thanksMore_other": "感謝 <b>{{names}}</b> 及另外 {{count}} 位",
         "history": "你的贊助紀錄",
@@ -160,17 +161,131 @@
             "share": "分享 Monochrome"
         },
         "methods": {
+            "label": "付款方式",
+            "card": "信用卡",
             "crypto": "加密貨幣",
-            "card": "禮物卡"
+            "gift": "禮物卡"
         },
         "reminder": {
             "title": "每月提醒",
             "detail": "每月一則訊息，隨時可取消訂閱。",
-            "method": "提醒的付款方式",
             "contact": "Discord 使用者名稱、使用者 ID 或電子郵件",
             "contactRequired": "請輸入你的 Discord 使用者名稱、使用者 ID 或電子郵件。",
-            "set": "設定提醒",
-            "setting": "正在設定提醒…"
+            "set": "設定提醒"
+        },
+        "retry": "重試",
+        "amount": {
+            "label": "金額",
+            "frequency": "贊助頻率",
+            "monthly": "每月",
+            "once": "單次",
+            "perMonth": "/ 月",
+            "invalid": "請輸入 {{min}} 到 {{max}} 之間的金額。"
+        },
+        "email": {
+            "label": "電子郵件",
+            "hint": "用來寄送收據。",
+            "hintMonthly": "用來寄送收據和取消連結，可隨時取消。",
+            "invalid": "請輸入有效的電子郵件地址。"
+        },
+        "coin": {
+            "label": "幣種",
+            "quote": "你將傳送約 {{amount}}。",
+            "raised": "這個金額低於 {{coin}} 的最低限額，因此你將傳送 {{amount}}。"
+        },
+        "gift": {
+            "type": "禮物卡種類",
+            "other": "其他",
+            "razer1": "開啟 <a>razer.com/gift-cards</a>，找到 <b>Razer Gift Card (eGift)</b>。",
+            "razer2": "選擇金額，加入購物車並結帳。",
+            "razer3": "Razer 會用電子郵件把序號寄給你，請在下方輸入。",
+            "apple1": "開啟 <a>Amazon 上的 Apple 禮物卡</a>，選擇金額。",
+            "apple2": "將寄送方式設為 <b>Shareable link（可分享的連結）</b>，然後結帳。",
+            "apple3": "從 Amazon 訂單複製連結，並在下方輸入。",
+            "other1": "在任何大型商店購買一張數位禮物卡。",
+            "other2": "告訴我們是哪種禮物卡，並在下方輸入序號。",
+            "pictures": "顯示截圖",
+            "which": "哪種禮物卡？",
+            "whichExample": "Amazon, Steam…",
+            "whichRequired": "請告訴我們是哪種禮物卡。",
+            "code": "禮物卡序號",
+            "codeHint": "不只一張？每行輸入一組序號。",
+            "link": "分享連結",
+            "codeRequired": "請輸入禮物卡的序號或連結。",
+            "amount": "禮物卡面額",
+            "amountRequired": "請輸入禮物卡的面額。"
+        },
+        "extras": {
+            "title": "新增名字或留言",
+            "name": "名字",
+            "message": "留言",
+            "discord": "Discord 帳號",
+            "discordHint": "我們會在 Discord 伺服器向你致謝。",
+            "search": "以使用者名稱搜尋",
+            "nobody": "伺服器裡沒有符合的使用者。",
+            "remove": "移除 Discord 帳號"
+        },
+        "submit": {
+            "card": "繼續付款",
+            "crypto": "取得地址",
+            "gift": "送出禮物卡",
+            "browser": "在瀏覽器中繼續",
+            "browserHint": "信用卡付款會在我們的網站上進行。"
+        },
+        "card": {
+            "monthly": "每月 {{amount}}",
+            "once": "單次 {{amount}}",
+            "payMonthly": "每月贊助 {{amount}}",
+            "pay": "贊助 {{amount}}",
+            "secure": "付款由 Stripe 處理，我們不會看到你的卡片資料。",
+            "agree": "贊助即表示你允許 Monochrome 每月從你的卡片扣款 {{amount}}，直到你取消為止。",
+            "loadFailed": "無法載入信用卡表單。請檢查網路連線或廣告攔截器。",
+            "failed": "付款未成功，請再試一次。",
+            "confirming": "正在確認付款",
+            "fewSeconds": "通常只需幾秒鐘。"
+        },
+        "pay": {
+            "change": "變更",
+            "qr": "這筆付款的 QR Code",
+            "copy": "複製{{label}}",
+            "address": "地址",
+            "memo": "備註（Memo）",
+            "tag": "目標標籤（Tag）",
+            "memoNeeded": "請務必填寫{{memo}}，否則款項將會遺失。",
+            "only": "請只透過 <b>{{network}}</b> 網路傳送 <b>{{coin}}</b>。",
+            "wallet": "在錢包中開啟",
+            "expires": "地址將在 {{time}} 後失效"
+        },
+        "done": {
+            "monthly": "每月贊助已設定完成。每封收據都附有管理或取消贊助的連結。",
+            "again": "再次贊助",
+            "startOver": "重新開始",
+            "giftTitle": "謝謝你！",
+            "giftDetail": "我們已收到你的禮物卡。兌換後，金額就會計入贊助目標。"
+        },
+        "manage": {
+            "link": "管理每月贊助",
+            "title": "你的每月贊助",
+            "find": "輸入你贊助時使用的電子郵件，我們會寄給你管理或取消的連結。",
+            "broken": "這個連結無效。輸入你贊助時使用的電子郵件，我們會寄給你新的連結。",
+            "send": "寄連結給我",
+            "sentTitle": "請查看收件匣",
+            "sentDetail": "如果 {{email}} 有每月贊助，連結很快就會寄達。也請檢查垃圾郵件匣。",
+            "back": "返回贊助頁面",
+            "since": "開始日期",
+            "given": "累計贊助",
+            "next": "下次付款",
+            "ends": "結束日期",
+            "state": {
+                "active": "感謝你讓 Monochrome 持續營運。",
+                "canceling": "已取消，不會再向你扣款。",
+                "ended": "這項每月贊助已結束。"
+            },
+            "cancel": "取消贊助",
+            "cancelTitle": "要取消每月贊助嗎？",
+            "cancelDetail": "不會再向你扣款。你隨時可以再次贊助。",
+            "keep": "繼續贊助",
+            "resume": "繼續每月贊助"
         },
         "banner": {
             "title": "支持 Monochrome",

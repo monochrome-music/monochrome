@@ -55,7 +55,8 @@
             "detectedAmount": "已检测到 {{amount}}",
             "confirming": "正在等待网络确认。你可以关闭此页面，稍后随时回来查看。",
             "waiting": "正在等待你的付款",
-            "waitingDetail": "网络上检测到付款后，此页面会自动更新。"
+            "waitingDetail": "网络上检测到付款后，此页面会自动更新。",
+            "cardWaitingDetail": "正在查询你的银行卡付款。如果你没有完成付款，请重新开始。你尚未被扣款。"
         },
         "label": {
             "received": "已收到",
