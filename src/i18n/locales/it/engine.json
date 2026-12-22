@@ -188,6 +188,7 @@
         "tray": {
             "disableDiscord": "Disattiva Discord RPC",
             "enableDiscord": "Attiva Discord RPC",
+            "log": "Mostra file di log",
             "quit": "Esci"
         }
     }

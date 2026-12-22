@@ -194,6 +194,7 @@
         "tray": {
             "disableDiscord": "Вимкнути Discord RPC",
             "enableDiscord": "Увімкнути Discord RPC",
+            "log": "Показати файл журналу",
             "quit": "Вийти"
         }
     }

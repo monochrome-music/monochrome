@@ -78,5 +78,7 @@ export const setVisualizerEnabled = async (enabled: boolean): Promise<void> => {
 
 const subscribeAnalyser = (listener: () => void) => audioGraph.onGraphChange(listener);
 
+export const requestAnalyser = (): (() => void) => audioGraph.request();
+
 export const useAnalyser = (): AnalyserNode | null =>
     useSyncExternalStore(subscribeAnalyser, () => audioGraph.analyserNode);

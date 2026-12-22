@@ -176,6 +176,7 @@
         "tray": {
             "disableDiscord": "Tắt Discord RPC",
             "enableDiscord": "Bật Discord RPC",
+            "log": "Hiện tệp nhật ký",
             "quit": "Thoát"
         }
     }

@@ -3,7 +3,7 @@ import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { createVisualizer, type VisualizerHandle } from '@/engine/visualizers';
 import { usePlayer } from '@/stores/player';
 import { useSetting } from '@/stores/settings';
-import { registerVisualizer, useAnalyser } from './controls';
+import { registerVisualizer, requestAnalyser, useAnalyser } from './controls';
 import styles from './Visualizer.module.css';
 
 const playerVolume = () => {
@@ -55,6 +55,8 @@ export function Visualizer({ cover }: { cover: string | null }) {
     const enabled = useSetting('visualizer');
     const accepted = useSetting('epilepsyWarningDismissed');
     const analyser = useAnalyser();
-    if (!enabled || !accepted || !analyser) return null;
+    const wanted = enabled && accepted;
+    useEffect(() => (wanted ? requestAnalyser() : undefined), [wanted]);
+    if (!wanted || !analyser) return null;
     return <VisualizerCanvas analyser={analyser} cover={cover} />;
 }

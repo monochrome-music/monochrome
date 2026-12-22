@@ -1,4 +1,5 @@
 import type { LyricsTimeEvent, LyricsTimeSource } from '@/engine/lyrics/clock';
+import { audioGraph } from '@/engine/audio/graph';
 import type { PlaybackController } from '@/engine/party/types';
 import type { PlaybackEventSource } from '@/engine/scrobble/types';
 import type { Player } from './player';
@@ -40,7 +41,8 @@ export const createPlaybackController = (player: Player): PlaybackController => 
 export const createLyricsTimeSource = (player: Player): LyricsTimeSource => {
     const { core } = player;
     return {
-        currentTime: () => core.active.currentTime || 0,
+        currentTime: () =>
+            Math.max(0, (core.active.currentTime || 0) - audioGraph.outputLag * core.active.playbackRate),
         paused: () => core.active.paused,
         subscribe: (listener: (event: LyricsTimeEvent) => void) => {
             const offs = [

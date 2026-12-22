@@ -188,6 +188,7 @@
         "tray": {
             "disableDiscord": "Atspējot Discord RPC",
             "enableDiscord": "Iespējot Discord RPC",
+            "log": "Rādīt žurnāla failu",
             "quit": "Iziet"
         }
     }

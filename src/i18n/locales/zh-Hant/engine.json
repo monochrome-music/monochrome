@@ -176,6 +176,7 @@
         "tray": {
             "disableDiscord": "停用 Discord RPC",
             "enableDiscord": "啟用 Discord RPC",
+            "log": "顯示記錄檔",
             "quit": "結束"
         }
     }

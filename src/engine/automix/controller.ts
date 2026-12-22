@@ -278,12 +278,12 @@ export class AutomixController {
     attach(core: PlayerCore): void {
         if (this.core) return;
         this.core = core;
-        for (const element of core.elements) {
+        core.eachElement((element) => {
             element.addEventListener('seeking', () => this.onSeeking(element));
             element.addEventListener('pause', () => this.onPause(element));
             element.addEventListener('play', () => this.onPlay(element));
             element.addEventListener('ratechange', () => this.onRateChange(element));
-        }
+        });
         if (!this.support.supported) return;
         nativeOutput.subscribe(() => this.refresh());
         subscribeSetting(SETTINGS.automix, () => this.refresh());
@@ -308,6 +308,12 @@ export class AutomixController {
         this.revokeBlobs(new Set());
         this.setState('idle');
         this.core?.applyVolume();
+    }
+
+    outputReplaced(): void {
+        this.cancelJob('graph');
+        this.releaseNode();
+        this.workletContext = null;
     }
 
     private invalidatePlan() {
@@ -385,7 +391,7 @@ export class AutomixController {
                 ready = await this.waitForNode(node);
             }
             if (!ready) throw new Error('engine failed to start');
-            if (!this.isEnabled()) {
+            if (!this.isEnabled() || this.graph.context !== ctx) {
                 node.port.postMessage({ type: 'dispose' });
                 return null;
             }

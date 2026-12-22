@@ -23,7 +23,7 @@ const setHandler = (action: MediaSessionAction, handler: MediaSessionActionHandl
 export const registerMediaSessionHandlers = (player: Player): void => {
     const core = player.core;
     setHandler('play', () => {
-        if (!audioGraph.isReady() && !core.native) audioGraph.init(core.active);
+        core.ensureGraph();
         void audioGraph.resume().then(() => core.safePlay().catch(() => player.togglePlay()));
     });
     setHandler('pause', () => player.pause());

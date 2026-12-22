@@ -176,6 +176,7 @@
         "tray": {
             "disableDiscord": "Nonaktifkan Discord RPC",
             "enableDiscord": "Aktifkan Discord RPC",
+            "log": "Tampilkan berkas log",
             "quit": "Keluar"
         }
     }

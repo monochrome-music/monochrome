@@ -1,5 +1,5 @@
 import { audioGraph } from '@/engine/audio/graph';
-import { isIos } from '@/engine/audio/platform';
+import { isIos, isWebKitGtk } from '@/engine/audio/platform';
 import { addToHistory } from '@/engine/storage/history';
 import { getSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
@@ -20,7 +20,10 @@ interface ListenerActions {
     registerMediaSession(): void;
 }
 
+const PARK_AFTER_MS = 5000;
+
 export const attachListeners = (core: PlayerCore, actions: ListenerActions): void => {
+    let parkTimer: ReturnType<typeof setTimeout> | undefined;
     let historyLoggedId: string | null = null;
     let startedTrackId: string | null = null;
     let lastPositionSave = 0;
@@ -34,6 +37,7 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
     const onTimeUpdate = (element: HTMLAudioElement) => {
         if (core.loading) return;
         const { currentTime, duration } = element;
+        core.notePosition(currentTime);
         const holding = core.mix.holding();
         const silence = core.silence.enabled && !holding && !core.native ? core.silence.current(core.track) : null;
         if (silence && !core.silence.skipped && silence.leading > MIN_LEADING_S && currentTime < silence.leading) {
@@ -119,7 +123,9 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
             if (isActive()) core.applyEffects();
         });
         on('loadstart', () => {
-            if (isActive()) historyLoggedId = null;
+            if (!isActive()) return;
+            audioGraph.lag.refill();
+            historyLoggedId = null;
         });
         on('play', () => {
             if (!isActive()) return;
@@ -129,6 +135,10 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
                 core.applyVolume();
             }
             void audioGraph.resume();
+            if (isWebKitGtk && audioGraph.isReady()) {
+                audioGraph.lag.play(performance.now());
+                void core.reopenOutput({ onlyIfFrozen: true });
+            }
             const track = core.track;
             if (track && track.id !== startedTrackId) {
                 startedTrackId = track.id;
@@ -143,6 +153,11 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
             clearBuffering();
             clearStall();
             if (!isActive()) return;
+            audioGraph.lag.pause(performance.now());
+            if (isWebKitGtk) {
+                clearTimeout(parkTimer);
+                parkTimer = setTimeout(() => void core.parkOutput(), PARK_AFTER_MS);
+            }
             setMediaPlaybackState(false);
             core.updatePosition();
             persistPosition();
@@ -163,6 +178,8 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
         });
         on('seeked', () => {
             if (!isActive()) return;
+            audioGraph.lag.refill();
+            core.notePosition(element.currentTime);
             persistPosition();
             core.events.emit('seeked', element.currentTime);
         });
@@ -170,6 +187,7 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
             if (!isActive()) return;
             core.updatePosition();
             core.notify();
+            core.events.emit('metadata');
         });
         on('durationchange', () => {
             if (isActive()) core.notify();
@@ -181,11 +199,13 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
             clearBuffering();
             if (!isActive() || !element.src) return;
             core.setLoading(false);
+            core.events.emit('log', `media error ${element.error?.code ?? '?'} ${element.error?.message ?? ''}`);
+            if (isWebKitGtk && core.recoverOutput()) return;
             if (core.track && isRetryableMediaError(element.error?.code)) actions.retryStream();
         });
     };
 
-    for (const element of core.elements) attach(element);
+    core.eachElement(attach);
 
     document.addEventListener('visibilitychange', () => {
         const playing = !core.active.paused;
@@ -195,7 +215,7 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
             return;
         }
         if (playing) {
-            if (!audioGraph.isReady() && !core.native) audioGraph.init(core.active);
+            core.ensureGraph();
             void audioGraph.resume();
         } else if (core.autoplayBlocked) {
             void core.safePlay();

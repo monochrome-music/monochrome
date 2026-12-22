@@ -206,6 +206,7 @@
         "tray": {
             "disableDiscord": "تعطيل حالة Discord",
             "enableDiscord": "تفعيل حالة Discord",
+            "log": "إظهار ملف السجل",
             "quit": "إنهاء"
         }
     }

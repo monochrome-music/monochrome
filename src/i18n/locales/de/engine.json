@@ -182,6 +182,7 @@
         "tray": {
             "disableDiscord": "Discord-Status deaktivieren",
             "enableDiscord": "Discord-Status aktivieren",
+            "log": "Protokolldatei anzeigen",
             "quit": "Beenden"
         }
     }

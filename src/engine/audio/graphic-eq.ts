@@ -64,6 +64,11 @@ export class GraphicEq implements AudioStage {
         if (this.nodes) disconnect(this.nodes.preamp, this.nodes.output, ...this.nodes.filters);
     }
 
+    release(): void {
+        this.detach();
+        this.nodes = null;
+    }
+
     setEnabled(enabled: boolean): void {
         setSetting(GRAPHIC_EQ.enabled, enabled);
         this.commit({ enabled }, true);

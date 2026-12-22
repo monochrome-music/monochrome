@@ -182,6 +182,7 @@
         "tray": {
             "disableDiscord": "Discord RPC बंद करें",
             "enableDiscord": "Discord RPC चालू करें",
+            "log": "लॉग फ़ाइल दिखाएँ",
             "quit": "बाहर निकलें"
         }
     }

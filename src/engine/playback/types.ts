@@ -9,4 +9,6 @@ export type PlayerEvents = {
     pause: [];
     seeked: [position: number];
     ended: [];
+    metadata: [];
+    log: [message: string];
 };

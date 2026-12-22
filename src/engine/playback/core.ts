@@ -4,7 +4,7 @@ import { probeStream, servedLabel } from '@/engine/api/probe';
 import type { SessionProblem } from '@/engine/api/session';
 import { noteServed } from '@/engine/api/source-choice';
 import { audioGraph } from '@/engine/audio/graph';
-import { isSafari } from '@/engine/audio/platform';
+import { isSafari, isWebKitGtk } from '@/engine/audio/platform';
 import { getReplayGainScale, type ReplayGainValues } from '@/engine/audio/replay-gain';
 import { shouldHideTrack } from '@/engine/storage/content-blocking';
 import { getSetting, setSetting } from '@/engine/storage/settings';
@@ -43,6 +43,7 @@ export interface MixHooks {
     suppressesEnded(element: HTMLMediaElement): boolean;
     beforeTrackChange(prepared?: PreparedPlayback): void;
     splitVolume(curved: number, scale: number, sleep: number): number | null;
+    outputReplaced(): void;
 }
 
 interface PlayerHooks {
@@ -55,6 +56,10 @@ interface PlayOptions {
     gesture?: boolean;
     prepared?: PreparedPlayback;
 }
+
+const GTK_MIN_RAW_SPEED = 0.8;
+const GTK_MAX_RAW_SPEED = 2;
+const REPEAT_FAILURE_S = 2;
 
 const createAudio = (): HTMLAudioElement => {
     const element = document.createElement('audio');
@@ -107,11 +112,98 @@ export class PlayerCore {
         suppressesEnded: () => false,
         beforeTrackChange: () => undefined,
         splitVolume: () => null,
+        outputReplaced: () => undefined,
     };
+    loadedPitch = true;
     private notifyQueued = false;
+    private readonly elementSetups: ((element: HTMLAudioElement) => void)[] = [];
+    private position: { id: string; at: number } | null = null;
+    private recovered: { id: string; at: number } | null = null;
 
     get inactive(): HTMLAudioElement {
         return this.elements[0] === this.active ? this.elements[1] : this.elements[0];
+    }
+
+    eachElement(setup: (element: HTMLAudioElement) => void): void {
+        this.elementSetups.push(setup);
+        this.elements.forEach(setup);
+    }
+
+    notePosition(at: number): void {
+        if (this.track && at > 0) this.position = { id: this.track.id, at };
+    }
+
+    get lastPosition(): number {
+        return this.active.currentTime || (this.position?.id === this.track?.id ? (this.position?.at ?? 0) : 0);
+    }
+
+    private replaceOutput(): void {
+        const previous = [...this.elements];
+        audioGraph.release();
+        this.mix.outputReplaced();
+        for (const index of [0, 1] as const) {
+            const element = createAudio();
+            element.muted = previous[index]?.muted ?? false;
+            this.elements[index] = element;
+            for (const setup of this.elementSetups) setup(element);
+        }
+        this.active = this.elements[0];
+        for (const element of previous) {
+            resetElement(element);
+            element.remove();
+        }
+        this.applyVolume();
+    }
+
+    async reopenOutput({ onlyIfFrozen = false } = {}): Promise<void> {
+        const { active, sequence, lastPosition } = this;
+        const frozen = await audioGraph.isFrozen();
+        if (onlyIfFrozen && !frozen) return;
+        if (this.active !== active || this.sequence !== sequence || active.paused) return;
+        const position = active.currentTime || lastPosition;
+        this.events.emit('log', `output reopened at ${position.toFixed(1)}${frozen ? ', context frozen' : ''}`);
+        this.replaceOutput();
+        return this.playFromQueue(position);
+    }
+
+    recoverOutput(): boolean {
+        const { track, lastPosition: at, recovered } = this;
+        if (!track || !at) return false;
+        if (this.active.paused) return !this.loading;
+        if (recovered?.id === track.id && Math.abs(recovered.at - at) < REPEAT_FAILURE_S) return false;
+        this.recovered = { id: track.id, at };
+        void this.reopenOutput();
+        return true;
+    }
+
+    ensureGraph(): void {
+        if (audioGraph.isReady() || this.native) return;
+        const { active } = this;
+        if (!isWebKitGtk || !active.paused) return audioGraph.init(active);
+        if (audioGraph.required && active.src) this.staleStream = true;
+    }
+
+    async parkOutput(): Promise<void> {
+        const element = this.active;
+        const parkable = () =>
+            this.active === element && element.paused && !this.loading && !this.crossfading && audioGraph.isReady();
+        if (!parkable()) return;
+        await audioGraph.isFrozen();
+        if (!parkable() || element.error) return;
+        const at = element.currentTime;
+        this.replaceOutput();
+        this.active.currentTime = at;
+        this.resumePosition = at;
+        this.staleStream = true;
+        this.events.emit('log', 'output parked');
+        this.notify();
+    }
+
+    get wantedPitch(): boolean {
+        const pitch = getSetting(SETTINGS.preservePitch);
+        if (!isWebKitGtk || pitch) return pitch;
+        const speed = getSetting(SETTINGS.playbackSpeed);
+        return audioGraph.required || speed < GTK_MIN_RAW_SPEED || speed > GTK_MAX_RAW_SPEED;
     }
 
     get native(): boolean {
@@ -189,10 +281,10 @@ export class PlayerCore {
                 element.playbackRate = 1;
             }
         }
-        const pitch = getSetting(SETTINGS.preservePitch);
+        const pitch = this.wantedPitch;
         if (element.preservesPitch === pitch) return;
         element.preservesPitch = pitch;
-        if (element.paused || element.readyState < 2) return;
+        if (isWebKitGtk || element.paused || element.readyState < 2) return;
         const { playbackRate, currentTime } = element;
         element.playbackRate = playbackRate === 1 ? 1.001 : 1;
         element.playbackRate = playbackRate;
@@ -207,6 +299,10 @@ export class PlayerCore {
 
     async safePlay(element: HTMLMediaElement = this.active): Promise<boolean> {
         if (!this.playGate()) return false;
+        if (isWebKitGtk && element === this.active && this.staleStream) {
+            await this.playFromQueue(this.resumePosition || element.currentTime);
+            return !this.autoplayBlocked;
+        }
         try {
             await element.play();
             this.autoplayBlocked = false;
@@ -293,7 +389,11 @@ export class PlayerCore {
         this.silence.load(track);
         this.recent.add(track.id);
         if (prepared) this.active = prepared.element;
+        else if (audioGraph.isReady() && !audioGraph.required) this.replaceOutput();
         else resetElement(this.active);
+        if (isWebKitGtk && !prepared) this.active.currentTime = 0;
+        if (!prepared) this.loadedPitch = this.active.preservesPitch = this.wantedPitch;
+        if (isWebKitGtk && !this.native) audioGraph.init(this.active);
         if (audioGraph.isReady()) audioGraph.changeSource(this.active);
         prepared?.output?.disconnect();
         setMediaMetadata(track);

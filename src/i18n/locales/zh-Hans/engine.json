@@ -176,6 +176,7 @@
         "tray": {
             "disableDiscord": "停用 Discord RPC",
             "enableDiscord": "启用 Discord RPC",
+            "log": "显示日志文件",
             "quit": "退出"
         }
     }

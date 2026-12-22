@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { attachDesktopTray, attachDiscordPresence } from '@/engine/desktop';
+import { attachDesktopLog, attachDesktopTray, attachDiscordPresence } from '@/engine/desktop';
 import { registerChallengeSolver } from '@/engine/api/session';
 import { attachListeningTracker } from '@/engine/listening/tracker';
 import { initOffline } from '@/engine/offline/library';
@@ -123,6 +123,7 @@ const usePlaybackEngine = () => {
             attachListeningTracker(createPlaybackEvents(player)),
             attachDiscordPresence(player),
             attachDesktopTray(),
+            attachDesktopLog(player),
             attachOfflinePlaylistSync(),
             installShortcuts(shortcutActions),
         ];

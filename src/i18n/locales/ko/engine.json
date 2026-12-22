@@ -176,6 +176,7 @@
         "tray": {
             "disableDiscord": "Discord 상태 표시 끄기",
             "enableDiscord": "Discord 상태 표시 켜기",
+            "log": "로그 파일 보기",
             "quit": "종료"
         }
     }

@@ -188,6 +188,7 @@
         "tray": {
             "disableDiscord": "Desativar status no Discord",
             "enableDiscord": "Ativar status no Discord",
+            "log": "Mostrar arquivo de log",
             "quit": "Sair"
         }
     }

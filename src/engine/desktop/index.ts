@@ -1,5 +1,6 @@
 import { getTrack } from '@/engine/api/catalog';
 import { imageUrl } from '@/engine/api/images';
+import { audioGraph } from '@/engine/audio/graph';
 import type { Player } from '@/engine/playback/player';
 import type { PlayerEvents } from '@/engine/playback/types';
 import type { Track, Unsubscribe } from '@/engine/types';
@@ -98,6 +99,34 @@ export const attachDiscordPresence = (player: Player): Unsubscribe => {
     };
 };
 
+export const attachDesktopLog = ({ core }: Player): Unsubscribe => {
+    const invoke = tauri();
+    if (!invoke) return () => undefined;
+    const write = (message: string) => {
+        const { active, track } = core;
+        const { context } = audioGraph;
+        const state = [
+            `track=${track?.id.startsWith('local-') ? 'local' : (track?.id ?? 'none')}`,
+            `at=${(active.currentTime || 0).toFixed(1)}`,
+            `paused=${active.paused}`,
+            `ready=${active.readyState}`,
+            `net=${active.networkState}`,
+            `rate=${active.playbackRate}`,
+            `vol=${active.volume.toFixed(2)}${active.muted ? ' muted' : ''}`,
+            `ctx=${context ? `${context.state}@${context.currentTime.toFixed(1)}` : 'none'}`,
+        ];
+        void invoke('log_write', { line: `${message} | ${state.join(' ')}` }).catch(() => undefined);
+    };
+    const offs = [
+        ...(['trackstart', 'play', 'pause', 'seeked', 'ended'] as const).map((event) =>
+            core.events.on(event, () => write(event))
+        ),
+        core.events.on('unavailable', () => write('unavailable')),
+        core.events.on('log', write),
+    ];
+    return () => offs.forEach((off) => off());
+};
+
 export const attachDesktopTray = (): Unsubscribe => {
     const invoke = tauri();
     if (!invoke) return () => undefined;
@@ -106,6 +135,7 @@ export const attachDesktopTray = (): Unsubscribe => {
             disable: i18n.t('engine.desktop.tray.disableDiscord'),
             enable: i18n.t('engine.desktop.tray.enableDiscord'),
             quit: i18n.t('engine.desktop.tray.quit'),
+            log: i18n.t('engine.desktop.tray.log'),
         }).catch(() => undefined);
     send();
     i18n.on('languageChanged', send);

@@ -188,6 +188,7 @@
         "tray": {
             "disableDiscord": "Dezactivează Discord RPC",
             "enableDiscord": "Activează Discord RPC",
+            "log": "Afișează fișierul jurnal",
             "quit": "Ieșire"
         }
     }

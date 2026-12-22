@@ -176,6 +176,7 @@
         "tray": {
             "disableDiscord": "Discord RPCを無効化",
             "enableDiscord": "Discord RPCを有効化",
+            "log": "ログファイルを表示",
             "quit": "終了"
         }
     }

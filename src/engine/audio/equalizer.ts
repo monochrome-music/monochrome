@@ -51,6 +51,11 @@ export class Equalizer implements AudioStage {
         this.nodes.midSide?.detach();
     }
 
+    release(): void {
+        this.detach();
+        this.nodes = null;
+    }
+
     setEnabled(enabled: boolean): void {
         setSetting(EQ.enabled, enabled);
         this.commit({ enabled }, true);

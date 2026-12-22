@@ -10,3 +10,19 @@ export const isSafari =
     !agent.includes('crios') &&
     !agent.includes('android') &&
     !agent.includes('linux');
+
+interface PlatformInfo {
+    platform?: string;
+    userAgent?: string;
+}
+
+export const detectWebKitGtk = (nav: PlatformInfo, hasMessageHandlers: boolean): boolean => {
+    const ua = String(nav.userAgent ?? '').toLowerCase();
+    if (!/linux/i.test(nav.platform ?? '') || /android/.test(ua)) return false;
+    return hasMessageHandlers || (ua.includes('applewebkit') && !/chrome|chromium|edg/.test(ua));
+};
+
+export const isWebKitGtk =
+    typeof window !== 'undefined' &&
+    typeof navigator !== 'undefined' &&
+    detectWebKitGtk(navigator, !!(window as { webkit?: { messageHandlers?: unknown } }).webkit?.messageHandlers);

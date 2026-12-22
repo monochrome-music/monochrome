@@ -1,7 +1,7 @@
 import { activeSource, chosenSource, setChosenSource, type SourceKey } from '@/engine/api/source-choice';
 import { AutomixController } from '@/engine/automix/controller';
 import { audioGraph } from '@/engine/audio/graph';
-import { isIos } from '@/engine/audio/platform';
+import { isIos, isWebKitGtk } from '@/engine/audio/platform';
 import { subscribeCustomCovers } from '@/engine/covers';
 import { getSetting, setSetting, subscribeSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
@@ -64,8 +64,13 @@ export class Player {
         core.mix = this.automix;
         this.automix.attach(core);
         core.applyVolume();
-        subscribeSetting(SETTINGS.playbackSpeed, () => core.applyEffects());
-        subscribeSetting(SETTINGS.preservePitch, () => core.applyEffects());
+        const applySpeed = () => {
+            core.applyEffects();
+            this.syncPitch();
+        };
+        subscribeSetting(SETTINGS.playbackSpeed, applySpeed);
+        subscribeSetting(SETTINGS.preservePitch, applySpeed);
+        if (isWebKitGtk) this.watchGraphDemand();
         if (nativeOutput.supported) {
             nativeOutput.attach(core.elements, () => core.active);
             nativeOutput.subscribe(() => {
@@ -76,6 +81,32 @@ export class Player {
             subscribeSetting(SETTINGS.exclusiveMode, () => this.syncNativeOutput());
             this.syncNativeOutput();
         }
+    }
+
+    private watchGraphDemand(): void {
+        const sync = () => {
+            const { core } = this;
+            if (!audioGraph.required || audioGraph.isReady()) return;
+            core.ensureGraph();
+            if (!audioGraph.isReady()) return;
+            core.applyVolume();
+            void audioGraph.resume();
+            core.applyEffects();
+            this.syncPitch();
+        };
+        subscribeSetting(SETTINGS.monoAudio, sync);
+        subscribeSetting(SETTINGS.binaural, sync);
+        subscribeSetting(SETTINGS.crossfade, sync);
+        subscribeSetting(SETTINGS.automix, sync);
+        audioGraph.equalizer.subscribe(sync);
+        audioGraph.graphicEq.subscribe(sync);
+        audioGraph.onRequest(sync);
+    }
+
+    private syncPitch(): void {
+        const { core } = this;
+        if (!isWebKitGtk || core.loadedPitch === core.wantedPitch) return;
+        if (getSetting(SETTINGS.playbackSpeed) !== 1) this.reloadStream();
     }
 
     private nativeSync: Promise<void> = Promise.resolve();
@@ -133,7 +164,7 @@ export class Player {
         const element = core.active;
         if (!(element.src || element.currentSrc) || element.error) {
             if (!core.track) return;
-            const start = element.error ? 0 : core.resumePosition;
+            const start = element.error ? (isWebKitGtk ? core.lastPosition : 0) : core.resumePosition;
             core.resumePosition = 0;
             await core.playFromQueue(start);
             return;

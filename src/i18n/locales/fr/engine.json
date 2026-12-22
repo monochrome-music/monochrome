@@ -188,6 +188,7 @@
         "tray": {
             "disableDiscord": "Désactiver le statut Discord",
             "enableDiscord": "Activer le statut Discord",
+            "log": "Afficher le fichier journal",
             "quit": "Quitter"
         }
     }

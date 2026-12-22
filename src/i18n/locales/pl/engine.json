@@ -194,6 +194,7 @@
         "tray": {
             "disableDiscord": "Wyłącz Discord RPC",
             "enableDiscord": "Włącz Discord RPC",
+            "log": "Pokaż plik dziennika",
             "quit": "Zakończ"
         }
     }

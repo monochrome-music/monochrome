@@ -185,6 +185,7 @@
         "tray": {
             "disableDiscord": "Disable Discord RPC",
             "enableDiscord": "Enable Discord RPC",
+            "log": "Show log file",
             "quit": "Quit"
         }
     }

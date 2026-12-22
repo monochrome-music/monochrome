@@ -53,20 +53,14 @@ export const createConnectPlayback = (player: Player): ConnectPlayback => {
                 volume = core.userVolume;
                 update();
             };
-            const onMetadata = (event: Event) => {
-                if (event.target === core.active) update();
-            };
-            for (const element of core.elements) element.addEventListener('loadedmetadata', onMetadata);
             const offs = [
                 core.events.on('play', () => listener('play')),
                 core.events.on('pause', update),
                 core.events.on('seeked', update),
+                core.events.on('metadata', update),
                 core.events.on('change', onChange),
             ];
-            return () => {
-                for (const element of core.elements) element.removeEventListener('loadedmetadata', onMetadata);
-                offs.forEach((off) => off());
-            };
+            return () => offs.forEach((off) => off());
         },
         load: async (queue, index, position, play) => {
             core.queue.set(queue.map(decodeTrack), index);

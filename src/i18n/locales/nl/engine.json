@@ -182,6 +182,7 @@
         "tray": {
             "disableDiscord": "Discord RPC uitzetten",
             "enableDiscord": "Discord RPC aanzetten",
+            "log": "Logbestand tonen",
             "quit": "Afsluiten"
         }
     }

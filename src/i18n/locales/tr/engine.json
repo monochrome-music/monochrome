@@ -182,6 +182,7 @@
         "tray": {
             "disableDiscord": "Discord RPC'yi devre dışı bırak",
             "enableDiscord": "Discord RPC'yi etkinleştir",
+            "log": "Günlük dosyasını göster",
             "quit": "Çık"
         }
     }

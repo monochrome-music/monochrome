@@ -188,6 +188,7 @@
         "tray": {
             "disableDiscord": "Desactivar estado en Discord",
             "enableDiscord": "Activar estado en Discord",
+            "log": "Mostrar archivo de registro",
             "quit": "Salir"
         }
     }

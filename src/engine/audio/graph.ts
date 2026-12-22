@@ -3,7 +3,8 @@ import { SETTINGS } from '@/engine/storage/settings-schema';
 import { Binaural } from './binaural';
 import { Equalizer } from './equalizer';
 import { GraphicEq } from './graphic-eq';
-import { isIos, isSafari } from './platform';
+import { isContextFrozen, OutputLag } from './output-lag';
+import { isIos, isSafari, isWebKitGtk } from './platform';
 import { disconnect, type AudioStage } from './stage';
 
 export interface CrossfadeOutput {
@@ -42,7 +43,7 @@ class AudioGraph {
     readonly equalizer = new Equalizer(() => this.connect());
     readonly graphicEq = new GraphicEq(() => this.connect());
     private ctx: AudioContext | null = null;
-    private readonly sources = new WeakMap<HTMLMediaElement, MediaElementAudioSourceNode>();
+    private sources = new WeakMap<HTMLMediaElement, MediaElementAudioSourceNode>();
     private element: HTMLMediaElement | null = null;
     private source: MediaElementAudioSourceNode | null = null;
     private insertNode: AudioNode | null = null;
@@ -54,6 +55,11 @@ class AudioGraph {
     private binauralEnabled = getSetting(SETTINGS.binaural).enabled;
     private volume = 1;
     private readonly listeners = new Set<GraphListener>();
+    private readonly requests = new Set<symbol>();
+    private readonly requestListeners = new Set<() => void>();
+    private subscribed = false;
+    private dead = false;
+    readonly lag = new OutputLag();
 
     get context(): AudioContext | null {
         return this.ctx;
@@ -79,12 +85,70 @@ class AudioGraph {
         return this.binaural?.status ?? null;
     }
 
+    get required(): boolean {
+        return (
+            !isWebKitGtk ||
+            this.requests.size > 0 ||
+            this.equalizer.enabled ||
+            this.graphicEq.snapshot.enabled ||
+            getSetting(SETTINGS.monoAudio) ||
+            getSetting(SETTINGS.binaural).enabled ||
+            getSetting(SETTINGS.crossfade) ||
+            getSetting(SETTINGS.automix)
+        );
+    }
+
+    get outputLag(): number {
+        return isWebKitGtk && this.isReady() ? this.lag.current : 0;
+    }
+
+    request(): () => void {
+        const key = Symbol('graph');
+        this.requests.add(key);
+        for (const listener of this.requestListeners) listener();
+        return () => this.requests.delete(key);
+    }
+
+    onRequest(listener: () => void): () => void {
+        this.requestListeners.add(listener);
+        return () => this.requestListeners.delete(listener);
+    }
+
+    async isFrozen(): Promise<boolean> {
+        const ctx = this.ctx;
+        if (!ctx || !(await isContextFrozen(ctx)) || this.ctx !== ctx) return false;
+        this.dead = true;
+        return true;
+    }
+
+    release(): void {
+        const { ctx } = this;
+        if (!ctx) return;
+        disconnect(this.source, this.insertNode, this.analyser, this.volumeNode);
+        this.mono?.detach();
+        this.binaural?.detach();
+        this.equalizer.release();
+        this.graphicEq.release();
+        this.ctx = null;
+        this.element = null;
+        this.source = null;
+        this.insertNode = null;
+        this.analyser = null;
+        this.volumeNode = null;
+        this.mono = null;
+        this.binaural = null;
+        this.sources = new WeakMap();
+        if (!this.dead) void ctx.close().catch(() => undefined);
+        this.dead = false;
+        for (const listener of this.listeners) listener(null);
+    }
+
     isReady(): boolean {
         return this.ctx !== null && this.source !== null;
     }
 
     init(element: HTMLMediaElement): void {
-        if (this.ctx) return;
+        if (this.ctx || !this.required) return;
         const Ctor = AudioContextClass();
         if (!Ctor) return;
         let ctx: AudioContext;
@@ -110,6 +174,21 @@ class AudioGraph {
         this.volumeNode.gain.value = this.volume;
         this.mono = createMonoStage(ctx);
         this.binaural = new Binaural(ctx, getSetting(SETTINGS.binaural));
+        this.monoEnabled = getSetting(SETTINGS.monoAudio);
+        this.binauralEnabled = getSetting(SETTINGS.binaural).enabled;
+        this.subscribe();
+        ctx.addEventListener('statechange', () => {
+            if (this.ctx !== ctx || ctx.state === 'running' || ctx.state === 'closed') return;
+            setTimeout(() => {
+                if (ctx.state !== 'running') ctx.resume().catch(() => undefined);
+            }, 100);
+        });
+        this.connect();
+    }
+
+    private subscribe(): void {
+        if (this.subscribed) return;
+        this.subscribed = true;
         subscribeSetting(SETTINGS.monoAudio, (enabled) => {
             this.monoEnabled = enabled;
             this.connect();
@@ -121,13 +200,6 @@ class AudioGraph {
                 this.connect();
             }
         });
-        ctx.addEventListener('statechange', () => {
-            if (ctx.state === 'running' || ctx.state === 'closed') return;
-            setTimeout(() => {
-                if (ctx.state !== 'running') ctx.resume().catch(() => undefined);
-            }, 100);
-        });
-        this.connect();
     }
 
     changeSource(element: HTMLMediaElement): void {

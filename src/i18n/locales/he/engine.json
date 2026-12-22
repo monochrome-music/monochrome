@@ -188,6 +188,7 @@
         "tray": {
             "disableDiscord": "השבתת Discord RPC",
             "enableDiscord": "הפעלת Discord RPC",
+            "log": "הצגת קובץ היומן",
             "quit": "יציאה"
         }
     }
