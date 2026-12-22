@@ -45,7 +45,8 @@ Last verified: 2026-12-22.
 
 ## Docs
 
-- [README.md](README.md): project overview, screenshots, setup, scripts, env vars, HTTP endpoints, and doc index.
+- [README.md](README.md): public page for listeners, with pictures and the doc index. Keep it free of technical detail.
+- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): setup, scripts, env vars, HTTP endpoints, tests, and troubleshooting.
 - [ARCHITECTURE.md](ARCHITECTURE.md): module map, dependency boundaries, and architectural decisions.
 - [DATABASE.md](DATABASE.md): IndexedDB `MonochromeDB` stores, PocketBase schema, and sync invariants.
 - [DESIGN.md](DESIGN.md): tokens, components, layout patterns, and text rules.

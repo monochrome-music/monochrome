@@ -5,7 +5,7 @@ Last verified: 2026-12-22.
 
 ## Setup
 
-Follow the prerequisites and local installation steps in [README.md](README.md#quick-start), then enable the local secret-scanning pre-commit hook:
+Follow the prerequisites and local installation steps in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#quick-start), then enable the local secret-scanning pre-commit hook:
 
 ```bash
 git config core.hooksPath .githooks
