@@ -145,8 +145,7 @@ interface SourceResult {
 interface TimedLine {
     timestamp: number;
     endtime: number;
-    agentId?: string;
-    oppositeTurn?: boolean;
+    isWordSynced?: boolean;
     text?: { endtime: number }[];
     backgroundText?: { endtime: number }[];
 }
@@ -157,11 +156,13 @@ interface AmLyricsStatics {
     convertKPoeLyrics(payload: unknown): Lines | null;
     parseLrcSubtitles(lrc: string): Lines;
     getSourceKey?(label: string): string;
-    getBackgroundTextPlacement?(line: TimedLine): string;
     prototype: {
         fetchLyrics(): Promise<void>;
         discoverAlternativeSources(): Promise<void>;
+        findActiveLineIndices?(time: number): number[];
         computeLineHighlightEndTime?(index: number): number;
+        getEffectiveLineEndTime?(index: number): number;
+        _onTimeChanged?(oldTime: number, newTime: number, isSeek?: boolean): void;
         isWithinFinishTail?(index: number, primaryIndex: number, time: number): boolean;
     };
 }
@@ -328,35 +329,54 @@ const routeThroughBackend = (element: AmLyricsElement, lookup: LyricsLookup) => 
     });
 };
 
-const CARRY_MIN_OVERLAP_MS = 800;
+const SUNG_LOOKBACK = 8;
 
-const keepBackgroundVocals = (element: AmLyricsElement) => {
+const keepSungLinesLit = (element: AmLyricsElement) => {
     const Am = customElements.get('am-lyrics') as unknown as AmLyricsStatics | undefined;
     const highlightEnd = Am?.prototype?.computeLineHighlightEndTime;
     const finishTail = Am?.prototype?.isWithinFinishTail;
-    if (!highlightEnd || !finishTail) return;
-    const lingeringEnd = (index: number): number => {
+    const activeLines = Am?.prototype?.findActiveLineIndices;
+    const effectiveEnd = Am?.prototype?.getEffectiveLineEndTime;
+    const timeChanged = Am?.prototype?._onTimeChanged;
+    if (!highlightEnd || !finishTail || !activeLines || !effectiveEnd || !timeChanged) return;
+    let highlighting = false;
+    const sungEnd = (index: number): number => {
         const line = element.lyrics?.[index] as TimedLine | undefined;
-        const next = element.lyrics?.[index + 1] as TimedLine | undefined;
-        if (!line || !next || !line.backgroundText?.length) return 0;
-        const backgroundEnd = Math.max(...line.backgroundText.map((part) => part.endtime));
-        const leadEnd = Math.max(line.timestamp, ...(line.text ?? []).map((part) => part.endtime));
-        const carried =
-            backgroundEnd - Math.max(leadEnd, next.timestamp) >= CARRY_MIN_OVERLAP_MS &&
-            Boolean(line.oppositeTurn) === Boolean(next.oppositeTurn) &&
-            (!line.agentId || !next.agentId || line.agentId === next.agentId) &&
-            Am.getBackgroundTextPlacement?.(line) === 'after';
-        return carried ? 0 : backgroundEnd;
+        if (!line || line.isWordSynced === false) return 0;
+        return Math.max(0, ...[...(line.text ?? []), ...(line.backgroundText ?? [])].map((part) => part.endtime));
+    };
+    const isSung = (index: number, time: number): boolean => {
+        const line = element.lyrics?.[index] as TimedLine | undefined;
+        return !!line && time >= line.timestamp && time < sungEnd(index);
     };
     Object.assign(element, {
+        findActiveLineIndices(this: AmLyricsElement, time: number): number[] {
+            const active = activeLines.call(this, time);
+            const first = active[0];
+            if (first === undefined) return active;
+            const earlier = [];
+            for (let i = Math.max(0, first - SUNG_LOOKBACK); i < first; i++) if (isSung(i, time)) earlier.push(i);
+            return earlier.length ? [...earlier, ...active] : active;
+        },
         computeLineHighlightEndTime(this: AmLyricsElement, index: number): number {
-            return Math.max(highlightEnd.call(this, index), lingeringEnd(index));
+            return Math.max(highlightEnd.call(this, index), sungEnd(index));
         },
         isWithinFinishTail(this: AmLyricsElement, index: number, primaryIndex: number, time: number): boolean {
-            if (finishTail.call(this, index, primaryIndex, time)) return true;
-            const line = this.lyrics?.[index] as TimedLine | undefined;
-            return index === primaryIndex - 1 && !!line && time >= line.timestamp && time < lingeringEnd(index);
+            return finishTail.call(this, index, primaryIndex, time) || (index < primaryIndex && isSung(index, time));
         },
+        getEffectiveLineEndTime(this: AmLyricsElement, index: number): number {
+            const end = effectiveEnd.call(this, index);
+            return highlighting ? Math.max(end, sungEnd(index)) : end;
+        },
+        _onTimeChanged(this: AmLyricsElement, ...args: [number, number, boolean?]): void {
+            highlighting = true;
+            try {
+                timeChanged.apply(this, args);
+            } finally {
+                highlighting = false;
+            }
+        },
+        syncBackgroundCarries: () => false,
     });
 };
 
@@ -384,7 +404,7 @@ export function createAmLyrics(track: Track, { large, noBlur, romaji }: AmLyrics
     element.toggleAttribute('no-blur', noBlur);
     const lookup = trackLookup(track);
     if (lookup) routeThroughBackend(element, lookup);
-    keepBackgroundVocals(element);
+    keepSungLinesLit(element);
 
     applyScale(element, getSetting(LYRICS_SETTINGS.scale));
     const cleanups: (() => void)[] = [
