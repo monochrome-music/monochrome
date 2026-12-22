@@ -350,7 +350,7 @@
         },
         "lyricsProviders": {
             "label": "Lyrics providers",
-            "description": "Choose which sources are used for lyrics, and in what order",
+            "description": "Choose which sources are used for lyrics, and in what order. Word-synced lyrics are always preferred, then line-synced",
             "keywords": "lyrics sources order priority word synced"
         }
     },

@@ -28,16 +28,16 @@ const lookupParams = (track: Track): URLSearchParams | null => {
 
 const fetchChosen = async (track: Track, lookup: LyricsLookup, signal?: AbortSignal): Promise<LyricsData | null> => {
     const sources = applyProviderPrefs((await fetchLyricSources(lookup, true, signal))?.sources ?? []);
+    let best: LyricsData | null = null;
     for (const source of sources) {
         const text = sourceText(source);
-        if (text)
-            return {
-                ...text,
-                provider: LYRICS_PROVIDERS[providerOf(source.source)],
-                ttml: wordSyncedTtml(source, track),
-            };
+        if (!text) continue;
+        const ttml = wordSyncedTtml(source, track);
+        const found = { ...text, provider: LYRICS_PROVIDERS[providerOf(source.source)], ttml };
+        if (ttml) return found;
+        if (!best || (found.synced && !best.synced)) best = found;
     }
-    return null;
+    return best;
 };
 
 const fetchWordTtml = async (track: Track, lookup: LyricsLookup, signal?: AbortSignal): Promise<string | null> => {
