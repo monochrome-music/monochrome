@@ -6,6 +6,7 @@ const stopPlayback = (core: PlayerCore): void => {
     core.sequence++;
     core.setLoading(false);
     resetElement(core.active);
+    core.silence.load(null);
     core.track = null;
     core.stream = null;
     core.notify();
