@@ -133,7 +133,8 @@ const BINAURAL_DEFAULTS: BinauralConfig = {
 
 const FONT_DEFAULTS: FontConfig = { type: 'preset', family: 'Inter' };
 
-export const SETTINGS = {
+// Only these preferences may cross devices through settings backup files.
+export const PORTABLE_SETTINGS = {
     language: defineSetting<string>({
         key: 'monochrome-language',
         codec: oneOf(['auto', ...LANGUAGE_CODES]),
@@ -145,16 +146,6 @@ export const SETTINGS = {
         key: 'playback-quality',
         codec: oneOf(QUALITY_PRIORITY),
         fallback: 'LOSSLESS',
-    }),
-    playbackQueue: defineSetting<StoredQueue | null>({
-        key: 'monochrome-queue',
-        codec: json<StoredQueue | null>(),
-        fallback: null,
-    }),
-    playbackPosition: defineSetting<StoredPosition | null>({
-        key: 'monochrome-playback-position',
-        codec: json<StoredPosition | null>(),
-        fallback: null,
     }),
     gaplessPlayback: flag('gapless-playback-enabled', true),
     albumBackground: flag('album-background-enabled', true),
@@ -266,13 +257,10 @@ export const SETTINGS = {
         normalize: mergeDefaults(BINAURAL_DEFAULTS),
     }),
     sourceLock: defineSetting<SourceLock>({ key: 'source-lock', codec: oneOf(SOURCE_LOCKS), fallback: '' }),
-    devMode: flag('dev-mode-enabled', false),
-    devModeUrl: text('dev-mode-url', ''),
     radio: flag('radio-enabled', false),
     autoplay: flag('autoplay-enabled', false),
     continuePlayback: flag('continue-playback', true),
     smartRecommendations: flag('smart-recommendations-enabled', true),
-    analytics: flag('analytics-enabled', true),
 
     downloadQuality: defineSetting({
         key: 'download-quality',
@@ -293,7 +281,6 @@ export const SETTINGS = {
     playlistIncludeCover: flag('playlist-include-cover', true),
 
     visualizer: flag('visualizer-enabled', true),
-    epilepsyWarningDismissed: flag('epilepsy-warning-dismissed', false),
     visualizerSmartIntensity: flag('visualizer-smart-intensity', true),
     visualizerPreset: defineSetting<(typeof VISUALIZER_PRESET_KEYS)[number]>({
         key: 'visualizer-preset',
@@ -315,6 +302,32 @@ export const SETTINGS = {
     homeEditorsPicks: flag('home-show-editors-picks', true),
     homeShuffleEditorsPicks: flag('home-shuffle-editors-picks', true),
     homeEditorsPicksSource: text('home-editors-picks-source', 'current'),
+
+    likeAlbumTracks: flag('like-album-tracks', false),
+    eqActiveMode: defineSetting({
+        key: 'eq-active-mode',
+        codec: oneOf(['autoeq', 'parametric', 'legacy', 'speaker']),
+        fallback: 'autoeq',
+    }),
+};
+
+export const SETTINGS = {
+    ...PORTABLE_SETTINGS,
+    playbackQueue: defineSetting<StoredQueue | null>({
+        key: 'monochrome-queue',
+        codec: json<StoredQueue | null>(),
+        fallback: null,
+    }),
+    playbackPosition: defineSetting<StoredPosition | null>({
+        key: 'monochrome-playback-position',
+        codec: json<StoredPosition | null>(),
+        fallback: null,
+    }),
+    devMode: flag('dev-mode-enabled', false),
+    devModeUrl: text('dev-mode-url', ''),
+    analytics: flag('analytics-enabled', true),
+    epilepsyWarningDismissed: flag('epilepsy-warning-dismissed', false),
+    pwaAutoUpdate: flag('pwa-auto-update-enabled', true),
 
     lastfm: flag('lastfm-enabled', false),
     lastfmLoveOnLike: flag('lastfm-love-on-like', false),
@@ -338,14 +351,6 @@ export const SETTINGS = {
     malojaCustomUrl: text('maloja-custom-url', ''),
     sonosphere: flag('sonosphere-enabled', false),
     sonosphereLoveOnLike: flag('sonosphere-love-on-like', false),
-
-    likeAlbumTracks: flag('like-album-tracks', false),
-    pwaAutoUpdate: flag('pwa-auto-update-enabled', true),
-    eqActiveMode: defineSetting({
-        key: 'eq-active-mode',
-        codec: oneOf(['autoeq', 'parametric', 'legacy', 'speaker']),
-        fallback: 'autoeq',
-    }),
 };
 
 export type SettingName = keyof typeof SETTINGS;

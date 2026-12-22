@@ -2,16 +2,13 @@ import { useTranslation } from 'react-i18next';
 import type { MessageKey } from '@/i18n/keys';
 import { i18n } from '@/i18n';
 import { exportLibrary, importLibrary } from '@/engine/storage/backup';
-import { SETTINGS } from '@/engine/storage/settings-schema';
+import { applySettings, exportSettings } from '@/engine/storage/settings-backup';
 import { clearEntityCache } from '@/engine/api/entities';
 import { clearSearchCache } from '@/engine/api/search';
 import { Button, toast } from '@/ui';
 import { downloadFile, pickTextFile, today } from '../files';
 import { SettingRow } from '../rows/SettingRow';
 import styles from './Panels.module.css';
-
-const SETTING_KEYS = new Set(Object.values(SETTINGS).map((def) => def.key));
-const isSettingKey = (key: string) => SETTING_KEYS.has(key) || key.startsWith('monochrome-');
 
 const LIBRARY_KEYS = [
     'favorites_tracks',
@@ -25,16 +22,6 @@ const LIBRARY_KEYS = [
 ];
 
 const isLibraryBackup = (data: Record<string, unknown>) => LIBRARY_KEYS.some((key) => key in data);
-
-const applySettings = (data: Record<string, unknown>): number => {
-    let count = 0;
-    for (const [key, value] of Object.entries(data)) {
-        if (!isSettingKey(key) || value === undefined) continue;
-        localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
-        count++;
-    }
-    return count;
-};
 
 const importLibraryData = async (data: Record<string, unknown>) => {
     const changed = await importLibrary(data);
@@ -71,14 +58,7 @@ const importLibraryFile = async () => {
 };
 
 const exportSettingsFile = () => {
-    const entries = Object.keys(localStorage)
-        .filter(isSettingKey)
-        .map((key) => [key, localStorage.getItem(key)] as const);
-    downloadFile(
-        `monochrome-settings-${today()}.json`,
-        JSON.stringify(Object.fromEntries(entries), null, 2),
-        'application/json'
-    );
+    downloadFile(`monochrome-settings-${today()}.json`, JSON.stringify(exportSettings(), null, 2), 'application/json');
 };
 
 const importSettingsFile = async () => {
