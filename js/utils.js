@@ -289,7 +289,8 @@ export const normalizeQualityToken = (value) => {
     return null;
 };
 
-export const createQualityBadgeHTML = (track) => {
+// Nearly every song is FLAC, so lists pass `hasPlainLossless: false` and mark only the exceptions
+export const createQualityBadgeHTML = (track, { hasPlainLossless = true } = {}) => {
     if (!track || !qualityBadgeSettings.isEnabled()) return '';
 
     const playbackInfo = track.playbackQualityInfo || track;
@@ -313,7 +314,7 @@ export const createQualityBadgeHTML = (track) => {
         track?.mediaMetadata?.tags?.includes('LOSSLESS') ||
         track?.album?.mediaMetadata?.tags?.includes('LOSSLESS')
     ) {
-        return '<span class="quality-badge quality-hires" data-tooltip="FLAC">FLAC</span>';
+        return hasPlainLossless ? '<span class="quality-badge quality-hires" data-tooltip="FLAC">FLAC</span>' : '';
     }
 
     if (derivedQuality === 'HIGH' || derivedQuality === 'LOW') {
@@ -570,6 +571,43 @@ export const getTrackArtistsHTML = (track = {}, { fallback = 'Unknown Artist' } 
     }
 
     return fallback;
+};
+
+/** True when a credit names this artist, by ID or by name. */
+export const isSameArtist = (credit, artist) => {
+    if (!credit || !artist) return false;
+    if (credit.id != null && artist.id != null && String(credit.id) === String(artist.id)) return true;
+    const name = (typeof credit === 'string' ? credit : credit.name)?.trim().toLowerCase();
+    return Boolean(name) && name === artist.name?.trim().toLowerCase();
+};
+
+/** Splits the credits of an item into the artist whose page is open and everyone else. */
+export const getOtherArtists = (item, pageArtist) => {
+    const credits = item?.artists?.length ? item.artists : item?.artist ? [item.artist] : [];
+    const others = credits.filter((credit) => !isSameArtist(credit, pageArtist));
+    return { others, isCredited: others.length < credits.length };
+};
+
+/** The line under a track title. It never repeats what the page heading already says. */
+export const getTrackSubtitleHTML = (track, { artist: pageArtist = null, showAlbum = false } = {}) => {
+    if (track._playCount) return [getTrackArtistsHTML(track), formatCount(track._playCount, 'Play')].join(' • ');
+    if (track.isPodcast) {
+        const published = new Date(typeof track.dateAdded === 'number' ? track.dateAdded * 1000 : track.dateAdded);
+        return track.dateAdded && !isNaN(published.getTime())
+            ? published.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+            : '';
+    }
+
+    const year = getTrackYearDisplay(track).replace(' • ', '');
+    if (!pageArtist) return [getTrackArtistsHTML(track), year].filter(Boolean).join(' • ');
+
+    const { others, isCredited } = getOtherArtists(track, pageArtist);
+    const names = others.length ? getTrackArtistsHTML({ ...track, artists: others }) : '';
+    const album =
+        showAlbum && track.album?.title && track.album.id != null
+            ? `<a class="artist-link" href="/album/${encodeURIComponent(track.album.id)}">${escapeHtml(track.album.title)}</a>`
+            : '';
+    return [album, names && isCredited ? `With ${names}` : names, showAlbum ? year : ''].filter(Boolean).join(' • ');
 };
 
 const formatTemplate = (template, data) =>

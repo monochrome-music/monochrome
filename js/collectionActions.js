@@ -35,7 +35,7 @@ export function shuffled(items) {
  * @param {object[]} tracks
  * @param {{ shuffle?: boolean }} [options={}]
  */
-export async function playTracks(tracks, { shuffle = false } = {}) {
+export async function playTracks(tracks, { shuffle = false, startTime = 0 } = {}) {
     if (tracks.length === 0) {
         showNotification('There Is Nothing to Play Here Yet.');
         return;
@@ -43,7 +43,7 @@ export async function playTracks(tracks, { shuffle = false } = {}) {
     const player = Player.instance;
     await player.setQueue(shuffle ? shuffled(tracks) : tracks, 0);
     byId('shuffle-btn')?.classList.remove('active');
-    await player.playTrackFromQueue();
+    await player.playTrackFromQueue(startTime);
 }
 
 /** Runs a task while its button is disabled and shows a spinner in place of its icon. */

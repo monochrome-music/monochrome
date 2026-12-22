@@ -1,3 +1,5 @@
+import { localLibrary } from './localLibrary.js';
+import { setPlayingTitle } from './pageMeta.js';
 import {
     normalizeQualityToken,
     REPEAT_MODE,
@@ -14,7 +16,7 @@ import {
     autoplaySettings,
     replayGainSettings,
     exponentialVolumeSettings,
-    audioEffectsSettings,
+    studioSettings,
     contentBlockingSettings,
     trackDateSettings,
 } from './storage.js';
@@ -32,6 +34,7 @@ import { playerRecommendations } from './player/recommendations.js';
 import { playerTransitions } from './player/transitions.js';
 import { playerMediaSession } from './player/mediaSession.js';
 import { playerSleepTimer } from './player/sleepTimer.js';
+import { playerStudio } from './player/studio.js';
 import { playerVideo } from './player/video.js';
 
 export class Player {
@@ -254,45 +257,6 @@ export class Player {
         return Math.max(0, Math.min(1, curvedVolume * scale * (this._sleepFade ?? 1)));
     }
 
-    applyAudioEffects() {
-        const speed = audioEffectsSettings.getSpeed();
-        const el = this.activeElement;
-
-        if (el.playbackRate !== speed) {
-            // Browsers only support ~0.0625–16; values outside that throw
-            // NotSupportedError. Clamp defensively.
-            const clamped = Math.max(0.0625, Math.min(16, Number(speed) || 1));
-            try {
-                el.playbackRate = clamped;
-            } catch {
-                /* unsupported rate; keep current */
-            }
-        }
-
-        const preservePitch = audioEffectsSettings.isPreservePitchEnabled();
-        if (el.preservesPitch !== preservePitch) {
-            el.preservesPitch = preservePitch;
-            // Firefox support
-            if (el.mozPreservesPitch !== undefined) {
-                el.mozPreservesPitch = preservePitch;
-            }
-        }
-    }
-
-    setPlaybackSpeed(speed) {
-        const parsed = parseFloat(speed);
-        // Browsers only accept ~0.0625–16; clamp so setting an extreme rate
-        // cannot throw NotSupportedError.
-        const validSpeed = Math.max(0.0625, Math.min(16, isNaN(parsed) ? 1.0 : parsed));
-        audioEffectsSettings.setSpeed(validSpeed);
-        this.applyAudioEffects();
-    }
-
-    setPreservePitch(enabled) {
-        audioEffectsSettings.setPreservePitch(enabled);
-        this.applyAudioEffects();
-    }
-
     setQuality(quality) {
         this.quality = normalizeQualityToken(quality) || quality;
     }
@@ -313,10 +277,10 @@ export class Player {
      * Plays a file that carries no replay gain data: podcasts, tracker files, and local files.
      * Resolves to false when it did not start or another track took over.
      */
-    async playDirectFile(element, url, startTime, sequence) {
+    async playDirectFile(element, url, startTime, sequence, replayGain = null) {
         if (this.playbackSequence !== sequence) return false;
 
-        this.currentRgValues = null;
+        this.currentRgValues = replayGain;
         this.applyReplayGain();
         element.src = url;
         this.applyAudioEffects();
@@ -509,7 +473,7 @@ export class Player {
             this.loadAlbumYear(track, trackArtistsHTML, artistEl);
         }
 
-        document.title = `${trackTitle} • ${getTrackArtists(track)}`;
+        setPlayingTitle(`${trackTitle} • ${getTrackArtists(track)}`);
 
         this.updatePlayingTrackIndicator();
         this.updateMediaSession(track);
@@ -561,9 +525,24 @@ export class Player {
                 }
 
                 if (!(await this.playDirectFile(activeElement, streamUrl, startTime, currentSequence))) return;
-            } else if (track.isLocal && track.file) {
-                streamUrl = URL.createObjectURL(track.file);
-                if (!(await this.playDirectFile(activeElement, streamUrl, startTime, currentSequence))) return;
+            } else if (track.isLocal) {
+                const file = await localLibrary.getFile(track).catch((error) => {
+                    console.warn('Failed to open the local file:', track.path, error);
+                    return null;
+                });
+                if (!file) {
+                    if (this.playbackSequence !== currentSequence) return;
+                    showNotification(
+                        `“${trackTitle}” Could Not Be Opened. Check That Its Folder Is Connected and Allow Access.`,
+                        'error'
+                    );
+                    return;
+                }
+                streamUrl = URL.createObjectURL(file);
+                if (
+                    !(await this.playDirectFile(activeElement, streamUrl, startTime, currentSequence, track.replayGain))
+                )
+                    return;
             } else if (track.type === 'video') {
                 const presenter = getPlayerPresenter();
                 if (presenter) {
@@ -740,7 +719,7 @@ export class Player {
         const spinner = (size) =>
             `<svg class="animate-spin" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`;
         const targets = [
-            [document.querySelector('.now-playing-bar .play-pause-btn'), 20, SVG_PLAY, SVG_PAUSE],
+            [document.querySelector('.now-playing-bar .play-pause-btn'), 28, SVG_PLAY, SVG_PAUSE],
             [document.getElementById('fs-play-pause-btn'), 32, SVG_PLAY_LARGE, SVG_PAUSE_LARGE],
         ];
         for (const [btn, size, play, pause] of targets) {
@@ -1079,13 +1058,13 @@ export class Player {
         }
     }
 
-    seekBackward(seconds = 10) {
+    seekBackward(seconds = studioSettings.getSkipSeconds()) {
         const el = this.activeElement;
         const newTime = Math.max(0, el.currentTime - seconds);
         void this.seekTo(newTime);
     }
 
-    seekForward(seconds = 10) {
+    seekForward(seconds = studioSettings.getSkipSeconds()) {
         const el = this.activeElement;
         const duration = el.duration || 0;
         const newTime = Math.min(duration, el.currentTime + seconds);
@@ -1205,5 +1184,6 @@ Object.assign(
     playerTransitions,
     playerMediaSession,
     playerSleepTimer,
+    playerStudio,
     playerVideo
 );

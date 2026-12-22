@@ -7,6 +7,8 @@ import { initPrefetch } from './prefetch.js';
 import {
     apiSettings,
     themeManager,
+    liquidGlassSettings,
+    disableBlurEffectsSettings,
     nowPlayingSettings,
     fullscreenCoverClickSettings,
     sidebarSettings,
@@ -19,13 +21,15 @@ import { UIRenderer } from './ui.js';
 import { Player } from './player.js';
 import { MultiScrobbler } from './multi-scrobbler.js';
 import { LyricsManager, openLyricsPanel, clearLyricsPanelSync } from './lyrics.js';
-import { createRouter, updateTabTitle, navigate } from './router.js';
+import { createRouter, navigate } from './router.js';
 import { initializePlayerEvents, initializeTrackInteractions, handleTrackAction } from './events.js';
-import { initializeUIInteractions, updateLocalFilesSupportUI } from './ui-interactions.js';
+import { initializeUIInteractions } from './ui-interactions.js';
+import { localLibrary } from './localLibrary.js';
 import { debounce, escapeHtml, formatCount, normalizeQualityToken } from './utils.js';
 import { sanitizeHttpUrl } from './security.js';
 import { uploadMediaImage } from './mediaUpload.js';
 import { sidePanelManager } from './side-panel.js';
+import { cycleLoopWithNotice, initializeStudio, nudgeStudioValue, openStudioPanel } from './studioPanel.js';
 import { db } from './db.js';
 import { showNotification } from './notifications.js';
 import { syncManager } from './accounts/pocketbase.js';
@@ -34,6 +38,7 @@ import { Capacitor } from '@capacitor/core';
 import { registerSW } from 'virtual:pwa-register';
 import './profile.js';
 import { ThemeStore } from './themeStore.js';
+import { setLiquidGlassLenses } from './liquidGlass.js';
 import './commandPalette.js';
 import { closeAllModals, hasOpenModal, initModals } from './modal.js';
 import { initCustomControls, showAlertDialog, showConfirmDialog } from './ui/components/index.js';
@@ -98,7 +103,6 @@ if (typeof window !== 'undefined') {
 
 // Lazy-loaded modules
 let settingsModule = null;
-let metadataModule = null;
 
 async function loadSettingsModule() {
     if (!settingsModule) {
@@ -163,23 +167,16 @@ async function fetchcontributors() {
     }
 }
 
-async function loadMetadataModule() {
-    if (!metadataModule) {
-        metadataModule = await import('./metadata.js');
-    }
-    return metadataModule;
-}
-
 function initializeKeyboardShortcuts(player, _audioPlayer) {
     const keyActionMap = {
         playPause: () => {
             player.handlePlayPause();
         },
         seekForward: () => {
-            player.seekForward(10);
+            player.seekForward();
         },
         seekBackward: () => {
-            player.seekBackward(10);
+            player.seekBackward();
         },
         nextTrack: () => {
             player.playNext();
@@ -216,6 +213,12 @@ function initializeKeyboardShortcuts(player, _audioPlayer) {
 
             document.getElementById('toggle-lyrics-btn')?.click();
         },
+        studio: () => openStudioPanel(player),
+        pitchDown: () => nudgeStudioValue(player, 'pitch', -1),
+        pitchUp: () => nudgeStudioValue(player, 'pitch', 1),
+        speedDown: () => nudgeStudioValue(player, 'speed', -0.05),
+        speedUp: () => nudgeStudioValue(player, 'speed', 0.05),
+        loopSection: () => cycleLoopWithNotice(player),
         search: () => {
             document.getElementById('search-input')?.focus();
         },
@@ -391,6 +394,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const storedQuality = localStorage.getItem('playback-quality') || 'LOSSLESS';
     const currentQuality = normalizeQualityToken(storedQuality) || storedQuality;
     if (currentQuality !== storedQuality) localStorage.setItem('playback-quality', currentQuality);
+    // The saved queue can hold tracks from this device
+    await localLibrary.whenReady().catch((error) => console.warn('Failed to load the local library:', error));
     await Player.initialize(audioPlayer, MusicAPI.instance, currentQuality);
 
     // Initialize tracker
@@ -399,116 +404,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     await UIRenderer.initialize(MusicAPI.instance, Player.instance);
     initPrefetch(MusicAPI.instance);
 
-    /**
-     * Scans the configured local media folder and refreshes `window.localFilesCache`.
-     * Called by the folder-select button handler and by downloads.js after a
-     * successful write to the local media folder.
-     *
-     * @param {boolean} [onlyIfAlreadyScanned=false] When true, skips the scan if
-     *   `window.localFilesCache` has never been populated (i.e. the user hasn't
-     *   visited the local tab yet).
-     */
-    async function scanLocalMediaFolder(onlyIfAlreadyScanned = false) {
-        // Skip the scan if the user has never visited the local tab - they'll
-        // get a fresh scan when they navigate there for the first time.
-        if (onlyIfAlreadyScanned && !window.localFilesCache) return;
-
-        // Prevent concurrent scans.
-        if (window.localFilesScanInProgress) return;
-        window.localFilesScanInProgress = true;
-
-        try {
-            const handle = await db.getSetting('local_folder_handle');
-            if (!handle) return;
-
-            const tracks = (window.localFilesCache = []);
-            let idCounter = 0;
-            const { readTrackMetadata } = await loadMetadataModule();
-
-            // Request read permission before iterating. When the browser has
-            // already granted it (e.g. within the same session or via a
-            // persistent grant) this succeeds without a user gesture.
-            if (typeof handle.requestPermission === 'function') {
-                const permission = await handle.requestPermission({ mode: 'read' });
-                if (permission !== 'granted') return;
-            }
-
-            async function scanBrowser(dirHandle) {
-                for await (const entry of dirHandle.values()) {
-                    if (entry.kind === 'file') {
-                        const name = entry.name.toLowerCase();
-                        if (
-                            name.endsWith('.flac') ||
-                            name.endsWith('.mp3') ||
-                            name.endsWith('.m4a') ||
-                            name.endsWith('.wav') ||
-                            name.endsWith('.ogg')
-                        ) {
-                            const file = await entry.getFile();
-                            const metadata = await readTrackMetadata(file);
-                            metadata.id = `local-${idCounter++}-${file.name}`;
-                            tracks.push(metadata);
-                            UIRenderer.instance.renderLocalFiles();
-                        }
-                    } else if (entry.kind === 'directory') {
-                        await scanBrowser(entry);
-                    }
-                }
-            }
-            await scanBrowser(handle);
-
-            tracks.sort((a, b) => (a.artist.name || '').localeCompare(b.artist.name || ''));
-            // Update only the local-files section without navigating to the library page.
-            UIRenderer.instance.renderLocalFiles();
-        } finally {
-            window.localFilesScanInProgress = false;
-        }
-
-        return window.localFilesCache;
-    }
-
-    /**
-     * Called by downloads.js (via window) after a successful write to the local
-     * media folder so the track appears in Library > Local without the user
-     * having to manually re-scan.
-     *
-     * When called with a `blob` and `filename` (single-track download case) it
-     * performs a cheap partial update - reading metadata only from that one file
-     * and inserting it into the existing cache - so the full folder does not need
-     * to be re-walked.  When called with no arguments (bulk download case, or when
-     * `localFilesCache` has never been populated) it falls back to a full rescan.
-     */
-    window.refreshLocalMediaFolder = async (blob = null, filename = null) => {
-        if (blob && filename) {
-            try {
-                /** @type {import("./metadata.js")} */
-                const { readTrackMetadata } = await loadMetadataModule();
-                const baseName = filename.split('/').pop();
-                const metadata = await readTrackMetadata(new Uint8Array(await blob.arrayBuffer()), {
-                    filename: baseName,
-                });
-                const existing = window.localFilesCache || [];
-                metadata.id = `local-${existing.length}-${baseName}`;
-                window.localFilesCache = [...existing, metadata].sort((a, b) =>
-                    (a.artist.name || '').localeCompare(b.artist.name || '')
-                );
-                UIRenderer.instance.renderLocalFiles();
-            } catch {
-                // Fall back to a full rescan if metadata extraction fails.
-                await scanLocalMediaFolder(true);
-            }
-        } else {
-            await scanLocalMediaFolder(!!window.localFilesCache);
-        }
-    };
-
-    // Kick off a background scan of the saved local media folder on startup so
-    // that the Library > Local tab is populated without requiring the user to
-    // manually press "Load [folder]" every session.  The function internally
-    // checks for a saved handle and (in browser mode) requests read permission,
-    // so this is a silent no-op when no folder is configured or permission is not
-    // yet granted.
-    scanLocalMediaFolder().catch(console.error);
+    localLibrary.addEventListener('change', () => void UIRenderer.instance.renderLocalFiles());
+    localLibrary.rescan().catch((error) => console.warn('Failed to look for new local files:', error));
 
     const scrobbler = new MultiScrobbler();
     window.monochromeScrobbler = scrobbler;
@@ -519,12 +416,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     const lyricsManager = await LyricsManager.initialize(MusicAPI.instance);
     UIRenderer.instance.lyricsManager = lyricsManager;
 
-    updateLocalFilesSupportUI();
-
     // Kuroshiro is now loaded on-demand only when needed for Asian text with Romaji mode enabled
 
-    const currentTheme = themeManager.getTheme();
-    themeManager.setTheme(currentTheme);
+    themeManager.applyTheme();
+    const syncLenses = () =>
+        setLiquidGlassLenses(liquidGlassSettings.isEnabled() && !disableBlurEffectsSettings.isEnabled());
+    window.addEventListener('look-changed', syncLenses);
+    window.addEventListener('disable-blur-effects-changed', syncLenses);
+    syncLenses();
 
     // Restore sidebar state
     document.body.classList.toggle('sidebar-collapsed', sidebarSettings.isCollapsed());
@@ -552,6 +451,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     );
     initializeUIInteractions(Player.instance, MusicAPI.instance, UIRenderer.instance);
     initializeKeyboardShortcuts(Player.instance, audioPlayer);
+    initializeStudio(Player.instance);
 
     // Restore UI state for the current track (like button, theme)
     if (Player.instance.currentTrack) {
@@ -991,24 +891,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             await syncManager.syncUserFolder({ id: folderId }, 'delete');
             navigate('/library');
         }
-
-        if (e.target.closest('#select-local-folder-btn') || e.target.closest('#change-local-folder-btn')) {
-            try {
-                const handle = await window.showDirectoryPicker({ id: 'music-folder', mode: 'read' });
-                await db.saveSetting('local_folder_handle', handle);
-                window.localFilesCache = undefined;
-                const scan = scanLocalMediaFolder();
-                await UIRenderer.instance.renderLibraryPage();
-                await scan;
-            } catch (error) {
-                if (error.name === 'AbortError') return;
-                console.error('Failed to open the local folder:', error);
-                await showAlertDialog({
-                    title: 'Folder Not Opened',
-                    message: 'The Browser Could Not Read That Folder. Choose It Again and Allow Access.',
-                });
-            }
-        }
     });
 
     const searchForm = document.getElementById('search-form');
@@ -1150,6 +1032,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     searchForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        suggestionsAbortController?.abort();
+        loadSearchSuggestions.cancel();
+        debouncedSearch.cancel();
         const query = searchInput.value.trim();
         if (!query) return;
 
@@ -1166,7 +1051,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         showNotification('You Are Offline. Only Downloaded and Local Music Will Play.')
     );
 
-    document.querySelector('.now-playing-bar .play-pause-btn').innerHTML = SVG_PLAY(20);
+    document.querySelector('.now-playing-bar .play-pause-btn').innerHTML = SVG_PLAY(28);
 
     const router = createRouter(UIRenderer.instance);
 
@@ -1222,7 +1107,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (window.location.pathname.replace(/\/+$/, '') === '/about') {
             void fetchcontributors();
         }
-        updateTabTitle(Player.instance);
     };
 
     window.addEventListener('popstate', handleRouteChange);
@@ -1248,10 +1132,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     await handleRouteChange();
-
-    audioPlayer.addEventListener('play', () => {
-        updateTabTitle(Player.instance);
-    });
 
     // PWA Update Logic
     let isNativeApp = false;

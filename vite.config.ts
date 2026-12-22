@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import authGatePlugin from './vite-plugin-auth-gate.js';
 import blobAssetPlugin from './vite-plugin-blob.js';
+import siteMetaPlugin from './vite-plugin-site-meta.js';
 import svgUse from './vite-plugin-svg-use.js';
 import uploadPlugin from './vite-plugin-upload.js';
 import { playwright } from '@vitest/browser-playwright';
@@ -81,9 +82,12 @@ export default defineConfig(({ mode }) => {
             },
         },
         optimizeDeps: {
+            // Scanning every test file can outlast the browser connection timeout, and the list below is complete.
+            noDiscovery: !!process.env.VITEST,
             exclude: ['pocketbase', '@ffmpeg/ffmpeg', '@ffmpeg/util'],
             include: [
                 'workbox-window',
+                'signalsmith-stretch',
                 '@sentry/browser',
                 '@capacitor/haptics',
                 'fuse.js',
@@ -129,6 +133,7 @@ export default defineConfig(({ mode }) => {
             },
         },
         plugins: [
+            siteMetaPlugin(),
             devCorsProxyPlugin(),
             authGatePlugin(),
             uploadPlugin(),

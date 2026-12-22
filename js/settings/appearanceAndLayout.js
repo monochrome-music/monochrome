@@ -8,6 +8,11 @@ import {
     disableBlurEffectsSettings,
     dynamicColorSettings,
     cardSettings,
+    monoArtworkSettings,
+    roundedCornersSettings,
+    liquidGlassSettings,
+    LOOKS,
+    applyLook,
     waveformSettings,
     silenceRemovalSettings,
     crossfadeSettings,
@@ -32,33 +37,71 @@ async function getButterchurnPresets(...args) {
 export async function initializeAppearanceAndLayoutSettings({ player, ui }) {
     // Theme picker
     const themePicker = document.getElementById('theme-picker');
-    const currentTheme = themeManager.getTheme();
+    const customEditor = document.getElementById('custom-theme-editor');
+    const customInputs = {
+        background: document.getElementById('theme-color-background'),
+        accent: document.getElementById('theme-color-accent'),
+    };
+    const lookToggles = [
+        ['mono-artwork-toggle', monoArtworkSettings],
+        ['rounded-corners-toggle', roundedCornersSettings],
+        ['liquid-glass-toggle', liquidGlassSettings],
+    ].map(([id, setting]) => [document.getElementById(id), setting]);
 
-    themePicker.querySelectorAll('.theme-option').forEach((option) => {
-        const isCurrent = option.dataset.theme === currentTheme;
-        option.classList.toggle('active', isCurrent);
-        option.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+    // The black and white look follows the system, so its button stands for the system theme
+    const getLookName = (option) => (option.dataset.theme === 'monochrome' ? 'system' : option.dataset.theme);
 
-        option.addEventListener('click', () => {
-            const theme = option.dataset.theme;
-
-            themePicker.querySelectorAll('.theme-option').forEach((opt) => {
-                opt.classList.remove('active');
-                opt.setAttribute('aria-pressed', 'false');
-            });
-            option.classList.add('active');
-            option.setAttribute('aria-pressed', 'true');
-
-            if (theme === 'custom') {
-                document.getElementById('custom-theme-editor').classList.add('show');
-                renderCustomThemeEditor();
-                themeManager.setTheme('custom');
-            } else {
-                document.getElementById('custom-theme-editor').classList.remove('show');
-                themeManager.setTheme(theme);
+    /** Shows the saved choice in the picker, the switches, and the custom colours. */
+    const syncThemePicker = () => {
+        const theme = themeManager.getTheme();
+        themePicker.querySelectorAll('.theme-option').forEach((option) => {
+            let isCurrent = option.dataset.theme === theme;
+            if ('look' in option.dataset) {
+                const look = LOOKS[getLookName(option)];
+                isCurrent =
+                    getLookName(option) === theme &&
+                    look.hasMonoArtwork === monoArtworkSettings.isEnabled() &&
+                    look.isRounded === roundedCornersSettings.isEnabled() &&
+                    look.isGlass === liquidGlassSettings.isEnabled();
             }
+            option.classList.toggle('active', isCurrent);
+            option.setAttribute('aria-pressed', String(isCurrent));
+        });
+        lookToggles.forEach(([toggle, setting]) => {
+            toggle.checked = setting.isEnabled();
+        });
+        customEditor.hidden = theme !== 'custom';
+        const colors = themeManager.getCustomTheme();
+        for (const [name, input] of Object.entries(customInputs)) {
+            if (input.value === colors[name]) continue;
+            input.value = colors[name];
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    };
+
+    themePicker.addEventListener('click', (event) => {
+        const option = event.target.closest('.theme-option');
+        if (!option) return;
+        if ('look' in option.dataset) applyLook(getLookName(option));
+        else themeManager.setTheme(option.dataset.theme);
+    });
+    lookToggles.forEach(([toggle, setting]) => {
+        toggle.addEventListener('change', () => {
+            setting.setEnabled(toggle.checked);
+            setting.apply();
         });
     });
+    Object.values(customInputs).forEach((input) => {
+        input.addEventListener('input', () => {
+            themeManager.setCustomTheme({
+                background: customInputs.background.value,
+                accent: customInputs.accent.value,
+            });
+        });
+    });
+    syncThemePicker();
+    window.addEventListener('theme-changed', syncThemePicker);
+    window.addEventListener('look-changed', syncThemePicker);
 
     const communityThemeStatus = document.getElementById('community-theme-status');
     const communityThemeUnapplyBtn = document.getElementById('ct-unapply-btn');
@@ -80,47 +123,7 @@ export async function initializeAppearanceAndLayoutSettings({ player, ui }) {
     window.addEventListener('theme-changed', updateCommunityThemeUI);
 
     communityThemeUnapplyBtn.addEventListener('click', () => {
-        localStorage.removeItem('custom_theme_css');
-        localStorage.removeItem('community-theme');
-        document.getElementById('custom-theme-style')?.remove();
-        themePicker.querySelector('[data-theme="system"]').click();
-        updateCommunityThemeUI();
-    });
-
-    function renderCustomThemeEditor() {
-        const grid = document.getElementById('theme-color-grid');
-        const customTheme = themeManager.getCustomTheme() || {
-            background: '#000000',
-            foreground: '#fafafa',
-            primary: '#ffffff',
-            secondary: '#27272a',
-            muted: '#27272a',
-            border: '#27272a',
-            highlight: '#ffffff',
-        };
-
-        grid.innerHTML = Object.entries(customTheme)
-            .map(
-                ([key, value]) => `
-            <div class="theme-color-input">
-                <label for="theme-color-${key}">${key.charAt(0).toUpperCase()}${key.slice(1)}</label>
-                <input type="color" id="theme-color-${key}" data-color="${key}" value="${value}">
-            </div>
-        `
-            )
-            .join('');
-    }
-
-    document.getElementById('apply-custom-theme')?.addEventListener('click', () => {
-        const colors = {};
-        document.querySelectorAll('#theme-color-grid input[type="color"]').forEach((input) => {
-            colors[input.dataset.color] = input.value;
-        });
-        themeManager.setCustomTheme(colors);
-    });
-
-    document.getElementById('reset-custom-theme')?.addEventListener('click', () => {
-        renderCustomThemeEditor();
+        themeManager.setTheme('system');
     });
 
     // Now Playing Mode
@@ -554,6 +557,10 @@ export async function initializeAppearanceAndLayoutSettings({ player, ui }) {
             homePageSettings.setShowRecommendedArtists(e.target.checked);
         });
     }
+
+    const showNewMusicToggle = document.getElementById('show-new-music-toggle');
+    showNewMusicToggle.checked = homePageSettings.shouldShowNewMusic();
+    showNewMusicToggle.addEventListener('change', (e) => homePageSettings.setShowNewMusic(e.target.checked));
 
     const showJumpBackInToggle = document.getElementById('show-jump-back-in-toggle');
     if (showJumpBackInToggle) {

@@ -1,7 +1,7 @@
+import { localLibrary } from '../../localLibrary.js';
 import { contentBlockingSettings } from '../../storage.js';
 import { createPlaceholder, escapeHtml } from '../../utils.js';
-import { navigate } from '../../navigation.js';
-import { FALLBACK_GENRES } from './discoverPage.js';
+import { FALLBACK_GENRES } from './genrePage.js';
 import { SVG_CLOCK, SVG_CLOSE, SVG_SEARCH } from '../../icons.js';
 
 /** Search results, tabs, suggestions, and history. */
@@ -57,12 +57,14 @@ export const searchPage = {
         const albumsContainer = document.getElementById('search-albums-container');
         const playlistsContainer = document.getElementById('search-playlists-container');
         const podcastsContainer = document.getElementById('search-podcasts-container');
+        const videosContainer = document.getElementById('search-videos-container');
 
         tracksContainer.innerHTML = this.createSkeletonTracks(8, true);
         artistsContainer.innerHTML = this.createSkeletonCards(6, true);
         albumsContainer.innerHTML = this.createSkeletonCards(6, false);
         playlistsContainer.innerHTML = this.createSkeletonCards(6, false);
-        podcastsContainer.innerHTML = this.createSkeletonCards(6, true);
+        podcastsContainer.innerHTML = this.createSkeletonCards(6);
+        videosContainer.innerHTML = this.createSkeletonCards(6);
 
         if (this.searchAbortController) {
             this.searchAbortController.abort();
@@ -71,6 +73,7 @@ export const searchPage = {
         const signal = this.searchAbortController.signal;
 
         this.setupSearchTabsLazyLoad();
+        await this._renderLocalMatches(cleanQuery);
 
         try {
             const provider = this.api.getCurrentProvider();
@@ -135,24 +138,23 @@ export const searchPage = {
             albumsContainer.innerHTML = errorMsg;
             playlistsContainer.innerHTML = errorMsg;
             podcastsContainer.innerHTML = errorMsg;
+            videosContainer.innerHTML = errorMsg;
         }
+    },
+
+    // Songs on this device are known at once, so they do not wait for the catalog
+    async _renderLocalMatches(query) {
+        const matches = contentBlockingSettings.filterTracks(localLibrary.search(query).tracks).slice(0, 5);
+        document.getElementById('search-local-section').hidden = matches.length === 0;
+        await this.renderListWithTracks(document.getElementById('search-local-container'), matches, true);
     },
 
     async renderSearchBrowseView() {
         const grid = document.getElementById('search-browse-genres-grid');
         const renderTiles = (genres) => {
             grid.innerHTML = genres
-                .map(
-                    (genre) =>
-                        `<button type="button" class="tile" data-genre-id="${genre.id}">${escapeHtml(genre.name)}</button>`
-                )
+                .map((genre) => `<a class="tile" href="/genre/${genre.id}">${escapeHtml(genre.name)}</a>`)
                 .join('');
-            grid.querySelectorAll('.tile').forEach((tile) => {
-                tile.addEventListener('click', () => {
-                    navigate('/discover');
-                    void this.renderDiscoverPage(Number(tile.dataset.genreId));
-                });
-            });
         };
         if (grid.childElementCount === 0) renderTiles(FALLBACK_GENRES);
         renderTiles(await this.getGenres());
@@ -184,6 +186,10 @@ export const searchPage = {
             playlists: {
                 containerId: 'search-playlists-container',
                 render: () => this._renderSearchCards(state.playlists, 'playlist', 'No Playlists Found.'),
+            },
+            videos: {
+                containerId: 'search-videos-container',
+                render: () => this._renderSearchCards(state.videos, 'video', 'No Videos Found.'),
             },
             podcasts: {
                 containerId: 'search-podcasts-container',

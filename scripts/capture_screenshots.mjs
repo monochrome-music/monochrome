@@ -22,7 +22,6 @@ const VIEWPORT_HEIGHTS = {
 
 const DEFAULT_ROUTES = [
     { name: 'home', path: '/' },
-    { name: 'discover', path: '/discover' },
     { name: 'search', path: '/search' },
     { name: 'library', path: '/library' },
     { name: 'settings', path: '/settings' },

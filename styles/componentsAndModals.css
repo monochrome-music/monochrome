@@ -11,7 +11,7 @@
     min-height: var(--control-height);
     padding: var(--space-2) var(--space-4);
     border: 1px solid transparent;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     font-size: var(--text-sm);
     font-weight: 600;
     line-height: 1.25;
@@ -70,7 +70,7 @@
     flex-shrink: 0;
     width: var(--control-height);
     height: var(--control-height);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     color: var(--muted-foreground);
     cursor: pointer;
     transition:
@@ -88,7 +88,15 @@
 
 .btn-icon.active,
 .btn-icon[aria-pressed='true'] {
-    color: var(--accent-text);
+    background-color: var(--inverse-surface);
+    color: var(--inverse-text);
+}
+
+/* The filled heart already says saved, so it needs no block behind it */
+.btn-icon.like-btn.active,
+.btn-icon.track-checkbox {
+    background-color: transparent;
+    color: inherit;
 }
 
 .like-btn.active svg,
@@ -125,8 +133,9 @@
         color: var(--foreground);
     }
 
-    .btn-icon.active:hover {
-        color: var(--accent-text);
+    .btn-icon:is(.active, [aria-pressed='true']):not(.like-btn, .track-checkbox):hover:not(:disabled) {
+        background-color: var(--inverse-surface);
+        color: var(--inverse-text);
     }
 
     .text-link:hover,
@@ -203,7 +212,7 @@ textarea.text-input {
 .search-bar input,
 .track-list-search-input {
     padding-inline: calc(var(--space-3) + 18px + var(--space-2)) var(--control-height);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
 }
 
 .search-clear-btn {
@@ -214,7 +223,7 @@ textarea.text-input {
     justify-content: center;
     width: var(--control-height);
     height: var(--control-height);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     color: var(--muted-foreground);
 }
 
@@ -393,7 +402,7 @@ textarea.text-input {
     position: absolute;
     inset: 0;
     border: 1px solid var(--muted-foreground);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--secondary);
     transition:
         background-color var(--transition-fast),
@@ -406,7 +415,7 @@ textarea.text-input {
     left: 3px;
     width: 16px;
     height: 16px;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--muted-foreground);
     content: '';
     transition:
@@ -489,13 +498,13 @@ input[type='range'] {
 
 input[type='range']::-webkit-slider-runnable-track {
     height: 4px;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--surface-active);
 }
 
 input[type='range']::-moz-range-track {
     height: 4px;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--surface-active);
 }
 
@@ -503,7 +512,7 @@ input[type='range']::-webkit-slider-thumb {
     width: 16px;
     height: 16px;
     margin-top: -6px;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--foreground);
     appearance: none;
 }
@@ -512,7 +521,7 @@ input[type='range']::-moz-range-thumb {
     width: 16px;
     height: 16px;
     border: 0;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--foreground);
 }
 
@@ -525,7 +534,6 @@ input[type='range']:disabled {
 .search-tabs,
 .settings-tabs {
     display: flex;
-    gap: var(--space-6);
     margin-bottom: var(--space-6);
     overflow-x: auto;
     border-bottom: 1px solid var(--border);
@@ -542,14 +550,14 @@ input[type='range']:disabled {
     gap: var(--space-2);
     flex-shrink: 0;
     min-height: 44px;
-    border-bottom: 2px solid transparent;
+    padding-inline: var(--space-4);
     color: var(--muted-foreground);
     font-size: var(--text-sm);
     font-weight: 600;
     white-space: nowrap;
     transition:
-        color var(--transition-fast),
-        border-color var(--transition-fast);
+        background-color var(--transition-fast),
+        color var(--transition-fast);
 }
 
 :is(.search-tab, .settings-tab, .artist-tab, .import-tab, .autoeq-mode-btn):hover {
@@ -557,8 +565,8 @@ input[type='range']:disabled {
 }
 
 :is(.search-tab, .settings-tab, .artist-tab, .import-tab, .autoeq-mode-btn).active {
-    border-bottom-color: var(--accent-text);
-    color: var(--foreground);
+    background-color: var(--inverse-surface);
+    color: var(--inverse-text);
 }
 
 :is(.search-tab, .settings-tab, .artist-tab, .import-tab, .autoeq-mode-btn):focus-visible {
@@ -594,7 +602,7 @@ input[type='range']:disabled {
     min-height: var(--control-height);
     padding: var(--space-1) var(--space-4);
     border: 1px solid var(--border);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--secondary);
     color: var(--secondary-foreground);
     font-size: var(--text-sm);
@@ -707,8 +715,10 @@ input[type='range']:disabled {
 }
 
 .empty-state-title {
+    font-family: var(--font-display);
     font-size: var(--text-lg);
-    font-weight: 600;
+    font-stretch: 125%;
+    font-weight: 700;
 }
 
 .empty-state-text,
@@ -855,7 +865,7 @@ input[type='range']:disabled {
     width: 40px;
     height: 40px;
     overflow: hidden;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--secondary);
 }
 
@@ -1200,7 +1210,7 @@ html.modal-open .main-content {
     width: var(--control-height);
     height: var(--control-height);
     margin: -4px calc(-1 * var(--space-2)) 0 0;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     color: var(--muted-foreground);
 }
 
@@ -1593,7 +1603,7 @@ kbd {
     width: var(--control-height);
     height: var(--control-height);
     margin-right: calc(-1 * var(--space-2));
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     color: var(--muted-foreground);
 }
 
@@ -1607,7 +1617,7 @@ kbd {
     height: 4px;
     margin-top: var(--space-3);
     overflow: hidden;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--surface-active);
 }
 
@@ -1672,7 +1682,7 @@ kbd {
 .download-track-bar {
     height: 2px;
     overflow: hidden;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--surface-active);
 }
 
@@ -1772,7 +1782,7 @@ kbd {
 }
 
 .skeleton-card.artist .skeleton-card-image {
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
 }
 
 .skeleton-card-title {
@@ -1832,7 +1842,7 @@ kbd {
 .skeleton-track-actions {
     width: 20px;
     height: 20px;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
 }
 
 .skeleton-title {

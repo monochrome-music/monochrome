@@ -1,3 +1,4 @@
+import { setPageMeta } from '../../pageMeta.js';
 import { db } from '../../db.js';
 import { findKnownItem, findMovedItem } from '../../movedItems.js';
 import { createPlaceholder, trackDataStore } from '../../utils.js';
@@ -10,9 +11,14 @@ export const toPlainText = (html) =>
 
 /** Header, loading, and error states shared by every detail page. */
 export const detailHeader = {
+    // Hides the actions that need the online catalog, such as saving and downloading, for files on this device
+    markLocalPage(titleEl, item) {
+        titleEl.closest('.page').classList.toggle('is-local', Boolean(item.isLocal));
+    },
+
     // Clears a detail header and shows placeholders while its data loads
     showDetailSkeleton(imageEl, titleEl, lineEls) {
-        titleEl.closest('.page').classList.remove('has-failed');
+        titleEl.closest('.page').classList.remove('has-failed', 'is-local');
         imageEl.removeAttribute('src');
         titleEl.innerHTML = '<span class="skeleton skeleton-title"></span>';
         lineEls.forEach((line, index) => {
@@ -49,7 +55,9 @@ export const detailHeader = {
         lineEls.forEach((line) => {
             line.textContent = '';
         });
-        container.innerHTML = createPlaceholder(`This ${label} Did Not Load. Check Your Connection and Try Again.`);
+        container.innerHTML = createPlaceholder(
+            error.userMessage || `This ${label} Did Not Load. Check Your Connection and Try Again.`
+        );
     },
 
     // Shows a still cover or, when the release has one, its looping video cover
@@ -88,12 +96,12 @@ export const detailHeader = {
 
     async renderUnavailablePage() {
         await this.showPage('unavailable');
-        document.title = 'Not Available - Monochrome';
+        setPageMeta({ title: 'Not Available', index: false });
     },
 
     async renderNotFoundPage() {
         await this.showPage('not-found');
-        document.title = 'Page Not Found - Monochrome';
+        setPageMeta({ title: 'Page Not Found', index: false });
     },
 
     async setupHlsVideo(video, result, fallbackImg) {

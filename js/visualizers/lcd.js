@@ -180,7 +180,7 @@ export class LCDPreset {
         const { kick, primaryColor, mode } = params;
 
         this.primaryColor = primaryColor;
-        const isDark = document.documentElement.getAttribute('data-theme') !== 'white';
+        const isDark = document.documentElement.getAttribute('data-mode') !== 'light';
 
         // --- Background ---
         ctx.clearRect(0, 0, width, height);

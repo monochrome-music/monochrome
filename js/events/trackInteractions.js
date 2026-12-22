@@ -22,8 +22,19 @@ import { navigate } from '../navigation.js';
 import { db } from '../db.js';
 import { SVG_LEFT_ARROW, SVG_USER } from '../icons.js';
 import { partyManager } from '../listening-party.js';
+import { Player } from '../player.js';
 
 // Clicks, context menus, and shortcuts on track lists.
+
+/** Menu entries that work without the online catalog. */
+const LOCAL_ACTIONS = new Set([
+    'play-next',
+    'add-to-queue',
+    'shuffle-play-card',
+    'go-to-artist',
+    'go-to-album',
+    'track-info',
+]);
 
 /** Shows the menu entries that apply to the item, with labels that match its current state. */
 async function updateContextMenu(contextMenu, item) {
@@ -54,6 +65,8 @@ async function updateContextMenu(contextMenu, item) {
         'toggle-like': !isTrack || window.matchMedia('(max-width: 768px)').matches,
         'go-to-artist': artists.length > 0,
         'go-to-album': Boolean(item.album?.id),
+        'copy-link-at-time':
+            isTrack && Player.instance.currentTrack?.id === item.id && Player.instance.activeElement.currentTime >= 1,
         'open-original-url': Boolean(item.isTracker || item.trackerInfo?.sourceUrl),
         'request-song': Boolean(partyManager.currentParty),
         'remove-from-playlist': Boolean(contextMenu._contextPlaylistId),
@@ -83,7 +96,10 @@ async function updateContextMenu(contextMenu, item) {
             return;
         }
         const { action, typeFilter } = entry.dataset;
-        const isShown = (!typeFilter || typeFilter.split(',').includes(type)) && isVisible[action] !== false;
+        const isShown =
+            (!typeFilter || typeFilter.split(',').includes(type)) &&
+            isVisible[action] !== false &&
+            (!item.isLocal || LOCAL_ACTIONS.has(action));
         entry.style.display = isShown ? '' : 'none';
         if (labels[action]) entry.querySelector('.menu-label').textContent = labels[action];
         if (action === 'go-to-artist') entry.dataset.hasMultipleArtists = String(artists.length > 1);
@@ -206,7 +222,6 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
                     uuid: id,
                     title: container?.querySelector('.card-title a')?.textContent,
                 };
-            if (item.isLocal) return;
             if (contextMenu.style.display === 'block' && contextMenu._contextTrack === item) {
                 closeContextMenu(contextMenu, true);
                 return;
@@ -341,7 +356,7 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
         const trackItem = e.target.closest('.track-item');
         const card = e.target.closest('.card');
         const item = trackDataStore.get(trackItem || card);
-        if (!item || item.isLocal) return;
+        if (!item) return;
 
         const routeType = card?.dataset.href?.split('/')[1]?.replace('userplaylist', 'user-playlist');
         const type = trackItem ? item.type || 'track' : routeType;
@@ -360,7 +375,7 @@ export function initializeTrackInteractions(player, api, mainContent, contextMen
 
     document.querySelector('.now-playing-bar')?.addEventListener('contextmenu', async (e) => {
         const track = player.currentTrack;
-        if (!track || track.isLocal || !e.target.closest('.track-info')) return;
+        if (!track || !e.target.closest('.track-info')) return;
         e.preventDefault();
         e.stopPropagation();
         await openContextMenu(contextMenu, track, track.type || 'track', { x: e.clientX, y: e.clientY });

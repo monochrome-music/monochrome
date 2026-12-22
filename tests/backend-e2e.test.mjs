@@ -136,13 +136,13 @@ await describe('Backend E2E: All Cloudflare Pages Edge Handlers', async () => {
     });
 
     const staticRoutes = [
-        { name: 'about', handler: onAbout, expectedTitle: 'Monochrome Music | About' },
-        { name: 'donate', handler: onDonate, expectedTitle: 'Monochrome Music | Donate' },
-        { name: 'library', handler: onLibrary, expectedTitle: 'Monochrome Music | Library' },
-        { name: 'parties', handler: onParties, expectedTitle: 'Monochrome Music | Listening Parties' },
-        { name: 'recent', handler: onRecent, expectedTitle: 'Monochrome Music | Recent' },
-        { name: 'settings', handler: onSettings, expectedTitle: 'Monochrome Music | Settings' },
-        { name: 'unreleased', handler: onUnreleasedIndex, expectedTitle: 'Monochrome Music | Unreleased' },
+        { name: 'about', handler: onAbout, expectedTitle: 'About, Features, and FAQ | Monochrome' },
+        { name: 'donate', handler: onDonate, expectedTitle: 'Donate | Monochrome' },
+        { name: 'library', handler: onLibrary, expectedTitle: 'Library | Monochrome' },
+        { name: 'parties', handler: onParties, expectedTitle: 'Listening Parties | Monochrome' },
+        { name: 'recent', handler: onRecent, expectedTitle: 'Recently Played | Monochrome' },
+        { name: 'settings', handler: onSettings, expectedTitle: 'Settings | Monochrome' },
+        { name: 'unreleased', handler: onUnreleasedIndex, expectedTitle: 'Unreleased Music | Monochrome' },
     ];
 
     for (const { name, handler, expectedTitle } of staticRoutes) {
@@ -410,10 +410,18 @@ await describe('Backend E2E: Worker & Upload Middleware', async () => {
             },
         });
 
-        await mw({ url: '/upload', method: 'POST', headers: { host: 'localhost:5173', origin: 'https://evil.com' } }, makeRes(), () => {});
+        await mw(
+            { url: '/upload', method: 'POST', headers: { host: 'localhost:5173', origin: 'https://evil.com' } },
+            makeRes(),
+            () => {}
+        );
         assert.equal(result.status, 403);
 
-        await mw({ url: '/upload', method: 'POST', headers: { host: 'localhost:5173', origin: 'http://localhost:5173' } }, makeRes(), () => {});
+        await mw(
+            { url: '/upload', method: 'POST', headers: { host: 'localhost:5173', origin: 'http://localhost:5173' } },
+            makeRes(),
+            () => {}
+        );
         assert.equal(result.status, 401);
 
         let passedNext = false;

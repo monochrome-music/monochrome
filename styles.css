@@ -1,4 +1,5 @@
 @import url('./styles/tokens.css');
+@import url('./styles/themes.css');
 @import url('./styles/componentsAndModals.css');
 @import url('./styles/layout.css');
 @import url('./styles/cardsAndTracks.css');
@@ -7,3 +8,4 @@
 @import url('./styles/settings.css');
 @import url('./styles/equalizer.css');
 @import url('./styles/fullscreen.css');
+@import url('./styles/looks.css');

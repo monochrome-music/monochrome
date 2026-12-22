@@ -1,13 +1,13 @@
+import { localLibrary } from '../localLibrary.js';
 import { contentBlockingSettings } from '../storage.js';
-import { SVG_VIDEO, SVG_CHECKBOX, SVG_MENU, SVG_PLAY } from '../icons.js';
+import { SVG_VIDEO, SVG_CHECKBOX, SVG_MENU } from '../icons.js';
 import { coverQueryAttr } from '../covers.js';
 import {
     hasExplicitContent,
     createQualityBadgeHTML,
     getTrackTitle,
-    getTrackYearDisplay,
     escapeHtml,
-    getTrackArtistsHTML,
+    getTrackSubtitleHTML,
     formatTime,
     trackDataStore,
 } from '../utils.js';
@@ -21,9 +21,19 @@ export const TRACKLIST_HEADER_HTML = `
     </div>
 `;
 
-/** Track rows, their list, and the filter field above it. */
+/**
+ * Track rows, their list, and the filter field above it.
+ * `context.artist` is the artist whose page the rows are on, and `context.showAlbum` adds the album in their place.
+ */
 export const trackRows = {
-    createTrackItemHTML(track, index, showCover = false, hasMultipleDiscs = false, useTrackNumber = false) {
+    createTrackItemHTML(
+        track,
+        index,
+        showCover = false,
+        hasMultipleDiscs = false,
+        useTrackNumber = false,
+        context = {}
+    ) {
         if (contentBlockingSettings?.isHardcodedBlockedTrack(track)) return '';
         const isUnavailable = track.isUnavailable;
         const isBlocked = contentBlockingSettings?.shouldHideTrack(track);
@@ -56,7 +66,7 @@ export const trackRows = {
             : '';
         const trackNumberHTML = `<div class="track-number">${showCover ? trackImageHTML : displayIndex}</div>`;
         const explicitBadge = hasExplicitContent(track) ? this.createExplicitBadge() : '';
-        const qualityBadge = createQualityBadgeHTML(track);
+        const qualityBadge = createQualityBadgeHTML(track, { hasPlainLossless: false });
         const trackTitle = getTrackTitle(track);
         const escapedTitle = escapeHtml(trackTitle);
         const checkboxHTML = isUnavailable
@@ -65,18 +75,16 @@ export const trackRows = {
         const playHTML =
             isUnavailable || isBlocked
                 ? `<span class="track-title">${escapedTitle}</span>`
-                : `<button type="button" class="track-title track-play-btn" aria-label="Play ${escapedTitle}">${SVG_PLAY(14)}<span>${escapedTitle}</span></button>`;
+                : `<button type="button" class="track-title track-play-btn" aria-label="Play ${escapedTitle}">${escapedTitle}</button>`;
         const isCurrentTrack = this.player?.currentTrack?.id === track.id;
 
-        const yearDisplay = getTrackYearDisplay(track);
         const lyricSnippetHTML = track.lyricSnippet
             ? `<div class="track-lyric-snippet">Lyrics: “${escapeHtml(track.lyricSnippet)}”</div>`
             : '';
 
-        const actionsHTML =
-            isUnavailable || track.isLocal
-                ? ''
-                : `<button class="btn-icon track-menu-btn" type="button" aria-label="More Options" aria-haspopup="menu" aria-expanded="false" aria-controls="context-menu" data-tooltip="More Options">${SVG_MENU(20)}</button>`;
+        const actionsHTML = isUnavailable
+            ? ''
+            : `<button class="btn-icon track-menu-btn" type="button" aria-label="More Options" aria-haspopup="menu" aria-expanded="false" aria-controls="context-menu" data-tooltip="More Options">${SVG_MENU(20)}</button>`;
 
         const blockedTitle = isBlocked
             ? `data-tooltip="${contentBlockingSettings.isTrackBlocked(track.id) ? 'You Blocked This Track' : contentBlockingSettings.isArtistBlocked(track.artist?.id) ? 'You Blocked This Artist' : 'You Blocked This Album'}"`
@@ -116,7 +124,7 @@ export const trackRows = {
                             ${explicitBadge}
                             ${qualityBadge}
                         </div>
-                        <div class="artist">${getTrackArtistsHTML(track)}${yearDisplay}</div>
+                        <div class="artist">${getTrackSubtitleHTML(track, context)}</div>
                         ${lyricSnippetHTML}
                     </div>
                 </div>
@@ -152,7 +160,9 @@ export const trackRows = {
             .join('');
     },
 
-    async renderListWithTracks(container, tracks, showCover, append = false, useTrackNumber = false) {
+    async renderListWithTracks(container, tracks, showCover, append = false, useTrackNumber = false, context = {}) {
+        // Saved lists can hold tracks from this device, whose artwork address changes with every visit
+        tracks = tracks.map((track) => localLibrary.refresh(track));
         const fragment = document.createDocumentFragment();
         const tempDiv = document.createElement('div');
 
@@ -164,7 +174,7 @@ export const trackRows = {
         const renderedTracks = [];
         tempDiv.innerHTML = tracks
             .map((track, i) => {
-                const html = this.createTrackItemHTML(track, i, showCover, hasMultipleDiscs, useTrackNumber);
+                const html = this.createTrackItemHTML(track, i, showCover, hasMultipleDiscs, useTrackNumber, context);
                 if (html) renderedTracks.push(track);
                 return html;
             })

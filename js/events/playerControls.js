@@ -1,8 +1,9 @@
-import { REPEAT_MODE, formatCount, formatTime } from '../utils.js';
+import { REPEAT_MODE, formatCount, formatTime, getTrackArtists, getTrackTitle } from '../utils.js';
 import { crossfadeSettings, donationPromptSettings, silenceRemovalSettings, waveformSettings } from '../storage.js';
 import { showNotification } from '../notifications.js';
 import { clearPlaybackSession, isPlaybackSessionRejected, withPlaybackSession } from '../playback-session.js';
-import { navigate, updateTabTitle } from '../router.js';
+import { navigate } from '../router.js';
+import { setPlayingTitle } from '../pageMeta.js';
 import { db } from '../db.js';
 import { syncManager } from '../accounts/pocketbase.js';
 import { waveformGenerator } from '../waveform.js';
@@ -221,7 +222,9 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
             player.renderPlayState();
             player.updateMediaSessionPlaybackState();
             player.updateMediaSessionPositionState();
-            updateTabTitle(player);
+            if (player.currentTrack) {
+                setPlayingTitle(`${getTrackTitle(player.currentTrack)} • ${getTrackArtists(player.currentTrack)}`);
+            }
         });
 
         element.addEventListener('playing', () => {
@@ -232,6 +235,7 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
 
         element.addEventListener('pause', () => {
             if (player.activeElement !== element) return;
+            setPlayingTitle('');
             player.renderPlayState();
             player.updateMediaSessionPlaybackState();
             player.updateMediaSessionPositionState();
@@ -267,7 +271,7 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
 
                 const removeSilence = silenceRemovalSettings.isEnabled();
                 const crossfadeEnabled = crossfadeSettings.isEnabled();
-                if (duration && (removeSilence || crossfadeEnabled)) {
+                if (duration && (removeSilence || crossfadeEnabled) && !player.isLoopingSection()) {
                     const {
                         leadingSilenceSeconds = 0,
                         trailingSilenceStartTime = duration,
@@ -293,6 +297,7 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
 
                     if (
                         crossfadeEnabled &&
+                        !player.hasStudioStages() &&
                         currentTime >= crossfadeTriggerTime &&
                         !player._crossfadingTrack &&
                         !player._crossfadeUnavailable
@@ -331,7 +336,8 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
             if (currentTime >= 10 && player.currentTrack && player.currentTrack.id !== historyLoggedTrackId) {
                 historyLoggedTrackId = player.currentTrack.id;
                 const historyEntry = await db.addToHistory(player.currentTrack);
-                await syncManager.syncHistoryItem(historyEntry);
+                // Files on this device mean nothing on the person's other devices
+                if (!player.currentTrack.isLocal) await syncManager.syncHistoryItem(historyEntry);
 
                 if (window.location.hash === '#recent') {
                     ui.renderRecentPage();
@@ -467,11 +473,10 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
 
         progressBar.querySelectorAll('.waveform-image, .waveform-geometry').forEach((element) => element.remove());
         const createImage = (className) => {
-            const image = document.createElement('img');
+            const image = document.createElement('span');
             image.className = `waveform-image ${className}`;
-            image.src = pngUrl;
-            image.alt = '';
-            image.draggable = false;
+            // The picture is a plate with the bars cut out, so the mask keeps only the cut-out part
+            image.style.maskImage = `linear-gradient(#000 0 0), url("${pngUrl}")`;
             image.setAttribute('aria-hidden', 'true');
             return image;
         };
@@ -511,7 +516,7 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
 
     const updateWaveform = async () => {
         const progressBar = document.getElementById('progress-bar');
-        const playerControls = document.querySelector('.player-controls');
+        const playerControls = document.querySelector('.now-playing-bar');
 
         const isTracker =
             player.currentTrack &&
@@ -593,7 +598,7 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
     window.addEventListener('waveform-toggle', async (e) => {
         if (!e.detail.enabled) {
             const progressBar = document.getElementById('progress-bar');
-            const playerControls = document.querySelector('.player-controls');
+            const playerControls = document.querySelector('.now-playing-bar');
             clearWaveformGeometry(progressBar, playerControls);
         }
         await updateWaveform();

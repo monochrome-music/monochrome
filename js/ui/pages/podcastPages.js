@@ -1,3 +1,4 @@
+import { setPageMeta } from '../../pageMeta.js';
 import { podcastsAPI } from '../../podcasts-api.js';
 import { createPlaceholder, formatCount, escapeHtml } from '../../utils.js';
 import { COVER_FALLBACK } from '../mediaCards.js';
@@ -8,7 +9,6 @@ import { cardSettings } from '../../storage.js';
 export const podcastPages = {
     async renderPodcastsBrowsePage() {
         await this.showPage('podcasts-browse');
-        document.title = 'Podcasts - Monochrome';
         const container = document.getElementById('podcasts-trending-container');
         container.innerHTML = this.createSkeletonCards(12);
 
@@ -54,7 +54,10 @@ export const podcastPages = {
             aboutEl.textContent = toPlainText(podcastResult.description);
             this.podcastState.podcastTitle = podcastResult.title;
 
-            document.title = `${podcastResult.title} - Monochrome`;
+            setPageMeta({
+                title: podcastResult.title,
+                description: `Listen to every episode of ${podcastResult.title} in the browser.`,
+            });
 
             episodesContainer.innerHTML = '';
             await this.loadAllPodcastEpisodes();

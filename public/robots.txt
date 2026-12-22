@@ -1,11 +1,10 @@
-# robots.txt for https://monochrome.tf/
+# robots.txt for https://monochrome.st/
+# Search engines and AI assistants may read every public page. Personal pages carry a noindex tag instead.
 
 User-agent: *
 Allow: /
-
-# Avoid indexing internal endpoints and auth flows.
 Disallow: /functions/
 Disallow: /api/
 Disallow: /auth/
 
-Sitemap: https://monochrome.tf/sitemap.xml
+Sitemap: https://monochrome.st/sitemap.xml

@@ -1,12 +1,6 @@
+import { localLibrary } from '../localLibrary.js';
 import { queueManager } from '../storage.js';
-import {
-    REPEAT_MODE,
-    getTrackTitle,
-    getTrackArtistsHTML,
-    getTrackYearDisplay,
-    formatTime,
-    getTrackArtists,
-} from '../utils.js';
+import { REPEAT_MODE, getTrackTitle, getTrackArtistsHTML, getTrackYearDisplay, formatTime } from '../utils.js';
 import { getPlayerPresenter } from '../playerPresenter.js';
 
 const PLAYBACK_POSITION_KEY = 'monochrome-playback-position';
@@ -16,9 +10,10 @@ export const playerQueue = {
     loadQueueState() {
         const savedState = queueManager.getQueue();
         if (savedState) {
-            this.queue = savedState.queue || [];
-            this.shuffledQueue = savedState.shuffledQueue || [];
-            this.originalQueueBeforeShuffle = savedState.originalQueueBeforeShuffle || [];
+            const restore = (tracks) => (tracks || []).map((track) => localLibrary.refresh(track));
+            this.queue = restore(savedState.queue);
+            this.shuffledQueue = restore(savedState.shuffledQueue);
+            this.originalQueueBeforeShuffle = restore(savedState.originalQueueBeforeShuffle);
             this.currentQueueIndex = savedState.currentQueueIndex ?? -1;
             this.shuffleActive = savedState.shuffleActive || false;
             this.repeatMode = savedState.repeatMode !== undefined ? savedState.repeatMode : REPEAT_MODE.OFF;
@@ -82,7 +77,6 @@ export const playerQueue = {
 
                 const totalDurationEl = document.getElementById('total-duration');
                 if (totalDurationEl) totalDurationEl.textContent = formatTime(track.duration);
-                document.title = `${trackTitle} • ${getTrackArtists(track)}`;
 
                 this.updatePlayingTrackIndicator();
                 this.updateMediaSession(track);

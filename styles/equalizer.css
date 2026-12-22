@@ -341,7 +341,7 @@
 .legend-dot {
     width: 12px;
     height: 4px;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
 }
 
 .legend-original .legend-dot {
@@ -628,7 +628,7 @@
     width: 6px;
     height: 6px;
     margin-left: var(--space-2);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: currentcolor;
     content: '';
     vertical-align: middle;

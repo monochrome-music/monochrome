@@ -1,4 +1,5 @@
 import { contentBlockingSettings, recentActivityManager } from '../../storage.js';
+import { setPageMeta } from '../../pageMeta.js';
 import { createModal } from '../../modal.js';
 import { escapeHtml, trackDataStore } from '../../utils.js';
 import { navigate } from '../../navigation.js';
@@ -52,9 +53,10 @@ export const artistPage = {
             return;
         }
 
+        this.markLocalPage(nameEl, artist);
         try {
             // Handle Biography
-            if (bioEl) {
+            if (bioEl && !artist.isLocal) {
                 // Pre-define regex patterns for better performance
                 const linkTypes = ['artist', 'album', 'track', 'playlist'];
                 const regexCache = {
@@ -166,8 +168,7 @@ export const artistPage = {
             mixBtn.style.display = mixId ? '' : 'none';
             mixBtn.onclick = () => navigate(`/mix/${mixId}`);
 
-            this.api
-                .getSimilarArtists(artistId)
+            (artist.isLocal ? Promise.resolve([]) : this.api.getSimilarArtists(artistId))
                 .then((similar) => {
                     const artists = contentBlockingSettings.filterArtists(similar || []);
                     if (artists.length === 0 || this.currentArtistId !== artistId) return;
@@ -186,18 +187,22 @@ export const artistPage = {
                 ...new Set((artist.artistRoles || []).map((role) => role.category).filter(Boolean)),
             ].join(' • ');
 
-            this.api.getArtistSocials(artist.name).then((links) => {
-                if (socialsEl && links.length > 0) {
-                    socialsEl.innerHTML = renderSocialLinksHTML(links);
-                }
-            });
+            socialsEl.innerHTML = '';
+            if (!artist.isLocal) {
+                this.api.getArtistSocials(artist.name).then((links) => {
+                    if (links.length > 0) socialsEl.innerHTML = renderSocialLinksHTML(links);
+                });
+            }
 
             artist.tracks = contentBlockingSettings.filterTracks(artist.tracks);
             artist.albums = contentBlockingSettings.filterAlbums(artist.albums);
             if (artist.eps) artist.eps = contentBlockingSettings.filterAlbums(artist.eps);
 
             tracksContainer.closest('.content-section').hidden = !artist.tracks?.length;
-            await this.renderListWithTracks(tracksContainer, artist.tracks, true);
+            await this.renderListWithTracks(tracksContainer, artist.tracks, true, false, false, {
+                artist,
+                showAlbum: true,
+            });
 
             // "In your library" section: find liked tracks and playlist tracks for this artist
             if (inLibraryContainer && inLibrarySection) {
@@ -333,14 +338,14 @@ export const artistPage = {
 
             const eps = artist.eps || [];
             const videos = artist.videos || [];
-            this.renderCards(document.getElementById('artist-detail-albums'), artist.albums, 'album');
-            this.renderCards(document.getElementById('artist-detail-eps'), eps, 'album');
-            this.renderCards(document.getElementById('artist-detail-videos'), videos, 'video');
+            this.renderCards(document.getElementById('artist-detail-albums'), artist.albums, 'album', '', { artist });
+            this.renderCards(document.getElementById('artist-detail-eps'), eps, 'album', '', { artist });
+            this.renderCards(document.getElementById('artist-detail-videos'), videos, 'video', '', { artist });
             setTabVisible('albums', artist.albums.length > 0);
             setTabVisible('eps', eps.length > 0);
             videosSection.style.display = videos.length > 0 ? '' : 'none';
 
-            const trackerArtist = findTrackerArtistByName(artist.name);
+            const trackerArtist = artist.isLocal ? null : findTrackerArtistByName(artist.name);
             if (trackerArtist) {
                 const loadSection = document.getElementById('artist-section-load-unreleased');
                 const loadBtn = document.getElementById('load-unreleased-btn');
@@ -367,9 +372,14 @@ export const artistPage = {
                 };
             }
 
-            recentActivityManager.addArtist(artist);
+            if (!artist.isLocal) recentActivityManager.addArtist(artist);
 
-            document.title = artist.name;
+            setPageMeta({
+                title: artist.name,
+                description: `Listen to ${artist.name}: popular songs, albums, EPs, singles, videos, and similar artists.`,
+                image: this.api.getArtistPictureUrl(artist.picture, '750'),
+                type: 'profile',
+            });
         } catch (error) {
             // Secondary sections failing must not wipe out content that already rendered.
             console.error('Failed to render artist page sections:', error);

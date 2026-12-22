@@ -23,6 +23,7 @@ export const libraryPage = {
         }
 
         await this.renderLibraryGrids();
+        this.setupLocalFiles();
         await this.renderLocalFiles();
     },
 
@@ -104,31 +105,6 @@ export const libraryPage = {
             applySortMode(sortBtn.dataset.sort === 'name' ? 'recent' : 'name');
             this.renderLibraryGrids().catch(console.error);
         });
-    },
-
-    async renderLocalFiles() {
-        const intro = document.getElementById('local-files-intro');
-        const header = document.getElementById('local-files-header');
-        const list = document.getElementById('local-files-list');
-        const selectText = document.getElementById('select-local-folder-text');
-
-        const handle = await db.getSetting('local_folder_handle');
-        const files = (handle && window.localFilesCache) || [];
-        intro.style.display = files.length ? 'none' : '';
-        header.style.display = files.length ? '' : 'none';
-
-        if (files.length) {
-            document.getElementById('local-files-count').textContent = formatCount(files.length, 'Track');
-            await this.renderListWithTracks(list, files, true);
-            return;
-        }
-
-        list.innerHTML = '';
-        selectText.textContent = handle ? `Load “${handle.name}”` : 'Select Music Folder';
-        // After a reload the startup scan can be denied permission without a message, so try again here
-        if (handle && !window.localFilesScanInProgress && !window.localFilesCache) {
-            window.refreshLocalMediaFolder?.();
-        }
     },
 
     async renderFolderPage(folderId) {

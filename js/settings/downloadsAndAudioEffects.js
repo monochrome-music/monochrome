@@ -9,7 +9,6 @@ import {
     playlistSettings,
     monoAudioSettings,
     exponentialVolumeSettings,
-    audioEffectsSettings,
     binauralDspSettings,
 } from '../storage.js';
 import { audioContextManager } from '../audio-context.js';
@@ -483,76 +482,6 @@ export async function initializeDownloadsAndAudioEffectsSettings({ player }) {
             exponentialVolumeSettings.setEnabled(e.target.checked);
             // Re-apply current volume to use new curve
             player.applyReplayGain();
-        });
-    }
-
-    // ========================================
-    // Audio Effects (Playback Speed)
-    // ========================================
-    const playbackSpeedSlider = document.getElementById('playback-speed-slider');
-    const playbackSpeedInput = document.getElementById('playback-speed-input');
-    const playbackSpeedReset = document.getElementById('playback-speed-reset');
-
-    if (playbackSpeedSlider && playbackSpeedInput) {
-        // Helper function to update both controls
-        const updatePlaybackSpeedControls = (speed) => {
-            const parsedSpeed = parseFloat(speed);
-            const validSpeed = Math.max(0.01, Math.min(100, isNaN(parsedSpeed) ? 1.0 : parsedSpeed));
-            playbackSpeedInput.value = validSpeed;
-            // Only update slider if value is within slider range
-            if (validSpeed >= 0.25 && validSpeed <= 4.0) {
-                playbackSpeedSlider.value = validSpeed;
-            }
-            return validSpeed;
-        };
-
-        // Initialize with current value
-        const currentSpeed = audioEffectsSettings.getSpeed();
-        updatePlaybackSpeedControls(currentSpeed);
-
-        playbackSpeedSlider.addEventListener('input', (e) => {
-            const speed = parseFloat(e.target.value);
-            playbackSpeedInput.value = speed;
-            audioEffectsSettings.setSpeed(speed);
-            player.setPlaybackSpeed(speed);
-        });
-
-        playbackSpeedInput.addEventListener('input', (e) => {
-            const speed = parseFloat(e.target.value);
-            if (!isNaN(speed) && speed >= 0.01 && speed <= 100) {
-                if (speed >= 0.25 && speed <= 4.0) {
-                    playbackSpeedSlider.value = speed;
-                }
-                audioEffectsSettings.setSpeed(speed);
-                player.setPlaybackSpeed(speed);
-            }
-        });
-
-        playbackSpeedInput.addEventListener('change', (e) => {
-            const speed = parseFloat(e.target.value);
-            const validSpeed = updatePlaybackSpeedControls(speed);
-            audioEffectsSettings.setSpeed(validSpeed);
-            player.setPlaybackSpeed(validSpeed);
-        });
-
-        if (playbackSpeedReset) {
-            playbackSpeedReset.addEventListener('click', () => {
-                const defaultSpeed = audioEffectsSettings.resetSpeed();
-                updatePlaybackSpeedControls(defaultSpeed);
-                player.setPlaybackSpeed(defaultSpeed);
-            });
-        }
-    }
-
-    // ========================================
-    // Preserve Pitch Toggle
-    // ========================================
-    const preservePitchToggle = document.getElementById('preserve-pitch-toggle');
-    if (preservePitchToggle) {
-        preservePitchToggle.checked = audioEffectsSettings.isPreservePitchEnabled();
-
-        preservePitchToggle.addEventListener('change', (e) => {
-            player.setPreservePitch(e.target.checked);
         });
     }
 

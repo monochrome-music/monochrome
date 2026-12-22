@@ -35,8 +35,7 @@ export async function onRequest(context) {
 
             if (artist && artist.name && trackerData && trackerData.eras) {
                 const era = trackerData.eras.find((e) => e.name === projectName);
-                const imageUrl =
-                    sanitizeHttpUrl(era?.cover_art) || 'https://monochrome.tf/assets/appicon.png';
+                const imageUrl = sanitizeHttpUrl(era?.cover_art) || 'https://monochrome.st/assets/appicon.png';
                 return renderBotMetaResponse({
                     title: `${projectName} - ${artist.name}`,
                     description: `Stream ${projectName} by ${artist.name} on Monochrome`,

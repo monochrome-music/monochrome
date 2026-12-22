@@ -26,69 +26,13 @@
         <meta name="referrer" content="no-referrer" />
         <meta name="color-scheme" content="light dark" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-        <title>Monochrome</title>
-        <link rel="canonical" href="https://monochrome.tf/" />
-        <link rel="alternate" hreflang="en" href="https://monochrome.tf/" />
+        <!-- site-meta -->
         <meta name="theme-color" content="#000000" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <base href="/" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Monochrome" />
-        <meta
-            name="description"
-            content="Stream and download millions of Hi-Res FLACs, unreleased songs and music videos, all for free on Monochrome."
-        />
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="en_US" />
-        <meta property="og:site_name" content="Monochrome" />
-        <meta property="og:title" content="Monochrome" />
-        <meta
-            property="og:description"
-            content="Stream and download millions of Hi-Res FLACs, unreleased songs and music videos, all for free on Monochrome."
-        />
-        <meta property="og:url" content="https://monochrome.tf/" />
-        <meta property="og:image" content="https://monochrome.tf/assets/banner.jpg" />
-        <meta property="og:image:type" content="image/jpeg" />
-        <meta property="og:image:alt" content="Monochrome banner" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:url" content="https://monochrome.tf/" />
-        <meta name="twitter:title" content="Monochrome" />
-        <meta
-            name="twitter:description"
-            content="Stream and download millions of Hi-Res FLACs, unreleased songs and music videos, all for free on Monochrome."
-        />
-        <meta name="twitter:image" content="https://monochrome.tf/assets/banner-twitter.jpg" />
-        <meta name="twitter:image:alt" content="Monochrome banner" />
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                "name": "Monochrome",
-                "url": "https://monochrome.tf/",
-                "description": "Stream and download millions of Hi-Res FLACs, unreleased songs and music videos, all for free on Monochrome.",
-                "potentialAction": {
-                    "@type": "SearchAction",
-                    "target": "https://monochrome.tf/search/{search_term_string}",
-                    "query-input": "required name=search_term_string"
-                }
-            }
-        </script>
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "WebApplication",
-                "name": "Monochrome",
-                "url": "https://monochrome.tf/",
-                "applicationCategory": "MusicApplication",
-                "operatingSystem": "Web Browser",
-                "image": "https://monochrome.tf/images/monochrome_logo.svg",
-                "description": "Stream and download millions of Hi-Res FLACs, unreleased songs and music videos, all for free on Monochrome."
-            }
-        </script>
-        <!-- bini's seo thing -->
         <meta
             name="ahrefs-site-verification"
             content="889c6a5c1584832256b87bb36beaa665b40bb6e201582d416f04d074794044ef"
@@ -112,17 +56,17 @@
         <link
             rel="preload"
             as="style"
-            href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
         />
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
             rel="stylesheet"
             media="print"
             onload="this.media = 'all'"
         />
         <noscript>
             <link
-                href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+                href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
                 rel="stylesheet"
             />
         </noscript>
@@ -141,37 +85,23 @@
         <script>
             (() => {
                 try {
-                    if (localStorage.getItem('disable-blur-effects') === 'true') {
-                        document.documentElement.classList.add('disable-blur-effects');
-                    }
+                    const root = document.documentElement;
                     const theme = localStorage.getItem('monochrome-theme') || 'system';
-                    const css = localStorage.getItem('custom_theme_css');
-                    const palette = localStorage.getItem('monochrome-custom-theme');
-                    const resolved =
-                        theme === 'system'
-                            ? matchMedia('(prefers-color-scheme: dark)').matches
-                                ? 'monochrome'
-                                : 'white'
-                            : theme;
+                    const communityCss = localStorage.getItem('custom_theme_css');
+                    const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+                    const isOn = (key, fallback) => (localStorage.getItem(key) || fallback) === 'true';
 
-                    document.documentElement.setAttribute('data-theme', resolved);
+                    root.classList.toggle('disable-blur-effects', isOn('disable-blur-effects', 'false'));
+                    root.classList.toggle('mono-artwork', isOn('monochrome-artwork-enabled', 'true'));
+                    root.classList.toggle('rounded-corners', isOn('rounded-corners-enabled', 'false'));
+                    root.classList.toggle('liquid-glass', isOn('liquid-glass-enabled', 'false'));
+                    root.setAttribute('data-theme', theme === 'system' ? (isDark ? 'monochrome' : 'white') : theme);
 
-                    if (theme === 'custom') {
-                        if (css) {
-                            let styleEl = document.getElementById('custom-theme-style');
-                            if (!styleEl) {
-                                styleEl = document.createElement('style');
-                                styleEl.id = 'custom-theme-style';
-                                document.head.appendChild(styleEl);
-                            }
-                            styleEl.textContent = css;
-                        } else if (palette) {
-                            const colors = JSON.parse(palette);
-                            const root = document.documentElement;
-                            for (const [key, value] of Object.entries(colors)) {
-                                root.style.setProperty(`--${key}`, value);
-                            }
-                        }
+                    if (theme === 'custom' || theme === 'community') {
+                        const style = document.createElement('style');
+                        style.id = 'custom-theme-style';
+                        style.textContent = communityCss || localStorage.getItem('monochrome-custom-theme-css') || '';
+                        document.head.appendChild(style);
                     }
                 } catch (e) {
                     console.error('theme loading failed', e);
@@ -258,6 +188,11 @@
                 </li>
                 <li data-action="copy-link">
                     <use svg="!lucide/link.svg" size="18" aria-hidden="true" /><span class="menu-label">Copy Link</span>
+                </li>
+                <li data-action="copy-link-at-time" data-type-filter="track,video">
+                    <use svg="!lucide/timer.svg" size="18" aria-hidden="true" /><span class="menu-label"
+                        >Copy Link at Current Time</span
+                    >
                 </li>
                 <li data-action="open-in-new-tab">
                     <use svg="!lucide/external-link.svg" size="18" aria-hidden="true" /><span class="menu-label"
@@ -392,6 +327,9 @@
                     <use svg="!lucide/eye-off.svg" size="20" />
                 </button>
                 <div class="fullscreen-top-actions">
+                    <button type="button" id="fs-studio-btn" class="btn-icon" aria-label="Studio" data-tooltip="Studio">
+                        <use svg="!lucide/sliders-vertical.svg" size="20" />
+                    </button>
                     <button type="button" id="fs-queue-btn" class="btn-icon" aria-label="Queue" data-tooltip="Queue">
                         <use svg="!lucide/list-music.svg" size="20" />
                     </button>
@@ -1497,7 +1435,7 @@
                         <div class="form-field">
                             <label for="theme-upload-css">CSS</label>
                             <p class="form-hint">
-                                Define Your Variables and Styles.
+                                Pick a Background and an Accent. Every Other Shade Is Made From Them.
                                 <a
                                     href="https://github.com/monochrome-music/monochrome/blob/main/THEME_GUIDE.md"
                                     target="_blank"
@@ -1513,43 +1451,14 @@
                                         id="te-bg-color"
                                         aria-label="Background Color"
                                         data-tooltip="Background"
-                                    />
-                                    <input type="color" id="te-fg-color" aria-label="Text Color" data-tooltip="Text" />
-                                    <input
-                                        type="color"
-                                        id="te-primary-color"
-                                        aria-label="Primary Color"
-                                        data-tooltip="Primary"
-                                    />
-                                    <input
-                                        type="color"
-                                        id="te-sec-color"
-                                        aria-label="Secondary Color"
-                                        data-tooltip="Secondary"
+                                        value="#14121f"
                                     />
                                     <input
                                         type="color"
                                         id="te-accent-color"
                                         aria-label="Accent Color"
                                         data-tooltip="Accent"
-                                    />
-                                    <input
-                                        type="color"
-                                        id="te-card-color"
-                                        aria-label="Card Color"
-                                        data-tooltip="Card"
-                                    />
-                                    <input
-                                        type="color"
-                                        id="te-border-color"
-                                        aria-label="Border Color"
-                                        data-tooltip="Border"
-                                    />
-                                    <input
-                                        type="color"
-                                        id="te-muted-color"
-                                        aria-label="Muted Text Color"
-                                        data-tooltip="Muted Text"
+                                        value="#ffb000"
                                     />
                                 </div>
                                 <select id="te-font-family" aria-label="Font Family">
@@ -1573,9 +1482,6 @@
                                     <option value="8px">Medium</option>
                                     <option value="16px">Large</option>
                                 </select>
-                                <button type="button" id="te-insert-template" class="btn-secondary">
-                                    Insert Template
-                                </button>
                                 <button type="button" id="te-toggle-preview" class="btn-secondary">
                                     <use svg="!lucide/eye.svg" size="16" aria-hidden="true" /><span>Preview</span>
                                 </button>
@@ -1666,22 +1572,6 @@
 
         <div class="app-container">
             <header class="app-topbar">
-                <div class="topbar-left">
-                    <a href="/" class="topbar-brand desktop-only" aria-label="Monochrome Home">
-                        <use svg="./public/images/monochrome_logo.svg" size="24" class="app-logo" />
-                        <span>Monochrome</span>
-                    </a>
-                    <button
-                        type="button"
-                        id="sidebar-toggle"
-                        class="btn-icon desktop-only"
-                        aria-label="Collapse Sidebar"
-                        data-tooltip="Collapse Sidebar"
-                    >
-                        <use svg="!lucide/chevron-left.svg" size="20" />
-                    </button>
-                </div>
-
                 <div class="topbar-center">
                     <div class="navigation-controls">
                         <button
@@ -1756,18 +1646,28 @@
             </header>
 
             <aside class="sidebar desktop-only" aria-label="Sidebar">
+                <div class="sidebar-brand">
+                    <a href="/" class="topbar-brand desktop-only" aria-label="Monochrome Home">
+                        <use svg="./public/images/monochrome_logo.svg" size="20" class="app-logo" />
+                        <span>Monochrome</span>
+                    </a>
+                    <button
+                        type="button"
+                        id="sidebar-toggle"
+                        class="btn-icon desktop-only"
+                        aria-label="Collapse Sidebar"
+                        data-tooltip="Collapse Sidebar"
+                    >
+                        <use svg="!lucide/chevron-left.svg" size="20" />
+                    </button>
+                </div>
+
                 <nav class="sidebar-nav" aria-label="Browse">
                     <ul>
                         <li class="nav-item" id="sidebar-nav-home">
                             <a href="/" class="active" aria-current="page">
                                 <use svg="!lucide/house.svg" size="20" />
                                 <span>Home</span>
-                            </a>
-                        </li>
-                        <li class="nav-item" id="sidebar-nav-discover">
-                            <a href="/discover">
-                                <use svg="!lucide/compass.svg" size="20" />
-                                <span>Discover</span>
                             </a>
                         </li>
                         <li class="nav-item" id="sidebar-nav-podcasts">
@@ -1834,9 +1734,14 @@
             <main id="main-content" class="main-content" tabindex="-1">
                 <div id="page-home" class="page active">
                     <header class="page-header">
-                        <h1 class="page-title">Home</h1>
-                        <div class="page-actions" id="home-actions" hidden>
-                            <button type="button" id="home-start-infinite-radio-btn" class="btn-secondary">
+                        <div>
+                            <h1 class="page-title">Home</h1>
+                            <p class="page-description" id="home-intro">
+                                Play Anything Below to Start Shaping Your Recommendations.
+                            </p>
+                        </div>
+                        <div class="page-actions">
+                            <button type="button" id="home-start-infinite-radio-btn" class="btn-secondary" hidden>
                                 <use svg="!lucide/radio.svg" size="18" />
                                 <span>Infinite Radio</span>
                             </button>
@@ -1844,26 +1749,16 @@
                                 type="button"
                                 id="refresh-home-btn"
                                 class="btn-icon"
-                                aria-label="Refresh Recommendations"
-                                data-tooltip="Refresh Recommendations"
+                                aria-label="Refresh Home"
+                                data-tooltip="Refresh Home"
                             >
                                 <use svg="!lucide/rotate-cw.svg" size="20" />
                             </button>
                         </div>
                     </header>
 
-                    <section id="home-welcome" class="empty-state" hidden>
-                        <h2 class="empty-state-title">Start Listening in Lossless</h2>
-                        <p class="empty-state-text">Play Something You Like and Recommendations Will Appear Here.</p>
-                        <a href="/discover" class="btn-primary"
-                            ><use svg="!lucide/compass.svg" size="16" aria-hidden="true" /><span
-                                >Discover Music</span
-                            ></a
-                        >
-                    </section>
-
-                    <div id="home-content" hidden>
-                        <section class="content-section" id="home-section-recent">
+                    <div id="home-content">
+                        <section class="content-section" id="home-section-recent" data-personal hidden>
                             <div class="section-header">
                                 <h2 class="section-title">Jump Back In</h2>
                                 <div class="shelf-controls" data-shelf-controls="home-recent-mixed"></div>
@@ -1871,7 +1766,32 @@
                             <div class="card-shelf" id="home-recent-mixed"></div>
                         </section>
 
-                        <section class="content-section" id="home-section-albums">
+                        <div id="home-new-music">
+                            <section class="content-section">
+                                <div class="section-header">
+                                    <h2 class="section-title">New Releases</h2>
+                                    <div class="shelf-controls" data-shelf-controls="home-new-releases"></div>
+                                </div>
+                                <div class="card-shelf" id="home-new-releases"></div>
+                            </section>
+
+                            <section class="content-section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Trending Songs</h2>
+                                </div>
+                                <div class="track-list" id="home-trending-songs"></div>
+                            </section>
+
+                            <section class="content-section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Trending Albums</h2>
+                                    <div class="shelf-controls" data-shelf-controls="home-trending-albums"></div>
+                                </div>
+                                <div class="card-shelf" id="home-trending-albums"></div>
+                            </section>
+                        </div>
+
+                        <section class="content-section" id="home-section-albums" data-personal hidden>
                             <div class="section-header">
                                 <h2 class="section-title">Made for You</h2>
                                 <div class="shelf-controls" data-shelf-controls="home-recommended-albums"></div>
@@ -1879,14 +1799,14 @@
                             <div class="card-shelf" id="home-recommended-albums"></div>
                         </section>
 
-                        <section class="content-section" id="home-section-songs">
+                        <section class="content-section" id="home-section-songs" data-personal hidden>
                             <div class="section-header">
                                 <h2 class="section-title">Recommended Songs</h2>
                             </div>
                             <div class="track-list" id="home-recommended-songs"></div>
                         </section>
 
-                        <section class="content-section" id="home-section-artists">
+                        <section class="content-section" id="home-section-artists" data-personal hidden>
                             <div class="section-header">
                                 <h2 class="section-title">Artists You May Like</h2>
                                 <div class="shelf-controls" data-shelf-controls="home-recommended-artists"></div>
@@ -1903,18 +1823,32 @@
                     </section>
                 </div>
 
-                <div id="page-discover" class="page">
+                <div id="page-genre" class="page">
                     <header class="page-header">
-                        <h1 class="page-title">Discover</h1>
+                        <h1 class="page-title" id="genre-title">Genre</h1>
                     </header>
-                    <div
-                        class="chip-row chip-row--scroll"
-                        id="discover-genre-pills"
-                        role="group"
-                        aria-label="Filter by Genre"
-                    ></div>
-                    <div id="discover-spotlight" class="discover-spotlight"></div>
-                    <div id="discover-feed-sections"></div>
+                    <section class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">New Releases</h2>
+                            <div class="shelf-controls" data-shelf-controls="genre-new-releases"></div>
+                        </div>
+                        <div class="card-shelf" id="genre-new-releases"></div>
+                    </section>
+
+                    <section class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Trending Songs</h2>
+                        </div>
+                        <div class="track-list" id="genre-trending-songs"></div>
+                    </section>
+
+                    <section class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Trending Albums</h2>
+                            <div class="shelf-controls" data-shelf-controls="genre-trending-albums"></div>
+                        </div>
+                        <div class="card-shelf" id="genre-trending-albums"></div>
+                    </section>
                 </div>
 
                 <div id="page-parties" class="page">
@@ -2086,6 +2020,18 @@
                                 type="button"
                                 class="search-tab"
                                 role="tab"
+                                data-tab="videos"
+                                id="search-tab-videos-trigger"
+                                aria-controls="search-tab-videos"
+                                aria-selected="false"
+                                tabindex="-1"
+                            >
+                                <use svg="!lucide/video.svg" size="16" aria-hidden="true" /><span>Videos</span>
+                            </button>
+                            <button
+                                type="button"
+                                class="search-tab"
+                                role="tab"
                                 data-tab="playlists"
                                 id="search-tab-playlists-trigger"
                                 aria-controls="search-tab-playlists"
@@ -2114,6 +2060,15 @@
                             aria-labelledby="search-tab-tracks-trigger"
                             tabindex="0"
                         >
+                            <section class="content-section" id="search-local-section" hidden>
+                                <div class="section-header">
+                                    <h2 class="section-title">On Your Device</h2>
+                                </div>
+                                <div class="track-list" id="search-local-container"></div>
+                                <div class="section-header">
+                                    <h2 class="section-title">From the Catalog</h2>
+                                </div>
+                            </section>
                             <div class="track-list" id="search-tracks-container"></div>
                         </div>
                         <div
@@ -2133,6 +2088,15 @@
                             tabindex="0"
                         >
                             <div class="card-grid" id="search-artists-container"></div>
+                        </div>
+                        <div
+                            class="search-tab-content"
+                            id="search-tab-videos"
+                            role="tabpanel"
+                            aria-labelledby="search-tab-videos-trigger"
+                            tabindex="0"
+                        >
+                            <div class="card-grid card-grid--wide" id="search-videos-container"></div>
                         </div>
                         <div
                             class="search-tab-content"
@@ -2344,40 +2308,87 @@
                         aria-labelledby="library-tab-local-trigger"
                         tabindex="0"
                     >
-                        <div id="library-local-container">
-                            <div id="local-files-intro" class="empty-state">
-                                <h2 class="empty-state-title">Play Music From Your Device</h2>
-                                <p class="empty-state-text">
-                                    Choose a Folder of FLAC or MP3 Files. Nothing Is Uploaded.
-                                </p>
-                                <button type="button" id="select-local-folder-btn" class="btn-secondary">
-                                    <use svg="!lucide/folder.svg" size="18" />
-                                    <span id="select-local-folder-text">Select Music Folder</span>
+                        <input
+                            type="file"
+                            id="local-folder-input"
+                            aria-label="Choose a Music Folder"
+                            webkitdirectory
+                            multiple
+                            hidden
+                        />
+                        <div id="local-files-intro" class="empty-state">
+                            <h2 class="empty-state-title">Play Music From Your Device</h2>
+                            <p class="empty-state-text">
+                                Add a Folder of Music Files. They Stay on Your Device and Are Never Uploaded.
+                            </p>
+                            <button type="button" id="add-local-folder-btn" class="btn-primary">
+                                <use svg="!lucide/folder-plus.svg" size="18" aria-hidden="true" />
+                                <span>Add Music Folder</span>
+                            </button>
+                            <p id="local-session-hint" class="empty-state-text" hidden>
+                                This Browser Cannot Remember Folders. Add Yours Again After You Reload the Page.
+                            </p>
+                        </div>
+                        <div id="local-files-status" class="list-toolbar" hidden>
+                            <p id="local-files-status-text" class="list-toolbar-text" role="status"></p>
+                            <button type="button" id="local-files-allow-btn" class="btn-secondary" hidden>
+                                <use svg="!lucide/folder-open.svg" size="18" aria-hidden="true" />
+                                <span>Allow Access</span>
+                            </button>
+                        </div>
+                        <div id="local-files-library" hidden>
+                            <div class="list-toolbar">
+                                <button type="button" id="play-local-btn" class="btn-primary">
+                                    <use svg="./images/play.svg" size="18" />
+                                    <span>Play</span>
                                 </button>
-                                <p
-                                    id="local-browser-warning"
-                                    class="empty-state-text text-danger"
-                                    style="display: none"
-                                >
-                                    This Browser Cannot Open Local Folders. Use a Chromium-Based Browser Such as
-                                    <a
-                                        href="https://helium.computer/"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="text-link"
-                                        >Helium</a
-                                    >.
-                                </p>
-                            </div>
-                            <div id="local-files-header" class="list-toolbar" style="display: none">
-                                <p id="local-files-count" class="list-toolbar-text"></p>
-                                <button type="button" id="change-local-folder-btn" class="btn-secondary">
-                                    <use svg="!lucide/folder-open.svg" size="16" aria-hidden="true" /><span
-                                        >Change Folder</span
+                                <button type="button" id="shuffle-local-btn" class="btn-secondary">
+                                    <use svg="!lucide/shuffle.svg" size="18" />
+                                    <span>Shuffle</span>
+                                </button>
+                                <form class="track-list-search-container" novalidate onsubmit="return false;">
+                                    <use svg="!lucide/search.svg" class="search-icon" size="18" />
+                                    <input
+                                        type="search"
+                                        id="local-files-search"
+                                        class="track-list-search-input"
+                                        aria-label="Filter Local Files"
+                                        placeholder="Filter Local Files"
+                                        autocomplete="off"
+                                        autocorrect="off"
+                                        autocapitalize="off"
+                                        spellcheck="false"
+                                    />
+                                    <button
+                                        type="button"
+                                        class="search-clear-btn"
+                                        style="display: none"
+                                        aria-label="Clear Filter"
                                     >
+                                        <use svg="!lucide/x.svg" size="16" />
+                                    </button>
+                                </form>
+                                <button type="button" id="manage-local-folders-btn" class="btn-secondary">
+                                    <use svg="!lucide/folder-cog.svg" size="18" aria-hidden="true" />
+                                    <span>Folders</span>
                                 </button>
                             </div>
-                            <div id="local-files-list" class="track-list"></div>
+                            <div class="chip-row local-files-views" role="group" aria-label="Show Local Files By">
+                                <button type="button" class="filter-chip" data-local-view="albums">
+                                    Albums <span class="chip-count"></span>
+                                </button>
+                                <button type="button" class="filter-chip" data-local-view="artists">
+                                    Artists <span class="chip-count"></span>
+                                </button>
+                                <button type="button" class="filter-chip" data-local-view="tracks">
+                                    Songs <span class="chip-count"></span>
+                                </button>
+                            </div>
+                            <div id="local-files-content"></div>
+                            <button type="button" id="local-files-more-btn" class="btn-secondary" hidden>
+                                <use svg="!lucide/chevron-down.svg" size="18" aria-hidden="true" />
+                                <span>Show More</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -2386,6 +2397,10 @@
                     <header class="page-header">
                         <h1 class="page-title">Recently Played</h1>
                         <div class="page-actions">
+                            <a href="/stats" class="btn-secondary">
+                                <use svg="!lucide/chart-no-axes-column.svg" size="18" />
+                                <span>Listening Stats</span>
+                            </a>
                             <button
                                 type="button"
                                 class="btn-secondary"
@@ -2399,6 +2414,37 @@
                         </div>
                     </header>
                     <div class="track-list" id="recent-tracks-container"></div>
+                </div>
+
+                <div id="page-stats" class="page">
+                    <header class="page-header">
+                        <div>
+                            <h1 class="page-title">Listening Stats</h1>
+                            <p class="page-description">Counted in This Browser and Never Uploaded.</p>
+                        </div>
+                        <div class="page-actions">
+                            <button type="button" class="btn-secondary" id="clear-stats-btn" hidden>
+                                <use svg="!lucide/trash-2.svg" size="18" />
+                                <span>Clear Stats</span>
+                            </button>
+                        </div>
+                    </header>
+                    <div id="stats-empty"></div>
+                    <div id="stats-content" hidden>
+                        <dl class="stats-figures" id="stats-figures"></dl>
+                        <section class="content-section" id="stats-artists-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Top Artists</h2>
+                            </div>
+                            <ol class="stats-ranking" id="stats-artists"></ol>
+                        </section>
+                        <section class="content-section" id="stats-songs-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Top Songs</h2>
+                            </div>
+                            <div class="track-list" id="stats-songs"></div>
+                        </section>
+                    </div>
                 </div>
 
                 <div id="page-unreleased" class="page">
@@ -2596,6 +2642,7 @@
                                 <button
                                     type="button"
                                     id="like-album-btn"
+                                    data-catalog-only
                                     class="btn-icon like-btn"
                                     data-action="toggle-like"
                                     data-type="album"
@@ -2607,6 +2654,7 @@
                                 <button
                                     type="button"
                                     id="add-album-to-playlist-btn"
+                                    data-catalog-only
                                     class="btn-icon"
                                     aria-label="Add to Playlist"
                                     data-tooltip="Add to Playlist"
@@ -2616,6 +2664,7 @@
                                 <button
                                     type="button"
                                     id="download-album-btn"
+                                    data-catalog-only
                                     class="btn-icon"
                                     aria-label="Download"
                                     data-tooltip="Download"
@@ -2871,6 +2920,7 @@
                                 <button
                                     type="button"
                                     id="like-artist-btn"
+                                    data-catalog-only
                                     class="btn-icon like-btn"
                                     data-action="toggle-like"
                                     data-type="artist"
@@ -2882,6 +2932,7 @@
                                 <button
                                     type="button"
                                     id="download-discography-btn"
+                                    data-catalog-only
                                     class="btn-icon"
                                     aria-label="Download Discography"
                                     data-tooltip="Download Discography"
@@ -3387,64 +3438,233 @@
                                 <h3 class="settings-group-title">
                                     <use svg="!lucide/palette.svg" size="18" aria-hidden="true" />Theme
                                 </h3>
-                                <div class="theme-picker" id="theme-picker" role="group" aria-label="Theme Selection">
-                                    <button type="button" class="theme-option" data-theme="system" aria-pressed="false">
-                                        System
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="theme-option"
-                                        data-theme="monochrome"
-                                        aria-pressed="false"
-                                    >
-                                        Black
-                                    </button>
-                                    <button type="button" class="theme-option" data-theme="white" aria-pressed="false">
-                                        White
-                                    </button>
-                                    <button type="button" class="theme-option" data-theme="dark" aria-pressed="false">
-                                        Dark
-                                    </button>
-                                    <button type="button" class="theme-option" data-theme="ocean" aria-pressed="false">
-                                        Ocean
-                                    </button>
-                                    <button type="button" class="theme-option" data-theme="purple" aria-pressed="false">
-                                        Purple
-                                    </button>
-                                    <button type="button" class="theme-option" data-theme="forest" aria-pressed="false">
-                                        Forest
-                                    </button>
-                                    <button type="button" class="theme-option" data-theme="mocha" aria-pressed="false">
-                                        Mocha
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="theme-option"
-                                        data-theme="machiatto"
-                                        aria-pressed="false"
-                                    >
-                                        Macchiato
-                                    </button>
-                                    <button type="button" class="theme-option" data-theme="frappe" aria-pressed="false">
-                                        Frappé
-                                    </button>
-                                    <button type="button" class="theme-option" data-theme="latte" aria-pressed="false">
-                                        Latte
-                                    </button>
-                                    <button type="button" class="theme-option" data-theme="custom" aria-pressed="false">
-                                        Custom
-                                    </button>
-                                </div>
-                                <div class="custom-theme-editor" id="custom-theme-editor">
-                                    <div class="theme-color-grid" id="theme-color-grid"></div>
-                                    <div class="setting-control">
-                                        <button type="button" class="btn-secondary" id="apply-custom-theme">
-                                            <use svg="!lucide/check.svg" size="16" aria-hidden="true" /><span
-                                                >Apply Theme</span
-                                            >
+                                <div id="theme-picker">
+                                    <p class="form-label" id="look-label">Looks</p>
+                                    <p class="form-hint">
+                                        Each Look Sets the Colors, Corners, Artwork, and Glass in One Click.
+                                    </p>
+                                    <div class="theme-picker" role="group" aria-labelledby="look-label">
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="monochrome"
+                                            data-look
+                                            aria-pressed="false"
+                                        >
+                                            Monochrome
                                         </button>
-                                        <button type="button" class="btn-text" id="reset-custom-theme">Reset</button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="spotify"
+                                            data-look
+                                            aria-pressed="false"
+                                        >
+                                            Spotify
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="apple-music"
+                                            data-look
+                                            aria-pressed="false"
+                                        >
+                                            Apple Music
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="youtube-music"
+                                            data-look
+                                            aria-pressed="false"
+                                        >
+                                            YouTube Music
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="tidal"
+                                            data-look
+                                            aria-pressed="false"
+                                        >
+                                            Tidal
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="amazon-music"
+                                            data-look
+                                            aria-pressed="false"
+                                        >
+                                            Amazon Music
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="deezer"
+                                            data-look
+                                            aria-pressed="false"
+                                        >
+                                            Deezer
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="soundcloud"
+                                            data-look
+                                            aria-pressed="false"
+                                        >
+                                            SoundCloud
+                                        </button>
                                     </div>
+                                    <p class="form-label" id="color-label">Colors Only</p>
+                                    <p class="form-hint">Change the Colors and Keep Everything Else.</p>
+                                    <div class="theme-picker" role="group" aria-labelledby="color-label">
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="system"
+                                            aria-pressed="false"
+                                        >
+                                            System
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="monochrome"
+                                            aria-pressed="false"
+                                        >
+                                            Black
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="white"
+                                            aria-pressed="false"
+                                        >
+                                            White
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="dark"
+                                            aria-pressed="false"
+                                        >
+                                            Dark
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="ocean"
+                                            aria-pressed="false"
+                                        >
+                                            Ocean
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="purple"
+                                            aria-pressed="false"
+                                        >
+                                            Purple
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="forest"
+                                            aria-pressed="false"
+                                        >
+                                            Forest
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="mocha"
+                                            aria-pressed="false"
+                                        >
+                                            Mocha
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="machiatto"
+                                            aria-pressed="false"
+                                        >
+                                            Macchiato
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="frappe"
+                                            aria-pressed="false"
+                                        >
+                                            Frappé
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="latte"
+                                            aria-pressed="false"
+                                        >
+                                            Latte
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="theme-option"
+                                            data-theme="custom"
+                                            aria-pressed="false"
+                                        >
+                                            Custom
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="custom-theme-editor" id="custom-theme-editor" hidden>
+                                    <div class="theme-color-input">
+                                        <label for="theme-color-background">Background</label>
+                                        <input type="color" id="theme-color-background" />
+                                    </div>
+                                    <div class="theme-color-input">
+                                        <label for="theme-color-accent">Accent</label>
+                                        <input type="color" id="theme-color-accent" />
+                                    </div>
+                                    <p class="form-hint">
+                                        Text, Borders, and Every Other Shade Are Made From These Two.
+                                    </p>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Rounded Corners</span>
+                                        <span class="description">Round Every Button, Cover, and Panel</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="rounded-corners-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Black and White Artwork</span>
+                                        <span class="description"
+                                            >Show Covers in Color Only When You Point at or Play Them</span
+                                        >
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="mono-artwork-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
+                                        <span class="label">Liquid Glass</span>
+                                        <span class="description"
+                                            >Turn Bars, Panels, and Menus Into Clear Glass That Floats Over the
+                                            Page</span
+                                        >
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="liquid-glass-toggle" />
+                                        <span class="slider"></span>
+                                    </label>
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
@@ -3843,6 +4063,18 @@
                                 </div>
                                 <div class="setting-item">
                                     <div class="info">
+                                        <span class="label">Show New and Trending</span>
+                                        <span class="description"
+                                            >Show New Releases, Trending Songs, and Trending Albums</span
+                                        >
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="show-new-music-toggle" checked />
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <div class="info">
                                         <span class="label">Show Jump Back In</span>
                                         <span class="description">Show Recent Albums, Playlists, and Mixes</span>
                                     </div>
@@ -4070,7 +4302,9 @@
                                 <div class="setting-item">
                                     <div class="info">
                                         <span class="label">Crossfade Duration</span>
-                                        <span class="description">How Long Tracks Overlap</span>
+                                        <span class="description"
+                                            >How Long Tracks Overlap. Waits While Studio Changes the Sound.</span
+                                        >
                                     </div>
                                     <select id="crossfade-duration">
                                         <option value="1">1 Second</option>
@@ -4091,48 +4325,6 @@
                                     </div>
                                     <label class="toggle-switch">
                                         <input type="checkbox" id="silence-removal-toggle" />
-                                        <span class="slider"></span>
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Playback Speed</span>
-                                        <span class="description">Playback Rate (0.01x–100x)</span>
-                                    </div>
-                                    <div class="setting-control playback-speed-control">
-                                        <input
-                                            type="range"
-                                            id="playback-speed-slider"
-                                            min="0.25"
-                                            max="4.0"
-                                            step="0.01"
-                                            value="1.0"
-                                            class="playback-speed-slider"
-                                        />
-                                        <input
-                                            type="number"
-                                            id="playback-speed-input"
-                                            min="0.01"
-                                            max="100"
-                                            step="0.01"
-                                            value="1.0"
-                                            class="playback-speed-number-input"
-                                        />
-                                        <span class="playback-speed-unit">x</span>
-                                        <button id="playback-speed-reset" class="btn-secondary">
-                                            <use svg="!lucide/rotate-ccw.svg" size="16" aria-hidden="true" /><span
-                                                >Reset</span
-                                            >
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="setting-item">
-                                    <div class="info">
-                                        <span class="label">Preserve Pitch</span>
-                                        <span class="description">Keep the Original Pitch When Changing Speed</span>
-                                    </div>
-                                    <label class="toggle-switch">
-                                        <input type="checkbox" id="preserve-pitch-toggle" />
                                         <span class="slider"></span>
                                     </label>
                                 </div>
@@ -6236,7 +6428,7 @@
                         <div>
                             <h1 class="page-title">About</h1>
                             <p class="page-description">
-                                Monochrome Is a Lightweight, Privacy-Focused Music Streaming Client for Lossless Audio.
+                                Monochrome Is a Free, Open-Source Music Player for the Web, Built for Lossless Audio.
                             </p>
                         </div>
                     </header>
@@ -6279,6 +6471,18 @@
                             <use svg="!lucide/external-link.svg" size="18" class="row-link-chevron" />
                         </a>
                     </nav>
+                    <section class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Features</h2>
+                        </div>
+                        <!-- site-features -->
+                    </section>
+                    <section class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Frequently Asked Questions</h2>
+                        </div>
+                        <!-- site-faq -->
+                    </section>
                     <section class="content-section">
                         <div class="section-header">
                             <h2 class="section-title">Contributors</h2>
@@ -6679,6 +6883,14 @@
             </main>
 
             <footer class="now-playing-bar" aria-label="Player">
+                <div id="radio-loading-indicator">
+                    <div class="animate-spin"></div>
+                    <span>Finding More Songs for You…</span>
+                </div>
+                <button type="button" class="play-pause-btn" aria-label="Play" data-tooltip="Play">
+                    <use svg="./images/play.svg" size="28" />
+                </button>
+
                 <div class="track-info">
                     <img
                         crossorigin="anonymous"
@@ -6709,64 +6921,38 @@
                     </button>
                 </div>
 
-                <div class="player-controls">
-                    <div id="radio-loading-indicator">
-                        <div class="animate-spin"></div>
-                        <span>Finding More Songs for You…</span>
+                <div class="transport">
+                    <button type="button" id="prev-btn" class="btn-icon" aria-label="Previous" data-tooltip="Previous">
+                        <use svg="!lucide/skip-back.svg" size="20" />
+                    </button>
+                    <button type="button" id="next-btn" class="btn-icon" aria-label="Next" data-tooltip="Next">
+                        <use svg="!lucide/skip-forward.svg" size="20" />
+                    </button>
+                    <button type="button" id="shuffle-btn" class="btn-icon" aria-label="Shuffle" data-tooltip="Shuffle">
+                        <use svg="!lucide/shuffle.svg" size="20" />
+                    </button>
+                    <button type="button" id="repeat-btn" class="btn-icon" aria-label="Repeat" data-tooltip="Repeat">
+                        <use svg="!lucide/repeat.svg" size="20" />
+                    </button>
+                </div>
+
+                <div class="progress-container">
+                    <span id="current-time">0:00</span>
+                    <div
+                        id="progress-bar"
+                        class="progress-bar"
+                        role="slider"
+                        tabindex="0"
+                        aria-label="Playback Position"
+                        aria-valuemin="0"
+                        aria-valuemax="1"
+                        aria-valuenow="0"
+                        aria-disabled="true"
+                    >
+                        <div id="progress-fill" class="progress-fill"></div>
+                        <div id="seek-tooltip" class="seek-tooltip"></div>
                     </div>
-                    <div class="buttons">
-                        <button
-                            type="button"
-                            id="shuffle-btn"
-                            class="btn-icon"
-                            aria-label="Shuffle"
-                            data-tooltip="Shuffle"
-                        >
-                            <use svg="!lucide/shuffle.svg" size="20" />
-                        </button>
-                        <button
-                            type="button"
-                            id="prev-btn"
-                            class="btn-icon"
-                            aria-label="Previous"
-                            data-tooltip="Previous"
-                        >
-                            <use svg="!lucide/skip-back.svg" size="20" />
-                        </button>
-                        <button type="button" class="play-pause-btn" aria-label="Play" data-tooltip="Play">
-                            <use svg="./images/play.svg" size="20" />
-                        </button>
-                        <button type="button" id="next-btn" class="btn-icon" aria-label="Next" data-tooltip="Next">
-                            <use svg="!lucide/skip-forward.svg" size="20" />
-                        </button>
-                        <button
-                            type="button"
-                            id="repeat-btn"
-                            class="btn-icon"
-                            aria-label="Repeat"
-                            data-tooltip="Repeat"
-                        >
-                            <use svg="!lucide/repeat.svg" size="20" />
-                        </button>
-                    </div>
-                    <div class="progress-container">
-                        <span id="current-time">0:00</span>
-                        <div
-                            id="progress-bar"
-                            class="progress-bar"
-                            role="slider"
-                            tabindex="0"
-                            aria-label="Playback Position"
-                            aria-valuemin="0"
-                            aria-valuemax="1"
-                            aria-valuenow="0"
-                            aria-disabled="true"
-                        >
-                            <div id="progress-fill" class="progress-fill"></div>
-                            <div id="seek-tooltip" class="seek-tooltip"></div>
-                        </div>
-                        <span id="total-duration">0:00</span>
-                    </div>
+                    <span id="total-duration">0:00</span>
                 </div>
 
                 <div class="player-actions">
@@ -6817,6 +7003,9 @@
                     >
                         <use svg="!lucide/clock.svg" size="20" />
                     </button>
+                    <button type="button" id="studio-btn" class="btn-icon" aria-label="Studio" data-tooltip="Studio">
+                        <use svg="!lucide/sliders-vertical.svg" size="20" />
+                    </button>
                     <button type="button" id="queue-btn" class="btn-icon" aria-label="Queue" data-tooltip="Queue">
                         <use svg="!lucide/list-music.svg" size="20" />
                     </button>
@@ -6854,10 +7043,6 @@
                 <a href="/" class="mobile-nav-item active" data-route="home" aria-current="page">
                     <use svg="!lucide/house.svg" size="24" />
                     <span>Home</span>
-                </a>
-                <a href="/discover" class="mobile-nav-item" data-route="discover">
-                    <use svg="!lucide/compass.svg" size="24" />
-                    <span>Discover</span>
                 </a>
                 <a href="/search" class="mobile-nav-item" data-route="search">
                     <use svg="!lucide/search.svg" size="24" />

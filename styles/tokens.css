@@ -1,3 +1,11 @@
+:where(:root) {
+    /* Shape: edges are square, like the pixels in the logo, until Rounded Corners is on (looks.css) */
+    --radius-sm: 0;
+    --radius: 0;
+    --radius-lg: 0;
+    --radius-control: 0;
+}
+
 :root {
     color-scheme: light dark;
 
@@ -15,6 +23,7 @@
         'Noto Sans Gujarati', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Sinhala', 'Noto Sans Khmer',
         'Noto Sans Lao', 'Noto Sans Myanmar', 'Noto Sans Georgian', 'Noto Sans Armenian', 'Noto Sans Ethiopic',
         system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
+    --font-display: 'Archivo', var(--font-family);
     --font-mono: ui-monospace, sfmono-regular, menlo, consolas, monospace;
     --font-size-scale: 100%;
 
@@ -35,20 +44,15 @@
     --space-8: 2rem;
     --space-12: 3rem;
     --space-16: 4rem;
-
-    /* Shape: pressable things are pills, containers are rounded rectangles */
-    --radius-sm: 4px;
-    --radius: 8px;
-    --radius-lg: 12px;
-    --radius-full: 9999px;
+    --radius-round: 9999px;
 
     /* Layout */
     --control-height: 40px;
     --page-gutter: var(--space-8);
     --topbar-height: 64px;
-    --player-height: 80px;
+    --player-height: 84px;
     --mobile-nav-height: 60px;
-    --sidebar-width: 232px;
+    --sidebar-width: 240px;
     --sidebar-collapsed-width: 72px;
 
     /* Motion */
@@ -70,9 +74,11 @@
     /* Surfaces that follow whichever theme is active */
     --surface-hover: color-mix(in srgb, var(--foreground) 8%, transparent);
     --surface-active: color-mix(in srgb, var(--foreground) 12%, transparent);
-    --accent-text: var(--highlight);
     --scrim: rgb(0 0 0 / 0.6);
     --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.24);
+
+    /* Artwork is printed in black and white until it is hovered, focused, or playing */
+    --art-filter: none;
 
     /* Status */
     --color-danger: #dc2626;
@@ -92,209 +98,8 @@
     --font-family: var(--font-family-ja);
 }
 
-:root[data-theme='monochrome'] {
-    color-scheme: dark;
-
-    --background: #111;
-    --foreground: #f5f5f7;
-    --card: #181818;
-    --card-foreground: #f5f5f7;
-    --primary: #1ed760;
-    --primary-foreground: #060606;
-    --secondary: #222226;
-    --secondary-foreground: #e4e4e7;
-    --muted: #1e1e22;
-    --muted-foreground: #9e9ea7;
-    --border: rgb(255 255 255 / 0.08);
-    --input: #1b1b1e;
-    --ring: #1ed760;
-    --highlight: #1ed760;
-    --accent-text: #1ed760;
-    --explicit-badge: #e4e4e7;
-    --text-danger: #f87171;
-}
-
-:root[data-theme='dark'] {
-    color-scheme: dark;
-
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --card: #1a1a1a;
-    --card-foreground: #ededed;
-    --primary: #3b82f6;
-    --primary-foreground: #fff;
-    --secondary: #2a2a2a;
-    --secondary-foreground: #ededed;
-    --muted: #2a2a2a;
-    --muted-foreground: #a0a0a0;
-    --border: #2a2a2a;
-    --input: #2a2a2a;
-    --ring: #3b82f6;
-    --highlight: #3b82f6;
-    --explicit-badge: #750a0a;
-}
-
-:root[data-theme='ocean'] {
-    color-scheme: dark;
-
-    --background: #0c1821;
-    --foreground: #e0f4ff;
-    --card: #1b2838;
-    --card-foreground: #e0f4ff;
-    --primary: #06b6d4;
-    --primary-foreground: #0c1821;
-    --secondary: #1e3a52;
-    --secondary-foreground: #e0f4ff;
-    --muted: #1e3a52;
-    --muted-foreground: #94c5e0;
-    --border: #1e3a52;
-    --input: #1e3a52;
-    --ring: #06b6d4;
-    --highlight: #06b6d4;
-    --explicit-badge: #f43f5e;
-}
-
-:root[data-theme='purple'] {
-    color-scheme: dark;
-
-    --background: #0f0514;
-    --foreground: #f3e8ff;
-    --card: #1e0a2e;
-    --card-foreground: #f3e8ff;
-    --primary: #a855f7;
-    --primary-foreground: #fff;
-    --secondary: #2d1545;
-    --secondary-foreground: #f3e8ff;
-    --muted: #2d1545;
-    --muted-foreground: #c4b5fd;
-    --border: #2d1545;
-    --input: #2d1545;
-    --ring: #a855f7;
-    --highlight: #a855f7;
-    --explicit-badge: #ec4899;
-}
-
-:root[data-theme='forest'] {
-    color-scheme: dark;
-
-    --background: #0a1409;
-    --foreground: #e8f5e9;
-    --card: #1a2e1a;
-    --card-foreground: #e8f5e9;
-    --primary: #22c55e;
-    --primary-foreground: #0a1409;
-    --secondary: #2d4a2d;
-    --secondary-foreground: #e8f5e9;
-    --muted: #2d4a2d;
-    --muted-foreground: #86efac;
-    --border: #2d4a2d;
-    --input: #2d4a2d;
-    --ring: #22c55e;
-    --highlight: #22c55e;
-    --explicit-badge: #f59e0b;
-}
-
-:root[data-theme='mocha'] {
-    color-scheme: dark;
-
-    --background: #1e1e2e;
-    --foreground: #cdd6f4;
-    --card: #313244;
-    --card-foreground: #9399b2;
-    --primary: #89b4fa;
-    --primary-foreground: #313244;
-    --secondary: #45475a;
-    --secondary-foreground: #9399b2;
-    --muted: #313244;
-    --muted-foreground: #a6adc8;
-    --border: #313244;
-    --input: #45475a;
-    --ring: #89b4fa;
-    --highlight: #89b4fa;
-    --explicit-badge: #f9e2af;
-}
-
-:root[data-theme='machiatto'] {
-    color-scheme: dark;
-
-    --background: #24273a;
-    --foreground: #cad3f5;
-    --card: #363a4f;
-    --card-foreground: #cad3f5;
-    --primary: #8aadf4;
-    --primary-foreground: #1e2030;
-    --secondary: #494d64;
-    --secondary-foreground: #cad3f5;
-    --muted: #363a4f;
-    --muted-foreground: #b8c0e0;
-    --border: #494d64;
-    --input: #494d64;
-    --ring: #8aadf4;
-    --highlight: #8aadf4;
-    --explicit-badge: #eed49f;
-}
-
-:root[data-theme='frappe'] {
-    color-scheme: dark;
-
-    --background: #303446;
-    --foreground: #c6d0f5;
-    --card: #414559;
-    --card-foreground: #949cbb;
-    --primary: #8caaee;
-    --primary-foreground: #313244;
-    --secondary: #51576d;
-    --secondary-foreground: #a5adce;
-    --muted: #414559;
-    --muted-foreground: #a5adce;
-    --border: #414559;
-    --input: #45475a;
-    --ring: #8caaee;
-    --highlight: #8caaee;
-    --explicit-badge: #e5c890;
-}
-
-:root[data-theme='latte'] {
-    color-scheme: light;
-
-    --background: #eff1f5;
-    --foreground: #4c4f69;
-    --card: #e6e9ef;
-    --card-foreground: #4c4f69;
-    --primary: #1e66f5;
-    --primary-foreground: #eff1f5;
-    --secondary: #dce0e8;
-    --secondary-foreground: #4c4f69;
-    --muted: #ccd0da;
-    --muted-foreground: #5c5f77;
-    --border: #bcc0cc;
-    --input: #dce0e8;
-    --ring: #1e66f5;
-    --highlight: #1e66f5;
-    --explicit-badge: #df8e1d;
-    --text-danger: #b91c1c;
-}
-
-:root[data-theme='white'] {
-    color-scheme: light;
-
-    --background: #fff;
-    --foreground: #111114;
-    --card: #f4f4f6;
-    --card-foreground: #111114;
-    --primary: #1ed760;
-    --primary-foreground: #060606;
-    --secondary: #e8e8ec;
-    --secondary-foreground: #1e1e24;
-    --muted: #ececef;
-    --muted-foreground: #52525b;
-    --border: rgb(0 0 0 / 0.09);
-    --input: #ececef;
-    --ring: #117a37;
-    --highlight: #1ed760;
-    --accent-text: #117a37;
-    --explicit-badge: #111114;
-    --text-danger: #b91c1c;
+:root.mono-artwork {
+    --art-filter: grayscale(1);
 }
 
 *,
@@ -417,7 +222,10 @@ input[type='number']::-webkit-outer-spin-button {
     outline-offset: 2px;
 }
 
-#main-content:focus {
+/* Focus moves to these after navigation. They are not controls, so they need no ring. */
+#main-content:focus,
+.page-title:focus,
+#side-panel-title:focus {
     outline: none;
 }
 
@@ -432,7 +240,7 @@ input[type='number']::-webkit-outer-spin-button {
     left: var(--space-4);
     z-index: var(--z-tooltip);
     padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--primary);
     color: var(--primary-foreground);
     font-weight: 600;

@@ -7,7 +7,7 @@ import { showNotification } from './notifications.js';
 import { downloadTracks } from './downloads.js';
 import { openEditProfile } from './profile.js';
 import { authManager } from './accounts/auth.js';
-import { visualizerSettings, downloadQualitySettings, keyboardShortcuts } from './storage.js';
+import { visualizerSettings, downloadQualitySettings, keyboardShortcuts, STUDIO_DEFAULTS } from './storage.js';
 import {
     SVG_SEARCH,
     SVG_HOUSE,
@@ -49,8 +49,10 @@ import {
     SVG_DISC,
     SVG_MIC,
     SVG_RADIO,
+    SVG_AUDIO_LINES,
 } from './icons.js';
 import { Player } from './player.js';
+import { openStudioPanel, STUDIO_PRESETS } from './studioPanel.js';
 import { UIRenderer } from './ui.js';
 
 const ICON_SIZE = 16;
@@ -96,6 +98,7 @@ const ICONS = {
     disc: SVG_DISC,
     mic: SVG_MIC,
     radio: SVG_RADIO,
+    studio: SVG_AUDIO_LINES,
 };
 
 class CommandPalette {
@@ -131,7 +134,7 @@ class CommandPalette {
                 group: 'Navigation',
                 icon: 'house',
                 label: 'Go to Home',
-                keywords: ['home', 'main', 'start', 'landing'],
+                keywords: ['home', 'main', 'start', 'landing', 'new', 'charts', 'trending'],
                 action: () => {
                     navigate('/');
                 },
@@ -147,12 +150,12 @@ class CommandPalette {
                 },
             },
             {
-                id: 'nav-discover',
+                id: 'nav-search',
                 group: 'Navigation',
-                icon: 'sparkles',
-                label: 'Go to Discover',
-                keywords: ['explore', 'browse', 'new', 'charts'],
-                action: () => navigate('/discover'),
+                icon: 'search',
+                label: 'Go to Search and Genres',
+                keywords: ['search', 'browse', 'genres', 'discover', 'explore'],
+                action: () => navigate('/search'),
             },
             {
                 id: 'nav-recent',
@@ -161,6 +164,14 @@ class CommandPalette {
                 label: 'Go to Recently Played',
                 keywords: ['history', 'recent', 'played'],
                 action: () => navigate('/recent'),
+            },
+            {
+                id: 'nav-stats',
+                group: 'Navigation',
+                icon: 'list',
+                label: 'Go to Listening Stats',
+                keywords: ['stats', 'statistics', 'top', 'most played', 'wrapped', 'recap'],
+                action: () => navigate('/stats'),
             },
             {
                 id: 'nav-podcasts',
@@ -322,6 +333,24 @@ class CommandPalette {
             },
 
             {
+                id: 'play-studio',
+                group: 'Playback',
+                icon: 'studio',
+                label: 'Open Studio',
+                keywords: ['studio', 'pitch', 'speed', 'tempo', 'key', 'reverb', 'vocals', 'loop', 'balance'],
+                shortcut: 'studio',
+                action: () => openStudioPanel(Player.instance, { isForced: true }),
+            },
+            ...STUDIO_PRESETS.map(({ id, label, values }) => ({
+                id: `studio-${id}`,
+                group: 'Studio Presets',
+                icon: 'studio',
+                label: `Studio: ${label}`,
+                keywords: ['pitch', 'speed', 'preset', 'effect', ...Object.keys(values)],
+                action: () => Player.instance.setStudioValues({ ...STUDIO_DEFAULTS, ...values }),
+            })),
+
+            {
                 id: 'like-current',
                 group: 'Now Playing',
                 icon: 'heart',
@@ -452,94 +481,6 @@ class CommandPalette {
             },
 
             {
-                id: 'theme-system',
-                group: 'Theme',
-                icon: 'monitor',
-                label: 'Theme: System',
-                keywords: ['theme', 'system', 'auto', 'default'],
-                action: () => this.setTheme('system'),
-            },
-            {
-                id: 'theme-black',
-                group: 'Theme',
-                icon: 'moon',
-                label: 'Theme: Black',
-                keywords: ['theme', 'monochrome', 'black', 'dark', 'amoled'],
-                action: () => this.setTheme('monochrome'),
-            },
-            {
-                id: 'theme-dark',
-                group: 'Theme',
-                icon: 'moon',
-                label: 'Theme: Dark',
-                keywords: ['theme', 'dark'],
-                action: () => this.setTheme('dark'),
-            },
-            {
-                id: 'theme-white',
-                group: 'Theme',
-                icon: 'sun',
-                label: 'Theme: White',
-                keywords: ['theme', 'white', 'light'],
-                action: () => this.setTheme('white'),
-            },
-            {
-                id: 'theme-ocean',
-                group: 'Theme',
-                icon: 'palette',
-                label: 'Theme: Ocean',
-                keywords: ['theme', 'ocean', 'blue', 'sea'],
-                action: () => this.setTheme('ocean'),
-            },
-            {
-                id: 'theme-purple',
-                group: 'Theme',
-                icon: 'palette',
-                label: 'Theme: Purple',
-                keywords: ['theme', 'purple', 'violet'],
-                action: () => this.setTheme('purple'),
-            },
-            {
-                id: 'theme-forest',
-                group: 'Theme',
-                icon: 'palette',
-                label: 'Theme: Forest',
-                keywords: ['theme', 'forest', 'green', 'nature'],
-                action: () => this.setTheme('forest'),
-            },
-            {
-                id: 'theme-mocha',
-                group: 'Theme',
-                icon: 'palette',
-                label: 'Theme: Mocha',
-                keywords: ['theme', 'mocha', 'catppuccin', 'brown', 'warm'],
-                action: () => this.setTheme('mocha'),
-            },
-            {
-                id: 'theme-macchiato',
-                group: 'Theme',
-                icon: 'palette',
-                label: 'Theme: Macchiato',
-                keywords: ['theme', 'macchiato', 'catppuccin'],
-                action: () => this.setTheme('machiatto'),
-            },
-            {
-                id: 'theme-frappe',
-                group: 'Theme',
-                icon: 'palette',
-                label: 'Theme: Frapp\u00e9',
-                keywords: ['theme', 'frappe', 'catppuccin'],
-                action: () => this.setTheme('frappe'),
-            },
-            {
-                id: 'theme-latte',
-                group: 'Theme',
-                icon: 'palette',
-                label: 'Theme: Latte',
-                keywords: ['theme', 'latte', 'catppuccin', 'light'],
-                action: () => this.setTheme('latte'),
-            },
-            {
                 id: 'theme-store',
                 group: 'Theme',
                 icon: 'store',
@@ -549,6 +490,7 @@ class CommandPalette {
                     document.getElementById('open-theme-store-btn')?.click();
                 },
             },
+            ...this.getThemeCommands(),
 
             {
                 id: 'quality-low',
@@ -622,6 +564,14 @@ class CommandPalette {
                 label: 'Create Folder',
                 keywords: ['create', 'new', 'folder', 'add', 'organize'],
                 action: () => document.getElementById('create-folder-btn')?.click(),
+            },
+            {
+                id: 'lib-add-music-folder',
+                group: 'Library',
+                icon: 'folderPlus',
+                label: 'Add Music Folder',
+                keywords: ['local', 'files', 'import', 'device', 'computer', 'flac', 'mp3', 'offline'],
+                action: () => UIRenderer.instance.addLocalFolder(),
             },
 
             {
@@ -1141,9 +1091,33 @@ class CommandPalette {
         }
     }
 
-    setTheme(theme) {
-        // The picker owns the applied state, so the palette presses the same button
-        document.querySelector(`#theme-picker [data-theme="${theme}"]`)?.click();
+    /** One command per button and switch of the theme settings, so both always offer the same choices. */
+    getThemeCommands() {
+        const options = [...document.querySelectorAll('#theme-picker .theme-option')].map((option) => {
+            const kind = 'look' in option.dataset ? 'Look' : 'Theme';
+            const name = option.textContent.trim();
+            return {
+                id: `${kind.toLowerCase()}-${option.dataset.theme}`,
+                group: 'Theme',
+                icon: 'palette',
+                label: `${kind}: ${name}`,
+                keywords: ['theme', 'look', 'color', name.toLowerCase()],
+                action: () => option.click(),
+            };
+        });
+        const switches = [
+            ['rounded-corners-toggle', 'Toggle Rounded Corners', ['corners', 'round', 'square', 'edges']],
+            ['mono-artwork-toggle', 'Toggle Black and White Artwork', ['artwork', 'covers', 'grayscale', 'color']],
+            ['liquid-glass-toggle', 'Toggle Liquid Glass', ['glass', 'liquid', 'blur', 'transparent', 'ios']],
+        ].map(([id, label, keywords]) => ({
+            id,
+            group: 'Theme',
+            icon: 'palette',
+            label,
+            keywords: ['theme', ...keywords],
+            action: () => document.getElementById(id).click(),
+        }));
+        return [...options, ...switches];
     }
 
     async toggleVisualizer() {

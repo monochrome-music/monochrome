@@ -509,7 +509,7 @@ export class UnknownPleasuresWebGL {
     draw(ctx, canvas, analyser, dataArray, params) {
         const gl = ctx;
         const { width, height } = canvas;
-        const isDark = document.documentElement.getAttribute('data-theme') !== 'white';
+        const isDark = document.documentElement.getAttribute('data-mode') !== 'light';
 
         canvas.style.mixBlendMode = 'normal';
 

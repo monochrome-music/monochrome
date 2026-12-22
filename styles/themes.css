@@ -1,0 +1,207 @@
+/*
+ * A theme sets four values: page, text, accent, and text on the accent. Everything else is mixed from them.
+ * The blocks also match the buttons of the theme picker, so each button is drawn in its own colours.
+ */
+
+:where(:root) {
+    /* The theme on the page, for samples that carry a theme of their own */
+    --page-surface: var(--background);
+    --page-text: var(--foreground);
+    --card: color-mix(in srgb, var(--foreground) 6%, var(--background));
+    --input: var(--card);
+    --muted: color-mix(in srgb, var(--foreground) 9%, var(--background));
+    --secondary: color-mix(in srgb, var(--foreground) 10%, var(--background));
+    --card-foreground: var(--foreground);
+    --secondary-foreground: var(--foreground);
+    --muted-foreground: color-mix(in srgb, var(--foreground) 72%, var(--background));
+    --border: color-mix(in srgb, var(--foreground) 16%, transparent);
+
+    /* Accents lean towards the text colour, so they stay readable as text */
+    --accent-text: color-mix(in srgb, var(--primary) 80%, var(--foreground));
+    --ring: var(--accent-text);
+    --highlight: var(--primary);
+
+    /* The current page, tab, and track carry a tint of the accent */
+    --inverse-surface: color-mix(in srgb, var(--primary) 22%, var(--background));
+    --inverse-text: var(--foreground);
+    --inverse-row-surface: color-mix(in srgb, var(--primary) 12%, var(--background));
+    --inverse-row-text: var(--accent-text);
+}
+
+:root[data-mode='light'] {
+    --text-danger: #b91c1c;
+}
+
+[data-theme='monochrome'] {
+    color-scheme: dark;
+
+    --background: #000;
+    --foreground: #fff;
+    --primary: #fff;
+    --primary-foreground: #000;
+}
+
+[data-theme='white'] {
+    color-scheme: light;
+
+    --background: #fff;
+    --foreground: #000;
+    --primary: #000;
+    --primary-foreground: #fff;
+}
+
+/* Without a hue there is nothing to tint with, so active things invert */
+:root:is([data-theme='monochrome'], [data-theme='white']) {
+    --inverse-surface: var(--foreground);
+    --inverse-text: var(--background);
+    --inverse-row-surface: var(--foreground);
+    --inverse-row-text: var(--background);
+}
+
+/* Looks of other music apps. The values are close matches, and headings use the plain text face. */
+[data-theme='spotify'] {
+    color-scheme: dark;
+
+    --background: #121212;
+    --foreground: #fff;
+    --primary: #1ed760;
+    --primary-foreground: #000;
+}
+
+[data-theme='apple-music'] {
+    color-scheme: dark;
+
+    --background: #1c1c1e;
+    --foreground: #fff;
+    --primary: #fa586a;
+    --primary-foreground: #000;
+}
+
+[data-theme='youtube-music'] {
+    color-scheme: dark;
+
+    --background: #030303;
+    --foreground: #fff;
+    --primary: #f03;
+    --primary-foreground: #000;
+}
+
+[data-theme='tidal'] {
+    color-scheme: dark;
+
+    --background: #000;
+    --foreground: #fff;
+    --primary: #0ff;
+    --primary-foreground: #000;
+}
+
+[data-theme='amazon-music'] {
+    color-scheme: dark;
+
+    --background: #0b0e14;
+    --foreground: #fff;
+    --primary: #25d1da;
+    --primary-foreground: #000;
+}
+
+[data-theme='deezer'] {
+    color-scheme: dark;
+
+    --background: #0f0d13;
+    --foreground: #fff;
+    --primary: #a238ff;
+    --primary-foreground: #fff;
+}
+
+[data-theme='soundcloud'] {
+    color-scheme: dark;
+
+    --background: #121212;
+    --foreground: #fff;
+    --primary: #f50;
+    --primary-foreground: #000;
+}
+
+:root:is(
+    [data-theme='spotify'],
+    [data-theme='apple-music'],
+    [data-theme='youtube-music'],
+    [data-theme='tidal'],
+    [data-theme='amazon-music'],
+    [data-theme='deezer'],
+    [data-theme='soundcloud']
+) {
+    --font-display: var(--font-family);
+}
+
+[data-theme='dark'] {
+    color-scheme: dark;
+
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --primary: #3b82f6;
+    --primary-foreground: #000;
+}
+
+[data-theme='ocean'] {
+    color-scheme: dark;
+
+    --background: #0c1821;
+    --foreground: #e0f4ff;
+    --primary: #06b6d4;
+    --primary-foreground: #000;
+}
+
+[data-theme='purple'] {
+    color-scheme: dark;
+
+    --background: #0f0514;
+    --foreground: #f3e8ff;
+    --primary: #a855f7;
+    --primary-foreground: #000;
+}
+
+[data-theme='forest'] {
+    color-scheme: dark;
+
+    --background: #0a1409;
+    --foreground: #e8f5e9;
+    --primary: #22c55e;
+    --primary-foreground: #000;
+}
+
+[data-theme='mocha'] {
+    color-scheme: dark;
+
+    --background: #1e1e2e;
+    --foreground: #cdd6f4;
+    --primary: #89b4fa;
+    --primary-foreground: #000;
+}
+
+[data-theme='machiatto'] {
+    color-scheme: dark;
+
+    --background: #24273a;
+    --foreground: #cad3f5;
+    --primary: #8aadf4;
+    --primary-foreground: #000;
+}
+
+[data-theme='frappe'] {
+    color-scheme: dark;
+
+    --background: #303446;
+    --foreground: #dce3fa;
+    --primary: #8caaee;
+    --primary-foreground: #000;
+}
+
+[data-theme='latte'] {
+    color-scheme: light;
+
+    --background: #eff1f5;
+    --foreground: #2a2c41;
+    --primary: #1e66f5;
+    --primary-foreground: #fff;
+}

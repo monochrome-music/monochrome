@@ -50,8 +50,7 @@ export async function onRequest(context) {
                 return renderBotMetaResponse({
                     title: feed.title,
                     description,
-                    imageUrl:
-                        sanitizeHttpUrl(feed.image || feed.artwork) || 'https://monochrome.tf/assets/appicon.png',
+                    imageUrl: sanitizeHttpUrl(feed.image || feed.artwork) || 'https://monochrome.st/assets/appicon.png',
                     ogType: 'website',
                     pageUrl: new URL(request.url).href,
                 });

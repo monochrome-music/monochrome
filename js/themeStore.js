@@ -6,6 +6,8 @@ import { navigate } from './navigation.js';
 import { SVG_BIN, SVG_SQUARE_PEN } from './icons.js';
 import { setButtonLabel } from './utils.js';
 import { showAlertDialog, showConfirmDialog } from './ui/components/index.js';
+import { setThemeStyle, themeManager } from './storage.js';
+import { buildStoreThemeCss, pickTextColor } from './storage/themeColors.js';
 import {
     sanitizeCssDeclarationValue,
     sanitizeFontFamily,
@@ -16,12 +18,23 @@ import {
 
 const THEMES_PER_PAGE = 50;
 
+// A theme may set only the core colours. A sample needs the shades that styles/themes.css mixes for the real page.
+const SAMPLE_SHADES = {
+    '--card': 'color-mix(in srgb, var(--foreground) 6%, var(--background))',
+    '--muted': 'color-mix(in srgb, var(--foreground) 9%, var(--background))',
+    '--muted-foreground': 'color-mix(in srgb, var(--foreground) 72%, var(--background))',
+    '--border': 'color-mix(in srgb, var(--foreground) 16%, transparent)',
+};
+const SAMPLE_SHADES_CSS = Object.entries(SAMPLE_SHADES)
+    .map(([name, value]) => `${name}: ${value};`)
+    .join(' ');
+
 /** Draws a small, isolated sample of the interface so a theme can be judged before it is applied. */
 function renderThemePreview(host, css) {
     const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     const styleEl = document.createElement('style');
     styleEl.textContent = `
-        :host { display: block; }
+        :host { display: block; ${SAMPLE_SHADES_CSS} }
         .preview { box-sizing: border-box; height: 100%; padding: 16px; display: grid; gap: 16px; align-content: start;
             background: var(--background); color: var(--foreground); font-family: var(--font-family, inherit); }
         .sample { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; padding: 12px;
@@ -145,9 +158,8 @@ export class ThemeStore {
     }
 
     applySavedTheme() {
-        const theme = localStorage.getItem('monochrome-theme');
         const css = localStorage.getItem('custom_theme_css');
-        if (theme === 'custom' && css) {
+        if (themeManager.getTheme() === 'community' && css) {
             const metadataStr = localStorage.getItem('community-theme');
             let metadata = null;
             if (metadataStr) {
@@ -174,6 +186,7 @@ export class ThemeStore {
     normalizeTheme(theme) {
         return {
             ...theme,
+            css: theme.css || (theme.spec ? buildStoreThemeCss(theme.spec) : ''),
             authorName: theme.authorName || theme.author_name_snapshot,
             authorUrl: theme.authorUrl || theme.author_url,
         };
@@ -347,7 +360,7 @@ export class ThemeStore {
     extractPreviewStyles(css) {
         const safeCss = sanitizeThemeCss(css);
         const vars = ['--background', '--foreground', '--primary', '--card', '--border', '--muted-foreground'];
-        let style = '';
+        let style = `${SAMPLE_SHADES_CSS} `;
         vars.forEach((v) => {
             const regex = new RegExp(`${v}\\s*:\\s*([^;\\n{}]+)`);
             const match = safeCss.match(regex);
@@ -370,7 +383,7 @@ export class ThemeStore {
         css = sanitizeThemeCss(css);
 
         localStorage.setItem('custom_theme_css', css);
-        localStorage.setItem('monochrome-theme', 'custom');
+        localStorage.setItem('monochrome-theme', 'community');
 
         const metadata = {
             id: theme.id,
@@ -379,13 +392,6 @@ export class ThemeStore {
                 theme.authorName || theme.expand?.author?.username || theme.expand?.author?.display_name || 'Unknown',
         };
         localStorage.setItem('community-theme', JSON.stringify(metadata));
-
-        let styleEl = document.getElementById('custom-theme-style');
-        if (!styleEl) {
-            styleEl = document.createElement('style');
-            styleEl.id = 'custom-theme-style';
-            document.head.appendChild(styleEl);
-        }
 
         const fontMatch = css.match(/--font-family:\s*([^;}]+)/);
         const urlMatch = css.match(/--font-url:\s*([^;}]+)/);
@@ -450,33 +456,9 @@ export class ThemeStore {
             }
         }
 
-        styleEl.textContent = css;
-
-        const root = document.documentElement;
-        ['background', 'foreground', 'primary', 'secondary', 'muted', 'border', 'highlight', 'font-family'].forEach(
-            (key) => {
-                root.style.removeProperty(`--${key}`);
-            }
-        );
-        root.setAttribute('data-theme', 'custom');
-
-        document.querySelectorAll('.theme-option').forEach((el) => {
-            el.classList.remove('active');
-            el.setAttribute('aria-pressed', 'false');
-        });
-        const customBtn = document.querySelector('[data-theme="custom"]');
-        if (customBtn) {
-            customBtn.classList.add('active');
-            customBtn.setAttribute('aria-pressed', 'true');
-        }
-
-        // Force reflow to ensure theme changes are applied immediately
-        document.documentElement.style.display = 'none';
-        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-        document.documentElement.offsetHeight;
-        document.documentElement.style.display = '';
-
-        window.dispatchEvent(new CustomEvent('theme-changed', { detail: { theme: 'custom' } }));
+        setThemeStyle(css);
+        document.documentElement.setAttribute('data-theme', 'community');
+        themeManager.announceTheme();
     }
 
     async checkAuth() {
@@ -603,24 +585,18 @@ export class ThemeStore {
 
     setupEditorTools() {
         const cssInput = document.getElementById('theme-upload-css');
-        const insertTemplateBtn = document.getElementById('te-insert-template');
 
-        const colorMap = {
-            'te-bg-color': '--background',
-            'te-fg-color': '--foreground',
-            'te-primary-color': '--primary',
-            'te-sec-color': '--secondary',
-            'te-accent-color': '--highlight',
-            'te-card-color': '--card',
-            'te-border-color': '--border',
-            'te-muted-color': '--muted-foreground',
-        };
-
-        Object.entries(colorMap).forEach(([id, variable]) => {
-            document.getElementById(id)?.addEventListener('input', (e) => {
-                this.updateCssVariable(cssInput, variable, e.target.value);
-                this.updatePreview();
-            });
+        document.getElementById('te-bg-color').addEventListener('input', (e) => {
+            const text = pickTextColor(e.target.value);
+            this.updateCssVariable(cssInput, 'color-scheme', text === '#ffffff' ? 'dark' : 'light');
+            this.updateCssVariable(cssInput, '--background', e.target.value);
+            this.updateCssVariable(cssInput, '--foreground', text);
+            this.updatePreview();
+        });
+        document.getElementById('te-accent-color').addEventListener('input', (e) => {
+            this.updateCssVariable(cssInput, '--primary', e.target.value);
+            this.updateCssVariable(cssInput, '--primary-foreground', pickTextColor(e.target.value));
+            this.updatePreview();
         });
 
         const styleMap = {
@@ -640,48 +616,6 @@ export class ThemeStore {
 
         document.getElementById('te-font-custom')?.addEventListener('input', (e) => {
             this.updateCssVariable(cssInput, '--font-family', e.target.value);
-            this.updatePreview();
-        });
-
-        insertTemplateBtn?.addEventListener('click', async () => {
-            if (
-                cssInput.value.trim() &&
-                !(await showConfirmDialog({
-                    title: 'Replace Your CSS',
-                    message: 'The Starter Template Replaces Everything in the CSS Field.',
-                    confirmLabel: 'Replace CSS',
-                    isDanger: true,
-                }))
-            ) {
-                return;
-            }
-            cssInput.value = `:root {
-    /* Base Colors */
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    
-    /* UI Elements */
-    --card: #1a1a1a;
-    --card-foreground: #ededed;
-    --border: #2a2a2a;
-    
-    /* Accents */
-    --primary: #3b82f6;
-    --primary-foreground: #ffffff;
-    --secondary: #2a2a2a;
-    --secondary-foreground: #ededed;
-    
-    /* Text */
-    --muted: #2a2a2a;
-    --muted-foreground: #a0a0a0;
-    
-    /* Special */
-    --highlight: #3b82f6;
-    --ring: #3b82f6;
-    --radius: 8px;
-    --font-family: 'Inter', 'Noto Sans', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans HK', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Hebrew', 'Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Thai', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Gujarati', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Sinhala', 'Noto Sans Khmer', 'Noto Sans Lao', 'Noto Sans Myanmar', 'Noto Sans Georgian', 'Noto Sans Armenian', 'Noto Sans Ethiopic', system-ui, sans-serif;
-    --font-size-scale: 100%;
-}`;
             this.updatePreview();
         });
 

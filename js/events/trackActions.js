@@ -371,6 +371,11 @@ export async function handleTrackAction(
         if (await copyText(url)) {
             showNotification('Link Copied to Clipboard');
         }
+    } else if (action === 'copy-link-at-time') {
+        const seconds = Math.floor(player.activeElement.currentTime);
+        if (await copyText(getShareUrl(`/${type}/${item.id}?t=${seconds}`))) {
+            showNotification(`Link to ${formatTime(seconds)} Copied to Clipboard`);
+        }
     } else if (action === 'open-in-new-tab') {
         // Use stored href from card if available, otherwise construct URL
         const contextMenu = document.getElementById('context-menu');

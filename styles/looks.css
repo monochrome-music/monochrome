@@ -1,0 +1,301 @@
+/* Two switches change the shape and the material of every screen: Rounded Corners and Liquid Glass */
+
+/* Rounded Corners */
+:where(:root.rounded-corners) {
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --radius-control: 9999px;
+}
+
+/* Blocks that touch the edges move inwards, so their corners can be seen */
+.rounded-corners .sidebar-nav ul {
+    padding-inline: var(--space-2);
+}
+
+.rounded-corners .sidebar-nav .nav-item a {
+    border-radius: var(--radius);
+    padding-inline: var(--space-4);
+}
+
+.rounded-corners :is(.search-tabs, .settings-tabs) {
+    gap: var(--space-1);
+    padding-bottom: var(--space-2);
+}
+
+.rounded-corners :is(.search-tab, .settings-tab, .artist-tab, .import-tab, .autoeq-mode-btn) {
+    min-height: 40px;
+    border-radius: var(--radius-control);
+}
+
+.rounded-corners .play-pause-btn {
+    align-self: center;
+    justify-self: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-round);
+}
+
+.rounded-corners .play-pause-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+.rounded-corners .play-pause-btn:focus-visible {
+    outline-color: var(--ring);
+    outline-offset: 2px;
+}
+
+.rounded-corners .track-info .cover {
+    height: 56px;
+    border-radius: var(--radius-sm);
+}
+
+.rounded-corners .track-info {
+    margin-left: 0;
+}
+
+.rounded-corners :is(.progress-bar:not(.waveform-loaded), .volume-bar, .fs-volume-bar) {
+    border-radius: var(--radius-control);
+}
+
+/* Artists are circles, as in most music apps */
+.rounded-corners :is(.card, .skeleton-card).artist:not(.compact) :is(.card-image-wrapper, .skeleton-card-image) {
+    aspect-ratio: 1;
+}
+
+.rounded-corners .card.artist .card-image,
+.rounded-corners .skeleton-card.artist .skeleton-card-image {
+    border-radius: var(--radius-round);
+}
+
+.rounded-corners .card.artist:not(.compact) .card-title {
+    justify-content: center;
+    text-align: center;
+}
+
+.rounded-corners .card.artist:not(.compact) .card-menu-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+}
+
+/*
+ * Liquid Glass
+ * The page scrolls under floating bars that blur, brighten, and in Chromium bend what is behind them
+ * (js/liquidGlass.js). Bars carry the effect on a pseudo element: on the bar itself it would stop the menus
+ * inside from blurring the page.
+ */
+:root.liquid-glass {
+    --glass-gap: var(--space-2);
+    --glass-tint: color-mix(in srgb, var(--background) 52%, transparent);
+    --glass-tint-overlay: color-mix(in srgb, var(--background) 68%, transparent);
+    --glass-filter: blur(14px) saturate(1.8);
+    --glass-edge: color-mix(in srgb, var(--foreground) 18%, transparent);
+    --glass-shine:
+        inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 -1px 0 rgb(255 255 255 / 0.08),
+        inset 0 0 14px rgb(255 255 255 / 0.05);
+    --glass-shadow: var(--glass-shine), 0 8px 32px rgb(0 0 0 / 0.28);
+    --glow: color-mix(in srgb, var(--primary) 30%, transparent);
+
+    /* Fills inside the page are see-through, so the light behind the page reaches them */
+    --card: color-mix(in srgb, var(--foreground) 7%, transparent);
+    --input: color-mix(in srgb, var(--foreground) 7%, transparent);
+    --secondary: color-mix(in srgb, var(--foreground) 11%, transparent);
+    --scrim: rgb(0 0 0 / 0.42);
+}
+
+:root.liquid-glass:is([data-theme='monochrome'], [data-theme='white']) {
+    --glow: color-mix(in srgb, var(--foreground) 15%, transparent);
+}
+
+:root.liquid-glass[data-mode='light'] {
+    --glass-shine: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(255 255 255 / 0.4);
+    --glass-shadow: var(--glass-shine), 0 8px 28px rgb(0 0 0 / 0.14);
+}
+
+.liquid-glass .app-container {
+    position: relative;
+    gap: var(--glass-gap);
+    padding: var(--glass-gap);
+    background-image:
+        radial-gradient(60% 70% at 12% 0%, var(--glow), transparent 70%),
+        radial-gradient(50% 60% at 100% 30%, var(--glow), transparent 70%),
+        radial-gradient(70% 50% at 50% 110%, var(--glow), transparent 70%);
+}
+
+.liquid-glass .main-content {
+    grid-area: 1 / 2 / -1 / -1;
+    margin: calc(-1 * var(--glass-gap));
+    margin-left: 0;
+    padding-top: calc(var(--topbar-height) + var(--space-8) + var(--glass-gap));
+    padding-bottom: calc(var(--player-height) + var(--space-12));
+    scroll-padding-block: calc(var(--topbar-height) + var(--space-4)) calc(var(--player-height) + var(--space-8));
+}
+
+.liquid-glass :is(.app-topbar, .sidebar, .now-playing-bar, .mobile-bottom-nav, .side-panel) {
+    border: 0;
+    border-radius: var(--radius-lg);
+    background-color: transparent;
+}
+
+.liquid-glass :is(.app-topbar, .now-playing-bar, .mobile-bottom-nav) {
+    position: relative;
+    z-index: var(--z-sticky);
+    isolation: isolate;
+}
+
+.liquid-glass .side-panel {
+    top: var(--glass-gap);
+    right: var(--glass-gap);
+    bottom: calc(var(--player-height) + 2 * var(--glass-gap));
+    isolation: isolate;
+    transform: translateX(calc(100% + 2 * var(--glass-gap)));
+}
+
+.liquid-glass .side-panel.active {
+    box-shadow: none;
+    transform: none;
+}
+
+.liquid-glass :is(.app-topbar, .now-playing-bar, .mobile-bottom-nav, .side-panel)::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid var(--glass-edge);
+    border-radius: inherit;
+    background-color: var(--glass-tint);
+    box-shadow: var(--glass-shadow);
+    content: '';
+    pointer-events: none;
+
+    /* Blur first: a lens over sharp text would leave the page readable through the bar */
+    backdrop-filter: var(--glass-filter) var(--glass-refraction,);
+}
+
+/* Long text sits on the panel, so it lets less of the page through */
+.liquid-glass .side-panel::before {
+    background-color: var(--glass-tint-overlay);
+}
+
+/* The sidebar scrolls, so its glass stays on the element itself */
+.liquid-glass .sidebar {
+    border: 1px solid var(--glass-edge);
+    background-color: var(--glass-tint);
+    box-shadow: var(--glass-shadow);
+}
+
+.liquid-glass
+    :is(
+        .menu,
+        .social-menu,
+        .lyrics-menu,
+        .mono-select-listbox,
+        .mono-color-popover,
+        .modal-content,
+        .command-palette,
+        .search-history,
+        .search-results-dropdown,
+        .dn-coin-list,
+        .connect-popover,
+        .selection-bar,
+        #radio-loading-indicator,
+        .download-task,
+        .support-banner,
+        .update-notification,
+        .csv-import-progress,
+        .playback-session-challenge
+    ) {
+    border-color: var(--glass-edge);
+    background-color: var(--glass-tint-overlay);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-filter);
+}
+
+/* Small controls are clear glass: a lit edge without a filter each, which would be slow in long lists */
+.liquid-glass
+    :is(.btn-secondary, .filter-chip, .tile, .panel, .notice, .row-list, .mono-select-trigger, .header-account-btn) {
+    box-shadow: var(--glass-shine);
+}
+
+.liquid-glass .btn-primary,
+.liquid-glass .play-pause-btn {
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.5),
+        0 4px 16px var(--glow);
+}
+
+/* The full screen player and its controls */
+.liquid-glass :is(.fullscreen-top-actions, .fullscreen-controls) .btn-icon:not(.active, [aria-pressed='true']) {
+    background-color: rgb(255 255 255 / 0.08);
+    box-shadow: var(--glass-shine);
+}
+
+@media (max-width: 1024px) {
+    /* The position sits inside the curve of a floating bar */
+    .liquid-glass .now-playing-bar .progress-container {
+        top: 0;
+        right: var(--space-4);
+        left: var(--space-4);
+        width: auto;
+    }
+
+    .liquid-glass .now-playing-bar .progress-bar {
+        height: 3px;
+    }
+}
+
+@media (max-width: 768px) {
+    .rounded-corners .play-pause-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .rounded-corners .track-info .cover {
+        height: 44px;
+    }
+
+    .rounded-corners .mobile-bottom-nav {
+        padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    }
+
+    .rounded-corners .mobile-nav-item {
+        border-radius: var(--radius);
+    }
+
+    .liquid-glass .main-content {
+        grid-area: 1 / 1 / -1 / -1;
+        margin-left: calc(-1 * var(--glass-gap));
+        padding-top: calc(var(--topbar-height) + env(safe-area-inset-top) + var(--space-4));
+        padding-bottom: calc(
+            var(--player-height) + var(--mobile-nav-height) + env(safe-area-inset-bottom) + var(--space-8)
+        );
+    }
+
+    .liquid-glass body:not([data-page]) .main-content,
+    .liquid-glass body:is([data-page='home'], [data-page='library'], [data-page='me']) .main-content {
+        padding-top: calc(env(safe-area-inset-top) + var(--space-6));
+    }
+
+    .liquid-glass body:not([data-page]) .app-topbar,
+    .liquid-glass body:is([data-page='home'], [data-page='library'], [data-page='me']) .app-topbar {
+        visibility: hidden;
+    }
+
+    .liquid-glass .side-panel {
+        bottom: var(--glass-gap);
+        width: calc(100% - 2 * var(--glass-gap));
+    }
+}
+
+/*
+ * Less transparency on request: the same shapes with nearly solid fills and no filter.
+ * Glass is off until someone picks it, so that choice wins over the reduced transparency setting of the system.
+ */
+:root.liquid-glass.disable-blur-effects {
+    --glass-tint: color-mix(in srgb, var(--background) 95%, var(--foreground));
+    --glass-tint-overlay: var(--glass-tint);
+    --glass-filter: none;
+    --glass-refraction: ;
+}

@@ -73,7 +73,7 @@ export async function onRequest(context) {
                     const firstCover = tracks.find((t) => t.album?.cover)?.album?.cover;
                     if (firstCover) imageUrl = getTidalCoverUrl(firstCover, '1080');
                 }
-                if (!imageUrl) imageUrl = 'https://monochrome.tf/assets/appicon.png';
+                if (!imageUrl) imageUrl = 'https://monochrome.st/assets/appicon.png';
 
                 return renderBotMetaResponse({
                     title,

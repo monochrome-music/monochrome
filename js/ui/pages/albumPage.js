@@ -1,3 +1,4 @@
+import { setPageMeta } from '../../pageMeta.js';
 import { TRACKLIST_HEADER_HTML } from '../trackRows.js';
 import { db } from '../../db.js';
 import { contentBlockingSettings, recentActivityManager } from '../../storage.js';
@@ -6,6 +7,7 @@ import {
     hasExplicitContent,
     formatCount,
     formatDuration,
+    formatTime,
     calculateTotalDuration,
     createQualityBadgeHTML,
     getTrackArtistsHTML,
@@ -44,6 +46,7 @@ export const albumPage = {
             }
             const { album, tracks } = await this.api.getAlbum(albumId, provider);
             this.currentAlbumId = albumId;
+            this.markLocalPage(titleEl, album);
 
             if (
                 contentBlockingSettings.shouldHideAlbum(album) ||
@@ -79,17 +82,23 @@ export const albumPage = {
                 return discA - discB || a.trackNumber - b.trackNumber;
             });
             tracklistContainer.innerHTML = TRACKLIST_HEADER_HTML;
-            await this.renderListWithTracks(tracklistContainer, tracks, false, true);
+            await this.renderListWithTracks(tracklistContainer, tracks, false, true, false, { artist: album.artist });
 
-            recentActivityManager.addAlbum(album);
+            if (!album.isLocal) recentActivityManager.addAlbum(album);
             await this.setHeaderLike('like-album-btn', 'album', album);
             this.setHeaderMenu('album-menu-btn', 'album', album);
-            document.title = `${album.title} - ${album.artist.name}`;
+            setPageMeta({
+                title: `${album.title} by ${album.artist.name}`,
+                description: `Listen to ${album.title} by ${album.artist.name}: ${metaEl.textContent}.`,
+                image: this.api.getCoverUrl(album.cover, '1280'),
+                type: 'music.album',
+            });
 
             const renderSection = (name, items, type, title) => {
                 if (!items?.length || this.currentAlbumId !== albumId) return;
                 if (title) document.getElementById(`album-title-${name}`).textContent = title;
-                this.renderCards(document.getElementById(`album-detail-${name}`), items, type);
+                const context = title ? { artist: album.artist } : {};
+                this.renderCards(document.getElementById(`album-detail-${name}`), items, type, '', context);
                 document.getElementById(`album-section-${name}`).style.display = '';
             };
             const otherReleases = (items) =>
@@ -116,6 +125,7 @@ export const albumPage = {
                     );
                 })
                 .catch(warn);
+            if (album.isLocal) return;
             void this.api
                 .getSimilarArtists(album.artist.id)
                 .then((similar) =>
@@ -169,7 +179,7 @@ export const albumPage = {
             document.getElementById('play-mix-btn').onclick = () => void playTracks(tracks);
             recentActivityManager.addMix(mix);
             await this.setHeaderLike('like-mix-btn', 'mix', mix);
-            document.title = `${mix.title || 'Mix'} - Monochrome`;
+            setPageMeta({ title: mix.title || 'Mix', description: mix.subTitle || undefined, index: false });
         } catch (error) {
             this.showDetailError('Mix', error, titleEl, [metaEl, descEl], tracklistContainer);
         }
@@ -231,7 +241,11 @@ export const albumPage = {
                 .filter(Boolean)
                 .join(' • ');
 
-            document.getElementById('play-track-btn').onclick = () => void playTracks([track]);
+            // Links copied with a time start playback there
+            const startTime = Math.max(0, Number(new URLSearchParams(window.location.search).get('t')) || 0);
+            const playButton = document.getElementById('play-track-btn');
+            playButton.querySelector('span').textContent = startTime ? `Play From ${formatTime(startTime)}` : 'Play';
+            playButton.onclick = () => void playTracks([track], { startTime });
             await this.setHeaderLike('like-track-btn', 'track', track);
 
             const albumRequest = track.album?.id ? this.api.getAlbum(track.album.id) : Promise.resolve({ tracks: [] });
@@ -247,7 +261,9 @@ export const albumPage = {
                 console.warn('Failed to load more tracks from album:', albumResult.reason);
             } else if (albumTracks.length > 0) {
                 albumSection.style.display = '';
-                await this.renderListWithTracks(albumTracksContainer, albumTracks, false);
+                await this.renderListWithTracks(albumTracksContainer, albumTracks, false, false, false, {
+                    artist: track.artist || track.artists?.[0],
+                });
             }
 
             if (recommendationResult.status === 'rejected') {
@@ -264,7 +280,12 @@ export const albumPage = {
                 }
             }
 
-            document.title = `${track.title} - ${getTrackArtists(track)}`;
+            setPageMeta({
+                title: `${track.title} by ${getTrackArtists(track)}`,
+                description: `Listen to ${track.title} by ${getTrackArtists(track)}${track.album?.title ? ` from ${track.album.title}` : ''}, with synced lyrics and similar songs.`,
+                image: this.api.getCoverUrl(track.image || track.cover || track.album?.cover, '1280'),
+                type: 'music.song',
+            });
         } catch (error) {
             albumSection.style.display = '';
             this.showDetailError('Song', error, titleEl, [metaEl], albumTracksContainer);

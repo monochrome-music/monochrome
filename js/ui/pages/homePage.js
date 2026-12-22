@@ -20,9 +20,11 @@ export const homePage = {
                 db.getPlaylists(true),
             ]);
             const hasActivity = history.length > 0 || favorites.length > 0 || playlists.length > 0;
-            document.getElementById('home-welcome').hidden = hasActivity;
-            document.getElementById('home-content').hidden = !hasActivity;
-            document.getElementById('home-actions').hidden = !hasActivity;
+            document.getElementById('home-intro').hidden = hasActivity;
+            document.getElementById('home-start-infinite-radio-btn').hidden = !hasActivity;
+            document.querySelectorAll('#page-home [data-personal]').forEach((section) => {
+                section.hidden = !hasActivity;
+            });
 
             const renderRecommendations = (forceRefresh) => {
                 const seeds = this.getSeeds();
@@ -32,9 +34,12 @@ export const homePage = {
                     this.renderHomeArtists(forceRefresh, seeds),
                 ]);
             };
-            document.getElementById('refresh-home-btn').onclick = () => void renderRecommendations(true);
+            document.getElementById('refresh-home-btn').onclick = () => {
+                void this.renderHomeNewMusic(true);
+                if (hasActivity) void renderRecommendations(true);
+            };
 
-            const sections = [this.renderHomeEditorsPicks()];
+            const sections = [this.renderHomeNewMusic(), this.renderHomeEditorsPicks()];
             if (hasActivity) {
                 this.renderHomeRecent();
                 sections.push(renderRecommendations(false));
@@ -46,6 +51,14 @@ export const homePage = {
         } finally {
             if (!unlockLater && this.renderLock === lock) this.renderLock = 0;
         }
+    },
+
+    async renderHomeNewMusic(forceRefresh = false) {
+        const isVisible = homePageSettings.shouldShowNewMusic();
+        document.getElementById('home-new-music').hidden = !isVisible;
+        const list = document.getElementById('home-new-releases');
+        const isLoaded = list.childElementCount > 0 && !list.querySelector('.skeleton, .placeholder-text');
+        if (isVisible && (forceRefresh || !isLoaded)) await this.renderNewMusic('home');
     },
 
     async getSeeds() {

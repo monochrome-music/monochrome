@@ -1,5 +1,5 @@
 // functions/album/[id].js
-import { isBotRequest, renderBotMetaResponse, serveSpaFallback } from '../_shared/botMeta.js';
+import { escapeHtml, isBotRequest, renderBotMetaResponse, serveSpaFallback } from '../_shared/botMeta.js';
 import { fetchWithTidalFallback, isBlockedCopyright } from '../_shared/tidalMetaApi.js';
 
 export async function onRequest(context) {
@@ -37,11 +37,29 @@ export async function onRequest(context) {
                     : 'https://monochrome.st/assets/appicon.png';
 
                 return renderBotMetaResponse({
-                    title,
+                    title: `${title} by ${artist}`,
+                    ogTitle: title,
                     description,
                     imageUrl,
                     ogType: 'music.album',
-                    pageUrl: new URL(request.url).href,
+                    pageUrl: request.url,
+                    schema: {
+                        '@context': 'https://schema.org',
+                        '@type': 'MusicAlbum',
+                        name: title,
+                        image: imageUrl,
+                        numTracks: trackCount,
+                        datePublished: album.releaseDate || undefined,
+                        byArtist: { '@type': 'MusicGroup', name: artist },
+                        track: tracks.map((entry) => ({
+                            '@type': 'MusicRecording',
+                            name: (entry.item || entry).title,
+                        })),
+                    },
+                    bodyHtml: `<h1>${escapeHtml(title)}</h1>
+    <p>${escapeHtml(summary)}</p>
+    <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(`${title} Cover`)}">
+    <ol>${tracks.map((entry) => `<li>${escapeHtml((entry.item || entry).title)}</li>`).join('')}</ol>`,
                     extraMetaTags: [
                         { property: 'music:musician', content: artist },
                         { property: 'music:release_date', content: album.releaseDate || '' },

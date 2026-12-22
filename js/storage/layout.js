@@ -37,6 +37,15 @@ export const homePageSettings = {
     SHOW_RECOMMENDED_ALBUMS_KEY: 'home-show-recommended-albums',
     SHOW_RECOMMENDED_ARTISTS_KEY: 'home-show-recommended-artists',
     SHOW_JUMP_BACK_IN_KEY: 'home-show-jump-back-in',
+    SHOW_NEW_MUSIC_KEY: 'home-show-new-music',
+
+    shouldShowNewMusic() {
+        return readBoolStorage(this.SHOW_NEW_MUSIC_KEY, true);
+    },
+
+    setShowNewMusic(enabled) {
+        writeBoolStorage(this.SHOW_NEW_MUSIC_KEY, enabled);
+    },
 
     shouldShowRecommendedSongs() {
         try {
@@ -140,7 +149,6 @@ export const sidebarSectionSettings = {
     ORDER_KEY: 'sidebar-menu-order',
     SECTIONS: [
         { id: 'sidebar-nav-home', group: 'browse', label: 'Home', key: 'sidebar-show-home' },
-        { id: 'sidebar-nav-discover', group: 'browse', label: 'Discover', key: 'sidebar-show-discover' },
         { id: 'sidebar-nav-podcasts', group: 'browse', label: 'Podcasts', key: 'sidebar-show-podcasts' },
         { id: 'sidebar-nav-unreleased', group: 'browse', label: 'Unreleased', key: 'sidebar-show-unreleased' },
         { id: 'sidebar-nav-party', group: 'browse', label: 'Parties', key: 'sidebar-show-party' },
@@ -240,8 +248,8 @@ export const keyboardShortcuts = {
 
     DEFAULT_SHORTCUTS: {
         playPause: { key: ' ', shift: false, ctrl: false, alt: false, description: 'Play / Pause' },
-        seekForward: { key: 'arrowright', shift: false, ctrl: false, alt: false, description: 'Seek Forward 10s' },
-        seekBackward: { key: 'arrowleft', shift: false, ctrl: false, alt: false, description: 'Seek Backward 10s' },
+        seekForward: { key: 'arrowright', shift: false, ctrl: false, alt: false, description: 'Skip Forward' },
+        seekBackward: { key: 'arrowleft', shift: false, ctrl: false, alt: false, description: 'Skip Back' },
         nextTrack: { key: 'arrowright', shift: true, ctrl: false, alt: false, description: 'Next Track' },
         previousTrack: { key: 'arrowleft', shift: true, ctrl: false, alt: false, description: 'Previous Track' },
         volumeUp: { key: 'arrowup', shift: false, ctrl: false, alt: false, description: 'Volume Up' },
@@ -251,6 +259,12 @@ export const keyboardShortcuts = {
         repeat: { key: 'r', shift: false, ctrl: false, alt: false, description: 'Toggle Repeat' },
         queue: { key: 'q', shift: false, ctrl: false, alt: false, description: 'Open Queue' },
         lyrics: { key: 'l', shift: false, ctrl: false, alt: false, description: 'Toggle Lyrics' },
+        studio: { key: 'e', shift: false, ctrl: false, alt: false, description: 'Open Studio' },
+        pitchDown: { key: ',', shift: false, ctrl: false, alt: false, description: 'Lower Pitch' },
+        pitchUp: { key: '.', shift: false, ctrl: false, alt: false, description: 'Raise Pitch' },
+        speedDown: { key: '-', shift: false, ctrl: false, alt: false, description: 'Slow Down' },
+        speedUp: { key: '=', shift: false, ctrl: false, alt: false, description: 'Speed Up' },
+        loopSection: { key: 'b', shift: false, ctrl: false, alt: false, description: 'Mark or Clear a Loop' },
         search: { key: '/', shift: false, ctrl: false, alt: false, description: 'Focus Search' },
         escape: {
             key: 'escape',
@@ -284,7 +298,8 @@ export const keyboardShortcuts = {
             if (saved) {
                 const parsed = JSON.parse(saved);
                 if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
-                    return parsed;
+                    // Saved sets made before a shortcut existed still get its default
+                    return { ...this.getDefaultShortcuts(), ...parsed };
                 }
             }
         } catch (e) {

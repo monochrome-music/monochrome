@@ -1,5 +1,6 @@
 // js/music-api.js
 
+import { isLocalId, localLibrary } from './localLibrary.js';
 import { LosslessAPI } from './api.js';
 import { PodcastsAPI } from './podcasts-api.js';
 import { musicProviderSettings, contentBlockingSettings } from './storage.js';
@@ -275,6 +276,10 @@ export class MusicAPI {
     }
 
     async getAlbum(id, provider = null) {
+        if (isLocalId(id)) {
+            await localLibrary.whenReady();
+            return localLibrary.getAlbum(id);
+        }
         if (this.isTracksId(id, 'album', provider) || this.tracksAlbumIds.has(String(id))) {
             const tracksId = this.getTracksId(id, 'album');
             if (this.tracksAlbumCache.has(String(tracksId))) return this.tracksAlbumCache.get(String(tracksId));
@@ -298,6 +303,10 @@ export class MusicAPI {
     }
 
     async getArtist(id, provider = null) {
+        if (isLocalId(id)) {
+            await localLibrary.whenReady();
+            return localLibrary.getArtist(id);
+        }
         if (this.isTracksId(id, 'artist', provider) || this.tracksArtistIds.has(String(id))) {
             const tracksId = this.getTracksId(id, 'artist');
             const cached = this.tracksArtistCache.get(String(tracksId));
@@ -448,7 +457,7 @@ export class MusicAPI {
 
     async catalogEntityId(track, kind, id) {
         if (id == null || !/^\d{1,12}$/.test(String(id)) || !track?.title) return id;
-        const match = await this.tracksStreamerAPI.findTrackMatch(track).catch(() => null);
+        const match = await this.deezerRecs.searchMatchTrack(track).catch(() => null);
         if (!match) return kind === 'album' ? ((await this.findAlbumByTitle(track)) ?? id) : id;
         if (kind === 'album') return match.album?.id || id;
         const artists = [match.artist, ...(match.artists || [])].filter((a) => a?.id);

@@ -179,7 +179,8 @@ class ListeningTracker {
                   ? 0.2
                   : -0.2;
 
-        for (const artistId of artistIds) {
+        // The main artist is usually listed among the artists too and must count once
+        for (const artistId of new Set(artistIds)) {
             const name = track.artists?.find((a) => a.id === artistId)?.name || track.artist?.name || '';
             if (!d.artists[artistId]) {
                 d.artists[artistId] = { name, affinity: 0, playCount: 0, skipCount: 0, totalPlayTime: 0 };
@@ -260,6 +261,32 @@ class ListeningTracker {
 
     getDislikedArtistIds() {
         return this.getDislikedArtists(30).map((a) => a.id);
+    }
+
+    /** Totals and rankings for the stats page. More tracks than asked for are returned, as some may lack details. */
+    getSummary(limit = 10) {
+        const { tracks, artists } = this._load();
+        const byPlays = (entries) =>
+            Object.entries(entries)
+                .map(([id, entry]) => ({ id, ...entry }))
+                .sort((a, b) => b.playCount - a.playCount || b.totalPlayTime - a.totalPlayTime);
+        const rankedTracks = byPlays(tracks);
+        const sum = (key) => rankedTracks.reduce((total, entry) => total + (entry[key] || 0), 0);
+        return {
+            trackCount: rankedTracks.length,
+            artistCount: Object.keys(artists).length,
+            playCount: sum('playCount'),
+            totalPlayTime: sum('totalPlayTime'),
+            topTracks: rankedTracks.slice(0, limit * 5),
+            topArtists: byPlays(artists)
+                .filter(({ name }) => name)
+                .slice(0, limit),
+        };
+    }
+
+    clear() {
+        this._data = this._empty();
+        this.forceFlush();
     }
 
     getSessionSignals() {

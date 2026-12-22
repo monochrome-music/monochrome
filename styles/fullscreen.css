@@ -1,19 +1,26 @@
 /* Full screen player. One solid dark surface in every theme, so it scopes its own neutral tokens. */
 
 #fullscreen-cover-overlay {
-    --background: #121212;
-    --card: #1f1f1f;
-    --popover: #1f1f1f;
+    --background: #000;
+    --card: #141414;
+    --popover: #141414;
     --popover-foreground: #f5f5f5;
     --foreground: #f5f5f5;
-    --secondary: #262626;
+    --secondary: #1f1f1f;
     --secondary-foreground: #f5f5f5;
-    --muted: #262626;
+    --muted: #1f1f1f;
     --muted-foreground: #a3a3a3;
     --border: #333;
     --surface-hover: rgb(255 255 255 / 0.1);
     --surface-active: rgb(255 255 255 / 0.16);
-    --accent-text: var(--fs-accent, var(--highlight));
+    --accent-text: var(--fs-accent, #fff);
+    --primary: #fff;
+    --primary-foreground: #000;
+    --ring: #fff;
+    --inverse-surface: #fff;
+    --inverse-text: #000;
+    --inverse-row-surface: #fff;
+    --inverse-row-text: #000;
     --fs-column: 420px;
 
     position: fixed;
@@ -95,7 +102,7 @@
     justify-content: center;
     width: var(--control-height);
     height: var(--control-height);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     color: var(--muted-foreground);
 }
 
@@ -127,7 +134,7 @@
     left: 50%;
     width: 40px;
     height: 4px;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--muted-foreground);
     content: '';
     transform: translateX(-50%);
@@ -179,7 +186,7 @@
 }
 
 #fullscreen-cover-overlay #fullscreen-cover-image.cd {
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-round);
 }
 
 .fullscreen-paused .fullscreen-artwork-card.cd {
@@ -195,7 +202,7 @@
     inset: 38%;
     display: block;
     border: 2px solid var(--foreground);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-round);
     background-color: var(--background);
 }
 
@@ -213,9 +220,12 @@
 #fullscreen-track-title {
     display: -webkit-box;
     overflow: hidden;
+    font-family: var(--font-display);
     font-size: var(--text-xl);
-    font-weight: 700;
-    line-height: 1.2;
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -313,7 +323,7 @@
     flex-shrink: 0;
     width: 64px;
     height: 64px;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     background-color: var(--foreground);
     color: var(--background);
 }
@@ -340,7 +350,7 @@
     gap: var(--space-1);
     min-height: var(--control-height);
     padding-inline: var(--space-2);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-control);
     color: var(--muted-foreground);
     font-size: var(--text-xs);
 }

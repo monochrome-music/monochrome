@@ -17,37 +17,9 @@ import { db } from './db.js';
 import { syncManager } from './accounts/pocketbase.js';
 import { showNotification } from './notifications.js';
 import { downloadTracks } from './downloads.js';
-import {
-    SVG_CLOSE,
-    SVG_DOWNLOAD,
-    SVG_GRIP,
-    SVG_HEART,
-    SVG_HEART_FILLED,
-    SVG_LIST_PLUS,
-    SVG_PLAY,
-    SVG_TRASH,
-} from './icons.js';
+import { SVG_CLOSE, SVG_DOWNLOAD, SVG_GRIP, SVG_HEART, SVG_HEART_FILLED, SVG_LIST_PLUS, SVG_TRASH } from './icons.js';
 import { hapticSuccess } from './haptics.js';
 import { coverQueryAttr } from './covers.js';
-import { getLocalFilesSupportInfo } from './platform-detection.js';
-
-export function updateLocalFilesSupportUI() {
-    const selectBtn = document.getElementById('select-local-folder-btn');
-    const warning = document.getElementById('local-browser-warning');
-    if (!selectBtn || !warning) return;
-
-    const { supported, message } = getLocalFilesSupportInfo();
-
-    if (supported) {
-        selectBtn.style.display = '';
-        warning.style.display = 'none';
-        return;
-    }
-
-    selectBtn.style.display = 'none';
-    if (message) warning.innerHTML = message;
-    warning.style.display = 'block';
-}
 
 export function initializeUIInteractions(player, api, ui) {
     const queueBtn = document.getElementById('queue-btn');
@@ -176,7 +148,7 @@ export function initializeUIInteractions(player, api, ui) {
         const title = escapeHtml(trackTitle);
         const playButton = isBlocked
             ? `<span class="track-title">${title}</span>`
-            : `<button type="button" class="track-title track-play-btn" aria-label="Play ${title}" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${SVG_PLAY(14)}<span>${title}</span></button>`;
+            : `<button type="button" class="track-title track-play-btn" aria-label="Play ${title}" aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown">${title}</button>`;
         const trackArtists = getTrackArtists(track, { fallback: 'Unknown' });
         let qualityBadge = '';
         if (isPlaying && player.currentStreamInfo) {
@@ -185,7 +157,7 @@ export function initializeUIInteractions(player, api, ui) {
                 qualityBadge = `<span class="quality-badge quality-hires" data-tooltip="${escapeHtml(badgeText)}">${escapeHtml(badgeText)}</span>`;
             }
         } else {
-            qualityBadge = createQualityBadgeHTML(track);
+            qualityBadge = createQualityBadgeHTML(track, { hasPlainLossless: false });
         }
         const blockedTitle = isBlocked
             ? `data-tooltip="${contentBlockingSettings.isTrackBlocked(track.id) ? 'You Blocked This Track' : contentBlockingSettings.isArtistBlocked(track.artist?.id) ? 'You Blocked This Artist' : 'You Blocked This Album'}"`
@@ -432,7 +404,7 @@ export function initializeUIInteractions(player, api, ui) {
             e.preventDefault();
             const index = parseInt(item.dataset.queueIndex);
             const track = player.getCurrentQueue()[index];
-            if (track && !track.isLocal) {
+            if (track) {
                 await openContextMenu(document.getElementById('context-menu'), track, track.type || 'track', {
                     x: e.clientX,
                     y: e.clientY,
@@ -611,7 +583,6 @@ export function initializeUIInteractions(player, api, ui) {
                 panel.classList.toggle('active', panel.id === `${prefix}${tab.dataset.tab}`);
             });
 
-            if (tab.dataset.tab === 'local') updateLocalFilesSupportUI();
             if (page.id === 'page-settings') settingsUiState.setActiveTab(tab.dataset.tab);
             if (page.id === 'page-library') {
                 document.getElementById('library-toolbar').hidden = ['tracks', 'local'].includes(tab.dataset.tab);

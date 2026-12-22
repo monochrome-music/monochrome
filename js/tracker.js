@@ -1,4 +1,5 @@
 //js/tracker.js
+import { setPageMeta } from './pageMeta.js';
 import {
     ARTISTS_CSV_URL,
     ASSETS_BASE_URL,
@@ -257,7 +258,10 @@ export async function renderTrackerArtistPage(sheetId, container, ui) {
     setArtistHeaderImage(document.getElementById('tracker-artist-detail-image'), artist.name);
     nameEl.textContent = artist.name;
     metaEl.textContent = formatCount(eras.length, 'Unreleased Project');
-    document.title = `${artist.name} - Unreleased`;
+    setPageMeta({
+        title: `${artist.name} Unreleased Songs`,
+        description: `Unreleased songs, demos, and eras by ${artist.name}.`,
+    });
 
     const allTracks = eras.flatMap((era) => getEraTracks(era, artist.name, sheetId));
     playBtn.disabled = false;
@@ -304,7 +308,10 @@ async function renderTrackerDetail({ tracker, era, type, title, meta, queue, row
     byId('tracker-project-more-title').textContent = `More From ${artist.name}`;
     renderProjectCards(byId('tracker-project-more'), { artist, sheetId, eras: otherEras }, ui);
 
-    document.title = `${title} - ${artist.name}`;
+    setPageMeta({
+        title: `${title} by ${artist.name}`,
+        description: `Unreleased songs by ${artist.name} from ${title}.`,
+    });
 }
 
 function showTrackerDetailError(title) {

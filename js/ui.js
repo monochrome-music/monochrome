@@ -1,4 +1,10 @@
-import { fontSettings, fullscreenCoverNoRoundSettings, dynamicColorSettings, settingsUiState } from './storage.js';
+import {
+    fontSettings,
+    monoArtworkSettings,
+    fullscreenCoverNoRoundSettings,
+    dynamicColorSettings,
+    settingsUiState,
+} from './storage.js';
 import { registerPlayerPresenter } from './playerPresenter.js';
 import { SVG_HEART_FILLED, SVG_HEART } from './icons.js';
 import { getVibrantColorFromImage } from './vibrant-color.js';
@@ -11,22 +17,26 @@ import { mediaCards } from './ui/mediaCards.js';
 import { fullscreenPlayer } from './ui/fullscreenPlayer.js';
 import { fullscreenControls } from './ui/fullscreenControls.js';
 import { libraryPage } from './ui/pages/libraryPage.js';
+import { localFilesPage } from './ui/pages/localFilesPage.js';
 import { homePage } from './ui/pages/homePage.js';
-import { discoverPage } from './ui/pages/discoverPage.js';
+import { genrePage } from './ui/pages/genrePage.js';
 import { searchPage } from './ui/pages/searchPage.js';
 import { detailHeader } from './ui/pages/detailHeader.js';
 import { albumPage } from './ui/pages/albumPage.js';
 import { playlistPage } from './ui/pages/playlistPage.js';
 import { artistPage } from './ui/pages/artistPage.js';
 import { podcastPages } from './ui/pages/podcastPages.js';
+import { statsPage } from './ui/pages/statsPage.js';
 import { systemPages } from './ui/pages/systemPages.js';
 
 fontSettings.applyFont().catch(console.error);
 fontSettings.applyFontSize();
+monoArtworkSettings.apply();
 
 // Navigation entry to highlight for pages that are not themselves in the navigation
 const NAV_PATH_BY_PAGE = {
     home: '/',
+    genre: '/search',
     folder: '/library',
     'party-detail': '/parties',
     'podcasts-browse': '/podcasts',
@@ -34,6 +44,7 @@ const NAV_PATH_BY_PAGE = {
     'tracker-project': '/unreleased',
     'tracker-track': '/unreleased',
     donate: '/about',
+    stats: '/recent',
     download: '/about',
 };
 // On mobile these live behind the More tab
@@ -261,9 +272,9 @@ export class UIRenderer {
             }
 
             if (addPlaylistBtn) addPlaylistBtn.style.display = isLocal ? 'none' : 'flex';
+            document.getElementById('download-current-btn').style.display = isLocal ? 'none' : '';
             if (lyricsBtn) {
-                if (isLocal) lyricsBtn.style.display = 'none';
-                else lyricsBtn.style.removeProperty('display');
+                lyricsBtn.style.removeProperty('display');
             }
 
             if (fsLikeBtn) {
@@ -322,8 +333,7 @@ export class UIRenderer {
         if (!color) return;
 
         const root = document.documentElement;
-        const theme = root.getAttribute('data-theme');
-        const isLightMode = theme === 'white';
+        const isLightMode = root.getAttribute('data-mode') === 'light';
 
         let hex = color.replace('#', '');
         // Handle shorthand hex
@@ -470,8 +480,10 @@ Object.assign(
     fullscreenPlayer,
     fullscreenControls,
     libraryPage,
+    localFilesPage,
+    statsPage,
     homePage,
-    discoverPage,
+    genrePage,
     searchPage,
     detailHeader,
     albumPage,

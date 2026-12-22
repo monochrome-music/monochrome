@@ -1,3 +1,4 @@
+import { setPageMeta } from '../../pageMeta.js';
 import { TRACKLIST_HEADER_HTML } from '../trackRows.js';
 import { db } from '../../db.js';
 import { syncManager } from '../../accounts/pocketbase.js';
@@ -178,7 +179,11 @@ export const playlistPage = {
                       }
                     : playlist
             );
-            document.title = `${name} - Monochrome`;
+            setPageMeta({
+                title: name,
+                description: `Listen to the playlist ${name} on Monochrome.`,
+                type: 'music.playlist',
+            });
         } catch (error) {
             this.showDetailError('Playlist', error, titleEl, [metaEl, descEl], byId('playlist-detail-tracklist'));
         }

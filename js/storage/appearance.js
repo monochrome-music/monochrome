@@ -1,25 +1,38 @@
 import { readBoolStorage, writeBoolStorage, createToggleSetting } from './storageAccess.js';
+import { buildCustomThemeCss, getLuminance, normalizeCustomTheme } from './themeColors.js';
 
+const CUSTOM_STYLE_ID = 'custom-theme-style';
+
+/** Writes the CSS of a custom or community theme, or removes it. */
+export function setThemeStyle(css) {
+    let style = document.getElementById(CUSTOM_STYLE_ID);
+    if (!css) {
+        style?.remove();
+        return;
+    }
+    if (!style) {
+        style = document.createElement('style');
+        style.id = CUSTOM_STYLE_ID;
+        document.head.appendChild(style);
+    }
+    style.textContent = css;
+}
+
+/**
+ * The colour theme: a block of styles/themes.css, `system`, `custom` (two colours), or `community` (CSS from the
+ * theme store). The boot script in index.html applies the same choice before the first paint.
+ */
 export const themeManager = {
     STORAGE_KEY: 'monochrome-theme',
     CUSTOM_THEME_KEY: 'monochrome-custom-theme',
-
-    defaultThemes: {
-        light: {},
-        dark: {},
-        monochrome: {},
-        ocean: {},
-        purple: {},
-        forest: {},
-        mocha: {},
-        macchiato: {},
-        frappe: {},
-        latte: {},
-    },
+    CUSTOM_CSS_KEY: 'monochrome-custom-theme-css',
+    COMMUNITY_CSS_KEY: 'custom_theme_css',
 
     getTheme() {
         try {
-            return localStorage.getItem(this.STORAGE_KEY) || 'system';
+            const theme = localStorage.getItem(this.STORAGE_KEY) || 'system';
+            // Older versions stored community themes as custom themes
+            return theme === 'custom' && localStorage.getItem(this.COMMUNITY_CSS_KEY) ? 'community' : theme;
         } catch {
             return 'system';
         }
@@ -27,49 +40,53 @@ export const themeManager = {
 
     setTheme(theme) {
         localStorage.setItem(this.STORAGE_KEY, theme);
-
-        if (theme === 'system') {
-            const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.setAttribute('data-theme', isDark ? 'monochrome' : 'white');
-        } else {
-            document.documentElement.setAttribute('data-theme', theme);
+        if (theme !== 'community') {
+            localStorage.removeItem(this.COMMUNITY_CSS_KEY);
+            localStorage.removeItem('community-theme');
         }
+        this.applyTheme();
+    },
 
-        if (theme !== 'custom') {
-            const root = document.documentElement;
-            ['background', 'foreground', 'primary', 'secondary', 'muted', 'border', 'highlight'].forEach((key) => {
-                root.style.removeProperty(`--${key}`);
-            });
-        } else {
-            const customTheme = this.getCustomTheme();
-            if (customTheme) {
-                this.applyCustomTheme(customTheme);
-            }
+    applyTheme() {
+        const theme = this.getTheme();
+        const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const resolved = theme === 'system' ? (isSystemDark ? 'monochrome' : 'white') : theme;
+        document.documentElement.setAttribute('data-theme', resolved);
+
+        if (theme === 'custom') {
+            const css = buildCustomThemeCss(this.getCustomTheme());
+            localStorage.setItem(this.CUSTOM_CSS_KEY, css);
+            setThemeStyle(css);
+        } else if (theme !== 'community') {
+            setThemeStyle('');
         }
+        this.announceTheme();
+    },
 
-        window.dispatchEvent(new CustomEvent('theme-changed', { detail: { theme } }));
+    /** Marks the theme as light or dark by its real page colour, which also covers community themes. */
+    announceTheme() {
+        const color = getComputedStyle(document.body).backgroundColor;
+        const channels = color
+            .match(/^rgb\((\d+), (\d+), (\d+)\)$/)
+            ?.slice(1)
+            .map(Number);
+        const isLight = Boolean(channels) && getLuminance(channels) > 0.4;
+        document.documentElement.setAttribute('data-mode', isLight ? 'light' : 'dark');
+        if (channels) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
+        window.dispatchEvent(new CustomEvent('theme-changed', { detail: { theme: this.getTheme() } }));
     },
 
     getCustomTheme() {
         try {
-            const stored = localStorage.getItem(this.CUSTOM_THEME_KEY);
-            return stored ? JSON.parse(stored) : null;
+            return normalizeCustomTheme(JSON.parse(localStorage.getItem(this.CUSTOM_THEME_KEY)));
         } catch {
-            return null;
+            return normalizeCustomTheme(null);
         }
     },
 
     setCustomTheme(colors) {
-        localStorage.setItem(this.CUSTOM_THEME_KEY, JSON.stringify(colors));
-        this.applyCustomTheme(colors);
+        localStorage.setItem(this.CUSTOM_THEME_KEY, JSON.stringify(normalizeCustomTheme(colors)));
         this.setTheme('custom');
-    },
-
-    applyCustomTheme(colors) {
-        const root = document.documentElement;
-        for (const [key, value] of Object.entries(colors)) {
-            root.style.setProperty(`--${key}`, value);
-        }
     },
 };
 
@@ -99,16 +116,51 @@ export const disableBlurEffectsSettings = {
 
 export const dynamicColorSettings = createToggleSetting('dynamic-color-enabled', false);
 
+/** A switch that is a class on the root element, so styles can follow it. */
+const createLookSetting = (storageKey, className, defaultValue) => ({
+    ...createToggleSetting(storageKey, defaultValue),
+
+    apply() {
+        document.documentElement.classList.toggle(className, this.isEnabled());
+        window.dispatchEvent(new CustomEvent('look-changed'));
+    },
+});
+
+/** Prints artwork in black and white until it is hovered, focused, or playing. */
+export const monoArtworkSettings = createLookSetting('monochrome-artwork-enabled', 'mono-artwork', true);
+export const roundedCornersSettings = createLookSetting('rounded-corners-enabled', 'rounded-corners', false);
+export const liquidGlassSettings = createLookSetting('liquid-glass-enabled', 'liquid-glass', false);
+
+/** Complete looks: one choice sets the colours, the corners, the artwork, and the glass. */
+export const LOOKS = {
+    system: { hasMonoArtwork: true, isRounded: false, isGlass: false },
+    spotify: { hasMonoArtwork: false, isRounded: true, isGlass: false },
+    'apple-music': { hasMonoArtwork: false, isRounded: true, isGlass: true },
+    'youtube-music': { hasMonoArtwork: false, isRounded: true, isGlass: false },
+    tidal: { hasMonoArtwork: false, isRounded: false, isGlass: false },
+    'amazon-music': { hasMonoArtwork: false, isRounded: true, isGlass: false },
+    deezer: { hasMonoArtwork: false, isRounded: true, isGlass: false },
+    soundcloud: { hasMonoArtwork: false, isRounded: true, isGlass: false },
+};
+
+export function applyLook(theme) {
+    const { hasMonoArtwork, isRounded, isGlass } = LOOKS[theme];
+    monoArtworkSettings.setEnabled(hasMonoArtwork);
+    roundedCornersSettings.setEnabled(isRounded);
+    liquidGlassSettings.setEnabled(isGlass);
+    [monoArtworkSettings, roundedCornersSettings, liquidGlassSettings].forEach((setting) => setting.apply());
+    themeManager.setTheme(theme);
+}
+
 export const cardSettings = {
     COMPACT_ARTIST_KEY: 'card-compact-artist',
     COMPACT_ALBUM_KEY: 'card-compact-album',
 
     isCompactArtist() {
         try {
-            const val = localStorage.getItem(this.COMPACT_ARTIST_KEY);
-            return val === null ? true : val === 'true';
+            return localStorage.getItem(this.COMPACT_ARTIST_KEY) === 'true';
         } catch {
-            return true;
+            return false;
         }
     },
 
@@ -133,10 +185,8 @@ export const qualityBadgeSettings = createToggleSetting('show-quality-badges', t
 
 // System theme listener
 if (typeof window !== 'undefined' && window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        if (themeManager.getTheme() === 'system') {
-            document.documentElement.setAttribute('data-theme', e.matches ? 'monochrome' : 'white');
-        }
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (themeManager.getTheme() === 'system') themeManager.applyTheme();
     });
 }
 
@@ -156,6 +206,14 @@ export const fontSettings = {
             fallback: 'sans-serif',
             weights: [400, 500, 600, 700, 800],
         };
+    },
+
+    /** Uses one family for all text. The default keeps its own display face for headings. */
+    setFamily(value) {
+        const { style } = document.documentElement;
+        style.setProperty('--font-family', value);
+        if (value.startsWith("'Inter'")) style.removeProperty('--font-display');
+        else style.setProperty('--font-display', value);
     },
 
     getDefaultFontSize() {
@@ -263,7 +321,7 @@ export const fontSettings = {
             weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
         });
 
-        document.documentElement.style.setProperty('--font-family', `'${familyName}', ${this.NOTO_FALLBACK}`);
+        this.setFamily(`'${familyName}', ${this.NOTO_FALLBACK}`);
     },
 
     async loadFontFromUrl(url, familyName) {
@@ -298,7 +356,7 @@ export const fontSettings = {
             weights: weights,
         });
 
-        document.documentElement.style.setProperty('--font-family', `'${fontFamily}', ${this.NOTO_FALLBACK}`);
+        this.setFamily(`'${fontFamily}', ${this.NOTO_FALLBACK}`);
     },
 
     getFontFormat(url) {
@@ -381,7 +439,7 @@ export const fontSettings = {
             weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
         });
 
-        document.documentElement.style.setProperty('--font-family', `'${fontFamily}', ${this.NOTO_FALLBACK}`);
+        this.setFamily(`'${fontFamily}', ${this.NOTO_FALLBACK}`);
     },
 
     deleteUploadedFont(fontId) {
@@ -409,7 +467,7 @@ export const fontSettings = {
         });
 
         const fontValue = family === 'monospace' ? 'monospace' : `'${family}', ${this.NOTO_FALLBACK}`;
-        document.documentElement.style.setProperty('--font-family', fontValue);
+        this.setFamily(fontValue);
     },
 
     loadAppleMusicFont() {
@@ -444,7 +502,7 @@ export const fontSettings = {
             weights: [400, 500, 600, 700],
         });
 
-        document.documentElement.style.setProperty('--font-family', `'SF Pro Display', ${this.NOTO_FALLBACK}`);
+        this.setFamily(`'SF Pro Display', ${this.NOTO_FALLBACK}`);
     },
 
     async applyFont() {

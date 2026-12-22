@@ -79,7 +79,7 @@ async function convertInputToTaglib<R = TagLibReadTypes>(
     return audioData as R;
 }
 
-const workerModule = import('./taglib.worker.js');
+const workerModule = import('./taglib.worker.ts');
 
 /** Sends one message to a new TagLib worker and resolves with its answer. Array buffers are transferred, not copied. */
 async function askTagLibWorker<T extends Uint8Array | TagLibReadMetadata>(

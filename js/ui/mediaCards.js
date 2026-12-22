@@ -9,6 +9,8 @@ import {
     formatTime,
     getTrackYearDisplay,
     getTrackTitle,
+    getOtherArtists,
+    isSameArtist,
     createPlaceholder,
     trackDataStore,
 } from '../utils.js';
@@ -30,7 +32,7 @@ export const mediaCards = {
         if (className === 'track-item-cover') {
             size = '80';
         } else if (type === 'artist') {
-            size = '160';
+            size = '320';
         }
 
         const imageUrl =
@@ -200,7 +202,7 @@ export const mediaCards = {
         });
     },
 
-    createAlbumCardHTML(album) {
+    createAlbumCardHTML(album, { artist: pageArtist = null } = {}) {
         if (contentBlockingSettings?.isHardcodedBlockedAlbum(album)) return '';
         const isBlocked = contentBlockingSettings?.shouldHideAlbum(album);
         let yearDisplay = '';
@@ -213,7 +215,12 @@ export const mediaCards = {
 
         const isCompact = cardSettings.isCompactAlbum();
         let artistName = '';
-        if (album.artist) {
+        if (pageArtist) {
+            // The page heading already names this artist, so only other artists are worth a mention
+            const { others, isCredited } = getOtherArtists(album, pageArtist);
+            const names = others.map((other) => (typeof other === 'string' ? other : other.name)).join(', ');
+            artistName = names && isCredited ? `With ${names}` : names;
+        } else if (album.artist) {
             artistName = typeof album.artist === 'string' ? album.artist : album.artist.name;
         } else if (album.artists?.length) {
             artistName = album.artists.map((a) => a.name).join(', ');
@@ -244,7 +251,7 @@ export const mediaCards = {
         });
     },
 
-    createVideoCardHTML(video) {
+    createVideoCardHTML(video, { artist: pageArtist = null } = {}) {
         const cover = [video.imageId, video.image, video.cover].find(
             (candidate) => typeof candidate === 'string' || typeof candidate === 'number'
         );
@@ -254,7 +261,14 @@ export const mediaCards = {
             id: video.id,
             href: `/video/${video.id}`,
             title: escapeHtml(video.title),
-            subtitle: [escapeHtml(getTrackArtists(video)), formatTime(video.duration)].filter(Boolean).join(' • '),
+            subtitle: [
+                pageArtist && isSameArtist(video.artist || video.artists?.[0], pageArtist)
+                    ? ''
+                    : escapeHtml(getTrackArtists(video)),
+                formatTime(video.duration),
+            ]
+                .filter(Boolean)
+                .join(' • '),
             imageHTML: this.getCoverHTML(
                 null,
                 '',
@@ -337,9 +351,10 @@ export const mediaCards = {
     },
 
     // Fills a grid or shelf with cards and links each card to its item. `type` is a card type or a function of the item.
-    renderCards(container, items, type, emptyText = '') {
+    // `context.artist` is the artist whose page the cards are on.
+    renderCards(container, items, type, emptyText = '', context = {}) {
         const creators = {
-            album: (item) => this.createAlbumCardHTML(item),
+            album: (item) => this.createAlbumCardHTML(item, context),
             artist: (item) => this.createArtistCardHTML(item),
             folder: (item) => this.createFolderCardHTML(item),
             mix: (item) => this.createMixCardHTML(item),
@@ -347,7 +362,7 @@ export const mediaCards = {
             podcast: (item) => this.createPodcastCardHTML(item),
             track: (item) => this.createTrackCardHTML(item),
             'user-playlist': (item) => this.createUserPlaylistCardHTML(item, item._subtitle),
-            video: (item) => this.createVideoCardHTML(item),
+            video: (item) => this.createVideoCardHTML(item, context),
         };
         // Blocked items render as an empty string, so keep only the ones with markup
         const cards = items

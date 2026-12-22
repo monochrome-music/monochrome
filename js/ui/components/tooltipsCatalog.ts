@@ -92,6 +92,12 @@ const STATIC_BY_ID: Record<string, CatalogEntry> = {
     'sleep-timer-btn': {
         title: 'Sleep Timer',
     },
+    'studio-btn': {
+        shortcutAction: 'studio',
+        stateResolver: (el) => ({
+            title: normalize(el.getAttribute('aria-label')) || 'Studio',
+        }),
+    },
     'queue-btn': {
         title: 'Queue',
         shortcutAction: 'queue',
@@ -112,6 +118,12 @@ const STATIC_BY_ID: Record<string, CatalogEntry> = {
     'toggle-ui-btn': {
         stateResolver: (el) => ({
             title: normalize(el.getAttribute('aria-label')) || 'Hide Controls',
+        }),
+    },
+    'fs-studio-btn': {
+        shortcutAction: 'studio',
+        stateResolver: (el) => ({
+            title: normalize(el.getAttribute('aria-label')) || 'Studio',
         }),
     },
     'fs-queue-btn': {

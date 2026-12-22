@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { createServer } from 'vite';
@@ -71,6 +73,25 @@ after(async () => {
     await browser?.close();
     await server?.close();
 });
+
+/** A mono, 16-bit, 8 kHz WAV file without sound. */
+function createSilentWav(seconds) {
+    const size = seconds * 16000;
+    const wav = Buffer.alloc(44 + size);
+    wav.write('RIFF', 0);
+    wav.writeUInt32LE(36 + size, 4);
+    wav.write('WAVEfmt ', 8);
+    wav.writeUInt32LE(16, 16);
+    wav.writeUInt16LE(1, 20);
+    wav.writeUInt16LE(1, 22);
+    wav.writeUInt32LE(8000, 24);
+    wav.writeUInt32LE(16000, 28);
+    wav.writeUInt16LE(2, 32);
+    wav.writeUInt16LE(16, 34);
+    wav.write('data', 36);
+    wav.writeUInt32LE(size, 40);
+    return wav;
+}
 
 async function withMockedApp(run, { viewport = { width: 1440, height: 900 }, seedStorage = {} } = {}) {
     const page = await browser.newPage({ viewport, serviceWorkers: 'block' });
@@ -402,6 +423,8 @@ await describe('Frontend Exhaustive E2E Suite', async () => {
             const routes = [
                 '/',
                 '/discover',
+                '/genre/132',
+                '/stats',
                 '/search',
                 '/search/daft%20punk',
                 '/library',
@@ -462,7 +485,37 @@ await describe('Frontend Exhaustive E2E Suite', async () => {
             await page.locator('#settings-tab-appearance-trigger').click();
             await page.locator('.theme-option[data-theme="white"]').click();
             assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-theme')), 'white');
-            await page.locator('.theme-option[data-theme="monochrome"]').click();
+            await page.locator('.theme-option[data-theme="monochrome"]:not([data-look])').click();
+
+            // One click on a look changes everything, and each switch still works on its own
+            const rootState = () =>
+                page.evaluate(() => ({
+                    theme: document.documentElement.dataset.theme,
+                    isRounded: document.documentElement.classList.contains('rounded-corners'),
+                    isGlass: document.documentElement.classList.contains('liquid-glass'),
+                    isMono: document.documentElement.classList.contains('mono-artwork'),
+                }));
+            await page.locator('.theme-option[data-theme="apple-music"][data-look]').click();
+            assert.deepEqual(await rootState(), {
+                theme: 'apple-music',
+                isRounded: true,
+                isGlass: true,
+                isMono: false,
+            });
+            assert.equal(await page.locator('#liquid-glass-toggle').isChecked(), true);
+            await assertNoLayoutDefects(page, 'settings-tab:liquid-glass');
+            await page.locator('.toggle-switch:has(#liquid-glass-toggle)').click();
+            await page.locator('.toggle-switch:has(#rounded-corners-toggle)').click();
+            assert.deepEqual(await rootState(), {
+                theme: 'apple-music',
+                isRounded: false,
+                isGlass: false,
+                isMono: false,
+            });
+            await page.locator('.theme-option[data-theme="custom"]').click();
+            assert.equal(await page.locator('#custom-theme-editor').isVisible(), true);
+            assert.equal(await page.locator('#custom-theme-editor input[type="color"]').count(), 2);
+            await page.locator('.theme-option[data-theme="monochrome"][data-look]').click();
             await page.locator('#open-theme-store-btn').click();
             await page.locator('#theme-store-modal.active').waitFor();
             await page.keyboard.press('Escape');
@@ -482,14 +535,28 @@ await describe('Frontend Exhaustive E2E Suite', async () => {
                     await fsPage.getByRole('region', { name: 'Queue' }).waitFor({ state: 'visible' });
                     await fsPage.keyboard.press('Escape');
                     await fsPage.getByRole('region', { name: 'Queue' }).waitFor({ state: 'hidden' });
+                    await fsPage.locator('#studio-btn').click();
+                    const studio = fsPage.getByRole('region', { name: 'Studio' });
+                    await studio.getByRole('button', { name: 'Lower Voice' }).click();
+                    assert.equal(await studio.getByLabel('Pitch', { exact: true }).inputValue(), '-4');
+                    await studio.getByRole('button', { name: 'Original' }).click();
+                    assert.equal(await studio.getByLabel('Pitch', { exact: true }).inputValue(), '0');
+                    await fsPage.keyboard.press('Escape');
+                    await studio.waitFor({ state: 'hidden' });
                     await fsPage.locator('#sleep-timer-btn').click();
                     await fsPage.locator('#sleep-timer-modal.active').waitFor();
                     await fsPage.keyboard.press('Escape');
                     await fsPage.locator('#sleep-timer-modal.active').waitFor({ state: 'hidden' });
                     await fsPage.locator('#now-playing-fullscreen-btn').click();
                     await fsPage.locator('#fullscreen-cover-overlay').waitFor({ state: 'visible' });
-                    await fsPage.locator('#fs-shuffle-btn').hover();
-                    await fsPage.getByRole('tooltip', { name: 'Shuffle' }).waitFor({ state: 'visible' });
+                    // Late content can move the button away from the pointer, so hover again until the page settles
+                    const shuffleTooltip = fsPage.getByRole('tooltip', { name: 'Shuffle' });
+                    for (let attempt = 0; attempt < 8 && !(await shuffleTooltip.isVisible()); attempt++) {
+                        await fsPage.mouse.move(0, 0);
+                        await fsPage.locator('#fs-shuffle-btn').hover();
+                        await fsPage.waitForTimeout(1000);
+                    }
+                    assert.ok(await shuffleTooltip.isVisible(), 'Shuffle shows its tooltip in full screen');
                     await fsPage.locator('#close-fullscreen-cover-btn').click();
                     await fsPage.locator('#fullscreen-cover-overlay').waitFor({ state: 'hidden' });
                 },
@@ -556,5 +623,44 @@ await describe('Frontend Exhaustive E2E Suite', async () => {
             await openRoute(page, '/about');
             await assertNoLayoutDefects(page, 'mobile-about');
         });
+    });
+
+    await test('Local library: import a folder, open its album, play a file, and find it in search', async () => {
+        const folder = await mkdtemp(path.join(os.tmpdir(), 'local-library-'));
+        await mkdir(path.join(folder, 'Quiet Album'));
+        for (const name of ['01 Opening Tone.wav', '02 Closing Tone.wav']) {
+            await writeFile(path.join(folder, 'Quiet Album', name), createSilentWav(3));
+        }
+        try {
+            await withMockedApp(async (page) => {
+                await page.addInitScript(() => delete window.showDirectoryPicker);
+                await openRoute(page, '/library');
+                await page.locator('#library-tab-local-trigger').click();
+                const chooser = page.waitForEvent('filechooser');
+                await page.getByRole('button', { name: 'Add Music Folder' }).click();
+                await (await chooser).setFiles(folder);
+
+                await page.locator('#local-files-content').getByRole('link', { name: 'Quiet Album' }).click();
+                const rows = page.locator('#album-detail-tracklist .track-item');
+                await rows.nth(1).waitFor();
+                assert.equal(await rows.count(), 2);
+                assert.equal(await page.locator('#download-album-btn').isVisible(), false);
+                await assertNoLayoutDefects(page, 'local-album');
+
+                await rows.first().getByRole('button', { name: 'Play Opening Tone' }).click();
+                await page.waitForFunction(() => document.querySelector('#audio-player').currentTime > 0.2);
+                await rows.first().hover();
+                await rows.first().getByRole('button', { name: 'More Options' }).click();
+                await page.locator('#context-menu [data-action="play-next"]').waitFor({ state: 'visible' });
+                assert.equal(await page.locator('#context-menu [data-action="download"]').isVisible(), false);
+                await page.keyboard.press('Escape');
+
+                await page.locator('#search-input').fill('closing');
+                await page.keyboard.press('Enter');
+                await page.locator('#search-local-container').getByText('Closing Tone').waitFor();
+            });
+        } finally {
+            await rm(folder, { recursive: true, force: true });
+        }
     });
 });

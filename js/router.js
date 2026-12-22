@@ -1,5 +1,5 @@
 //router.js
-import { getTrackArtists } from './utils.js';
+import { setDefaultPageMeta } from './pageMeta.js';
 import { loadProfile } from './profile.js';
 import { renderDownloadPage } from './app-downloads.js';
 import { navigate } from './navigation.js';
@@ -29,6 +29,8 @@ export function createRouter(ui) {
         if (path.startsWith('/')) path = path.substring(1);
         if (path.endsWith('/')) path = path.substring(0, path.length - 1);
         if (path === '' || path === 'index.html') path = 'home';
+
+        setDefaultPageMeta(path === 'home' ? '/' : `/${path}`);
 
         const parts = path.split('/');
         const page = parts[0];
@@ -103,6 +105,9 @@ export function createRouter(ui) {
             case 'recent':
                 await ui.renderRecentPage();
                 break;
+            case 'stats':
+                await ui.renderStatsPage();
+                break;
             case 'unreleased':
                 if (param) {
                     const parts = param.split('/');
@@ -128,7 +133,12 @@ export function createRouter(ui) {
                 await ui.renderHomePage();
                 break;
             case 'discover':
-                await ui.renderDiscoverPage();
+                // Discover became part of Home. Old links keep working.
+                window.history.replaceState(null, '', '/');
+                await ui.renderHomePage();
+                break;
+            case 'genre':
+                await ui.renderGenrePage(param);
                 break;
             case 'me':
                 await ui.renderMePage();
@@ -159,17 +169,4 @@ export function createRouter(ui) {
     };
 
     return router;
-}
-
-export function updateTabTitle(player) {
-    if (player.currentTrack) {
-        const track = player.currentTrack;
-        document.title = `${track.title} • ${getTrackArtists(track)}`;
-    } else {
-        const path = window.location.pathname;
-        if (path.startsWith('/album/') || path.startsWith('/playlist/') || path.startsWith('/track/')) {
-            return;
-        }
-        document.title = 'Monochrome Music';
-    }
 }

@@ -1,6 +1,7 @@
 import { cleanString, scoreTrackCandidate, normalizeTracksTrack, normalizeTracksRelease } from './tracks-api.js';
 
 const DEEZER_API = 'https://api.deezer.com';
+const WORLDWIDE_CHART_PLAYLIST = 3155776842;
 const CACHE_TTL = 6 * 60 * 60 * 1000;
 const MATCH_THRESHOLD = 140;
 const COMPILATION_RE = /\b(best of|greatest hits|gold|essential|collection|anthology|hits|live|unplugged|b-sides)\b/i;
@@ -73,6 +74,15 @@ function interleave(lists) {
     const max = Math.max(0, ...lists.map((l) => l.length));
     for (let i = 0; i < max; i++) for (const l of lists) if (l[i]) out.push(l[i]);
     return out;
+}
+
+/** The albums a list of Deezer tracks comes from, in order and without repeats. */
+export function albumsOfTracks(tracks) {
+    const albums = new Map();
+    for (const { album, artist } of tracks) {
+        if (album?.id && !albums.has(album.id)) albums.set(album.id, { ...album, artist });
+    }
+    return [...albums.values()];
 }
 
 function seedArtistName(track) {
@@ -375,14 +385,24 @@ export class DeezerRecommendations {
         }
     }
 
+    // Deezer sends empty track and album charts to some countries. Its worldwide chart playlist is
+    // available everywhere, but has no genre versions.
+    async worldwideTracks(genreId) {
+        if (Number(genreId) !== 0) return { data: [] };
+        const playlist = await this.get(`/playlist/${WORLDWIDE_CHART_PLAYLIST}/tracks?limit=40`).catch(() => null);
+        return { data: playlist?.data || [] };
+    }
+
     async exploreLocal(genreId = 0) {
         const safe = (p) => this.get(p).catch(() => null);
-        const [releases, selection, chartAlbums, chartTracks] = await Promise.all([
+        const [releases, selection, regionAlbums, regionTracks] = await Promise.all([
             safe(`/editorial/${genreId}/releases?limit=30`),
             safe(`/editorial/${genreId}/selection`),
             safe(`/chart/${genreId}/albums?limit=40`),
             safe(`/chart/${genreId}/tracks?limit=40`),
         ]);
+        const chartTracks = regionTracks?.data?.length ? regionTracks : await this.worldwideTracks(genreId);
+        const chartAlbums = regionAlbums?.data?.length ? regionAlbums : { data: albumsOfTracks(chartTracks.data) };
         const chartArtists = [];
         const seenArtists = new Set();
         for (const t of [...(chartTracks?.data || []), ...(chartAlbums?.data || [])]) {

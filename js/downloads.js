@@ -1,4 +1,5 @@
 //js/downloads.js
+import { localLibrary } from './localLibrary.js';
 import {
     buildTrackFilename,
     sanitizeForFilename,
@@ -769,7 +770,7 @@ async function startBulkDownload({
 
         // If the download went to the local media folder, refresh the local library.
         if (modernSettings.bulkDownloadMethod === BulkDownloadMethod.LocalMedia) {
-            window.refreshLocalMediaFolder?.();
+            void localLibrary.rescan().catch(console.warn);
         }
     } catch (error) {
         if (error?.name === 'AbortError') {
@@ -1246,11 +1247,8 @@ export async function downloadTrackWithMetadata(
             console.log('Could not download lyrics for track');
         }
 
-        // If the target is the local media folder, do a cheap partial update:
-        // pass the downloaded blob and base filename so only this one track's metadata
-        // is read and inserted into localFilesCache instead of re-walking the whole folder.
         if (modernSettings.bulkDownloadMethod === BulkDownloadMethod.LocalMedia) {
-            window.refreshLocalMediaFolder?.(blob, finalFilename);
+            void localLibrary.rescan().catch(console.warn);
         }
 
         completeDownloadTask(track.id, true);

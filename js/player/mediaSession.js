@@ -52,11 +52,11 @@ export const playerMediaSession = {
 
             if (!this.isIOS) {
                 await MediaSession.setActionHandler({ action: 'seekbackward' }, (details) => {
-                    const skipTime = details.seekOffset || 10;
+                    const skipTime = details.seekOffset || undefined;
                     this.seekBackward(skipTime);
                 });
                 await MediaSession.setActionHandler({ action: 'seekforward' }, (details) => {
-                    const skipTime = details.seekOffset || 10;
+                    const skipTime = details.seekOffset || undefined;
                     this.seekForward(skipTime);
                 });
             }

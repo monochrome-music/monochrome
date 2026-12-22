@@ -1,5 +1,11 @@
 // functions/track/[id].js
-import { escapeHtml, isBotRequest, renderBotMetaResponse, sanitizeHttpUrl, serveSpaFallback } from '../_shared/botMeta.js';
+import {
+    escapeHtml,
+    isBotRequest,
+    renderBotMetaResponse,
+    sanitizeHttpUrl,
+    serveSpaFallback,
+} from '../_shared/botMeta.js';
 import { fetchWithTidalFallback, isBlockedCopyright } from '../_shared/tidalMetaApi.js';
 
 function getTrackTitle(track, { fallback = 'Unknown Title' } = {}) {
@@ -35,7 +41,7 @@ export async function onRequest(context) {
                 const title = getTrackTitle(track);
                 const artist = getTrackArtists(track);
                 const albumTitle = track.album?.title || 'Monochrome';
-                const description = `${artist} - ${albumTitle}`;
+                const description = `Listen to ${title} by ${artist}, from ${albumTitle}.`;
                 const imageUrl = track.album?.cover
                     ? api.getCoverUrl(track.album.cover, '1280')
                     : 'https://monochrome.st/assets/appicon.png';
@@ -70,9 +76,18 @@ export async function onRequest(context) {
                     description,
                     imageUrl,
                     ogType: 'music.song',
-                    pageUrl: new URL(request.url).href,
+                    pageUrl: request.url,
+                    schema: {
+                        '@context': 'https://schema.org',
+                        '@type': 'MusicRecording',
+                        name: title,
+                        image: imageUrl,
+                        duration: track.duration ? `PT${Math.round(track.duration)}S` : undefined,
+                        byArtist: { '@type': 'MusicGroup', name: artist },
+                        inAlbum: track.album?.title ? { '@type': 'MusicAlbum', name: track.album.title } : undefined,
+                    },
                     extraMetaTags,
-                    bodyHtml: `<h1>${escapeHtml(title)}</h1>\n    <p>by ${escapeHtml(artist)}</p>`,
+                    bodyHtml: `<h1>${escapeHtml(title)}</h1>\n    <p>By ${escapeHtml(artist)}, from ${escapeHtml(albumTitle)}.</p>`,
                 });
             } catch (error) {
                 console.error(`Error generating meta tags for track ${trackId}:`, error);

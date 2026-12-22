@@ -5,6 +5,7 @@
 import { isIos, isSafari } from './platform-detection.js';
 import { equalizerSettings, monoAudioSettings, binauralDspSettings } from './storage.js';
 import { BinauralDSP } from './binaural-dsp.js';
+import { StudioEffects } from './studio-effects.js';
 import { generateFrequencies, getPresetsForBandCount } from './equalizerPresets.js';
 import { calculateBiquadResponse } from './autoeq-engine.js';
 
@@ -460,6 +461,11 @@ class AudioContextManager {
             });
 
             this.isInitialized = true;
+            this.studioEffects = new StudioEffects(this.audioContext, {
+                onStagesChange: () => this._connectGraph(),
+                onPitchError: () => window.dispatchEvent(new CustomEvent('studio-pitch-failed')),
+            });
+            if (this.studioValues) this.studioEffects.update(this.studioValues);
         } catch (e) {
             console.warn('[AudioContext] Init failed:', e);
         }
@@ -611,10 +617,10 @@ class AudioContextManager {
             safeDisconnect(this.analyser);
             safeDisconnect(this.volumeNode);
 
-            let lastNode = this.source;
+            let lastNode = this.studioEffects?.connect(this.source) ?? this.source;
 
             if (this.isMonoAudioEnabled && this.monoMergerNode) {
-                this.source.connect(this.monoSplitterNode);
+                lastNode.connect(this.monoSplitterNode);
                 this.monoSplitterNode.connect(this.monoGainNodeL, 0);
                 this.monoSplitterNode.connect(this.monoGainNodeR, 1);
                 this.monoGainNodeL.connect(this.monoMergerNode, 0, 0);
@@ -698,6 +704,16 @@ class AudioContextManager {
                 this.source.connect(this.audioContext.destination);
             } catch {}
         }
+    }
+
+    /** Applies the Studio's pitch, vocal, reverb, and balance values, now or once playback has started. */
+    setStudioValues(values) {
+        this.studioValues = values;
+        this.studioEffects?.update(values);
+    }
+
+    hasStudioStages() {
+        return Object.keys(this.studioEffects?.stages ?? {}).length > 0;
     }
 
     /**

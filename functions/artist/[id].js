@@ -22,10 +22,11 @@ export async function onRequest(context) {
 
                 return renderBotMetaResponse({
                     title: name,
-                    description: `Listen to ${name} on Monochrome`,
+                    description: `Listen to ${name} on Monochrome: popular songs, albums, EPs, singles, and similar artists.`,
                     imageUrl,
                     ogType: 'profile',
-                    pageUrl: new URL(request.url).href,
+                    pageUrl: request.url,
+                    schema: { '@context': 'https://schema.org', '@type': 'MusicGroup', name, image: imageUrl },
                 });
             } catch (error) {
                 console.error(`Error generating meta tags for artist ${artistId}:`, error);

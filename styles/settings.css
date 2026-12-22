@@ -105,7 +105,7 @@
     text-align: right;
 }
 
-:is(.playback-speed-unit, .font-size-unit) {
+.font-size-unit {
     margin-left: calc(-1 * var(--space-2));
     color: var(--muted-foreground);
 }
@@ -156,57 +156,64 @@
     gap: var(--space-4);
 }
 
-/* Theme picker: the outline marks the choice, so it never looks like a primary button */
+/* Theme picker: every button is a sample of its own theme, and an outline marks the choice */
 .theme-picker {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: var(--space-3);
-    margin-block: var(--space-3) var(--space-4);
+    margin-block: var(--space-3) var(--space-8);
 }
 
 .theme-option {
-    min-height: 48px;
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-height: 72px;
+    padding: var(--space-3);
+    border: 1px solid color-mix(in srgb, var(--foreground) 24%, transparent);
     border-radius: var(--radius);
-    background-color: var(--card);
-    font-weight: 500;
-    transition: border-color var(--transition-fast);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-weight: 600;
+    text-align: left;
+}
+
+.theme-option::after {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-control);
+    background-color: var(--primary);
+    content: '';
+}
+
+.theme-option[data-theme='system'] {
+    border-color: #808080;
+    background: linear-gradient(90deg, #000 50%, #fff 50%);
+    color: #fff;
+}
+
+.theme-option[data-theme='system']::after {
+    background-color: #000;
 }
 
 .theme-option:hover {
-    border-color: var(--muted-foreground);
+    border-color: var(--foreground);
 }
 
+/* The outline sits on the page, so it takes the page's colour and not that of the sample */
 .theme-option.active {
-    border-color: var(--accent-text);
-    box-shadow: inset 0 0 0 1px var(--accent-text);
-    font-weight: 600;
+    box-shadow:
+        0 0 0 2px var(--page-surface),
+        0 0 0 4px var(--page-text);
 }
 
 .custom-theme-editor {
-    display: none;
-    flex-direction: column;
-    gap: var(--space-6);
-    margin-bottom: var(--space-4);
-    padding: var(--space-6);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background-color: var(--card);
-}
-
-.custom-theme-editor.show {
     display: flex;
-}
-
-.custom-theme-editor .setting-control {
-    justify-content: flex-start;
-}
-
-.theme-color-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: var(--space-4);
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-6);
+    margin-bottom: var(--space-4);
 }
 
 .theme-color-input {
@@ -277,7 +284,14 @@
 
     /* Wide controls drop under their label, switches and single buttons stay beside it */
     .setting-item:has(
-        > :is(.mono-select, .template-input, .text-input, .font-input-group, .setting-control-stack, .setting-control input)
+        > :is(
+            .mono-select,
+            .template-input,
+            .text-input,
+            .font-input-group,
+            .setting-control-stack,
+            .setting-control input
+        )
     ),
     .setting-item:has(> .setting-control > input[type='range']) {
         flex-direction: column;
@@ -285,7 +299,8 @@
         gap: var(--space-3);
     }
 
-    .setting-item > :is(.mono-select, input.template-input, input.text-input, .font-input-group, .setting-control-stack) {
+    .setting-item
+        > :is(.mono-select, input.template-input, input.text-input, .font-input-group, .setting-control-stack) {
         width: 100%;
     }
 
