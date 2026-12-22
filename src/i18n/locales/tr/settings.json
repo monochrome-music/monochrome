@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "dil yerel ayar çeviri language"
+        },
+        "lyricsProviders": {
+            "label": "Şarkı sözü sağlayıcıları",
+            "description": "Şarkı sözleri için hangi kaynakların hangi sırayla kullanılacağını seç",
+            "keywords": "şarkı sözleri kaynaklar sıra öncelik kelime senkronize"
         }
     },
     "audio": {
@@ -734,7 +739,10 @@
             "version": "Sürüm {{version}}",
             "source": "Kaynak"
         },
-        "importFailed": "İçe aktarma başarısız oldu"
+        "importFailed": "İçe aktarma başarısız oldu",
+        "customDatabase": {
+            "invalid": "http:// veya https:// ile başlayan tam adresler gir"
+        }
     },
     "units": {
         "decibels": "dB"

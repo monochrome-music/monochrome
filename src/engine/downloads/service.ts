@@ -8,6 +8,7 @@ import { getTrackArtists, getTrackTitle } from '@/lib/track';
 import { runBulk, type BulkPlan, type BulkProgress } from './bulk';
 import { prepareBulkWriter, prepareSingleWriter } from './destination';
 import { toDownloadQuality, type DownloadQuality } from './formats';
+import { keepDownloadHistory } from './history';
 import { DownloadManager, type JobProgress } from './manager';
 import { progressFraction, type TrackProgress } from './progress';
 import { SpeedMeter } from './meter';
@@ -15,6 +16,8 @@ import { loadDownloadSettings } from './settings';
 import { runSingleDownload } from './single';
 
 export const downloadManager = new DownloadManager();
+
+keepDownloadHistory(downloadManager);
 
 export const currentDownloadQuality = (): DownloadQuality => toDownloadQuality(getSetting(SETTINGS.downloadQuality));
 
@@ -56,10 +59,16 @@ export const enqueueTrackDownload = async (
         total: 1,
         run: async ({ signal, report }) => {
             const speed = new SpeedMeter();
-            await runSingleDownload(track, quality, writer, {
+            const { lossy } = await runSingleDownload(track, quality, writer, {
                 signal,
                 onProgress: (progress) => report(trackReport(progress, speed)),
             });
+            return {
+                total: 1,
+                failed: 0,
+                firstError: null,
+                lossyTitles: lossy ? [getTrackTitle(track)] : [],
+            };
         },
     });
 };

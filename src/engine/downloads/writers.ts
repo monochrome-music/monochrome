@@ -1,6 +1,7 @@
 import { isAbortError } from '@/lib/async';
 import { abortError } from './errors';
 import { saveBlob } from './media';
+import { spoolToDisk } from './spool';
 
 export interface WriterEntry {
     name: string;
@@ -64,7 +65,9 @@ export const zipStreamWriter = (handle: FileSystemFileHandle): DownloadWriter =>
 export const zipBlobWriter = (filename: string): DownloadWriter => ({
     async write(files) {
         const { downloadZip } = await import('client-zip');
-        saveBlob(await downloadZip(files).blob(), filename);
+        const body = downloadZip(files).body;
+        if (!body) throw new Error('ZIP response body is null');
+        saveBlob(await spoolToDisk(body, 'application/zip'), filename);
     },
 });
 

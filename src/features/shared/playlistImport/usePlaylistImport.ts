@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ImportProgress } from '@/engine/import';
 import { i18n } from '@/i18n';
+import { holdBusy } from '@/lib/busy';
 import { runImport, type ImportKind, type ImportOutcome } from './runImport';
 
 export type CsvSource = 'spotify' | 'apple';
@@ -8,7 +9,7 @@ export type CsvSource = 'spotify' | 'apple';
 export interface ImportChoice {
     kind: ImportKind;
     file: File | null;
-    csvSource: CsvSource | null;
+    csvSource: CsvSource;
     strictAlbumMatch: boolean;
 }
 
@@ -19,7 +20,19 @@ interface PlaylistImport {
     run: () => Promise<ImportOutcome | null>;
 }
 
-const INITIAL: ImportChoice = { kind: 'csv', file: null, csvSource: null, strictAlbumMatch: false };
+const INITIAL: ImportChoice = { kind: 'csv', file: null, csvSource: 'spotify', strictAlbumMatch: false };
+
+const PROGRESS_MS = 120;
+
+const throttled = (show: (progress: ImportProgress) => void) => {
+    let shownAt = 0;
+    return (progress: ImportProgress) => {
+        const now = performance.now();
+        if (now - shownAt < PROGRESS_MS && progress.current < progress.total) return;
+        shownAt = now;
+        show(progress);
+    };
+};
 
 export function usePlaylistImport(): PlaylistImport {
     const [choice, setChoice] = useState<ImportChoice>(INITIAL);
@@ -32,6 +45,8 @@ export function usePlaylistImport(): PlaylistImport {
         const { file } = choice;
         if (!file) return null;
         controller.current = new AbortController();
+        const release = holdBusy();
+        const showProgress = throttled(setProgress);
         setProgress({
             current: 0,
             total: 0,
@@ -39,8 +54,9 @@ export function usePlaylistImport(): PlaylistImport {
             detail: '',
         });
         try {
-            return await runImport({ ...choice, file }, setProgress, controller.current.signal);
+            return await runImport({ ...choice, file }, showProgress, controller.current.signal);
         } finally {
+            release();
             setProgress(null);
         }
     };

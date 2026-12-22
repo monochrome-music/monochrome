@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "語言 地區 翻譯 中文 繁體 language"
+        },
+        "lyricsProviders": {
+            "label": "歌詞來源",
+            "description": "選擇使用哪些歌詞來源及其順序",
+            "keywords": "歌詞 來源 順序 優先順序 逐字同步"
         }
     },
     "audio": {
@@ -729,7 +734,10 @@
             "version": "版本 {{version}}",
             "source": "原始碼"
         },
-        "importFailed": "匯入失敗"
+        "importFailed": "匯入失敗",
+        "customDatabase": {
+            "invalid": "請輸入以 http:// 或 https:// 開頭的完整位址"
+        }
     },
     "units": {
         "decibels": "dB"

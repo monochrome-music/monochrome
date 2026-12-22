@@ -8,6 +8,15 @@ const PB_KEY = 'monochrome-pocketbase-url';
 const AUTH_KEY = 'monochrome-auth-url';
 const LEGACY_KEYS = ['monochrome-appwrite-endpoint', 'monochrome-appwrite-project'];
 
+const isUrl = (value: string): boolean => {
+    if (!value.trim()) return true;
+    try {
+        return /^https?:$/.test(new URL(value.trim()).protocol);
+    } catch {
+        return false;
+    }
+};
+
 const store = (key: string, value: string) => {
     const trimmed = value.trim();
     if (trimmed) localStorage.setItem(key, trimmed);
@@ -22,9 +31,11 @@ export function CustomDatabaseRow() {
     const [auth, setAuth] = useState(
         () => localStorage.getItem(AUTH_KEY) ?? localStorage.getItem('monochrome-appwrite-endpoint') ?? ''
     );
+    const [invalid, setInvalid] = useState(false);
     if (pbLocked && authLocked) return null;
 
     const save = () => {
+        if (!isUrl(pb) || !isUrl(auth)) return setInvalid(true);
         if (!pbLocked) store(PB_KEY, pb);
         if (!authLocked) store(AUTH_KEY, auth);
         LEGACY_KEYS.forEach((key) => localStorage.removeItem(key));
@@ -57,6 +68,11 @@ export function CustomDatabaseRow() {
                         value={auth}
                         onChange={(event) => setAuth(event.target.value)}
                     />
+                )}
+                {invalid && (
+                    <div role="alert" className={styles.hint}>
+                        {t('settings.system.customDatabase.invalid')}
+                    </div>
                 )}
                 <div className={styles.row}>
                     <Button size="sm" onClick={save}>

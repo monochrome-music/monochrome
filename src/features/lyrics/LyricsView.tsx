@@ -5,7 +5,7 @@ import { useSetting } from '@/stores/settings';
 import { createAmLyrics, loadAmLyrics } from './amLyrics';
 import { attachLyricsClock } from './clock';
 import { watchLyricsAvailability } from './lyricsAvailability';
-import { useRomajiMode } from './useLyrics';
+import { useProviderPrefs, useRomajiMode } from './useLyrics';
 import styles from './LyricsView.module.css';
 
 const seekTo = (event: Event) => {
@@ -25,6 +25,7 @@ export function LyricsView({ track, large = false, onAvailability }: LyricsViewP
     const reportAvailability = useEffectEvent((available: boolean) => onAvailability?.(available));
     const noBlur = useSetting('disableBlur');
     const romaji = useRomajiMode();
+    const providers = useProviderPrefs();
 
     useEffect(() => {
         const container = host.current;
@@ -54,7 +55,7 @@ export function LyricsView({ track, large = false, onAvailability }: LyricsViewP
             cancelled = true;
             dispose?.();
         };
-    }, [track, large, noBlur, romaji]);
+    }, [track, large, noBlur, romaji, providers]);
 
     return <div ref={host} className={styles.host} />;
 }

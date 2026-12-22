@@ -8,7 +8,7 @@ export type JobTone = 'default' | 'success' | 'warning' | 'danger';
 export const isActive = (job: DownloadJob) => job.status === 'queued' || job.status === 'running';
 
 export const canRetry = (job: DownloadJob) =>
-    job.status === 'partial' || job.status === 'failed' || job.status === 'cancelled';
+    job.retryable && (job.status === 'partial' || job.status === 'failed' || job.status === 'cancelled');
 
 export const jobFraction = (job: DownloadJob): number => {
     if (job.status === 'completed' || job.status === 'partial') return 1;
@@ -16,10 +16,31 @@ export const jobFraction = (job: DownloadJob): number => {
 };
 
 export const jobTone = (job: DownloadJob): JobTone => {
-    if (job.status === 'completed') return 'success';
+    if (job.status === 'completed') return job.outcome?.lossyTitles?.length ? 'warning' : 'success';
     if (job.status === 'partial') return 'warning';
     if (job.status === 'failed') return 'danger';
     return job.status === 'running' && job.progress.failed ? 'warning' : 'default';
+};
+
+const lossyDetail = (job: DownloadJob): string | null => {
+    const titles = job.outcome?.lossyTitles;
+    if (!titles?.length) return null;
+    return (job.outcome?.total ?? 1) > 1
+        ? i18n.t('shared.downloads.detail.lossyNames', { names: describeFailedTracks(titles) })
+        : i18n.t('shared.downloads.detail.lossy');
+};
+
+const savedDetail = (job: DownloadJob): string => {
+    if (job.status === 'partial' && job.outcome) {
+        const names = describeFailedTracks(job.outcome.failedTitles);
+        const counts = { failed: job.outcome.failed, total: job.outcome.total };
+        return names
+            ? i18n.t('shared.downloads.detail.partialNames', { ...counts, names })
+            : i18n.t('shared.downloads.detail.partial', counts);
+    }
+    return job.outcome && job.outcome.total > 1
+        ? i18n.t('shared.downloads.detail.savedMany', { count: job.outcome.total })
+        : i18n.t('shared.downloads.detail.saved');
 };
 
 export const jobDetail = (job: DownloadJob): string => {
@@ -48,16 +69,7 @@ export const jobDetail = (job: DownloadJob): string => {
     }
     if (job.status === 'cancelled') return i18n.t('shared.downloads.detail.cancelled');
     if (job.status === 'failed') return job.error ?? i18n.t('shared.downloads.detail.failed');
-    if (job.status === 'partial' && job.outcome) {
-        const names = describeFailedTracks(job.outcome.failedTitles);
-        const counts = { failed: job.outcome.failed, total: job.outcome.total };
-        return names
-            ? i18n.t('shared.downloads.detail.partialNames', { ...counts, names })
-            : i18n.t('shared.downloads.detail.partial', counts);
-    }
-    return job.outcome && job.outcome.total > 1
-        ? i18n.t('shared.downloads.detail.savedMany', { count: job.outcome.total })
-        : i18n.t('shared.downloads.detail.saved');
+    return [savedDetail(job), lossyDetail(job)].filter(Boolean).join(' · ');
 };
 
 export const percent = (fraction: number) => formatNumber(fraction, { style: 'percent', maximumFractionDigits: 0 });

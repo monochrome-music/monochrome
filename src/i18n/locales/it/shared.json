@@ -179,10 +179,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "Lettura del file {{format}}…",
         "addingToLibrary": "Aggiunta alla libreria…",
-        "creatingPlaylist": "Creazione della playlist: {{item}}",
-        "addingTrack": "Aggiunta del brano: {{item}}",
-        "addingAlbum": "Aggiunta dell'album: {{item}}",
-        "addingArtist": "Aggiunta dell'artista: {{item}}",
         "librarySummary": "Importati nella libreria: {{items}}.",
         "librarySummaryMissing_one": "Importati nella libreria: {{items}}. Impossibile trovare {{count}} elemento.",
         "librarySummaryMissing_many": "Importati nella libreria: {{items}}. Impossibile trovare {{count}} elementi.",
@@ -199,7 +195,8 @@
             "listLabel_one": "{{count}} brano mancante",
             "listLabel_many": "{{count}} brani mancanti",
             "listLabel_other": "{{count}} brani mancanti"
-        }
+        },
+        "lookupFailed": "Ricerche non riuscite perché il catalogo non ha risposto: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -261,7 +258,9 @@
             "savedMany_one": "{{count}} brano salvato",
             "savedMany_many": "{{count}} brani salvati",
             "savedMany_other": "{{count}} brani salvati",
-            "saved": "Salvato"
+            "saved": "Salvato",
+            "lossy": "Nessuna fonte lossless",
+            "lossyNames": "Nessuna fonte lossless: {{names}}"
         }
     },
     "appDownload": {

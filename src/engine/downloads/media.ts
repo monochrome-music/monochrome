@@ -9,6 +9,8 @@ export const extensionFromBlob = async (blob: Blob): Promise<AudioExtension> => 
     return format ?? 'flac';
 };
 
+const REVOKE_AFTER_MS = 120_000;
+
 export const saveBlob = (blob: Blob, filename: string): void => {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
@@ -17,5 +19,5 @@ export const saveBlob = (blob: Blob, filename: string): void => {
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(() => URL.revokeObjectURL(url), REVOKE_AFTER_MS);
 };

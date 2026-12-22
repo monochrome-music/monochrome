@@ -82,7 +82,10 @@
             "verification": "验证失败",
             "resetEmail": "无法发送重置邮件",
             "resetPassword": "无法重置密码",
-            "server": "认证服务器错误：{{status}}"
+            "server": "认证服务器错误：{{status}}",
+            "database": "数据库错误：{{reason}}",
+            "databaseUnreachable": "无法连接 {{url}} 上的数据库。请检查地址以及它是否允许来自本站的请求。",
+            "signedOut": "你尚未登录"
         }
     },
     "probe": {
@@ -130,7 +133,8 @@
             "forbidden": "此歌曲无法下载",
             "rateLimited": "请求过于频繁，请稍候再试。",
             "noStream": "此歌曲没有可用的音频流",
-            "generic": "下载失败，请重试。"
+            "generic": "下载失败，请重试。",
+            "interrupted": "页面关闭时中断。请重新开始下载。"
         },
         "phase": {
             "resolving": "解析中",
@@ -153,7 +157,9 @@
         "unknownTrack": "未知歌曲",
         "importingTrack": "正在导入歌曲…",
         "importingAlbum": "正在导入专辑…",
-        "importingArtist": "正在导入艺人…"
+        "importingArtist": "正在导入艺人…",
+        "unknownColumns": "找不到歌曲或艺人列。已找到：{{columns}}",
+        "emptyFile": "此文件没有可导入的行"
     },
     "library": {
         "folderNotFound": "未找到文件夹",

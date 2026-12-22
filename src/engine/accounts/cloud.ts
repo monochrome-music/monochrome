@@ -1,7 +1,7 @@
 import type { StoredHistoryEntry } from '../storage/history';
 import type { Stored, StoredUserPlaylist } from '../storage/stored';
 import type { UserFolder } from '../types';
-import { dataApi } from './client';
+import { readSync, writeSync } from './pocketbase';
 
 export interface CloudLibrary {
     tracks: Record<string, Stored<'track'>>;
@@ -39,7 +39,7 @@ interface CloudRecord {
     userFolders: Record<string, UserFolder>;
 }
 
-interface RawSync {
+export interface RawSync {
     appUserId?: string | number | null;
     profile?: RawProfile | null;
     library?: unknown;
@@ -110,7 +110,7 @@ let pending: Promise<CloudRecord> | null = null;
 
 export const fetchCloudRecord = ({ fresh = false } = {}): Promise<CloudRecord> => {
     if (cached && !fresh) return Promise.resolve(cached);
-    pending ??= dataApi<RawSync>('/api/sync')
+    pending ??= readSync()
         .then((raw) => (cached = toRecord(raw ?? {})))
         .finally(() => {
             pending = null;
@@ -123,7 +123,7 @@ export const patchCloudRecord = async (patch: CloudPatch): Promise<CloudRecord> 
     const body: CloudPatch = { ...patch };
     if (patch.userPlaylists) body.userPlaylists = dedupeRecords(patch.userPlaylists);
     if (patch.userFolders) body.userFolders = dedupeRecords(patch.userFolders);
-    const updated = await dataApi<RawSync | null>('/api/sync', { method: 'PATCH', body: JSON.stringify(body) });
+    const updated = await writeSync(body);
     const next = toRecord({ ...base, ...body, ...updated });
     cached = { ...next, appUserId: next.appUserId ?? base.appUserId, profile: base.profile };
     return cached;

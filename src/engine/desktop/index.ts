@@ -12,6 +12,20 @@ const tauri = (): Invoke | null =>
 
 export const isDesktop = (): boolean => tauri() !== null;
 
+export const openExternal = (url: string): void => {
+    void tauri()?.('open_external', { url }).catch(() => undefined);
+};
+
+export const openAuthWindow = (): Window | null => {
+    if (!isDesktop()) return window.open('', '_blank');
+    const location = {
+        set href(url: string) {
+            openExternal(url);
+        },
+    };
+    return { location, closed: true, close: () => undefined } as unknown as Window;
+};
+
 const EVENTS: (keyof PlayerEvents)[] = ['trackstart', 'play', 'pause', 'seeked', 'ended'];
 
 export const attachDiscordPresence = (player: Player): Unsubscribe => {
@@ -65,6 +79,13 @@ export const attachDesktopTray = (): Unsubscribe => {
     i18n.on('languageChanged', send);
     return () => i18n.off('languageChanged', send);
 };
+
+export const setDesktopDiscord = (enabled: boolean): void => {
+    void tauri()?.('discord_set_enabled', { enabled }).catch(() => undefined);
+};
+
+export const isDesktopDiscordEnabled = async (): Promise<boolean> =>
+    (await tauri()?.('discord_enabled').catch(() => true)) !== false;
 
 export const setDesktopAutoUpdate = (enabled: boolean): void => {
     void tauri()?.('update_set_auto', { enabled }).catch(() => undefined);

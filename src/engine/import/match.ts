@@ -36,6 +36,12 @@ export const stringSimilarity = (a: string | null | undefined, b: string | null 
     return common / Math.max(ta.size, tb.size);
 };
 
+export const baseTitle = (title: string): string =>
+    title
+        .replace(/\s*[([](?:feat|ft|featuring|with)\b[^)\]]*[)\]]/gi, '')
+        .replace(/\s+-\s+.*(?:remaster|version|mix|mono|stereo).*$/i, '')
+        .trim() || title;
+
 const splitArtists = (value: string): string[] =>
     value
         .split(/[,&]| and | feat\.? | featuring /i)

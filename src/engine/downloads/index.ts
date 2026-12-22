@@ -3,6 +3,7 @@ export { type DownloadQuality } from './formats';
 export { describeFailedTracks, type DownloadJob } from './manager';
 export type { JobTrack } from './progress';
 export { saveBlob } from './media';
+export { cleanSpool } from './spool';
 export {
     getDownloadSettings,
     loadDownloadSettings,

@@ -172,10 +172,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "Reading {{format}} file...",
         "addingToLibrary": "Adding to library...",
-        "creatingPlaylist": "Creating playlist: {{item}}",
-        "addingTrack": "Adding track: {{item}}",
-        "addingAlbum": "Adding album: {{item}}",
-        "addingArtist": "Adding artist: {{item}}",
         "librarySummary": "Imported to library: {{items}}.",
         "librarySummaryMissing_one": "Imported to library: {{items}}. {{count}} item could not be found.",
         "librarySummaryMissing_other": "Imported to library: {{items}}. {{count}} items could not be found.",
@@ -190,7 +186,8 @@
             "ok": "OK",
             "listLabel_one": "{{count}} missing track",
             "listLabel_other": "{{count}} missing tracks"
-        }
+        },
+        "lookupFailed": "Lookups that failed because the catalog didn't respond: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -247,7 +244,9 @@
             "partialNames": "{{failed}} of {{total}} failed · {{names}}",
             "savedMany_one": "{{count}} track saved",
             "savedMany_other": "{{count}} tracks saved",
-            "saved": "Saved"
+            "saved": "Saved",
+            "lossy": "No lossless source",
+            "lossyNames": "No lossless source: {{names}}"
         }
     },
     "appDownload": {

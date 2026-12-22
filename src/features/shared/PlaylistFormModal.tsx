@@ -31,6 +31,10 @@ const createPlaylist = async (
     runImport: () => Promise<ImportOutcome | null>
 ) => {
     const imported = await runImport();
+    if (imported?.librarySummary && !imported.tracks.length && !tracks.length) {
+        reportImport(values.name, imported);
+        return null;
+    }
     if (imported && !imported.tracks.length) throw new Error(i18n.t('shared.playlistForm.noValidTracks'));
     const created = await useLibrary.getState().createPlaylist(values.name, [...tracks, ...(imported?.tracks ?? [])], {
         description: values.description,
@@ -147,22 +151,22 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
                 toast.success(t('shared.playlistForm.updated'));
             } else {
                 const created = await createPlaylist(form.tracks, values, playlistImport.run);
-                navigate(userPlaylistPath(created.id));
+                navigate(created ? userPlaylistPath(created.id) : '/library');
             }
             closePlaylistForm();
         } catch (error) {
+            setSaving(false);
             if (isAbortError(error)) return;
             toast.error(t('shared.playlistForm.saveFailed'), {
                 description: error instanceof Error ? error.message : undefined,
             });
-            setSaving(false);
         }
     };
 
     return (
         <Modal
             open
-            onClose={closePlaylistForm}
+            onClose={playlistImport.progress ? () => undefined : closePlaylistForm}
             title={form.mode === 'edit' ? t('shared.playlistForm.editTitle') : t('shared.playlistForm.createTitle')}
             description={trackCountLabel(form)}
             footer={
@@ -196,7 +200,10 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
                 {form.mode === 'create' && (
                     <ImportSection
                         choice={playlistImport.choice}
-                        onChange={playlistImport.setChoice}
+                        onChange={(choice) => {
+                            playlistImport.setChoice(choice);
+                            if (choice.file && !name.trim()) setName(choice.file.name.replace(/\.[^.]+$/, ''));
+                        }}
                         disabled={saving}
                     />
                 )}

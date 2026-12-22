@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "اللغة لغة الواجهة ترجمة عربي language locale translation"
+        },
+        "lyricsProviders": {
+            "label": "مزوّدو الكلمات",
+            "description": "اختر المصادر المستخدمة لكلمات الأغاني وترتيبها",
+            "keywords": "كلمات الأغاني مصادر ترتيب أولوية مزامنة الكلمات"
         }
     },
     "audio": {
@@ -754,7 +759,10 @@
             "version": "الإصدار {{version}}",
             "source": "المصدر"
         },
-        "importFailed": "فشل الاستيراد"
+        "importFailed": "فشل الاستيراد",
+        "customDatabase": {
+            "invalid": "أدخل عناوين كاملة تبدأ بـ http:// أو https://"
+        }
     },
     "units": {
         "decibels": "dB"

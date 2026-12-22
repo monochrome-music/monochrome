@@ -4,16 +4,17 @@ import { embeddedLyricsText, fetchLyrics, type LyricsData } from '@/engine/lyric
 import { getSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
 import type { ListenDescriptor, Track } from '@/engine/types';
-import { isAbortError } from '@/lib/async';
+import { delay, isAbortError } from '@/lib/async';
+import { losslessKind } from './codec';
 import { coverForTags, getCoverBlob } from './cover';
 import { FfmpegError, isInterruptedDownload } from './errors';
 import { streamQuality, type DownloadQuality } from './formats';
 import { extensionFromBlob, type AudioExtension } from './media';
 import { buildTagData, loadAlbumContext, withAlbumPosition, type AlbumContext } from './metadata';
-import { applyAudioPostProcessing } from './postprocess';
+import { applyAudioPostProcessing, type ProcessedAudio } from './postprocess';
 import type { TrackProgressListener } from './progress';
 import { getDownloadSettings } from './settings';
-import { hedgeFailure, readHedged } from './hedge';
+import { hedgeFailure, readHedged, type HedgeMode } from './hedge';
 import { openAlternate, openListen } from './source';
 import { contentLength, readBodyWithWatchdog, type BytesListener } from './stream';
 import { writeAudioTags } from './taglib';
@@ -22,7 +23,7 @@ export interface TrackDownloadOptions {
     signal?: AbortSignal;
     onProgress?: TrackProgressListener;
     context?: AlbumContext;
-    hedge?: boolean;
+    hedge?: HedgeMode;
 }
 
 interface TrackDownload {
@@ -31,9 +32,12 @@ interface TrackDownload {
     lyrics: LyricsData | null;
     context: AlbumContext;
     track: Track;
+    lossy: boolean;
 }
 
 const SOURCE_ROUNDS = 3;
+const LOSSLESS_RETRIES = 2;
+const LOSSLESS_RETRY_MS = 1500;
 const FALLBACK_TYPE = 'audio/flac';
 
 const directUrl = (track: Track): string | null => (track.source.type === 'catalog' ? null : track.source.audioUrl);
@@ -46,7 +50,7 @@ const readResponse = async (
     onBytes: BytesListener,
     signal: AbortSignal | undefined,
     descriptor: ListenDescriptor | null,
-    hedge = false
+    hedge?: HedgeMode
 ): Promise<Blob> => {
     const totalBytes = contentLength(response);
     onBytes(0, totalBytes);
@@ -60,10 +64,34 @@ const readResponse = async (
     const won = await readHedged(response, response.body, {
         signal,
         totalBytes,
+        mode: hedge,
         onProgress: onBytes,
         openAlternate: (laneSignal) => openAlternate(descriptor, laneSignal),
     });
     return toBlob(won.chunks, won.response);
+};
+
+const openLossless = async (
+    listenId: string,
+    { signal, from, failed }: { signal: AbortSignal | undefined; from: number; failed: string | null }
+): Promise<ListenResponse> => {
+    const first = await openListen(listenId, 'LOSSLESS', { signal, from, failed });
+    let rid = first.descriptor.rid;
+    for (let retry = 1; retry <= LOSSLESS_RETRIES && first.descriptor.quality !== 'LOSSLESS' && rid; retry++) {
+        await delay(LOSSLESS_RETRY_MS * retry, signal);
+        const next = await openListen(listenId, 'LOSSLESS', {
+            signal,
+            from: first.descriptor.attempt + retry,
+            failed: rid,
+        }).catch(() => null);
+        signal?.throwIfAborted();
+        if (!next) break;
+        const unwanted = next.descriptor.quality === 'LOSSLESS' ? first : next;
+        unwanted.response.body?.cancel().catch(() => undefined);
+        if (unwanted === first) return next;
+        rid = next.descriptor.rid;
+    }
+    return first;
 };
 
 const downloadListen = async (
@@ -71,21 +99,31 @@ const downloadListen = async (
     quality: DownloadQuality,
     onBytes: BytesListener,
     signal: AbortSignal | undefined,
-    hedge: boolean
+    hedge: HedgeMode | undefined
 ): Promise<Blob> => {
     const listenId = await resolveListenId(track, signal ? { signal } : {});
     let from = 0;
     let failed: string | null = null;
     let lastError: unknown = null;
+    let lossy: Blob | null = null;
+    const wanted = streamQuality(quality);
     for (let round = 0; round < SOURCE_ROUNDS; round++) {
         let opened: ListenResponse;
         try {
-            opened = await openListen(listenId, streamQuality(quality), { signal, from, failed });
+            opened = await (wanted === 'LOSSLESS'
+                ? openLossless(listenId, { signal, from, failed })
+                : openListen(listenId, wanted, { signal, from, failed }));
         } catch (error) {
+            if (lossy && !signal?.aborted) return lossy;
             throw signal?.aborted ? error : (lastError ?? error);
         }
         try {
-            return await readResponse(opened.response, onBytes, signal, opened.descriptor, hedge);
+            const blob = await readResponse(opened.response, onBytes, signal, opened.descriptor, hedge);
+            const claimed = wanted === 'LOSSLESS' && opened.descriptor.quality === 'LOSSLESS';
+            if (!claimed || (await losslessKind(blob))) return blob;
+            lossy ??= blob;
+            failed = opened.descriptor.rid ?? failed;
+            from = opened.descriptor.attempt + 1;
         } catch (error) {
             if (signal?.aborted) throw error;
             lastError = error;
@@ -94,6 +132,7 @@ const downloadListen = async (
             from = opened.descriptor.attempt + 1;
         }
     }
+    if (lossy) return lossy;
     throw lastError ?? new Error('Download failed');
 };
 
@@ -102,7 +141,7 @@ const download = async (track: Track, quality: DownloadQuality, options: TrackDo
     const onBytes: BytesListener = (receivedBytes, totalBytes) =>
         options.onProgress?.({ phase: 'downloading', receivedBytes, totalBytes });
     const url = directUrl(track);
-    if (!url) return downloadListen(track, quality, onBytes, signal, options.hedge ?? false);
+    if (!url) return downloadListen(track, quality, onBytes, signal, options.hedge);
     const response = await fetch(url, signal ? { signal } : {});
     if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
     return readResponse(response, onBytes, signal, null);
@@ -123,13 +162,12 @@ export const downloadTrackBlob = async (
     const track = withAlbumPosition(source, context);
     const coverPromise = getCoverBlob(track.album?.cover ?? context.album?.cover, signal);
     const lyricsPromise = withLyrics ? fetchLyrics(track, signal ? { signal } : {}).catch(() => null) : null;
-    let blob: Blob;
+    let audio: ProcessedAudio;
     try {
-        blob = await download(track, quality, options);
+        const raw = await download(track, quality, options);
         onProgress?.({ phase: 'converting', percent: null });
-        blob = await applyAudioPostProcessing(blob, {
+        audio = await applyAudioPostProcessing(raw, {
             quality,
-            sourceQuality: track.audioQuality,
             ...(signal ? { signal } : {}),
             ...(onProgress ? { onProgress: ({ percent }) => onProgress({ phase: 'converting', percent }) } : {}),
         });
@@ -147,7 +185,7 @@ export const downloadTrackBlob = async (
         lyrics: embeddedLyricsText(lyrics),
         writeArtistsSeparately: getDownloadSettings().writeArtistsSeparately,
     });
-    const tagged = await writeAudioTags(blob, tags).catch(() => blob);
+    const tagged = await writeAudioTags(audio.blob, tags).catch(() => audio.blob);
     signal?.throwIfAborted();
-    return { blob: tagged, extension: await extensionFromBlob(tagged), lyrics, context, track };
+    return { blob: tagged, extension: await extensionFromBlob(tagged), lyrics, context, track, lossy: audio.lossy };
 };

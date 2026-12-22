@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "langue langage traduction locale français"
+        },
+        "lyricsProviders": {
+            "label": "Fournisseurs de paroles",
+            "description": "Choisis les sources utilisées pour les paroles et leur ordre",
+            "keywords": "paroles sources ordre priorité synchronisées mot à mot"
         }
     },
     "audio": {
@@ -739,7 +744,10 @@
             "version": "Version {{version}}",
             "source": "Source"
         },
-        "importFailed": "Échec de l'import"
+        "importFailed": "Échec de l'import",
+        "customDatabase": {
+            "invalid": "Saisis des adresses complètes commençant par http:// ou https://"
+        }
     },
     "units": {
         "decibels": "dB"

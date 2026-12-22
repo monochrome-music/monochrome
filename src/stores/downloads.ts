@@ -7,6 +7,7 @@ import {
     loadDownloadSettings,
     subscribeDownloadSettings,
     updateDownloadSettings,
+    cleanSpool,
     type BulkPlan,
     type DownloadJob,
     type DownloadQuality,
@@ -61,4 +62,5 @@ export const useDownloads = create<DownloadsState>((set) => {
 
 downloadManager.subscribe((jobs) => useDownloads.setState({ jobs }));
 subscribeDownloadSettings((settings) => useDownloads.setState({ settings }));
+void cleanSpool();
 void loadDownloadSettings().then(() => useDownloads.setState({ settingsLoaded: true }));

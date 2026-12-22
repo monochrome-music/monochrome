@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "sprache gebietsschema übersetzung language deutsch"
+        },
+        "lyricsProviders": {
+            "label": "Songtext-Anbieter",
+            "description": "Wähle, welche Quellen für Songtexte genutzt werden und in welcher Reihenfolge",
+            "keywords": "songtexte lyrics quellen reihenfolge priorität wortgenau"
         }
     },
     "audio": {
@@ -734,7 +739,10 @@
             "version": "Version {{version}}",
             "source": "Quellcode"
         },
-        "importFailed": "Import fehlgeschlagen"
+        "importFailed": "Import fehlgeschlagen",
+        "customDatabase": {
+            "invalid": "Gib vollständige Adressen ein, die mit http:// oder https:// beginnen"
+        }
     },
     "units": {
         "decibels": "dB"

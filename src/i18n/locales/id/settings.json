@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "bahasa language lokal terjemahan translation"
+        },
+        "lyricsProviders": {
+            "label": "Penyedia lirik",
+            "description": "Pilih sumber lirik yang digunakan dan urutannya",
+            "keywords": "lirik sumber urutan prioritas sinkron per kata"
         }
     },
     "audio": {
@@ -729,7 +734,10 @@
             "version": "Versi {{version}}",
             "source": "Sumber"
         },
-        "importFailed": "Impor gagal"
+        "importFailed": "Impor gagal",
+        "customDatabase": {
+            "invalid": "Masukkan alamat lengkap yang diawali http:// atau https://"
+        }
     },
     "units": {
         "decibels": "dB"

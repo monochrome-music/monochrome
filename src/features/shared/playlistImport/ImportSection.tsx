@@ -74,7 +74,11 @@ function FilePicker({ kind, file, onPick, disabled }: FilePickerProps) {
                 type="file"
                 hidden
                 accept={IMPORT_ACCEPT[kind]}
-                onChange={(event) => onPick(event.target.files?.[0] ?? null)}
+                onChange={(event) => {
+                    const picked = event.target.files?.[0];
+                    event.target.value = '';
+                    if (picked) onPick(picked);
+                }}
             />
             <Button size="sm" icon={<FileUp />} disabled={disabled} onClick={() => input.current?.click()}>
                 {t('shared.import.chooseFile')}
@@ -106,13 +110,9 @@ function CsvOptions({ choice, update, picker }: CsvOptionsProps) {
                     </Button>
                 ))}
             </div>
-            {choice.csvSource && (
-                <>
-                    <p className={styles.hint}>{GUIDES[choice.csvSource]}</p>
-                    {picker}
-                    <p className={styles.hint}>{t('shared.import.csvEnglish')}</p>
-                </>
-            )}
+            <p className={styles.hint}>{GUIDES[choice.csvSource]}</p>
+            {picker}
+            <p className={styles.hint}>{t('shared.import.csvEnglish')}</p>
             <label className={styles.toggle}>
                 <span className={styles.toggleText}>
                     <span>{t('shared.import.strictAlbum')}</span>

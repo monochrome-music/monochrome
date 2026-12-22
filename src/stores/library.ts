@@ -129,8 +129,16 @@ export const useLibrary = create<LibraryState>()((set, get) => {
                 listening = true;
                 onLibraryChange((change) => void reload(change));
             }
-            await Promise.all([loadFavorites(), loadPlaylists(), loadFolders(), loadHistory(), loadPinned()]);
+            const results = await Promise.allSettled([
+                ...KINDS.map((kind) => loadFavorites([kind])),
+                loadPlaylists(),
+                loadFolders(),
+                loadHistory(),
+                loadPinned(),
+            ]);
             set({ loaded: true, recents: getRecents() });
+            for (const result of results)
+                if (result.status === 'rejected') console.error('Library section failed to load', result.reason);
         },
 
         toggleFavorite,

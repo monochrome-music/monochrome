@@ -86,7 +86,10 @@
             "verification": "Falló la verificación",
             "resetEmail": "No se pudo enviar el correo de restablecimiento",
             "resetPassword": "No se pudo restablecer la contraseña",
-            "server": "Error del servidor de autenticación: {{status}}"
+            "server": "Error del servidor de autenticación: {{status}}",
+            "database": "Error de la base de datos: {{reason}}",
+            "databaseUnreachable": "No se pudo acceder a la base de datos en {{url}}. Comprueba la dirección y que permita solicitudes desde este sitio.",
+            "signedOut": "No has iniciado sesión"
         }
     },
     "probe": {
@@ -136,7 +139,8 @@
             "forbidden": "Esta canción no se puede descargar",
             "rateLimited": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
             "noStream": "No hay ningún flujo de audio disponible para esta canción",
-            "generic": "Falló la descarga. Inténtalo de nuevo."
+            "generic": "Falló la descarga. Inténtalo de nuevo.",
+            "interrupted": "Se interrumpió al cerrarse la página. Vuelve a iniciar la descarga."
         },
         "phase": {
             "resolving": "Buscando",
@@ -165,7 +169,9 @@
         "unknownTrack": "Canción desconocida",
         "importingTrack": "Importando canción…",
         "importingAlbum": "Importando álbum…",
-        "importingArtist": "Importando artista…"
+        "importingArtist": "Importando artista…",
+        "unknownColumns": "No se encontraron columnas de canción o artista. Encontradas: {{columns}}",
+        "emptyFile": "Este archivo no tiene filas para importar"
     },
     "library": {
         "folderNotFound": "No se encontró la carpeta",

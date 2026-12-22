@@ -86,7 +86,10 @@
             "verification": "Verifica non riuscita",
             "resetEmail": "Impossibile inviare l'email di reimpostazione",
             "resetPassword": "Impossibile reimpostare la password",
-            "server": "Errore del server di autenticazione: {{status}}"
+            "server": "Errore del server di autenticazione: {{status}}",
+            "database": "Errore del database: {{reason}}",
+            "databaseUnreachable": "Impossibile raggiungere il database su {{url}}. Controlla l'indirizzo e che accetti richieste da questo sito.",
+            "signedOut": "Non hai effettuato l'accesso"
         }
     },
     "probe": {
@@ -136,7 +139,8 @@
             "forbidden": "Questo brano non può essere scaricato",
             "rateLimited": "Troppe richieste. Attendi un momento e riprova.",
             "noStream": "Nessuno stream audio disponibile per questo brano",
-            "generic": "Download non riuscito. Riprova."
+            "generic": "Download non riuscito. Riprova.",
+            "interrupted": "Interrotto alla chiusura della pagina. Avvia di nuovo il download."
         },
         "phase": {
             "resolving": "Ricerca fonte",
@@ -165,7 +169,9 @@
         "unknownTrack": "Brano sconosciuto",
         "importingTrack": "Importazione del brano…",
         "importingAlbum": "Importazione dell'album…",
-        "importingArtist": "Importazione dell'artista…"
+        "importingArtist": "Importazione dell'artista…",
+        "unknownColumns": "Colonne di brano o artista non trovate. Trovate: {{columns}}",
+        "emptyFile": "Questo file non contiene righe da importare"
     },
     "library": {
         "folderNotFound": "Cartella non trovata",

@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import type { MissingTrack } from '@/engine/import';
+import { i18n } from '@/i18n';
+import { formatNumber } from '@/i18n/format';
 import { toast } from '@/ui';
 import type { ImportOutcome } from './runImport';
 
@@ -17,5 +19,6 @@ export const closeMissingTracks = (): void => useMissingImport.setState({ curren
 
 export const reportImport = (playlistName: string, outcome: ImportOutcome): void => {
     if (outcome.librarySummary) toast(outcome.librarySummary);
+    if (outcome.failed) toast.error(i18n.t('shared.import.lookupFailed', { failed: formatNumber(outcome.failed) }));
     if (outcome.missing.length) showMissingTracks(playlistName, outcome.missing);
 };

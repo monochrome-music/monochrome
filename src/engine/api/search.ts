@@ -4,6 +4,7 @@ import { rememberAlbum, rememberArtist, rememberTrack } from './entities';
 import { catalogJson, type RequestOptions } from './http';
 import { normalizeAlbum, normalizeArtist, normalizeSearch, normalizeTrack } from './normalize';
 import type { RawSearch } from './raw';
+import { explicitFirst } from '@/lib/track-version';
 
 interface SearchOptions extends RequestOptions {
     hint?: boolean;
@@ -16,6 +17,12 @@ interface KindSearchOptions extends RequestOptions {
 }
 
 const EMPTY: SearchResults = { tracks: [], albums: [], artists: [] };
+
+const trackEdition = (track: Track): string =>
+    [track.title, track.version ?? '', track.artist.name].join('\n').toLowerCase();
+
+const albumEdition = (album: Album): string =>
+    [album.title, album.type, album.artist?.name ?? ''].join('\n').toLowerCase();
 
 const results = new LruCache<string, SearchResults>(100);
 const kindResults = new LruCache<string, Track[] | Album[] | Artist[]>(200);
@@ -33,7 +40,12 @@ export const search = async (query: string, options: SearchOptions = {}): Promis
         async (signal) => {
             const params = new URLSearchParams({ q });
             if (hint) params.set('hint', '1');
-            const normalized = normalizeSearch(await catalogJson<RawSearch>(`/search?${params}`, { signal }));
+            const found = normalizeSearch(await catalogJson<RawSearch>(`/search?${params}`, { signal }));
+            const normalized = {
+                ...found,
+                tracks: explicitFirst(found.tracks, trackEdition),
+                albums: explicitFirst(found.albums, albumEdition),
+            };
             normalized.tracks.forEach(rememberTrack);
             normalized.albums.forEach(rememberAlbum);
             normalized.artists.forEach(rememberArtist);
@@ -49,7 +61,8 @@ const searchKind = async <K extends 'tracks' | 'releases' | 'artists', R, T exte
     query: string,
     options: KindSearchOptions,
     normalize: (raw: R) => T,
-    remember: (item: T) => void
+    remember: (item: T) => void,
+    arrange: (items: T[]) => T[] = (items) => items
 ): Promise<T[]> => {
     const q = query.trim();
     if (!q) return [];
@@ -62,7 +75,7 @@ const searchKind = async <K extends 'tracks' | 'releases' | 'artists', R, T exte
         async (signal) => {
             const params = new URLSearchParams({ q, limit: String(limit) });
             const raw = await catalogJson<Partial<Record<K, R[]>>>(`/search/${kind}?${params}`, { signal });
-            const items = (raw[kind] ?? []).map(normalize);
+            const items = arrange((raw[kind] ?? []).map(normalize));
             items.forEach(remember);
             kindResults.set(cacheKey, items as Track[] | Album[] | Artist[]);
             return items;
@@ -72,10 +85,14 @@ const searchKind = async <K extends 'tracks' | 'releases' | 'artists', R, T exte
 };
 
 export const searchTracks = (query: string, options: KindSearchOptions = {}): Promise<Track[]> =>
-    searchKind('tracks', query, options, normalizeTrack, rememberTrack);
+    searchKind('tracks', query, options, normalizeTrack, rememberTrack, (tracks) =>
+        explicitFirst(tracks, trackEdition)
+    );
 
 export const searchAlbums = (query: string, options: KindSearchOptions = {}): Promise<Album[]> =>
-    searchKind('releases', query, options, normalizeAlbum, rememberAlbum);
+    searchKind('releases', query, options, normalizeAlbum, rememberAlbum, (albums) =>
+        explicitFirst(albums, albumEdition)
+    );
 
 export const searchArtists = (query: string, options: KindSearchOptions = {}): Promise<Artist[]> =>
     searchKind('artists', query, options, normalizeArtist, rememberArtist);

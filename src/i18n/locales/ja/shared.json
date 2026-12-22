@@ -163,10 +163,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "{{format}}ファイルを読み込み中…",
         "addingToLibrary": "ライブラリに追加中…",
-        "creatingPlaylist": "プレイリストを作成中：{{item}}",
-        "addingTrack": "曲を追加中：{{item}}",
-        "addingAlbum": "アルバムを追加中：{{item}}",
-        "addingArtist": "アーティストを追加中：{{item}}",
         "librarySummary": "ライブラリにインポートしました：{{items}}。",
         "librarySummaryMissing_other": "ライブラリにインポートしました：{{items}}。{{count}}件が見つかりませんでした。",
         "nothingNew": "新しい項目なし",
@@ -179,7 +175,8 @@
             "exportCsv": "CSVとしてエクスポート",
             "ok": "OK",
             "listLabel_other": "見つからなかった曲（{{count}}曲）"
-        }
+        },
+        "lookupFailed": "カタログが応答せず失敗した検索: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -231,7 +228,9 @@
             "partial": "{{total}}件中{{failed}}件失敗",
             "partialNames": "{{total}}件中{{failed}}件失敗 · {{names}}",
             "savedMany_other": "{{count}}曲を保存しました",
-            "saved": "保存済み"
+            "saved": "保存済み",
+            "lossy": "ロスレス音源なし",
+            "lossyNames": "ロスレス音源なし: {{names}}"
         }
     },
     "appDownload": {

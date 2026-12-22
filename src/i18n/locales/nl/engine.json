@@ -84,7 +84,10 @@
             "verification": "Verificatie mislukt",
             "resetEmail": "Kan e-mail voor wachtwoordherstel niet versturen",
             "resetPassword": "Kan wachtwoord niet opnieuw instellen",
-            "server": "Fout van authenticatieserver: {{status}}"
+            "server": "Fout van authenticatieserver: {{status}}",
+            "database": "Databasefout: {{reason}}",
+            "databaseUnreachable": "Kan de database op {{url}} niet bereiken. Controleer het adres en of verzoeken vanaf deze site zijn toegestaan.",
+            "signedOut": "Je bent niet ingelogd"
         }
     },
     "probe": {
@@ -133,7 +136,8 @@
             "forbidden": "Dit nummer kan niet worden gedownload",
             "rateLimited": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
             "noStream": "Er is geen audiostream beschikbaar voor dit nummer",
-            "generic": "Download mislukt. Probeer het opnieuw."
+            "generic": "Download mislukt. Probeer het opnieuw.",
+            "interrupted": "Onderbroken toen de pagina werd gesloten. Start de download opnieuw."
         },
         "phase": {
             "resolving": "Opzoeken",
@@ -159,7 +163,9 @@
         "unknownTrack": "Onbekend nummer",
         "importingTrack": "Nummer importeren…",
         "importingAlbum": "Album importeren…",
-        "importingArtist": "Artiest importeren…"
+        "importingArtist": "Artiest importeren…",
+        "unknownColumns": "Geen kolommen voor nummer of artiest gevonden. Gevonden: {{columns}}",
+        "emptyFile": "Dit bestand bevat geen rijen om te importeren"
     },
     "library": {
         "folderNotFound": "Map niet gevonden",

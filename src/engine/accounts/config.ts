@@ -12,8 +12,15 @@ const TOKEN_KEY = 'monochrome-auth-token';
 
 export const authBaseUrl = (): string => readString('monochrome-auth-url') || window.__AUTH_URL__ || DEFAULT_BASE_URL;
 
-export const dataBaseUrl = (): string =>
-    window.__POCKETBASE_URL__ || readString('monochrome-pocketbase-url') || DEFAULT_BASE_URL;
+const customDataUrl = (): string =>
+    (window.__POCKETBASE_URL__ || readString('monochrome-pocketbase-url') || '')
+        .trim()
+        .replace(/\/_?\/*$/, '')
+        .replace(/\/+$/, '');
+
+export const hasCustomDatabase = (): boolean => customDataUrl() !== '';
+
+export const dataBaseUrl = (): string => customDataUrl() || DEFAULT_BASE_URL;
 
 export const getAuthToken = (): string => readString(TOKEN_KEY) ?? '';
 

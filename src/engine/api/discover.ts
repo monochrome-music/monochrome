@@ -5,6 +5,7 @@ import { API_ROOT, getJson } from './http';
 import { normalizeAlbum, normalizeArtist, normalizeTrack } from './normalize';
 import type { RawArtist, RawRelease, RawTrack } from './raw';
 
+const TIMEOUT_MS = 90_000;
 const DISCOVER_URL = `${API_ROOT}/v2/discover`;
 
 export interface Genre {
@@ -30,7 +31,7 @@ const discover = <T>(path: string, params: Record<string, string | number | unde
     for (const [key, value] of Object.entries(params))
         if (value !== undefined && value !== '') query.set(key, String(value));
     const qs = query.toString();
-    return getJson<T>(`${DISCOVER_URL}${path}${qs ? `?${qs}` : ''}`);
+    return getJson<T>(`${DISCOVER_URL}${path}${qs ? `?${qs}` : ''}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
 };
 
 const tracksOf = (raw: RawTrack[] = []): Track[] => {
@@ -80,10 +81,15 @@ export const recommendedTracks = async (
     return tracksOf(data.tracks);
 };
 
-export const recommendedAlbums = async (seeds: readonly Seed[], { limit = 12 }: Options = {}): Promise<Album[]> => {
+export const recommendedAlbums = async (
+    seeds: readonly Seed[],
+    { limit = 12, skipCache = false }: Options = {}
+): Promise<Album[]> => {
     const ids = seedIds(seeds, 5);
     if (!ids) return [];
-    return albumsOf((await discover<{ albums?: RawRelease[] }>('/albums', { ids, limit })).albums);
+    return albumsOf(
+        (await discover<{ albums?: RawRelease[] }>('/albums', { ids, limit, fresh: skipCache ? 1 : undefined })).albums
+    );
 };
 
 const artistPath = (artist: Pick<Artist, 'id' | 'name'>, kind: string) =>

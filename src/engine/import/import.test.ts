@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { ApiError } from '../api/errors';
 import type { Album, Artist, Track } from '../types';
 import { readCsvDocument } from './csv';
 import { importCsv, isLibraryImport } from './csv-import';
@@ -117,7 +118,7 @@ describe('CSV', () => {
                 'Track,Nope,Nobody,,\n' +
                 'Album,,Daft Punk,Discovery,\n' +
                 'Artist,,Daft Punk,,',
-            { search, rowDelayMs: 0, strictArtistMatch: true }
+            { search, retryDelayMs: 0, strictArtistMatch: true }
         );
         expect(result.tracks.map((t) => t.id)).toEqual(['1']);
         expect([...result.favorites.track]).toEqual(['1']);
@@ -127,6 +128,91 @@ describe('CSV', () => {
         expect(result.missingItems).toEqual([{ type: 'track', title: 'Nope', artist: 'Nobody', album: '', isrc: '' }]);
         expect(search.queries[0]).toBe('"One More Time" Daft Punk');
         expect(isLibraryImport(result)).toBe(true);
+    });
+});
+
+describe('large CSV imports', () => {
+    const PLAYLISTS = 172;
+    const ROWS = 13_000;
+    const UNIQUE = 9000;
+    const HEADER = '\uFEFFTrack name,Artist name,Album,Playlist name,Type,ISRC\r\n';
+    const rows = Array.from({ length: ROWS }, (_, i) => {
+        const song = i % UNIQUE;
+        return `"Song ${song}","Artist ${song}","Album ${song}","List ${i % PLAYLISTS}",Playlist,`;
+    }).join('\r\n');
+
+    const catalog = (fail: (query: string, call: number) => Error | null = () => null) => {
+        const stats = { calls: 0, active: 0, peak: 0 };
+        const search: ImportSearch = {
+            tracks: async (query) => {
+                const call = ++stats.calls;
+                stats.peak = Math.max(stats.peak, ++stats.active);
+                await Promise.resolve();
+                stats.active--;
+                const error = fail(query, call);
+                if (error) throw error;
+                const song = /Song (\d+)/.exec(query)?.[1] ?? '';
+                return [track(song, `Song ${song}`, `Artist ${song}`)];
+            },
+            albums: async () => [],
+            artists: async () => [],
+        };
+        return { search, stats };
+    };
+
+    test('looks up each unique song once, in parallel, and keeps playlist order', async () => {
+        const { search, stats } = catalog();
+        const result = await importCsv(HEADER + rows, { search, retryDelayMs: 0, strictArtistMatch: true });
+        expect(result.tracks).toHaveLength(ROWS);
+        expect(result.playlists.size).toBe(PLAYLISTS);
+        expect(stats.calls).toBe(UNIQUE);
+        expect(stats.peak).toBe(8);
+        expect(
+            result.playlists
+                .get('List 3')
+                ?.slice(0, 3)
+                .map((t) => t.id)
+        ).toEqual(['3', '175', '347']);
+    });
+
+    test('rides out rate limits and reports lookups that keep failing', async () => {
+        const { search } = catalog((query, call) => {
+            if (query.includes('"Song 5"')) return new ApiError('down', 503, '');
+            return call % 7 === 0 ? new ApiError('slow down', 429, '') : null;
+        });
+        const result = await importCsv(HEADER + rows.split('\r\n').slice(0, 300).join('\r\n'), {
+            search,
+            retryDelayMs: 0,
+        });
+        expect(result.failed).toBe(1);
+        expect(result.missingItems.map((item) => item.title)).toEqual(['Song 5']);
+        expect(result.tracks).toHaveLength(299);
+    });
+
+    test('gives up with the real error when the catalog is unreachable', async () => {
+        const { search, stats } = catalog(() => new TypeError('Failed to fetch'));
+        await expect(importCsv(HEADER + rows, { search, retryDelayMs: 0 })).rejects.toThrow('Failed to fetch');
+        expect(stats.calls).toBeLessThan(400);
+    });
+
+    test('explains unusable files instead of doing nothing', async () => {
+        await expect(importCsv('Titel,Interpret\nA,B')).rejects.toThrow(/Titel, Interpret/);
+        await expect(importCsv('')).rejects.toThrow();
+        await expect(importCsv('title,artist')).rejects.toThrow();
+    });
+
+    test('reads semicolon and tab separated files', () => {
+        for (const text of ['sep=;\ntitle;artist\n"A;1";B', 'title\tartist\nA;1\tB']) {
+            expect(readCsvDocument(text).items[0]).toMatchObject({ title: 'A;1', artist: 'B' });
+        }
+    });
+
+    test('picks the explicit edition when the file does not say', () => {
+        const clean = track('1', 'HUMBLE.', 'Kendrick Lamar');
+        const dirty = { ...track('2', 'HUMBLE.', 'Kendrick Lamar'), explicit: true };
+        const query = { title: 'HUMBLE.', artist: 'Kendrick Lamar' };
+        expect(findBestMatch([clean, dirty], query)).toBe(dirty);
+        expect(findBestMatch([clean, dirty], { ...query, explicit: false })).toBe(clean);
     });
 });
 
@@ -160,14 +246,14 @@ describe('playlist formats', () => {
 
     test('resolves entries with the first search hit; M3U allows missing artist', async () => {
         const search = fakeSearch([track('9', 'Lonely', 'X')]);
-        const result = await importPlaylistFile('m3u', '#EXTINF:1,Lonely\na.mp3', { search, rowDelayMs: 0 });
+        const result = await importPlaylistFile('m3u', '#EXTINF:1,Lonely\na.mp3', { search, retryDelayMs: 0 });
         expect(result.tracks.map((t) => t.id)).toEqual(['9']);
         expect(search.queries).toEqual(['Lonely']);
         const empty = await importPlaylistFile('xspf', '<playlist><track><title>A</title></track></playlist>', {
             search,
-            rowDelayMs: 0,
+            retryDelayMs: 0,
         });
-        expect(empty).toEqual({ tracks: [], missingTracks: [] });
+        expect(empty).toEqual({ tracks: [], missingTracks: [], failed: 0 });
     });
 });
 

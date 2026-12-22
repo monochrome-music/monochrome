@@ -347,6 +347,11 @@
         },
         "language": {
             "keywords": "language locale translation"
+        },
+        "lyricsProviders": {
+            "label": "Lyrics providers",
+            "description": "Choose which sources are used for lyrics, and in what order",
+            "keywords": "lyrics sources order priority word synced"
         }
     },
     "audio": {
@@ -776,7 +781,8 @@
             "pocketbase": "PocketBase URL",
             "auth": "Auth server URL",
             "save": "Save & reload",
-            "reset": "Reset to default"
+            "reset": "Reset to default",
+            "invalid": "Enter full addresses starting with http:// or https://"
         },
         "settingsBackup": {
             "label": "Settings Backup",

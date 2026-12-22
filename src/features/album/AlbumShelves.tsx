@@ -29,7 +29,7 @@ export function AlbumShelves({ album }: { album: Album }) {
     );
     const page = discography.data;
     const more = { ...discography, data: page && related(page.albums, album) };
-    const eps = { ...discography, data: page && related(page.eps, album) };
+    const eps = { ...discography, error: null, data: page && related(page.eps, album) };
 
     return (
         <div className={styles.shelves}>

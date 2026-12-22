@@ -26,9 +26,30 @@ export const parseExplicit = (value: string | null | undefined): boolean | null 
     return null;
 };
 
+const UNKNOWN_TARGET_FIT = 0.2;
+
 export const explicitFit = (candidate: { explicit?: boolean }, targetExplicit: boolean | null | undefined): number => {
-    if (targetExplicit !== true || typeof candidate.explicit !== 'boolean') return 0;
+    if (targetExplicit === false || typeof candidate.explicit !== 'boolean') return 0;
+    if (targetExplicit !== true) return candidate.explicit ? UNKNOWN_TARGET_FIT : 0;
     return candidate.explicit ? 1 : -2;
+};
+
+export const explicitFirst = <T extends { explicit: boolean }>(
+    items: readonly T[],
+    editionOf: (item: T) => string
+): T[] => {
+    const slots = new Map<string, number[]>();
+    items.forEach((item, index) => {
+        const edition = editionOf(item);
+        slots.set(edition, [...(slots.get(edition) ?? []), index]);
+    });
+    const ordered = [...items];
+    for (const indexes of slots.values()) {
+        const group = indexes.map((index) => items[index] as T);
+        group.sort((a, b) => Number(b.explicit) - Number(a.explicit));
+        indexes.forEach((slot, rank) => (ordered[slot] = group[rank] as T));
+    }
+    return ordered;
 };
 
 export const preferExplicit = <T extends { explicit?: boolean }>(

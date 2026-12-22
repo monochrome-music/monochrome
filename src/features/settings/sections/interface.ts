@@ -1,4 +1,5 @@
 import { EditorsPicksSourceRow } from '../panels/EditorsPicksSourceRow';
+import { LyricsProviders } from '../panels/LyricsProviders';
 import { RomajiRow } from '../panels/RomajiRow';
 import { SidebarItems } from '../panels/SidebarItems';
 import { LANGUAGES } from '@/i18n/languages';
@@ -126,6 +127,13 @@ export const interfaceTab: SettingsTab = {
                     label: 'settings.interface.romaji.label',
                     description: 'settings.interface.romaji.description',
                     Component: RomajiRow,
+                },
+                {
+                    kind: 'custom',
+                    label: 'settings.interface.lyricsProviders.label',
+                    description: 'settings.interface.lyricsProviders.description',
+                    keywords: 'settings.interface.lyricsProviders.keywords',
+                    Component: LyricsProviders,
                 },
             ],
         },

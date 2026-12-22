@@ -84,7 +84,10 @@
             "verification": "Bestätigung fehlgeschlagen",
             "resetEmail": "E-Mail zum Zurücksetzen konnte nicht gesendet werden",
             "resetPassword": "Passwort konnte nicht zurückgesetzt werden",
-            "server": "Fehler des Anmeldeservers: {{status}}"
+            "server": "Fehler des Anmeldeservers: {{status}}",
+            "database": "Datenbankfehler: {{reason}}",
+            "databaseUnreachable": "Die Datenbank unter {{url}} ist nicht erreichbar. Prüf die Adresse und ob sie Anfragen von dieser Seite zulässt.",
+            "signedOut": "Du bist nicht angemeldet"
         }
     },
     "probe": {
@@ -133,7 +136,8 @@
             "forbidden": "Dieser Titel kann nicht heruntergeladen werden",
             "rateLimited": "Zu viele Anfragen. Bitte warte einen Moment und versuch es erneut.",
             "noStream": "Für diesen Titel ist kein Audiostream verfügbar",
-            "generic": "Download fehlgeschlagen. Bitte versuch es erneut."
+            "generic": "Download fehlgeschlagen. Bitte versuch es erneut.",
+            "interrupted": "Beim Schließen der Seite unterbrochen. Starte den Download erneut."
         },
         "phase": {
             "resolving": "Wird ermittelt",
@@ -159,7 +163,9 @@
         "unknownTrack": "Unbekannter Titel",
         "importingTrack": "Titel wird importiert…",
         "importingAlbum": "Album wird importiert…",
-        "importingArtist": "Künstler wird importiert…"
+        "importingArtist": "Künstler wird importiert…",
+        "unknownColumns": "Keine Titel- oder Künstlerspalten gefunden. Vorhanden: {{columns}}",
+        "emptyFile": "Diese Datei enthält keine Zeilen zum Importieren"
     },
     "library": {
         "folderNotFound": "Ordner nicht gefunden",

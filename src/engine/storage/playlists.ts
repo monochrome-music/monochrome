@@ -2,7 +2,7 @@ import { i18n } from '@/i18n';
 import { uuid } from '@/lib/id';
 import type { Id, Track, UserPlaylist } from '../types';
 import { emitLibraryChange } from './events';
-import { deleteOne, getAll, getOne, putOne } from './idb';
+import { deleteOne, getAll, getOne, putOne, transact } from './idb';
 import type { StoredUserPlaylist } from './stored';
 import { decodeUserPlaylist, encodeUserPlaylist } from './wire-playlists';
 
@@ -53,27 +53,38 @@ const uniqueTracks = (tracks: readonly Track[]): Track[] => {
     });
 };
 
+const draftPlaylist = (
+    name: string,
+    tracks: readonly Track[],
+    { cover = null, description = '' }: CreatePlaylistOptions = {},
+    now = Date.now()
+): UserPlaylist => ({
+    id: uuid(),
+    name,
+    description,
+    cover,
+    tracks: uniqueTracks(tracks),
+    createdAt: now,
+    updatedAt: now,
+    numberOfTracks: 0,
+    images: [],
+    isPublic: false,
+});
+
 export const createPlaylist = (
     name: string,
     tracks: readonly Track[] = [],
-    { cover = null, description = '' }: CreatePlaylistOptions = {}
-): Promise<UserPlaylist> => {
+    options?: CreatePlaylistOptions
+): Promise<UserPlaylist> => save(draftPlaylist(name, tracks, options), 'create');
+
+export const createPlaylists = async (lists: Iterable<readonly [string, readonly Track[]]>): Promise<void> => {
     const now = Date.now();
-    return save(
-        {
-            id: uuid(),
-            name,
-            description,
-            cover,
-            tracks: uniqueTracks(tracks),
-            createdAt: now,
-            updatedAt: now,
-            numberOfTracks: 0,
-            images: [],
-            isPublic: false,
-        },
-        'create'
+    const rows = [...lists].map(([name, tracks], index) =>
+        encodeUserPlaylist(withMetadata(draftPlaylist(name, tracks, {}, now - index)))
     );
+    await transact(STORE, 'readwrite', (tx) => {
+        for (const row of rows) tx.objectStore(STORE).put(row);
+    });
 };
 
 export const getPlaylist = async (id: Id): Promise<UserPlaylist | undefined> => {

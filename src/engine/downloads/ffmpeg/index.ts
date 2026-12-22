@@ -18,12 +18,43 @@ interface FfmpegOptions {
 
 const STALL_MS = 90_000;
 
+const MAX_WORKERS = 2;
+const CORE_TIMEOUT_MS = 120_000;
+
+let workers = 0;
+const waiting: (() => void)[] = [];
+
+const acquireWorker = async (signal?: AbortSignal): Promise<void> => {
+    if (workers >= MAX_WORKERS) {
+        await new Promise<void>((resolve, reject) => {
+            const start = () => {
+                signal?.removeEventListener('abort', cancel);
+                resolve();
+            };
+            const cancel = () => {
+                waiting.splice(waiting.indexOf(start), 1);
+                reject(new FfmpegError('FFMPEG aborted'));
+            };
+            waiting.push(start);
+            signal?.addEventListener('abort', cancel, { once: true });
+        });
+        return;
+    }
+    workers += 1;
+};
+
+const releaseWorker = () => {
+    const next = waiting.shift();
+    if (next) next();
+    else workers -= 1;
+};
+
 const absolute = (url: string) => new URL(url, self.location.href).href;
 
 let wasmBlobURL: Promise<string> | null = null;
 
 const gunzipToURL = async (url: string): Promise<string> => {
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(CORE_TIMEOUT_MS) });
     if (!response.ok) throw new FfmpegError(`FFmpeg core failed to load (${response.status})`);
     const bytes = await response.blob();
     const magic = new Uint8Array(await bytes.slice(0, 2).arrayBuffer());
@@ -43,10 +74,7 @@ const resolveWasmURL = (): Promise<string> => {
     return wasmBlobURL;
 };
 
-export const runFfmpeg = async (
-    input: Blob,
-    { args, output, signal, onProgress, onLog }: FfmpegOptions
-): Promise<Blob> => {
+const runWorker = async (input: Blob, { args, output, signal, onProgress, onLog }: FfmpegOptions): Promise<Blob> => {
     if (signal?.aborted) throw new FfmpegError('FFMPEG aborted');
     const [buffer, wasm] = await Promise.all([input.arrayBuffer(), resolveWasmURL()]);
     const worker = new Worker(new URL('./ffmpeg.worker.ts', import.meta.url), { type: 'module' });
@@ -91,16 +119,12 @@ export const runFfmpeg = async (
     });
 };
 
-export const probeFfmpeg = async (input: Blob, signal?: AbortSignal): Promise<string[]> => {
-    const lines: string[] = [];
-    const options: FfmpegOptions = {
-        args: ['-t', '0.01'],
-        output: { name: 'output.wav', mime: 'audio/wav' },
-        onLog: (line) => lines.push(line),
-        ...(signal ? { signal } : {}),
-    };
-    await runFfmpeg(input, options).catch((error: unknown) => {
-        if (signal?.aborted) throw error;
-    });
-    return lines;
+export const runFfmpeg = async (input: Blob, options: FfmpegOptions): Promise<Blob> => {
+    if (options.signal?.aborted) throw new FfmpegError('FFMPEG aborted');
+    await acquireWorker(options.signal);
+    try {
+        return await runWorker(input, options);
+    } finally {
+        releaseWorker();
+    }
 };

@@ -2,6 +2,7 @@ export interface LyricsData {
     synced: string | null;
     plain: string | null;
     provider: string;
+    ttml?: string | null;
 }
 
 export interface LyricWord {

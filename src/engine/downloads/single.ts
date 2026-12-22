@@ -12,6 +12,7 @@ import { writerEntry, type DownloadWriter, type WriterEntry } from './writers';
 interface SingleDownloadResult {
     blob: Blob;
     path: string;
+    lossy: boolean;
 }
 
 interface SingleDownloadOptions {
@@ -25,9 +26,9 @@ export const runSingleDownload = async (
     writer: DownloadWriter,
     { signal, onProgress }: SingleDownloadOptions
 ): Promise<SingleDownloadResult> => {
-    const { track, blob, extension, context, lyrics } = await downloadTrackBlob(source, quality, {
+    const { track, blob, extension, context, lyrics, lossy } = await downloadTrackBlob(source, quality, {
         signal,
-        hedge: true,
+        hedge: 'single',
         ...(onProgress ? { onProgress } : {}),
     });
     const settings = getDownloadSettings();
@@ -50,5 +51,5 @@ export const runSingleDownload = async (
             yield* entries;
         })()
     );
-    return { blob, path };
+    return { blob, path, lossy };
 };

@@ -163,10 +163,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "Đang đọc tệp {{format}}…",
         "addingToLibrary": "Đang thêm vào thư viện…",
-        "creatingPlaylist": "Đang tạo danh sách phát: {{item}}",
-        "addingTrack": "Đang thêm bài hát: {{item}}",
-        "addingAlbum": "Đang thêm album: {{item}}",
-        "addingArtist": "Đang thêm nghệ sĩ: {{item}}",
         "librarySummary": "Đã nhập vào thư viện: {{items}}.",
         "librarySummaryMissing_other": "Đã nhập vào thư viện: {{items}}. Không tìm thấy {{count}} mục.",
         "nothingNew": "không có gì mới",
@@ -179,7 +175,8 @@
             "exportCsv": "Xuất dạng CSV",
             "ok": "OK",
             "listLabel_other": "{{count}} bài hát bị thiếu"
-        }
+        },
+        "lookupFailed": "Lượt tra cứu thất bại vì danh mục không phản hồi: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -231,7 +228,9 @@
             "partial": "{{failed}}/{{total}} thất bại",
             "partialNames": "{{failed}}/{{total}} thất bại · {{names}}",
             "savedMany_other": "Đã lưu {{count}} bài hát",
-            "saved": "Đã lưu"
+            "saved": "Đã lưu",
+            "lossy": "Không có nguồn lossless",
+            "lossyNames": "Không có nguồn lossless: {{names}}"
         }
     },
     "appDownload": {

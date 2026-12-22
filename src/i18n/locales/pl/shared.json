@@ -187,10 +187,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "Odczytywanie pliku {{format}}…",
         "addingToLibrary": "Dodawanie do biblioteki…",
-        "creatingPlaylist": "Tworzenie playlisty: {{item}}",
-        "addingTrack": "Dodawanie utworu: {{item}}",
-        "addingAlbum": "Dodawanie albumu: {{item}}",
-        "addingArtist": "Dodawanie wykonawcy: {{item}}",
         "librarySummary": "Zaimportowano do biblioteki: {{items}}.",
         "librarySummaryMissing_one": "Zaimportowano do biblioteki: {{items}}. Nie udało się znaleźć {{count}} elementu.",
         "librarySummaryMissing_few": "Zaimportowano do biblioteki: {{items}}. Nie udało się znaleźć {{count}} elementów.",
@@ -209,7 +205,8 @@
             "listLabel_few": "{{count}} brakujące utwory",
             "listLabel_many": "{{count}} brakujących utworów",
             "listLabel_other": "{{count}} brakującego utworu"
-        }
+        },
+        "lookupFailed": "Wyszukiwania nieudane z powodu braku odpowiedzi katalogu: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -276,7 +273,9 @@
             "savedMany_few": "Zapisano {{count}} utwory",
             "savedMany_many": "Zapisano {{count}} utworów",
             "savedMany_other": "Zapisano {{count}} utworu",
-            "saved": "Zapisano"
+            "saved": "Zapisano",
+            "lossy": "Brak źródła bezstratnego",
+            "lossyNames": "Brak źródła bezstratnego: {{names}}"
         }
     },
     "appDownload": {

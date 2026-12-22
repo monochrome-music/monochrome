@@ -163,10 +163,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "正在讀取 {{format}} 檔案…",
         "addingToLibrary": "正在加入音樂庫…",
-        "creatingPlaylist": "正在建立播放清單：{{item}}",
-        "addingTrack": "正在新增歌曲：{{item}}",
-        "addingAlbum": "正在新增專輯：{{item}}",
-        "addingArtist": "正在新增藝人：{{item}}",
         "librarySummary": "已匯入音樂庫：{{items}}。",
         "librarySummaryMissing_other": "已匯入音樂庫：{{items}}。有 {{count}} 個項目找不到。",
         "nothingNew": "沒有新項目",
@@ -179,7 +175,8 @@
             "exportCsv": "匯出為 CSV",
             "ok": "確定",
             "listLabel_other": "{{count}} 首找不到的歌曲"
-        }
+        },
+        "lookupFailed": "因曲庫沒有回應而失敗的查找：{{failed}}"
     },
     "quality": {
         "tiers": {
@@ -231,7 +228,9 @@
             "partial": "{{total}} 個中有 {{failed}} 個失敗",
             "partialNames": "{{total}} 個中有 {{failed}} 個失敗 · {{names}}",
             "savedMany_other": "已儲存 {{count}} 首歌曲",
-            "saved": "已儲存"
+            "saved": "已儲存",
+            "lossy": "沒有無損音源",
+            "lossyNames": "沒有無損音源：{{names}}"
         }
     },
     "appDownload": {

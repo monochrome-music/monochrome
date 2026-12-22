@@ -30,6 +30,8 @@ export interface CsvItem {
 
 interface CsvDocument {
     format: CsvFormat;
+    headers: string[];
+    usable: boolean;
     items: CsvItem[];
 }
 
@@ -81,11 +83,22 @@ const inferType = (typeValue: string, title: string, artist: string, album: stri
     return 'track';
 };
 
+const DELIMITERS = [',', ';', '\t'];
+
+const detectDelimiter = (text: string): string => {
+    const header = text.slice(0, text.search(/[\r\n]|$/));
+    const width = (delimiter: string) => parseCsv(header, delimiter)[0]?.length ?? 0;
+    return DELIMITERS.reduce((best, delimiter) => (width(delimiter) > width(best) ? delimiter : best));
+};
+
 export const readCsvDocument = (text: string): CsvDocument => {
-    const rows = parseCsv(text.trim());
+    const source = text.trim().replace(/^sep=.[^\S\r\n]*\r?\n/i, '');
+    const rows = parseCsv(source, detectDelimiter(source));
     const [header, ...body] = rows;
-    if (!header || !body.length) return { format: 'unknown', items: [] };
-    const columns = mapCsvHeaders(header);
+    const headers = (header ?? []).map((name) => name.trim()).filter(Boolean);
+    const columns = mapCsvHeaders(header ?? []);
+    const usable = columns.artist !== undefined || columns.isrc !== undefined;
+    if (!body.length) return { format: 'unknown', headers, usable, items: [] };
     const cell = (row: string[], column: Column): string => {
         const index = columns[column];
         return index === undefined ? '' : (row[index] ?? '').trim();
@@ -108,5 +121,5 @@ export const readCsvDocument = (text: string): CsvDocument => {
                 favorite: typeValue.includes('favorite'),
             };
         });
-    return { format: detectFormat(columns), items };
+    return { format: detectFormat(columns), headers, usable, items };
 };

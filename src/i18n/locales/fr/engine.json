@@ -86,7 +86,10 @@
             "verification": "Échec de la vérification",
             "resetEmail": "Impossible d'envoyer l'e-mail de réinitialisation",
             "resetPassword": "Impossible de réinitialiser le mot de passe",
-            "server": "Erreur du serveur d'authentification : {{status}}"
+            "server": "Erreur du serveur d'authentification : {{status}}",
+            "database": "Erreur de la base de données : {{reason}}",
+            "databaseUnreachable": "Impossible de joindre la base de données à l'adresse {{url}}. Vérifie l'adresse et qu'elle autorise les requêtes de ce site.",
+            "signedOut": "Tu n'es pas connecté(e)"
         }
     },
     "probe": {
@@ -136,7 +139,8 @@
             "forbidden": "Ce titre ne peut pas être téléchargé",
             "rateLimited": "Trop de requêtes. Patientez un instant, puis réessayez.",
             "noStream": "Aucun flux audio n'est disponible pour ce titre",
-            "generic": "Échec du téléchargement. Veuillez réessayer."
+            "generic": "Échec du téléchargement. Veuillez réessayer.",
+            "interrupted": "Interrompu à la fermeture de la page. Relance le téléchargement."
         },
         "phase": {
             "resolving": "Préparation",
@@ -165,7 +169,9 @@
         "unknownTrack": "Titre inconnu",
         "importingTrack": "Importation du titre…",
         "importingAlbum": "Importation de l'album…",
-        "importingArtist": "Importation de l'artiste…"
+        "importingArtist": "Importation de l'artiste…",
+        "unknownColumns": "Colonnes de titre ou d'artiste introuvables. Trouvées : {{columns}}",
+        "emptyFile": "Ce fichier ne contient aucune ligne à importer"
     },
     "library": {
         "folderNotFound": "Dossier introuvable",

@@ -171,10 +171,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "{{format}} dosyası okunuyor…",
         "addingToLibrary": "Kitaplığa ekleniyor…",
-        "creatingPlaylist": "Çalma listesi oluşturuluyor: {{item}}",
-        "addingTrack": "Parça ekleniyor: {{item}}",
-        "addingAlbum": "Albüm ekleniyor: {{item}}",
-        "addingArtist": "Sanatçı ekleniyor: {{item}}",
         "librarySummary": "Kitaplığa aktarılanlar: {{items}}.",
         "librarySummaryMissing_one": "Kitaplığa aktarılanlar: {{items}}. {{count}} öğe bulunamadı.",
         "librarySummaryMissing_other": "Kitaplığa aktarılanlar: {{items}}. {{count}} öğe bulunamadı.",
@@ -189,7 +185,8 @@
             "ok": "Tamam",
             "listLabel_one": "{{count}} eksik parça",
             "listLabel_other": "{{count}} eksik parça"
-        }
+        },
+        "lookupFailed": "Katalog yanıt vermediği için başarısız olan aramalar: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -246,7 +243,9 @@
             "partialNames": "{{failed}}/{{total}} başarısız · {{names}}",
             "savedMany_one": "{{count}} parça kaydedildi",
             "savedMany_other": "{{count}} parça kaydedildi",
-            "saved": "Kaydedildi"
+            "saved": "Kaydedildi",
+            "lossy": "Kayıpsız kaynak yok",
+            "lossyNames": "Kayıpsız kaynak yok: {{names}}"
         }
     },
     "appDownload": {

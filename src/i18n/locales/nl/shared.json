@@ -171,10 +171,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "{{format}}-bestand lezen…",
         "addingToLibrary": "Toevoegen aan bibliotheek…",
-        "creatingPlaylist": "Playlist maken: {{item}}",
-        "addingTrack": "Nummer toevoegen: {{item}}",
-        "addingAlbum": "Album toevoegen: {{item}}",
-        "addingArtist": "Artiest toevoegen: {{item}}",
         "librarySummary": "Geïmporteerd in bibliotheek: {{items}}.",
         "librarySummaryMissing_one": "Geïmporteerd in bibliotheek: {{items}}. {{count}} item is niet gevonden.",
         "librarySummaryMissing_other": "Geïmporteerd in bibliotheek: {{items}}. {{count}} items zijn niet gevonden.",
@@ -189,7 +185,8 @@
             "ok": "OK",
             "listLabel_one": "{{count}} ontbrekend nummer",
             "listLabel_other": "{{count}} ontbrekende nummers"
-        }
+        },
+        "lookupFailed": "Zoekopdrachten die mislukten omdat de catalogus niet reageerde: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -246,7 +243,9 @@
             "partialNames": "{{failed}} van {{total}} mislukt · {{names}}",
             "savedMany_one": "{{count}} nummer opgeslagen",
             "savedMany_other": "{{count}} nummers opgeslagen",
-            "saved": "Opgeslagen"
+            "saved": "Opgeslagen",
+            "lossy": "Geen lossless bron",
+            "lossyNames": "Geen lossless bron: {{names}}"
         }
     },
     "appDownload": {

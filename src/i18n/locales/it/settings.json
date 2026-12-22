@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "lingua lingue traduzione italiano locale idioma"
+        },
+        "lyricsProviders": {
+            "label": "Fornitori di testi",
+            "description": "Scegli quali fonti usare per i testi e in che ordine",
+            "keywords": "testi fonti ordine priorità sincronizzati parola per parola"
         }
     },
     "audio": {
@@ -739,7 +744,10 @@
             "version": "Versione {{version}}",
             "source": "Sorgente"
         },
-        "importFailed": "Importazione non riuscita"
+        "importFailed": "Importazione non riuscita",
+        "customDatabase": {
+            "invalid": "Inserisci indirizzi completi che iniziano con http:// o https://"
+        }
     },
     "units": {
         "decibels": "dB"

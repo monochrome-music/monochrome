@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "язык локализация перевод русский language locale translation"
+        },
+        "lyricsProviders": {
+            "label": "Источники текстов",
+            "description": "Выберите, какие источники текстов использовать и в каком порядке",
+            "keywords": "тексты песен источники порядок приоритет пословная синхронизация"
         }
     },
     "audio": {
@@ -744,7 +749,10 @@
             "version": "Версия {{version}}",
             "source": "Исходный код"
         },
-        "importFailed": "Не удалось импортировать"
+        "importFailed": "Не удалось импортировать",
+        "customDatabase": {
+            "invalid": "Введите полные адреса, начинающиеся с http:// или https://"
+        }
     },
     "units": {
         "decibels": "dB"

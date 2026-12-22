@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "שפה עברית תרגום אזור language locale translation"
+        },
+        "lyricsProviders": {
+            "label": "ספקי מילים",
+            "description": "בחירת המקורות למילות השירים והסדר שלהם",
+            "keywords": "מילים שירים מקורות סדר עדיפות סנכרון מילה"
         }
     },
     "audio": {
@@ -739,7 +744,10 @@
             "version": "גרסה {{version}}",
             "source": "קוד מקור"
         },
-        "importFailed": "הייבוא נכשל"
+        "importFailed": "הייבוא נכשל",
+        "customDatabase": {
+            "invalid": "יש להזין כתובות מלאות שמתחילות ב-http:// או https://"
+        }
     },
     "units": {
         "decibels": "dB"

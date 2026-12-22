@@ -84,7 +84,10 @@
             "verification": "Doğrulama başarısız oldu",
             "resetEmail": "Sıfırlama e-postası gönderilemedi",
             "resetPassword": "Şifre sıfırlanamadı",
-            "server": "Kimlik doğrulama sunucusu hatası: {{status}}"
+            "server": "Kimlik doğrulama sunucusu hatası: {{status}}",
+            "database": "Veritabanı hatası: {{reason}}",
+            "databaseUnreachable": "{{url}} adresindeki veritabanına ulaşılamadı. Adresi ve bu siteden gelen isteklere izin verdiğini kontrol et.",
+            "signedOut": "Oturum açmadın"
         }
     },
     "probe": {
@@ -133,7 +136,8 @@
             "forbidden": "Bu parça indirilemez",
             "rateLimited": "Çok fazla istek. Lütfen biraz bekleyip tekrar dene.",
             "noStream": "Bu parça için kullanılabilir ses akışı yok",
-            "generic": "İndirme başarısız oldu. Lütfen tekrar dene."
+            "generic": "İndirme başarısız oldu. Lütfen tekrar dene.",
+            "interrupted": "Sayfa kapanınca yarıda kaldı. İndirmeyi yeniden başlat."
         },
         "phase": {
             "resolving": "Çözümleniyor",
@@ -159,7 +163,9 @@
         "unknownTrack": "Bilinmeyen parça",
         "importingTrack": "Parça içe aktarılıyor…",
         "importingAlbum": "Albüm içe aktarılıyor…",
-        "importingArtist": "Sanatçı içe aktarılıyor…"
+        "importingArtist": "Sanatçı içe aktarılıyor…",
+        "unknownColumns": "Parça veya sanatçı sütunu bulunamadı. Bulunanlar: {{columns}}",
+        "emptyFile": "Bu dosyada içe aktarılacak satır yok"
     },
     "library": {
         "folderNotFound": "Klasör bulunamadı",

@@ -2,8 +2,10 @@ import type { Track } from '../types';
 import { LruCache } from '../api/cache';
 import type { RequestOptions } from '../api/http';
 import { isAbortError } from '@/lib/async';
-import { fetchLyricsLrc, trackLookup } from './remote';
+import { applyProviderPrefs, hasCustomProviders, LYRICS_PROVIDERS, providerOf, providerPrefsKey } from './providers';
+import { fetchLyricsLrc, fetchLyricSources, trackLookup, type LyricsLookup } from './remote';
 import type { LyricsData } from './types';
+import { sourceText, wordSyncedTtml } from './wire';
 
 const LRCLIB_URL = 'https://lrclib.net/api/get';
 const PROVIDER = 'LRCLIB';
@@ -24,19 +26,51 @@ const lookupParams = (track: Track): URLSearchParams | null => {
     return params;
 };
 
+const fetchChosen = async (track: Track, lookup: LyricsLookup, signal?: AbortSignal): Promise<LyricsData | null> => {
+    const sources = applyProviderPrefs((await fetchLyricSources(lookup, true, signal))?.sources ?? []);
+    for (const source of sources) {
+        const text = sourceText(source);
+        if (text)
+            return {
+                ...text,
+                provider: LYRICS_PROVIDERS[providerOf(source.source)],
+                ttml: wordSyncedTtml(source, track),
+            };
+    }
+    return null;
+};
+
+const fetchWordTtml = async (track: Track, lookup: LyricsLookup, signal?: AbortSignal): Promise<string | null> => {
+    const sources = (await fetchLyricSources(lookup, false, signal))?.sources ?? [];
+    for (const source of sources) {
+        const ttml = wordSyncedTtml(source, track);
+        if (ttml) return ttml;
+    }
+    return null;
+};
+
 export const fetchLyrics = async (track: Track, { signal }: RequestOptions = {}): Promise<LyricsData | null> => {
-    const cached = cache.get(track.id);
+    const key = `${track.id}:${providerPrefsKey()}`;
+    const cached = cache.get(key);
     if (cached) return cached;
     const lookup = trackLookup(track);
-    const remote = lookup ? await fetchLyricsLrc(lookup, signal) : null;
+    if (hasCustomProviders()) {
+        const chosen = lookup ? await fetchChosen(track, lookup, signal) : null;
+        if (chosen) cache.set(key, chosen);
+        return chosen;
+    }
+    const [remote, ttml] = lookup
+        ? await Promise.all([fetchLyricsLrc(lookup, signal), fetchWordTtml(track, lookup, signal)])
+        : [null, null];
     if (remote) {
-        if (!remote.synced && !remote.plain) return null;
+        if (!remote.synced && !remote.plain && !ttml) return null;
         const lyrics: LyricsData = {
             synced: remote.synced,
             plain: remote.plain,
             provider: remote.provider ?? PROVIDER,
+            ttml,
         };
-        cache.set(track.id, lyrics);
+        cache.set(key, lyrics);
         return lyrics;
     }
     const params = lookupParams(track);
@@ -51,7 +85,7 @@ export const fetchLyrics = async (track: Track, { signal }: RequestOptions = {})
             plain: data.plainLyrics || null,
             provider: PROVIDER,
         };
-        cache.set(track.id, lyrics);
+        cache.set(key, lyrics);
         return lyrics;
     } catch (error) {
         if (isAbortError(error)) throw error;

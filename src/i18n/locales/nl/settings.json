@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "taal language landinstelling vertaling"
+        },
+        "lyricsProviders": {
+            "label": "Songtekstbronnen",
+            "description": "Kies welke bronnen voor songteksten worden gebruikt en in welke volgorde",
+            "keywords": "songteksten lyrics bronnen volgorde prioriteit per woord"
         }
     },
     "audio": {
@@ -734,7 +739,10 @@
             "version": "Versie {{version}}",
             "source": "Broncode"
         },
-        "importFailed": "Importeren mislukt"
+        "importFailed": "Importeren mislukt",
+        "customDatabase": {
+            "invalid": "Voer volledige adressen in die beginnen met http:// of https://"
+        }
     },
     "units": {
         "decibels": "dB"

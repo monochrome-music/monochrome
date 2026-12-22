@@ -163,10 +163,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "{{format}} 파일 읽는 중…",
         "addingToLibrary": "보관함에 추가하는 중…",
-        "creatingPlaylist": "플레이리스트 만드는 중: {{item}}",
-        "addingTrack": "곡 추가 중: {{item}}",
-        "addingAlbum": "앨범 추가 중: {{item}}",
-        "addingArtist": "아티스트 추가 중: {{item}}",
         "librarySummary": "보관함으로 가져왔어요: {{items}}.",
         "librarySummaryMissing_other": "보관함으로 가져왔어요: {{items}}. {{count}}개 항목은 찾지 못했어요.",
         "nothingNew": "새 항목 없음",
@@ -179,7 +175,8 @@
             "exportCsv": "CSV로 내보내기",
             "ok": "확인",
             "listLabel_other": "누락된 곡 {{count}}개"
-        }
+        },
+        "lookupFailed": "카탈로그가 응답하지 않아 실패한 검색: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -231,7 +228,9 @@
             "partial": "{{total}}개 중 {{failed}}개 실패",
             "partialNames": "{{total}}개 중 {{failed}}개 실패 · {{names}}",
             "savedMany_other": "{{count}}곡 저장됨",
-            "saved": "저장됨"
+            "saved": "저장됨",
+            "lossy": "무손실 소스 없음",
+            "lossyNames": "무손실 소스 없음: {{names}}"
         }
     },
     "appDownload": {

@@ -88,7 +88,10 @@
             "verification": "Weryfikacja nie powiodła się",
             "resetEmail": "Nie udało się wysłać e-maila resetującego",
             "resetPassword": "Nie udało się zresetować hasła",
-            "server": "Błąd serwera uwierzytelniania: {{status}}"
+            "server": "Błąd serwera uwierzytelniania: {{status}}",
+            "database": "Błąd bazy danych: {{reason}}",
+            "databaseUnreachable": "Nie można połączyć się z bazą danych pod adresem {{url}}. Sprawdź adres i czy zezwala na żądania z tej strony.",
+            "signedOut": "Nie jesteś zalogowany/a"
         }
     },
     "probe": {
@@ -139,7 +142,8 @@
             "forbidden": "Tego utworu nie można pobrać",
             "rateLimited": "Zbyt wiele żądań. Odczekaj chwilę i spróbuj ponownie.",
             "noStream": "Brak dostępnego strumienia audio dla tego utworu",
-            "generic": "Pobieranie nie powiodło się. Spróbuj ponownie."
+            "generic": "Pobieranie nie powiodło się. Spróbuj ponownie.",
+            "interrupted": "Przerwano po zamknięciu strony. Rozpocznij pobieranie ponownie."
         },
         "phase": {
             "resolving": "Wyszukiwanie",
@@ -171,7 +175,9 @@
         "unknownTrack": "Nieznany utwór",
         "importingTrack": "Importowanie utworu…",
         "importingAlbum": "Importowanie albumu…",
-        "importingArtist": "Importowanie wykonawcy…"
+        "importingArtist": "Importowanie wykonawcy…",
+        "unknownColumns": "Nie znaleziono kolumn utworu ani wykonawcy. Znalezione: {{columns}}",
+        "emptyFile": "Ten plik nie zawiera wierszy do zaimportowania"
     },
     "library": {
         "folderNotFound": "Nie znaleziono folderu",

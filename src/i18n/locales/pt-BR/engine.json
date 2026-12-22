@@ -86,7 +86,10 @@
             "verification": "Falha na verificação",
             "resetEmail": "Não foi possível enviar o e-mail de redefinição",
             "resetPassword": "Não foi possível redefinir a senha",
-            "server": "Erro no servidor de autenticação: {{status}}"
+            "server": "Erro no servidor de autenticação: {{status}}",
+            "database": "Erro no banco de dados: {{reason}}",
+            "databaseUnreachable": "Não foi possível acessar o banco de dados em {{url}}. Verifique o endereço e se ele permite solicitações deste site.",
+            "signedOut": "Você não está conectado"
         }
     },
     "probe": {
@@ -136,7 +139,8 @@
             "forbidden": "Esta música não pode ser baixada",
             "rateLimited": "Muitas solicitações. Aguarde um momento e tente novamente.",
             "noStream": "Nenhum stream de áudio disponível para esta música",
-            "generic": "Falha no download. Tente novamente."
+            "generic": "Falha no download. Tente novamente.",
+            "interrupted": "Interrompido quando a página fechou. Inicie o download novamente."
         },
         "phase": {
             "resolving": "Localizando",
@@ -165,7 +169,9 @@
         "unknownTrack": "Música desconhecida",
         "importingTrack": "Importando música…",
         "importingAlbum": "Importando álbum…",
-        "importingArtist": "Importando artista…"
+        "importingArtist": "Importando artista…",
+        "unknownColumns": "Colunas de faixa ou artista não encontradas. Encontradas: {{columns}}",
+        "emptyFile": "Este arquivo não tem linhas para importar"
     },
     "library": {
         "folderNotFound": "Pasta não encontrada",

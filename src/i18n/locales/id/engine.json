@@ -82,7 +82,10 @@
             "verification": "Verifikasi gagal",
             "resetEmail": "Tidak dapat mengirim email reset",
             "resetPassword": "Tidak dapat mereset kata sandi",
-            "server": "Error server autentikasi: {{status}}"
+            "server": "Error server autentikasi: {{status}}",
+            "database": "Kesalahan database: {{reason}}",
+            "databaseUnreachable": "Tidak dapat menjangkau database di {{url}}. Periksa alamatnya dan pastikan permintaan dari situs ini diizinkan.",
+            "signedOut": "Kamu belum masuk"
         }
     },
     "probe": {
@@ -130,7 +133,8 @@
             "forbidden": "Lagu ini tidak dapat diunduh",
             "rateLimited": "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
             "noStream": "Tidak ada stream audio yang tersedia untuk lagu ini",
-            "generic": "Unduhan gagal. Coba lagi."
+            "generic": "Unduhan gagal. Coba lagi.",
+            "interrupted": "Terhenti saat halaman ditutup. Mulai lagi unduhannya."
         },
         "phase": {
             "resolving": "Mencari sumber",
@@ -153,7 +157,9 @@
         "unknownTrack": "Lagu tidak diketahui",
         "importingTrack": "Mengimpor lagu…",
         "importingAlbum": "Mengimpor album…",
-        "importingArtist": "Mengimpor artis…"
+        "importingArtist": "Mengimpor artis…",
+        "unknownColumns": "Kolom lagu atau artis tidak ditemukan. Yang ada: {{columns}}",
+        "emptyFile": "File ini tidak memiliki baris untuk diimpor"
     },
     "library": {
         "folderNotFound": "Folder tidak ditemukan",

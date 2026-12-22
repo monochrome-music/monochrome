@@ -20,6 +20,7 @@ interface Paragraph {
     end: number;
     agent: string;
     text: string;
+    words: LyricWord[];
 }
 
 const toParagraphs = (lines: LyricLine[], duration: number): Paragraph[] =>
@@ -32,10 +33,23 @@ const toParagraphs = (lines: LyricLine[], duration: number): Paragraph[] =>
         let end = next ? next.timeMs / 1000 : begin + 4;
         if (Number.isFinite(duration) && duration > begin) end = Math.min(end, duration);
         if (!(end > begin)) end = begin + 1;
-        return { begin, end, agent, text };
+        return { begin, end, agent, text, words: match ? [] : line.words };
     });
 
+const paragraphBody = ({ end, text, words }: Paragraph): string => {
+    if (words.length < 2) return escapeHtml(text);
+    return words
+        .map((word, i) => {
+            const begin = word.timeMs / 1000;
+            const until = Math.max(begin, (words[i + 1]?.timeMs ?? end * 1000) / 1000);
+            const space = /\s$/.test(word.text) && i < words.length - 1 ? ' ' : '';
+            return `<span begin="${formatTtmlTime(begin)}" end="${formatTtmlTime(until)}">${escapeHtml(word.text.trim())}</span>${space}`;
+        })
+        .join('');
+};
+
 export const buildTtml = (lyrics: LyricsData | null | undefined, track: Track): string | null => {
+    if (lyrics?.ttml) return lyrics.ttml;
     const lines = parseLrc(lyrics?.synced);
     if (!lines.length) return null;
     const paragraphs = toParagraphs(lines, track.duration);
@@ -55,7 +69,7 @@ export const buildTtml = (lyrics: LyricsData | null | undefined, track: Track): 
         '<div>',
         ...paragraphs.map((p) => {
             const agent = p.agent ? ` ttm:agent="${p.agent}"` : '';
-            return `<p begin="${formatTtmlTime(p.begin)}" end="${formatTtmlTime(p.end)}"${agent}>${escapeHtml(p.text)}</p>`;
+            return `<p begin="${formatTtmlTime(p.begin)}" end="${formatTtmlTime(p.end)}"${agent}>${paragraphBody(p)}</p>`;
         }),
         '</div>',
         '</body>',

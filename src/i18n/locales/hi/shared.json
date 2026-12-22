@@ -171,10 +171,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "{{format}} फ़ाइल पढ़ी जा रही है…",
         "addingToLibrary": "लाइब्रेरी में जोड़ा जा रहा है…",
-        "creatingPlaylist": "प्लेलिस्ट बनाई जा रही है: {{item}}",
-        "addingTrack": "ट्रैक जोड़ा जा रहा है: {{item}}",
-        "addingAlbum": "एल्बम जोड़ा जा रहा है: {{item}}",
-        "addingArtist": "कलाकार जोड़ा जा रहा है: {{item}}",
         "librarySummary": "लाइब्रेरी में इंपोर्ट किया गया: {{items}}।",
         "librarySummaryMissing_one": "लाइब्रेरी में इंपोर्ट किया गया: {{items}}। {{count}} आइटम नहीं मिल सका।",
         "librarySummaryMissing_other": "लाइब्रेरी में इंपोर्ट किया गया: {{items}}। {{count}} आइटम नहीं मिल सके।",
@@ -189,7 +185,8 @@
             "ok": "ठीक है",
             "listLabel_one": "{{count}} ट्रैक नहीं मिला",
             "listLabel_other": "{{count}} ट्रैक नहीं मिले"
-        }
+        },
+        "lookupFailed": "कैटलॉग से जवाब न मिलने के कारण विफल खोजें: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -246,7 +243,9 @@
             "partialNames": "{{total}} में से {{failed}} विफल · {{names}}",
             "savedMany_one": "{{count}} ट्रैक सहेजा गया",
             "savedMany_other": "{{count}} ट्रैक सहेजे गए",
-            "saved": "सहेजा गया"
+            "saved": "सहेजा गया",
+            "lossy": "कोई लॉसलेस स्रोत नहीं",
+            "lossyNames": "कोई लॉसलेस स्रोत नहीं: {{names}}"
         }
     },
     "appDownload": {

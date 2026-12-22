@@ -42,7 +42,7 @@ export function JobItem({ job }: { job: DownloadJob }) {
     const active = isActive(job);
     const fraction = jobFraction(job);
     const hasTracks = job.status === 'running' && job.progress.tracks.length > 0;
-    const failedTitles = job.outcome?.failedTitles?.join('\n');
+    const outcomeTitles = [...(job.outcome?.failedTitles ?? []), ...(job.outcome?.lossyTitles ?? [])].join('\n');
 
     return (
         <li className={styles.job} data-status={job.status} data-tone={jobTone(job)}>
@@ -68,7 +68,7 @@ export function JobItem({ job }: { job: DownloadJob }) {
                         aria-valuenow={job.status === 'queued' ? undefined : Math.round(fraction * 100)}
                     />
                 )}
-                <span className={styles.detail} title={failedTitles || undefined}>
+                <span className={styles.detail} title={outcomeTitles || undefined}>
                     {jobDetail(job)}
                 </span>
                 {hasTracks && expanded && <TrackProgress job={job} />}

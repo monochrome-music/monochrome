@@ -203,10 +203,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "جارٍ قراءة ملف {{format}}…",
         "addingToLibrary": "جارٍ الإضافة إلى المكتبة…",
-        "creatingPlaylist": "جارٍ إنشاء قائمة التشغيل: {{item}}",
-        "addingTrack": "جارٍ إضافة الأغنية: {{item}}",
-        "addingAlbum": "جارٍ إضافة الألبوم: {{item}}",
-        "addingArtist": "جارٍ إضافة الفنان: {{item}}",
         "librarySummary": "تم الاستيراد إلى المكتبة: {{items}}.",
         "librarySummaryMissing_zero": "تم الاستيراد إلى المكتبة: {{items}}. تعذّر العثور على {{count}} عنصر.",
         "librarySummaryMissing_one": "تم الاستيراد إلى المكتبة: {{items}}. تعذّر العثور على عنصر واحد.",
@@ -229,7 +225,8 @@
             "listLabel_few": "{{count}} أغانٍ مفقودة",
             "listLabel_many": "{{count}} أغنية مفقودة",
             "listLabel_other": "{{count}} أغنية مفقودة"
-        }
+        },
+        "lookupFailed": "عمليات بحث فشلت لأن الكتالوج لم يستجب: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -306,7 +303,9 @@
             "savedMany_few": "تم حفظ {{count}} أغانٍ",
             "savedMany_many": "تم حفظ {{count}} أغنية",
             "savedMany_other": "تم حفظ {{count}} أغنية",
-            "saved": "تم الحفظ"
+            "saved": "تم الحفظ",
+            "lossy": "لا يوجد مصدر بلا فقدان",
+            "lossyNames": "لا يوجد مصدر بلا فقدان: {{names}}"
         }
     },
     "appDownload": {

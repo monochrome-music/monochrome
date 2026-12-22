@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "мова локалізація переклад українська language locale translation"
+        },
+        "lyricsProviders": {
+            "label": "Джерела текстів",
+            "description": "Виберіть, які джерела текстів використовувати та в якому порядку",
+            "keywords": "тексти пісень джерела порядок пріоритет послівна синхронізація"
         }
     },
     "audio": {
@@ -744,7 +749,10 @@
             "version": "Версія {{version}}",
             "source": "Код"
         },
-        "importFailed": "Не вдалося імпортувати"
+        "importFailed": "Не вдалося імпортувати",
+        "customDatabase": {
+            "invalid": "Введіть повні адреси, що починаються з http:// або https://"
+        }
     },
     "units": {
         "decibels": "dB"

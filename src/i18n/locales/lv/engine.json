@@ -86,7 +86,10 @@
             "verification": "Apstiprināšana neizdevās",
             "resetEmail": "Neizdevās nosūtīt atiestatīšanas e-pastu",
             "resetPassword": "Neizdevās atiestatīt paroli",
-            "server": "Autentifikācijas servera kļūda: {{status}}"
+            "server": "Autentifikācijas servera kļūda: {{status}}",
+            "database": "Datubāzes kļūda: {{reason}}",
+            "databaseUnreachable": "Nevar sasniegt datubāzi adresē {{url}}. Pārbaudi adresi un to, vai tā atļauj pieprasījumus no šīs vietnes.",
+            "signedOut": "Tu neesi pierakstījies"
         }
     },
     "probe": {
@@ -136,7 +139,8 @@
             "forbidden": "Šo dziesmu nevar lejupielādēt",
             "rateLimited": "Pārāk daudz pieprasījumu. Lūdzu, brīdi uzgaidi un mēģini vēlreiz.",
             "noStream": "Šai dziesmai nav pieejamas audio straumes",
-            "generic": "Lejupielāde neizdevās. Lūdzu, mēģini vēlreiz."
+            "generic": "Lejupielāde neizdevās. Lūdzu, mēģini vēlreiz.",
+            "interrupted": "Pārtraukts, aizverot lapu. Sāc lejupielādi vēlreiz."
         },
         "phase": {
             "resolving": "Meklē avotu",
@@ -165,7 +169,9 @@
         "unknownTrack": "Nezināma dziesma",
         "importingTrack": "Importē dziesmu…",
         "importingAlbum": "Importē albumu…",
-        "importingArtist": "Importē izpildītāju…"
+        "importingArtist": "Importē izpildītāju…",
+        "unknownColumns": "Nav atrastas dziesmas vai izpildītāja kolonnas. Atrastas: {{columns}}",
+        "emptyFile": "Šajā failā nav importējamu rindu"
     },
     "library": {
         "folderNotFound": "Mape nav atrasta",

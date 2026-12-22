@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "言語 ロケール 翻訳 日本語 language locale translation"
+        },
+        "lyricsProviders": {
+            "label": "歌詞プロバイダー",
+            "description": "歌詞に使用するソースとその順序を選択します",
+            "keywords": "歌詞 ソース 順序 優先度 単語同期"
         }
     },
     "audio": {
@@ -729,7 +734,10 @@
             "version": "バージョン{{version}}",
             "source": "ソース"
         },
-        "importFailed": "インポートに失敗しました"
+        "importFailed": "インポートに失敗しました",
+        "customDatabase": {
+            "invalid": "http:// または https:// で始まる完全なアドレスを入力してください"
+        }
     },
     "units": {
         "decibels": "dB"

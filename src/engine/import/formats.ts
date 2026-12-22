@@ -93,7 +93,7 @@ export const PLAYLIST_PARSERS: Record<PlaylistFormat, (input: string) => Playlis
 };
 
 export const IMPORT_ACCEPT: Record<PlaylistFormat | 'csv', string> = {
-    csv: '.csv',
+    csv: '.csv,.tsv,.txt,text/csv,text/plain,application/vnd.ms-excel',
     jspf: '.json,.jspf',
     xspf: '.xspf,.xml',
     xml: '.xml',

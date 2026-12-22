@@ -1,4 +1,4 @@
-export const parseCsv = (text: string): string[][] => {
+export const parseCsv = (text: string, delimiter = ','): string[][] => {
     const rows: string[][] = [];
     let row: string[] = [];
     let field = '';
@@ -12,7 +12,7 @@ export const parseCsv = (text: string): string[][] => {
                 i++;
             } else inQuotes = false;
         } else if (char === '"') inQuotes = true;
-        else if (char === ',') {
+        else if (char === delimiter) {
             row.push(field);
             field = '';
         } else if (char === '\n' || char === '\r') {

@@ -5,6 +5,7 @@ import { encodeFavorite, encodeTrack, favoriteKey } from '../storage/wire';
 import { encodeUserPlaylist } from '../storage/wire-playlists';
 import type { FavoriteKind } from '../types';
 import { dataApi } from './client';
+import { hasCustomDatabase } from './config';
 import { fetchCloudRecord, forgetCloudRecord, patchCloudRecord, type CloudLibrary, type CloudPatch } from './cloud';
 
 const HISTORY_LIMIT = 100;
@@ -128,7 +129,7 @@ const reloadFromCloud = async (): Promise<void> => {
 };
 
 const migrateLegacyIds = async (): Promise<void> => {
-    if (migrating) return;
+    if (migrating || hasCustomDatabase()) return;
     migrating = true;
     try {
         let state = await legacyStatus('POST');
@@ -153,6 +154,10 @@ export const mergeCloudLibrary = (): Promise<void> => {
 };
 
 const patchFor = async (change: LibraryChange): Promise<CloudPatch | null> => {
+    if (change.type === 'import') {
+        if (change.push) await mergeCloudLibrary();
+        return null;
+    }
     const record = await fetchCloudRecord();
     switch (change.type) {
         case 'favorite': {

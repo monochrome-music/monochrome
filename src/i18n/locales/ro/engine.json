@@ -86,7 +86,10 @@
             "verification": "Verificarea a eșuat",
             "resetEmail": "E-mailul de resetare nu a putut fi trimis",
             "resetPassword": "Parola nu a putut fi resetată",
-            "server": "Eroare la serverul de autentificare: {{status}}"
+            "server": "Eroare la serverul de autentificare: {{status}}",
+            "database": "Eroare de bază de date: {{reason}}",
+            "databaseUnreachable": "Baza de date de la {{url}} nu poate fi accesată. Verifică adresa și dacă permite cereri de pe acest site.",
+            "signedOut": "Nu ești autentificat"
         }
     },
     "probe": {
@@ -136,7 +139,8 @@
             "forbidden": "Această piesă nu poate fi descărcată",
             "rateLimited": "Prea multe cereri. Așteaptă puțin și încearcă din nou.",
             "noStream": "Nu există niciun flux audio disponibil pentru această piesă",
-            "generic": "Descărcarea a eșuat. Încearcă din nou."
+            "generic": "Descărcarea a eșuat. Încearcă din nou.",
+            "interrupted": "Întrerupt la închiderea paginii. Pornește din nou descărcarea."
         },
         "phase": {
             "resolving": "Se caută",
@@ -165,7 +169,9 @@
         "unknownTrack": "Piesă necunoscută",
         "importingTrack": "Se importă piesa…",
         "importingAlbum": "Se importă albumul…",
-        "importingArtist": "Se importă artistul…"
+        "importingArtist": "Se importă artistul…",
+        "unknownColumns": "Nu s-au găsit coloane pentru piesă sau artist. Găsite: {{columns}}",
+        "emptyFile": "Acest fișier nu are rânduri de importat"
     },
     "library": {
         "folderNotFound": "Folderul nu a fost găsit",

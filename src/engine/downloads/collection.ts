@@ -38,6 +38,7 @@ export interface BulkStats {
     failed: number;
     firstError: string | null;
     failedTitles: string[];
+    lossyTitles: string[];
 }
 
 interface SectionOptions {
@@ -101,6 +102,11 @@ function* sidecars(section: CollectionSection, paths: readonly (string | null)[]
     if (getSetting(SETTINGS.playlistGenerateM3u8)) yield writerEntry(`${base}.m3u8`, generateM3U8(info, tracks, paths));
 }
 
+const displayTitle = (track: Track): string => {
+    const artist = getTrackArtists(track, { fallback: '' });
+    return artist ? `${artist} - ${getTrackTitle(track)}` : getTrackTitle(track);
+};
+
 const SEQUENCED: ReadonlySet<CollectionKind> = new Set(['playlist', 'queue', 'liked']);
 
 export async function* sectionEntries(
@@ -121,6 +127,7 @@ export async function* sectionEntries(
         try {
             return await downloadTrackBlob(track, quality, {
                 signal,
+                hedge: 'bulk',
                 ...(context ? { context } : {}),
                 onProgress: (progress) => meter.update(id, progress),
             });
@@ -132,12 +139,11 @@ export async function* sectionEntries(
         if (!result.ok) {
             stats.failed += 1;
             stats.firstError ??= result.error instanceof Error ? result.error.message : String(result.error);
-            const artist = getTrackArtists(result.item, { fallback: '' });
-            const title = getTrackTitle(result.item);
-            stats.failedTitles.push(artist ? `${artist} - ${title}` : title);
+            stats.failedTitles.push(displayTitle(result.item));
             continue;
         }
         const { index, value } = result;
+        if (value.lossy) stats.lossyTitles.push(displayTitle(result.item));
         const sequence = SEQUENCED.has(section.kind) ? index + 1 : null;
         const filename = buildTrackFilename(template, value.track, value.extension, sequence);
         const relative = discs ? `${discFolder(discs[index] ?? 1)}/${filename}` : filename;

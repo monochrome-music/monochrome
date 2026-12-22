@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
+import { openAuthWindow } from '@/engine/desktop';
 import type { AudioscrobblerId } from '@/engine/scrobble/audioscrobbler';
 import { useScrobble, type ServiceStatus } from '@/stores/scrobble';
 import { Button } from '@/ui';
@@ -46,7 +47,7 @@ function ServiceAction({ id, status }: { id: AudioscrobblerId; status: ServiceSt
         );
     }
     return (
-        <Button size="sm" onClick={() => void connect(id, window.open('', '_blank'))}>
+        <Button size="sm" onClick={() => void connect(id, openAuthWindow())}>
             {t('settings.scrobbling.connect.connect')}
         </Button>
     );

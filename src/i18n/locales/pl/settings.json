@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "język lokalizacja tłumaczenie wersja językowa"
+        },
+        "lyricsProviders": {
+            "label": "Dostawcy tekstów",
+            "description": "Wybierz, z których źródeł pobierać teksty i w jakiej kolejności",
+            "keywords": "teksty źródła kolejność priorytet synchronizacja słów"
         }
     },
     "audio": {
@@ -744,7 +749,10 @@
             "version": "Wersja {{version}}",
             "source": "Kod źródłowy"
         },
-        "importFailed": "Import nie powiódł się"
+        "importFailed": "Import nie powiódł się",
+        "customDatabase": {
+            "invalid": "Podaj pełne adresy zaczynające się od http:// lub https://"
+        }
     },
     "units": {
         "decibels": "dB"

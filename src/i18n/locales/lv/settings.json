@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "valoda lokalizācija tulkojums language"
+        },
+        "lyricsProviders": {
+            "label": "Dziesmu vārdu avoti",
+            "description": "Izvēlies, kurus avotus izmantot dziesmu vārdiem un kādā secībā",
+            "keywords": "dziesmu vārdi avoti secība prioritāte sinhronizēti pa vārdiem"
         }
     },
     "audio": {
@@ -739,7 +744,10 @@
             "version": "Versija {{version}}",
             "source": "Pirmkods"
         },
-        "importFailed": "Importēšana neizdevās"
+        "importFailed": "Importēšana neizdevās",
+        "customDatabase": {
+            "invalid": "Ievadi pilnas adreses, kas sākas ar http:// vai https://"
+        }
     },
     "units": {
         "decibels": "dB"

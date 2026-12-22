@@ -209,6 +209,7 @@ export const fetchAlternate = async (
         failed: descriptor.rid ?? null,
         ...(signal ? { signal } : {}),
     });
+    if (descriptor.quality === 'LOSSLESS' && alternate.quality !== 'LOSSLESS') return null;
     const response = await requestListen(alternate.url, signal, timeoutMs);
     return response.ok ? response : null;
 };

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { EmptyState, MediaCardSkeleton, Section, Shelf } from '@/ui';
+import { SectionError } from './PageStates';
 import type { QueryResult } from './useQuery';
 
 const SKELETONS = 6;
@@ -23,11 +24,16 @@ export function CardShelf<T>({ title, query, render, round = false, actions, emp
         );
     }
     if (!query.loading) {
-        const message = query.error ? failed : query.data && empty;
-        if (!message) return null;
+        if (query.error)
+            return (
+                <Section title={title} actions={actions}>
+                    <SectionError error={query.error} title={failed} onRetry={query.reload} />
+                </Section>
+            );
+        if (!query.data || !empty) return null;
         return (
             <Section title={title} actions={actions}>
-                <EmptyState compact title={message} />
+                <EmptyState compact title={empty} />
             </Section>
         );
     }

@@ -23,7 +23,7 @@ export interface MissingItem {
 
 export interface ImportOptions {
     signal?: AbortSignal;
-    rowDelayMs?: number;
+    retryDelayMs?: number;
     strictArtistMatch?: boolean;
     strictAlbumMatch?: boolean;
 }

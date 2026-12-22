@@ -2,6 +2,7 @@ import { clampLyricsScale, LYRICS_SETTINGS, toRomaji } from '@/engine/lyrics';
 import { getSetting, subscribeSetting } from '@/engine/storage/settings';
 import type { Track } from '@/engine/types';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
+import { applyProviderPrefs, hasCustomProviders } from '@/engine/lyrics/providers';
 import { fetchLyricSources, trackLookup, type LyricsLookup, type WireSource } from '@/engine/lyrics/remote';
 
 export interface AmLyricsElement extends HTMLElement {
@@ -31,7 +32,7 @@ const LARGE = `
         transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--lyrics-line-delay, 0ms),
         filter 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
-.lyrics-line:not(.active):not(.pre-active) { opacity: 0.44; }
+.lyrics-line:not(.active):not(.pre-active):not(.bg-expanded) { opacity: 0.44; }
 .lyrics-line-container {
     transition:
         transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
@@ -141,12 +142,28 @@ interface SourceResult {
     [key: string]: unknown;
 }
 
+interface TimedLine {
+    timestamp: number;
+    endtime: number;
+    agentId?: string;
+    oppositeTurn?: boolean;
+    text?: { endtime: number }[];
+    backgroundText?: { endtime: number }[];
+}
+
 interface AmLyricsStatics {
     parseTTML(ttml: string): { lines: Lines; songwriters?: string } | null;
     parseLrcRedJson(song: unknown): Lines;
     convertKPoeLyrics(payload: unknown): Lines | null;
     parseLrcSubtitles(lrc: string): Lines;
-    prototype: { fetchLyrics(): Promise<void>; discoverAlternativeSources(): Promise<void> };
+    getSourceKey?(label: string): string;
+    getBackgroundTextPlacement?(line: TimedLine): string;
+    prototype: {
+        fetchLyrics(): Promise<void>;
+        discoverAlternativeSources(): Promise<void>;
+        computeLineHighlightEndTime?(index: number): number;
+        isWithinFinishTail?(index: number, primaryIndex: number, time: number): boolean;
+    };
 }
 
 interface AmLyricsInternals {
@@ -243,23 +260,27 @@ const routeThroughBackend = (element: AmLyricsElement, lookup: LyricsLookup) => 
     const Am = customElements.get('am-lyrics') as unknown as AmLyricsStatics | undefined;
     if (!Am?.prototype?.fetchLyrics || typeof Am.convertKPoeLyrics !== 'function') return;
     const original = Am.prototype;
+    const custom = hasCustomProviders();
     const convert = (sources: WireSource[]) =>
-        sources.map((wire) => toSource(Am, wire)).filter((s): s is SourceResult => s !== null);
+        applyProviderPrefs(sources)
+            .map((wire) => toSource(Am, wire))
+            .filter((s): s is SourceResult => s !== null);
 
     Object.assign(element, {
         async fetchLyrics(this: AmLyricsInternals) {
             const controller = resetForFetch(this);
             let data;
             try {
-                data = await fetchLyricSources(lookup, false, controller.signal);
+                data = await fetchLyricSources(lookup, custom, controller.signal);
             } catch {
                 return;
             }
             if (controller.signal.aborted) return;
-            if (!data) return original.fetchLyrics.call(this);
+            if (!data && !custom) return original.fetchLyrics.call(this);
             try {
-                const sources = convert(data.sources);
-                this.hasFetchedAllProviders = data.complete || sources.length === 0;
+                const sources = convert(data?.sources ?? []);
+                this.hasFetchedAllProviders = custom || !data || data.complete || sources.length === 0;
+                if (custom && sources[0]) this.selectedSourceKey = Am.getSourceKey?.(sources[0].source) ?? null;
                 const published =
                     sources.length > 0 && (await this.publishAvailableSources(sources, controller.signal));
                 if (controller.signal.aborted) return;
@@ -290,11 +311,11 @@ const routeThroughBackend = (element: AmLyricsElement, lookup: LyricsLookup) => 
                 data = null;
             }
             if (!current()) return;
-            if (!data) {
+            if (!data && !custom) {
                 this.isFetchingAlternatives = false;
                 return original.discoverAlternativeSources.call(this);
             }
-            const sources = convert(data.sources);
+            const sources = convert(data?.sources ?? []);
             if (sources.length)
                 await this.publishAvailableSources([...this.availableSources, ...sources], controller?.signal);
             if (current()) {
@@ -303,6 +324,38 @@ const routeThroughBackend = (element: AmLyricsElement, lookup: LyricsLookup) => 
                 this.sourceSwitchPending = false;
                 this._updateFooter();
             }
+        },
+    });
+};
+
+const CARRY_MIN_OVERLAP_MS = 800;
+
+const keepBackgroundVocals = (element: AmLyricsElement) => {
+    const Am = customElements.get('am-lyrics') as unknown as AmLyricsStatics | undefined;
+    const highlightEnd = Am?.prototype?.computeLineHighlightEndTime;
+    const finishTail = Am?.prototype?.isWithinFinishTail;
+    if (!highlightEnd || !finishTail) return;
+    const lingeringEnd = (index: number): number => {
+        const line = element.lyrics?.[index] as TimedLine | undefined;
+        const next = element.lyrics?.[index + 1] as TimedLine | undefined;
+        if (!line || !next || !line.backgroundText?.length) return 0;
+        const backgroundEnd = Math.max(...line.backgroundText.map((part) => part.endtime));
+        const leadEnd = Math.max(line.timestamp, ...(line.text ?? []).map((part) => part.endtime));
+        const carried =
+            backgroundEnd - Math.max(leadEnd, next.timestamp) >= CARRY_MIN_OVERLAP_MS &&
+            Boolean(line.oppositeTurn) === Boolean(next.oppositeTurn) &&
+            (!line.agentId || !next.agentId || line.agentId === next.agentId) &&
+            Am.getBackgroundTextPlacement?.(line) === 'after';
+        return carried ? 0 : backgroundEnd;
+    };
+    Object.assign(element, {
+        computeLineHighlightEndTime(this: AmLyricsElement, index: number): number {
+            return Math.max(highlightEnd.call(this, index), lingeringEnd(index));
+        },
+        isWithinFinishTail(this: AmLyricsElement, index: number, primaryIndex: number, time: number): boolean {
+            if (finishTail.call(this, index, primaryIndex, time)) return true;
+            const line = this.lyrics?.[index] as TimedLine | undefined;
+            return index === primaryIndex - 1 && !!line && time >= line.timestamp && time < lingeringEnd(index);
         },
     });
 };
@@ -331,6 +384,7 @@ export function createAmLyrics(track: Track, { large, noBlur, romaji }: AmLyrics
     element.toggleAttribute('no-blur', noBlur);
     const lookup = trackLookup(track);
     if (lookup) routeThroughBackend(element, lookup);
+    keepBackgroundVocals(element);
 
     applyScale(element, getSetting(LYRICS_SETTINGS.scale));
     const cleanups: (() => void)[] = [

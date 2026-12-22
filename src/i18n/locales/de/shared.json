@@ -171,10 +171,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "{{format}}-Datei wird gelesen…",
         "addingToLibrary": "Wird zur Bibliothek hinzugefügt…",
-        "creatingPlaylist": "Playlist wird erstellt: {{item}}",
-        "addingTrack": "Titel wird hinzugefügt: {{item}}",
-        "addingAlbum": "Album wird hinzugefügt: {{item}}",
-        "addingArtist": "Künstler wird hinzugefügt: {{item}}",
         "librarySummary": "In Bibliothek importiert: {{items}}.",
         "librarySummaryMissing_one": "In Bibliothek importiert: {{items}}. {{count}} Element wurde nicht gefunden.",
         "librarySummaryMissing_other": "In Bibliothek importiert: {{items}}. {{count}} Elemente wurden nicht gefunden.",
@@ -189,7 +185,8 @@
             "ok": "OK",
             "listLabel_one": "{{count}} fehlender Titel",
             "listLabel_other": "{{count}} fehlende Titel"
-        }
+        },
+        "lookupFailed": "Suchen, die fehlgeschlagen sind, weil der Katalog nicht geantwortet hat: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -246,7 +243,9 @@
             "partialNames": "{{failed}} von {{total}} fehlgeschlagen · {{names}}",
             "savedMany_one": "{{count}} Titel gespeichert",
             "savedMany_other": "{{count}} Titel gespeichert",
-            "saved": "Gespeichert"
+            "saved": "Gespeichert",
+            "lossy": "Keine verlustfreie Quelle",
+            "lossyNames": "Keine verlustfreie Quelle: {{names}}"
         }
     },
     "appDownload": {

@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "idioma lengua región traducción language"
+        },
+        "lyricsProviders": {
+            "label": "Proveedores de letras",
+            "description": "Elige qué fuentes se usan para las letras y en qué orden",
+            "keywords": "letras fuentes orden prioridad sincronizadas por palabra"
         }
     },
     "audio": {
@@ -739,7 +744,10 @@
             "version": "Versión {{version}}",
             "source": "Código fuente"
         },
-        "importFailed": "Falló la importación"
+        "importFailed": "Falló la importación",
+        "customDatabase": {
+            "invalid": "Introduce direcciones completas que empiecen por http:// o https://"
+        }
     },
     "units": {
         "decibels": "dB"

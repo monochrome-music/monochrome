@@ -1,27 +1,33 @@
 import { getSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
 import { isAbortError } from '@/lib/async';
+import { losslessKind, remuxFlacFromMp4, type LosslessKind } from './codec';
 import { FfmpegError } from './errors';
-import { probeFfmpeg, runFfmpeg, type FfmpegProgress } from './ffmpeg';
+import { runFfmpeg, type FfmpegProgress } from './ffmpeg';
 import { rebuildFlacWithoutMetadata } from './flac';
 import {
     CUSTOM_FORMATS,
     LOSSY_BITRATES,
     containerFormat,
     isCustomFormat,
+    streamQuality,
     type DownloadQuality,
     type EncodeFormat,
 } from './formats';
-import { extensionFromBlob } from './media';
 
 interface PostProcessOptions {
     quality: DownloadQuality;
-    sourceQuality: string | null;
     signal?: AbortSignal;
     onProgress?: (progress: FfmpegProgress) => void;
 }
 
-const FLAC_STREAM = /Stream #\d:\d -> #\d:\d \(flac/;
+export interface ProcessedAudio {
+    blob: Blob;
+    lossy: boolean;
+}
+
+const CONTAINER_ATTEMPTS = 2;
+const TO_FLAC = ['-vn', '-map_metadata', '-1', '-map', '0:a', '-c:a', 'flac'];
 
 const encode = (blob: Blob, format: EncodeFormat, options: PostProcessOptions) =>
     runFfmpeg(blob, {
@@ -33,14 +39,6 @@ const encode = (blob: Blob, format: EncodeFormat, options: PostProcessOptions) =
 
 const cancelled = (error: unknown, signal?: AbortSignal) =>
     signal?.aborted || isAbortError(error) || (error instanceof FfmpegError && error.message === 'FFMPEG aborted');
-
-const isLosslessSource = async (blob: Blob, extension: string, options: PostProcessOptions, stated: boolean) => {
-    const declared = options.sourceQuality === 'LOSSLESS' || options.sourceQuality === 'HI_RES_LOSSLESS';
-    if (extension === 'flac' || (extension === 'm4a' && declared)) return true;
-    if (!stated) return false;
-    const log = await probeFfmpeg(blob, options.signal);
-    return log.some((line) => FLAC_STREAM.test(line));
-};
 
 const toLossy = async (blob: Blob, options: PostProcessOptions): Promise<Blob> => {
     const bitrate = options.quality === 'HIGH' || options.quality === 'LOW' ? LOSSY_BITRATES[options.quality] : '256k';
@@ -62,62 +60,48 @@ const toLossy = async (blob: Blob, options: PostProcessOptions): Promise<Blob> =
     }
 };
 
-const toLosslessContainer = async (blob: Blob, extension: string, options: PostProcessOptions): Promise<Blob> => {
+const encodeLossless = async (blob: Blob, kind: LosslessKind, options: PostProcessOptions): Promise<Blob> => {
     const container = containerFormat(getSetting(SETTINGS.losslessContainer));
-    try {
-        if (container.alwaysTranscode || extension !== 'flac') return await encode(blob, container, options);
-        return await rebuildFlacWithoutMetadata(blob);
-    } catch (error) {
-        if (cancelled(error, options.signal)) throw error;
-        return blob;
-    }
+    if (container.extension === 'm4a') return kind === 'alac' ? blob : encode(blob, container, options);
+    if (kind === 'flac') return rebuildFlacWithoutMetadata(blob);
+    if (kind === 'alac' || kind === 'pcm') return encode(blob, { ...container, ffmpegArgs: TO_FLAC }, options);
+    const remuxed = kind === 'flac-mp4' ? await remuxFlacFromMp4(blob).catch(() => null) : null;
+    return rebuildFlacWithoutMetadata(remuxed ?? (await encode(blob, container, options)));
 };
 
-const postProcess = async (blob: Blob, options: PostProcessOptions): Promise<Blob> => {
-    const extension = await extensionFromBlob(blob);
-    const stated = (options.sourceQuality || options.quality).endsWith('LOSSLESS');
-    const lossless = await isLosslessSource(blob, extension, options, stated);
-    if (isCustomFormat(options.quality)) {
-        if (!lossless) return blob;
+const toLosslessContainer = async (blob: Blob, kind: LosslessKind, options: PostProcessOptions): Promise<Blob> => {
+    for (let attempt = 0; attempt < CONTAINER_ATTEMPTS; attempt++) {
         try {
-            return await encode(blob, CUSTOM_FORMATS[options.quality], options);
+            return await encodeLossless(blob, kind, options);
         } catch (error) {
             if (cancelled(error, options.signal)) throw error;
-            return blob;
         }
     }
-    if (lossless && !stated) return toLossy(blob, options);
-    if (!stated || !lossless) return blob;
-    return toLosslessContainer(blob, extension, options);
+    return blob;
 };
 
-const STALL_MS = 120_000;
+const wantsLossless = (quality: DownloadQuality) => streamQuality(quality) === 'LOSSLESS';
 
-export const applyAudioPostProcessing = (blob: Blob, options: PostProcessOptions): Promise<Blob> => {
-    const { signal, onProgress } = options;
-    const controller = new AbortController();
-    const onAbort = () => controller.abort(signal?.reason);
-    signal?.addEventListener('abort', onAbort, { once: true });
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    return new Promise<Blob>((resolve, reject) => {
-        const arm = () => {
-            clearTimeout(timer);
-            timer = setTimeout(() => {
-                controller.abort();
-                resolve(blob);
-            }, STALL_MS);
-        };
-        arm();
-        postProcess(blob, {
-            ...options,
-            signal: controller.signal,
-            onProgress: (progress) => {
-                arm();
-                onProgress?.(progress);
-            },
-        }).then(resolve, (error: unknown) => (signal?.aborted ? reject(error) : resolve(blob)));
-    }).finally(() => {
-        clearTimeout(timer);
-        signal?.removeEventListener('abort', onAbort);
-    });
+const postProcess = async (blob: Blob, options: PostProcessOptions): Promise<ProcessedAudio> => {
+    const kind = await losslessKind(blob);
+    if (!kind) return { blob, lossy: wantsLossless(options.quality) };
+    if (isCustomFormat(options.quality)) {
+        try {
+            return { blob: await encode(blob, CUSTOM_FORMATS[options.quality], options), lossy: false };
+        } catch (error) {
+            if (cancelled(error, options.signal)) throw error;
+            return { blob, lossy: false };
+        }
+    }
+    if (!wantsLossless(options.quality)) return { blob: await toLossy(blob, options), lossy: false };
+    return { blob: await toLosslessContainer(blob, kind, options), lossy: false };
+};
+
+export const applyAudioPostProcessing = async (blob: Blob, options: PostProcessOptions): Promise<ProcessedAudio> => {
+    try {
+        return await postProcess(blob, options);
+    } catch (error) {
+        if (options.signal?.aborted) throw error;
+        return { blob, lossy: false };
+    }
 };

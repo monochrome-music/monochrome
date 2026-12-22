@@ -56,5 +56,25 @@ export const setFavorite = async <K extends FavoriteKind>(
     return favorite;
 };
 
+export const addFavorites = async <K extends FavoriteKind>(
+    kind: K,
+    items: readonly FavoriteItems[K][]
+): Promise<number> => {
+    const name = FAVORITE_STORES[kind];
+    const now = Date.now();
+    return transact(name, 'readwrite', async (tx) => {
+        const store = tx.objectStore(name);
+        const existing = new Set((await request(store.getAllKeys())).map(String));
+        let added = 0;
+        for (const item of items) {
+            if (existing.has(item.id)) continue;
+            existing.add(item.id);
+            store.put(encodeFavorite(kind, item, now + added));
+            added += 1;
+        }
+        return added;
+    });
+};
+
 export const toggleFavorite = async <K extends FavoriteKind>(kind: K, item: FavoriteItems[K]): Promise<boolean> =>
     setFavorite(kind, item, !(await isFavorite(kind, item.id)));

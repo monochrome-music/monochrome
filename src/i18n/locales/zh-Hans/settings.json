@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "语言 区域 翻译 中文 简体 language locale translation"
+        },
+        "lyricsProviders": {
+            "label": "歌词来源",
+            "description": "选择使用哪些歌词来源及其顺序",
+            "keywords": "歌词 来源 顺序 优先级 逐字同步"
         }
     },
     "audio": {
@@ -729,7 +734,10 @@
             "version": "版本 {{version}}",
             "source": "源代码"
         },
-        "importFailed": "导入失败"
+        "importFailed": "导入失败",
+        "customDatabase": {
+            "invalid": "请输入以 http:// 或 https:// 开头的完整地址"
+        }
     },
     "units": {
         "decibels": "dB"

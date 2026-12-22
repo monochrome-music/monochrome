@@ -1,0 +1,79 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('./auth', () => ({ getSession: async () => ({ user: { id: 'user-1' } }) }));
+
+const BASE = 'https://pb.example.test';
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+
+type Handler = (url: URL, init: RequestInit) => Response;
+let handler: Handler;
+const calls: { url: URL; init: RequestInit }[] = [];
+
+const load = async () => {
+    vi.resetModules();
+    return import('./pocketbase');
+};
+
+beforeEach(() => {
+    localStorage.setItem('monochrome-pocketbase-url', `${BASE}/`);
+    calls.length = 0;
+    vi.stubGlobal('fetch', async (input: string, init: RequestInit = {}) => {
+        const url = new URL(input);
+        calls.push({ url, init });
+        return handler(url, init);
+    });
+});
+
+afterEach(() => {
+    vi.unstubAllGlobals();
+    localStorage.clear();
+});
+
+const health = json.bind(null, { code: 200, message: 'API is healthy.', data: {} });
+
+describe('custom PocketBase sync', () => {
+    it('reads the user record without credentials', async () => {
+        handler = (url) =>
+            url.pathname === '/api/health'
+                ? health()
+                : json({ items: [{ id: 'rec', firebase_id: 'user-1', library: '{}', user_playlists: '{"a":1}' }] });
+        const { readSync } = await load();
+        expect(await readSync()).toMatchObject({ appUserId: 'user-1', userPlaylists: '{"a":1}' });
+        const list = calls[1]!;
+        expect(list.url.pathname).toBe('/api/collections/DB_users/records');
+        expect(list.url.searchParams.get('filter')).toBe('firebase_id="user-1"');
+        expect(list.init.credentials).toBe('omit');
+        expect(new Headers(list.init.headers).has('authorization')).toBe(false);
+    });
+
+    it('creates a missing record and patches only what changed', async () => {
+        handler = (url, init) => {
+            if (url.pathname === '/api/health') return health();
+            if (init.method === 'POST' || init.method === 'PATCH') return json({ id: 'rec', firebase_id: 'user-1' });
+            return json({ items: [] });
+        };
+        const { writeSync } = await load();
+        await writeSync({ userPlaylists: { a: 1 } } as never);
+        const patch = calls.at(-1)!;
+        expect(patch.init.method).toBe('PATCH');
+        expect(patch.url.pathname).toBe('/api/collections/DB_users/records/rec');
+        expect(JSON.parse(patch.init.body as string)).toEqual({ user_playlists: '{"a":1}' });
+    });
+
+    it('keeps using the sync endpoint on servers that are not PocketBase', async () => {
+        handler = (url) => (url.pathname === '/api/health' ? json({}, 404) : json({ library: {} }));
+        const { readSync } = await load();
+        await readSync();
+        expect(calls.at(-1)!.url.pathname).toBe('/api/sync');
+    });
+
+    it('explains an unreachable database and probes again next time', async () => {
+        handler = () => {
+            throw new TypeError('Failed to fetch');
+        };
+        const { readSync } = await load();
+        await expect(readSync()).rejects.toThrow(/pb\.example\.test/);
+        handler = (url) => (url.pathname === '/api/health' ? health() : json({ items: [{ id: 'rec' }] }));
+        await expect(readSync()).resolves.toBeTruthy();
+    });
+});

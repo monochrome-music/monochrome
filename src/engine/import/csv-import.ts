@@ -1,10 +1,10 @@
 import type { Album, Artist, Track } from '../types';
 import { i18n } from '@/i18n';
 import type { MessageKey } from '@/i18n/keys';
-import { isAbortError } from '@/lib/async';
 import { readCsvDocument, type CsvFormat, type CsvItem } from './csv';
-import { findBestMatch, isIsrcMatch } from './match';
-import { catalogImportSearch, rowPause, type ImportSearch } from './search';
+import { baseTitle, findBestMatch, isIsrcMatch } from './match';
+import { patientSearch, resolveAll } from './resolve';
+import { catalogImportSearch, type ImportSearch } from './search';
 import type { ImportOptions, MissingItem, ProgressHandler } from './types';
 
 export interface CsvImportResult {
@@ -14,7 +14,9 @@ export interface CsvImportResult {
     artists: Artist[];
     favorites: { track: Set<string>; album: Set<string>; artist: Set<string> };
     playlists: Map<string, Track[]>;
+    looseTracks: Track[];
     missingItems: MissingItem[];
+    failed: number;
     total: number;
 }
 
@@ -26,22 +28,24 @@ const IMPORT_DETAILS: Record<CsvItem['type'], MessageKey> = {
     artist: 'engine.import.importingArtist',
 };
 
+type Match = { type: 'track'; item: Track } | { type: 'album'; item: Album } | { type: 'artist'; item: Artist };
+
 const findTrack = async (item: CsvItem, search: ImportSearch, options: CsvOptions): Promise<Track | null> => {
-    if (item.isrc) {
-        try {
-            const hit = (await search.tracks(item.isrc, options.signal)).find((t) => isIsrcMatch(t.isrc, item.isrc));
-            if (hit) return hit;
-        } catch (error) {
-            if (isAbortError(error)) throw error;
-        }
+    if (!item.title || !item.artist) {
+        if (!item.isrc) return null;
+        const hits = await search.tracks(item.isrc, options.signal);
+        return hits.find((track) => isIsrcMatch(track.isrc, item.isrc)) ?? null;
     }
-    if (!item.title || !item.artist) return null;
-    const candidates = await search.tracks(`"${item.title}" ${item.artist}`, options.signal);
-    return findBestMatch(
-        candidates,
-        { title: item.title, artist: item.artist, album: item.album, isrc: item.isrc, explicit: item.explicit },
-        { strictArtistMatch: options.strictArtistMatch, strictAlbumMatch: options.strictAlbumMatch }
-    );
+    const match = (candidates: readonly Track[]) =>
+        findBestMatch(
+            candidates,
+            { title: item.title, artist: item.artist, album: item.album, isrc: item.isrc, explicit: item.explicit },
+            { strictArtistMatch: options.strictArtistMatch, strictAlbumMatch: options.strictAlbumMatch }
+        );
+    const exact = match(await search.tracks(`"${item.title}" ${item.artist}`, options.signal));
+    const shorter = baseTitle(item.title);
+    if (exact || shorter === item.title) return exact;
+    return match(await search.tracks(`${shorter} ${item.artist}`, options.signal));
 };
 
 const findAlbum = async (item: CsvItem, search: ImportSearch, signal?: AbortSignal): Promise<Album | null> =>
@@ -57,39 +61,48 @@ const missing = (item: CsvItem): MissingItem =>
           ? { type: 'album', title: item.album, artist: item.artist }
           : { type: 'artist', title: item.artist, artist: item.artist };
 
-const addItem = async (
-    result: CsvImportResult,
-    item: CsvItem,
-    search: ImportSearch,
-    options: CsvOptions
-): Promise<boolean> => {
+const findItem = async (item: CsvItem, search: ImportSearch, options: CsvOptions): Promise<Match | null> => {
     if (item.type === 'track') {
-        const track = await findTrack(item, search, options);
-        if (!track) return false;
-        result.tracks.push(track);
-        if (item.favorite) result.favorites.track.add(track.id);
-        if (item.playlistName) {
-            result.playlists.set(item.playlistName, [...(result.playlists.get(item.playlistName) ?? []), track]);
-        }
-        return true;
+        const found = await findTrack(item, search, options);
+        return found && { type: 'track', item: found };
     }
     if (item.type === 'album') {
-        const album = await findAlbum(item, search, options.signal);
-        if (!album) return false;
-        result.albums.push(album);
-        if (item.favorite) result.favorites.album.add(album.id);
-        return true;
+        const found = await findAlbum(item, search, options.signal);
+        return found && { type: 'album', item: found };
     }
-    const artist = await findArtist(item, search, options.signal);
-    if (!artist) return false;
-    result.artists.push(artist);
-    if (item.favorite) result.favorites.artist.add(artist.id);
-    return true;
+    const found = await findArtist(item, search, options.signal);
+    return found && { type: 'artist', item: found };
+};
+
+const addMatch = (result: CsvImportResult, { favorite, playlistName }: CsvItem, match: Match): void => {
+    if (favorite) result.favorites[match.type].add(match.item.id);
+    if (match.type === 'album') result.albums.push(match.item);
+    else if (match.type === 'artist') result.artists.push(match.item);
+    else {
+        result.tracks.push(match.item);
+        if (playlistName) {
+            const list = result.playlists.get(playlistName);
+            if (list) list.push(match.item);
+            else result.playlists.set(playlistName, [match.item]);
+        } else if (!favorite) result.looseTracks.push(match.item);
+    }
+};
+
+const lookupKey = ({ type, title, artist, album, isrc, explicit }: CsvItem): string =>
+    JSON.stringify([type, title, artist, album, isrc, explicit]).toLowerCase();
+
+const requireRows = (text: string) => {
+    const document = readCsvDocument(text);
+    if (!document.usable && document.headers.length) {
+        throw new Error(i18n.t('engine.import.unknownColumns', { columns: document.headers.slice(0, 6).join(', ') }));
+    }
+    if (!document.items.length) throw new Error(i18n.t('engine.import.emptyFile'));
+    return document;
 };
 
 export const importCsv = async (text: string, options: CsvOptions = {}): Promise<CsvImportResult> => {
-    const { format, items } = readCsvDocument(text);
-    const search = options.search ?? catalogImportSearch;
+    const { format, items } = requireRows(text);
+    const search = patientSearch(options.search ?? catalogImportSearch, options.retryDelayMs);
     const result: CsvImportResult = {
         format,
         tracks: [],
@@ -97,24 +110,28 @@ export const importCsv = async (text: string, options: CsvOptions = {}): Promise
         artists: [],
         favorites: { track: new Set(), album: new Set(), artist: new Set() },
         playlists: new Map(),
+        looseTracks: [],
         missingItems: [],
+        failed: 0,
         total: items.length,
     };
-    for (const [index, item] of items.entries()) {
-        options.onProgress?.({
-            current: index,
-            total: items.length,
-            label: item.title || item.artist || item.album || i18n.t('engine.import.unknownItem'),
-            detail: i18n.t(IMPORT_DETAILS[item.type]),
-        });
-        await rowPause(options);
-        try {
-            if (!(await addItem(result, item, search, options))) result.missingItems.push(missing(item));
-        } catch (error) {
-            if (isAbortError(error)) throw error;
-            result.missingItems.push(missing(item));
-        }
-    }
+    const matches = await resolveAll(items, (item) => findItem(item, search, options), {
+        keyOf: lookupKey,
+        signal: options.signal,
+        onStart: (item, done) =>
+            options.onProgress?.({
+                current: done,
+                total: items.length,
+                label: item.title || item.artist || item.album || i18n.t('engine.import.unknownItem'),
+                detail: i18n.t(IMPORT_DETAILS[item.type]),
+            }),
+    });
+    items.forEach((item, index) => {
+        const match = matches[index];
+        if (match?.ok && match.value) return addMatch(result, item, match.value);
+        if (!match?.ok) result.failed += 1;
+        result.missingItems.push(missing(item));
+    });
     return result;
 };
 

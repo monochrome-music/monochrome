@@ -82,7 +82,10 @@
             "verification": "驗證失敗",
             "resetEmail": "無法寄送重設郵件",
             "resetPassword": "無法重設密碼",
-            "server": "驗證伺服器錯誤：{{status}}"
+            "server": "驗證伺服器錯誤：{{status}}",
+            "database": "資料庫錯誤：{{reason}}",
+            "databaseUnreachable": "無法連線至 {{url}} 的資料庫。請檢查位址以及它是否允許來自本站的請求。",
+            "signedOut": "你尚未登入"
         }
     },
     "probe": {
@@ -130,7 +133,8 @@
             "forbidden": "這首歌曲無法下載",
             "rateLimited": "請求次數過多，請稍候再試。",
             "noStream": "這首歌曲沒有可用的音訊串流",
-            "generic": "下載失敗，請再試一次。"
+            "generic": "下載失敗，請再試一次。",
+            "interrupted": "頁面關閉時中斷。請重新開始下載。"
         },
         "phase": {
             "resolving": "解析中",
@@ -153,7 +157,9 @@
         "unknownTrack": "未知歌曲",
         "importingTrack": "正在匯入歌曲…",
         "importingAlbum": "正在匯入專輯…",
-        "importingArtist": "正在匯入藝人…"
+        "importingArtist": "正在匯入藝人…",
+        "unknownColumns": "找不到歌曲或藝人欄位。已找到：{{columns}}",
+        "emptyFile": "此檔案沒有可匯入的資料列"
     },
     "library": {
         "folderNotFound": "找不到資料夾",

@@ -187,10 +187,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "Читання файлу {{format}}…",
         "addingToLibrary": "Додавання до медіатеки…",
-        "creatingPlaylist": "Створення плейлиста: {{item}}",
-        "addingTrack": "Додавання треку: {{item}}",
-        "addingAlbum": "Додавання альбому: {{item}}",
-        "addingArtist": "Додавання виконавця: {{item}}",
         "librarySummary": "Імпортовано до медіатеки: {{items}}.",
         "librarySummaryMissing_one": "Імпортовано до медіатеки: {{items}}. Не вдалося знайти {{count}} елемент.",
         "librarySummaryMissing_few": "Імпортовано до медіатеки: {{items}}. Не вдалося знайти {{count}} елементи.",
@@ -209,7 +205,8 @@
             "listLabel_few": "{{count}} відсутні треки",
             "listLabel_many": "{{count}} відсутніх треків",
             "listLabel_other": "{{count}} відсутнього трека"
-        }
+        },
+        "lookupFailed": "Пошуки, що не вдалися, бо каталог не відповів: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -276,7 +273,9 @@
             "savedMany_few": "Збережено {{count}} треки",
             "savedMany_many": "Збережено {{count}} треків",
             "savedMany_other": "Збережено {{count}} трека",
-            "saved": "Збережено"
+            "saved": "Збережено",
+            "lossy": "Немає джерела без втрат",
+            "lossyNames": "Немає джерела без втрат: {{names}}"
         }
     },
     "appDownload": {

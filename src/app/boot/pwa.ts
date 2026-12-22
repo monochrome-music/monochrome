@@ -3,10 +3,17 @@ import { checkDesktopUpdate, installDesktopUpdate, isDesktop, setDesktopAutoUpda
 import { i18n } from '@/i18n';
 import { subscribeSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
+import { isBusy, whenIdle } from '@/lib/busy';
+import { usePlayer } from '@/stores/player';
 import { getSettingValue } from '@/stores/settings';
 import { toast } from '@/ui';
 
 const UPDATE_TOAST = 'pwa-update';
+
+const isInUse = (): boolean => {
+    const { status } = usePlayer.getState();
+    return isBusy() || status === 'playing' || status === 'loading';
+};
 
 const registerDesktop = (): void => {
     const auto = getSettingValue('pwaAutoUpdate');
@@ -32,18 +39,29 @@ export const registerPwa = (): void => {
         registerDesktop();
         return;
     }
+    let requested = false;
+    const reload = () => window.location.reload();
     const updateSW = registerSW({
+        onNeedReload() {
+            whenIdle(reload, requested ? isBusy : isInUse);
+        },
         onNeedRefresh() {
             if (import.meta.env.DEV) return;
             if (getSettingValue('pwaAutoUpdate')) {
-                void updateSW(true);
+                whenIdle(() => void updateSW(true), isInUse);
                 return;
             }
             toast(i18n.t('shell.update.title'), {
                 id: UPDATE_TOAST,
                 description: i18n.t('shell.update.webDescription'),
                 duration: 0,
-                action: { label: i18n.t('shell.update.action'), onClick: () => void updateSW(true) },
+                action: {
+                    label: i18n.t('shell.update.action'),
+                    onClick: () => {
+                        requested = true;
+                        whenIdle(() => void updateSW(true));
+                    },
+                },
             });
         },
     });

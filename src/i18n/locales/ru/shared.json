@@ -187,10 +187,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "Чтение файла {{format}}…",
         "addingToLibrary": "Добавление в медиатеку…",
-        "creatingPlaylist": "Создание плейлиста: {{item}}",
-        "addingTrack": "Добавление трека: {{item}}",
-        "addingAlbum": "Добавление альбома: {{item}}",
-        "addingArtist": "Добавление исполнителя: {{item}}",
         "librarySummary": "Импортировано в медиатеку: {{items}}.",
         "librarySummaryMissing_one": "Импортировано в медиатеку: {{items}}. Не удалось найти {{count}} элемент.",
         "librarySummaryMissing_few": "Импортировано в медиатеку: {{items}}. Не удалось найти {{count}} элемента.",
@@ -209,7 +205,8 @@
             "listLabel_few": "{{count}} отсутствующих трека",
             "listLabel_many": "{{count}} отсутствующих треков",
             "listLabel_other": "{{count}} отсутствующего трека"
-        }
+        },
+        "lookupFailed": "Поиски, не выполненные из-за отсутствия ответа каталога: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -276,7 +273,9 @@
             "savedMany_few": "Сохранено {{count}} трека",
             "savedMany_many": "Сохранено {{count}} треков",
             "savedMany_other": "Сохранено {{count}} трека",
-            "saved": "Сохранено"
+            "saved": "Сохранено",
+            "lossy": "Нет источника без потерь",
+            "lossyNames": "Нет источника без потерь: {{names}}"
         }
     },
     "appDownload": {

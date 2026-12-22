@@ -1,96 +1,30 @@
-import type { FavoriteKind, FavoriteItems } from '../types';
-import { setFavorite } from '../storage/favorites';
-import { createPlaylist } from '../storage/playlists';
+import { addFavorites } from '../storage/favorites';
+import { emitLibraryChange } from '../storage/events';
+import { createPlaylists } from '../storage/playlists';
 import type { CsvImportResult } from './csv-import';
 
-interface LibraryImportOptions {
-    favoriteTracks?: boolean;
-    favoriteAlbums?: boolean;
-    favoriteArtists?: boolean;
-    onProgress?: (progress: { action: 'track' | 'album' | 'artist' | 'playlist'; item: string }) => void;
-}
-
-interface Tally {
-    added: number;
-    failed: number;
-}
-
 export interface LibraryImportResult {
-    tracks: Tally;
-    albums: Tally;
-    artists: Tally;
-    playlists: { created: number; tracksAdded: number; failed: number };
+    tracks: number;
+    albums: number;
+    artists: number;
+    playlists: number;
 }
 
-type LibraryKind = Extract<FavoriteKind, 'track' | 'album' | 'artist'>;
-
-const addFavorites = async <K extends LibraryKind>(
-    kind: K,
-    items: readonly FavoriteItems[K][],
-    favoriteAll: boolean,
-    flagged: Set<string>,
-    label: (item: FavoriteItems[K]) => string,
-    onProgress: LibraryImportOptions['onProgress']
-): Promise<Tally> => {
-    const tally: Tally = { added: 0, failed: 0 };
-    const seen = new Set<string>();
-    for (const item of items) {
-        if (!seen.has(item.id)) {
-            seen.add(item.id);
-            if (favoriteAll || flagged.has(item.id)) {
-                try {
-                    await setFavorite(kind, item, true);
-                    tally.added++;
-                } catch {
-                    tally.failed++;
-                }
-            }
-        }
-        onProgress?.({ action: kind, item: label(item) });
+export const importToLibrary = async (result: CsvImportResult): Promise<LibraryImportResult> => {
+    const { favorites } = result;
+    const lists = [...result.playlists].filter(([, tracks]) => tracks.length > 0);
+    const added: LibraryImportResult = { tracks: 0, albums: 0, artists: 0, playlists: 0 };
+    try {
+        added.tracks = await addFavorites(
+            'track',
+            result.tracks.filter(({ id }) => favorites.track.has(id))
+        );
+        added.albums = await addFavorites('album', result.albums);
+        added.artists = await addFavorites('artist', result.artists);
+        await createPlaylists(lists);
+        added.playlists = lists.length;
+    } finally {
+        emitLibraryChange({ type: 'import', push: true });
     }
-    return tally;
-};
-
-export const importToLibrary = async (
-    result: CsvImportResult,
-    { favoriteTracks = true, favoriteAlbums = true, favoriteArtists = true, onProgress }: LibraryImportOptions = {}
-): Promise<LibraryImportResult> => {
-    const tracks = await addFavorites(
-        'track',
-        result.tracks,
-        favoriteTracks,
-        result.favorites.track,
-        (t) => t.title,
-        onProgress
-    );
-    const albums = await addFavorites(
-        'album',
-        result.albums,
-        favoriteAlbums,
-        result.favorites.album,
-        (a) => a.title,
-        onProgress
-    );
-    const artists = await addFavorites(
-        'artist',
-        result.artists,
-        favoriteArtists,
-        result.favorites.artist,
-        (a) => a.name,
-        onProgress
-    );
-    const playlists = { created: 0, tracksAdded: 0, failed: 0 };
-    for (const [name, list] of result.playlists) {
-        if (list.length) {
-            try {
-                await createPlaylist(name, list);
-                playlists.created++;
-                playlists.tracksAdded += list.length;
-            } catch {
-                playlists.failed++;
-            }
-        }
-        onProgress?.({ action: 'playlist', item: name });
-    }
-    return { tracks, albums, artists, playlists };
+    return added;
 };

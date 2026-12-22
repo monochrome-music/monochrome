@@ -179,10 +179,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "Se citește fișierul {{format}}…",
         "addingToLibrary": "Se adaugă în bibliotecă…",
-        "creatingPlaylist": "Se creează playlistul: {{item}}",
-        "addingTrack": "Se adaugă piesa: {{item}}",
-        "addingAlbum": "Se adaugă albumul: {{item}}",
-        "addingArtist": "Se adaugă artistul: {{item}}",
         "librarySummary": "Importat în bibliotecă: {{items}}.",
         "librarySummaryMissing_one": "Importat în bibliotecă: {{items}}. {{count}} element nu a putut fi găsit.",
         "librarySummaryMissing_few": "Importat în bibliotecă: {{items}}. {{count}} elemente nu au putut fi găsite.",
@@ -199,7 +195,8 @@
             "listLabel_one": "{{count}} piesă lipsă",
             "listLabel_few": "{{count}} piese lipsă",
             "listLabel_other": "{{count}} de piese lipsă"
-        }
+        },
+        "lookupFailed": "Căutări eșuate deoarece catalogul nu a răspuns: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -261,7 +258,9 @@
             "savedMany_one": "{{count}} piesă salvată",
             "savedMany_few": "{{count}} piese salvate",
             "savedMany_other": "{{count}} de piese salvate",
-            "saved": "Salvat"
+            "saved": "Salvat",
+            "lossy": "Nicio sursă fără pierderi",
+            "lossyNames": "Nicio sursă fără pierderi: {{names}}"
         }
     },
     "appDownload": {

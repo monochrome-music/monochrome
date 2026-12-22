@@ -82,7 +82,10 @@
             "verification": "인증에 실패했어요",
             "resetEmail": "재설정 이메일을 보내지 못했어요",
             "resetPassword": "비밀번호를 재설정하지 못했어요",
-            "server": "인증 서버 오류: {{status}}"
+            "server": "인증 서버 오류: {{status}}",
+            "database": "데이터베이스 오류: {{reason}}",
+            "databaseUnreachable": "{{url}} 데이터베이스에 연결할 수 없습니다. 주소와 이 사이트의 요청이 허용되는지 확인하세요.",
+            "signedOut": "로그인되어 있지 않습니다"
         }
     },
     "probe": {
@@ -130,7 +133,8 @@
             "forbidden": "이 곡은 다운로드할 수 없어요",
             "rateLimited": "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.",
             "noStream": "이 곡에 사용할 수 있는 오디오 스트림이 없어요",
-            "generic": "다운로드에 실패했어요. 다시 시도해 주세요."
+            "generic": "다운로드에 실패했어요. 다시 시도해 주세요.",
+            "interrupted": "페이지가 닫혀 중단되었습니다. 다운로드를 다시 시작하세요."
         },
         "phase": {
             "resolving": "확인 중",
@@ -153,7 +157,9 @@
         "unknownTrack": "알 수 없는 곡",
         "importingTrack": "곡 가져오는 중…",
         "importingAlbum": "앨범 가져오는 중…",
-        "importingArtist": "아티스트 가져오는 중…"
+        "importingArtist": "아티스트 가져오는 중…",
+        "unknownColumns": "곡 또는 아티스트 열을 찾을 수 없습니다. 찾은 열: {{columns}}",
+        "emptyFile": "이 파일에는 가져올 행이 없습니다"
     },
     "library": {
         "folderNotFound": "폴더를 찾을 수 없어요",

@@ -163,10 +163,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "正在读取 {{format}} 文件…",
         "addingToLibrary": "正在添加到音乐库…",
-        "creatingPlaylist": "正在创建歌单：{{item}}",
-        "addingTrack": "正在添加歌曲：{{item}}",
-        "addingAlbum": "正在添加专辑：{{item}}",
-        "addingArtist": "正在添加艺人：{{item}}",
         "librarySummary": "已导入到音乐库：{{items}}。",
         "librarySummaryMissing_other": "已导入到音乐库：{{items}}。有 {{count}} 项未能找到。",
         "nothingNew": "没有新内容",
@@ -179,7 +175,8 @@
             "exportCsv": "导出为 CSV",
             "ok": "确定",
             "listLabel_other": "{{count}} 首缺失歌曲"
-        }
+        },
+        "lookupFailed": "因曲库无响应而失败的查找：{{failed}}"
     },
     "quality": {
         "tiers": {
@@ -231,7 +228,9 @@
             "partial": "{{total}} 项中有 {{failed}} 项失败",
             "partialNames": "{{total}} 项中有 {{failed}} 项失败 · {{names}}",
             "savedMany_other": "已保存 {{count}} 首歌曲",
-            "saved": "已保存"
+            "saved": "已保存",
+            "lossy": "没有无损音源",
+            "lossyNames": "没有无损音源：{{names}}"
         }
     },
     "appDownload": {

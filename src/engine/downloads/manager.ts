@@ -24,6 +24,7 @@ interface JobOutcome {
     failed: number;
     firstError: string | null;
     failedTitles?: readonly string[];
+    lossyTitles?: readonly string[];
 }
 
 export const describeFailedTracks = (titles: readonly string[] | undefined, limit = 3): string => {
@@ -55,6 +56,7 @@ export interface DownloadJob {
     error: string | null;
     outcome: JobOutcome | null;
     createdAt: number;
+    retryable: boolean;
 }
 
 type JobsListener = (jobs: readonly DownloadJob[]) => void;
@@ -90,6 +92,26 @@ export class DownloadManager {
         return () => this.listeners.delete(listener);
     }
 
+    restore(jobs: readonly DownloadJob[]): void {
+        const known = new Set(this.jobs.map((job) => job.id));
+        const restored = jobs
+            .filter((job) => !known.has(job.id))
+            .map((job): DownloadJob => {
+                const interrupted = ACTIVE.has(job.status);
+                return {
+                    ...job,
+                    retryable: false,
+                    progress: { ...job.progress, ...IDLE },
+                    ...(interrupted
+                        ? { status: 'failed' as const, error: i18n.t('engine.downloads.errors.interrupted') }
+                        : {}),
+                };
+            });
+        if (!restored.length) return;
+        this.jobs = [...restored, ...this.jobs];
+        this.emit();
+    }
+
     isActive(key: string): boolean {
         return this.jobs.some((job) => job.key === key && ACTIVE.has(job.status));
     }
@@ -119,6 +141,7 @@ export class DownloadManager {
                 error: null,
                 outcome: null,
                 createdAt: Date.now(),
+                retryable: true,
             },
         ];
         this.emit();
@@ -139,7 +162,7 @@ export class DownloadManager {
 
     retry(id: string): void {
         const job = this.find(id);
-        if (!job || ACTIVE.has(job.status) || this.isActive(job.key)) return;
+        if (!job || !this.specs.has(id) || ACTIVE.has(job.status) || this.isActive(job.key)) return;
         this.update(id, {
             status: 'queued',
             error: null,

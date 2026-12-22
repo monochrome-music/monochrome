@@ -86,7 +86,10 @@
             "verification": "Verification failed",
             "resetEmail": "Could not send reset email",
             "resetPassword": "Could not reset password",
-            "server": "Auth server error: {{status}}"
+            "server": "Auth server error: {{status}}",
+            "database": "Database error: {{reason}}",
+            "databaseUnreachable": "Couldn't reach the database at {{url}}. Check the address and that it allows requests from this site.",
+            "signedOut": "You're not signed in"
         }
     },
     "probe": {
@@ -135,7 +138,8 @@
             "forbidden": "This track cannot be downloaded",
             "rateLimited": "Too Many Requests. Please wait a moment and try again.",
             "noStream": "No audio stream is available for this track",
-            "generic": "Download failed. Please try again."
+            "generic": "Download failed. Please try again.",
+            "interrupted": "Interrupted when the page closed. Start the download again."
         },
         "phase": {
             "resolving": "Resolving",
@@ -161,7 +165,9 @@
         "unknownTrack": "Unknown track",
         "importingTrack": "Importing track...",
         "importingAlbum": "Importing album...",
-        "importingArtist": "Importing artist..."
+        "importingArtist": "Importing artist...",
+        "unknownColumns": "Couldn't find track or artist columns. Found: {{columns}}",
+        "emptyFile": "This file has no rows to import"
     },
     "library": {
         "folderNotFound": "Folder not found",

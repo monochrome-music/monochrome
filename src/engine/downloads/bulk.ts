@@ -142,7 +142,7 @@ export const runBulk = async (
     writer: DownloadWriter,
     { signal, onProgress }: RunBulkOptions
 ): Promise<BulkStats> => {
-    const stats: BulkStats = { total: 0, failed: 0, firstError: null, failedTitles: [] };
+    const stats: BulkStats = { total: 0, failed: 0, firstError: null, failedTitles: [], lossyTitles: [] };
     const written = new Set<string>();
     let sectionIndex = 0;
     let sectionTotal = 0;

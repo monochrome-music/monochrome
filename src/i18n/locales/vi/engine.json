@@ -82,7 +82,10 @@
             "verification": "Xác minh thất bại",
             "resetEmail": "Không thể gửi email đặt lại mật khẩu",
             "resetPassword": "Không thể đặt lại mật khẩu",
-            "server": "Lỗi máy chủ xác thực: {{status}}"
+            "server": "Lỗi máy chủ xác thực: {{status}}",
+            "database": "Lỗi cơ sở dữ liệu: {{reason}}",
+            "databaseUnreachable": "Không thể kết nối cơ sở dữ liệu tại {{url}}. Hãy kiểm tra địa chỉ và đảm bảo nó cho phép yêu cầu từ trang này.",
+            "signedOut": "Bạn chưa đăng nhập"
         }
     },
     "probe": {
@@ -130,7 +133,8 @@
             "forbidden": "Không thể tải xuống bài hát này",
             "rateLimited": "Quá nhiều yêu cầu. Vui lòng đợi một lát rồi thử lại.",
             "noStream": "Không có luồng âm thanh nào cho bài hát này",
-            "generic": "Tải xuống thất bại. Vui lòng thử lại."
+            "generic": "Tải xuống thất bại. Vui lòng thử lại.",
+            "interrupted": "Bị gián đoạn khi trang đóng. Hãy bắt đầu tải xuống lại."
         },
         "phase": {
             "resolving": "Đang tìm nguồn",
@@ -153,7 +157,9 @@
         "unknownTrack": "Bài hát không rõ",
         "importingTrack": "Đang nhập bài hát…",
         "importingAlbum": "Đang nhập album…",
-        "importingArtist": "Đang nhập nghệ sĩ…"
+        "importingArtist": "Đang nhập nghệ sĩ…",
+        "unknownColumns": "Không tìm thấy cột bài hát hoặc nghệ sĩ. Đã tìm thấy: {{columns}}",
+        "emptyFile": "Tệp này không có hàng nào để nhập"
     },
     "library": {
         "folderNotFound": "Không tìm thấy thư mục",

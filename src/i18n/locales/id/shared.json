@@ -163,10 +163,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "Membaca file {{format}}…",
         "addingToLibrary": "Menambahkan ke koleksi…",
-        "creatingPlaylist": "Membuat playlist: {{item}}",
-        "addingTrack": "Menambahkan lagu: {{item}}",
-        "addingAlbum": "Menambahkan album: {{item}}",
-        "addingArtist": "Menambahkan artis: {{item}}",
         "librarySummary": "Diimpor ke koleksi: {{items}}.",
         "librarySummaryMissing_other": "Diimpor ke koleksi: {{items}}. {{count}} item tidak ditemukan.",
         "nothingNew": "tidak ada yang baru",
@@ -179,7 +175,8 @@
             "exportCsv": "Ekspor sebagai CSV",
             "ok": "OK",
             "listLabel_other": "{{count}} lagu tidak ditemukan"
-        }
+        },
+        "lookupFailed": "Pencarian yang gagal karena katalog tidak merespons: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -231,7 +228,9 @@
             "partial": "{{failed}} dari {{total}} gagal",
             "partialNames": "{{failed}} dari {{total}} gagal · {{names}}",
             "savedMany_other": "{{count}} lagu disimpan",
-            "saved": "Disimpan"
+            "saved": "Disimpan",
+            "lossy": "Tidak ada sumber lossless",
+            "lossyNames": "Tidak ada sumber lossless: {{names}}"
         }
     },
     "appDownload": {

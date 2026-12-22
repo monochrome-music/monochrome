@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "भाषा हिंदी अनुवाद लोकेल language locale translation"
+        },
+        "lyricsProviders": {
+            "label": "लिरिक्स प्रदाता",
+            "description": "चुनें कि लिरिक्स के लिए कौन से स्रोत किस क्रम में इस्तेमाल हों",
+            "keywords": "लिरिक्स बोल स्रोत क्रम प्राथमिकता शब्द सिंक"
         }
     },
     "audio": {
@@ -734,7 +739,10 @@
             "version": "वर्शन {{version}}",
             "source": "सोर्स"
         },
-        "importFailed": "इंपोर्ट विफल रहा"
+        "importFailed": "इंपोर्ट विफल रहा",
+        "customDatabase": {
+            "invalid": "http:// या https:// से शुरू होने वाले पूरे पते डालें"
+        }
     },
     "units": {
         "decibels": "dB"

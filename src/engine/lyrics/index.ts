@@ -12,6 +12,13 @@ export {
     setLyricsOffset,
     formatLyricsOffset,
 } from './prefs';
+export {
+    LYRICS_PROVIDERS,
+    LYRICS_PROVIDER_ORDER,
+    providerPrefsKey,
+    type LyricsProviderId,
+    type LyricsProviderPref,
+} from './providers';
 export { containsAsianText } from './script';
 export { syncLyricsClock } from './clock';
 export { toRomaji } from './romaji';

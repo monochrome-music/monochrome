@@ -23,22 +23,16 @@ interface ImportRequest {
 export interface ImportOutcome {
     tracks: Track[];
     missing: MissingTrack[];
+    failed: number;
     librarySummary: string | null;
 }
 
-const ADDING = {
-    track: 'shared.import.addingTrack',
-    album: 'shared.import.addingAlbum',
-    artist: 'shared.import.addingArtist',
-    playlist: 'shared.import.creatingPlaylist',
-} as const;
-
 export const librarySummary = (added: LibraryImportResult, missingCount: number): string => {
     const parts = [
-        added.tracks.added > 0 ? i18n.t('common.entities.track', { count: added.tracks.added }) : null,
-        added.albums.added > 0 ? i18n.t('common.entities.album', { count: added.albums.added }) : null,
-        added.artists.added > 0 ? i18n.t('common.entities.artist', { count: added.artists.added }) : null,
-        added.playlists.created > 0 ? i18n.t('common.entities.playlist', { count: added.playlists.created }) : null,
+        added.tracks > 0 ? i18n.t('common.entities.track', { count: added.tracks }) : null,
+        added.albums > 0 ? i18n.t('common.entities.album', { count: added.albums }) : null,
+        added.artists > 0 ? i18n.t('common.entities.artist', { count: added.artists }) : null,
+        added.playlists > 0 ? i18n.t('common.entities.playlist', { count: added.playlists }) : null,
     ].filter((part): part is string => part !== null);
     const items = parts.length
         ? formatList(parts, { type: 'unit', style: 'short' })
@@ -56,28 +50,27 @@ export const runImport = async (
     const text = await file.text();
     if (kind !== 'csv') {
         const result = await importPlaylistFile(kind, text, { onProgress, signal });
-        return { tracks: result.tracks, missing: result.missingTracks, librarySummary: null };
+        return { tracks: result.tracks, missing: result.missingTracks, failed: result.failed, librarySummary: null };
     }
     const result = await importCsv(text, { onProgress, signal, strictArtistMatch: true, strictAlbumMatch });
-    const missing = result.missingItems.filter((item) => item.type === 'track');
-    if (!isLibraryImport(result)) return { tracks: result.tracks, missing, librarySummary: null };
+    const missing = result.missingItems.map((item) => ({
+        title: item.title,
+        artist: item.artist,
+        album: item.album,
+    }));
+    const { failed } = result;
+    if (!isLibraryImport(result)) return { tracks: result.tracks, missing, failed, librarySummary: null };
     onProgress({
         current: result.total,
         total: result.total,
         label: i18n.t('shared.import.addingToLibrary'),
         detail: '',
     });
-    const added = await importToLibrary(result, {
-        favoriteTracks: false,
-        favoriteAlbums: false,
-        favoriteArtists: false,
-        onProgress: ({ action, item }) =>
-            onProgress({
-                current: result.total,
-                total: result.total,
-                label: i18n.t(ADDING[action], { item }),
-                detail: '',
-            }),
-    });
-    return { tracks: result.tracks, missing, librarySummary: librarySummary(added, result.missingItems.length) };
+    const added = await importToLibrary(result);
+    return {
+        tracks: result.looseTracks,
+        missing,
+        failed,
+        librarySummary: librarySummary(added, result.missingItems.length),
+    };
 };

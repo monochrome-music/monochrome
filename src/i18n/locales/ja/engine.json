@@ -82,7 +82,10 @@
             "verification": "確認に失敗しました",
             "resetEmail": "リセット用メールを送信できませんでした",
             "resetPassword": "パスワードをリセットできませんでした",
-            "server": "認証サーバーエラー：{{status}}"
+            "server": "認証サーバーエラー：{{status}}",
+            "database": "データベースエラー: {{reason}}",
+            "databaseUnreachable": "{{url}} のデータベースに接続できません。アドレスと、このサイトからのリクエストが許可されているかを確認してください。",
+            "signedOut": "サインインしていません"
         }
     },
     "probe": {
@@ -130,7 +133,8 @@
             "forbidden": "この曲はダウンロードできません",
             "rateLimited": "リクエストが多すぎます。しばらく待ってからもう一度お試しください。",
             "noStream": "この曲に利用できる音声ストリームがありません",
-            "generic": "ダウンロードに失敗しました。もう一度お試しください。"
+            "generic": "ダウンロードに失敗しました。もう一度お試しください。",
+            "interrupted": "ページが閉じられたため中断されました。もう一度ダウンロードしてください。"
         },
         "phase": {
             "resolving": "準備中",
@@ -153,7 +157,9 @@
         "unknownTrack": "不明な曲",
         "importingTrack": "曲をインポート中…",
         "importingAlbum": "アルバムをインポート中…",
-        "importingArtist": "アーティストをインポート中…"
+        "importingArtist": "アーティストをインポート中…",
+        "unknownColumns": "曲またはアーティストの列が見つかりません。検出された列: {{columns}}",
+        "emptyFile": "このファイルにはインポートする行がありません"
     },
     "library": {
         "folderNotFound": "フォルダが見つかりません",

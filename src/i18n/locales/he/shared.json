@@ -179,10 +179,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "קוראים את קובץ ה־{{format}}…",
         "addingToLibrary": "מוסיפים לספרייה…",
-        "creatingPlaylist": "יצירת פלייליסט: {{item}}",
-        "addingTrack": "הוספת שיר: {{item}}",
-        "addingAlbum": "הוספת אלבום: {{item}}",
-        "addingArtist": "הוספת אמן: {{item}}",
         "librarySummary": "יובא לספרייה: {{items}}.",
         "librarySummaryMissing_one": "יובא לספרייה: {{items}}. פריט אחד לא נמצא.",
         "librarySummaryMissing_two": "יובא לספרייה: {{items}}. שני פריטים לא נמצאו.",
@@ -199,7 +195,8 @@
             "listLabel_one": "שיר אחד חסר",
             "listLabel_two": "שני שירים חסרים",
             "listLabel_other": "{{count}} שירים חסרים"
-        }
+        },
+        "lookupFailed": "חיפושים שנכשלו כי הקטלוג לא הגיב: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -261,7 +258,9 @@
             "savedMany_one": "שיר אחד נשמר",
             "savedMany_two": "שני שירים נשמרו",
             "savedMany_other": "{{count}} שירים נשמרו",
-            "saved": "נשמר"
+            "saved": "נשמר",
+            "lossy": "אין מקור ללא אובדן",
+            "lossyNames": "אין מקור ללא אובדן: {{names}}"
         }
     },
     "appDownload": {

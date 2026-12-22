@@ -179,10 +179,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "Lecture du fichier {{format}}…",
         "addingToLibrary": "Ajout à la bibliothèque…",
-        "creatingPlaylist": "Création de la playlist : {{item}}",
-        "addingTrack": "Ajout du titre : {{item}}",
-        "addingAlbum": "Ajout de l'album : {{item}}",
-        "addingArtist": "Ajout de l'artiste : {{item}}",
         "librarySummary": "Importé dans la bibliothèque : {{items}}.",
         "librarySummaryMissing_one": "Importé dans la bibliothèque : {{items}}. {{count}} élément est introuvable.",
         "librarySummaryMissing_many": "Importé dans la bibliothèque : {{items}}. {{count}} d'éléments sont introuvables.",
@@ -199,7 +195,8 @@
             "listLabel_one": "{{count}} titre manquant",
             "listLabel_many": "{{count}} de titres manquants",
             "listLabel_other": "{{count}} titres manquants"
-        }
+        },
+        "lookupFailed": "Recherches échouées car le catalogue n'a pas répondu : {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -261,7 +258,9 @@
             "savedMany_one": "{{count}} titre enregistré",
             "savedMany_many": "{{count}} de titres enregistrés",
             "savedMany_other": "{{count}} titres enregistrés",
-            "saved": "Enregistré"
+            "saved": "Enregistré",
+            "lossy": "Aucune source sans perte",
+            "lossyNames": "Aucune source sans perte : {{names}}"
         }
     },
     "appDownload": {

@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "limbă limba traducere localizare română language locale translation"
+        },
+        "lyricsProviders": {
+            "label": "Furnizori de versuri",
+            "description": "Alege ce surse sunt folosite pentru versuri și în ce ordine",
+            "keywords": "versuri surse ordine prioritate sincronizate pe cuvinte"
         }
     },
     "audio": {
@@ -739,7 +744,10 @@
             "version": "Versiunea {{version}}",
             "source": "Cod sursă"
         },
-        "importFailed": "Importul a eșuat"
+        "importFailed": "Importul a eșuat",
+        "customDatabase": {
+            "invalid": "Introdu adrese complete care încep cu http:// sau https://"
+        }
     },
     "units": {
         "decibels": "dB"

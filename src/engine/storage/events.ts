@@ -6,7 +6,7 @@ export type LibraryChange =
     | { type: 'playlist'; action: 'create' | 'update' | 'delete'; playlist: UserPlaylist }
     | { type: 'folder'; action: 'create' | 'update' | 'delete'; folder: UserFolder }
     | { type: 'pinned' }
-    | { type: 'import' };
+    | { type: 'import'; push?: boolean };
 
 type LibraryListener = (change: LibraryChange) => void;
 

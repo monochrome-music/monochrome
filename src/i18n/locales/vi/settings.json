@@ -270,6 +270,11 @@
         },
         "language": {
             "keywords": "ngôn ngữ tiếng việt bản dịch dịch thuật language locale translation"
+        },
+        "lyricsProviders": {
+            "label": "Nguồn lời bài hát",
+            "description": "Chọn nguồn lời bài hát được dùng và thứ tự ưu tiên",
+            "keywords": "lời bài hát nguồn thứ tự ưu tiên đồng bộ từng từ"
         }
     },
     "audio": {
@@ -729,7 +734,10 @@
             "version": "Phiên bản {{version}}",
             "source": "Mã nguồn"
         },
-        "importFailed": "Nhập thất bại"
+        "importFailed": "Nhập thất bại",
+        "customDatabase": {
+            "invalid": "Nhập địa chỉ đầy đủ bắt đầu bằng http:// hoặc https://"
+        }
     },
     "units": {
         "decibels": "dB"

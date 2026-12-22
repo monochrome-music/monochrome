@@ -91,7 +91,7 @@ function RecommendedAlbums() {
     const { nonce, refresh } = useRefreshable();
     const albums = useQuery(`home-albums:${nonce}`, async () => {
         const library = await loadUserLibrary();
-        const found = await recommendedAlbums(homeSeeds(library), { limit: 16 });
+        const found = await recommendedAlbums(homeSeeds(library), { limit: 16, skipCache: nonce > 0 });
         return filterAlbums(unownedAlbums(found, library)).slice(0, 12);
     });
     return (

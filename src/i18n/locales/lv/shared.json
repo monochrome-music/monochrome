@@ -179,10 +179,6 @@
         "progressCount": "{{current}} / {{total}}",
         "reading": "Nolasa {{format}} failu…",
         "addingToLibrary": "Pievieno bibliotēkai…",
-        "creatingPlaylist": "Izveido atskaņošanas sarakstu: {{item}}",
-        "addingTrack": "Pievieno dziesmu: {{item}}",
-        "addingAlbum": "Pievieno albumu: {{item}}",
-        "addingArtist": "Pievieno izpildītāju: {{item}}",
         "librarySummary": "Importēts bibliotēkā: {{items}}.",
         "librarySummaryMissing_zero": "Importēts bibliotēkā: {{items}}. Neizdevās atrast {{count}} vienumus.",
         "librarySummaryMissing_one": "Importēts bibliotēkā: {{items}}. Neizdevās atrast {{count}} vienumu.",
@@ -199,7 +195,8 @@
             "listLabel_zero": "{{count}} trūkstošas dziesmas",
             "listLabel_one": "{{count}} trūkstoša dziesma",
             "listLabel_other": "{{count}} trūkstošas dziesmas"
-        }
+        },
+        "lookupFailed": "Meklējumi, kas neizdevās, jo katalogs neatbildēja: {{failed}}"
     },
     "quality": {
         "tiers": {
@@ -261,7 +258,9 @@
             "savedMany_zero": "Saglabātas {{count}} dziesmas",
             "savedMany_one": "Saglabāta {{count}} dziesma",
             "savedMany_other": "Saglabātas {{count}} dziesmas",
-            "saved": "Saglabāts"
+            "saved": "Saglabāts",
+            "lossy": "Nav bezzudumu avota",
+            "lossyNames": "Nav bezzudumu avota: {{names}}"
         }
     },
     "appDownload": {
