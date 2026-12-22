@@ -59,6 +59,47 @@ describe('DownloadManager', () => {
         expect(runs).toBe(2);
     });
 
+    test('drains excess workers before starting more after a limit reduction', async () => {
+        const manager = new DownloadManager(3);
+        const gates = Array.from({ length: 7 }, deferred);
+        const started: number[] = [];
+        gates.forEach((gate, index) => {
+            manager.enqueue(
+                spec(String(index), () => {
+                    started.push(index);
+                    return gate.promise;
+                })
+            );
+        });
+        manager.setConcurrency(1);
+        expect(started).toEqual([0, 1, 2]);
+        gates[0]!.resolve();
+        gates[1]!.resolve();
+        await until(() => manager.snapshot()[1]?.status === 'completed');
+        expect(started).toEqual([0, 1, 2]);
+        gates[2]!.resolve();
+        await until(() => started.length === 4);
+        gates.forEach((gate) => gate.resolve());
+        await until(() => manager.snapshot().every((job) => job.status === 'completed'));
+    });
+
+    test('does not overlap a retry with its cancelled worker', async () => {
+        const manager = new DownloadManager(2);
+        const gate = deferred();
+        let runs = 0;
+        const id = manager.enqueue(
+            spec('retry', async () => {
+                if (++runs === 1) await gate.promise;
+            })
+        )!;
+        manager.cancel(id);
+        manager.retry(id);
+        expect(runs).toBe(1);
+        gate.resolve();
+        await until(() => manager.snapshot()[0]?.status === 'completed');
+        expect(runs).toBe(2);
+    });
+
     test('a job fails when every track failed and is partial when some did', async () => {
         const manager = new DownloadManager(2);
         manager.enqueue(spec('partial', async () => ({ total: 3, failed: 1, firstError: 'nope' })));

@@ -209,9 +209,12 @@ export class DownloadManager {
     }
 
     private pump() {
-        const running = this.jobs.filter((job) => job.status === 'running').length;
-        const next = this.jobs.filter((job) => job.status === 'queued').slice(0, this.concurrency - running);
-        for (const job of next) void this.start(job.id);
+        // A cancelled worker still owns its slot until its cleanup finishes.
+        while (this.controllers.size < this.concurrency) {
+            const next = this.jobs.find((job) => job.status === 'queued' && !this.controllers.has(job.id));
+            if (!next) return;
+            void this.start(next.id);
+        }
     }
 
     private async start(id: string) {
@@ -228,6 +231,7 @@ export class DownloadManager {
         this.update(id, { status: 'running' });
         report({ label: i18n.t('engine.downloads.progress.starting') });
         try {
+            if (controller.signal.aborted) return;
             const outcome = (await spec.run({ signal: controller.signal, report })) ?? null;
             if (controller.signal.aborted) return;
             const progress = this.find(id)?.progress;
