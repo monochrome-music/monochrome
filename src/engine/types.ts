@@ -43,7 +43,7 @@ export type TrackSource =
     | { type: 'catalog' }
     | { type: 'tracker'; audioUrl: string | null; tracker: TrackerInfo }
     | { type: 'podcast'; audioUrl: string; mimeType: string; feedId: Id; publishedAt: number }
-    | { type: 'local'; audioUrl: string };
+    | { type: 'local'; audioUrl: string; probe?: StreamProbe };
 
 export interface Track {
     kind: 'track';

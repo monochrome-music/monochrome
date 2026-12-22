@@ -105,6 +105,9 @@ export function QualityBadge({ quality, served }: QualityBadgeProps) {
 }
 
 export function TrackQualityBadge({ track }: { track: Track }) {
-    const probe = useOfflineProbe(track.id);
+    const { t } = useTranslation();
+    const saved = useOfflineProbe(track.id);
+    const local = track.source.type === 'local' ? track.source.probe : undefined;
+    const probe = saved ?? (local && { ...local, source: t('library.tabs.localFiles') });
     return probe ? <QualityBadge served={probe} /> : <QualityBadge quality={track.audioQuality} />;
 }

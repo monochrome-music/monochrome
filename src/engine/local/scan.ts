@@ -1,9 +1,11 @@
-import type { Track } from '@/engine/types';
+import { parseStreamHead } from '@/engine/api/probe';
+import type { StreamProbe, Track } from '@/engine/types';
 import { blobReader } from './bytes';
 import { readTags } from './tags';
 
 const AUDIO = /\.(flac|mp3|m4a|wav|ogg)$/i;
 const LOSSLESS = /\.(flac|wav)$/i;
+const PROBE_BYTES = 42;
 
 const probeDuration = (url: string): Promise<number> =>
     new Promise((resolve) => {
@@ -20,8 +22,14 @@ const probeDuration = (url: string): Promise<number> =>
         audio.src = url;
     });
 
+export const losslessProbe = async (file: Blob): Promise<StreamProbe | undefined> => {
+    const probe = parseStreamHead(new Uint8Array(await file.slice(0, PROBE_BYTES).arrayBuffer()));
+    return probe?.lossless ? probe : undefined;
+};
+
 export const fileToTrack = async (file: File, path: string): Promise<Track> => {
     const tags = await readTags(blobReader(file), file.size, /\.mp3$/i.test(file.name)).catch(() => null);
+    const probe = await losslessProbe(file).catch(() => undefined);
     const audioUrl = URL.createObjectURL(file);
     const cover = tags?.cover ? URL.createObjectURL(new Blob([tags.cover.data], { type: tags.cover.mime })) : null;
     const artists = (tags?.artists.length ? tags.artists : ['Unknown Artist']).map((name) => ({ id: '', name }));
@@ -49,7 +57,7 @@ export const fileToTrack = async (file: File, path: string): Promise<Track> => {
         audioQuality: LOSSLESS.test(file.name) ? 'LOSSLESS' : 'HIGH',
         recordingId: null,
         copyrights: [],
-        source: { type: 'local', audioUrl },
+        source: { type: 'local', audioUrl, ...(probe && { probe }) },
     };
 };
 

@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { bytesReader } from './bytes';
 import { parseId3 } from './id3';
 import { mpegDuration } from './mpeg';
+import { losslessProbe } from './scan';
 import { readTags } from './tags';
 
 const encoder = new TextEncoder();
@@ -75,6 +76,20 @@ describe('flac tags', () => {
         });
         expect(tags.cover?.mime).toBe('image/png');
         expect([...(tags.cover?.data ?? [])]).toEqual([9, 9]);
+    });
+});
+
+describe('lossless probe', () => {
+    test('reads bit depth and sample rate from flac files', async () => {
+        const info = streamInfo(96000, 96000);
+        info[12] = ((info[12] ?? 0) & 0xf0) | 0x03;
+        info[13] = 0x70;
+        const probe = await losslessProbe(new Blob([concat(encoder.encode('fLaC'), flacBlock(0, info, true))]));
+        expect(probe).toMatchObject({ codec: 'flac', bitDepth: 24, sampleRateHz: 96000, channels: 2 });
+    });
+
+    test('ignores lossy files', async () => {
+        expect(await losslessProbe(new Blob([id3(4, [])]))).toBeUndefined();
     });
 });
 
