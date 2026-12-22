@@ -3,9 +3,17 @@ import type { Album, Track } from '../types';
 import { onLibraryChange } from './events';
 import { addFavorites, getFavorites, isFavorite, toggleFavorite } from './favorites';
 import { addToHistory, getHistory } from './history';
-import { closeDatabase, openDatabase, request, setDatabaseName } from './idb';
+import { closeDatabase, openDatabase, putOne, request, setDatabaseName } from './idb';
 import { getPinned, togglePinned } from './pinned';
-import { addTracksToPlaylist, createPlaylist, deletePlaylist, getPlaylist, removeTrackFromPlaylist } from './playlists';
+import {
+    addTracksToPlaylist,
+    createPlaylist,
+    deletePlaylist,
+    getPlaylist,
+    getPlaylists,
+    removeTrackFromPlaylist,
+} from './playlists';
+import * as wire from './wire';
 
 const NAME = 'TestMonochromeDB';
 
@@ -126,6 +134,24 @@ describe('library database', () => {
         const entry = await addToHistory(track('7'));
         expect(entry.timestamp).toBe(future + 1);
         expect((await getHistory()).map((row) => row.track.id)).toEqual(['7', '007']);
+    });
+
+    test('builds legacy playlist listings without decoding the tracks', async () => {
+        await putOne('user_playlists', {
+            id: 'old',
+            tracks: [null, {}, { id: 'a', album: { id: '1', cover: 'art' } }, { id: 'b' }],
+        });
+        const decode = vi.spyOn(wire, 'decodeTrack');
+        try {
+            const [summary] = await getPlaylists();
+            expect(decode).not.toHaveBeenCalled();
+            expect(summary).toMatchObject({ tracks: [], images: ['art'], numberOfTracks: 2 });
+            const [full] = await getPlaylists({ includeTracks: true });
+            expect(full?.tracks.map((t) => t.id)).toEqual(['a', 'b']);
+            expect({ ...full, tracks: [] }).toEqual(summary);
+        } finally {
+            decode.mockRestore();
+        }
     });
 
     test('manages playlists', async () => {

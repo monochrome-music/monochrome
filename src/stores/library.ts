@@ -106,8 +106,16 @@ export const useLibrary = create<LibraryState>()((set, get) => {
                 }));
                 return;
             }
-            case 'playlist':
-                return Promise.all([loadPlaylists(), loadPinned()]);
+            case 'playlist': {
+                const { action, playlist } = change;
+                const playlists = get().playlists.filter((item) => item.id !== playlist.id);
+                if (action !== 'delete') {
+                    const index = playlists.findIndex((item) => item.createdAt <= playlist.createdAt);
+                    playlists.splice(index < 0 ? playlists.length : index, 0, { ...playlist, tracks: [] });
+                }
+                set({ playlists });
+                return;
+            }
             case 'folder':
                 return loadFolders();
             case 'pinned':
