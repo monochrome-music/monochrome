@@ -760,7 +760,10 @@
             "description": "Versija un pirmkods",
             "keywords": "versija github pirmkods",
             "version": "Versija {{version}}",
-            "source": "Pirmkods"
+            "source": "Pirmkods",
+            "check": "Meklēt atjauninājumus",
+            "latest": "Tev ir jaunākā versija",
+            "checkFailed": "Neizdevās pārbaudīt atjauninājumus"
         },
         "importFailed": "Importēšana neizdevās",
         "customDatabase": {

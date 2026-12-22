@@ -765,7 +765,10 @@
             "description": "Версия и исходный код",
             "keywords": "версия исходный код о приложении version github",
             "version": "Версия {{version}}",
-            "source": "Исходный код"
+            "source": "Исходный код",
+            "check": "Проверить обновления",
+            "latest": "У вас последняя версия",
+            "checkFailed": "Не удалось проверить обновления"
         },
         "importFailed": "Не удалось импортировать",
         "customDatabase": {

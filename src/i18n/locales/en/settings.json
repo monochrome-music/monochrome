@@ -884,7 +884,10 @@
             "description": "Version and source code",
             "keywords": "version github",
             "version": "Version {{version}}",
-            "source": "Source"
+            "source": "Source",
+            "check": "Check for Updates",
+            "latest": "You're on the latest version",
+            "checkFailed": "Couldn't check for updates"
         },
         "importFailed": "Import failed"
     },

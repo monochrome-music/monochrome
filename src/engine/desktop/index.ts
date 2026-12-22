@@ -1,7 +1,8 @@
+import { getTrack } from '@/engine/api/catalog';
 import { imageUrl } from '@/engine/api/images';
 import type { Player } from '@/engine/playback/player';
 import type { PlayerEvents } from '@/engine/playback/types';
-import type { Unsubscribe } from '@/engine/types';
+import type { Track, Unsubscribe } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
 
@@ -36,25 +37,48 @@ export const openAuthWindow = (): Window | null => {
 
 const EVENTS: (keyof PlayerEvents)[] = ['trackstart', 'play', 'pause', 'seeked', 'ended'];
 
+const MAX_ARTWORK = 256;
+const artworkById = new Map<string, string>();
+
+const presenceArtwork = async (track: Track): Promise<string> => {
+    const usable = (url: string) => url.startsWith('https://') && url.length <= MAX_ARTWORK;
+    const saved = track.album?.cover ? imageUrl(track.album.cover, 640) : '';
+    if (usable(saved)) return saved;
+    const id = String(track.id);
+    const known = artworkById.get(id);
+    if (known !== undefined) return known;
+    if (!id.startsWith('x:')) return '';
+    try {
+        const { album } = await getTrack(id, { signal: AbortSignal.timeout(4000) });
+        const url = album?.cover ? imageUrl(album.cover, 640) : '';
+        artworkById.set(id, usable(url) ? url : '');
+        return artworkById.get(id) ?? '';
+    } catch {
+        return '';
+    }
+};
+
 export const attachDiscordPresence = (player: Player): Unsubscribe => {
     const invoke = tauri();
     if (!invoke) return () => undefined;
     const { core } = player;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const send = () => {
+    const send = async () => {
         const track = core.track;
         const media = core.active;
         if (!track) {
             void invoke('discord_clear').catch(() => undefined);
             return;
         }
+        const artwork = await presenceArtwork(track);
+        if (core.track !== track) return;
         const duration = Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration || 0;
         void invoke('discord_update_song', {
             song: {
                 title: getTrackTitle(track) || i18n.t('engine.unknown.title'),
                 artist: getTrackArtists(track) || i18n.t('engine.unknown.artist'),
                 album: track.album?.title ?? null,
-                artwork: track.album?.cover ? imageUrl(track.album.cover, 640) : '',
+                artwork,
                 url: `https://monochrome.st/track/${track.id}`,
                 position: media.currentTime || 0,
                 duration,
@@ -64,7 +88,7 @@ export const attachDiscordPresence = (player: Player): Unsubscribe => {
     };
     const queue = () => {
         clearTimeout(timer);
-        timer = setTimeout(send, 250);
+        timer = setTimeout(() => void send(), 250);
     };
     const offs = EVENTS.map((event) => core.events.on(event, queue));
     return () => {
@@ -106,7 +130,7 @@ export const setDesktopBusy = (busy: boolean): void => {
 export const checkDesktopUpdate = async (): Promise<string | null> => {
     const invoke = tauri();
     if (!invoke) return null;
-    return ((await invoke('update_check').catch(() => null)) as string | null) ?? null;
+    return ((await invoke('update_check')) as string | null) ?? null;
 };
 
 export const installDesktopUpdate = async (): Promise<void> => {

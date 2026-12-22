@@ -1,5 +1,11 @@
 import { registerSW } from 'virtual:pwa-register';
-import { checkDesktopUpdate, installDesktopUpdate, isDesktop, setDesktopAutoUpdate, setDesktopBusy } from '@/engine/desktop';
+import {
+    checkDesktopUpdate,
+    installDesktopUpdate,
+    isDesktop,
+    setDesktopAutoUpdate,
+    setDesktopBusy,
+} from '@/engine/desktop';
 import { i18n } from '@/i18n';
 import { subscribeSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
@@ -9,6 +15,7 @@ import { getSettingValue } from '@/stores/settings';
 import { toast } from '@/ui';
 
 const UPDATE_TOAST = 'pwa-update';
+const CHECK_EVERY_MS = 3 * 60 * 60 * 1000;
 
 const isInUse = (): boolean => {
     const { status } = usePlayer.getState();
@@ -21,9 +28,12 @@ const registerDesktop = (): void => {
     subscribeSetting(SETTINGS.pwaAutoUpdate, setDesktopAutoUpdate);
     setDesktopBusy(isBusy());
     subscribeBusy(setDesktopBusy);
-    if (auto || import.meta.env.DEV) return;
-    void checkDesktopUpdate().then((version) => {
-        if (!version) return;
+    if (import.meta.env.DEV) return;
+    let told: string | null = null;
+    const check = async () => {
+        const version = await checkDesktopUpdate().catch(() => null);
+        if (!version || version === told) return;
+        told = version;
         toast(i18n.t('shell.update.title'), {
             id: UPDATE_TOAST,
             description: i18n.t('shell.update.desktopDescription', { version }),
@@ -33,7 +43,9 @@ const registerDesktop = (): void => {
                 onClick: () => void installDesktopUpdate().catch(() => toast.error(i18n.t('shell.update.failed'))),
             },
         });
-    });
+    };
+    if (!auto) void check();
+    window.setInterval(() => void check(), CHECK_EVERY_MS);
 };
 
 export const registerPwa = (): void => {

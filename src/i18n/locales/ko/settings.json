@@ -750,7 +750,10 @@
             "description": "버전 및 소스 코드",
             "keywords": "버전 정보 version github",
             "version": "버전 {{version}}",
-            "source": "소스 코드"
+            "source": "소스 코드",
+            "check": "업데이트 확인",
+            "latest": "최신 버전이에요",
+            "checkFailed": "업데이트를 확인하지 못했어요"
         },
         "importFailed": "가져오지 못했어요",
         "customDatabase": {

@@ -755,7 +755,10 @@
             "description": "वर्शन और सोर्स कोड",
             "keywords": "वर्शन संस्करण version github",
             "version": "वर्शन {{version}}",
-            "source": "सोर्स"
+            "source": "सोर्स",
+            "check": "अपडेट जाँचें",
+            "latest": "आपके पास नवीनतम वर्शन है",
+            "checkFailed": "अपडेट की जाँच नहीं हो सकी"
         },
         "importFailed": "इंपोर्ट विफल रहा",
         "customDatabase": {

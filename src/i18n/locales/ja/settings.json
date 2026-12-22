@@ -750,7 +750,10 @@
             "description": "バージョンとソースコード",
             "keywords": "バージョン ソースコード version github",
             "version": "バージョン{{version}}",
-            "source": "ソース"
+            "source": "ソース",
+            "check": "アップデートを確認",
+            "latest": "最新バージョンです",
+            "checkFailed": "アップデートを確認できませんでした"
         },
         "importFailed": "インポートに失敗しました",
         "customDatabase": {

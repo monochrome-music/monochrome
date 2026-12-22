@@ -775,7 +775,10 @@
             "description": "الإصدار والشيفرة المصدرية",
             "keywords": "الإصدار نسخة المصدر version github",
             "version": "الإصدار {{version}}",
-            "source": "المصدر"
+            "source": "المصدر",
+            "check": "البحث عن تحديثات",
+            "latest": "لديك أحدث إصدار",
+            "checkFailed": "تعذّر البحث عن تحديثات"
         },
         "importFailed": "فشل الاستيراد",
         "customDatabase": {

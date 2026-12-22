@@ -750,7 +750,10 @@
             "description": "Phiên bản và mã nguồn",
             "keywords": "phiên bản mã nguồn version github",
             "version": "Phiên bản {{version}}",
-            "source": "Mã nguồn"
+            "source": "Mã nguồn",
+            "check": "Kiểm tra cập nhật",
+            "latest": "Bạn đang dùng phiên bản mới nhất",
+            "checkFailed": "Không thể kiểm tra cập nhật"
         },
         "importFailed": "Nhập thất bại",
         "customDatabase": {

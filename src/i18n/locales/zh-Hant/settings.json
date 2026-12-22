@@ -750,7 +750,10 @@
             "description": "版本與原始碼",
             "keywords": "版本 原始碼 github",
             "version": "版本 {{version}}",
-            "source": "原始碼"
+            "source": "原始碼",
+            "check": "檢查更新",
+            "latest": "已是最新版本",
+            "checkFailed": "無法檢查更新"
         },
         "importFailed": "匯入失敗",
         "customDatabase": {

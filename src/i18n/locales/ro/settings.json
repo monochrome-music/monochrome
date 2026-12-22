@@ -760,7 +760,10 @@
             "description": "Versiune și cod sursă",
             "keywords": "versiune cod sursă github version",
             "version": "Versiunea {{version}}",
-            "source": "Cod sursă"
+            "source": "Cod sursă",
+            "check": "Caută actualizări",
+            "latest": "Ai cea mai recentă versiune",
+            "checkFailed": "Nu s-au putut căuta actualizări"
         },
         "importFailed": "Importul a eșuat",
         "customDatabase": {

@@ -755,7 +755,10 @@
             "description": "Versie en broncode",
             "keywords": "versie github broncode",
             "version": "Versie {{version}}",
-            "source": "Broncode"
+            "source": "Broncode",
+            "check": "Zoeken naar updates",
+            "latest": "Je hebt de nieuwste versie",
+            "checkFailed": "Kan niet zoeken naar updates"
         },
         "importFailed": "Importeren mislukt",
         "customDatabase": {

@@ -765,7 +765,10 @@
             "description": "Версія та вихідний код",
             "keywords": "версія про застосунок version github",
             "version": "Версія {{version}}",
-            "source": "Код"
+            "source": "Код",
+            "check": "Перевірити оновлення",
+            "latest": "У вас остання версія",
+            "checkFailed": "Не вдалося перевірити оновлення"
         },
         "importFailed": "Не вдалося імпортувати",
         "customDatabase": {

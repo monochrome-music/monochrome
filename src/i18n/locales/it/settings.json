@@ -760,7 +760,10 @@
             "description": "Versione e codice sorgente",
             "keywords": "versione github info codice sorgente",
             "version": "Versione {{version}}",
-            "source": "Sorgente"
+            "source": "Sorgente",
+            "check": "Cerca aggiornamenti",
+            "latest": "Hai già l'ultima versione",
+            "checkFailed": "Impossibile cercare aggiornamenti"
         },
         "importFailed": "Importazione non riuscita",
         "customDatabase": {

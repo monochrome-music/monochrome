@@ -755,7 +755,10 @@
             "description": "Version und Quellcode",
             "keywords": "version github quellcode info",
             "version": "Version {{version}}",
-            "source": "Quellcode"
+            "source": "Quellcode",
+            "check": "Nach Updates suchen",
+            "latest": "Du hast die neueste Version",
+            "checkFailed": "Suche nach Updates fehlgeschlagen"
         },
         "importFailed": "Import fehlgeschlagen",
         "customDatabase": {

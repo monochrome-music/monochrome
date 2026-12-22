@@ -760,7 +760,10 @@
             "description": "גרסה וקוד מקור",
             "keywords": "גרסה קוד מקור version github",
             "version": "גרסה {{version}}",
-            "source": "קוד מקור"
+            "source": "קוד מקור",
+            "check": "בדיקת עדכונים",
+            "latest": "זו הגרסה העדכנית ביותר",
+            "checkFailed": "לא ניתן היה לבדוק אם יש עדכונים"
         },
         "importFailed": "הייבוא נכשל",
         "customDatabase": {

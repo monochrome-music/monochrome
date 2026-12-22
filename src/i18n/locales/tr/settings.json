@@ -755,7 +755,10 @@
             "description": "Sürüm ve kaynak kodu",
             "keywords": "sürüm versiyon github",
             "version": "Sürüm {{version}}",
-            "source": "Kaynak"
+            "source": "Kaynak",
+            "check": "Güncellemeleri denetle",
+            "latest": "En son sürümü kullanıyorsun",
+            "checkFailed": "Güncellemeler denetlenemedi"
         },
         "importFailed": "İçe aktarma başarısız oldu",
         "customDatabase": {
