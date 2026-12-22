@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { desktopMini, isDesktop } from '@/engine/desktop';
 
 interface DocumentPictureInPicture extends EventTarget {
     window: Window | null;
@@ -10,9 +11,9 @@ const api = (): DocumentPictureInPicture | undefined =>
         ? undefined
         : (window as Window & { documentPictureInPicture?: DocumentPictureInPicture }).documentPictureInPicture;
 
-export const miniplayerSupported = (): boolean => api() !== undefined && window.top === window;
+export const miniplayerSupported = (): boolean => isDesktop() || (api() !== undefined && window.top === window);
 
-export const useMiniplayer = create<{ win: Window | null }>()(() => ({ win: null }));
+export const useMiniplayer = create<{ win: Window | null; native: boolean }>()(() => ({ win: null, native: false }));
 
 const HTML_ATTRS = ['class', 'style', 'lang', 'dir'];
 
@@ -77,11 +78,17 @@ const mirrorDocument = (target: Document): (() => void) => {
 };
 
 export const closeMiniplayer = () => {
-    useMiniplayer.getState().win?.close();
-    useMiniplayer.setState({ win: null });
+    const { win, native } = useMiniplayer.getState();
+    if (native) void desktopMini(false);
+    else win?.close();
+    useMiniplayer.setState({ win: null, native: false });
 };
 
 export const openMiniplayer = async (): Promise<void> => {
+    if (isDesktop()) {
+        if (await desktopMini(true)) useMiniplayer.setState({ win: window, native: true });
+        return;
+    }
     const pip = api();
     if (!pip) return;
     if (pip.window) {
@@ -99,7 +106,7 @@ export const openMiniplayer = async (): Promise<void> => {
         },
         { once: true }
     );
-    useMiniplayer.setState({ win });
+    useMiniplayer.setState({ win, native: false });
 };
 
 export const toggleMiniplayer = () => (useMiniplayer.getState().win ? closeMiniplayer() : void openMiniplayer());

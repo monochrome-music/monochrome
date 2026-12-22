@@ -1,4 +1,5 @@
-import { PictureInPicture2 } from 'lucide-react';
+import clsx from 'clsx';
+import { Maximize2, PictureInPicture2 } from 'lucide-react';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
@@ -75,17 +76,19 @@ function Progress({ win }: { win: Window }) {
     );
 }
 
-function MiniplayerView({ track, win }: { track: Track; win: Window }) {
+function MiniplayerView({ track, win, native }: { track: Track; win: Window; native: boolean }) {
+    const { t } = useTranslation();
     const covers = useCovers();
     const title = trackTitle(track);
     const artists = getTrackArtists(track);
     const cover = covers.track(track, 640);
 
     useEffect(() => {
-        setMiniplayerTitle(win, `${title} · ${artists}`);
-    }, [win, title, artists]);
+        if (!native) setMiniplayerTitle(win, `${title} · ${artists}`);
+    }, [win, native, title, artists]);
 
     useEffect(() => {
+        if (native) return;
         const onKey = (event: KeyboardEvent) => {
             if (event.target instanceof HTMLElement && event.target.closest('button')) return;
             const player = usePlayer.getState();
@@ -107,10 +110,10 @@ function MiniplayerView({ track, win }: { track: Track; win: Window }) {
         };
         win.document.addEventListener('keydown', onKey);
         return () => win.document.removeEventListener('keydown', onKey);
-    }, [win]);
+    }, [win, native]);
 
     return (
-        <div className={styles.root}>
+        <div className={clsx(styles.root, native && styles.native)}>
             {cover && <img className={styles.backdrop} src={cover} alt="" aria-hidden="true" />}
             {cover && <img className={styles.art} src={cover} alt="" />}
             <div className={styles.shade} />
@@ -125,6 +128,15 @@ function MiniplayerView({ track, win }: { track: Track; win: Window }) {
                         </span>
                     </div>
                     <LikeButton kind="track" item={track} />
+                    {native && (
+                        <IconButton
+                            label={t('player.miniplayer.close')}
+                            icon={<Maximize2 />}
+                            size="sm"
+                            round
+                            onClick={closeMiniplayer}
+                        />
+                    )}
                 </div>
                 <Progress win={win} />
                 <TransportControls />
@@ -134,18 +146,18 @@ function MiniplayerView({ track, win }: { track: Track; win: Window }) {
 }
 
 export function MiniplayerHost() {
-    const win = useMiniplayer((state) => state.win);
+    const { win, native } = useMiniplayer();
     const track = usePlayer((state) => state.track);
-    useEffect(() => {
-        if (win && !track) closeMiniplayer();
-    }, [win, track]);
     useEffect(() => {
         const close = () => closeMiniplayer();
         window.addEventListener('pagehide', close);
-        return () => window.removeEventListener('pagehide', close);
+        return () => {
+            window.removeEventListener('pagehide', close);
+            closeMiniplayer();
+        };
     }, []);
     if (!win || !track) return null;
-    return createPortal(<MiniplayerView track={track} win={win} />, win.document.body);
+    return createPortal(<MiniplayerView track={track} win={win} native={native} />, win.document.body);
 }
 
 export function MiniplayerButton() {

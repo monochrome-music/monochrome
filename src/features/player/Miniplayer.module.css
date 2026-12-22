@@ -15,6 +15,11 @@
     user-select: none;
 }
 
+.native {
+    z-index: calc(var(--z-popover) + 1);
+    background: var(--color-bg);
+}
+
 .backdrop {
     position: absolute;
     width: 100%;

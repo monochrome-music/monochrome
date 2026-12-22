@@ -21,6 +21,9 @@ export const desktopFullscreen = async (on?: boolean): Promise<boolean | null> =
     return typeof result === 'boolean' ? result : null;
 };
 
+export const desktopMini = async (on: boolean): Promise<boolean> =>
+    (await tauri()?.('window_mini', { on }).catch(() => null)) === on;
+
 export const openAuthWindow = (): Window | null => {
     if (!isDesktop()) return window.open('', '_blank');
     const location = {
