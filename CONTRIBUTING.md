@@ -1,7 +1,7 @@
 # Contributing
 
 Purpose: how outside contributors propose changes. Read when: preparing a contribution.
-Last verified: 2026-12-13.
+Last verified: 2026-12-22.
 
 ## Setup
 
@@ -25,6 +25,8 @@ npm run lint
 npm run lint:clones
 npm run test:security
 npm run test:headless
+node --test tests/frontend-interactions.test.mjs
+npm run test:e2e
 npm run build
 npm audit --omit=dev --audit-level=high
 ```

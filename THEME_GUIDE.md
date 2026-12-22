@@ -1,64 +1,58 @@
 # Monochrome Theme Guide
 
-Purpose: reference for creating, previewing, and publishing custom CSS themes in Monochrome. Read when: authoring community themes or adding new CSS tokens to `styles/tokens.css`.
-Last verified: 2026-12-13.
+Purpose: reference for creating, previewing, and publishing custom CSS themes in Monochrome. Read when: authoring community themes or adding a theme variable to `styles/themes.css`.
+Last verified: 2026-12-22.
 
-## Getting Started
+## Pick Two Colors
 
-Custom themes override CSS custom properties inside a `:root` block. Notice that interactive accent text (`--accent-text`) and primary buttons (`--primary` / `--primary-foreground`) are defined independently so text remains readable on both dark and light backgrounds.
+1. Open **Settings > Appearance** and select **Custom** under **Colors Only**.
+2. Choose a background and an accent. The change is live and is saved as you go.
+
+Text, borders, cards, and hover shades are computed from the two, and text always stays readable.
+
+## Write a Theme
+
+A shared theme is a `:root` block. Four colors are enough:
 
 ```css
 :root {
-    --background: #111;
-    --foreground: #f5f5f7;
-    --card: #181818;
-    --card-foreground: #f5f5f7;
-    --primary: #1ed760;
-    --primary-foreground: #060606;
-    --secondary: #222226;
-    --secondary-foreground: #e4e4e7;
-    --muted: #1e1e22;
-    --muted-foreground: #9e9ea7;
-    --border: rgb(255 255 255 / 0.08);
-    --input: #1b1b1e;
-    --highlight: #1ed760;
-    --accent-text: #1ed760;
-    --ring: #1ed760;
-    --radius: 8px;
-    --font-family: 'Inter', sans-serif;
+    --background: #14121f;
+    --foreground: #fff;
+    --primary: #ffb000;
+    --primary-foreground: #000;
 }
 ```
 
-## CSS Variables Reference
+| Variable               | Description                                                                  |
+| :--------------------- | :--------------------------------------------------------------------------- |
+| `--background`         | Background of the whole shell: page, sidebar, top bar, and mobile navigation |
+| `--foreground`         | Body text and headings                                                       |
+| `--primary`            | Accent: main button, play button, switches, and the tint of active items     |
+| `--primary-foreground` | Text and icons placed on `--primary`                                         |
 
-| Variable                 | Description                                                                  |
-| :----------------------- | :--------------------------------------------------------------------------- |
-| `--background`           | Background of the whole shell: page, sidebar, top bar, and mobile navigation |
-| `--foreground`           | Primary body text and headings                                               |
-| `--card`                 | Background of panels, dialogs, menus, notices, and the player bar            |
-| `--card-foreground`      | Text color inside cards                                                      |
-| `--primary`              | Primary CTA fill and play button fill                                        |
-| `--primary-foreground`   | Text and icons placed on `--primary`                                         |
-| `--secondary`            | Secondary button and control fill                                            |
-| `--secondary-foreground` | Text color on secondary elements                                             |
-| `--muted`                | Subtle container background fill                                             |
-| `--muted-foreground`     | Secondary metadata, timestamps, and labels                                   |
-| `--border`               | Hairline borders and panel dividers                                          |
-| `--input`                | Fill of text fields                                                          |
-| `--highlight`            | Active indicator fill, equalizer bars, and progress fill                     |
-| `--accent-text`          | Accessible accent text color (`#117a37` in light mode)                       |
-| `--ring`                 | `:focus-visible` focus outline color                                         |
-| `--radius`               | Corner radius of cards, rows, and artwork (for example `8px` or `0px`)       |
-| `--font-family`          | Font stack (validated by `js/security.js` for safe CSS values)               |
+## Optional Overrides
 
-Hover and pressed surfaces (`--surface-hover`, `--surface-active`) are mixed from `--foreground`, so a theme does not need to set them. Use solid colours. The interface has no gradients.
+[styles/themes.css](styles/themes.css) mixes these from the four colors above. Set one only when the mix does not suit the theme.
+
+| Variable                                 | Description                                                |
+| :--------------------------------------- | :--------------------------------------------------------- |
+| `--card`                                 | Panels, dialogs, menus, and notices                        |
+| `--secondary`                            | Secondary buttons and chips                                |
+| `--muted-foreground`                     | Metadata, timestamps, and help text                        |
+| `--border`                               | Hairlines and panel outlines                               |
+| `--accent-text`                          | Accent as text. It must stay readable on `--background`    |
+| `--inverse-surface`, `--inverse-text`    | Active items: current page, tab, and chip                  |
+| `--radius-sm`, `--radius`, `--radius-lg` | Corners of small parts, rows and artwork, and panels       |
+| `--font-family`, `--font-display`        | Font stacks, validated by [js/security.js](js/security.js) |
+
+- A theme without radius variables follows the Rounded Corners switch of the listener.
+- Liquid Glass and Black and White Artwork are choices of the listener, and work with every theme.
 
 ## Using the Theme Editor
 
 1. Open **Settings > Appearance** and select **Open Theme Store**.
-2. Switch to the **Upload** tab.
-3. Set theme colors with the color pickers and dropdowns, or select **Insert Template** to load the starter `:root` block.
-4. Select **Preview** to test contrast and styling in place before saving or publishing.
+2. Switch to the **Upload** tab and choose a background and an accent. The CSS is filled in for you and can be edited.
+3. Select **Preview** to check the theme before publishing it.
 
 ## Uploading Themes
 

@@ -1,7 +1,7 @@
 # Agent Guide
 
 Purpose: rules and commands every agent task in this repository needs. Read when: always.
-Last verified: 2026-12-13.
+Last verified: 2026-12-22.
 
 ## Commands
 
@@ -10,6 +10,8 @@ Last verified: 2026-12-13.
 - Run all unit tests (headless Chromium): `npm run test:headless`
 - Run one test file: `npx vitest run --project chromium js/tests/security-hardening.test.js`
 - Run Node server security tests: `npm run test:security`
+- Run keyboard tests: `node --test tests/frontend-interactions.test.mjs`
+- Run end-to-end tests, with no other dev server running: `npm run test:e2e`
 - Run all linters and architecture check: `npm run lint`
 - Check for duplicated code: `npm run lint:clones`
 - List user-facing text that may break Title Case: `node scripts/audit_copy_case.mjs`
@@ -24,9 +26,9 @@ Last verified: 2026-12-13.
 | Functions & variables | camelCase               | `sanitizeHttpUrl`, `playTrackFromQueue`             | Legacy `Player` / `MusicAPI` PascalCase classes                                         |
 | Constants             | UPPER_SNAKE_CASE        | `MAX_JSON_BODY_BYTES`, `SVG_PLAY`                   | None                                                                                    |
 | CSS custom properties | kebab-case              | `--muted-foreground`, `--player-bar-height-desktop` | None                                                                                    |
-| Unit tests            | `*.test.{js,ts,mjs}`    | `js/tests/security-hardening.test.js`               | Node HTTP middleware tests in `tests/`                                                  |
+| Unit tests            | `*.test.{js,ts,mjs}`    | `js/tests/security-hardening.test.js`               | Node and end-to-end tests in `tests/`                                                   |
 
-- Write all user-facing text in Title Case, and build UI from tokens and existing classes only. No gradients, and one place per destination or action. Rules: [DESIGN.md](DESIGN.md#patterns).
+- Write all user-facing text in Title Case, and build UI from tokens and existing classes only. No gradients outside Liquid Glass (`styles/looks.css`), and one place per destination or action. Rules: [DESIGN.md](DESIGN.md#patterns).
 - Put new code where [ARCHITECTURE.md](ARCHITECTURE.md#where-new-code-goes) says. `scripts/check_architecture.mjs` fails on import cycles, missing imports, layer breaks, and modules over 1,500 lines.
 - Use `js/navigation.js`, `js/notifications.js`, and `js/playerPresenter.js` instead of importing `js/router.js`, `js/ui.js`, or `js/player.js` from leaf modules and part folders.
 - Prefer constructor dependency injection and falsifiable unit assertions without live network calls.

@@ -1,7 +1,44 @@
 # Research
 
 Purpose: dated evidence behind technology and design decisions. Read when: choosing or revisiting a library, service, model, dataset, or approach.
-Last verified: 2026-12-13.
+Last verified: 2026-12-22.
+
+## Pitch and Speed Control (2026-12-22)
+
+**Brief:** Change pitch without changing speed on a live media element, and let a voice sound lower or keep its character.
+**Scope:** Read the README, manifest, and source of the npm package below, and search summaries for the alternatives and for features that comparable players offer.
+**Findings:**
+
+- `signalsmith-stretch` 1.3.2 is MIT licensed, has no dependencies, runs in an AudioWorklet, accepts live input, and controls formants separately from pitch. It ignores its own rate setting for live input.
+- `@soundtouchjs/audio-worklet` 2.1.1 is MPL-2.0 and has no formant control.
+- Measured in Chromium: a 1,000 Hz tone moved to 500 Hz at -12 semitones, with a processing delay of 0.12 seconds. A tone shared by both channels fell by about 60 dB with full vocal reduction. Lyrics and video are not shifted to match the delay.
+- Practice and slow-down players commonly offer tempo, pitch, A-B loops, vocal reduction, balance, and settings per track.
+  **Decision:** Adopt `signalsmith-stretch` for pitch and keep `playbackRate` for speed. Build vocal reduction, reverb, and balance from native Web Audio nodes.
+  **Sources:** [signalsmith-stretch](https://www.npmjs.com/package/signalsmith-stretch), [SoundTouchJS worklet](https://www.npmjs.com/package/@soundtouchjs/audio-worklet), [Poweramp practice features](https://forum.powerampapp.com/topic/1412-musicians-practice-features/), [MolaPlayer](https://apps.apple.com/ca/app/molaplayer/id524906469).
+
+## Liquid Glass and Theme Colours (2026-12-22)
+
+**Brief:** Offer a Liquid Glass material and familiar colour schemes without a heavy dependency.
+**Scope:** Search summaries of the pages below, and rendering checks in Chromium on Windows.
+**Findings:**
+
+- `backdrop-filter` accepts an SVG filter, which can bend the background, only in Chromium. WebKit and Firefox have open requests for it.
+- Blurring before the displacement keeps text behind a bar unreadable. The other order left it sharp along the edges.
+- Brand colours were confirmed for Spotify, Deezer, and Tidal. The colours for Apple Music, YouTube Music, Amazon Music, and SoundCloud are close matches from general knowledge.
+- No reliable measurement of the performance cost was found, so the filter is limited to bars, panels, and overlays.
+  **Decision:** Build. A CSS blur is the base, and a small displacement map per bar adds the lens in Chromium.
+  **Sources:** [Liquid Glass in CSS and SVG](https://medium.com/ekino-france/liquid-glass-in-css-and-svg-839985fcb88d), [WebKit bug 245510](https://bugs.webkit.org/show_bug.cgi?id=245510), [Mozilla idea](https://connect.mozilla.org/t5/ideas/support-svg-filters-in-backdrop-filter-for-advanced-glass/idc-p/98505), [LogRocket](https://blog.logrocket.com/how-create-liquid-glass-effects-css-and-svg/), [Spotify](https://mobbin.com/colors/brand/spotify), [Deezer](https://mobbin.com/colors/brand/deezer-sa), [Tidal](https://mobbin.com/colors/brand/tidal-music).
+
+## Search and AI Discovery (2026-12-22)
+
+**Brief:** Make public pages readable for search engines, answer engines, and AI assistants.
+**Scope:** Search summaries of Google's guidance, reviewed on 2026-12-22.
+**Findings:**
+
+- Google states that its AI features need no special files or schema: crawlable pages with clear text and ordinary SEO are what count.
+- Crawlers that do not run JavaScript see only what the server sends, so the pages in `functions/` carry headings, text, links, and JSON-LD.
+  **Decision:** Keep one source of page text in `js/siteMeta.js`. `public/llms.txt` stays as a small aid for other assistants, without an expected effect on Google.
+  **Sources:** [Google AI optimisation guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), [Search Engine Land summary](https://searchengineland.com/google-publishes-guide-on-optimizing-for-generative-ai-features-477671).
 
 ## Interface References (2026-12-13)
 

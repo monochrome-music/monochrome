@@ -25,12 +25,12 @@ An open-source, privacy-respecting, ad-free web music player built as a client-r
 | --------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | Home, light     | ![Home, light, 375px](docs/screenshots/home-375px-light.png)         | ![Home, light, 768px](docs/screenshots/home-768px-light.png)         | ![Home, light, 1440px](docs/screenshots/home-1440px-light.png)         |
 | Home, dark      | ![Home, dark, 375px](docs/screenshots/home-375px-dark.png)           | ![Home, dark, 768px](docs/screenshots/home-768px-dark.png)           | ![Home, dark, 1440px](docs/screenshots/home-1440px-dark.png)           |
-| Discover, light | ![Discover, light, 375px](docs/screenshots/discover-375px-light.png) | ![Discover, light, 768px](docs/screenshots/discover-768px-light.png) | ![Discover, light, 1440px](docs/screenshots/discover-1440px-light.png) |
-| Discover, dark  | ![Discover, dark, 375px](docs/screenshots/discover-375px-dark.png)   | ![Discover, dark, 768px](docs/screenshots/discover-768px-dark.png)   | ![Discover, dark, 1440px](docs/screenshots/discover-1440px-dark.png)   |
 | Search, light   | ![Search, light, 375px](docs/screenshots/search-375px-light.png)     | ![Search, light, 768px](docs/screenshots/search-768px-light.png)     | ![Search, light, 1440px](docs/screenshots/search-1440px-light.png)     |
 | Search, dark    | ![Search, dark, 375px](docs/screenshots/search-375px-dark.png)       | ![Search, dark, 768px](docs/screenshots/search-768px-dark.png)       | ![Search, dark, 1440px](docs/screenshots/search-1440px-dark.png)       |
 | Library, light  | ![Library, light, 375px](docs/screenshots/library-375px-light.png)   | ![Library, light, 768px](docs/screenshots/library-768px-light.png)   | ![Library, light, 1440px](docs/screenshots/library-1440px-light.png)   |
 | Library, dark   | ![Library, dark, 375px](docs/screenshots/library-375px-dark.png)     | ![Library, dark, 768px](docs/screenshots/library-768px-dark.png)     | ![Library, dark, 1440px](docs/screenshots/library-1440px-dark.png)     |
+| Stats, light    | ![Stats, light, 375px](docs/screenshots/stats-375px-light.png)       | ![Stats, light, 768px](docs/screenshots/stats-768px-light.png)       | ![Stats, light, 1440px](docs/screenshots/stats-1440px-light.png)       |
+| Stats, dark     | ![Stats, dark, 375px](docs/screenshots/stats-375px-dark.png)         | ![Stats, dark, 768px](docs/screenshots/stats-768px-dark.png)         | ![Stats, dark, 1440px](docs/screenshots/stats-1440px-dark.png)         |
 | Settings, light | ![Settings, light, 375px](docs/screenshots/settings-375px-light.png) | ![Settings, light, 768px](docs/screenshots/settings-768px-light.png) | ![Settings, light, 1440px](docs/screenshots/settings-1440px-light.png) |
 | Settings, dark  | ![Settings, dark, 375px](docs/screenshots/settings-375px-dark.png)   | ![Settings, dark, 768px](docs/screenshots/settings-768px-dark.png)   | ![Settings, dark, 1440px](docs/screenshots/settings-1440px-dark.png)   |
 | Parties, light  | ![Parties, light, 375px](docs/screenshots/parties-375px-light.png)   | ![Parties, light, 768px](docs/screenshots/parties-768px-light.png)   | ![Parties, light, 1440px](docs/screenshots/parties-1440px-light.png)   |
@@ -56,9 +56,12 @@ npm run dev
 
 ## Features
 
-- **Lossless and Local Audio**: lossless/Hi-Res stream resolution with API instance failover, offline IndexedDB library cache, ReplayGain normalisation, parametric AutoEQ, stereo width/HRTF processing, and local file folder playback.
-- **Interface and Visuals**: ten built-in themes, a system option, a custom theme, and a Community Theme Store (`js/themeStore.js`), animated HLS album art, synced word/karaoke lyrics (`am-lyrics`), Butterchurn/spectrum visualisers, custom keyboard shortcuts, and Command Palette (`Ctrl+K`).
+- **Lossless and Local Audio**: lossless/Hi-Res stream resolution with API instance failover, offline IndexedDB library cache, ReplayGain normalisation, parametric AutoEQ, stereo width/HRTF processing.
+- **Local Library**: music folders from the device appear as albums, artists, and songs with their tags and covers, and in search. Files are never uploaded, but lyrics for a local song are looked up online by title and artist. Chromium browsers remember folders. Firefox and Safari ask again after a reload.
+- **Studio**: pitch by up to 12 semitones with fine tuning, speed from 0.25x to 4x, natural or shifted voice, vocal reduction, reverb, balance, section loops, presets, and settings remembered per track. Podcasts keep their own speed.
+- **Interface and Visuals**: a black and white identity, one-click looks with the colours of seven other music apps, more colour themes, a custom theme from two colours, switches for rounded corners, colour artwork, and Liquid Glass, a Community Theme Store (`js/themeStore.js`), animated HLS album art, synced word/karaoke lyrics (`am-lyrics`), Butterchurn/spectrum visualisers, custom keyboard shortcuts, and Command Palette (`Ctrl+K`).
 - **Downloads and Metadata**: single and bulk ZIP/folder downloads (`client-zip`, `@ffmpeg/ffmpeg`, `@dantheman827/taglib-ts`) embedding ID3/FLAC/MP4 cover art and lyrics.
+- **Listening Stats**: play counts, listening time, and top artists and songs, kept in the browser. Links can carry a start time (`/track/<id>?t=83`).
 - **Sync and Social**: optional cross-device sync via PocketBase (`database/pb_schema.json`), public user profiles, real-time listening parties, and scrobbling to Last.fm, Libre.fm, ListenBrainz, Maloja, and Sonosphere.
 
 ## Tech Stack
@@ -67,6 +70,7 @@ npm run dev
 | --------------------------- | -------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------- |
 | Vite                        | `^7.3.8`                         | Dev server, bundler, middleware plugins                   | `vite.config.ts`, `vite-plugin-*.js`                                      |
 | TypeScript / ES Modules     | `^5.9.3`                         | Browser UI modules and custom accessible components       | `js/`, `js/ui/components/`                                                |
+| Signalsmith Stretch         | `^1.3.2`                         | Pitch and formant shifting in an AudioWorklet             | `js/studio-effects.js`                                                    |
 | PocketBase SDK              | `^0.26.8`                        | Account data, profiles, playlists, community themes       | `js/accounts/pocketbase.js`                                               |
 | Better Auth                 | `^1.6.26`                        | OAuth and email session client                            | `js/accounts/`                                                            |
 | FFmpeg.wasm & TagLib.wasm   | `^0.12.15` / `^0.1.5`            | In-browser audio transcoding and metadata tagging         | `js/downloads.js`, `js/metadata.js`, `js/taglib.ts`                       |
@@ -82,13 +86,13 @@ npm run dev
 |-- database/             PocketBase JSON schema definition
 |-- docker/               Dockerfile, dev Dockerfile, and Compose stack
 |-- docs/                 Captured responsive viewport screenshots
-|-- functions/            Cloudflare Pages Functions for link previews
+|-- functions/            Cloudflare Pages Functions for crawler pages and link previews
 |-- images/               Inline SVG icons compiled by vite-plugin-svg-use.ts
 |-- js/                   Client modules, UI primitives, settings panels, tests
 |-- public/               Static web manifest, service worker helpers, datasets
 |-- scripts/              Cross-platform dev, test, lint, security, screenshot scripts
 |-- styles/               Ordered CSS partials imported by styles.css
-|-- tests/                Node HTTP middleware security tests
+|-- tests/                Node tests: server security, keyboard use, and end to end
 `-- workers/              Cloudflare Worker for trending / Explore KV caching
 ```
 
@@ -112,7 +116,7 @@ Copy `.env.example` to `.env` for local overrides or configure secrets inside Cl
 | `AUTH_SERVER_URL`                                                            | Edge optional  | Data API base URL for profile and shared playlist previews | HTTPS URL                | `https://api.example.com`          | Unset (those previews fall back to the app) | Public base URL only                                                        |
 | `BETTER_AUTH_URL`                                                            | Optional       | Used when `AUTH_URL` is unset                              | HTTPS URL                | `https://api.example.com`          | Unset                                       | Public base URL only                                                        |
 | `SESSION_MAX_AGE`                                                            | Optional       | Lifetime of the session cookie                             | Milliseconds             | `604800000`                        | 7 days                                      | Shorter is safer on shared devices                                          |
-| `VITE_EXPLORE_WORKER`, `VITE_DEEZER_PROXY`                                   | Build optional | Sources for the Discover page                              | HTTPS URL                | `https://explore.example.com`      | Built-in worker, none                       | Compiled into the client, so never secret                                   |
+| `VITE_EXPLORE_WORKER`, `VITE_DEEZER_PROXY`                                   | Build optional | Sources for new and trending music                         | HTTPS URL                | `https://explore.example.com`      | Built-in worker, none                       | Compiled into the client, so never secret                                   |
 | `MEDIA_UPLOAD_API_KEY`, `VITE_MEDIA_UPLOAD_URL`, `VITE_MEDIA_UPLOAD_API_KEY` | Optional       | Optional upload endpoint override and shared key           | HTTPS URL, API key       | `/upload`                          | `/upload`                                   | Avoid shipping privileged static `VITE_*` keys to public browsers           |
 | `PB_ADMIN_EMAIL`, `PB_ADMIN_PASSWORD`                                        | Docker profile | Initial PocketBase admin bootstrap in Compose              | Email, password          | `admin@example.com`                | Unset (required if PocketBase runs)         | Compose fails if omitted                                                    |
 
@@ -141,7 +145,7 @@ curl -X POST http://127.0.0.1:4173/api/auth/login \
 }
 ```
 
-Cloudflare Pages Functions under `functions/` intercept crawler `User-Agent` headers to return escaped OpenGraph HTML previews for tracks, albums, artists, playlists, podcasts, user profiles, and unreleased projects while passing regular browsers to the SPA `dist/` bundle.
+Cloudflare Pages Functions under `functions/` intercept crawler `User-Agent` headers to return escaped HTML with a title, description, structured data, and readable text for the public pages, tracks, albums, artists, playlists, podcasts, user profiles, and unreleased projects, while passing regular browsers to the SPA `dist/` bundle.
 
 ## Scripts
 
@@ -156,6 +160,7 @@ Cloudflare Pages Functions under `functions/` intercept crawler `User-Agent` hea
 | `npm run install:playwright`                       | Downloads the Chromium build that the tests and captures use                      |
 | `npm run test:headless`                            | Runs Playwright-backed Vitest suites under `js/` headlessly                       |
 | `npm run test:security`                            | Runs Node middleware security regression tests (`tests/security-server.test.mjs`) |
+| `npm run test:e2e`                                 | Runs the server and interface end-to-end tests in Chromium                        |
 | `npm audit --omit=dev --audit-level=high`          | Verifies zero high/critical production runtime dependency advisories              |
 | `node scripts/capture_screenshots.mjs --url <url>` | Saves the screenshots above from a running app                                    |
 | `node scripts/audit_copy_case.mjs`                 | Lists text that may not be in Title Case. Most hits are log text                  |
@@ -163,8 +168,9 @@ Cloudflare Pages Functions under `functions/` intercept crawler `User-Agent` hea
 
 ## Testing
 
-- **Browser suite (`npm run test:headless`)**: runs every `js/**/*.test.{js,ts}` file in headless Chromium: storage, the library database, catalog requests and failover, lyrics, equalizer imports, and sanitisers.
+- **Browser suite (`npm run test:headless`)**: runs every `js/**/*.test.{js,ts}` file in headless Chromium: storage, the library database, catalog requests and failover, lyrics, equalizer imports, Studio, themes, the local library, page metadata, and sanitisers.
 - **Keyboard navigation suite (`node --test tests/frontend-interactions.test.mjs`)** runs the app in Chromium with a disposable library and controlled upstream responses.
+- **End-to-end suite (`npm run test:e2e`)**: runs the server routes and the main interface flows. Stop other development servers first, because a second one can cause page-load timeouts.
 - **Server security suite (`npm run test:security`)**: runs `tests/security-server.test.mjs` via `node --test` against `vite-plugin-auth-gate.js` and `vite-plugin-upload.js`.
 
 ## Build and Deployment
@@ -183,6 +189,9 @@ Cloudflare Pages Functions under `functions/` intercept crawler `User-Agent` hea
 
 ## Known Limitations
 
+- Pitch processing delays audio by about 0.12 seconds, so lyrics and video run slightly ahead.
+- Crossfade pauses while a Studio effect or a loop is active.
+- The lens effect of Liquid Glass needs a Chromium browser. Others show the blur only.
 - Official Appwrite authentication and hosted streaming endpoints reject unverified third-party domains on public deployments (`INSTANCES.md`).
 - Community YouTube links embedded in listening party chat render inside third-party YouTube iframes and follow YouTube embed privacy policies.
 
@@ -198,7 +207,7 @@ Licensed under the [Apache License 2.0](license).
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Module responsibilities, allowed dependencies, and cycle/chunk rules                     |
 | [DATABASE.md](DATABASE.md)         | IndexedDB `MonochromeDB` stores, PocketBase schema, sync invariants, and migrations      |
 | [DESIGN.md](DESIGN.md)             | Tokens, components, layout patterns, and text rules                                      |
-| [CHANGELOG.md](CHANGELOG.md)       | User-Facing Changes                                                                      |
+| [CHANGELOG.md](CHANGELOG.md)       | What changed for users                                                                   |
 | [SECURITY.md](SECURITY.md)         | Threat model, security controls, verified findings, and credential rotation notes        |
 | [RESEARCH.md](RESEARCH.md)         | Evidence and rationale behind stack, UI primitive, and sanitiser choices                 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contributor setup, branch workflow, and commit formatting rules                          |

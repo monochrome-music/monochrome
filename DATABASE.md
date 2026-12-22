@@ -1,15 +1,15 @@
 # Database
 
 Purpose: what data is stored and which rules hold. Read when: changing schema, queries, migrations, or data access.
-Last verified: 2026-12-13.
+Last verified: 2026-12-22.
 
 ## Stores
 
-| Store                        | Engine and Version       | What It Holds                                                                                              | Where Configured                                        |
-| ---------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `MonochromeDB`               | Browser IndexedDB `v11`  | Liked tracks/albums/artists/playlists/mixes/videos, play history, local playlists, folders, pins, settings | `js/db.js`                                              |
-| Web Storage (`localStorage`) | Browser `localStorage`   | Theme tokens, scrobbler keys, audio DSP/equaliser presets, instance preferences                            | `js/storage/`                                           |
-| PocketBase backend           | PocketBase SQLite schema | Cross-device account records, profiles, library items, playlists, folders, theme store                     | `database/pb_schema.json` & `docker/docker-compose.yml` |
+| Store                        | Engine and Version       | What It Holds                                                                                                                           | Where Configured                                        |
+| ---------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `MonochromeDB`               | Browser IndexedDB `v11`  | Liked tracks/albums/artists/playlists/mixes/videos, play history, local playlists, folders, pins, settings                              | `js/db.js`                                              |
+| Web Storage (`localStorage`) | Browser `localStorage`   | Theme tokens, scrobbler keys, audio DSP/equaliser presets, Studio settings (also per track), listening statistics, instance preferences | `js/storage/`                                           |
+| PocketBase backend           | PocketBase SQLite schema | Cross-device account records, profiles, library items, playlists, folders, theme store                                                  | `database/pb_schema.json` & `docker/docker-compose.yml` |
 
 ## Entities
 
@@ -24,8 +24,11 @@ Server account sync uses 10 PocketBase collections defined in [database/pb_schem
 - Library and playback: `library_items`, `history_items`, `playlists`, `playlist_tracks`, `folders`, `folder_playlists`, `favorite_albums`.
 - Community customization: `themes`.
 
+The `settings` store also holds the local library: `local_folders` (folder handles), `local_index_<id>` (tags and covers per folder), and `local_folder_handle` (download folder). [js/localLibrary.js](js/localLibrary.js) owns the first two.
+
 ## Invariants
 
+- **Local files stay local**: tracks with an ID starting with `local-` are never synced to an account. Their cover addresses last for one visit, so saved copies go through `localLibrary.refresh`.
 - **Valid IndexedDB keys**: `isValidIDBKey` in `js/db.js` guards writes so `null`, `NaN`, or non-key values cannot abort transactions.
 - **Minified sync payloads**: `minifyLibraryItem` in `js/accounts/syncUtils.js` normalises library and playlist track records symmetrically across IndexedDB (`js/db.js`) and PocketBase (`js/accounts/pocketbase.js`).
 - **Safe relaxed literal recovery**: `parseRelaxedContainerLiteral` in `js/security.js` parses historical single-quoted Python repr payloads read from PocketBase while dropping `__proto__`, `constructor`, and `prototype` keys.
