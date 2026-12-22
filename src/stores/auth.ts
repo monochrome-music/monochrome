@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 import {
-    consumeOAuthRedirect,
     getSession,
     signIn as startSignIn,
     signOut as endSession,
@@ -8,7 +7,7 @@ import {
     type AuthSession,
 } from '@/engine/accounts/auth';
 import { signInWithEmail, signUpWithEmail, verifyEmailCode } from '@/engine/accounts/email';
-import { mergeCloudLibrary, startCloudSync } from '@/engine/accounts/sync';
+import { startCloudSync } from '@/engine/accounts/sync';
 import type { AuthUser } from '@/engine/types';
 import { errorMessage } from '@/lib/error';
 
@@ -20,7 +19,6 @@ interface AuthState {
     status: AuthStatus;
     error: string | null;
     syncError: string | null;
-    init: () => Promise<void>;
     refresh: () => Promise<void>;
     signIn: (provider: AuthProvider) => Promise<void>;
     signInWithEmail: (email: string, password: string) => Promise<void>;
@@ -36,16 +34,17 @@ export const useAuth = create<AuthState>()((set, get) => {
     const onSyncError = (error: unknown) => set({ syncError: errorMessage(error) });
 
     const applySession = (session: AuthSession | null) => {
-        const wasSignedIn = get().user?.id;
-        set({ session, user: session?.user ?? null, status: session ? 'signed-in' : 'signed-out' });
-        if (session && wasSignedIn !== session.user.id) {
+        const changed = get().user?.id !== session?.user.id;
+        if (changed) {
             stopSync?.();
-            stopSync = startCloudSync(onSyncError);
-            mergeCloudLibrary().catch(onSyncError);
-        } else if (!session) {
-            stopSync?.();
-            stopSync = null;
+            stopSync = session ? startCloudSync(onSyncError) : null;
         }
+        set({
+            session,
+            user: session?.user ?? null,
+            status: session ? 'signed-in' : 'signed-out',
+            ...(changed ? { syncError: null } : {}),
+        });
     };
 
     const startEmailSession = async (request: () => Promise<AuthSession | null>) => {
@@ -61,15 +60,6 @@ export const useAuth = create<AuthState>()((set, get) => {
         status: 'idle',
         error: null,
         syncError: null,
-
-        init: async () => {
-            try {
-                consumeOAuthRedirect();
-            } catch (error) {
-                set({ error: errorMessage(error) });
-            }
-            await get().refresh();
-        },
 
         refresh: async () => {
             const id = ++refreshId;
@@ -101,6 +91,8 @@ export const useAuth = create<AuthState>()((set, get) => {
 
         signOut: async () => {
             refreshId++;
+            stopSync?.();
+            stopSync = null;
             try {
                 await endSession();
             } catch (error) {

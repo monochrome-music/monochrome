@@ -3,8 +3,8 @@ import { uuid } from '@/lib/id';
 import type { Id, Track, UserPlaylist } from '../types';
 import { emitLibraryChange } from './events';
 import { deleteOne, getAll, getOne, putOne, transact } from './idb';
-import type { StoredUserPlaylist } from './stored';
-import { decodeUserPlaylist, encodeUserPlaylist } from './wire-playlists';
+import type { StoredTrack, StoredUserPlaylist } from './stored';
+import { decodeUserPlaylist, encodeUserPlaylist, storedPlaylistTracks } from './wire-playlists';
 
 const STORE = 'user_playlists';
 
@@ -15,10 +15,10 @@ interface CreatePlaylistOptions {
     description?: string;
 }
 
-export const collageImages = (tracks: readonly Track[]): string[] => {
+export const collageImages = (tracks: readonly Pick<StoredTrack, 'album'>[]): string[] => {
     const covers = new Set<string>();
     for (const track of tracks) {
-        const cover = track.album?.cover;
+        const cover = track.album?.id != null && track.album.cover;
         if (cover) covers.add(cover);
         if (covers.size >= 4) break;
     }
@@ -92,13 +92,18 @@ export const getPlaylist = async (id: Id): Promise<UserPlaylist | undefined> => 
     return raw ? decodeUserPlaylist(raw) : undefined;
 };
 
+const listing = (raw: StoredUserPlaylist, includeTracks: boolean): UserPlaylist => {
+    // A listing only needs track IDs and artwork, even for old rows without cached metadata.
+    const playlist = decodeUserPlaylist(includeTracks ? raw : { ...raw, tracks: undefined });
+    const tracks = includeTracks ? playlist.tracks : storedPlaylistTracks(raw);
+    if (!playlist.cover && !playlist.images.length) playlist.images = collageImages(tracks);
+    playlist.numberOfTracks = tracks.length || playlist.numberOfTracks;
+    return playlist;
+};
+
 export const getPlaylists = async ({ includeTracks = false } = {}): Promise<UserPlaylist[]> => {
     const raw = await getAll<StoredUserPlaylist>(STORE);
-    return raw
-        .map(decodeUserPlaylist)
-        .map((p) => (p.cover || p.images.length ? p : { ...p, images: collageImages(p.tracks) }))
-        .map((p) => (includeTracks ? p : { ...p, tracks: [] }))
-        .sort((a, b) => b.createdAt - a.createdAt);
+    return raw.map((p) => listing(p, includeTracks)).sort((a, b) => b.createdAt - a.createdAt);
 };
 
 const savePlaylist = (playlist: UserPlaylist): Promise<UserPlaylist> =>

@@ -1,3 +1,4 @@
+import { delay } from '@/lib/async';
 import { exportLibrary, importLibrary } from '../storage/backup';
 import { onLibraryChange, type LibraryChange } from '../storage/events';
 import type { Stored } from '../storage/stored';
@@ -7,6 +8,7 @@ import type { FavoriteKind } from '../types';
 import { dataApi } from './client';
 import { hasCustomDatabase } from './config';
 import {
+    cloudSessionSignal,
     fetchCloudRecord,
     forgetCloudRecord,
     patchCloudRecord,
@@ -62,7 +64,8 @@ const legacyIdsOf = (items: Record<string, unknown>): Set<string> =>
             .map(String)
     );
 
-const loadRecord = async (record: CloudRecord): Promise<void> => {
+const loadRecord = async (record: CloudRecord, signal: AbortSignal): Promise<void> => {
+    signal.throwIfAborted();
     await importLibrary(
         {
             favorites_tracks: Object.values(record.library.tracks),
@@ -74,16 +77,19 @@ const loadRecord = async (record: CloudRecord): Promise<void> => {
             user_playlists: Object.values(record.userPlaylists),
             user_folders: Object.values(record.userFolders),
         },
-        { clear: true }
+        { clear: true, signal }
     );
+    signal.throwIfAborted();
     rememberKnown(record);
 };
 
-let syncing: Promise<void> | null = null;
+const syncing = new WeakMap<AbortSignal, Promise<void>>();
 
-const runMerge = async (): Promise<void> => {
+const runMerge = async (signal: AbortSignal): Promise<void> => {
     const cloud = await fetchCloudRecord({ fresh: true });
+    signal.throwIfAborted();
     const local = await exportLibrary();
+    signal.throwIfAborted();
     const library: CloudLibrary = {
         tracks: { ...cloud.library.tracks },
         albums: { ...cloud.library.albums },
@@ -126,7 +132,7 @@ const runMerge = async (): Promise<void> => {
 
     const changed = libraryChanged || playlistsChanged || foldersChanged || historyChanged;
     const record = changed ? await patchCloudRecord({ library, userPlaylists, userFolders, history }) : cloud;
-    await loadRecord(record);
+    await loadRecord(record, signal);
 };
 
 interface LegacyStatus {
@@ -135,36 +141,39 @@ interface LegacyStatus {
 
 const LEGACY_POLL_MS = 5000;
 const LEGACY_MAX_POLLS = 720;
-let migrating = false;
+const migrating = new WeakSet<AbortSignal>();
 
-const legacyStatus = (method: 'GET' | 'POST'): Promise<LegacyStatus | null> =>
-    dataApi<LegacyStatus>('/api/sync/legacy', { method }).catch(() => null);
+const legacyStatus = (method: 'GET' | 'POST', signal: AbortSignal): Promise<LegacyStatus | null> =>
+    dataApi<LegacyStatus>('/api/sync/legacy', { method, signal }).catch(() => null);
 
-const reloadFromCloud = async (): Promise<void> => loadRecord(await fetchCloudRecord({ fresh: true }));
-
-const migrateLegacyIds = async (): Promise<void> => {
-    if (migrating || hasCustomDatabase()) return;
-    migrating = true;
+const migrateLegacyIds = async (signal: AbortSignal): Promise<void> => {
+    if (migrating.has(signal) || hasCustomDatabase()) return;
+    migrating.add(signal);
     try {
-        let state = await legacyStatus('POST');
+        let state = await legacyStatus('POST', signal);
         if (state?.status !== 'running') return;
         for (let i = 0; i < LEGACY_MAX_POLLS && state?.status === 'running'; i++) {
-            await new Promise((resolve) => setTimeout(resolve, LEGACY_POLL_MS));
-            state = (await legacyStatus('GET')) ?? state;
+            await delay(LEGACY_POLL_MS, signal);
+            state = (await legacyStatus('GET', signal)) ?? state;
         }
-        await (syncing ?? Promise.resolve());
-        await reloadFromCloud();
+        await syncing.get(signal);
+        signal.throwIfAborted();
+        await loadRecord(await fetchCloudRecord({ fresh: true }), signal);
     } finally {
-        migrating = false;
+        migrating.delete(signal);
     }
 };
 
 export const mergeCloudLibrary = (): Promise<void> => {
-    syncing ??= runMerge().finally(() => {
-        syncing = null;
-        void migrateLegacyIds().catch(() => undefined);
+    const signal = cloudSessionSignal();
+    const pending = syncing.get(signal);
+    if (pending) return pending;
+    const merge = runMerge(signal).finally(() => {
+        syncing.delete(signal);
+        if (!signal.aborted) void migrateLegacyIds(signal).catch(() => undefined);
     });
-    return syncing;
+    syncing.set(signal, merge);
+    return merge;
 };
 
 const patchFor = async (change: LibraryChange): Promise<CloudPatch | null> => {
@@ -178,8 +187,10 @@ const patchFor = async (change: LibraryChange): Promise<CloudPatch | null> => {
             const key = LIBRARY_KEYS[change.kind];
             if (!key) return null;
             const section: Record<string, Stored> = { ...record.library[key] };
-            if (change.item) section[change.id] = encodeFavorite(change.kind, change.item, change.item.addedAt);
-            else delete section[change.id];
+            for (const { id, item } of change.updates) {
+                if (item) section[id] = encodeFavorite(change.kind, item, item.addedAt);
+                else delete section[id];
+            }
             return { library: { ...record.library, [key]: section } };
         }
         case 'history':
@@ -209,29 +220,40 @@ const patchFor = async (change: LibraryChange): Promise<CloudPatch | null> => {
 };
 
 export const startCloudSync = (onError: (error: unknown) => void): (() => void) => {
-    let queue = Promise.resolve();
+    forgetCloudRecord();
+    const signal = cloudSessionSignal();
+    const report = (error: unknown) => {
+        if (!signal.aborted) onError(error);
+    };
+    let queue = mergeCloudLibrary().catch(report);
     const unsubscribe = onLibraryChange((change) => {
-        if (syncing) return;
+        if (signal.aborted || syncing.has(signal) || change.type === 'pinned') return;
+        if (change.type === 'import' && !change.push) return;
         queue = queue
             .then(async () => {
+                if (signal.aborted) return;
                 const patch = await patchFor(change);
-                if (patch) rememberKnown(await patchCloudRecord(patch));
+                if (!patch || signal.aborted) return;
+                const record = await patchCloudRecord(patch);
+                if (!signal.aborted) rememberKnown(record);
             })
-            .catch(onError);
+            .catch(report);
     });
     return () => {
         unsubscribe();
-        forgetCloudRecord();
+        if (!signal.aborted) forgetCloudRecord();
     };
 };
 
 export const clearCloudData = async (): Promise<void> => {
+    const signal = cloudSessionSignal();
     await patchCloudRecord({
         library: { tracks: {}, albums: {}, artists: {}, playlists: {}, mixes: {} },
         history: [],
         userPlaylists: {},
         userFolders: {},
     });
+    signal.throwIfAborted();
     forgetKnown();
     forgetCloudRecord();
 };

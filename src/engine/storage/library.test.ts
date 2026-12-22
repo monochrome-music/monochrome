@@ -1,10 +1,19 @@
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { Album, Track } from '../types';
-import { getFavorites, isFavorite, toggleFavorite } from './favorites';
+import { onLibraryChange } from './events';
+import { addFavorites, getFavorites, isFavorite, toggleFavorite } from './favorites';
 import { addToHistory, getHistory } from './history';
-import { closeDatabase, openDatabase, setDatabaseName } from './idb';
+import { closeDatabase, openDatabase, putOne, request, setDatabaseName } from './idb';
 import { getPinned, togglePinned } from './pinned';
-import { addTracksToPlaylist, createPlaylist, deletePlaylist, getPlaylist, removeTrackFromPlaylist } from './playlists';
+import {
+    addTracksToPlaylist,
+    createPlaylist,
+    deletePlaylist,
+    getPlaylist,
+    getPlaylists,
+    removeTrackFromPlaylist,
+} from './playlists';
+import * as wire from './wire';
 
 const NAME = 'TestMonochromeDB';
 
@@ -78,11 +87,71 @@ describe('library database', () => {
         expect(await isFavorite('track', 't1')).toBe(false);
     });
 
+    test('batches likes in one transaction and skips duplicates and imported numeric IDs', async () => {
+        const db = await openDatabase();
+        const store = db.transaction('favorites_tracks', 'readwrite').objectStore('favorites_tracks');
+        await request(store.put({ id: 7, title: 'Imported', addedAt: 1 }));
+        const transaction = vi.spyOn(db, 'transaction');
+        const listener = vi.fn();
+        const off = onLibraryChange(listener);
+        try {
+            const tracks = Array.from({ length: 500 }, (_, i) => track(String(i)));
+            const added = await addFavorites('track', [...tracks, track('8')]);
+            expect(added).toHaveLength(499);
+            expect(transaction).toHaveBeenCalledTimes(1);
+            expect(await addFavorites('track', tracks)).toHaveLength(0);
+            expect(listener).toHaveBeenCalledExactlyOnceWith({
+                type: 'favorite',
+                kind: 'track',
+                updates: added.map((item) => ({ id: item.id, item })),
+            });
+            const all = await getFavorites('track');
+            expect(all).toHaveLength(500);
+            expect(all.at(-1)).toMatchObject({ title: 'Imported', addedAt: 1 });
+        } finally {
+            transaction.mockRestore();
+            off();
+        }
+    });
+
     test('history moves replays to the top', async () => {
         await addToHistory(track('t1'));
         await addToHistory(track('t2'));
         await addToHistory(track('t1'));
         expect((await getHistory()).map((entry) => entry.track.id)).toEqual(['t1', 't2']);
+    });
+
+    test('upgrades existing history and finds both legacy and current track IDs', async () => {
+        const old = indexedDB.open(NAME, 11);
+        const future = Date.now() + 60000;
+        old.onupgradeneeded = () => {
+            const store = old.result.createObjectStore('history_tracks', { keyPath: 'timestamp' });
+            store.put({ id: '007', timestamp: future - 2 });
+            store.put({ id: 7, timestamp: future - 1 });
+            store.put({ id: '7', timestamp: future });
+        };
+        (await request(old)).close();
+        const entry = await addToHistory(track('7'));
+        expect(entry.timestamp).toBe(future + 1);
+        expect((await getHistory()).map((row) => row.track.id)).toEqual(['7', '007']);
+    });
+
+    test('builds legacy playlist listings without decoding the tracks', async () => {
+        await putOne('user_playlists', {
+            id: 'old',
+            tracks: [null, {}, { id: 'a', album: { id: '1', cover: 'art' } }, { id: 'b' }],
+        });
+        const decode = vi.spyOn(wire, 'decodeTrack');
+        try {
+            const [summary] = await getPlaylists();
+            expect(decode).not.toHaveBeenCalled();
+            expect(summary).toMatchObject({ tracks: [], images: ['art'], numberOfTracks: 2 });
+            const [full] = await getPlaylists({ includeTracks: true });
+            expect(full?.tracks.map((t) => t.id)).toEqual(['a', 'b']);
+            expect({ ...full, tracks: [] }).toEqual(summary);
+        } finally {
+            decode.mockRestore();
+        }
     });
 
     test('manages playlists', async () => {

@@ -107,23 +107,33 @@ const toRecord = (raw: RawSync): CloudRecord => ({
 
 let cached: CloudRecord | null = null;
 let pending: Promise<CloudRecord> | null = null;
+let session = new AbortController();
+
+export const cloudSessionSignal = (): AbortSignal => session.signal;
 
 export const fetchCloudRecord = ({ fresh = false } = {}): Promise<CloudRecord> => {
     if (cached && !fresh) return Promise.resolve(cached);
-    pending ??= readSync()
-        .then((raw) => (cached = toRecord(raw ?? {})))
+    const { signal } = session;
+    pending ??= readSync(signal)
+        .then((raw) => {
+            signal.throwIfAborted();
+            return (cached = toRecord(raw ?? {}));
+        })
         .finally(() => {
-            pending = null;
+            if (!signal.aborted) pending = null;
         });
     return pending;
 };
 
 export const patchCloudRecord = async (patch: CloudPatch): Promise<CloudRecord> => {
+    const { signal } = session;
     const base = await fetchCloudRecord();
+    signal.throwIfAborted();
     const body: CloudPatch = { ...patch };
     if (patch.userPlaylists) body.userPlaylists = dedupeRecords(patch.userPlaylists);
     if (patch.userFolders) body.userFolders = dedupeRecords(patch.userFolders);
-    const updated = await writeSync(body);
+    const updated = await writeSync(body, signal);
+    signal.throwIfAborted();
     const next = toRecord({ ...base, ...body, ...updated });
     cached = { ...next, appUserId: next.appUserId ?? base.appUserId, profile: base.profile };
     return cached;
@@ -134,5 +144,8 @@ export const updateCachedProfile = (profile: RawProfile): void => {
 };
 
 export const forgetCloudRecord = (): void => {
+    session.abort();
+    session = new AbortController();
     cached = null;
+    pending = null;
 };

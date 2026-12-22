@@ -1,6 +1,6 @@
 export const legacyHashPath = (hash: string): string | null => {
     const path = hash.slice(1);
-    if (!path.includes('/')) return null;
+    if (!path.includes('/') || /^[^/]*=/.test(path)) return null;
     return path.startsWith('/') ? path : `/${path}`;
 };
 

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test } from 'vitest';
 import type { Artist } from '../types';
 import { addRecent, clearRecents, getRecents } from './recent';
 import { getSetting, resetSetting, setSetting } from './settings';
+import { applySettings, exportSettings } from './settings-backup';
 import { SETTINGS } from './settings-schema';
 
 const artist = (id: number): Artist => ({
@@ -15,6 +16,46 @@ const artist = (id: number): Artist => ({
 });
 
 beforeEach(() => localStorage.clear());
+
+describe('settings backups', () => {
+    const privateKeys = [
+        'monochrome-auth-token',
+        'monochrome-auth-url',
+        'monochrome-pocketbase-url',
+        'monochrome-reset-pending',
+        'monochrome-future-key',
+        SETTINGS.analytics.key,
+        SETTINGS.devModeUrl.key,
+        SETTINGS.playbackQueue.key,
+        SETTINGS.lastfmCustomApiSecret.key,
+        SETTINGS.lastfmCustomApiKey.key,
+        SETTINGS.listenbrainzToken.key,
+        SETTINGS.listenbrainzCustomUrl.key,
+        SETTINGS.malojaToken.key,
+        SETTINGS.malojaCustomUrl.key,
+    ];
+
+    test('only transfers portable settings, even from an old full backup', () => {
+        for (const key of privateKeys) localStorage.setItem(key, 'local');
+        setSetting(SETTINGS.theme, 'dark');
+        setSetting(SETTINGS.gaplessPlayback, false);
+        const backup = exportSettings();
+        expect(backup).toEqual({ 'monochrome-theme': 'dark', 'gapless-playback-enabled': 'false' });
+        resetSetting(SETTINGS.theme);
+        resetSetting(SETTINGS.gaplessPlayback);
+        const legacy = Object.fromEntries(privateKeys.map((key) => [key, 'other']));
+        expect(applySettings({ ...legacy, ...backup })).toBe(2);
+        expect(getSetting(SETTINGS.theme)).toBe('dark');
+        expect(getSetting(SETTINGS.gaplessPlayback)).toBe(false);
+        for (const key of privateKeys) expect(localStorage.getItem(key)).toBe('local');
+    });
+
+    test('rejects invalid preferences and accepts typed values', () => {
+        expect(applySettings({ 'monochrome-theme': 'unknown', 'gapless-playback-enabled': 'invalid' })).toBe(0);
+        expect(applySettings({ volume: 0.25, 'gapless-playback-enabled': false })).toBe(2);
+        expect(getSetting(SETTINGS.volume)).toBe(0.25);
+    });
+});
 
 describe('recent activity', () => {
     test('starts empty', () => {

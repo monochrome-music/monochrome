@@ -1,7 +1,7 @@
 import type { Favorite, FavoriteKind, HistoryEntry, UserFolder, UserPlaylist } from '../types';
 
 export type LibraryChange =
-    | { type: 'favorite'; kind: FavoriteKind; id: string; item: Favorite | null }
+    | { type: 'favorite'; kind: FavoriteKind; updates: readonly { id: string; item: Favorite | null }[] }
     | { type: 'history'; entry: HistoryEntry | null }
     | { type: 'playlist'; action: 'create' | 'update' | 'delete'; playlist: UserPlaylist }
     | { type: 'folder'; action: 'create' | 'update' | 'delete'; folder: UserFolder }

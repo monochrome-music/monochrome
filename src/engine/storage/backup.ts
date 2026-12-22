@@ -1,7 +1,7 @@
 import type { UserFolder } from '../types';
 import { emitLibraryChange } from './events';
 import type { StoredHistoryEntry } from './history';
-import { FAVORITE_STORES, getAll, request, transact, type StoreName } from './idb';
+import { FAVORITE_STORES, getAll, request, transact } from './idb';
 import type { Stored, StoredUserPlaylist } from './stored';
 
 interface LibraryBackup {
@@ -82,29 +82,35 @@ export const exportLibrary = async (): Promise<LibraryBackup> => {
     };
 };
 
-const importStore = (store: StoreName, items: Row[] | undefined, clear: boolean): Promise<boolean> => {
-    if (items === undefined || (!items.length && !clear)) return Promise.resolve(false);
-    return transact(store, 'readwrite', async (tx) => {
-        const target = tx.objectStore(store);
-        const keyPath = typeof target.keyPath === 'string' ? target.keyPath : 'id';
-        if (clear) {
-            const count = await request(target.count());
-            if (count) await request(target.clear());
-            if (!items.length) return count > 0;
-        }
-        for (const item of items) await request(target.put(prepare(item, keyPath)));
-        return true;
-    });
-};
+const WRITE_BATCH = 256;
 
 export const importLibrary = async (
     data: Partial<{ [K in BackupStore]: unknown }>,
-    { clear = false } = {}
+    { clear = false, signal }: { clear?: boolean; signal?: AbortSignal } = {}
 ): Promise<boolean> => {
-    const arrays = BACKUP_STORES.map((store) => [store, toArray(data[store])] as const);
-    if (clear && arrays.every(([, items]) => !items?.length)) return false;
-    const results = await Promise.all(arrays.map(([store, items]) => importStore(store, items, clear)));
-    const changed = results.some(Boolean);
-    if (changed) emitLibraryChange({ type: 'import' });
-    return changed;
+    const batches = BACKUP_STORES.flatMap((store) => {
+        const items = toArray(data[store]);
+        return items && (clear || items.length) ? [{ store, items }] : [];
+    });
+    if (!batches.some(({ items }) => items.length)) return false;
+    await transact(
+        batches.map(({ store }) => store),
+        'readwrite',
+        async (tx) => {
+            let queued = 0;
+            for (const { store, items } of batches) {
+                const target = tx.objectStore(store);
+                const keyPath = typeof target.keyPath === 'string' ? target.keyPath : 'id';
+                if (clear) target.clear();
+                for (const item of items) {
+                    const write = target.put(prepare(item, keyPath));
+                    // Requests run in order. Bound the backlog without a round trip per row.
+                    if (++queued % WRITE_BATCH === 0) await request(write);
+                }
+            }
+        },
+        signal
+    );
+    emitLibraryChange({ type: 'import' });
+    return true;
 };

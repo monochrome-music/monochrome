@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import type { Track } from '@/engine/types';
 import { loadPosition, loadQueue, savePosition, saveQueue } from './persistence';
 import { QueueModel, REPEAT } from './queue-model';
@@ -175,6 +175,66 @@ describe('restore', () => {
     test('rejects an out-of-range index', () => {
         localStorage.setItem('monochrome-queue', JSON.stringify({ queue: [], currentQueueIndex: 3 }));
         expect(loadQueue()?.index).toBe(-1);
+    });
+
+    test('stores each entry once and restores the exact duplicate after shuffled edits', () => {
+        const m = new QueueModel(seeded());
+        m.set([track('x', { title: 'First' }), track('x', { title: 'Second' }), track('y')], 1);
+        m.toggleShuffle();
+        m.addNext([track('z')]);
+        m.remove(ids(m).indexOf('y'));
+        saveQueue(m.snapshot());
+        const raw = JSON.parse(localStorage.getItem('monochrome-queue')!);
+        expect(raw.queue).toHaveLength(3);
+        expect(raw.shuffleOrder).toEqual([1, 2, 0]);
+        expect(raw.shuffledQueue).toBeUndefined();
+        expect(raw.originalQueueBeforeShuffle).toBeUndefined();
+        const restored = new QueueModel();
+        restored.restore(loadQueue()!);
+        expect(restored.current?.track.title).toBe('Second');
+        restored.toggleShuffle();
+        expect(ids(restored)).toEqual(['x', 'x', 'z']);
+        expect(restored.index).toBe(1);
+        expect(restored.snapshot().shuffled).toEqual([]);
+    });
+
+    test('reads legacy shuffle snapshots including duplicates and ignores inactive lists', () => {
+        const saved = {
+            queue: [{ id: 'old' }],
+            originalQueueBeforeShuffle: [{ id: 'a' }, { id: 'a' }, { id: 'b' }],
+            shuffledQueue: [{ id: 'a' }, { id: 'b' }, { id: 'a' }],
+            shuffleActive: true,
+            currentQueueIndex: 2,
+        };
+        localStorage.setItem('monochrome-queue', JSON.stringify(saved));
+        const restored = new QueueModel();
+        restored.restore(loadQueue()!);
+        expect(ids(restored)).toEqual(['a', 'b', 'a']);
+        restored.toggleShuffle();
+        expect(restored.index).toBe(1);
+        localStorage.setItem('monochrome-queue', JSON.stringify({ ...saved, shuffleActive: false }));
+        restored.restore(loadQueue()!);
+        expect(ids(restored)).toEqual(['old']);
+        expect(restored.snapshot().shuffled).toEqual([]);
+    });
+
+    test('falls back to the normal queue when a stored permutation is corrupt', () => {
+        const saved = { queue: [{ id: 'a' }, { id: 'b' }], shuffleActive: true, shuffleOrder: [0, 0] };
+        localStorage.setItem('monochrome-queue', JSON.stringify(saved));
+        expect(loadQueue()).toMatchObject({ shuffle: false, shuffled: [] });
+    });
+
+    test('does not interrupt playback when the queue exceeds storage quota', () => {
+        const write = vi.fn(() => {
+            throw new DOMException('Full', 'QuotaExceededError');
+        });
+        vi.stubGlobal('localStorage', { setItem: write });
+        try {
+            expect(() => saveQueue(model().snapshot())).not.toThrow();
+            expect(write).toHaveBeenCalled();
+        } finally {
+            vi.unstubAllGlobals();
+        }
     });
 
     test('saves position unless at start or near the end', () => {

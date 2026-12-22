@@ -804,7 +804,7 @@
         },
         "settingsBackup": {
             "label": "Settings Backup",
-            "description": "Export or import all app settings as JSON",
+            "description": "Export or import preferences as JSON. Settings backups exclude accounts, service connections and the playback queue.",
             "keywords": "export import",
             "invalid": "Not a settings backup"
         },

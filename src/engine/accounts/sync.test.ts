@@ -1,18 +1,24 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { emitLibraryChange } from '../storage/events';
+import { addFavorites } from '../storage/favorites';
 import { request, transact } from '../storage/idb';
-import type { RawSync } from './cloud';
+import { decodeTrack } from '../storage/wire';
+import { dataApi } from './client';
+import { fetchCloudRecord, forgetCloudRecord, patchCloudRecord, type RawSync } from './cloud';
+import { readSync, writeSync } from './pocketbase';
+import { startCloudSync } from './sync';
 
 let cloud: RawSync;
 const writes: Record<string, unknown>[] = [];
 
-vi.mock('./client', () => ({ dataApi: async () => null }));
+vi.mock('./client', () => ({ dataApi: vi.fn(async () => null) }));
 vi.mock('./pocketbase', () => ({
-    readSync: async () => structuredClone(cloud),
-    writeSync: async (patch: Record<string, unknown>) => {
+    readSync: vi.fn(async () => structuredClone(cloud)),
+    writeSync: vi.fn(async (patch: Record<string, unknown>) => {
         writes.push(patch);
         cloud = { ...cloud, ...structuredClone(patch) };
         return structuredClone(cloud);
-    },
+    }),
 }));
 
 const song = (id: string, extra = {}) => ({ id, title: id, type: 'track', addedAt: 1, ...extra });
@@ -30,10 +36,81 @@ const seed = async (...items: { id: string }[]) => {
 };
 
 beforeEach(async () => {
+    vi.clearAllMocks();
     localStorage.clear();
     writes.length = 0;
     cloud = { appUserId: 'u1', library: {} };
     await seed();
+});
+
+afterEach(forgetCloudRecord);
+
+it('a late response cannot repopulate the cache or clear the next session’s request', async () => {
+    const first = Promise.withResolvers<RawSync>();
+    const second = Promise.withResolvers<RawSync>();
+    vi.mocked(readSync).mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise);
+    const previous = fetchCloudRecord();
+    forgetCloudRecord();
+    const current = fetchCloudRecord();
+    expect(vi.mocked(readSync).mock.calls[0]?.[0]?.aborted).toBe(true);
+    first.resolve({ appUserId: 'first' });
+    await expect(previous).rejects.toMatchObject({ name: 'AbortError' });
+    expect(fetchCloudRecord()).toBe(current);
+    second.resolve({ appUserId: 'second' });
+    expect((await current).appUserId).toBe('second');
+    expect(readSync).toHaveBeenCalledTimes(2);
+});
+
+it('an outstanding write cannot replace the new session’s record', async () => {
+    const writing = Promise.withResolvers<RawSync>();
+    vi.mocked(writeSync).mockReturnValueOnce(writing.promise);
+    await fetchCloudRecord();
+    const patch = patchCloudRecord({ history: [] });
+    await vi.waitFor(() => expect(writeSync).toHaveBeenCalledOnce());
+    forgetCloudRecord();
+    cloud = { appUserId: 'second' };
+    await fetchCloudRecord();
+    writing.resolve({ appUserId: 'first' });
+    await expect(patch).rejects.toMatchObject({ name: 'AbortError' });
+    expect((await fetchCloudRecord()).appUserId).toBe('second');
+});
+
+it('sends a single library patch for a batch of likes', async () => {
+    const stop = startCloudSync(vi.fn());
+    try {
+        await vi.waitFor(() => expect(dataApi).toHaveBeenCalledOnce());
+        await addFavorites(
+            'track',
+            ['one', 'two', 'two'].map((id) => decodeTrack({ id }))
+        );
+        await vi.waitFor(() => expect(writeSync).toHaveBeenCalledOnce());
+        expect(Object.keys(vi.mocked(writeSync).mock.calls[0]![0].library!.tracks)).toEqual(['one', 'two']);
+    } finally {
+        stop();
+    }
+});
+
+it('stopping sync cancels migration polling, the active write and queued changes', async () => {
+    const writing = Promise.withResolvers<null>();
+    vi.mocked(dataApi).mockResolvedValueOnce({ status: 'running' });
+    vi.mocked(writeSync).mockReturnValueOnce(writing.promise);
+    const onError = vi.fn();
+    const stop = startCloudSync(onError);
+    try {
+        await vi.waitFor(() => expect(dataApi).toHaveBeenCalledOnce());
+        emitLibraryChange({ type: 'history', entry: null });
+        emitLibraryChange({ type: 'history', entry: null });
+        await vi.waitFor(() => expect(writeSync).toHaveBeenCalledOnce());
+        stop();
+        expect(vi.mocked(dataApi).mock.calls[0]?.[1]?.signal?.aborted).toBe(true);
+        expect(vi.mocked(writeSync).mock.calls[0]?.[1]?.aborted).toBe(true);
+        writing.resolve(null);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(writeSync).toHaveBeenCalledOnce();
+        expect(onError).not.toHaveBeenCalled();
+    } finally {
+        stop();
+    }
 });
 
 describe('mergeCloudLibrary', () => {

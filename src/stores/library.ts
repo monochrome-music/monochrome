@@ -95,14 +95,27 @@ export const useLibrary = create<LibraryState>()((set, get) => {
     const loadHistory = async () => set({ history: await getHistory() });
     const loadPinned = async () => set({ pinned: await getPinned() });
 
-    const reload = (change: LibraryChange): Promise<unknown> => {
+    const reload = (change: LibraryChange): Promise<unknown> | void => {
         switch (change.type) {
             case 'favorite':
                 return loadFavorites([change.kind]);
-            case 'history':
-                return loadHistory();
-            case 'playlist':
-                return Promise.all([loadPlaylists(), loadPinned()]);
+            case 'history': {
+                const { entry } = change;
+                set(({ history }) => ({
+                    history: entry ? [entry, ...history.filter(({ track }) => track.id !== entry.track.id)] : [],
+                }));
+                return;
+            }
+            case 'playlist': {
+                const { action, playlist } = change;
+                const playlists = get().playlists.filter((item) => item.id !== playlist.id);
+                if (action !== 'delete') {
+                    const index = playlists.findIndex((item) => item.createdAt <= playlist.createdAt);
+                    playlists.splice(index < 0 ? playlists.length : index, 0, { ...playlist, tracks: [] });
+                }
+                set({ playlists });
+                return;
+            }
             case 'folder':
                 return loadFolders();
             case 'pinned':

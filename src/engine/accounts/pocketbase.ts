@@ -17,33 +17,35 @@ interface PocketBaseUser {
     [key: string]: unknown;
 }
 
-const probes = new Map<string, Promise<boolean>>();
+const probes = new Map<string, { signal?: AbortSignal; pending: Promise<boolean> }>();
 const recordIds = new Map<string, string>();
 
-const probe = async (base: string): Promise<boolean> => {
+const probe = async (base: string, signal?: AbortSignal): Promise<boolean> => {
+    const timeout = AbortSignal.timeout(PROBE_TIMEOUT_MS);
     const response = await fetch(`${base}/api/health`, {
         credentials: 'omit',
-        signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
+        signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     });
     if (!response.ok) return false;
     const health = (await response.json().catch(() => null)) as { code?: unknown; message?: unknown } | null;
     return health?.code === 200 && /healthy/i.test(String(health.message ?? ''));
 };
 
-const isPocketBase = (base: string): Promise<boolean> => {
+const isPocketBase = (base: string, signal?: AbortSignal): Promise<boolean> => {
     if (!hasCustomDatabase()) return Promise.resolve(false);
-    let pending = probes.get(base);
-    if (!pending) {
-        pending = probe(base).catch(() => {
-            probes.delete(base);
-            throw new Error(i18n.t('engine.account.errors.databaseUnreachable', { url: base }));
-        });
-        probes.set(base, pending);
-    }
+    const cached = probes.get(base);
+    if (cached && cached.signal === signal) return cached.pending;
+    const pending = probe(base, signal).catch(() => {
+        if (probes.get(base)?.pending === pending) probes.delete(base);
+        signal?.throwIfAborted();
+        throw new Error(i18n.t('engine.account.errors.databaseUnreachable', { url: base }));
+    });
+    probes.set(base, { signal, pending });
     return pending;
 };
 
 const request = async <T>(base: string, path: string, uid: string, init: RequestInit = {}, query = {}): Promise<T> => {
+    init.signal?.throwIfAborted();
     const url = `${base}/api/collections/DB_users/records${path}?${new URLSearchParams({ ...query, f_id: uid })}`;
     const response = await fetch(url, {
         credentials: 'omit',
@@ -58,24 +60,26 @@ const request = async <T>(base: string, path: string, uid: string, init: Request
     return (await response.json()) as T;
 };
 
-const currentUserId = async (): Promise<string> => {
-    const session = await getSession();
+const currentUserId = async (signal?: AbortSignal): Promise<string> => {
+    const session = await getSession(signal);
+    signal?.throwIfAborted();
     if (!session) throw new Error(i18n.t('engine.account.errors.signedOut'));
     return session.user.id;
 };
 
-const findUser = async (base: string, uid: string): Promise<PocketBaseUser | null> => {
+const findUser = async (base: string, uid: string, signal?: AbortSignal): Promise<PocketBaseUser | null> => {
     const query = { page: '1', perPage: '1', filter: `firebase_id=${JSON.stringify(uid)}` };
-    const list = await request<{ items?: PocketBaseUser[] }>(base, '', uid, {}, query);
+    const list = await request<{ items?: PocketBaseUser[] }>(base, '', uid, { signal }, query);
     return list.items?.[0] ?? null;
 };
 
-const createUser = async (base: string, uid: string): Promise<PocketBaseUser> => {
+const createUser = async (base: string, uid: string, signal?: AbortSignal): Promise<PocketBaseUser> => {
     const body = JSON.stringify({ firebase_id: uid, library: {}, history: [], user_playlists: {}, user_folders: {} });
     try {
-        return await request<PocketBaseUser>(base, '', uid, { method: 'POST', body });
+        return await request<PocketBaseUser>(base, '', uid, { method: 'POST', body, signal });
     } catch (error) {
-        const existing = await findUser(base, uid).catch(() => null);
+        signal?.throwIfAborted();
+        const existing = await findUser(base, uid, signal).catch(() => null);
         if (existing) return existing;
         throw error;
     }
@@ -90,16 +94,16 @@ const toSync = (user: PocketBaseUser): RawSync => ({
     userFolders: user.user_folders,
 });
 
-const loadUser = async (base: string): Promise<PocketBaseUser> => {
-    const uid = await currentUserId();
-    const user = (await findUser(base, uid)) ?? (await createUser(base, uid));
+const loadUser = async (base: string, uid: string, signal?: AbortSignal): Promise<PocketBaseUser> => {
+    const user = (await findUser(base, uid, signal)) ?? (await createUser(base, uid, signal));
+    signal?.throwIfAborted();
     recordIds.set(`${base} ${uid}`, user.id);
     return user;
 };
 
-const saveUser = async (base: string, patch: CloudPatch): Promise<RawSync> => {
-    const uid = await currentUserId();
-    const id = recordIds.get(`${base} ${uid}`) ?? (await loadUser(base)).id;
+const saveUser = async (base: string, patch: CloudPatch, signal?: AbortSignal): Promise<RawSync> => {
+    const uid = await currentUserId(signal);
+    const id = recordIds.get(`${base} ${uid}`) ?? (await loadUser(base, uid, signal)).id;
     const fields = {
         library: patch.library,
         history: patch.history,
@@ -110,16 +114,23 @@ const saveUser = async (base: string, patch: CloudPatch): Promise<RawSync> => {
         Object.entries(fields).flatMap(([key, value]) => (value === undefined ? [] : [[key, JSON.stringify(value)]]))
     );
     const path = `/${encodeURIComponent(id)}`;
-    return toSync(await request<PocketBaseUser>(base, path, uid, { method: 'PATCH', body: JSON.stringify(body) }));
+    return toSync(
+        await request<PocketBaseUser>(base, path, uid, { method: 'PATCH', body: JSON.stringify(body), signal })
+    );
 };
 
-export const readSync = async (): Promise<RawSync | null> => {
+export const readSync = async (signal?: AbortSignal): Promise<RawSync | null> => {
     const base = dataBaseUrl();
-    return (await isPocketBase(base)) ? toSync(await loadUser(base)) : dataApi<RawSync>('/api/sync');
+    const pocketBase = await isPocketBase(base, signal);
+    signal?.throwIfAborted();
+    if (pocketBase) return toSync(await loadUser(base, await currentUserId(signal), signal));
+    return dataApi<RawSync>('/api/sync', { signal });
 };
 
-export const writeSync = async (patch: CloudPatch): Promise<RawSync | null> => {
+export const writeSync = async (patch: CloudPatch, signal?: AbortSignal): Promise<RawSync | null> => {
     const base = dataBaseUrl();
-    if (await isPocketBase(base)) return saveUser(base, patch);
-    return dataApi<RawSync | null>('/api/sync', { method: 'PATCH', body: JSON.stringify(patch) });
+    const pocketBase = await isPocketBase(base, signal);
+    signal?.throwIfAborted();
+    if (pocketBase) return saveUser(base, patch, signal);
+    return dataApi<RawSync | null>('/api/sync', { method: 'PATCH', body: JSON.stringify(patch), signal });
 };

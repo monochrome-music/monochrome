@@ -51,29 +51,57 @@ export const setFavorite = async <K extends FavoriteKind>(
     });
     if (changed) {
         const stored = favorite ? ({ ...item, addedAt } as Favorite<K>) : null;
-        emitLibraryChange({ type: 'favorite', kind, id: item.id, item: stored });
+        emitLibraryChange({ type: 'favorite', kind, updates: [{ id: item.id, item: stored }] });
     }
     return favorite;
+};
+
+export const insertFavorites = async <K extends FavoriteKind>(
+    kind: K,
+    items: readonly FavoriteItems[K][],
+    { onAdded, onInvalid }: { onAdded?: (item: Favorite<K>) => void; onInvalid?: () => void }
+): Promise<number> => {
+    if (!items.length) return 0;
+    const name = FAVORITE_STORES[kind];
+    const now = Date.now();
+    return transact(name, 'readwrite', async (tx) => {
+        const store = tx.objectStore(name);
+        const keys = new Set(await request(store.getAllKeys()));
+        let added = 0;
+        for (const item of items) {
+            if (keyCandidates(item.id).some((key) => keys.has(key))) continue;
+            keys.add(item.id);
+            const addedAt = now + added;
+            let row: Stored<K>;
+            try {
+                row = encodeFavorite(kind, item, addedAt);
+            } catch (error) {
+                if (!onInvalid) throw error;
+                onInvalid();
+                continue;
+            }
+            const write = store.add(row);
+            onAdded?.({ ...item, addedAt } as Favorite<K>);
+            if (++added % 256 === 0) await request(write);
+        }
+        return added;
+    });
 };
 
 export const addFavorites = async <K extends FavoriteKind>(
     kind: K,
     items: readonly FavoriteItems[K][]
-): Promise<number> => {
-    const name = FAVORITE_STORES[kind];
-    const now = Date.now();
-    return transact(name, 'readwrite', async (tx) => {
-        const store = tx.objectStore(name);
-        const existing = new Set((await request(store.getAllKeys())).map(String));
-        let added = 0;
-        for (const item of items) {
-            if (existing.has(item.id)) continue;
-            existing.add(item.id);
-            store.put(encodeFavorite(kind, item, now + added));
-            added += 1;
-        }
-        return added;
-    });
+): Promise<Favorite<K>[]> => {
+    const added: Favorite<K>[] = [];
+    await insertFavorites(kind, items, { onAdded: (item) => added.push(item) });
+    if (added.length) {
+        emitLibraryChange({
+            type: 'favorite',
+            kind,
+            updates: added.map((item) => ({ id: item.id, item: item as Favorite })),
+        });
+    }
+    return added;
 };
 
 export const toggleFavorite = async <K extends FavoriteKind>(kind: K, item: FavoriteItems[K]): Promise<boolean> =>

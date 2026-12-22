@@ -1,7 +1,7 @@
 import { getSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
 import type { Track } from '@/engine/types';
-import { loadWaveform } from './waveform';
+import { loadWaveform, waveformKey } from './waveform';
 
 interface SilenceBoundaries {
     leading: number;
@@ -35,7 +35,8 @@ export const silenceBoundaries = (
 };
 
 export class SilenceTracker {
-    private trackId: string | null = null;
+    private request: AbortController | null = null;
+    private key: string | null = null;
     private boundaries: SilenceBoundaries | null = null;
     skipped = false;
 
@@ -44,17 +45,24 @@ export class SilenceTracker {
     }
 
     current(track: Track | null): SilenceBoundaries | null {
-        return track && track.id === this.trackId ? this.boundaries : null;
+        return track && waveformKey(track) === this.key ? this.boundaries : null;
     }
 
-    load(track: Track): void {
+    load(track: Track | null): void {
         this.skipped = false;
-        if (track.id === this.trackId) return;
-        this.trackId = track.id;
+        const key = track && waveformKey(track);
+        if (key === this.key) return;
+        this.request?.abort();
+        this.request = null;
+        this.key = key;
         this.boundaries = null;
-        if (!this.enabled || !getSetting(SETTINGS.waveformSeekbar) || !(track.duration > 0)) return;
-        void loadWaveform(track).then((peaks) => {
-            if (peaks && this.trackId === track.id) this.boundaries = silenceBoundaries(peaks, track.duration);
+        if (!track || !this.enabled || !getSetting(SETTINGS.waveformSeekbar) || !(track.duration > 0)) return;
+        const controller = new AbortController();
+        this.request = controller;
+        void loadWaveform(track, controller.signal).then((peaks) => {
+            if (controller.signal.aborted) return;
+            this.request = null;
+            if (peaks) this.boundaries = silenceBoundaries(peaks, track.duration);
         });
     }
 }

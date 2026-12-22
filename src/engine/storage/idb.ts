@@ -1,4 +1,4 @@
-const VERSION = 11;
+const VERSION = 12;
 
 export const FAVORITE_STORES = {
     track: 'favorites_tracks',
@@ -37,12 +37,14 @@ const ensureStore = (
     if (index) created.createIndex(index[0], index[0], { unique: index[1] });
 };
 
-const upgrade = (db: IDBDatabase): void => {
+const upgrade = (db: IDBDatabase, tx: IDBTransaction): void => {
     for (const store of Object.values(FAVORITE_STORES)) {
         const keyPath = store === 'favorites_playlists' ? 'uuid' : 'id';
         ensureStore(db, store, { keyPath }, ['addedAt', false]);
     }
     ensureStore(db, 'history_tracks', { keyPath: 'timestamp' }, ['timestamp', true]);
+    const history = tx.objectStore('history_tracks');
+    if (!history.indexNames.contains('id')) history.createIndex('id', 'id');
     ensureStore(db, 'user_playlists', { keyPath: 'id' }, ['createdAt', false]);
     ensureStore(db, 'user_folders', { keyPath: 'id' }, ['createdAt', false]);
     ensureStore(db, 'settings', undefined);
@@ -54,7 +56,7 @@ export const openDatabase = (): Promise<IDBDatabase> => {
     if (connection) return connection;
     connection = new Promise<IDBDatabase>((resolve, reject) => {
         const req = indexedDB.open(databaseName, VERSION);
-        req.onupgradeneeded = () => upgrade(req.result);
+        req.onupgradeneeded = () => upgrade(req.result, req.transaction!);
         req.onsuccess = () => {
             const db = req.result;
             db.onversionchange = () => {
@@ -89,25 +91,42 @@ export const transact = async <T>(
     stores: StoreName | StoreName[],
     mode: IDBTransactionMode,
     work: (tx: IDBTransaction) => Promise<T> | T,
-    retried = false
+    signal?: AbortSignal
 ): Promise<T> => {
+    let tx: IDBTransaction;
+    const db = await openDatabase();
+    signal?.throwIfAborted();
     try {
-        const db = await openDatabase();
-        const tx = db.transaction(stores, mode);
-        const done = new Promise<void>((resolve, reject) => {
-            tx.oncomplete = () => resolve();
-            tx.onerror = () => reject(tx.error);
-            tx.onabort = () => reject(tx.error ?? new DOMException('Transaction aborted', 'AbortError'));
-        });
-        const result = await work(tx);
-        await done;
+        tx = db.transaction(stores, mode);
+    } catch (error) {
+        if (!(error instanceof DOMException && error.name === 'InvalidStateError')) throw error;
+        connection = null;
+        const reopened = await openDatabase();
+        signal?.throwIfAborted();
+        tx = reopened.transaction(stores, mode);
+    }
+    const done = new Promise<void>((resolve, reject) => {
+        tx.oncomplete = () => resolve();
+        tx.onabort = () => reject(tx.error ?? new DOMException('Transaction aborted', 'AbortError'));
+    });
+    const abort = () => {
+        try {
+            tx.abort();
+        } catch {
+            // Already committing or aborted by an IndexedDB request.
+        }
+    };
+    signal?.addEventListener('abort', abort, { once: true });
+    try {
+        const [result] = await Promise.all([work(tx), done]);
         return result;
     } catch (error) {
-        if (!retried && error instanceof DOMException && error.name === 'InvalidStateError') {
-            connection = null;
-            return transact(stores, mode, work, true);
-        }
-        throw error;
+        // Synchronous errors (e.g. cloning an invalid row) do not abort a transaction.
+        abort();
+        await done.catch(() => undefined);
+        throw signal?.reason ?? error;
+    } finally {
+        signal?.removeEventListener('abort', abort);
     }
 };
 

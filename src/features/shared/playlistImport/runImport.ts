@@ -27,7 +27,7 @@ export interface ImportOutcome {
     librarySummary: string | null;
 }
 
-export const librarySummary = (added: LibraryImportResult, missingCount: number): string => {
+export const librarySummary = (added: Omit<LibraryImportResult, 'failed'>, missingCount: number): string => {
     const parts = [
         added.tracks > 0 ? i18n.t('common.entities.track', { count: added.tracks }) : null,
         added.albums > 0 ? i18n.t('common.entities.album', { count: added.albums }) : null,
@@ -70,7 +70,7 @@ export const runImport = async (
     return {
         tracks: result.looseTracks,
         missing,
-        failed,
+        failed: failed + added.failed,
         librarySummary: librarySummary(added, result.missingItems.length),
     };
 };

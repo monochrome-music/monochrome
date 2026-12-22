@@ -1,9 +1,12 @@
 import { describe, expect, test } from 'vitest';
 import { ApiError } from '../api/errors';
 import type { Album, Artist, Track } from '../types';
+import { getFavorites } from '../storage/favorites';
+import { closeDatabase, setDatabaseName } from '../storage/idb';
 import { readCsvDocument } from './csv';
 import { importCsv, isLibraryImport } from './csv-import';
 import { parseJspf, parseM3u, parseXmlPlaylist, parseXspf } from './formats';
+import { importToLibrary } from './library';
 import { findBestMatch, stringSimilarity } from './match';
 import { missingTracksCsv, missingTracksFilename, missingTracksText } from './missing';
 import { importPlaylistFile } from './playlist';
@@ -128,6 +131,25 @@ describe('CSV', () => {
         expect(result.missingItems).toEqual([{ type: 'track', title: 'Nope', artist: 'Nobody', album: '', isrc: '' }]);
         expect(search.queries[0]).toBe('"One More Time" Daft Punk');
         expect(isLibraryImport(result)).toBe(true);
+    });
+
+    test('batches only flagged favorites and keeps valid tracks when a row fails', async () => {
+        await setDatabaseName(`csv-${crypto.randomUUID()}`);
+        try {
+            const good = track('1', 'First', 'Artist');
+            const bad = { ...track('2', 'Second', 'Artist'), artists: null } as unknown as Track;
+            const result = await importCsv('Type,Track Name,Artist\nFavorite Track,First,Artist', {
+                search: fakeSearch([good]),
+                retryDelayMs: 0,
+            });
+            result.tracks = [good, good, bad, track('3', 'Third', 'Artist')];
+            result.favorites.track.add('2');
+            const tally = await importToLibrary(result);
+            expect(tally).toMatchObject({ tracks: 1, failed: 1 });
+            expect((await getFavorites('track')).map((item) => item.id)).toEqual(['1']);
+        } finally {
+            await closeDatabase();
+        }
     });
 });
 

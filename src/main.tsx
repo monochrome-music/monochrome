@@ -2,7 +2,6 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
 import { boot } from './app/boot';
-import { initSentry } from './app/sentry';
 import { runSettingsMigrations, SETTINGS } from './engine/storage/settings-schema';
 import { subscribeSetting } from './engine/storage/settings';
 import { initI18n, setLanguage } from './i18n';
@@ -12,7 +11,6 @@ import './styles/tokens.css';
 import './styles/themes.css';
 import './styles/global.css';
 
-initSentry();
 runSettingsMigrations();
 boot();
 

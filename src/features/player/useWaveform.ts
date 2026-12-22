@@ -1,22 +1,23 @@
-import { useEffect, useState } from 'react';
-import { loadWaveform } from '@/engine/playback/waveform';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { subscribeSources } from '@/engine/api/source-choice';
+import { loadWaveform, waveformKey } from '@/engine/playback/waveform';
 import type { Track } from '@/engine/types';
 import { waveformMask } from './waveformMask';
 
 export function useWaveform(track: Track | null, enabled: boolean): string | null {
-    const [mask, setMask] = useState<{ id: string; url: string } | null>(null);
+    const key = useSyncExternalStore(subscribeSources, () => (enabled && track ? waveformKey(track) : null));
+    const [mask, setMask] = useState<{ key: string; url: string } | null>(null);
 
     useEffect(() => {
-        if (!track || !enabled) return;
-        let live = true;
-        void loadWaveform(track).then((peaks) => {
-            const url = peaks && waveformMask(peaks);
-            if (live && url) setMask({ id: track.id, url });
+        if (!track || !key) return;
+        const controller = new AbortController();
+        void loadWaveform(track, controller.signal).then((peaks) => {
+            if (!peaks || controller.signal.aborted) return;
+            const url = waveformMask(peaks);
+            if (url) setMask({ key, url });
         });
-        return () => {
-            live = false;
-        };
-    }, [track, enabled]);
+        return () => controller.abort();
+    }, [track, key]);
 
-    return enabled && mask && mask.id === track?.id ? mask.url : null;
+    return mask?.key === key ? mask.url : null;
 }
