@@ -6,7 +6,15 @@ import { encodeUserPlaylist } from '../storage/wire-playlists';
 import type { FavoriteKind } from '../types';
 import { dataApi } from './client';
 import { hasCustomDatabase } from './config';
-import { fetchCloudRecord, forgetCloudRecord, patchCloudRecord, type CloudLibrary, type CloudPatch } from './cloud';
+import {
+    fetchCloudRecord,
+    forgetCloudRecord,
+    patchCloudRecord,
+    type CloudLibrary,
+    type CloudPatch,
+    type CloudRecord,
+} from './cloud';
+import { forgetKnown, isRemoved, rememberKnown, type Removed } from './known';
 
 const HISTORY_LIMIT = 100;
 
@@ -21,14 +29,15 @@ const LIBRARY_KEYS: Partial<Record<FavoriteKind, keyof CloudLibrary>> = {
 const mergeMissing = <T>(
     target: Record<string, T>,
     items: readonly T[],
-    keyOf: (item: T) => string | number
+    keyOf: (item: T) => string | number,
+    removed: Removed
 ): boolean => {
     let added = false;
     for (const item of items) {
         const raw = keyOf(item);
         if (typeof raw === 'number' && !Number.isSafeInteger(raw)) continue;
         const key = String(raw);
-        if (target[key]) continue;
+        if (target[key] || removed(key)) continue;
         target[key] = item;
         added = true;
     }
@@ -45,6 +54,31 @@ const mergeHistory = <T extends { timestamp: number }>(...lists: T[][]): T[] => 
         .slice(0, HISTORY_LIMIT);
 };
 
+const legacyIdsOf = (items: Record<string, unknown>): Set<string> =>
+    new Set(
+        Object.values(items)
+            .map((item) => (item as { legacyId?: unknown } | null)?.legacyId)
+            .filter((id) => id != null)
+            .map(String)
+    );
+
+const loadRecord = async (record: CloudRecord): Promise<void> => {
+    await importLibrary(
+        {
+            favorites_tracks: Object.values(record.library.tracks),
+            favorites_albums: Object.values(record.library.albums),
+            favorites_artists: Object.values(record.library.artists),
+            favorites_playlists: Object.values(record.library.playlists),
+            favorites_mixes: Object.values(record.library.mixes),
+            history_tracks: record.history,
+            user_playlists: Object.values(record.userPlaylists),
+            user_folders: Object.values(record.userFolders),
+        },
+        { clear: true }
+    );
+    rememberKnown(record);
+};
+
 let syncing: Promise<void> | null = null;
 
 const runMerge = async (): Promise<void> => {
@@ -58,46 +92,41 @@ const runMerge = async (): Promise<void> => {
         mixes: { ...cloud.library.mixes },
     };
     const byId = (item: { id: string | number }) => item.id;
-    const replacedAlbums = new Set(
-        Object.values(cloud.library.albums)
-            .map((album) => (album as { legacyId?: unknown } | null)?.legacyId)
-            .filter((id) => id != null)
-            .map(String)
-    );
+    const removed = isRemoved(cloud);
+    const replacedTracks = legacyIdsOf(cloud.library.tracks);
+    const replacedAlbums = legacyIdsOf(cloud.library.albums);
     const libraryChanged = [
-        mergeMissing(library.tracks, local.favorites_tracks, byId),
+        mergeMissing(
+            library.tracks,
+            local.favorites_tracks.filter((track) => !replacedTracks.has(String(track.id))),
+            byId,
+            removed('tracks')
+        ),
         mergeMissing(
             library.albums,
             local.favorites_albums.filter((album) => !replacedAlbums.has(String(album.id))),
-            byId
+            byId,
+            removed('albums')
         ),
-        mergeMissing(library.artists, local.favorites_artists, byId),
-        mergeMissing(library.playlists, local.favorites_playlists, (p) => favoriteKey('playlist', p)),
-        mergeMissing(library.mixes, local.favorites_mixes, byId),
+        mergeMissing(library.artists, local.favorites_artists, byId, removed('artists')),
+        mergeMissing(
+            library.playlists,
+            local.favorites_playlists,
+            (p) => favoriteKey('playlist', p),
+            removed('playlists')
+        ),
+        mergeMissing(library.mixes, local.favorites_mixes, byId, removed('mixes')),
     ].some(Boolean);
     const userPlaylists = { ...cloud.userPlaylists };
     const userFolders = { ...cloud.userFolders };
-    const playlistsChanged = mergeMissing(userPlaylists, local.user_playlists, byId);
-    const foldersChanged = mergeMissing(userFolders, local.user_folders, byId);
+    const playlistsChanged = mergeMissing(userPlaylists, local.user_playlists, byId, removed('userPlaylists'));
+    const foldersChanged = mergeMissing(userFolders, local.user_folders, byId, removed('userFolders'));
     const history = mergeHistory(cloud.history, local.history_tracks);
     const historyChanged = JSON.stringify(history) !== JSON.stringify(cloud.history);
 
-    if (libraryChanged || playlistsChanged || foldersChanged || historyChanged) {
-        await patchCloudRecord({ library, userPlaylists, userFolders, history });
-    }
-    await importLibrary(
-        {
-            favorites_tracks: Object.values(library.tracks),
-            favorites_albums: Object.values(library.albums),
-            favorites_artists: Object.values(library.artists),
-            favorites_playlists: Object.values(library.playlists),
-            favorites_mixes: Object.values(library.mixes),
-            history_tracks: history,
-            user_playlists: Object.values(userPlaylists),
-            user_folders: Object.values(userFolders),
-        },
-        { clear: true }
-    );
+    const changed = libraryChanged || playlistsChanged || foldersChanged || historyChanged;
+    const record = changed ? await patchCloudRecord({ library, userPlaylists, userFolders, history }) : cloud;
+    await loadRecord(record);
 };
 
 interface LegacyStatus {
@@ -111,22 +140,7 @@ let migrating = false;
 const legacyStatus = (method: 'GET' | 'POST'): Promise<LegacyStatus | null> =>
     dataApi<LegacyStatus>('/api/sync/legacy', { method }).catch(() => null);
 
-const reloadFromCloud = async (): Promise<void> => {
-    const cloud = await fetchCloudRecord({ fresh: true });
-    await importLibrary(
-        {
-            favorites_tracks: Object.values(cloud.library.tracks),
-            favorites_albums: Object.values(cloud.library.albums),
-            favorites_artists: Object.values(cloud.library.artists),
-            favorites_playlists: Object.values(cloud.library.playlists),
-            favorites_mixes: Object.values(cloud.library.mixes),
-            history_tracks: cloud.history,
-            user_playlists: Object.values(cloud.userPlaylists),
-            user_folders: Object.values(cloud.userFolders),
-        },
-        { clear: true }
-    );
-};
+const reloadFromCloud = async (): Promise<void> => loadRecord(await fetchCloudRecord({ fresh: true }));
 
 const migrateLegacyIds = async (): Promise<void> => {
     if (migrating || hasCustomDatabase()) return;
@@ -201,7 +215,7 @@ export const startCloudSync = (onError: (error: unknown) => void): (() => void) 
         queue = queue
             .then(async () => {
                 const patch = await patchFor(change);
-                if (patch) await patchCloudRecord(patch);
+                if (patch) rememberKnown(await patchCloudRecord(patch));
             })
             .catch(onError);
     });
@@ -218,5 +232,6 @@ export const clearCloudData = async (): Promise<void> => {
         userPlaylists: {},
         userFolders: {},
     });
+    forgetKnown();
     forgetCloudRecord();
 };

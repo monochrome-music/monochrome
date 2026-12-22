@@ -30,7 +30,7 @@ export interface RawProfile {
     user_playlists?: unknown;
 }
 
-interface CloudRecord {
+export interface CloudRecord {
     appUserId: string | null;
     profile: RawProfile;
     library: CloudLibrary;
