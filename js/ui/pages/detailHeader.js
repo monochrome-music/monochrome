@@ -18,7 +18,9 @@ export const detailHeader = {
 
     // Clears a detail header and shows placeholders while its data loads
     showDetailSkeleton(imageEl, titleEl, lineEls) {
-        titleEl.closest('.page').classList.remove('has-failed', 'is-local');
+        const page = titleEl.closest('.page');
+        page.classList.remove('has-failed', 'is-local');
+        this.hideListControls(page);
         imageEl.removeAttribute('src');
         titleEl.innerHTML = '<span class="skeleton skeleton-title"></span>';
         lineEls.forEach((line, index) => {

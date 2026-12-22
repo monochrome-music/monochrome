@@ -2,49 +2,11 @@ import { setPageMeta } from '../../pageMeta.js';
 import { TRACKLIST_HEADER_HTML } from '../trackRows.js';
 import { db } from '../../db.js';
 import { syncManager } from '../../accounts/pocketbase.js';
-import {
-    formatCount,
-    formatDuration,
-    calculateTotalDuration,
-    createPlaceholder,
-    trackDataStore,
-    positionMenu,
-} from '../../utils.js';
+import { formatCount, formatDuration, calculateTotalDuration, createPlaceholder, trackDataStore } from '../../utils.js';
 import { playTracks } from '../../collectionActions.js';
 import { recentActivityManager, contentBlockingSettings } from '../../storage.js';
 import { SVG_PLUS } from '../../icons.js';
 import { showNotification } from '../../notifications.js';
-
-function sortTracks(tracks, sortType) {
-    if (sortType === 'custom') return [...tracks];
-    const sorted = [...tracks];
-    switch (sortType) {
-        case 'added-newest':
-            return sorted.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
-        case 'added-oldest':
-            return sorted.sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0));
-        case 'title':
-            return sorted.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
-        case 'artist':
-            return sorted.sort((a, b) => {
-                const artistA = a.artist?.name || a.artists?.[0]?.name || '';
-                const artistB = b.artist?.name || b.artists?.[0]?.name || '';
-                return artistA.localeCompare(artistB);
-            });
-        case 'album':
-            return sorted.sort((a, b) => {
-                const albumA = a.album?.title || '';
-                const albumB = b.album?.title || '';
-                const albumCompare = albumA.localeCompare(albumB);
-                if (albumCompare !== 0) return albumCompare;
-                const trackNumA = a.trackNumber || a.position || 0;
-                const trackNumB = b.trackNumber || b.position || 0;
-                return trackNumA - trackNumB;
-            });
-        default:
-            return sorted;
-    }
-}
 
 /** Playlist page with sorting and recommendations. */
 export const playlistPage = {
@@ -58,7 +20,6 @@ export const playlistPage = {
         const metaEl = byId('playlist-detail-meta');
         const descEl = byId('playlist-detail-description');
 
-        byId('track-list-search-input').value = '';
         byId('playlist-section-recommended').style.display = 'none';
         collageEl.style.display = 'none';
         imageEl.style.display = '';
@@ -108,40 +69,36 @@ export const playlistPage = {
             titleEl.textContent = name;
             descEl.textContent = playlist.description || '';
 
-            const sortKey = `playlist-sort-${playlistId}`;
-            let currentSort = localStorage.getItem(sortKey) || 'custom';
-            let currentTracks = [];
-
-            const renderTracks = async () => {
-                currentTracks = sortTracks(tracks, currentSort);
+            let controls;
+            const showTracks = async () => {
                 metaEl.textContent = `${formatCount(tracks.length, 'Track')} • ${formatDuration(calculateTotalDuration(tracks))}`;
+                controls = await this.setupListControls('playlist-detail-tracklist', {
+                    key: `playlist-${playlistId}`,
+                    items: tracks,
+                    noun: 'Tracks',
+                    orderLabel: 'Playlist Order',
+                    render: renderTracks,
+                });
+            };
+            const renderTracks = async (shown, { isInFirstOrder, isFiltered }) => {
                 // Reordering replaces the container, so look it up every time
                 const container = byId('playlist-detail-tracklist');
                 container.innerHTML = TRACKLIST_HEADER_HTML;
-                await this.renderListWithTracks(container, currentTracks, true, true);
-                if (currentTracks.length === 0) {
+                await this.renderListWithTracks(container, shown, true, true);
+                if (tracks.length === 0) {
                     container.innerHTML = createPlaceholder('This Playlist Is Empty. Use Add to Playlist on Any Song.');
                 }
                 // The context menu offers Remove From Playlist for rows inside a playlist you own
                 if (isOwned) container.dataset.ownedPlaylistId = playlistId;
                 else delete container.dataset.ownedPlaylistId;
-                if (isOwned && currentSort === 'custom') {
-                    this.enableTrackReordering(container, currentTracks, playlistId, syncManager);
+                if (isOwned && isInFirstOrder && !isFiltered) {
+                    this.enableTrackReordering(container, tracks, playlistId, syncManager);
                 }
             };
-            await renderTracks();
-            this.setupTracklistSearch();
+            await showTracks();
 
-            byId('play-playlist-btn').onclick = () => void playTracks(currentTracks);
-            byId('shuffle-playlist-btn').onclick = () => void playTracks(currentTracks, { shuffle: true });
-            byId('sort-playlist-btn').onclick = (event) => {
-                event.stopPropagation();
-                this.openSortMenu(event.currentTarget, tracks, currentSort, async (sortType) => {
-                    currentSort = sortType;
-                    localStorage.setItem(sortKey, sortType);
-                    await renderTracks();
-                });
-            };
+            byId('play-playlist-btn').onclick = () => void playTracks(controls.shown);
+            byId('shuffle-playlist-btn').onclick = () => void playTracks(controls.shown, { shuffle: true });
 
             const likeBtn = byId('like-playlist-btn');
             if (isUserPlaylist) likeBtn.style.display = 'none';
@@ -154,7 +111,7 @@ export const playlistPage = {
                     const updated = await db.getPlaylist(playlistId);
                     await syncManager.syncUserPlaylist(updated, 'update');
                     tracks = updated.tracks;
-                    await renderTracks();
+                    await showTracks();
                 };
                 byId('refresh-recommended-songs-btn').onclick = async (event) => {
                     const button = event.currentTarget;
@@ -226,26 +183,5 @@ export const playlistPage = {
             console.error('Failed to load recommended songs:', error);
             section.style.display = 'none';
         }
-    },
-
-    openSortMenu(button, tracks, currentSort, onSort) {
-        const menu = document.getElementById('sort-menu');
-        const hasAddedDate = tracks.some((track) => track.addedAt);
-        menu.querySelectorAll('li').forEach((option) => {
-            option.hidden = option.classList.contains('requires-added-date') && !hasAddedDate;
-            option.classList.toggle('active', option.dataset.sort === currentSort);
-        });
-
-        const rect = button.getBoundingClientRect();
-        positionMenu(menu, rect.left, rect.bottom + 4, rect);
-
-        const close = () => {
-            menu.style.display = 'none';
-        };
-        menu.onclick = (event) => {
-            const option = event.target.closest('li[data-sort]');
-            if (option) void onSort(option.dataset.sort);
-        };
-        setTimeout(() => document.addEventListener('click', close, { once: true }), 0);
     },
 };

@@ -243,64 +243,93 @@ export const modalSettings = {
     },
 };
 
+const shortcut = (group, description, key, modifiers = {}) => ({
+    key,
+    shift: false,
+    ctrl: false,
+    alt: false,
+    ...modifiers,
+    description,
+    group,
+});
+
+const hasSameKeys = (a, b) =>
+    Boolean(a?.key && b?.key) &&
+    a.key.toLowerCase() === b.key.toLowerCase() &&
+    ['shift', 'ctrl', 'alt'].every((modifier) => Boolean(a[modifier]) === Boolean(b[modifier]));
+
 export const keyboardShortcuts = {
     STORAGE_KEY: 'keyboard-shortcuts',
 
+    /** Shown under these headings, in this order. */
     DEFAULT_SHORTCUTS: {
-        playPause: { key: ' ', shift: false, ctrl: false, alt: false, description: 'Play / Pause' },
-        seekForward: { key: 'arrowright', shift: false, ctrl: false, alt: false, description: 'Skip Forward' },
-        seekBackward: { key: 'arrowleft', shift: false, ctrl: false, alt: false, description: 'Skip Back' },
-        nextTrack: { key: 'arrowright', shift: true, ctrl: false, alt: false, description: 'Next Track' },
-        previousTrack: { key: 'arrowleft', shift: true, ctrl: false, alt: false, description: 'Previous Track' },
-        volumeUp: { key: 'arrowup', shift: false, ctrl: false, alt: false, description: 'Volume Up' },
-        volumeDown: { key: 'arrowdown', shift: false, ctrl: false, alt: false, description: 'Volume Down' },
-        mute: { key: 'm', shift: false, ctrl: false, alt: false, description: 'Mute / Unmute' },
-        shuffle: { key: 's', shift: false, ctrl: false, alt: false, description: 'Toggle Shuffle' },
-        repeat: { key: 'r', shift: false, ctrl: false, alt: false, description: 'Toggle Repeat' },
-        queue: { key: 'q', shift: false, ctrl: false, alt: false, description: 'Open Queue' },
-        lyrics: { key: 'l', shift: false, ctrl: false, alt: false, description: 'Toggle Lyrics' },
-        studio: { key: 'e', shift: false, ctrl: false, alt: false, description: 'Open Studio' },
-        pitchDown: { key: ',', shift: false, ctrl: false, alt: false, description: 'Lower Pitch' },
-        pitchUp: { key: '.', shift: false, ctrl: false, alt: false, description: 'Raise Pitch' },
-        speedDown: { key: '-', shift: false, ctrl: false, alt: false, description: 'Slow Down' },
-        speedUp: { key: '=', shift: false, ctrl: false, alt: false, description: 'Speed Up' },
-        loopSection: { key: 'b', shift: false, ctrl: false, alt: false, description: 'Mark or Clear a Loop' },
-        search: { key: '/', shift: false, ctrl: false, alt: false, description: 'Focus Search' },
-        escape: {
-            key: 'escape',
-            shift: false,
-            ctrl: false,
-            alt: false,
-            description: 'Close the Top Panel or Full Screen',
-        },
-        visualizerNext: { key: ']', shift: false, ctrl: false, alt: false, description: 'Next Visualizer Preset' },
-        visualizerPrev: { key: '[', shift: false, ctrl: false, alt: false, description: 'Previous Visualizer Preset' },
-        visualizerCycle: {
-            key: '\\',
-            shift: false,
-            ctrl: false,
-            alt: false,
-            description: 'Toggle Visualizer Auto-Cycle',
-        },
-        multiSelectToggle: {
-            key: 'control',
-            shift: false,
-            ctrl: true,
-            alt: false,
-            description: 'Toggle Track Selection (Individual)',
-        },
-        multiSelectRange: { key: 'shift', shift: true, ctrl: false, alt: false, description: 'Select Track Range' },
+        commandPalette: shortcut('General', 'Jump to a Page or Action', 'k', { ctrl: true }),
+        search: shortcut('General', 'Focus Search', '/'),
+        shortcutsHelp: shortcut('General', 'Show Keyboard Shortcuts', '?'),
+        escape: shortcut('General', 'Close the Top Panel or Full Screen', 'escape'),
+        playPause: shortcut('Playback', 'Play / Pause', ' '),
+        seekForward: shortcut('Playback', 'Skip Forward', 'arrowright'),
+        seekBackward: shortcut('Playback', 'Skip Back', 'arrowleft'),
+        nextTrack: shortcut('Playback', 'Next Track', 'arrowright', { shift: true }),
+        previousTrack: shortcut('Playback', 'Previous Track', 'arrowleft', { shift: true }),
+        volumeUp: shortcut('Playback', 'Volume Up', 'arrowup'),
+        volumeDown: shortcut('Playback', 'Volume Down', 'arrowdown'),
+        mute: shortcut('Playback', 'Mute / Unmute', 'm'),
+        shuffle: shortcut('Playback', 'Toggle Shuffle', 's'),
+        repeat: shortcut('Playback', 'Toggle Repeat', 'r'),
+        infiniteRadio: shortcut('Playback', 'Start Infinite Radio', 'i'),
+        sleepTimer: shortcut('Playback', 'Open Sleep Timer', 't'),
+        likeTrack: shortcut('Current Song', 'Save or Remove Current Song', 'h'),
+        addToPlaylist: shortcut('Current Song', 'Add Current Song to Playlist', 'p'),
+        downloadTrack: shortcut('Current Song', 'Download Current Song', 'd'),
+        openTrackAlbum: shortcut('Current Song', 'Go to Current Album', 'a'),
+        openTrackArtist: shortcut('Current Song', 'Go to Current Artist', 'a', { shift: true }),
+        studio: shortcut('Studio', 'Open Studio', 'e'),
+        pitchDown: shortcut('Studio', 'Lower Pitch', ','),
+        pitchUp: shortcut('Studio', 'Raise Pitch', '.'),
+        speedDown: shortcut('Studio', 'Slow Down', '-'),
+        speedUp: shortcut('Studio', 'Speed Up', '='),
+        loopSection: shortcut('Studio', 'Mark or Clear a Loop', 'b'),
+        resetStudio: shortcut('Studio', 'Reset Studio', 'e', { shift: true }),
+        fullscreen: shortcut('View', 'Toggle Full Screen', 'f'),
+        queue: shortcut('View', 'Open Queue', 'q'),
+        lyrics: shortcut('View', 'Toggle Lyrics', 'l'),
+        sidebar: shortcut('View', 'Collapse or Expand Sidebar', 'c'),
+        visualizerNext: shortcut('View', 'Next Visualizer Preset', ']'),
+        visualizerPrev: shortcut('View', 'Previous Visualizer Preset', '['),
+        visualizerCycle: shortcut('View', 'Toggle Visualizer Auto-Cycle', '\\'),
+        openHome: shortcut('Go To', 'Home', '1'),
+        openSearch: shortcut('Go To', 'Search and Genres', '2'),
+        openPlaylists: shortcut('Go To', 'Playlists', '3'),
+        openLikedSongs: shortcut('Go To', 'Liked Songs', '4'),
+        openAlbums: shortcut('Go To', 'Saved Albums', '5'),
+        openArtists: shortcut('Go To', 'Saved Artists', '6'),
+        openLocalFiles: shortcut('Go To', 'Local Files', '7'),
+        openRecent: shortcut('Go To', 'Recently Played', '8'),
+        openStats: shortcut('Go To', 'Listening Stats', '9'),
+        openSettings: shortcut('Go To', 'Settings', '0'),
+        openPodcasts: shortcut('Go To', 'Podcasts', 'p', { shift: true }),
+        openUnreleased: shortcut('Go To', 'Unreleased', 'u', { shift: true }),
+        openParties: shortcut('Go To', 'Parties', 'y', { shift: true }),
+        openAccount: shortcut('Go To', 'Account', 'c', { shift: true }),
+        createPlaylist: shortcut('Library', 'Create Playlist', 'n'),
+        addMusicFolder: shortcut('Library', 'Add Music Folder', 'f', { shift: true }),
+        multiSelectToggle: shortcut('Library', 'Toggle Track Selection (Individual)', 'control', { ctrl: true }),
+        multiSelectRange: shortcut('Library', 'Select Track Range', 'shift', { shift: true }),
     },
 
     getShortcuts() {
         try {
-            const saved = localStorage.getItem(this.STORAGE_KEY);
-            if (saved) {
-                const parsed = JSON.parse(saved);
-                if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
-                    // Saved sets made before a shortcut existed still get its default
-                    return { ...this.getDefaultShortcuts(), ...parsed };
+            const saved = JSON.parse(localStorage.getItem(this.STORAGE_KEY));
+            if (saved && typeof saved === 'object') {
+                const shortcuts = { ...this.getDefaultShortcuts(), ...saved };
+                // Sets saved before a shortcut existed still get its default, unless they use those keys already
+                for (const [action, binding] of Object.entries(this.DEFAULT_SHORTCUTS)) {
+                    if (!(action in saved) && Object.values(saved).some((other) => hasSameKeys(other, binding))) {
+                        shortcuts[action] = { ...binding, key: null };
+                    }
                 }
+                return shortcuts;
             }
         } catch (e) {
             console.warn('Failed to load keyboard shortcuts:', e);
@@ -312,14 +341,20 @@ export const keyboardShortcuts = {
         return { ...this.DEFAULT_SHORTCUTS };
     },
 
-    setShortcut(action, shortcut) {
+    /**
+     * Saves the keys of an action. Another action with the same keys loses them.
+     *
+     * @returns {string[]} Descriptions of the actions that lost their keys
+     */
+    setShortcut(action, keys) {
         const shortcuts = this.getShortcuts();
-        const defaults = this.DEFAULT_SHORTCUTS;
-        shortcuts[action] = {
-            ...(defaults[action] || {}),
-            ...shortcut,
-        };
+        shortcuts[action] = { ...this.DEFAULT_SHORTCUTS[action], ...keys };
+        const displaced = Object.keys(this.DEFAULT_SHORTCUTS).filter(
+            (other) => other !== action && hasSameKeys(shortcuts[other], shortcuts[action])
+        );
+        for (const other of displaced) shortcuts[other] = { ...shortcuts[other], key: null };
         localStorage.setItem(this.STORAGE_KEY, JSON.stringify(shortcuts));
+        return displaced.map((other) => this.DEFAULT_SHORTCUTS[other].description);
     },
 
     resetShortcuts() {

@@ -331,6 +331,16 @@
     padding: var(--space-2) var(--space-3);
 }
 
+/* Lists with tempo and key. Every width is fixed, so the
+   columns line up with the header. */
+.has-sound {
+    grid-template-columns: 40px minmax(0, 1fr) 48px 48px 56px 80px;
+}
+
+.has-sound :is(.track-list-header-duration, .track-item-duration) {
+    text-align: end;
+}
+
 .track-item {
     position: relative;
     min-height: 56px;
@@ -436,6 +446,8 @@
 }
 
 .track-item-note,
+.track-item-bpm,
+.track-item-key,
 .track-item-duration {
     color: var(--muted-foreground);
     font-size: var(--text-sm);
@@ -853,6 +865,8 @@
         font-size: var(--text-base);
     }
 
+    .track-item-bpm,
+    .track-item-key,
     .track-item-duration,
     .track-item-actions .like-btn {
         display: none;
@@ -924,7 +938,16 @@
 
     /* Keeps every action of an album or playlist on one row */
     .detail-header-actions {
-        gap: var(--space-1);
+        gap: 0;
+    }
+
+    .detail-header-actions .btn-primary {
+        margin-right: var(--space-1);
+        padding-inline: var(--space-3);
+    }
+
+    .detail-header-actions .btn-icon {
+        width: 40px;
     }
 
     .detail-header-actions .btn-secondary:has(+ .btn-icon) {

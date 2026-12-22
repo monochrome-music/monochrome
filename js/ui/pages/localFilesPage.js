@@ -2,13 +2,18 @@ import { localLibrary } from '../../localLibrary.js';
 import { createModal } from '../../modal.js';
 import { showNotification } from '../../notifications.js';
 import { playTracks } from '../../collectionActions.js';
-import { createPlaceholder, debounce, escapeHtml, formatCount } from '../../utils.js';
+import { createPlaceholder, escapeHtml, formatCount } from '../../utils.js';
 import { showAlertDialog } from '../components/index.js';
 import { SVG_BIN, SVG_FOLDER_PLUS, SVG_RESET } from '../../icons.js';
 
 const VIEW_KEY = 'monochrome-local-files-view';
 const PAGE_SIZE = 200;
-const VIEWS = ['albums', 'artists', 'tracks'];
+/** What each view of the tab lists, and the order it starts in. */
+const VIEWS = {
+    albums: { noun: 'Albums', orderLabel: 'Artist and Year' },
+    artists: { noun: 'Artists', defaultSort: { field: 'title' } },
+    tracks: { noun: 'Songs', orderLabel: 'Artist and Album' },
+};
 const byId = (id) => document.getElementById(id);
 
 /** The Local Files tab of the library, and the dialog that manages its folders. */
@@ -18,25 +23,20 @@ export const localFilesPage = {
         if (panel.dataset.bound) return;
         panel.dataset.bound = 'true';
 
-        this._localFiles = { view: localStorage.getItem(VIEW_KEY) || 'albums', limit: PAGE_SIZE };
+        const savedView = localStorage.getItem(VIEW_KEY);
+        this._localFiles = { view: savedView in VIEWS ? savedView : 'albums', limit: PAGE_SIZE };
         byId('local-session-hint').hidden = localLibrary.canRememberFolders;
         byId('add-local-folder-btn').addEventListener('click', () => void this.addLocalFolder());
         byId('manage-local-folders-btn').addEventListener('click', () => this.openLocalFoldersDialog());
         byId('local-files-allow-btn').addEventListener('click', () => {
             localLibrary.rescan({ canAsk: true }).catch((error) => this.showLocalFolderError(error));
         });
-        byId('play-local-btn').addEventListener('click', () => void playTracks(this.getShownLocalFiles().tracks));
+        byId('play-local-btn').addEventListener('click', () => void playTracks(this.getShownLocalTracks()));
         byId('shuffle-local-btn').addEventListener(
             'click',
-            () => void playTracks(this.getShownLocalFiles().tracks, { shuffle: true })
+            () => void playTracks(this.getShownLocalTracks(), { shuffle: true })
         );
 
-        const search = byId('local-files-search');
-        this.setupSearchClearButton(search);
-        search.addEventListener(
-            'input',
-            debounce(() => void this.renderLocalFilesContent(), 150)
-        );
         panel.querySelectorAll('[data-local-view]').forEach((chip) => {
             chip.addEventListener('click', () => {
                 this._localFiles.view = chip.dataset.localView;
@@ -45,7 +45,9 @@ export const localFilesPage = {
             });
         });
         byId('local-files-more-btn').addEventListener('click', () => {
-            void this.renderLocalFilesContent(this._localFiles.limit + PAGE_SIZE);
+            this._localFiles.limit += PAGE_SIZE;
+            const controls = this.getListControls('local-files-content');
+            void this.renderLocalFilesList(controls.shown, controls);
         });
     },
 
@@ -75,9 +77,10 @@ export const localFilesPage = {
         });
     },
 
-    getShownLocalFiles() {
-        const query = byId('local-files-search').value.trim();
-        return query ? localLibrary.search(query) : localLibrary;
+    /** The songs behind the albums, artists, or songs that are listed, each one once and in the same order. */
+    getShownLocalTracks() {
+        const { shown } = this.getListControls('local-files-content');
+        return this._localFiles.view === 'tracks' ? shown : [...new Set(shown.flatMap(({ tracks }) => tracks))];
     },
 
     /** Shows the current state of the library. Runs on every change, so the lists are only rebuilt for new content. */
@@ -100,37 +103,45 @@ export const localFilesPage = {
         await this.renderLocalFilesContent();
     },
 
-    async renderLocalFilesContent(limit = PAGE_SIZE) {
+    async renderLocalFilesContent() {
         const { view } = this._localFiles;
-        const shown = this.getShownLocalFiles();
         this._localFiles.shown = localLibrary.tracks;
-        this._localFiles.limit = limit;
+        this._localFiles.limit = PAGE_SIZE;
+        await this.setupListControls('local-files-content', {
+            key: `local-${view}`,
+            items: localLibrary[view],
+            isAlwaysShown: true,
+            keepsQuery: true,
+            ...VIEWS[view],
+            render: (shown, controls) => this.renderLocalFilesList(shown, controls),
+        });
+    },
 
+    async renderLocalFilesList(shown, { query }) {
+        const { view, limit } = this._localFiles;
+        const matches = query.trim() ? localLibrary.search(query) : localLibrary;
         document.querySelectorAll('[data-local-view]').forEach((chip) => {
             const isActive = chip.dataset.localView === view;
             chip.classList.toggle('active', isActive);
             chip.setAttribute('aria-pressed', String(isActive));
-            chip.querySelector('.chip-count').textContent = shown[chip.dataset.localView].length.toLocaleString();
+            const count = isActive ? shown.length : matches[chip.dataset.localView].length;
+            chip.querySelector('.chip-count').textContent = count.toLocaleString();
         });
         ['play-local-btn', 'shuffle-local-btn'].forEach((id) => {
-            byId(id).disabled = shown.tracks.length === 0;
+            byId(id).disabled = shown.length === 0;
         });
 
-        const items = shown[VIEWS.includes(view) ? view : 'albums'];
         const content = byId('local-files-content');
-        byId('local-files-more-btn').hidden = items.length <= limit;
+        byId('local-files-more-btn').hidden = shown.length <= limit;
         content.className = view === 'tracks' ? 'track-list' : 'card-grid';
-        if (items.length === 0) {
-            content.className = '';
+        if (shown.length === 0) {
             content.innerHTML = createPlaceholder(
-                byId('local-files-search').value.trim()
-                    ? 'Nothing Matches Your Filter. Try Fewer Words.'
-                    : 'No Music Found in Your Folders. FLAC, MP3, M4A, AAC, OGG, Opus, and WAV Files Are Supported.'
+                'No Music Found in Your Folders. FLAC, MP3, M4A, AAC, OGG, Opus, and WAV Files Are Supported.'
             );
         } else if (view === 'tracks') {
-            await this.renderListWithTracks(content, items.slice(0, limit), true);
+            await this.renderListWithTracks(content, shown.slice(0, limit), true);
         } else {
-            this.renderCards(content, items.slice(0, limit), view === 'artists' ? 'artist' : 'album');
+            this.renderCards(content, shown.slice(0, limit), view === 'artists' ? 'artist' : 'album');
         }
     },
 

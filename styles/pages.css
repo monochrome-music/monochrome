@@ -1483,11 +1483,16 @@
 
 .command-palette-footer {
     display: flex;
+    align-items: center;
     gap: var(--space-6);
     padding: var(--space-3) var(--space-4);
     border-top: 1px solid var(--border);
     color: var(--muted-foreground);
     font-size: var(--text-xs);
+}
+
+#command-palette-shortcuts-btn {
+    margin-left: auto;
 }
 
 @media (max-width: 1024px) {

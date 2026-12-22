@@ -13,6 +13,7 @@ import { escapeHtml } from './utils.js';
 import { setupDonatePage } from './donations.js';
 
 import { trackRows } from './ui/trackRows.js';
+import { listControls } from './ui/listControls.js';
 import { mediaCards } from './ui/mediaCards.js';
 import { fullscreenPlayer } from './ui/fullscreenPlayer.js';
 import { fullscreenControls } from './ui/fullscreenControls.js';
@@ -464,8 +465,15 @@ export class UIRenderer {
         }
     }
 
-    _renderSearchCards(items, type, emptyText) {
-        this.renderCards(document.getElementById(`search-${type}s-container`), items, type, emptyText);
+    async _renderSearchCards(items, type, emptyText) {
+        const containerId = `search-${type}s-container`;
+        await this.setupListControls(containerId, {
+            key: `search-${type}s`,
+            items,
+            noun: `${type[0].toUpperCase()}${type.slice(1)}s`,
+            orderLabel: 'Best Match',
+            render: (shown) => this.renderCards(document.getElementById(containerId), shown, type, emptyText),
+        });
     }
 
     cleanupPodcastState() {
@@ -476,6 +484,7 @@ export class UIRenderer {
 Object.assign(
     UIRenderer.prototype,
     trackRows,
+    listControls,
     mediaCards,
     fullscreenPlayer,
     fullscreenControls,

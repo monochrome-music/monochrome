@@ -37,6 +37,7 @@ export const searchPage = {
 
     async renderSearchPage(query) {
         await this.showPage('search');
+        this.hideListControls(document.getElementById('page-search'));
         const browseView = document.getElementById('search-browse-view');
         const resultsView = document.getElementById('search-results-view');
         const cleanQuery = (query || '').trim();
@@ -211,7 +212,13 @@ export const searchPage = {
     async _renderSearchTracks(state) {
         const tracksContainer = document.getElementById('search-tracks-container');
         if (state.tracks.length) {
-            await this.renderListWithTracks(tracksContainer, state.tracks, true);
+            await this.setupListControls('search-tracks-container', {
+                key: 'search-tracks',
+                items: state.tracks,
+                noun: 'Songs',
+                orderLabel: 'Best Match',
+                render: (shown) => this.renderListWithTracks(tracksContainer, shown, true),
+            });
         } else {
             tracksContainer.innerHTML = createPlaceholder('No Songs Found. Check the Spelling or Try Fewer Words.');
         }
@@ -230,7 +237,7 @@ export const searchPage = {
             }
             state.artistsEnriched = true;
         }
-        this._renderSearchCards(state.artists, 'artist', 'No Artists Found.');
+        await this._renderSearchCards(state.artists, 'artist', 'No Artists Found.');
     },
 
     renderSearchHistory() {

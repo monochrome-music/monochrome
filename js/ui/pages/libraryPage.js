@@ -3,20 +3,28 @@ import { createPlaceholder, formatCount } from '../../utils.js';
 import { showConfirmDialog } from '../components/index.js';
 import { syncManager } from '../../accounts/pocketbase.js';
 import { showNotification } from '../../notifications.js';
+import { SVG_LAYOUT_GRID, SVG_LAYOUT_LIST } from '../../icons.js';
+
+const BY_DATE = { field: 'added', isDescending: true };
 
 /** Library, folder, local files, and Recently Played pages. */
 export const libraryPage = {
     async renderLibraryPage() {
         await this.showPage('library');
-        this.setupLibraryToolbar();
 
         const tracksContainer = document.getElementById('library-tracks-container');
         const likedTracks = await db.getFavorites('track');
         document.getElementById('library-liked-tracks-toolbar').hidden = likedTracks.length === 0;
         if (likedTracks.length) {
-            await this.renderListWithTracks(tracksContainer, likedTracks, true);
-            this.setupTracklistSearch('library-liked-tracks-search', 'library-tracks-container');
+            await this.setupListControls('library-tracks-container', {
+                key: 'library-tracks',
+                items: likedTracks,
+                noun: 'Liked Songs',
+                orderLabel: 'Liked Order',
+                render: (shown) => this.renderListWithTracks(tracksContainer, shown, true),
+            });
         } else {
+            this.getListControls('library-tracks-container')?.hide();
             tracksContainer.innerHTML = createPlaceholder(
                 'No Liked Songs Yet. Use the Heart on Any Song to Save It Here.'
             );
@@ -36,74 +44,81 @@ export const libraryPage = {
             db.getFolders(),
             db.getPlaylists(),
         ]);
-        const byName = document.getElementById('library-sort-btn').dataset.sort === 'name';
-        const nameOf = (item) => item.title || item.name || '';
-        const timeOf = (item) => item.addedAt || item.createdAt || 0;
-        const sort = (items) =>
-            items.sort((a, b) => (byName ? nameOf(a).localeCompare(nameOf(b)) : timeOf(b) - timeOf(a)));
         const withType = (items, _type) => items.map((item) => ({ ...item, _type }));
-
         const inFolders = new Set(folders.flatMap((folder) => folder.playlists || []));
-        this.renderCards(
-            document.getElementById('library-playlists-container'),
-            [
-                ...sort(withType(folders, 'folder')),
-                ...sort([
+        const lists = [
+            {
+                name: 'playlists',
+                noun: 'Playlists',
+                items: [
+                    ...withType(folders, 'folder'),
                     ...withType(
                         playlists.filter((playlist) => !inFolders.has(playlist.id)),
                         'user-playlist'
                     ),
                     ...withType(savedPlaylists, 'playlist'),
                     ...withType(mixes, 'mix'),
-                ]),
-            ],
-            (item) => item._type,
-            'No Playlists Yet. Use Create to Make or Import One.'
-        );
-        this.renderCards(
-            document.getElementById('library-albums-container'),
-            sort(albums),
-            'album',
-            'No Saved Albums Yet. Save an Album to Find It Here.'
-        );
-        this.renderCards(
-            document.getElementById('library-artists-container'),
-            sort(artists),
-            'artist',
-            'No Saved Artists Yet. Save an Artist to Find Them Here.'
-        );
+                ],
+                type: (item) => item._type,
+                emptyText: 'No Playlists Yet. Use Create to Make or Import One.',
+            },
+            {
+                name: 'albums',
+                noun: 'Albums',
+                items: albums,
+                type: 'album',
+                emptyText: 'No Saved Albums Yet. Save an Album to Find It Here.',
+            },
+            {
+                name: 'artists',
+                noun: 'Artists',
+                items: artists,
+                type: 'artist',
+                emptyText: 'No Saved Artists Yet. Save an Artist to Find Them Here.',
+            },
+        ];
+        for (const { name, noun, items, type, emptyText } of lists) {
+            const containerId = `library-${name}-container`;
+            const controls = await this.setupListControls(containerId, {
+                key: `library-${name}`,
+                items,
+                noun,
+                defaultSort: BY_DATE,
+                render: (shown) => {
+                    // Folders stay on top in every order
+                    const isFolder = (item) => item._type === 'folder';
+                    const ordered = [...shown.filter(isFolder), ...shown.filter((item) => !isFolder(item))];
+                    this.renderCards(document.getElementById(containerId), ordered, type, emptyText);
+                },
+            });
+            this.addLibraryViewButton(controls.host);
+        }
     },
 
-    setupLibraryToolbar() {
+    /** Adds the switch between grid and list to a library toolbar. All of them share one setting. */
+    addLibraryViewButton(toolbar) {
+        if (toolbar.querySelector('.library-view-btn')) return;
         const page = document.getElementById('page-library');
-        if (!page || page.dataset.toolbarBound) return;
-        page.dataset.toolbarBound = 'true';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn-icon library-view-btn';
+        button.innerHTML =
+            SVG_LAYOUT_LIST(20, { class: 'view-icon-list' }) + SVG_LAYOUT_GRID(20, { class: 'view-icon-grid' });
+        toolbar.append(button);
 
-        const viewBtn = document.getElementById('library-view-btn');
-        const sortBtn = document.getElementById('library-sort-btn');
-
-        const applyViewMode = (mode) => {
-            const isList = mode === 'list';
-            page.classList.toggle('library-list-mode', isList);
-            const label = isList ? 'Show as Grid' : 'Show as List';
-            viewBtn.dataset.tooltip = label;
-            viewBtn.setAttribute('aria-label', label);
+        const applyMode = (mode) => {
+            page.classList.toggle('library-list-mode', mode === 'list');
+            const label = mode === 'list' ? 'Show as Grid' : 'Show as List';
+            page.querySelectorAll('.library-view-btn').forEach((other) => {
+                other.dataset.tooltip = label;
+                other.setAttribute('aria-label', label);
+            });
+        };
+        applyMode(localStorage.getItem('libraryViewMode') || 'grid');
+        button.addEventListener('click', () => {
+            const mode = page.classList.contains('library-list-mode') ? 'grid' : 'list';
             localStorage.setItem('libraryViewMode', mode);
-        };
-        applyViewMode(localStorage.getItem('libraryViewMode') || 'grid');
-        viewBtn.addEventListener('click', () =>
-            applyViewMode(page.classList.contains('library-list-mode') ? 'grid' : 'list')
-        );
-
-        const applySortMode = (mode) => {
-            sortBtn.dataset.sort = mode;
-            document.getElementById('library-sort-label').textContent = mode === 'name' ? 'A to Z' : 'Recently Added';
-            localStorage.setItem('librarySortMode', mode);
-        };
-        applySortMode(localStorage.getItem('librarySortMode') || 'recent');
-        sortBtn.addEventListener('click', () => {
-            applySortMode(sortBtn.dataset.sort === 'name' ? 'recent' : 'name');
-            this.renderLibraryGrids().catch(console.error);
+            applyMode(mode);
         });
     },
 
@@ -132,12 +147,19 @@ export const libraryPage = {
                 Boolean
             );
             metaEl.textContent = formatCount(playlists.length, 'Playlist');
-            this.renderCards(
-                container,
-                playlists,
-                'user-playlist',
-                'This Folder Is Empty. Drag a Playlist Onto It in Your Library.'
-            );
+            await this.setupListControls('folder-detail-container', {
+                key: 'folder',
+                items: playlists,
+                noun: 'Playlists',
+                orderLabel: 'Folder Order',
+                render: (shown) =>
+                    this.renderCards(
+                        container,
+                        shown,
+                        'user-playlist',
+                        'This Folder Is Empty. Drag a Playlist Onto It in Your Library.'
+                    ),
+            });
         } catch (error) {
             this.showDetailError('Folder', error, titleEl, [metaEl], container);
         }
@@ -147,6 +169,7 @@ export const libraryPage = {
         await this.showPage('recent');
         const container = document.getElementById('recent-tracks-container');
         const clearBtn = document.getElementById('clear-history-btn');
+        this.hideListControls(document.getElementById('page-recent'));
         container.innerHTML = this.createSkeletonTracks(10, true);
 
         try {
@@ -162,48 +185,16 @@ export const libraryPage = {
                 return;
             }
 
-            // Group by date
-            const groups = {};
-            const today = new Date().setHours(0, 0, 0, 0);
-            const yesterday = new Date(today - 86400000).setHours(0, 0, 0, 0);
-
-            history.forEach((item) => {
-                const date = new Date(item.timestamp);
-                const dayStart = new Date(date).setHours(0, 0, 0, 0);
-
-                let label;
-                if (dayStart === today) label = 'Today';
-                else if (dayStart === yesterday) label = 'Yesterday';
-                else
-                    label = date.toLocaleDateString(undefined, {
-                        weekday: 'long',
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                    });
-
-                if (!groups[label]) groups[label] = [];
-                groups[label].push(item);
+            await this.setupListControls('recent-tracks-container', {
+                key: 'recent',
+                items: history,
+                noun: 'Songs',
+                orderLabel: 'Last Played',
+                render: (shown, { sort }) =>
+                    sort.field === 'order'
+                        ? this.renderTracksByDay(container, shown)
+                        : this.renderListWithTracks(container, shown, true),
             });
-
-            container.innerHTML = '';
-
-            for (const [label, tracks] of Object.entries(groups)) {
-                const header = document.createElement('h2');
-                header.className = 'track-list-group';
-                header.textContent = label;
-
-                container.appendChild(header);
-
-                // Use a temporary container to render tracks and then move them
-                const tempContainer = document.createElement('div');
-                await this.renderListWithTracks(tempContainer, tracks, true);
-
-                // Move children to main container
-                while (tempContainer.firstChild) {
-                    container.appendChild(tempContainer.firstChild);
-                }
-            }
 
             // Setup clear button handler
             if (clearBtn) {
@@ -219,6 +210,7 @@ export const libraryPage = {
                         try {
                             await db.clearHistory();
                             await syncManager.clearHistory();
+                            this.hideListControls(document.getElementById('page-recent'));
                             container.innerHTML = createPlaceholder(
                                 'Nothing Here Yet. Songs You Play Are Listed by Day.'
                             );
@@ -234,6 +226,37 @@ export const libraryPage = {
             console.error('Failed to load history:', error);
             container.innerHTML = createPlaceholder('Your History Did Not Load. Reload the Page to Try Again.');
             if (clearBtn) clearBtn.style.display = 'none';
+        }
+    },
+
+    /** Lists played songs under a heading for each day. */
+    async renderTracksByDay(container, tracks) {
+        const today = new Date().setHours(0, 0, 0, 0);
+        const yesterday = new Date(today - 86400000).setHours(0, 0, 0, 0);
+        const days = new Map();
+        for (const track of tracks) {
+            const day = new Date(track.timestamp).setHours(0, 0, 0, 0);
+            if (!days.has(day)) days.set(day, []);
+            days.get(day).push(track);
+        }
+
+        container.innerHTML = '';
+        for (const [day, dayTracks] of days) {
+            const header = document.createElement('h2');
+            header.className = 'track-list-group';
+            header.textContent =
+                day === today
+                    ? 'Today'
+                    : day === yesterday
+                      ? 'Yesterday'
+                      : new Date(day).toLocaleDateString(undefined, {
+                            weekday: 'long',
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                        });
+            container.append(header);
+            await this.renderListWithTracks(container, dayTracks, true, true);
         }
     },
 };

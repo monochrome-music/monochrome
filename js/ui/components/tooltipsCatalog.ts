@@ -16,11 +16,9 @@ interface CatalogEntry {
 
 const normalize = (value: string | null | undefined): string => value?.replace(/\s+/g, ' ').trim() ?? '';
 
-const isMac = typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent);
-const CMD_KEY = isMac ? '⌘' : 'Ctrl';
-
 const STATIC_BY_ID: Record<string, CatalogEntry> = {
     'sidebar-toggle': {
+        shortcutAction: 'sidebar',
         stateResolver: (el) => ({
             title: normalize(el.getAttribute('aria-label')) || 'Collapse Sidebar',
         }),
@@ -40,14 +38,15 @@ const STATIC_BY_ID: Record<string, CatalogEntry> = {
         shortcutAction: 'search',
     },
     'header-account-btn': {
+        shortcutAction: 'openAccount',
         title: 'Account',
     },
-    'command-palette-input': {
-        title: 'Command Palette',
-        shortcut: [CMD_KEY, 'K'],
-        ariaKeyshortcuts: isMac ? 'Meta+k' : 'Control+k',
+    'command-palette-btn': {
+        title: 'Jump to Any Page or Action',
+        shortcutAction: 'commandPalette',
     },
     'now-playing-like-btn': {
+        shortcutAction: 'likeTrack',
         stateResolver: (el) => ({
             title: el.classList.contains('active') ? 'Remove From Library' : 'Save to Library',
         }),
@@ -80,6 +79,7 @@ const STATIC_BY_ID: Record<string, CatalogEntry> = {
         title: 'Listening Party',
     },
     'now-playing-add-playlist-btn': {
+        shortcutAction: 'addToPlaylist',
         title: 'Add to Playlist',
     },
     'toggle-lyrics-btn': {
@@ -87,9 +87,11 @@ const STATIC_BY_ID: Record<string, CatalogEntry> = {
         shortcutAction: 'lyrics',
     },
     'download-current-btn': {
+        shortcutAction: 'downloadTrack',
         title: 'Download Track',
     },
     'sleep-timer-btn': {
+        shortcutAction: 'sleepTimer',
         title: 'Sleep Timer',
     },
     'studio-btn': {
@@ -114,6 +116,7 @@ const STATIC_BY_ID: Record<string, CatalogEntry> = {
     },
     'now-playing-fullscreen-btn': {
         title: 'Full Screen',
+        shortcutAction: 'fullscreen',
     },
     'toggle-ui-btn': {
         stateResolver: (el) => ({
@@ -131,6 +134,7 @@ const STATIC_BY_ID: Record<string, CatalogEntry> = {
         shortcutAction: 'queue',
     },
     'fs-sleep-timer-btn': {
+        shortcutAction: 'sleepTimer',
         title: 'Sleep Timer',
     },
     'toggle-fullscreen-lyrics-btn': {
@@ -140,20 +144,20 @@ const STATIC_BY_ID: Record<string, CatalogEntry> = {
         }),
     },
     'fs-visualizer-btn': {
-        shortcutAction: 'visualizerCycle',
         stateResolver: (el) => ({
             title: normalize(el.getAttribute('aria-label')) || 'Turn Off Visualizer',
         }),
     },
     'close-fullscreen-cover-btn': {
         title: 'Close Full Screen',
-        shortcutAction: 'escape',
+        shortcutAction: 'fullscreen',
     },
     'fs-progress-bar': {
         title: 'Playback Position',
         shortcutAction: 'seekForward',
     },
     'fs-like-btn': {
+        shortcutAction: 'likeTrack',
         stateResolver: (el) => ({
             title: el.classList.contains('active') ? 'Remove From Library' : 'Save to Library',
         }),
@@ -193,11 +197,6 @@ const STATIC_BY_ID: Record<string, CatalogEntry> = {
     },
     'refresh-home-btn': {
         title: 'Refresh Recommendations',
-    },
-    'library-view-btn': {
-        stateResolver: (el) => ({
-            title: normalize(el.getAttribute('aria-label')) || 'Show as List',
-        }),
     },
     'download-liked-tracks-btn': {
         title: 'Download Liked Songs',

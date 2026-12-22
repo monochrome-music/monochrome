@@ -199,9 +199,13 @@ export const artistPage = {
             if (artist.eps) artist.eps = contentBlockingSettings.filterAlbums(artist.eps);
 
             tracksContainer.closest('.content-section').hidden = !artist.tracks?.length;
-            await this.renderListWithTracks(tracksContainer, artist.tracks, true, false, false, {
-                artist,
-                showAlbum: true,
+            await this.setupListControls('artist-detail-tracks', {
+                key: 'artist-tracks',
+                items: artist.tracks || [],
+                noun: 'Songs',
+                orderLabel: artist.isLocal ? 'Album Order' : 'Most Popular',
+                render: (shown) =>
+                    this.renderListWithTracks(tracksContainer, shown, true, false, false, { artist, showAlbum: true }),
             });
 
             // "In your library" section: find liked tracks and playlist tracks for this artist
@@ -338,8 +342,20 @@ export const artistPage = {
 
             const eps = artist.eps || [];
             const videos = artist.videos || [];
-            this.renderCards(document.getElementById('artist-detail-albums'), artist.albums, 'album', '', { artist });
-            this.renderCards(document.getElementById('artist-detail-eps'), eps, 'album', '', { artist });
+            for (const [name, items, noun] of [
+                ['albums', artist.albums, 'Albums'],
+                ['eps', eps, 'EPs and Singles'],
+            ]) {
+                const containerId = `artist-detail-${name}`;
+                await this.setupListControls(containerId, {
+                    key: `artist-${name}`,
+                    items,
+                    noun,
+                    orderLabel: 'Newest Releases',
+                    render: (shown) =>
+                        this.renderCards(document.getElementById(containerId), shown, 'album', '', { artist }),
+                });
+            }
             this.renderCards(document.getElementById('artist-detail-videos'), videos, 'video', '', { artist });
             setTabVisible('albums', artist.albums.length > 0);
             setTabVisible('eps', eps.length > 0);

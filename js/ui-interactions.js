@@ -584,9 +584,6 @@ export function initializeUIInteractions(player, api, ui) {
             });
 
             if (page.id === 'page-settings') settingsUiState.setActiveTab(tab.dataset.tab);
-            if (page.id === 'page-library') {
-                document.getElementById('library-toolbar').hidden = ['tracks', 'local'].includes(tab.dataset.tab);
-            }
         });
     });
 

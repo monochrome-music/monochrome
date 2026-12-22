@@ -222,7 +222,11 @@ export async function getMetadataFromAudio(message: _GetMetadataMessage): Promis
     const isMp4 = underlying instanceof Mp4File;
     const ap = ref.audioProperties();
 
-    if (ap) data.duration = ap.lengthInSeconds;
+    if (ap) {
+        data.duration = ap.lengthInSeconds;
+        data.bitrate = ap.bitrate || undefined;
+        data.sampleRate = ap.sampleRate || undefined;
+    }
 
     const props = ref.properties();
 
@@ -244,6 +248,13 @@ export async function getMetadataFromAudio(message: _GetMetadataMessage): Promis
     }
 
     data.bpm = Number(props.get('BPM')?.[0] || 0) || undefined;
+    // MP4 files keep the key in a free-form field without a common name
+    data.key =
+        props.get('INITIALKEY')?.[0] ||
+        props.get('KEY')?.[0] ||
+        (isMp4 && underlying.tag().item('----:com.apple.iTunes:initialkey')?.toStringList()?.[0]) ||
+        undefined;
+    data.genre = props.get('GENRE')?.[0] || undefined;
     data.copyright = props.get('COPYRIGHT')?.[0] || undefined;
     data.lyrics = props.get('LYRICS')?.[0] || undefined;
     data.releaseDate = props.get('DATE')?.[0] || undefined;

@@ -81,8 +81,18 @@ export const albumPage = {
                 const discB = b.volumeNumber ?? b.discNumber ?? 1;
                 return discA - discB || a.trackNumber - b.trackNumber;
             });
-            tracklistContainer.innerHTML = TRACKLIST_HEADER_HTML;
-            await this.renderListWithTracks(tracklistContainer, tracks, false, true, false, { artist: album.artist });
+            await this.setupListControls('album-detail-tracklist', {
+                key: 'album',
+                items: tracks,
+                noun: 'Tracks',
+                orderLabel: 'Album Order',
+                render: async (shown) => {
+                    tracklistContainer.innerHTML = TRACKLIST_HEADER_HTML;
+                    await this.renderListWithTracks(tracklistContainer, shown, false, true, true, {
+                        artist: album.artist,
+                    });
+                },
+            });
 
             if (!album.isLocal) recentActivityManager.addAlbum(album);
             await this.setHeaderLike('like-album-btn', 'album', album);
@@ -173,10 +183,18 @@ export const albumPage = {
             metaEl.textContent = `${formatCount(tracks.length, 'Track')} • ${formatDuration(calculateTotalDuration(tracks))}`;
             descEl.textContent = mix.subTitle || '';
 
-            tracklistContainer.innerHTML = TRACKLIST_HEADER_HTML;
-            await this.renderListWithTracks(tracklistContainer, tracks, true, true);
+            const controls = await this.setupListControls('mix-detail-tracklist', {
+                key: 'mix',
+                items: tracks,
+                noun: 'Tracks',
+                orderLabel: 'Mix Order',
+                render: async (shown) => {
+                    tracklistContainer.innerHTML = TRACKLIST_HEADER_HTML;
+                    await this.renderListWithTracks(tracklistContainer, shown, true, true);
+                },
+            });
 
-            document.getElementById('play-mix-btn').onclick = () => void playTracks(tracks);
+            document.getElementById('play-mix-btn').onclick = () => void playTracks(controls.shown);
             recentActivityManager.addMix(mix);
             await this.setHeaderLike('like-mix-btn', 'mix', mix);
             setPageMeta({ title: mix.title || 'Mix', description: mix.subTitle || undefined, index: false });

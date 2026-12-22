@@ -267,11 +267,19 @@ export async function renderTrackerArtistPage(sheetId, container, ui) {
     playBtn.disabled = false;
     playBtn.onclick = () => void playTracks(getPlayable(allTracks), { shuffle: true });
 
-    renderProjectCards(container, tracker, ui);
+    const projectControls = await ui.setupListControls('tracker-artist-projects-container', {
+        key: 'unreleased-projects',
+        items: eras.filter((era) => era.tracks?.length > 0),
+        noun: 'Projects',
+        orderLabel: 'Timeline',
+        hasSearch: false,
+        render: (shown) => renderProjectCards(container, { ...tracker, eras: shown }, ui),
+    });
 
     searchInput.oninput = async () => {
         const query = searchInput.value.toLowerCase().trim();
         container.hidden = Boolean(query);
+        projectControls.host.hidden = Boolean(query) || eras.length < 2;
         resultsContainer.hidden = !query;
         if (!query) return;
 
@@ -296,12 +304,18 @@ async function renderTrackerDetail({ tracker, era, type, title, meta, queue, row
 
     const playBtn = byId('play-tracker-project-btn');
     playBtn.disabled = queue.length === 0;
-    playBtn.onclick = () => void playTracks(queue.slice(startIndex));
+    playBtn.onclick = () => void playTracks(rows.length > 1 ? getPlayable(controls.shown) : queue.slice(startIndex));
     const shuffleBtn = byId('shuffle-tracker-project-btn');
     shuffleBtn.hidden = rows.length < 2;
     shuffleBtn.onclick = () => void playTracks(queue, { shuffle: true });
 
-    await ui.renderListWithTracks(byId('tracker-project-tracklist'), rows, false);
+    const controls = await ui.setupListControls('tracker-project-tracklist', {
+        key: 'unreleased-tracks',
+        items: rows,
+        noun: 'Songs',
+        orderLabel: 'Tracker Order',
+        render: (shown) => ui.renderListWithTracks(byId('tracker-project-tracklist'), shown, false),
+    });
 
     const otherEras = eras.filter((other) => other.name !== era.name);
     byId('tracker-project-more-section').hidden = otherEras.length === 0;
@@ -354,8 +368,6 @@ export async function renderTrackerProjectPage(sheetId, projectName, ui) {
 
 // Render the unreleased page with all artists
 export async function renderUnreleasedPage(container, ui) {
-    const searchInput = document.getElementById('unreleased-artist-search-input');
-    searchInput.value = '';
     container.innerHTML = ui.createSkeletonCards(12, true);
 
     if (artistsData.length === 0) await loadArtistsData();
@@ -363,9 +375,7 @@ export async function renderUnreleasedPage(container, ui) {
         .map((artist) => ({ name: artist.name, sheetId: getSheetId(artist.url) }))
         .filter(({ name, sheetId }) => name && sheetId);
 
-    const render = () => {
-        const query = searchInput.value.toLowerCase().trim();
-        const matches = artists.filter(({ name }) => name.toLowerCase().includes(query));
+    const render = (matches) => {
         container.innerHTML = matches.length
             ? matches
                   .map(({ name, sheetId }) =>
@@ -381,14 +391,15 @@ export async function renderUnreleasedPage(container, ui) {
                       })
                   )
                   .join('')
-            : createPlaceholder(
-                  artists.length
-                      ? 'No Artists Found. Check the Spelling or Try Fewer Words.'
-                      : 'The Artist List Did Not Load. Try Again in a Few Minutes.'
-              );
+            : createPlaceholder('The Artist List Did Not Load. Try Again in a Few Minutes.');
     };
-    searchInput.oninput = render;
-    render();
+    await ui.setupListControls('unreleased-content', {
+        key: 'unreleased-artists',
+        items: artists,
+        noun: 'Artists',
+        orderLabel: 'Tracker Order',
+        render,
+    });
 }
 
 // Render track page for unreleased songs

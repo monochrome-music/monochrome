@@ -1,5 +1,6 @@
 import { SVG_RESET } from './icons.ts';
 import { getShortcutKeys } from './shortcutKeys.ts';
+import { showNotification } from './notifications.js';
 import { keyboardShortcuts } from './storage.js';
 
 export { getShortcutKeys };
@@ -14,9 +15,10 @@ const keysHTML = (shortcut) =>
 
 const getShortcutRows = () => {
     const current = keyboardShortcuts.getShortcuts();
-    return Object.entries(keyboardShortcuts.getDefaultShortcuts()).map(([action, { description }]) => ({
+    return Object.entries(keyboardShortcuts.getDefaultShortcuts()).map(([action, { description, group }]) => ({
         action,
         description,
+        group,
         shortcut: current[action],
     }));
 };
@@ -35,11 +37,19 @@ export function showCustomizeShortcuts() {
         render();
     };
 
+    const save = (action, keys) => {
+        const displaced = keyboardShortcuts.setShortcut(action, keys);
+        if (displaced.length) showNotification(`“${displaced.join('”, “')}” No Longer Has a Shortcut.`);
+        record(null);
+        window.dispatchEvent(new Event('shortcuts-changed'));
+    };
+
     const render = () => {
         list.innerHTML = getShortcutRows()
-            .map(({ action, description, shortcut }) => {
+            .map(({ action, description, group, shortcut }, index, rows) => {
                 const isRecording = recordingAction === action;
-                return `
+                const heading = group === rows[index - 1]?.group ? '' : `<h4 class="shortcut-group">${group}</h4>`;
+                return `${heading}
                 <div class="shortcut-item" data-action="${action}">
                     <span class="shortcut-description">${description}</span>
                     <button type="button" class="shortcut-keys shortcut-record ${isRecording ? 'recording' : ''}" aria-label="Change the Shortcut for ${description}">
@@ -58,8 +68,7 @@ export function showCustomizeShortcuts() {
         if (event.target.closest('.shortcut-record')) {
             record(recordingAction === action ? null : action);
         } else if (event.target.closest('.shortcut-reset')) {
-            keyboardShortcuts.setShortcut(action, keyboardShortcuts.getDefaultShortcuts()[action]);
-            record(null);
+            save(action, keyboardShortcuts.getDefaultShortcuts()[action]);
         }
     };
 
@@ -68,13 +77,12 @@ export function showCustomizeShortcuts() {
         event.preventDefault();
         event.stopImmediatePropagation();
         if (MODIFIER_KEYS.includes(event.key)) return;
-        keyboardShortcuts.setShortcut(recordingAction, {
+        save(recordingAction, {
             key: event.key,
             shift: event.shiftKey,
             ctrl: event.ctrlKey || event.metaKey,
             alt: event.altKey,
         });
-        record(null);
     };
 
     const close = () => {
@@ -84,6 +92,7 @@ export function showCustomizeShortcuts() {
     };
     document.getElementById('reset-shortcuts-btn').onclick = () => {
         keyboardShortcuts.resetShortcuts();
+        window.dispatchEvent(new Event('shortcuts-changed'));
         record(null);
     };
     modal.querySelector('.close-customize-shortcuts').onclick = close;

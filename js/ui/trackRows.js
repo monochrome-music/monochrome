@@ -1,4 +1,7 @@
 import { localLibrary } from '../localLibrary.js';
+import { getItemKey } from '../listSort.js';
+import { formatKeyLong, formatKeyShort } from '../musicalKey.js';
+import { soundData } from '../soundData.js';
 import { contentBlockingSettings } from '../storage.js';
 import { SVG_VIDEO, SVG_CHECKBOX, SVG_MENU } from '../icons.js';
 import { coverQueryAttr } from '../covers.js';
@@ -13,13 +16,28 @@ import {
 } from '../utils.js';
 import { db } from '../db.js';
 
-export const TRACKLIST_HEADER_HTML = `
-    <div class="track-list-header" aria-hidden="true">
+const getHeaderHTML = ({ hasSound } = {}) => `
+    <div class="track-list-header${hasSound ? ' has-sound' : ''}" aria-hidden="true">
         <span class="track-list-header-index">#</span>
         <span class="track-list-header-title">Title</span>
+        ${hasSound ? '<span>BPM</span><span>Key</span>' : ''}
         <span class="track-list-header-duration">Duration</span>
     </div>
 `;
+
+export const TRACKLIST_HEADER_HTML = getHeaderHTML();
+
+/** The tempo and key cells. */
+function getSoundHTML(track) {
+    const key = getItemKey(track);
+    const bpm = Math.round(track.bpm) || null;
+    const cell = (className, value, tooltip) =>
+        `<div class="${className}"${value ? ` data-tooltip="${tooltip}"` : ''}>${value || ''}</div>`;
+    return (
+        cell('track-item-bpm', bpm, `${bpm} Beats per Minute`) +
+        cell('track-item-key', key && formatKeyShort(key), key && formatKeyLong(key))
+    );
+}
 
 /**
  * Track rows, their list, and the filter field above it.
@@ -104,7 +122,8 @@ export const trackRows = {
             isBlocked ? 'blocked' : '',
         ]
             .filter(Boolean)
-            .join(' ');
+            .join(' ')
+            .concat(context.hasSound ? ' has-sound' : '');
 
         return `
             <div class="${classList}"
@@ -128,6 +147,7 @@ export const trackRows = {
                         ${lyricSnippetHTML}
                     </div>
                 </div>
+                ${context.hasSound ? getSoundHTML(track) : ''}
                 <div class="track-item-duration">${!isUnavailable && !isBlocked && track.duration ? formatTime(track.duration) : '--:--'}</div>
                 <div class="track-item-actions">
                     ${likeHTML}
@@ -166,6 +186,13 @@ export const trackRows = {
         const fragment = document.createDocumentFragment();
         const tempDiv = document.createElement('div');
 
+        context = {
+            ...context,
+            hasSound: tracks.some((track) => track.bpm || track.key || soundData.isPending(track)),
+        };
+        const header = append && container.querySelector(':scope > .track-list-header');
+        if (header) header.outerHTML = getHeaderHTML(context);
+
         // Check if there are multiple discs in the tracks array
         const hasMultipleDiscs = tracks.some((t) => (t.volumeNumber || t.discNumber || 1) > 1);
 
@@ -199,46 +226,15 @@ export const trackRows = {
         container.appendChild(fragment);
     },
 
-    setupTracklistSearch(
-        searchInputId = 'track-list-search-input',
-        tracklistContainerId = 'playlist-detail-tracklist'
-    ) {
-        const searchInput = document.getElementById(searchInputId);
-        if (!searchInput) return;
-
-        // Setup clear button
-        this.setupSearchClearButton(searchInput);
-
-        // Remove previous listener if exists
-        const oldListener = searchInput._searchListener;
-        if (oldListener) {
-            searchInput.removeEventListener('input', oldListener);
-        }
-
-        // Create new listener
-        const listener = () => {
-            const query = (searchInput.value || '').toLowerCase().trim();
-            // Reordering replaces the container, so look it up on every keystroke
-            const trackItems = document.querySelectorAll(`#${tracklistContainerId} .track-item`);
-
-            trackItems.forEach((item) => {
-                const trackData = trackDataStore.get(item);
-                if (!trackData) {
-                    item.style.display = '';
-                    return;
-                }
-
-                const title = (trackData.title || '').toLowerCase();
-                const artist = (trackData.artist?.name || trackData.artists?.[0]?.name || '').toLowerCase();
-                const album = (trackData.album?.title || '').toLowerCase();
-
-                const matches = title.includes(query) || artist.includes(query) || album.includes(query);
-                item.style.display = matches ? '' : 'none';
-            });
-        };
-
-        searchInput._searchListener = listener;
-        searchInput.addEventListener('input', listener);
+    /** Fills in the tempo and key of a song once they are known. */
+    updateTrackSound(track) {
+        document.querySelectorAll(`.track-item[data-track-id="${CSS.escape(track.id)}"]`).forEach((row) => {
+            Object.assign(trackDataStore.get(row) || {}, track);
+            const bpm = row.querySelector('.track-item-bpm');
+            if (!bpm) return;
+            row.querySelector('.track-item-key').remove();
+            bpm.outerHTML = getSoundHTML(track);
+        });
     },
 
     async filterUserContent(items, type) {

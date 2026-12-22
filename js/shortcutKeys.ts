@@ -6,6 +6,8 @@ export interface ShortcutBinding {
     description?: string;
 }
 
+const isMac = typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent);
+
 const KEY_LABELS: Record<string, string> = {
     ' ': 'Space',
     arrowup: '↑',
@@ -24,7 +26,7 @@ const KEY_LABELS: Record<string, string> = {
     enter: 'Enter',
     capslock: 'Caps Lock',
     shift: 'Shift',
-    control: 'Ctrl',
+    control: isMac ? '⌘' : 'Ctrl',
     alt: 'Alt',
     meta: 'Meta',
     contextmenu: 'Context Menu',
@@ -48,7 +50,7 @@ const ARIA_KEY_LABELS: Record<string, string> = {
     enter: 'Enter',
     capslock: 'CapsLock',
     shift: 'Shift',
-    control: 'Control',
+    control: isMac ? 'Meta' : 'Control',
     alt: 'Alt',
     meta: 'Meta',
 };
@@ -61,7 +63,7 @@ const formatKey = (key: string): string => KEY_LABELS[key.toLowerCase()] || key.
 export function getShortcutKeys(shortcut?: ShortcutBinding | null): string[] {
     if (!shortcut?.key) return [];
     const keys = [
-        shortcut.ctrl ? 'Ctrl' : '',
+        shortcut.ctrl ? (isMac ? '⌘' : 'Ctrl') : '',
         shortcut.alt ? 'Alt' : '',
         shortcut.shift ? 'Shift' : '',
         formatKey(shortcut.key),
@@ -77,10 +79,22 @@ export function formatShortcutAria(shortcut?: ShortcutBinding | null): string {
     const rawKey = shortcut.key.toLowerCase();
     const keyPart = ARIA_KEY_LABELS[rawKey] || (rawKey.length === 1 ? rawKey : shortcut.key);
     const parts = [
-        shortcut.ctrl ? 'Control' : '',
+        shortcut.ctrl ? (isMac ? 'Meta' : 'Control') : '',
         shortcut.alt ? 'Alt' : '',
         shortcut.shift ? 'Shift' : '',
         keyPart,
     ].filter(Boolean);
     return [...new Set(parts)].join('+');
+}
+
+/** Whether a key event holds exactly the keys of a shortcut. Command counts as Ctrl. */
+export function matchesShortcut(event: KeyboardEvent, shortcut?: ShortcutBinding | null): boolean {
+    if (!shortcut?.key || event.key.toLowerCase() !== shortcut.key.toLowerCase()) return false;
+    // Symbols such as ? need Shift on some keyboards only, so the symbol alone decides
+    const isSymbol = event.key.length === 1 && /[^\p{L}\p{N}\s]/u.test(event.key);
+    return (
+        Boolean(shortcut.ctrl) === (event.ctrlKey || event.metaKey) &&
+        Boolean(shortcut.alt) === event.altKey &&
+        (Boolean(shortcut.shift) === event.shiftKey || (isSymbol && !shortcut.shift))
+    );
 }

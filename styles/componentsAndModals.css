@@ -1360,6 +1360,17 @@ html.modal-open .main-content {
     border-top: 1px solid var(--border);
 }
 
+.shortcut-group {
+    padding-top: var(--space-6);
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    font-weight: 600;
+}
+
+.shortcut-group:first-child {
+    padding-top: 0;
+}
+
 .shortcut-description {
     flex: 1;
     min-width: 0;

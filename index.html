@@ -248,17 +248,6 @@
             </ul>
         </div>
 
-        <div id="sort-menu" class="menu" style="display: none">
-            <ul>
-                <li data-sort="custom">Playlist Order</li>
-                <li data-sort="added-newest" class="requires-added-date">Date Added (Newest)</li>
-                <li data-sort="added-oldest" class="requires-added-date">Date Added (Oldest)</li>
-                <li data-sort="title">Title (A to Z)</li>
-                <li data-sort="artist">Artist (A to Z)</li>
-                <li data-sort="album">Album (A to Z)</li>
-            </ul>
-        </div>
-
         <div id="export-playlist-menu" class="menu" style="display: none">
             <ul>
                 <li data-export-format="csv">Export as CSV</li>
@@ -1141,7 +1130,9 @@
                 <div class="modal-header">
                     <div>
                         <h3 class="modal-title">Keyboard Shortcuts</h3>
-                        <p class="modal-description">Select a Shortcut, Then Press the New Keys.</p>
+                        <p class="modal-description">
+                            Select a Shortcut, Then Press the New Keys. Press ? Anywhere to Open This List.
+                        </p>
                     </div>
                     <button type="button" class="modal-x close-customize-shortcuts" aria-label="Close">
                         <use svg="!lucide/x.svg" size="20" />
@@ -1533,27 +1524,33 @@
         </div>
 
         <div id="command-palette-overlay" style="display: none">
-            <div class="command-palette">
+            <div class="command-palette" role="dialog" aria-modal="true" aria-label="Jump To">
                 <div class="command-palette-header">
                     <use svg="!lucide/search.svg" size="20" class="command-palette-search-icon" />
                     <input
                         type="text"
                         id="command-palette-input"
-                        placeholder="Search Commands, Music, or Settings"
+                        placeholder="Search Pages, Actions, Music, or Settings"
                         autocomplete="off"
                         spellcheck="false"
-                        aria-label="Search Commands, Music, or Settings"
+                        aria-label="Search Pages, Actions, Music, or Settings"
                         role="combobox"
                         aria-expanded="true"
                         aria-controls="command-palette-results"
                         aria-autocomplete="list"
                     />
                 </div>
-                <div id="command-palette-results" class="command-palette-results" role="listbox"></div>
+                <div
+                    id="command-palette-results"
+                    class="command-palette-results"
+                    role="listbox"
+                    aria-label="Results"
+                ></div>
                 <div class="command-palette-footer">
                     <span class="command-palette-hint"><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate</span>
                     <span class="command-palette-hint"><kbd>&crarr;</kbd> Select</span>
                     <span class="command-palette-hint"><kbd>Esc</kbd> Close</span>
+                    <button type="button" id="command-palette-shortcuts-btn" class="btn-text">All Shortcuts</button>
                 </div>
             </div>
         </div>
@@ -1620,6 +1617,17 @@
                             <div id="search-history" class="search-history" style="display: none"></div>
                         </form>
                     </search>
+                    <button
+                        type="button"
+                        id="command-palette-btn"
+                        class="btn-secondary"
+                        aria-label="Jump To"
+                        aria-haspopup="dialog"
+                    >
+                        <use svg="!lucide/compass.svg" size="18" aria-hidden="true" />
+                        <span class="command-palette-btn-label">Jump To</span>
+                        <span class="command-palette-btn-keys" aria-hidden="true"></span>
+                    </button>
                 </div>
 
                 <div class="topbar-right">
@@ -2210,23 +2218,6 @@
                         </button>
                     </div>
 
-                    <div class="list-toolbar" id="library-toolbar">
-                        <button type="button" id="library-sort-btn" class="btn-text" data-sort="recent">
-                            <use svg="!lucide/arrow-up-down.svg" size="18" />
-                            <span id="library-sort-label">Recently Added</span>
-                        </button>
-                        <button
-                            type="button"
-                            id="library-view-btn"
-                            class="btn-icon"
-                            aria-label="Show as List"
-                            data-tooltip="Show as List"
-                        >
-                            <use svg="!lucide/layout-list.svg" size="20" class="view-icon-list" />
-                            <use svg="!lucide/layout-grid.svg" size="20" class="view-icon-grid" />
-                        </button>
-                    </div>
-
                     <div
                         class="search-tab-content active"
                         id="library-tab-playlists"
@@ -2257,29 +2248,7 @@
                             >
                                 <use svg="!lucide/download.svg" size="20" />
                             </button>
-                            <form class="track-list-search-container" novalidate onsubmit="return false;">
-                                <use svg="!lucide/search.svg" class="search-icon" size="18" />
-                                <input
-                                    type="search"
-                                    id="library-liked-tracks-search"
-                                    class="track-list-search-input"
-                                    aria-label="Filter Liked Songs"
-                                    placeholder="Filter Liked Songs"
-                                    autocomplete="off"
-                                    autocorrect="off"
-                                    autocapitalize="off"
-                                    spellcheck="false"
-                                />
-                                <button
-                                    type="button"
-                                    class="search-clear-btn"
-                                    aria-label="Clear Filter"
-                                    data-tooltip="Clear Filter"
-                                    style="display: none"
-                                >
-                                    <use svg="!lucide/x.svg" size="18" />
-                                </button>
-                            </form>
+                            <div id="library-tracks-container-controls"></div>
                         </div>
                         <div class="track-list" id="library-tracks-container"></div>
                     </div>
@@ -2319,7 +2288,8 @@
                         <div id="local-files-intro" class="empty-state">
                             <h2 class="empty-state-title">Play Music From Your Device</h2>
                             <p class="empty-state-text">
-                                Add a Folder of Music Files. They Stay on Your Device and Are Never Uploaded.
+                                Add a Folder of Music Files. The Files Are Never Uploaded. Titles and Song Codes Are
+                                Used to Look Up Lyrics, Tempo, and Key Online.
                             </p>
                             <button type="button" id="add-local-folder-btn" class="btn-primary">
                                 <use svg="!lucide/folder-plus.svg" size="18" aria-hidden="true" />
@@ -2346,32 +2316,11 @@
                                     <use svg="!lucide/shuffle.svg" size="18" />
                                     <span>Shuffle</span>
                                 </button>
-                                <form class="track-list-search-container" novalidate onsubmit="return false;">
-                                    <use svg="!lucide/search.svg" class="search-icon" size="18" />
-                                    <input
-                                        type="search"
-                                        id="local-files-search"
-                                        class="track-list-search-input"
-                                        aria-label="Filter Local Files"
-                                        placeholder="Filter Local Files"
-                                        autocomplete="off"
-                                        autocorrect="off"
-                                        autocapitalize="off"
-                                        spellcheck="false"
-                                    />
-                                    <button
-                                        type="button"
-                                        class="search-clear-btn"
-                                        style="display: none"
-                                        aria-label="Clear Filter"
-                                    >
-                                        <use svg="!lucide/x.svg" size="16" />
-                                    </button>
-                                </form>
                                 <button type="button" id="manage-local-folders-btn" class="btn-secondary">
                                     <use svg="!lucide/folder-cog.svg" size="18" aria-hidden="true" />
                                     <span>Folders</span>
                                 </button>
+                                <div id="local-files-content-controls"></div>
                             </div>
                             <div class="chip-row local-files-views" role="group" aria-label="Show Local Files By">
                                 <button type="button" class="filter-chip" data-local-view="albums">
@@ -2397,6 +2346,8 @@
                     <header class="page-header">
                         <h1 class="page-title">Recently Played</h1>
                         <div class="page-actions">
+                            <div id="recent-tracks-container-controls"></div>
+
                             <a href="/stats" class="btn-secondary">
                                 <use svg="!lucide/chart-no-axes-column.svg" size="18" />
                                 <span>Listening Stats</span>
@@ -2462,21 +2413,8 @@
                                 >. Consider Donating to Them.
                             </p>
                         </div>
+                        <div id="unreleased-content-controls"></div>
                     </header>
-                    <div class="list-toolbar">
-                        <form class="track-list-search-container" novalidate onsubmit="return false;">
-                            <use svg="!lucide/search.svg" class="search-icon" size="18" />
-                            <input
-                                type="search"
-                                id="unreleased-artist-search-input"
-                                class="track-list-search-input"
-                                aria-label="Filter Artists"
-                                placeholder="Filter Artists"
-                                autocomplete="off"
-                                spellcheck="false"
-                            />
-                        </form>
-                    </div>
                     <div id="unreleased-content" class="card-grid"></div>
                 </div>
 
@@ -2506,6 +2444,7 @@
                     <section class="content-section">
                         <div class="section-header">
                             <h2 class="section-title">Episodes</h2>
+                            <div id="podcasts-episodes-container-controls"></div>
                         </div>
                         <div class="track-list" id="podcasts-episodes-container"></div>
                     </section>
@@ -2514,6 +2453,7 @@
                 <div id="page-podcasts-browse" class="page">
                     <header class="page-header">
                         <h1 class="page-title">Podcasts</h1>
+                        <div id="podcasts-trending-container-controls"></div>
                     </header>
                     <div class="card-grid" id="podcasts-trending-container"></div>
                 </div>
@@ -2553,6 +2493,7 @@
                                 spellcheck="false"
                             />
                         </form>
+                        <div id="tracker-artist-projects-container-controls"></div>
                     </div>
                     <div id="tracker-artist-projects-container" class="card-grid"></div>
                     <div id="unreleased-search-results" class="track-list" hidden></div>
@@ -2581,6 +2522,7 @@
                                     <use svg="!lucide/shuffle.svg" size="18" />
                                     <span>Shuffle</span>
                                 </button>
+                                <div id="tracker-project-tracklist-controls"></div>
                             </div>
                         </div>
                     </header>
@@ -2682,6 +2624,7 @@
                                 >
                                     <use svg="!lucide/ellipsis.svg" size="20" />
                                 </button>
+                                <div id="album-detail-tracklist-controls"></div>
                             </div>
                         </div>
                     </header>
@@ -2770,38 +2713,10 @@
                                 >
                                     <use svg="!lucide/ellipsis.svg" size="20" />
                                 </button>
+                                <div id="playlist-detail-tracklist-controls"></div>
                             </div>
                         </div>
                     </header>
-                    <div class="list-toolbar">
-                        <form class="track-list-search-container" novalidate onsubmit="return false;">
-                            <use svg="!lucide/search.svg" class="search-icon" size="18" />
-                            <input
-                                type="search"
-                                id="track-list-search-input"
-                                aria-label="Filter Tracks"
-                                placeholder="Filter Tracks"
-                                class="track-list-search-input"
-                                autocomplete="off"
-                                autocorrect="off"
-                                autocapitalize="off"
-                                spellcheck="false"
-                            />
-                            <button
-                                type="button"
-                                class="search-clear-btn"
-                                aria-label="Clear Filter"
-                                data-tooltip="Clear Filter"
-                                style="display: none"
-                            >
-                                <use svg="!lucide/x.svg" size="18" />
-                            </button>
-                        </form>
-                        <button type="button" id="sort-playlist-btn" class="btn-text">
-                            <use svg="!lucide/arrow-up-down.svg" size="18" />
-                            <span>Sort</span>
-                        </button>
-                    </div>
                     <div id="playlist-detail-tracklist" class="track-list"></div>
 
                     <section class="content-section" id="playlist-section-recommended" style="display: none">
@@ -2840,6 +2755,7 @@
                                     <use svg="!lucide/trash-2.svg" size="18" />
                                     <span>Delete Folder</span>
                                 </button>
+                                <div id="folder-detail-container-controls"></div>
                             </div>
                         </div>
                     </header>
@@ -2887,6 +2803,7 @@
                                 >
                                     <use svg="!lucide/download.svg" size="20" />
                                 </button>
+                                <div id="mix-detail-tracklist-controls"></div>
                             </div>
                         </div>
                     </header>
@@ -3017,6 +2934,7 @@
                         <section class="content-section">
                             <div class="section-header">
                                 <h2 class="section-title">Popular Tracks</h2>
+                                <div id="artist-detail-tracks-controls"></div>
                             </div>
                             <div class="track-list" id="artist-detail-tracks"></div>
                         </section>

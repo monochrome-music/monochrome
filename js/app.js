@@ -15,7 +15,6 @@ import {
     sidebarSectionSettings,
     pwaUpdateSettings,
     modalSettings,
-    keyboardShortcuts,
 } from './storage.js';
 import { UIRenderer } from './ui.js';
 import { Player } from './player.js';
@@ -25,11 +24,12 @@ import { createRouter, navigate } from './router.js';
 import { initializePlayerEvents, initializeTrackInteractions, handleTrackAction } from './events.js';
 import { initializeUIInteractions } from './ui-interactions.js';
 import { localLibrary } from './localLibrary.js';
+import { soundData } from './soundData.js';
 import { debounce, escapeHtml, formatCount, normalizeQualityToken } from './utils.js';
 import { sanitizeHttpUrl } from './security.js';
 import { uploadMediaImage } from './mediaUpload.js';
 import { sidePanelManager } from './side-panel.js';
-import { cycleLoopWithNotice, initializeStudio, nudgeStudioValue, openStudioPanel } from './studioPanel.js';
+import { initializeStudio } from './studioPanel.js';
 import { db } from './db.js';
 import { showNotification } from './notifications.js';
 import { syncManager } from './accounts/pocketbase.js';
@@ -39,7 +39,8 @@ import { registerSW } from 'virtual:pwa-register';
 import './profile.js';
 import { ThemeStore } from './themeStore.js';
 import { setLiquidGlassLenses } from './liquidGlass.js';
-import './commandPalette.js';
+import { commandPalette } from './commandPalette.js';
+import { initializeKeyboardShortcuts } from './keyboardActions.js';
 import { closeAllModals, hasOpenModal, initModals } from './modal.js';
 import { initCustomControls, showAlertDialog, showConfirmDialog } from './ui/components/index.js';
 import { initTracker } from './tracker.js';
@@ -167,122 +168,6 @@ async function fetchcontributors() {
     }
 }
 
-function initializeKeyboardShortcuts(player, _audioPlayer) {
-    const keyActionMap = {
-        playPause: () => {
-            player.handlePlayPause();
-        },
-        seekForward: () => {
-            player.seekForward();
-        },
-        seekBackward: () => {
-            player.seekBackward();
-        },
-        nextTrack: () => {
-            player.playNext();
-        },
-        previousTrack: () => {
-            player.playPrev();
-        },
-        volumeUp: () => {
-            player.setVolume(player.userVolume + 0.1);
-        },
-        volumeDown: () => {
-            player.setVolume(player.userVolume - 0.1);
-        },
-        mute: () => {
-            const el = player.activeElement;
-            el.muted = !el.muted;
-        },
-        shuffle: () => {
-            document.getElementById('shuffle-btn')?.click();
-        },
-        repeat: () => {
-            document.getElementById('repeat-btn')?.click();
-        },
-        queue: () => {
-            document.getElementById('queue-btn')?.click();
-        },
-        lyrics: () => {
-            const overlay = document.getElementById('fullscreen-cover-overlay');
-            const isFullscreenOpen = overlay && getComputedStyle(overlay).display !== 'none';
-
-            if (isFullscreenOpen && UIRenderer.instance?.toggleFullscreenLyrics(overlay)) {
-                return;
-            }
-
-            document.getElementById('toggle-lyrics-btn')?.click();
-        },
-        studio: () => openStudioPanel(player),
-        pitchDown: () => nudgeStudioValue(player, 'pitch', -1),
-        pitchUp: () => nudgeStudioValue(player, 'pitch', 1),
-        speedDown: () => nudgeStudioValue(player, 'speed', -0.05),
-        speedUp: () => nudgeStudioValue(player, 'speed', 0.05),
-        loopSection: () => cycleLoopWithNotice(player),
-        search: () => {
-            document.getElementById('search-input')?.focus();
-        },
-        escape: () => {
-            // Closes the topmost layer only: a side panel first, then the full-screen player
-            if (sidePanelManager.currentView) {
-                sidePanelManager.close();
-                clearLyricsPanelSync(player.activeElement, sidePanelManager.panel);
-                return;
-            }
-            const overlay = document.getElementById('fullscreen-cover-overlay');
-            if (getComputedStyle(overlay).display !== 'none') void closeFullscreenOverlay();
-        },
-        visualizerNext: () => {
-            if (UIRenderer.instance.visualizer?.presets?.['butterchurn']) {
-                UIRenderer.instance.visualizer.presets['butterchurn'].nextPreset();
-            }
-        },
-        visualizerPrev: () => {
-            if (UIRenderer.instance.visualizer?.presets?.['butterchurn']) {
-                UIRenderer.instance.visualizer.presets['butterchurn'].prevPreset();
-            }
-        },
-        visualizerCycle: () => {
-            if (UIRenderer.instance.visualizer?.presets?.['butterchurn']) {
-                UIRenderer.instance.visualizer.presets['butterchurn'].toggleCycle();
-            }
-        },
-    };
-
-    document.addEventListener('keydown', (e) => {
-        if (e.defaultPrevented || e.isComposing || e.target.closest('input, textarea, select, [contenteditable]'))
-            return;
-        if ([' ', 'Enter'].includes(e.key) && e.target.closest('button, a[href], [role="button"], [role="menuitem"]'))
-            return;
-        if (hasOpenModal()) return;
-
-        const shortcuts = keyboardShortcuts.getShortcuts();
-        const pressedKey = (e.key || '').toLowerCase();
-        const hasShift = e.shiftKey;
-        const hasCtrl = e.ctrlKey || e.metaKey;
-        const hasAlt = e.altKey;
-
-        for (const [action, shortcut] of Object.entries(shortcuts)) {
-            if (!shortcut?.key) continue;
-            const shortcutKey = shortcut.key.toLowerCase();
-            const matches =
-                pressedKey === shortcutKey &&
-                shortcut.shift === hasShift &&
-                shortcut.ctrl === hasCtrl &&
-                shortcut.alt === hasAlt;
-
-            if (matches) {
-                e.preventDefault();
-                const actionFn = keyActionMap[action];
-                if (actionFn) {
-                    actionFn();
-                }
-                return;
-            }
-        }
-    });
-}
-
 async function closeFullscreenOverlay() {
     if (UIRenderer.instance?.dismissFullscreenCover) {
         await UIRenderer.instance.dismissFullscreenCover();
@@ -396,6 +281,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (currentQuality !== storedQuality) localStorage.setItem('playback-quality', currentQuality);
     // The saved queue can hold tracks from this device
     await localLibrary.whenReady().catch((error) => console.warn('Failed to load the local library:', error));
+    await soundData.load().catch((error) => console.warn('Failed to load the saved tempo and key:', error));
     await Player.initialize(audioPlayer, MusicAPI.instance, currentQuality);
 
     // Initialize tracker
@@ -405,6 +291,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     initPrefetch(MusicAPI.instance);
 
     localLibrary.addEventListener('change', () => void UIRenderer.instance.renderLocalFiles());
+    soundData.addEventListener('result', ({ detail }) => {
+        detail.forEach((track) => UIRenderer.instance.updateTrackSound(track));
+        if (!soundData.isRunning) void UIRenderer.instance.refreshListControls();
+    });
     localLibrary.rescan().catch((error) => console.warn('Failed to look for new local files:', error));
 
     const scrobbler = new MultiScrobbler();
@@ -450,7 +340,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         scrobbler
     );
     initializeUIInteractions(Player.instance, MusicAPI.instance, UIRenderer.instance);
-    initializeKeyboardShortcuts(Player.instance, audioPlayer);
+    initializeKeyboardShortcuts(Player.instance, {
+        closeFullscreen: closeFullscreenOverlay,
+        toggleCommandPalette: () => commandPalette.toggle(),
+    });
     initializeStudio(Player.instance);
 
     // Restore UI state for the current track (like button, theme)

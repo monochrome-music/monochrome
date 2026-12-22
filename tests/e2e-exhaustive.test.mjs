@@ -559,6 +559,10 @@ await describe('Frontend Exhaustive E2E Suite', async () => {
                     assert.ok(await shuffleTooltip.isVisible(), 'Shuffle shows its tooltip in full screen');
                     await fsPage.locator('#close-fullscreen-cover-btn').click();
                     await fsPage.locator('#fullscreen-cover-overlay').waitFor({ state: 'hidden' });
+                    await fsPage.keyboard.press('f');
+                    await fsPage.locator('#fullscreen-cover-overlay').waitFor({ state: 'visible' });
+                    await fsPage.keyboard.press('f');
+                    await fsPage.locator('#fullscreen-cover-overlay').waitFor({ state: 'hidden' });
                 },
                 {
                     seedStorage: {
@@ -647,6 +651,21 @@ await describe('Frontend Exhaustive E2E Suite', async () => {
                 assert.equal(await page.locator('#download-album-btn').isVisible(), false);
                 await assertNoLayoutDefects(page, 'local-album');
 
+                // The list can be sorted and filtered from one button
+                await page
+                    .locator('#album-detail-tracklist-controls')
+                    .getByRole('button', { name: 'Sort and Filter' })
+                    .click();
+                await page.getByRole('button', { name: 'Sort Descending' }).click();
+                await rows.first().getByText('Closing Tone').waitFor();
+                await page.getByRole('button', { name: 'Sort Ascending' }).click();
+                await page.getByRole('searchbox', { name: 'Filter Tracks' }).fill('closing');
+                await page.waitForFunction(
+                    () => document.querySelectorAll('#album-detail-tracklist .track-item').length === 1
+                );
+                await page.getByRole('searchbox', { name: 'Filter Tracks' }).fill('');
+                await rows.nth(1).waitFor();
+
                 await rows.first().getByRole('button', { name: 'Play Opening Tone' }).click();
                 await page.waitForFunction(() => document.querySelector('#audio-player').currentTime > 0.2);
                 await rows.first().hover();
@@ -658,6 +677,30 @@ await describe('Frontend Exhaustive E2E Suite', async () => {
                 await page.locator('#search-input').fill('closing');
                 await page.keyboard.press('Enter');
                 await page.locator('#search-local-container').getByText('Closing Tone').waitFor();
+
+                // The palette opens tabs by name, finds music on the device, and gives the focus back
+                await page.locator('#command-palette-btn').click();
+                await page.locator('#command-palette-input').fill('local');
+                await page.keyboard.press('Enter');
+                await page.locator('#library-tab-local.active').waitFor();
+                assert.equal(new URL(page.url()).pathname, '/library');
+                await page.keyboard.press('Control+k');
+                await page.locator('#command-palette-input').fill('quiet album');
+                await page
+                    .getByRole('option', { name: /Quiet Album/ })
+                    .first()
+                    .waitFor();
+                await page.keyboard.press('Control+k');
+                await page.locator('#command-palette-overlay').waitFor({ state: 'hidden' });
+
+                // Pages have keys of their own
+                await page.locator('#main-content').focus();
+                await page.keyboard.press('8');
+                await page.waitForURL('**/recent');
+                await page.keyboard.press('7');
+                await page.locator('#library-tab-local.active').waitFor();
+                await page.keyboard.press('Shift+?');
+                await page.locator('#customize-shortcuts-modal.active').waitFor();
             });
         } finally {
             await rm(folder, { recursive: true, force: true });

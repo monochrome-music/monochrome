@@ -7,6 +7,10 @@ Last verified: 2026-12-22.
 
 ### Added
 
+- Jump To Button in the Top Bar. It Opens the Command Palette, Which Now Reaches Every Page, Library Tab, and Settings Tab, and Finds Playlists, Music on the Device, and Settings.
+- Shortcuts for Full Screen, Every Main Page, the Current Song, the Sleep Timer, the Sidebar, and More. Press ? for the List.
+- Tempo and Key for Streamed Songs and Songs on the Device, Looked Up Online.
+- A Sort and Filter Button for Library, Album, Playlist, Artist, Podcast, Search, Recently Played, and Unreleased Lists, With Tempo, Key, Genre, Length, Year, and Quality Where Known.
 - One-Click Looks With the Colors of Spotify, Apple Music, YouTube Music, Tidal, Amazon Music, Deezer, and SoundCloud.
 - Switches for Rounded Corners, Black and White Artwork, and Liquid Glass.
 - Local Library With Several Music Folders, Albums, Artists, Songs, Filtering, and Results in Search. Firefox and Safari Can Add Folders Until the Page Reloads.
@@ -21,6 +25,8 @@ Last verified: 2026-12-22.
 
 ### Changed
 
+- Assigning Keys That Another Action Uses Removes Them From That Action and Says So.
+- The Chosen Order of Older Playlists Starts Again From Playlist Order.
 - Custom Themes Need Two Colors Instead of Seven. Every Other Shade Is Computed and Stays Readable. Older Custom Themes Keep Their Background and Main Color.
 - The White Bars Under Headings, Tabs, and the Player Are Now Thin Hairlines or Gone.
 - New Black and White Identity With Square Shapes, Inverted Active Items, a New Player Bar, and Grayscale Artwork That Can Be Turned Off.

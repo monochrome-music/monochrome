@@ -1,6 +1,8 @@
 // Music folders on this device: which folders were added, what is in them, and how to open a file.
 // Tags are read once and kept in IndexedDB. Files stay where they are and are never uploaded.
 import { db } from './db.js';
+import { filterItems } from './listSort.js';
+import { formatKeyShort, parseKey } from './musicalKey.js';
 
 const AUDIO_FILE = /\.(flac|mp3|m4a|mp4|aac|ogg|oga|opus|wav)$/i;
 const IMAGE_FILE = /\.(jpe?g|png|webp)$/i;
@@ -10,6 +12,8 @@ const FOLDERS_KEY = 'local_folders';
 const DOWNLOAD_FOLDER_KEY = 'local_folder_handle';
 const PARALLEL_READS = 8;
 const COVER_SIZE = 640;
+/** Raise this when records hold more tags, so files that did not change are read once more. */
+const RECORD_VERSION = 3;
 const UNKNOWN_ARTIST = 'Unknown Artist';
 const UNKNOWN_ALBUM = 'Unknown Album';
 
@@ -52,7 +56,9 @@ export function createRecord(path, file, tags = {}) {
         .split(';')
         .map((artist) => artist.trim())
         .filter(Boolean);
+    const key = parseKey(tags.key);
     return {
+        version: RECORD_VERSION,
         path,
         size: file.size,
         modified: file.lastModified,
@@ -65,6 +71,12 @@ export function createRecord(path, file, tags = {}) {
         discNumber: tags.discNumber || discFolder || 1,
         duration: tags.duration || 0,
         isExplicit: Boolean(tags.explicit),
+        bpm: tags.bpm > 0 ? tags.bpm : null,
+        key: key && formatKeyShort(key),
+        isrc: tags.isrc || null,
+        genre: tags.genre || null,
+        bitrate: tags.bitrate || null,
+        sampleRate: tags.sampleRate || null,
         replayGain: tags.replayGain
             ? Object.fromEntries(Object.entries(tags.replayGain).map(([key, value]) => [key, parseFloat(value)]))
             : null,
@@ -115,6 +127,7 @@ export class LocalLibrary extends EventTarget {
         this.albums = [];
         this.artists = [];
         this.byId = new Map();
+        this._records = new Map();
         this.progress = null;
         this.isLoaded = false;
         this._sources = new Map();
@@ -277,7 +290,10 @@ export class LocalLibrary extends EventTarget {
                     try {
                         const file = entry.file || (await entry.handle.getFile());
                         const saved = known.get(entry.path);
-                        const isUnchanged = saved?.size === file.size && saved.modified === file.lastModified;
+                        const isUnchanged =
+                            saved?.version === RECORD_VERSION &&
+                            saved.size === file.size &&
+                            saved.modified === file.lastModified;
                         isChanged ||= !isUnchanged;
                         records.push(isUnchanged ? saved : await this._readFile(entry.path, file, images, covers));
                         this._sources.set(entry.path, entry);
@@ -355,6 +371,7 @@ export class LocalLibrary extends EventTarget {
         const credit = ({ id, name }) => ({ id, name });
 
         this.tracks = [];
+        this._records = new Map();
         for (const { index } of this.folders) {
             for (const record of index.records) {
                 const albumKey = getAlbumKey(record);
@@ -392,9 +409,20 @@ export class LocalLibrary extends EventTarget {
                     duration: record.duration,
                     explicit: record.isExplicit,
                     replayGain: record.replayGain,
+                    isrc: record.isrc,
+                    bpm: record.bpm,
+                    key: record.key,
+                    genre: record.genre,
+                    bitrate: record.bitrate,
+                    sampleRate: record.sampleRate,
+                    format: record.path.split('.').pop().toUpperCase(),
+                    modifiedAt: record.modified,
                     isLocal: true,
                     path: record.path,
                 };
+                this._records.set(track.id, record);
+                album.genre ||= record.genre;
+                album.modifiedAt = Math.max(album.modifiedAt || 0, record.modified);
                 album.tracks.push(track);
                 credits.forEach((artist) => {
                     artist.tracks.push(track);
@@ -463,7 +491,7 @@ export class LocalLibrary extends EventTarget {
     }
 
     /** Opens the file of a track. Asks for access to its folder again when the browser wants that. */
-    async getFile(track) {
+    async getFile(track, { canAsk = true } = {}) {
         const { path } = this.byId.get(track.id) || track;
         let source = this._sources.get(path);
         if (!source) {
@@ -471,7 +499,7 @@ export class LocalLibrary extends EventTarget {
             const folder = this.folders.find(
                 ({ handle, index }) => handle?.name === rootName && index.records.some((record) => record.path === path)
             );
-            if (!folder || !(await this._hasAccess(folder.handle, true))) throw new Error('No access to the folder');
+            if (!folder || !(await this._hasAccess(folder.handle, canAsk))) throw new Error('No access to the folder');
             let directory = folder.handle;
             for (const part of parts.slice(0, -1)) directory = await directory.getDirectoryHandle(part);
             source = { path, handle: await directory.getFileHandle(parts.at(-1)) };
@@ -483,18 +511,8 @@ export class LocalLibrary extends EventTarget {
 
     /** Finds tracks, albums, and artists that contain every word of the query. */
     search(query) {
-        const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-        const matches = (...texts) => {
-            const text = texts.join(' ').toLowerCase();
-            return words.every((word) => text.includes(word));
-        };
-        return {
-            tracks: this.tracks.filter((track) =>
-                matches(track.title, track.album.title, ...track.artists.map(({ name }) => name))
-            ),
-            albums: this.albums.filter((album) => matches(album.title, album.artist.name)),
-            artists: this.artists.filter((artist) => matches(artist.name)),
-        };
+        const find = (items) => filterItems(items, { query });
+        return { tracks: find(this.tracks), albums: find(this.albums), artists: find(this.artists) };
     }
 }
 

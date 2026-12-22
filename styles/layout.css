@@ -77,6 +77,18 @@ body.sidebar-collapsed .app-container {
     max-width: 480px;
 }
 
+/* Opens the command palette. The keys are on the button, so people learn them there. */
+#command-palette-btn {
+    flex-shrink: 0;
+    padding-block: 0;
+    margin-left: auto;
+}
+
+.command-palette-btn-keys {
+    display: flex;
+    gap: var(--space-1);
+}
+
 .header-account-btn {
     border: 1px solid var(--border);
     background-color: var(--secondary);
@@ -437,7 +449,7 @@ body.sidebar-collapsed .sidebar-heading {
     margin-right: calc(-1 * var(--space-2));
 }
 
-/* One toolbar sits above every filterable list */
+/* Buttons above a list */
 .list-toolbar {
     display: flex;
     align-items: center;
@@ -458,6 +470,79 @@ body.sidebar-collapsed .sidebar-heading {
     color: var(--muted-foreground);
 }
 
+/* The sort and filter button of a list. It sits in a row that the page already has, and opens a panel above the list. */
+.list-controls {
+    display: flex;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+.list-controls-btn:is(.active, [aria-expanded='true']) {
+    background-color: var(--inverse-surface);
+    color: var(--inverse-text);
+}
+
+/* Pulled up into the row of the tabs, which end before it */
+.list-controls.is-beside-tabs {
+    --tab-row: 45px;
+
+    position: relative;
+    z-index: 1;
+    width: max-content;
+    height: var(--tab-row);
+    margin: calc(-1 * var(--tab-row) - var(--space-6)) 0 var(--space-6) auto;
+    border-bottom: 1px solid var(--border);
+}
+
+:is(.search-tabs, .artist-tabs):has(~ .active > .is-beside-tabs:not([hidden])) {
+    margin-right: 44px;
+}
+
+:is(.search-tabs, .artist-tabs):has(~ .active > .is-beside-tabs:not([hidden]) > .library-view-btn) {
+    margin-right: 88px;
+}
+
+.list-sort {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.list-sort > :is(select, .mono-select) {
+    flex: 1;
+    min-width: 0;
+}
+
+.list-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    align-items: end;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.list-filter-fields {
+    display: contents;
+}
+
+.list-filters .btn-text {
+    justify-self: start;
+}
+
+.list-filter-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+}
+
+.list-filter-range {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
 /* Mobile navigation */
 .mobile-bottom-nav {
     display: none;
@@ -471,6 +556,10 @@ body.sidebar-collapsed .sidebar-heading {
     .topbar-brand {
         gap: var(--space-2);
         font-size: var(--text-base);
+    }
+
+    .command-palette-btn-label {
+        display: none;
     }
 }
 
@@ -497,6 +586,7 @@ body.sidebar-collapsed .sidebar-heading {
     }
 
     .topbar-right,
+    .command-palette-btn-keys,
     .header-search-wrap,
     [data-page='search'] .navigation-controls {
         display: none;
@@ -541,6 +631,16 @@ body.sidebar-collapsed .sidebar-heading {
 
     .list-toolbar {
         flex-wrap: wrap;
+    }
+
+    .list-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-3);
+        padding: var(--space-3);
+    }
+
+    .list-filters > :is(.track-list-search-container, .form-field) {
+        grid-column: 1 / -1;
     }
 
     .list-toolbar .track-list-search-container {

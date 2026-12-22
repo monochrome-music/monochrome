@@ -14,7 +14,13 @@ export const podcastPages = {
 
         try {
             const { items } = await podcastsAPI.getTrendingPodcasts({ max: 24 });
-            this.renderCards(container, items, 'podcast', 'No Trending Podcasts Right Now.');
+            await this.setupListControls('podcasts-trending-container', {
+                key: 'podcasts',
+                items,
+                noun: 'Podcasts',
+                orderLabel: 'Trending',
+                render: (shown) => this.renderCards(container, shown, 'podcast', 'No Trending Podcasts Right Now.'),
+            });
         } catch (error) {
             console.error('Failed to load trending podcasts:', error);
             container.innerHTML = createPlaceholder('Podcasts Did Not Load. Check Your Connection and Try Again.');
@@ -81,7 +87,13 @@ export const podcastPages = {
 
             const podcastTitle = this.podcastState.podcastTitle || 'Unknown Podcast';
             const tracks = result.items.map((ep) => this.transformPodcastEpisodeToTrack(ep, podcastTitle));
-            await this.renderListWithTracks(episodesContainer, tracks, true);
+            await this.setupListControls('podcasts-episodes-container', {
+                key: 'podcast-episodes',
+                items: tracks,
+                noun: 'Episodes',
+                render: (shown) => this.renderListWithTracks(episodesContainer, shown, true),
+                defaultSort: { field: 'published', isDescending: true },
+            });
 
             const playBtn = document.getElementById('play-podcasts-btn');
             if (playBtn && result.items.length > 0) {
@@ -109,7 +121,7 @@ export const podcastPages = {
 
         try {
             const { items } = await podcastsAPI.searchPodcasts(query, { max: 20 });
-            this.renderCards(podcastsContainer, items, 'podcast', 'No Podcasts Found.');
+            await this._renderSearchCards(items, 'podcast', 'No Podcasts Found.');
         } catch (error) {
             console.error('Podcast search failed:', error);
             podcastsContainer.innerHTML = createPlaceholder(
