@@ -126,7 +126,7 @@ const usePlaybackEngine = () => {
             attachOfflinePlaylistSync(),
             installShortcuts(shortcutActions),
         ];
-        void useAuth.getState().init();
+        void useAuth.getState().refresh();
         void useLibrary.getState().load();
         void initOffline();
         return () => {

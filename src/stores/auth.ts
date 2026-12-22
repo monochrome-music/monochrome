@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 import {
-    consumeOAuthRedirect,
     getSession,
     signIn as startSignIn,
     signOut as endSession,
@@ -20,7 +19,6 @@ interface AuthState {
     status: AuthStatus;
     error: string | null;
     syncError: string | null;
-    init: () => Promise<void>;
     refresh: () => Promise<void>;
     signIn: (provider: AuthProvider) => Promise<void>;
     signInWithEmail: (email: string, password: string) => Promise<void>;
@@ -61,15 +59,6 @@ export const useAuth = create<AuthState>()((set, get) => {
         status: 'idle',
         error: null,
         syncError: null,
-
-        init: async () => {
-            try {
-                consumeOAuthRedirect();
-            } catch (error) {
-                set({ error: errorMessage(error) });
-            }
-            await get().refresh();
-        },
 
         refresh: async () => {
             const id = ++refreshId;

@@ -44,8 +44,8 @@ export const toUser = (raw: RawUser | null | undefined): AuthUser | null => {
 
 const readOAuthParams = (href: string): URLSearchParams => {
     const url = new URL(href);
-    if (!url.search && url.hash.length > 1) return new URLSearchParams(url.hash.slice(1));
-    return url.searchParams;
+    if (OAUTH_KEYS.some((key) => url.searchParams.has(key))) return url.searchParams;
+    return new URLSearchParams(url.hash.slice(1));
 };
 
 export const consumeOAuthRedirect = (): void => {
