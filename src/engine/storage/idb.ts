@@ -89,25 +89,42 @@ export const transact = async <T>(
     stores: StoreName | StoreName[],
     mode: IDBTransactionMode,
     work: (tx: IDBTransaction) => Promise<T> | T,
-    retried = false
+    signal?: AbortSignal
 ): Promise<T> => {
+    let tx: IDBTransaction;
+    const db = await openDatabase();
+    signal?.throwIfAborted();
     try {
-        const db = await openDatabase();
-        const tx = db.transaction(stores, mode);
-        const done = new Promise<void>((resolve, reject) => {
-            tx.oncomplete = () => resolve();
-            tx.onerror = () => reject(tx.error);
-            tx.onabort = () => reject(tx.error ?? new DOMException('Transaction aborted', 'AbortError'));
-        });
-        const result = await work(tx);
-        await done;
+        tx = db.transaction(stores, mode);
+    } catch (error) {
+        if (!(error instanceof DOMException && error.name === 'InvalidStateError')) throw error;
+        connection = null;
+        const reopened = await openDatabase();
+        signal?.throwIfAborted();
+        tx = reopened.transaction(stores, mode);
+    }
+    const done = new Promise<void>((resolve, reject) => {
+        tx.oncomplete = () => resolve();
+        tx.onabort = () => reject(tx.error ?? new DOMException('Transaction aborted', 'AbortError'));
+    });
+    const abort = () => {
+        try {
+            tx.abort();
+        } catch {
+            // Already committing or aborted by an IndexedDB request.
+        }
+    };
+    signal?.addEventListener('abort', abort, { once: true });
+    try {
+        const [result] = await Promise.all([work(tx), done]);
         return result;
     } catch (error) {
-        if (!retried && error instanceof DOMException && error.name === 'InvalidStateError') {
-            connection = null;
-            return transact(stores, mode, work, true);
-        }
-        throw error;
+        // Synchronous errors (e.g. cloning an invalid row) do not abort a transaction.
+        abort();
+        await done.catch(() => undefined);
+        throw signal?.reason ?? error;
+    } finally {
+        signal?.removeEventListener('abort', abort);
     }
 };
 
