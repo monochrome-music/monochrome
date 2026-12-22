@@ -95,12 +95,17 @@ export const useLibrary = create<LibraryState>()((set, get) => {
     const loadHistory = async () => set({ history: await getHistory() });
     const loadPinned = async () => set({ pinned: await getPinned() });
 
-    const reload = (change: LibraryChange): Promise<unknown> => {
+    const reload = (change: LibraryChange): Promise<unknown> | void => {
         switch (change.type) {
             case 'favorite':
                 return loadFavorites([change.kind]);
-            case 'history':
-                return loadHistory();
+            case 'history': {
+                const { entry } = change;
+                set(({ history }) => ({
+                    history: entry ? [entry, ...history.filter(({ track }) => track.id !== entry.track.id)] : [],
+                }));
+                return;
+            }
             case 'playlist':
                 return Promise.all([loadPlaylists(), loadPinned()]);
             case 'folder':

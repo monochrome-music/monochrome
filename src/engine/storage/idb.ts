@@ -1,4 +1,4 @@
-const VERSION = 11;
+const VERSION = 12;
 
 export const FAVORITE_STORES = {
     track: 'favorites_tracks',
@@ -37,12 +37,14 @@ const ensureStore = (
     if (index) created.createIndex(index[0], index[0], { unique: index[1] });
 };
 
-const upgrade = (db: IDBDatabase): void => {
+const upgrade = (db: IDBDatabase, tx: IDBTransaction): void => {
     for (const store of Object.values(FAVORITE_STORES)) {
         const keyPath = store === 'favorites_playlists' ? 'uuid' : 'id';
         ensureStore(db, store, { keyPath }, ['addedAt', false]);
     }
     ensureStore(db, 'history_tracks', { keyPath: 'timestamp' }, ['timestamp', true]);
+    const history = tx.objectStore('history_tracks');
+    if (!history.indexNames.contains('id')) history.createIndex('id', 'id');
     ensureStore(db, 'user_playlists', { keyPath: 'id' }, ['createdAt', false]);
     ensureStore(db, 'user_folders', { keyPath: 'id' }, ['createdAt', false]);
     ensureStore(db, 'settings', undefined);
@@ -54,7 +56,7 @@ export const openDatabase = (): Promise<IDBDatabase> => {
     if (connection) return connection;
     connection = new Promise<IDBDatabase>((resolve, reject) => {
         const req = indexedDB.open(databaseName, VERSION);
-        req.onupgradeneeded = () => upgrade(req.result);
+        req.onupgradeneeded = () => upgrade(req.result, req.transaction!);
         req.onsuccess = () => {
             const db = req.result;
             db.onversionchange = () => {

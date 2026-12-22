@@ -13,13 +13,18 @@ const decodeEntry = (raw: StoredHistoryEntry): HistoryEntry => ({ track: decodeT
 export const addToHistory = async (track: Track): Promise<HistoryEntry> => {
     const entry = await transact(STORE, 'readwrite', async (tx) => {
         const store = tx.objectStore(STORE);
-        const all = await request(store.getAll() as IDBRequest<StoredHistoryEntry[]>);
-        const last = all.reduce((max, item) => Math.max(max, item.timestamp), 0);
+        const byTrack = store.index('id');
+        // Imports can store the same ID as a number. Don't conflate padded or rounded IDs.
+        const numeric = Number(track.id);
+        const [newest, strings, numbers] = await Promise.all([
+            request(store.openKeyCursor(null, 'prev')),
+            request(byTrack.getAllKeys(track.id)),
+            Number.isFinite(numeric) && String(numeric) === track.id ? request(byTrack.getAllKeys(numeric)) : [],
+        ]);
+        const last = Number(newest?.primaryKey) || 0;
         const timestamp = Math.max(Date.now(), last + 1);
-        for (const item of all) {
-            if (String(item.id) === track.id) await request(store.delete(item.timestamp));
-        }
-        await request(store.put({ ...encodeTrack(track), timestamp }));
+        for (const key of [...strings, ...numbers]) store.delete(key);
+        store.put({ ...encodeTrack(track), timestamp });
         return { track, timestamp };
     });
     emitLibraryChange({ type: 'history', entry });

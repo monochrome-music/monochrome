@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import type { Album, Track } from '../types';
 import { getFavorites, isFavorite, toggleFavorite } from './favorites';
 import { addToHistory, getHistory } from './history';
-import { closeDatabase, openDatabase, setDatabaseName } from './idb';
+import { closeDatabase, openDatabase, request, setDatabaseName } from './idb';
 import { getPinned, togglePinned } from './pinned';
 import { addTracksToPlaylist, createPlaylist, deletePlaylist, getPlaylist, removeTrackFromPlaylist } from './playlists';
 
@@ -83,6 +83,21 @@ describe('library database', () => {
         await addToHistory(track('t2'));
         await addToHistory(track('t1'));
         expect((await getHistory()).map((entry) => entry.track.id)).toEqual(['t1', 't2']);
+    });
+
+    test('upgrades existing history and finds both legacy and current track IDs', async () => {
+        const old = indexedDB.open(NAME, 11);
+        const future = Date.now() + 60000;
+        old.onupgradeneeded = () => {
+            const store = old.result.createObjectStore('history_tracks', { keyPath: 'timestamp' });
+            store.put({ id: '007', timestamp: future - 2 });
+            store.put({ id: 7, timestamp: future - 1 });
+            store.put({ id: '7', timestamp: future });
+        };
+        (await request(old)).close();
+        const entry = await addToHistory(track('7'));
+        expect(entry.timestamp).toBe(future + 1);
+        expect((await getHistory()).map((row) => row.track.id)).toEqual(['7', '007']);
     });
 
     test('manages playlists', async () => {
