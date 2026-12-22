@@ -1,4 +1,5 @@
-import { deriveTrackQuality, isTrackUnavailable } from '../utils.js';
+import { deriveTrackQuality } from '../audioQuality.js';
+import { isTrackUnavailable } from '../trackMetadata.js';
 import { PreparedVideo, PreparedTrack } from '../container-classes.js';
 import { trackDateSettings } from '../storage.js';
 

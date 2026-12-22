@@ -1,7 +1,8 @@
 import { AUTH_BASE_URL } from './accounts/config.js';
 import { showNotification } from './notifications.js';
 import { sanitizeHttpUrl } from './security.js';
-import { copyText, escapeHtml } from './utils.js';
+import { copyText } from './sharing.js';
+import { escapeHtml } from './text.js';
 
 const API = `${AUTH_BASE_URL}/api/donations`;
 const PENDING_KEY = 'monochrome-pending-donation';

@@ -1,6 +1,7 @@
 import { setPageMeta } from '../../pageMeta.js';
 import { podcastsAPI } from '../../podcasts-api.js';
-import { createPlaceholder, formatCount, escapeHtml } from '../../utils.js';
+import { formatCount, escapeHtml } from '../../text.js';
+import { createPlaceholder } from '../../trackMarkup.js';
 import { COVER_FALLBACK } from '../mediaCards.js';
 import { toPlainText } from './detailHeader.js';
 import { cardSettings } from '../../storage.js';

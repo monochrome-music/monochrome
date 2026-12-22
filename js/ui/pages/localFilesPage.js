@@ -2,7 +2,8 @@ import { localLibrary } from '../../localLibrary.js';
 import { createModal } from '../../modal.js';
 import { showNotification } from '../../notifications.js';
 import { playTracks } from '../../collectionActions.js';
-import { createPlaceholder, escapeHtml, formatCount } from '../../utils.js';
+import { escapeHtml, formatCount } from '../../text.js';
+import { createPlaceholder } from '../../trackMarkup.js';
 import { showAlertDialog } from '../components/index.js';
 import { SVG_BIN, SVG_FOLDER_PLUS, SVG_RESET } from '../../icons.js';
 

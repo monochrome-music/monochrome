@@ -9,7 +9,7 @@ import { registerPlayerPresenter } from './playerPresenter.js';
 import { SVG_HEART_FILLED, SVG_HEART } from './icons.js';
 import { getVibrantColorFromImage } from './vibrant-color.js';
 import { db } from './db.js';
-import { escapeHtml } from './utils.js';
+import { escapeHtml } from './text.js';
 import { setupDonatePage } from './donations.js';
 
 import { trackRows } from './ui/trackRows.js';

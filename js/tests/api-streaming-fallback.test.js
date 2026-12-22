@@ -1,16 +1,6 @@
 import { describe, expect, test, vi, beforeEach } from 'vitest';
 
-vi.mock('../utils.js', () => ({
-    RATE_LIMIT_ERROR_MESSAGE: 'rate limited',
-    deriveTrackQuality: vi.fn(),
-    delay: vi.fn(() => Promise.resolve()),
-    isTrackUnavailable: vi.fn(() => false),
-    getExtensionFromBlob: vi.fn(),
-    getTrackDiscNumber: vi.fn(),
-    normalizeQualityToken: vi.fn((quality) => quality),
-    getTrackCoverId: vi.fn(),
-    getCoverBlob: vi.fn(),
-}));
+vi.mock('../scheduling.js', () => ({ delay: vi.fn(() => Promise.resolve()), debounce: vi.fn((run) => run) }));
 
 vi.mock('../storage.js', () => ({
     trackDateSettings: { useAlbumYear: vi.fn(() => false) },
@@ -35,12 +25,10 @@ vi.mock(import('../playback-session.js'), () => ({
     isPlaybackSessionRejected: vi.fn(() => Promise.resolve(false)),
 }));
 
-vi.mock('../proxy-utils.js', () => ({ getProxyUrl: vi.fn((url) => url) }));
 vi.mock('../ffmpeg.js', () => ({ loadFfmpeg: vi.fn(), FfmpegError: class extends Error {}, ffmpeg: vi.fn() }));
 vi.mock('../download-utils.ts', () => ({ triggerDownload: vi.fn(), applyAudioPostProcessing: vi.fn() }));
 vi.mock('../ffmpegFormats.ts', () => ({ isCustomFormat: vi.fn(() => false) }));
 vi.mock('../progressEvents.js', () => ({ DownloadProgress: class {} }));
-vi.mock('../readableStreamIterator.js', () => ({ readableStreamIterator: vi.fn() }));
 vi.mock('../platform-detection.js', () => ({
     isIos: false,
     isSafari: false,

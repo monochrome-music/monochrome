@@ -1,6 +1,6 @@
 import { fetchHeadphoneData, fetchAutoEqIndex, searchHeadphones } from '../../autoeq-importer.js';
 import { equalizerSettings } from '../../storage.js';
-import { escapeHtml, formatCount } from '../../utils.js';
+import { escapeHtml, formatCount } from '../../text.js';
 
 let _autoeqIndex = [];
 

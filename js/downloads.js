@@ -1,17 +1,11 @@
 //js/downloads.js
 import { localLibrary } from './localLibrary.js';
-import {
-    buildTrackFilename,
-    sanitizeForFilename,
-    RATE_LIMIT_ERROR_MESSAGE,
-    getTrackArtists,
-    getTrackTitle,
-    formatPathTemplate,
-    getCoverBlob,
-    getExtensionFromBlob,
-    escapeHtml,
-    getTrackDiscNumber,
-} from './utils.js';
+import { getCoverBlob } from './coverImages.js';
+import { RATE_LIMIT_ERROR_MESSAGE } from './errorReport.js';
+import { getExtensionFromBlob } from './fileFormats.js';
+import { buildTrackFilename, sanitizeForFilename, formatPathTemplate } from './fileNames.js';
+import { escapeHtml } from './text.js';
+import { getTrackArtists, getTrackTitle, getTrackDiscNumber } from './trackMetadata.js';
 import { lyricsSettings, playlistSettings } from './storage.js';
 import { generateM3U, generateM3U8, generateCUE, generateNFO, generateJSON } from './playlist-generator.js';
 import {

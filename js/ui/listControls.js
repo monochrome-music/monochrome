@@ -8,7 +8,9 @@ import {
     startsDescending,
 } from '../listSort.js';
 import { soundData } from '../soundData.js';
-import { createPlaceholder, debounce, escapeHtml } from '../utils.js';
+import { debounce } from '../scheduling.js';
+import { escapeHtml } from '../text.js';
+import { createPlaceholder } from '../trackMarkup.js';
 
 const STORAGE_PREFIX = 'list-sort-';
 const TYPING_DELAY_MS = 150;

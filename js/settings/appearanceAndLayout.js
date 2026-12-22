@@ -26,7 +26,7 @@ import {
 } from '../storage.js';
 import { modernSettings } from '../ModernSettings.js';
 import { showConfirmDialog } from '../ui/components/index.js';
-import { escapeHtml } from '../utils.js';
+import { escapeHtml } from '../text.js';
 import { SVG_ARROW_DOWN, SVG_ARROW_UP } from '../icons.ts';
 
 async function getButterchurnPresets(...args) {

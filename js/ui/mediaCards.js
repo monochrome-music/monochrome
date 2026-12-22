@@ -1,19 +1,18 @@
 import { SVG_PLAY, SVG_MENU, SVG_LEFT_ARROW, SVG_RIGHT_ARROW } from '../icons.js';
 import { coverQueryAttr } from '../covers.js';
 import { cardSettings, contentBlockingSettings } from '../storage.js';
+import { formatTime } from '../duration.js';
+import { formatCount, escapeHtml } from '../text.js';
+import { createPlaceholder } from '../trackMarkup.js';
 import {
-    formatCount,
-    escapeHtml,
     hasExplicitContent,
     getTrackArtists,
-    formatTime,
     getTrackYearDisplay,
     getTrackTitle,
     getOtherArtists,
     isSameArtist,
-    createPlaceholder,
     trackDataStore,
-} from '../utils.js';
+} from '../trackMetadata.js';
 
 export const COVER_FALLBACK = '/images/cover_placeholder.svg';
 

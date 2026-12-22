@@ -8,7 +8,9 @@ import {
     parseArtistsCSV,
 } from '../functions/_shared/trackerCsv.js';
 import { playTracks } from './collectionActions.js';
-import { createPlaceholder, escapeHtml, formatCount, formatTime } from './utils.js';
+import { formatTime } from './duration.js';
+import { escapeHtml, formatCount } from './text.js';
+import { createPlaceholder } from './trackMarkup.js';
 
 let artistsData = [];
 

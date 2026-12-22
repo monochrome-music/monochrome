@@ -1,4 +1,5 @@
-import { formatCount, trackDataStore } from '../utils.js';
+import { formatCount } from '../text.js';
+import { trackDataStore } from '../trackMetadata.js';
 import { downloadQualitySettings, keyboardShortcuts } from '../storage.js';
 import { showNotification } from '../notifications.js';
 import { downloadTrackWithMetadata } from '../downloads.js';

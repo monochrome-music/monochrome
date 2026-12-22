@@ -3,7 +3,8 @@ import { db } from './db.js';
 import { MusicAPI } from './music-api.js';
 import { showNotification } from './notifications.js';
 import { generateFullCSV, generateFullJSON } from './playlist-generator.js';
-import { positionMenu, sanitizeForFilename } from './utils.js';
+import { sanitizeForFilename } from './fileNames.js';
+import { positionMenu } from './menus.js';
 
 const FORMATS = {
     csv: { generate: generateFullCSV, mime: 'text/csv;charset=utf-8' },

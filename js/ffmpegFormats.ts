@@ -1,5 +1,5 @@
 import { ffmpeg } from './ffmpeg';
-import { getExtensionFromBlob } from './utils';
+import { getExtensionFromBlob } from './fileFormats.js';
 
 export interface ProgressEvent {
     stage?: string;

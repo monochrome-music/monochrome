@@ -2,7 +2,7 @@
 // the first bytes of the stream rather than taken from catalog metadata. The
 // source is the codename the backend's picker chose.
 
-import { escapeHtml } from './utils.js';
+import { escapeHtml } from './text.js';
 
 const sourceName = (info) => info?.source || info?.sourceName || 'Auto';
 

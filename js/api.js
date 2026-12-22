@@ -2,7 +2,8 @@ import { listenStream, resolveCatalogId } from './source-picker.js';
 import { ensurePlaybackSession, withPlaybackSession } from './playback-session.js';
 import { tracksStreamerAPI } from './tracks-api.js';
 import { APICache } from './cache.js';
-import { delay, resolveImageUrl } from './utils.js';
+import { resolveImageUrl } from './coverImages.js';
+import { delay } from './scheduling.js';
 import { COVER_PLACEHOLDER, isLegacyCover, legacyCoverUrl } from './covers.js';
 import { devModeSettings } from './storage.js';
 

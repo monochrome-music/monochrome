@@ -1,5 +1,5 @@
 import { setPageMeta } from '../../pageMeta.js';
-import { createPlaceholder } from '../../utils.js';
+import { createPlaceholder } from '../../trackMarkup.js';
 import { SVG_RESET } from '../../icons.js';
 
 // Shown until the live genre list arrives, or when it cannot be loaded

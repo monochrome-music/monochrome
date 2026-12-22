@@ -25,7 +25,9 @@ import { initializePlayerEvents, initializeTrackInteractions, handleTrackAction 
 import { initializeUIInteractions } from './ui-interactions.js';
 import { localLibrary } from './localLibrary.js';
 import { soundData } from './soundData.js';
-import { debounce, escapeHtml, formatCount, normalizeQualityToken } from './utils.js';
+import { normalizeQualityToken } from './audioQuality.js';
+import { debounce } from './scheduling.js';
+import { escapeHtml, formatCount } from './text.js';
 import { sanitizeHttpUrl } from './security.js';
 import { uploadMediaImage } from './mediaUpload.js';
 import { sidePanelManager } from './side-panel.js';

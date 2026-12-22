@@ -1,7 +1,8 @@
 import { db } from '../../db.js';
 import { listeningTracker } from '../../listening-tracker.js';
 import { showNotification } from '../../notifications.js';
-import { createPlaceholder, escapeHtml, formatCount } from '../../utils.js';
+import { escapeHtml, formatCount } from '../../text.js';
+import { createPlaceholder } from '../../trackMarkup.js';
 import { showConfirmDialog } from '../components/index.js';
 
 const TOP_COUNT = 10;

@@ -3,7 +3,8 @@ import { authManager } from './accounts/auth.js';
 import { syncManager } from './accounts/pocketbase.js';
 import { showNotification } from './notifications.js';
 import { SVG_CHECK, SVG_PLUS } from './icons.ts';
-import { copyText, escapeHtml, formatCount, getShareUrl } from './utils.js';
+import { copyText, getShareUrl } from './sharing.js';
+import { escapeHtml, formatCount } from './text.js';
 
 const IMPORT_TYPES = ['csv', 'jspf', 'xspf', 'xml', 'm3u'];
 

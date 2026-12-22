@@ -3,7 +3,9 @@ import { db } from './db.js';
 import { MusicAPI } from './music-api.js';
 import { importToLibrary, parseDynamicCSV, parseJSPF, parseM3U, parseXML, parseXSPF } from './playlist-importer.js';
 import { showAlertDialog } from './ui/components/index.js';
-import { escapeHtml, formatCount, sanitizeForFilename, setButtonLabel } from './utils.js';
+import { setButtonLabel } from './buttonLabel.js';
+import { sanitizeForFilename } from './fileNames.js';
+import { escapeHtml, formatCount } from './text.js';
 
 const PARSERS = { jspf: parseJSPF, xspf: parseXSPF, xml: parseXML, m3u: parseM3U };
 

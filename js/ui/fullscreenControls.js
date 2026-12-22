@@ -2,7 +2,8 @@ import { SVG_EYE, SVG_EYE_OFF, SVG_REPEAT_ONE, SVG_REPEAT, SVG_MUTE, SVG_VOLUME 
 import { sidePanelManager } from '../side-panel.js';
 import { navigate } from '../navigation.js';
 import { visualizerSettings } from '../storage.js';
-import { formatTime, REPEAT_MODE } from '../utils.js';
+import { formatTime } from '../duration.js';
+import { REPEAT_MODE } from '../repeatMode.js';
 import { bindSliderKeys, updateSliderValue } from './components/slider.ts';
 
 export const setFullscreenUIToggleIcon = (button, visualizerOnlyMode) => {

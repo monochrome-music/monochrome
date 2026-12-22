@@ -1,6 +1,7 @@
 import { localLibrary } from '../../localLibrary.js';
 import { contentBlockingSettings } from '../../storage.js';
-import { createPlaceholder, escapeHtml } from '../../utils.js';
+import { escapeHtml } from '../../text.js';
+import { createPlaceholder } from '../../trackMarkup.js';
 import { FALLBACK_GENRES } from './genrePage.js';
 import { SVG_CLOCK, SVG_CLOSE, SVG_SEARCH } from '../../icons.js';
 

@@ -3,7 +3,8 @@ import { authManager, getAuthToken } from './accounts/auth.js';
 import { syncManager } from './accounts/pocketbase.js';
 import { Player } from './player.js';
 import { showNotification } from './notifications.js';
-import { escapeHtml, getTrackArtists } from './utils.js';
+import { escapeHtml } from './text.js';
+import { getTrackArtists } from './trackMetadata.js';
 import { isLegacyCover, legacyCoverUrl } from './covers.js';
 import { sanitizeHttpUrl } from './security.js';
 

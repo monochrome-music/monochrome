@@ -13,7 +13,8 @@ import { db } from '../db.js';
 import { authManager } from '../accounts/auth.js';
 import { syncManager } from '../accounts/pocketbase.js';
 import { modernSettings } from '../ModernSettings.js';
-import { escapeHtml, setButtonLabel } from '../utils.js';
+import { setButtonLabel } from '../buttonLabel.js';
+import { escapeHtml } from '../text.js';
 import { showAlertDialog, showConfirmDialog, showPromptDialog } from '../ui/components/index.js';
 
 export async function initializeInstancesAndDataSettings({ api, ui }) {

@@ -1,6 +1,7 @@
 import { db } from '../../db.js';
 import { autoplaySettings, homePageSettings, contentBlockingSettings, recentActivityManager } from '../../storage.js';
-import { createPlaceholder, escapeHtml } from '../../utils.js';
+import { escapeHtml } from '../../text.js';
+import { createPlaceholder } from '../../trackMarkup.js';
 import { syncManager } from '../../accounts/pocketbase.js';
 
 /** Home page shelves and recommendations. */

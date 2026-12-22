@@ -1,6 +1,9 @@
 import { localLibrary } from '../localLibrary.js';
 import { queueManager } from '../storage.js';
-import { REPEAT_MODE, getTrackTitle, getTrackArtistsHTML, getTrackYearDisplay, formatTime } from '../utils.js';
+import { formatTime } from '../duration.js';
+import { REPEAT_MODE } from '../repeatMode.js';
+import { getTrackArtistsHTML } from '../trackMarkup.js';
+import { getTrackTitle, getTrackYearDisplay } from '../trackMetadata.js';
 import { getPlayerPresenter } from '../playerPresenter.js';
 
 const PLAYBACK_POSITION_KEY = 'monochrome-playback-position';

@@ -5,15 +5,10 @@ import { soundData } from '../soundData.js';
 import { contentBlockingSettings } from '../storage.js';
 import { SVG_VIDEO, SVG_CHECKBOX, SVG_MENU } from '../icons.js';
 import { coverQueryAttr } from '../covers.js';
-import {
-    hasExplicitContent,
-    createQualityBadgeHTML,
-    getTrackTitle,
-    escapeHtml,
-    getTrackSubtitleHTML,
-    formatTime,
-    trackDataStore,
-} from '../utils.js';
+import { formatTime } from '../duration.js';
+import { escapeHtml } from '../text.js';
+import { createQualityBadgeHTML, getTrackSubtitleHTML } from '../trackMarkup.js';
+import { hasExplicitContent, getTrackTitle, trackDataStore } from '../trackMetadata.js';
 import { db } from '../db.js';
 
 const getHeaderHTML = ({ hasSound } = {}) => `

@@ -1,5 +1,14 @@
 import { expect, test, describe, vi } from 'vitest';
-import * as utils from '../utils.js';
+import { formatQualityBadgeText, normalizeQualityToken, pickBestQuality } from '../audioQuality.js';
+import { resolveImageUrl } from '../coverImages.js';
+import { formatTime } from '../duration.js';
+import { buildErrorReportUrl } from '../errorReport.js';
+import { detectAudioFormat } from '../fileFormats.js';
+import { formatPathTemplate, replaceTokens, sanitizeForFilename } from '../fileNames.js';
+import { debounce } from '../scheduling.js';
+import { formatCount } from '../text.js';
+import { createQualityBadgeHTML } from '../trackMarkup.js';
+import { getTrackArtists, getTrackDiscNumber, getTrackTitle } from '../trackMetadata.js';
 import { waveformGenerator } from '../waveform.js';
 
 vi.mock('../ModernSettings.js', () => ({
@@ -18,12 +27,12 @@ vi.mock('../storage.js', () => ({
     trackDateSettings: { useAlbumYear: vi.fn(() => false) },
 }));
 
-describe('utils.js', () => {
+describe('Shared formatting', () => {
     describe('debounce', () => {
         test('can cancel a pending invocation', () => {
             vi.useFakeTimers();
             const callback = vi.fn();
-            const debounced = utils.debounce(callback, 200);
+            const debounced = debounce(callback, 200);
 
             debounced('query');
             debounced.cancel();
@@ -37,7 +46,7 @@ describe('utils.js', () => {
     describe('buildErrorReportUrl', () => {
         test('prefills a GitHub issue and redacts unified playback credentials', () => {
             const reportUrl = new URL(
-                utils.buildErrorReportUrl('Could not find Audio Source', {
+                buildErrorReportUrl('Could not find Audio Source', {
                     track: {
                         id: '12345',
                         title: 'Example Song',
@@ -69,34 +78,34 @@ describe('utils.js', () => {
 
     describe('formatTime', () => {
         test('formats seconds into M:SS', () => {
-            expect(utils.formatTime(0)).toBe('0:00');
-            expect(utils.formatTime(5)).toBe('0:05');
-            expect(utils.formatTime(60)).toBe('1:00');
-            expect(utils.formatTime(65)).toBe('1:05');
+            expect(formatTime(0)).toBe('0:00');
+            expect(formatTime(5)).toBe('0:05');
+            expect(formatTime(60)).toBe('1:00');
+            expect(formatTime(65)).toBe('1:05');
         });
 
         test('formats seconds into H:MM:SS', () => {
-            expect(utils.formatTime(3600)).toBe('1:00:00');
-            expect(utils.formatTime(3665)).toBe('1:01:05');
+            expect(formatTime(3600)).toBe('1:00:00');
+            expect(formatTime(3665)).toBe('1:01:05');
         });
 
         test('handles NaN', () => {
-            expect(utils.formatTime(NaN)).toBe('0:00');
+            expect(formatTime(NaN)).toBe('0:00');
         });
     });
 
     describe('sanitizeForFilename', () => {
         test('replaces invalid characters with underscores', () => {
-            expect(utils.sanitizeForFilename('a/b:c*d?e"f<g>h|i')).toBe('a_b_c_d_e_f_g_h_i');
+            expect(sanitizeForFilename('a/b:c*d?e"f<g>h|i')).toBe('a_b_c_d_e_f_g_h_i');
         });
 
         test('collapses multiple spaces and trims', () => {
-            expect(utils.sanitizeForFilename('  hello   world  ')).toBe('hello world');
+            expect(sanitizeForFilename('  hello   world  ')).toBe('hello world');
         });
 
         test('returns "Unknown" for empty input', () => {
-            expect(utils.sanitizeForFilename('')).toBe('Unknown');
-            expect(utils.sanitizeForFilename(null)).toBe('Unknown');
+            expect(sanitizeForFilename('')).toBe('Unknown');
+            expect(sanitizeForFilename(null)).toBe('Unknown');
         });
     });
 
@@ -104,13 +113,13 @@ describe('utils.js', () => {
         test('replaces tokens in template', () => {
             const template = '{artist} - {title}';
             const tokens = { artist: 'Artist', title: 'Title' };
-            expect(utils.replaceTokens(template, tokens)).toBe('Artist - Title');
+            expect(replaceTokens(template, tokens)).toBe('Artist - Title');
         });
 
         test('leaves unknown tokens as is', () => {
             const template = '{artist} - {unknown}';
             const tokens = { artist: 'Artist' };
-            expect(utils.replaceTokens(template, tokens)).toBe('Artist - {unknown}');
+            expect(replaceTokens(template, tokens)).toBe('Artist - {unknown}');
         });
     });
 
@@ -124,152 +133,114 @@ describe('utils.js', () => {
                 discNumber: 1,
             };
             const template = '{artist}/{album}/{trackNumber} - {title}';
-            expect(utils.formatPathTemplate(template, data)).toBe('Artist/Album/01 - Title');
+            expect(formatPathTemplate(template, data)).toBe('Artist/Album/01 - Title');
         });
 
         test('strips . and .. segments', () => {
             const data = { artist: '..', title: '.' };
             const template = '{artist}/{title}/song';
-            expect(utils.formatPathTemplate(template, data)).toBe('song');
+            expect(formatPathTemplate(template, data)).toBe('song');
         });
     });
 
     describe('detectAudioFormat', () => {
         test('detects flac', () => {
             const view = new DataView(new Uint8Array([0x66, 0x4c, 0x61, 0x43]).buffer);
-            expect(utils.detectAudioFormat(view)).toBe('flac');
+            expect(detectAudioFormat(view)).toBe('flac');
         });
 
         test('detects mp4', () => {
             const view = new DataView(new Uint8Array([0, 0, 0, 0, 0x66, 0x74, 0x79, 0x70]).buffer);
-            expect(utils.detectAudioFormat(view)).toBe('mp4');
+            expect(detectAudioFormat(view)).toBe('mp4');
         });
 
         test('detects mp3 (ID3)', () => {
             const view = new DataView(new Uint8Array([0x49, 0x44, 0x33]).buffer);
-            expect(utils.detectAudioFormat(view)).toBe('mp3');
+            expect(detectAudioFormat(view)).toBe('mp3');
         });
 
         test('detects ogg', () => {
             const view = new DataView(new Uint8Array([0x4f, 0x67, 0x67, 0x53]).buffer);
-            expect(utils.detectAudioFormat(view)).toBe('ogg');
+            expect(detectAudioFormat(view)).toBe('ogg');
         });
 
         test('returns null for unknown format', () => {
             const view = new DataView(new Uint8Array([0, 0, 0, 0]).buffer);
-            expect(utils.detectAudioFormat(view)).toBeNull();
+            expect(detectAudioFormat(view)).toBeNull();
         });
     });
 
     describe('normalizeQualityToken', () => {
         test('normalizes various quality strings', () => {
-            expect(utils.normalizeQualityToken('HIFI')).toBe('LOSSLESS');
-            expect(utils.normalizeQualityToken('SD_HIGH')).toBe('HIGH');
-            expect(utils.normalizeQualityToken('LD')).toBe('LOW');
+            expect(normalizeQualityToken('HIFI')).toBe('LOSSLESS');
+            expect(normalizeQualityToken('SD_HIGH')).toBe('HIGH');
+            expect(normalizeQualityToken('LD')).toBe('LOW');
         });
 
         test('folds legacy Hi-Res and Atmos tiers into LOSSLESS', () => {
-            expect(utils.normalizeQualityToken('HI_RES_LOSSLESS')).toBe('LOSSLESS');
-            expect(utils.normalizeQualityToken('MASTER')).toBe('LOSSLESS');
-            expect(utils.normalizeQualityToken('ATMOS')).toBe('LOSSLESS');
-            expect(utils.normalizeQualityToken('DOLBY_ATMOS_AC4_LOW')).toBe('LOSSLESS');
+            expect(normalizeQualityToken('HI_RES_LOSSLESS')).toBe('LOSSLESS');
+            expect(normalizeQualityToken('MASTER')).toBe('LOSSLESS');
+            expect(normalizeQualityToken('ATMOS')).toBe('LOSSLESS');
+            expect(normalizeQualityToken('DOLBY_ATMOS_AC4_LOW')).toBe('LOSSLESS');
         });
 
         test('returns null for unknown quality', () => {
-            expect(utils.normalizeQualityToken('UNKNOWN')).toBeNull();
+            expect(normalizeQualityToken('UNKNOWN')).toBeNull();
         });
     });
 
     describe('pickBestQuality', () => {
         test('picks the highest quality from list', () => {
-            expect(utils.pickBestQuality(['HIGH', 'LOSSLESS', 'LOW'])).toBe('LOSSLESS');
-            expect(utils.pickBestQuality(['LOW', 'HIGH'])).toBe('HIGH');
+            expect(pickBestQuality(['HIGH', 'LOSSLESS', 'LOW'])).toBe('LOSSLESS');
+            expect(pickBestQuality(['LOW', 'HIGH'])).toBe('HIGH');
         });
     });
 
     describe('getTrackTitle', () => {
         test('returns title with version if present', () => {
-            expect(utils.getTrackTitle({ title: 'Song', version: 'Remix' })).toBe('Song (Remix)');
+            expect(getTrackTitle({ title: 'Song', version: 'Remix' })).toBe('Song (Remix)');
         });
 
         test('returns just title if no version', () => {
-            expect(utils.getTrackTitle({ title: 'Song' })).toBe('Song');
+            expect(getTrackTitle({ title: 'Song' })).toBe('Song');
         });
 
         test('returns fallback if no title', () => {
-            expect(utils.getTrackTitle({}, { fallback: 'No Title' })).toBe('No Title');
+            expect(getTrackTitle({}, { fallback: 'No Title' })).toBe('No Title');
         });
     });
 
     describe('getTrackArtists', () => {
         test('joins multiple artists', () => {
             const track = { artists: [{ name: 'A' }, { name: 'B' }] };
-            expect(utils.getTrackArtists(track)).toBe('A, B');
+            expect(getTrackArtists(track)).toBe('A, B');
         });
 
         test('returns fallback if no artists', () => {
-            expect(utils.getTrackArtists({})).toBe('Unknown Artist');
+            expect(getTrackArtists({})).toBe('Unknown Artist');
         });
     });
 
     describe('getTrackDiscNumber', () => {
         test('extracts disc number from various properties', () => {
-            expect(utils.getTrackDiscNumber({ discNumber: 2 })).toBe(2);
-            expect(utils.getTrackDiscNumber({ volumeNumber: 3 })).toBe(3);
-            expect(utils.getTrackDiscNumber({ mediaNumber: 4 })).toBe(4);
+            expect(getTrackDiscNumber({ discNumber: 2 })).toBe(2);
+            expect(getTrackDiscNumber({ volumeNumber: 3 })).toBe(3);
+            expect(getTrackDiscNumber({ mediaNumber: 4 })).toBe(4);
         });
 
         test('returns null for invalid values', () => {
-            expect(utils.getTrackDiscNumber({ discNumber: 0 })).toBeNull();
-            expect(utils.getTrackDiscNumber({ discNumber: 'abc' })).toBeNull();
-        });
-    });
-
-    describe('tryCatch', () => {
-        test('executes sync function', () => {
-            const fn = vi.fn(() => 'success');
-            const onError = vi.fn();
-            expect(utils.tryCatch(fn, onError)).toBe('success');
-            expect(onError).not.toHaveBeenCalled();
-        });
-
-        test('handles sync error', () => {
-            const error = new Error('fail');
-            const fn = vi.fn(() => {
-                throw error;
-            });
-            const onError = vi.fn((err) => err.message);
-            expect(utils.tryCatch(fn, onError)).toBe('fail');
-            expect(onError).toHaveBeenCalledWith(error);
-        });
-
-        test('executes async function', async () => {
-            const fn = vi.fn(async () => 'success');
-            const onError = vi.fn();
-            const result = await utils.tryCatch(fn, onError);
-            expect(result).toBe('success');
-            expect(onError).not.toHaveBeenCalled();
-        });
-
-        test('handles async error', async () => {
-            const error = new Error('fail');
-            const fn = vi.fn(async () => {
-                throw error;
-            });
-            const onError = vi.fn(async (err) => err.message);
-            const result = await utils.tryCatch(fn, onError);
-            expect(result).toBe('fail');
-            expect(onError).toHaveBeenCalledWith(error);
+            expect(getTrackDiscNumber({ discNumber: 0 })).toBeNull();
+            expect(getTrackDiscNumber({ discNumber: 'abc' })).toBeNull();
         });
     });
 
     describe('formatQualityBadgeText', () => {
         test('formats FLAC 16/44.1 and FLAC 24/192 with exact bit depth and sample rate', () => {
             expect(
-                utils.formatQualityBadgeText({ bitDepth: 16, sampleRateHz: 44100, codec: 'flac', quality: 'LOSSLESS' })
+                formatQualityBadgeText({ bitDepth: 16, sampleRateHz: 44100, codec: 'flac', quality: 'LOSSLESS' })
             ).toBe('FLAC 16/44.1');
             expect(
-                utils.formatQualityBadgeText({
+                formatQualityBadgeText({
                     bitDepth: 24,
                     sampleRateHz: 192000,
                     codec: 'flac',
@@ -277,7 +248,7 @@ describe('utils.js', () => {
                 })
             ).toBe('HD 24/192');
             expect(
-                utils.formatQualityBadgeText({
+                formatQualityBadgeText({
                     bitDepth: 24,
                     sampleRateHz: 96000,
                     codec: 'flac',
@@ -285,7 +256,7 @@ describe('utils.js', () => {
                 })
             ).toBe('HD 24/96');
             expect(
-                utils.formatQualityBadgeText({
+                formatQualityBadgeText({
                     bitDepth: 24,
                     sampleRateHz: 48000,
                     codec: 'flac',
@@ -293,7 +264,7 @@ describe('utils.js', () => {
                 })
             ).toBe('HD 24/48');
             expect(
-                utils.formatQualityBadgeText({
+                formatQualityBadgeText({
                     bit_depth: 24,
                     sample_rate_hz: 96000,
                     codec: 'flac',
@@ -301,7 +272,7 @@ describe('utils.js', () => {
                 })
             ).toBe('HD 24/96');
             expect(
-                utils.formatQualityBadgeText({
+                formatQualityBadgeText({
                     bitDepth: 16,
                     sampleRateHz: 44100,
                     codec: 'flac',
@@ -311,21 +282,21 @@ describe('utils.js', () => {
         });
 
         test('falls back to FLAC for lossless when bit depth/sample rate are missing', () => {
-            expect(utils.formatQualityBadgeText({ quality: 'LOSSLESS', codec: 'flac' })).toBe('FLAC');
-            expect(utils.formatQualityBadgeText(null, null, 'LOSSLESS')).toBe('FLAC');
+            expect(formatQualityBadgeText({ quality: 'LOSSLESS', codec: 'flac' })).toBe('FLAC');
+            expect(formatQualityBadgeText(null, null, 'LOSSLESS')).toBe('FLAC');
         });
 
         test('formats lossy formats with bitrate', () => {
-            expect(utils.formatQualityBadgeText({ codec: 'mp3', bitrateKbps: 320 })).toBe('MP3 320k');
-            expect(utils.formatQualityBadgeText({ codec: 'aac', bitrateKbps: 96 })).toBe('AAC 96k');
-            expect(utils.formatQualityBadgeText({ codec: 'opus', bitrateKbps: 132 })).toBe('Opus 132k');
-            expect(utils.formatQualityBadgeText({ codec: 'opus', bitrateKbps: 138 })).toBe('Opus 138k');
+            expect(formatQualityBadgeText({ codec: 'mp3', bitrateKbps: 320 })).toBe('MP3 320k');
+            expect(formatQualityBadgeText({ codec: 'aac', bitrateKbps: 96 })).toBe('AAC 96k');
+            expect(formatQualityBadgeText({ codec: 'opus', bitrateKbps: 132 })).toBe('Opus 132k');
+            expect(formatQualityBadgeText({ codec: 'opus', bitrateKbps: 138 })).toBe('Opus 138k');
         });
     });
 
     describe('createQualityBadgeHTML', () => {
         test('uses detailed live playback quality when it is available on the track', () => {
-            const badge = utils.createQualityBadgeHTML({
+            const badge = createQualityBadgeHTML({
                 audioQuality: 'HI_RES_LOSSLESS',
                 playbackQualityInfo: {
                     codec: 'flac',
@@ -400,23 +371,23 @@ describe('utils.js', () => {
 
     describe('formatCount', () => {
         test('uses the singular only for exactly one and groups thousands', () => {
-            expect(utils.formatCount(0, 'Track')).toBe('0 Tracks');
-            expect(utils.formatCount(1, 'Track')).toBe('1 Track');
-            expect(utils.formatCount(1234, 'Track')).toBe('1,234 Tracks');
+            expect(formatCount(0, 'Track')).toBe('0 Tracks');
+            expect(formatCount(1, 'Track')).toBe('1 Track');
+            expect(formatCount(1234, 'Track')).toBe('1,234 Tracks');
         });
     });
 
     describe('resolveImageUrl', () => {
         test('expands a bare image UUID into a sized URL', () => {
-            expect(utils.resolveImageUrl('0a1b2c3d-1111-2222-3333-444455556666', '640')).toBe(
+            expect(resolveImageUrl('0a1b2c3d-1111-2222-3333-444455556666', '640')).toBe(
                 'https://resources.tidal.com/images/0a1b2c3d/1111/2222/3333/444455556666/640x640.jpg'
             );
         });
 
         test('keeps complete URLs and returns null for references without a host', () => {
-            expect(utils.resolveImageUrl('https://example.com/a.jpg')).toBe('https://example.com/a.jpg');
-            expect(utils.resolveImageUrl('12345')).toBeNull();
-            expect(utils.resolveImageUrl(undefined)).toBeNull();
+            expect(resolveImageUrl('https://example.com/a.jpg')).toBe('https://example.com/a.jpg');
+            expect(resolveImageUrl('12345')).toBeNull();
+            expect(resolveImageUrl(undefined)).toBeNull();
         });
     });
 });

@@ -1,4 +1,4 @@
-import { buildErrorReportUrl } from './utils.js';
+import { buildErrorReportUrl } from './errorReport.js';
 import { SVG_CLOSE } from './icons.ts';
 
 let notificationContainer = null;

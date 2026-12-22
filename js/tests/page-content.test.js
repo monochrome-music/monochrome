@@ -7,7 +7,7 @@ import { listeningTracker } from '../listening-tracker.js';
 import { setPageMeta } from '../pageMeta.js';
 import { getFaqSchema, PAGES, SITE_ORIGIN } from '../siteMeta.js';
 import { formatListeningTime } from '../ui/pages/statsPage.js';
-import { getTrackSubtitleHTML } from '../utils.js';
+import { getTrackSubtitleHTML } from '../trackMarkup.js';
 
 const subtitle = (track, context) => {
     const element = document.createElement('div');

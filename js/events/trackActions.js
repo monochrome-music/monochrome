@@ -1,13 +1,9 @@
-import {
-    copyText,
-    createPlaceholder,
-    escapeHtml,
-    formatCount,
-    formatQualityBadgeText,
-    formatTime,
-    getShareUrl,
-    getTrackArtists,
-} from '../utils.js';
+import { formatQualityBadgeText } from '../audioQuality.js';
+import { formatTime } from '../duration.js';
+import { copyText, getShareUrl } from '../sharing.js';
+import { escapeHtml, formatCount } from '../text.js';
+import { createPlaceholder } from '../trackMarkup.js';
+import { getTrackArtists } from '../trackMetadata.js';
 import { sanitizeHttpUrl } from '../security.js';
 import {
     contentBlockingSettings,

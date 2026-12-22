@@ -2,17 +2,10 @@ import { setPageMeta } from '../../pageMeta.js';
 import { TRACKLIST_HEADER_HTML } from '../trackRows.js';
 import { db } from '../../db.js';
 import { contentBlockingSettings, recentActivityManager } from '../../storage.js';
-import {
-    escapeHtml,
-    hasExplicitContent,
-    formatCount,
-    formatDuration,
-    formatTime,
-    calculateTotalDuration,
-    createQualityBadgeHTML,
-    getTrackArtistsHTML,
-    getTrackArtists,
-} from '../../utils.js';
+import { formatDuration, formatTime, calculateTotalDuration } from '../../duration.js';
+import { escapeHtml, formatCount } from '../../text.js';
+import { createQualityBadgeHTML, getTrackArtistsHTML } from '../../trackMarkup.js';
+import { hasExplicitContent, getTrackArtists } from '../../trackMetadata.js';
 import { playTracks } from '../../collectionActions.js';
 
 /** Album, mix, and single track pages. */

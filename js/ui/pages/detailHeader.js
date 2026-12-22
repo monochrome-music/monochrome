@@ -1,7 +1,8 @@
 import { setPageMeta } from '../../pageMeta.js';
 import { db } from '../../db.js';
 import { findKnownItem, findMovedItem } from '../../movedItems.js';
-import { createPlaceholder, trackDataStore } from '../../utils.js';
+import { createPlaceholder } from '../../trackMarkup.js';
+import { trackDataStore } from '../../trackMetadata.js';
 
 export const toPlainText = (html) =>
     new DOMParser()

@@ -2,7 +2,7 @@ import { SVG_CLOSE, SVG_SKIP_BACK_TIME, SVG_SKIP_FORWARD_TIME } from './icons.js
 import { showNotification } from './notifications.js';
 import { sidePanelManager } from './side-panel.js';
 import { SKIP_SECONDS_OPTIONS, STUDIO_DEFAULTS, STUDIO_LIMITS, studioSettings } from './storage.js';
-import { formatTime } from './utils.js';
+import { formatTime } from './duration.js';
 
 // Playing a 440 Hz recording at 432 Hz lowers it by 1200 * log2(440 / 432) cents
 const CENTS_TO_432_HZ = -32;

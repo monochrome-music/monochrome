@@ -1,6 +1,6 @@
 import { MediaSession } from '@capgo/capacitor-media-session';
 import { audioContextManager } from '../audio-context.js';
-import { getTrackTitle, getTrackArtists } from '../utils.js';
+import { getTrackTitle, getTrackArtists } from '../trackMetadata.js';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
 /** Lock screen and system media controls. */

@@ -1,5 +1,6 @@
 import { db } from '../../db.js';
-import { createPlaceholder, formatCount } from '../../utils.js';
+import { formatCount } from '../../text.js';
+import { createPlaceholder } from '../../trackMarkup.js';
 import { showConfirmDialog } from '../components/index.js';
 import { syncManager } from '../../accounts/pocketbase.js';
 import { showNotification } from '../../notifications.js';

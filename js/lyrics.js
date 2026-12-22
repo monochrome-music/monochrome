@@ -1,7 +1,9 @@
 //js/lyrics.js
 import { triggerDownload } from './fileDownload.ts';
 import { showNotification } from './notifications.js';
-import { getTrackTitle, getTrackArtists, buildTrackFilename, escapeHtml } from './utils.js';
+import { buildTrackFilename } from './fileNames.js';
+import { escapeHtml } from './text.js';
+import { getTrackTitle, getTrackArtists } from './trackMetadata.js';
 import { SVG_CLOSE, SVG_MINUS, SVG_PLUS, SVG_RESET, SVG_LANGUAGES, SVG_ELLIPSIS, SVG_SPEECH } from './icons.js';
 import { sidePanelManager } from './side-panel.js';
 import { disableBlurEffectsSettings } from './storage.js';

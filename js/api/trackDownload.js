@@ -1,19 +1,15 @@
 import { triggerDownload } from '../fileDownload.ts';
-import {
-    normalizeQualityToken,
-    getTrackDiscNumber,
-    getTrackCoverId,
-    getCoverBlob,
-    getExtensionFromBlob,
-    RATE_LIMIT_ERROR_MESSAGE,
-} from '../utils.js';
+import { normalizeQualityToken } from '../audioQuality.js';
+import { getCoverBlob } from '../coverImages.js';
+import { RATE_LIMIT_ERROR_MESSAGE } from '../errorReport.js';
+import { getExtensionFromBlob } from '../fileFormats.js';
+import { getTrackDiscNumber, getTrackCoverId } from '../trackMetadata.js';
 import { findNestedValue } from './streams.js';
 import { isCustomFormat } from '../ffmpegFormats.ts';
 import { fetchAlternate, fetchListen, listenStream, resolveCatalogId } from '../source-picker.js';
 import { isSourceId, tracksStreamerAPI } from '../tracks-api.js';
 import { ReplayGain, EnrichedAlbum, TrackAlbum, EnrichedTrack } from '../container-classes.js';
 import { loadFfmpeg, ffmpeg, FfmpegError } from '../ffmpeg.js';
-import { getProxyUrl } from '../proxy-utils.js';
 import { resolveDownloadTotalBytes } from '../downloadProgressUtils.js';
 import { readBodyWithWatchdog } from '../download-stream.js';
 import { readHedged } from '../download-hedge.js';
@@ -332,7 +328,7 @@ export const trackDownload = {
                     }
                     if (!blob) throw lastError || new Error('Download failed');
                 } else {
-                    const response = await fetch(getProxyUrl(streamUrl), {
+                    const response = await fetch(streamUrl, {
                         cache: 'no-store',
                         signal: options.signal,
                     });

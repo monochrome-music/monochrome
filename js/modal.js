@@ -1,5 +1,5 @@
 import { SVG_CHECK, SVG_CLOSE, SVG_TRASH } from './icons.ts';
-import { escapeHtml } from './utils.js';
+import { escapeHtml } from './text.js';
 
 const CLOSE_SELECTORS = [
     '[data-modal-close]',

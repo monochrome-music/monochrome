@@ -11,7 +11,7 @@ import {
 import { authManager } from '../accounts/auth.js';
 import { showConfirmDialog } from '../ui/components/index.js';
 import { sanitizeHttpUrl } from '../security.js';
-import { setButtonLabel } from '../utils.js';
+import { setButtonLabel } from '../buttonLabel.js';
 
 export function initializeAccountAndScrobblingSettings({ scrobbler }) {
     // Initialize account system UI & Settings

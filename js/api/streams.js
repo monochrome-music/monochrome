@@ -1,4 +1,4 @@
-import { normalizeQualityToken } from '../utils.js';
+import { normalizeQualityToken } from '../audioQuality.js';
 import { devModeSettings } from '../storage.js';
 
 /** Finds the first truthy value stored under a key, however deeply it is nested. */

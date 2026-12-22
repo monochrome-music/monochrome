@@ -12,7 +12,9 @@ import {
     trackSelection,
 } from './trackSelection.js';
 import { TYPE_LABELS, handleTrackAction } from './trackActions.js';
-import { escapeHtml, formatCount, positionMenu, trackDataStore } from '../utils.js';
+import { positionMenu } from '../menus.js';
+import { escapeHtml, formatCount } from '../text.js';
+import { trackDataStore } from '../trackMetadata.js';
 import { autoplaySettings, contentBlockingSettings, downloadQualitySettings } from '../storage.js';
 import { showNotification } from '../notifications.js';
 import { downloadTrackWithMetadata } from '../downloads.js';

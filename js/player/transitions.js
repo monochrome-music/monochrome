@@ -1,5 +1,4 @@
-import { getProxyUrl } from '../proxy-utils.js';
-import { REPEAT_MODE } from '../utils.js';
+import { REPEAT_MODE } from '../repeatMode.js';
 import { contentBlockingSettings } from '../storage.js';
 import { waveformGenerator } from '../waveform.js';
 import { audioContextManager } from '../audio-context.js';
@@ -73,7 +72,7 @@ export const playerTransitions = {
                         preloader.removeAttribute('src');
                         preloader.load();
                         preloader.preload = 'auto';
-                        preloader.src = getProxyUrl(streamUrl);
+                        preloader.src = streamUrl;
                         preloader.load();
                         crossfadeStreamInfo.preloader = preloader;
                         crossfadeStreamInfo.preloadedUrl = preloader.src;
@@ -281,7 +280,7 @@ export const playerTransitions = {
                 nextElement.playbackRate = oldElement.playbackRate;
                 nextElement.preservesPitch = oldElement.preservesPitch;
 
-                const targetUrl = getProxyUrl(streamInfo.url);
+                const targetUrl = streamInfo.url;
                 const alreadyPreloaded =
                     streamInfo.preloader === nextElement &&
                     (streamInfo.preloadedUrl === nextElement.src || targetUrl === nextElement.src);

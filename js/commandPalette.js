@@ -1,4 +1,5 @@
-import { debounce, escapeHtml, formatCount } from './utils.js';
+import { debounce } from './scheduling.js';
+import { escapeHtml, formatCount } from './text.js';
 import { saveTracksToFavorites } from './favorites.js';
 import { getShortcutKeys, showCustomizeShortcuts } from './shortcutDialogs.js';
 import Fuse from 'fuse.js';

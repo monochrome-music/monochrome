@@ -1,4 +1,4 @@
-import { sanitizeForFilename } from './utils.js';
+import { sanitizeForFilename } from './fileNames.js';
 
 /** Writes the playlist tags and one entry per track. Tracks without a resolved path are left out. */
 function m3uEntries(playlist, tracks, { pathResolver, audioExtension, trackPaths, durationSuffix = '' }) {

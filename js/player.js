@@ -1,15 +1,11 @@
 import { localLibrary } from './localLibrary.js';
 import { setPlayingTitle } from './pageMeta.js';
-import {
-    normalizeQualityToken,
-    REPEAT_MODE,
-    getTrackTitle,
-    getTrackArtistsHTML,
-    getTrackYearDisplay,
-    getTrackArtists,
-    formatTime,
-    escapeHtml,
-} from './utils.js';
+import { normalizeQualityToken } from './audioQuality.js';
+import { formatTime } from './duration.js';
+import { REPEAT_MODE } from './repeatMode.js';
+import { escapeHtml } from './text.js';
+import { getTrackArtistsHTML } from './trackMarkup.js';
+import { getTrackTitle, getTrackYearDisplay, getTrackArtists } from './trackMetadata.js';
 import { isIos, isSafari } from './platform-detection.js';
 import {
     radioSettings,
@@ -22,7 +18,6 @@ import {
 } from './storage.js';
 import { audioContextManager } from './audio-context.js';
 import { getReplayGainScale } from './replay-gain.js';
-import { getProxyUrl } from './proxy-utils.js';
 import { getPlayerPresenter } from './playerPresenter.js';
 import { withPlaybackSession } from './playback-session.js';
 import { showNotification } from './notifications.js';
@@ -268,7 +263,7 @@ export class Player {
         element.removeAttribute('src');
         element.load();
         element.preload = singleUse ? 'none' : 'auto';
-        element.src = getProxyUrl(streamUrl);
+        element.src = streamUrl;
         // Safari needs an explicit load after replacing a failed source.
         element.load();
     }

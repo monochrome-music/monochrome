@@ -1,4 +1,6 @@
-import { createQualityBadgeHTML, getTrackArtists, escapeHtml } from '../utils.js';
+import { escapeHtml } from '../text.js';
+import { createQualityBadgeHTML } from '../trackMarkup.js';
+import { getTrackArtists } from '../trackMetadata.js';
 import { sidePanelManager } from '../side-panel.js';
 import { visualizerSettings, fullscreenCoverNoRoundSettings } from '../storage.js';
 import { clearFullscreenLyricsSync, renderLyricsInFullscreen } from '../lyrics.js';

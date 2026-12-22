@@ -1,7 +1,8 @@
 import { contentBlockingSettings, recentActivityManager } from '../../storage.js';
 import { setPageMeta } from '../../pageMeta.js';
 import { createModal } from '../../modal.js';
-import { escapeHtml, trackDataStore } from '../../utils.js';
+import { escapeHtml } from '../../text.js';
+import { trackDataStore } from '../../trackMetadata.js';
 import { navigate } from '../../navigation.js';
 import { renderSocialLinksHTML } from '../../social-links.js';
 import { db } from '../../db.js';

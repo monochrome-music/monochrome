@@ -1,13 +1,8 @@
 //js/ui-interactions.js
-import {
-    getTrackTitle,
-    getTrackArtists,
-    escapeHtml,
-    createQualityBadgeHTML,
-    formatQualityBadgeText,
-    createPlaceholder,
-    formatCount,
-} from './utils.js';
+import { formatQualityBadgeText } from './audioQuality.js';
+import { escapeHtml, formatCount } from './text.js';
+import { createQualityBadgeHTML, createPlaceholder } from './trackMarkup.js';
+import { getTrackTitle, getTrackArtists } from './trackMetadata.js';
 import { sidePanelManager } from './side-panel.js';
 import { openContextMenu } from './events.js';
 import { saveTracksToFavorites } from './favorites.js';

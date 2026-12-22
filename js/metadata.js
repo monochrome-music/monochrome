@@ -1,4 +1,6 @@
-import { getCoverBlob, getTrackTitle, getMimeType, getTrackCoverId, getFullArtistArray } from './utils.js';
+import { getCoverBlob } from './coverImages.js';
+import { getMimeType } from './fileFormats.js';
+import { getTrackTitle, getTrackCoverId, getFullArtistArray } from './trackMetadata.js';
 import { addMetadataWithTagLib } from './taglib.ts';
 import { LyricsManager } from './lyrics.js';
 import { Mp4Stik } from './taglib.types.ts';

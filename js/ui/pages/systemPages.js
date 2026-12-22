@@ -3,7 +3,7 @@ import { areListeningPartiesDisabled, partyManager } from '../../listening-party
 import { navigate } from '../../navigation.js';
 import { authManager } from '../../accounts/auth.js';
 import { AUTH_BASE_URL } from '../../accounts/config.js';
-import { escapeHtml } from '../../utils.js';
+import { escapeHtml } from '../../text.js';
 import { SVG_USER, SVG_TRASH } from '../../icons.js';
 import {
     renderUnreleasedPage as renderUnreleasedTrackerPage,

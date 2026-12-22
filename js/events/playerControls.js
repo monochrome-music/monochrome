@@ -1,4 +1,7 @@
-import { REPEAT_MODE, formatCount, formatTime, getTrackArtists, getTrackTitle } from '../utils.js';
+import { formatTime } from '../duration.js';
+import { REPEAT_MODE } from '../repeatMode.js';
+import { formatCount } from '../text.js';
+import { getTrackArtists, getTrackTitle } from '../trackMetadata.js';
 import { crossfadeSettings, donationPromptSettings, silenceRemovalSettings, waveformSettings } from '../storage.js';
 import { showNotification } from '../notifications.js';
 import { clearPlaybackSession, isPlaybackSessionRejected, withPlaybackSession } from '../playback-session.js';

@@ -53,7 +53,7 @@ import SI_WIKIPEDIA from '!simpleicons/wikipedia.svg?svg&fill=currentColor&icon'
 import SI_WIKIDATA from '!simpleicons/wikidata.svg?svg&fill=currentColor&icon';
 import SI_IMDB from '!simpleicons/imdb.svg?svg&fill=currentColor&icon';
 import { SVG_GLOBE } from './icons.ts';
-import { escapeHtml } from './utils.js';
+import { escapeHtml } from './text.js';
 
 function letterIcon(ch) {
     return (size = 20) =>

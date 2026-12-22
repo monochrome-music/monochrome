@@ -1,5 +1,5 @@
 import { losslessContainerSettings } from './storage';
-import { getExtensionFromBlob } from './utils';
+import { getExtensionFromBlob } from './fileFormats.js';
 import { rebuildFlacWithoutMetadata } from './metadata.flac.js';
 import {
     type ProgressEvent,

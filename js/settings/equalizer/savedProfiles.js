@@ -1,7 +1,7 @@
 import { calculateBiquadResponse } from '../../autoeq-engine.js';
 import { equalizerSettings } from '../../storage.js';
 import { SVG_CHECK, SVG_BIN } from '../../icons.ts';
-import { escapeHtml } from '../../utils.js';
+import { escapeHtml } from '../../text.js';
 import { TARGETS } from '../../autoeq-data.js';
 import { audioContextManager } from '../../audio-context.js';
 

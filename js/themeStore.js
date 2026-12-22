@@ -4,7 +4,7 @@ import { authManager } from './accounts/auth.js';
 import { authApi } from './accounts/authApi.js';
 import { navigate } from './navigation.js';
 import { SVG_BIN, SVG_SQUARE_PEN } from './icons.js';
-import { setButtonLabel } from './utils.js';
+import { setButtonLabel } from './buttonLabel.js';
 import { showAlertDialog, showConfirmDialog } from './ui/components/index.js';
 import { setThemeStyle, themeManager } from './storage.js';
 import { buildStoreThemeCss, pickTextColor } from './storage/themeColors.js';

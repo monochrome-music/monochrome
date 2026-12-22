@@ -2,7 +2,7 @@ import { downloadTextFile } from '../../fileDownload.ts';
 import { addCustomTarget, bindResponseImport } from './responseImport.js';
 import { TARGETS } from '../../autoeq-data.js';
 import { runAutoEqAlgorithm } from '../../autoeq-engine.js';
-import { formatCount } from '../../utils.js';
+import { formatCount } from '../../text.js';
 import { equalizerSettings } from '../../storage.js';
 import { audioContextManager } from '../../audio-context.js';
 
