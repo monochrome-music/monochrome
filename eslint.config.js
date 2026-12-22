@@ -1,7 +1,6 @@
 import js from '@eslint/js';
 import globals from 'globals';
 import prettierConfig from 'eslint-config-prettier';
-import tsParser from '@typescript-eslint/parser';
 import tseslint from 'typescript-eslint';
 import { defineConfig } from 'eslint/config';
 
@@ -26,7 +25,7 @@ export default defineConfig(
     tseslint.configs.recommendedTypeChecked,
     {
         languageOptions: {
-            parser: tsParser,
+            parser: tseslint.parser,
             parserOptions: {
                 project: './tsconfig-eslint.json',
             },

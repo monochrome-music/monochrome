@@ -28,6 +28,7 @@ npm run test:headless
 node --test tests/frontend-interactions.test.mjs
 npm run test:e2e
 npm run build
+npm run test:build
 npm audit --omit=dev --audit-level=high
 ```
 

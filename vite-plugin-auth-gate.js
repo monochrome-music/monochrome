@@ -5,6 +5,10 @@ import cookieSession from 'cookie-session';
 import { loadEnv } from 'vite';
 
 const MAX_JSON_BODY_BYTES = 64 * 1024;
+const DEFAULT_SESSION_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const VERIFY_TIMEOUT_MS = 10_000;
+
+const getSessionMaxAge = (env) => Number(env.SESSION_MAX_AGE) || DEFAULT_SESSION_MAX_AGE_MS;
 
 export class PayloadTooLargeError extends Error {
     constructor() {
@@ -71,6 +75,7 @@ export function isSameOriginRequest(req) {
 }
 
 export async function verifyAuthToken(body, env, fetchFn = globalThis.fetch) {
+    const signal = AbortSignal.timeout(VERIFY_TIMEOUT_MS);
     if (!body || typeof body !== 'object') {
         return { ok: false, status: 400, error: 'Missing request payload' };
     }
@@ -103,6 +108,7 @@ export async function verifyAuthToken(body, env, fetchFn = globalThis.fetch) {
             headers: {
                 Authorization: `Bearer ${token}`,
             },
+            signal,
         });
         if (!response.ok) {
             return { ok: false, status: 401, error: 'Invalid session token' };
@@ -120,13 +126,15 @@ export async function verifyAuthToken(body, env, fetchFn = globalThis.fetch) {
     }
 
     if (env.APPWRITE_ENDPOINT && env.APPWRITE_PROJECT_ID) {
-        const verifyUrl = new URL('/account', env.APPWRITE_ENDPOINT).href;
+        // The endpoint carries a version path, such as /v1, that an absolute path would drop
+        const verifyUrl = new URL(`${env.APPWRITE_ENDPOINT.replace(/\/+$/, '')}/account`).href;
         const response = await fetchFn(verifyUrl, {
             method: 'GET',
             headers: {
                 'X-Appwrite-Project': env.APPWRITE_PROJECT_ID,
                 'X-Appwrite-JWT': token,
             },
+            signal,
         });
         if (!response.ok) {
             return { ok: false, status: 401, error: 'Invalid Appwrite session' };
@@ -150,6 +158,7 @@ export async function verifyAuthToken(body, env, fetchFn = globalThis.fetch) {
             headers: {
                 Authorization: `Bearer ${token}`,
             },
+            signal,
         });
         if (!response.ok) {
             return { ok: false, status: 401, error: 'Invalid auth session' };
@@ -177,8 +186,12 @@ function sendJson(res, statusCode, payload) {
 }
 
 export function createAuthGateMiddleware({ env, indexHtml = null, loginHtml = null, fetchFn = globalThis.fetch }) {
+    const sessionMaxAge = getSessionMaxAge(env);
     return async (req, res, next) => {
         const url = req.url.split('?')[0];
+
+        // The cookie lifetime binds the browser only. A copied cookie stays signed, so its age is checked here too
+        if (req.session?.uid && !(Date.now() - req.session.iat < sessionMaxAge)) req.session = null;
 
         if (url === '/login' || url === '/login.html') {
             if (req.session && req.session.uid) {
@@ -260,7 +273,7 @@ export function createAuthGateMiddleware({ env, indexHtml = null, loginHtml = nu
     };
 }
 
-function buildInjectionScript(env) {
+export function buildInjectionScript(env) {
     const AUTH_ENABLED = (env.AUTH_ENABLED ?? 'false') !== 'false';
     const APPWRITE_ENDPOINT = env.APPWRITE_ENDPOINT;
     const AUTH_URL = env.AUTH_URL || env.BETTER_AUTH_URL;
@@ -321,7 +334,6 @@ export default function authGatePlugin() {
 
             if (AUTH_ENABLED) {
                 const AUTH_SECRET = env.AUTH_SECRET;
-                const SESSION_MAX_AGE = Number(env.SESSION_MAX_AGE) || 7 * 24 * 60 * 60 * 1000;
 
                 if (!AUTH_SECRET) {
                     console.error('AUTH_SECRET is required when AUTH_ENABLED=true');
@@ -334,7 +346,7 @@ export default function authGatePlugin() {
                     cookieSession({
                         name: 'mono_session',
                         keys: [AUTH_SECRET],
-                        maxAge: SESSION_MAX_AGE,
+                        maxAge: getSessionMaxAge(env),
                         httpOnly: true,
                         sameSite: 'lax',
                         secure: env.COOKIE_SECURE === 'true',

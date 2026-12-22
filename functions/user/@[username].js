@@ -6,6 +6,7 @@ import {
     sanitizeHttpUrl,
     serveSpaFallback,
 } from '../_shared/botMeta.js';
+import { fetchUpstream } from '../_shared/upstream.js';
 
 export async function onRequest(context) {
     const { request, params, env } = context;
@@ -19,7 +20,7 @@ export async function onRequest(context) {
             }
 
             const profileUrl = `${authServerUrl}/api/users/${encodeURIComponent(username)}`;
-            const response = await fetch(profileUrl);
+            const response = await fetchUpstream(profileUrl);
             if (!response.ok) throw new Error(`Auth server error: ${response.status}`);
 
             const profile = await response.json();

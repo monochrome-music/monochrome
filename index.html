@@ -3,6 +3,16 @@
     <head>
         <meta charset="UTF-8" />
         <script>
+            // Listeners instead of inline handlers, which the content security policy blocks
+            document.addEventListener(
+                'load',
+                ({ target }) => target.matches?.('[data-late-styles]') && (target.media = 'all'),
+                true
+            );
+            document.addEventListener(
+                'submit',
+                (event) => event.target.matches('[data-no-submit]') && event.preventDefault()
+            );
             (() => {
                 try {
                     if (localStorage.getItem('monochrome-reset-pending') !== '1') return;
@@ -62,7 +72,7 @@
             href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
             rel="stylesheet"
             media="print"
-            onload="this.media = 'all'"
+            data-late-styles
         />
         <noscript>
             <link
@@ -74,7 +84,7 @@
             rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Noto+Sans+Lao:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap"
             media="print"
-            onload="this.media = 'all'"
+            data-late-styles
         />
         <noscript>
             <link
@@ -1059,7 +1069,7 @@
                         <use svg="!lucide/x.svg" size="20" />
                     </button>
                 </div>
-                <form class="modal-body form-stack" id="email-auth-form" novalidate onsubmit="return false;">
+                <form class="modal-body form-stack" id="email-auth-form" novalidate data-no-submit>
                     <div class="form-field">
                         <label for="auth-email">Email</label>
                         <input
@@ -1082,7 +1092,7 @@
                         <button type="button" id="reset-password-btn" class="btn-text">Reset Password</button>
                     </div>
                 </form>
-                <form class="modal-body form-stack" id="email-verify-form" hidden novalidate onsubmit="return false;">
+                <form class="modal-body form-stack" id="email-verify-form" hidden novalidate data-no-submit>
                     <p class="form-hint">
                         Enter the 6-Digit Code Sent to
                         <strong class="email-verify-address" id="email-verify-address"></strong>.
@@ -2481,7 +2491,7 @@
                         </div>
                     </header>
                     <div class="list-toolbar">
-                        <form class="track-list-search-container" novalidate onsubmit="return false;">
+                        <form class="track-list-search-container" novalidate data-no-submit>
                             <use svg="!lucide/search.svg" class="search-icon" size="18" />
                             <input
                                 type="search"
@@ -3232,7 +3242,7 @@
                         novalidate
                         role="search"
                         aria-label="Search Settings"
-                        onsubmit="return false;"
+                        data-no-submit
                     >
                         <use svg="!lucide/search.svg" class="search-icon" size="18" />
                         <input

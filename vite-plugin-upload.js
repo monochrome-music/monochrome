@@ -3,10 +3,21 @@ import fs from 'fs';
 import { basename } from 'path';
 import { formidable } from 'formidable';
 import { loadEnv } from 'vite';
+import { IMAGE_EXTENSIONS, MAX_UPLOAD_BYTES } from './js/imageUploadLimits.js';
 import { isSameOriginRequest, safeTokenEquals } from './vite-plugin-auth-gate.js';
 
-const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
-const ALLOWED_IMAGE_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']);
+const RELAY_TIMEOUT_MS = 60_000;
+
+/** Reads the type from the first bytes, because the type a client declares proves nothing. */
+export function detectImageType(bytes) {
+    const text = (start, end) => bytes.toString('latin1', start, end);
+    if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
+    if (text(0, 8) === '\x89PNG\r\n\x1a\n') return 'image/png';
+    if (text(0, 6) === 'GIF87a' || text(0, 6) === 'GIF89a') return 'image/gif';
+    if (text(0, 4) === 'RIFF' && text(8, 12) === 'WEBP') return 'image/webp';
+    if (text(4, 8) === 'ftyp' && ['avif', 'avis'].includes(text(8, 12))) return 'image/avif';
+    return null;
+}
 
 function sendJson(res, statusCode, payload) {
     res.statusCode = statusCode;
@@ -14,10 +25,12 @@ function sendJson(res, statusCode, payload) {
     res.end(JSON.stringify(payload));
 }
 
-function sanitizeUploadFilename(name) {
-    const base = basename(String(name || 'upload.png'));
-    const cleaned = base.replace(/[^a-zA-Z0-9._-]/g, '_');
-    return cleaned || 'upload.png';
+/** The extension follows the detected type, so the file host can never serve an upload as a page or script. */
+function getUploadFilename(name, type) {
+    const stem = basename(String(name || ''))
+        .replace(/\.[^.]*$/, '')
+        .replace(/[^a-zA-Z0-9_-]/g, '_');
+    return `${stem || 'upload'}.${IMAGE_EXTENSIONS.get(type)}`;
 }
 
 export function createUploadMiddleware(getEnv, fetchFn = globalThis.fetch) {
@@ -64,7 +77,7 @@ export function createUploadMiddleware(getEnv, fetchFn = globalThis.fetch) {
                 return;
             }
 
-            if (!ALLOWED_IMAGE_MIME_TYPES.has(uploadedFile.mimetype)) {
+            if (!IMAGE_EXTENSIONS.has(uploadedFile.mimetype)) {
                 sendJson(res, 415, { success: false, error: 'Unsupported media type' });
                 return;
             }
@@ -74,19 +87,25 @@ export function createUploadMiddleware(getEnv, fetchFn = globalThis.fetch) {
                 return;
             }
 
-            const fileData = fs.readFileSync(uploadedFile.filepath);
+            const fileData = await fs.promises.readFile(uploadedFile.filepath);
+            const type = detectImageType(fileData);
+            if (!type) {
+                sendJson(res, 415, { success: false, error: 'Unsupported media type' });
+                return;
+            }
 
             const formData = new FormData();
             formData.append('reqtype', 'fileupload');
             formData.append(
                 'fileToUpload',
-                new Blob([fileData], { type: uploadedFile.mimetype }),
-                sanitizeUploadFilename(uploadedFile.originalFilename)
+                new Blob([fileData], { type }),
+                getUploadFilename(uploadedFile.originalFilename, type)
             );
 
             const response = await fetchFn('https://catbox.moe/user/api.php', {
                 method: 'POST',
                 body: formData,
+                signal: AbortSignal.timeout(RELAY_TIMEOUT_MS),
             });
             const url = (await response.text()).trim();
 

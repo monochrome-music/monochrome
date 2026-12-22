@@ -1,8 +1,6 @@
 // js/mediaUpload.js
+import { IMAGE_EXTENSIONS, MAX_UPLOAD_BYTES } from './imageUploadLimits.js';
 import { sanitizeHttpUrl } from './security.js';
-
-const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
-const ALLOWED_IMAGE_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']);
 
 /**
  * Validates and uploads a raster image via configured upload worker or local /upload endpoint.
@@ -18,7 +16,7 @@ export async function uploadMediaImage(file, { normalizeSpaces = false } = {}) {
     if (file.size > MAX_UPLOAD_BYTES) {
         throw new Error('File exceeds 10MB');
     }
-    if (!ALLOWED_IMAGE_MIME_TYPES.has(file.type)) {
+    if (!IMAGE_EXTENSIONS.has(file.type)) {
         throw new Error('Unsupported image format');
     }
 

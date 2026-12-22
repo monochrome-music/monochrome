@@ -10,12 +10,13 @@ on:
 jobs:
     update:
         runs-on: blacksmith-4vcpu-ubuntu-2404
+        timeout-minutes: 10
         permissions:
-            contents: write
+            contents: write # pushes the new picks
 
         steps:
             - name: Checkout
-              uses: useblacksmith/checkout@v1
+              uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1.8.3
               with:
                   fetch-depth: 1
 
@@ -34,7 +35,7 @@ jobs:
 
             - name: Setup Python
               if: steps.backoff.outputs.skip == 'false'
-              uses: actions/setup-python@v5
+              uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
               with:
                   python-version: '3.x'
 
@@ -98,6 +99,11 @@ jobs:
 
             - name: Generate new editors picks
               if: steps.backoff.outputs.skip == 'false'
+              env:
+                  TIDAL_CLIENT_ID: ${{ secrets.TIDAL_CLIENT_ID }}
+                  TIDAL_CLIENT_SECRET: ${{ secrets.TIDAL_CLIENT_SECRET }}
+                  PODCASTINDEX_API_KEY: ${{ secrets.PODCASTINDEX_API_KEY }}
+                  PODCASTINDEX_API_SECRET: ${{ secrets.PODCASTINDEX_API_SECRET }}
               run: python3 .github/scripts/gen-editors-picks.py
 
             - name: Stage changes

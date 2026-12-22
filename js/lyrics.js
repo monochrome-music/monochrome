@@ -231,13 +231,17 @@ export class LyricsManager {
 
             // Load Kuroshiro from CDN
             if (!window.Kuroshiro) {
-                await this.loadScript('https://cdn.jsdelivr.net/npm/kuroshiro@1.2.0/dist/kuroshiro.min.js');
+                await this.loadScript(
+                    'https://cdn.jsdelivr.net/npm/kuroshiro@1.2.0/dist/kuroshiro.min.js',
+                    'sha384-i0fCgQX2L7yc7QngiOa1uCpsr11LT0znqyCpGi9XWIr9w+M5RQ8Re6hZomt4U4DN'
+                );
             }
 
             // Load Kuromoji analyzer from CDN
             if (!window.KuromojiAnalyzer) {
                 await this.loadScript(
-                    'https://cdn.jsdelivr.net/npm/kuroshiro-analyzer-kuromoji@1.1.0/dist/kuroshiro-analyzer-kuromoji.min.js'
+                    'https://cdn.jsdelivr.net/npm/kuroshiro-analyzer-kuromoji@1.1.0/dist/kuroshiro-analyzer-kuromoji.min.js',
+                    'sha384-NOit6gdHi5KYKpNeXLjskpn7d2o9z+7yU2g2Ea5KBWsU9gb7CVKF4C5C7llA9X9m'
                 );
             }
 
@@ -266,8 +270,8 @@ export class LyricsManager {
         }
     }
 
-    // Helper to load external scripts
-    loadScript(src) {
+    /** Loads a script from a CDN. The browser refuses it when the file no longer matches `integrity`. */
+    loadScript(src, integrity) {
         return new Promise((resolve, reject) => {
             // Check if script already exists
             if (document.querySelector(`script[src="${src}"]`)) {
@@ -276,6 +280,8 @@ export class LyricsManager {
             }
             const script = document.createElement('script');
             script.src = src;
+            script.integrity = integrity;
+            script.crossOrigin = 'anonymous';
             script.onload = resolve;
             script.onerror = () => reject(new Error(`Failed to load script: ${src}`));
             document.head.appendChild(script);

@@ -1,7 +1,7 @@
 # Docker Deployment Guide
 
 Purpose: how to run Monochrome and optional PocketBase containers with Docker Compose. Read when: building, running, or deploying Monochrome via Docker or Portainer.
-Last verified: 2026-12-13.
+Last verified: 2026-12-22 (nginx configuration and headers. The images were not built).
 
 ## Quick Start
 
@@ -51,6 +51,8 @@ Copy `.env.example` to `.env` for runtime configuration:
 - **PocketBase**: defaults to `https://api.monochrome.st`, override via `POCKETBASE_URL` or start the `pocketbase` profile and set `PB_ADMIN_EMAIL` and `PB_ADMIN_PASSWORD` (the Compose definition fails immediately if omitted when `pocketbase` starts).
 - **Schema setup**: import [database/pb_schema.json](database/pb_schema.json) when initializing a fresh PocketBase instance.
 
+The production container has no sign-in gate, even with `AUTH_ENABLED=true`. For a private instance, put a reverse proxy with sign-in in front of it.
+
 ## Portainer Deployment
 
 1. In Portainer, open **Stacks > Add Stack > Repository** and set the repository URL and branch.
@@ -81,7 +83,7 @@ docker compose -f docker/docker-compose.yml exec pocketbase tar xzf - -C / < bac
 
 ## Container Architecture
 
-- **Production (`docker/Dockerfile`)**: Multi-stage build using `oven/bun:1.3.11-alpine` (`bun install --frozen-lockfile` and `bun run build`) copied into unprivileged `nginx:1.28.2-alpine` (`USER nginx`), configured by [nginx.conf](nginx.conf) on container port `4173` (mapped to host `${MONOCHROME_PORT:-3000}`) with `/health` check. Build args include only public frontend options (`AUTH_ENABLED`, `AUTH_URL`, `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID`, `POCKETBASE_URL`, `SESSION_MAX_AGE`) and exclude secrets such as `AUTH_SECRET`.
+- **Production (`docker/Dockerfile`)**: Multi-stage build using `oven/bun:1.3.11-alpine` (`bun install --frozen-lockfile` and `bun run build`) copied into unprivileged `nginx:1.28.3-alpine` (`USER nginx`), configured by [nginx.conf](nginx.conf) on container port `4173` (mapped to host `${MONOCHROME_PORT:-3000}`) with `/health` check. The build also writes `/etc/nginx/security-headers.conf`, whose content security policy matches the built pages and allows the account servers passed as build args, so rebuild the image after changing them. Build args include only public frontend options (`AUTH_ENABLED`, `AUTH_URL`, `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID`, `POCKETBASE_URL`, `SESSION_MAX_AGE`) and exclude secrets such as `AUTH_SECRET`.
 - **Development (`docker/Dockerfile.dev`)**: Uses `node:lts-alpine`, mounts the repository root at `/app`, and runs Vite hot-reload on port `5173` (`${MONOCHROME_DEV_PORT:-5173}`).
 
 | File                                 | Purpose                                                | Tracked Upstream |

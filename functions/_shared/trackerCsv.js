@@ -1,5 +1,7 @@
 // functions/_shared/trackerCsv.js
 
+import { fetchUpstream } from './upstream.js';
+
 export const ARTISTS_CSV_URL = 'https://artists.artistgrid.cx/artists.csv';
 export const ASSETS_BASE_URL = 'https://assets.artistgrid.cx';
 
@@ -103,7 +105,7 @@ export function parseArtistsCSV(text) {
  */
 export async function loadArtistsData() {
     try {
-        const response = await fetch(ARTISTS_CSV_URL);
+        const response = await fetchUpstream(ARTISTS_CSV_URL);
         if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
         return parseArtistsCSV(await response.text());
     } catch (error) {

@@ -1,5 +1,6 @@
 // functions/podcasts/[id].js
 import { isBotRequest, renderBotMetaResponse, sanitizeHttpUrl, serveSpaFallback } from '../_shared/botMeta.js';
+import { fetchUpstream } from '../_shared/upstream.js';
 
 const PODCASTINDEX_API_BASE = 'https://api.podcastindex.org/api/1.0';
 
@@ -31,7 +32,7 @@ export async function onRequest(context) {
     if (isBotRequest(request) && podcastId && apiKey && apiSecret) {
         try {
             const headers = await getAuthHeaders(apiKey, apiSecret);
-            const response = await fetch(
+            const response = await fetchUpstream(
                 `${PODCASTINDEX_API_BASE}/podcasts/byfeedid?id=${encodeURIComponent(podcastId)}&pretty`,
                 { method: 'GET', headers }
             );

@@ -1,6 +1,7 @@
 // functions/userplaylist/[id].js
 import { isBotRequest, renderBotMetaResponse, sanitizeHttpUrl, serveSpaFallback } from '../_shared/botMeta.js';
 import { getTidalCoverUrl } from '../_shared/tidalMetaApi.js';
+import { fetchUpstream } from '../_shared/upstream.js';
 
 function safeParseTracks(tracksData) {
     if (!tracksData) return [];
@@ -52,7 +53,7 @@ export async function onRequest(context) {
             }
 
             const apiUrl = `${authServerUrl}/api/public/playlists/${encodeURIComponent(playlistId)}`;
-            const response = await fetch(apiUrl);
+            const response = await fetchUpstream(apiUrl);
             if (!response.ok) throw new Error(`Auth server error: ${response.status}`);
 
             const record = await response.json();

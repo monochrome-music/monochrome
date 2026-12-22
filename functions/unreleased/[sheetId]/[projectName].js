@@ -1,12 +1,13 @@
 // functions/unreleased/[sheetId]/[projectName].js
 import { isBotRequest, renderBotMetaResponse, sanitizeHttpUrl, serveSpaFallback } from '../../_shared/botMeta.js';
 import { getSheetId, loadArtistsData } from '../../_shared/trackerCsv.js';
+import { fetchUpstream } from '../../_shared/upstream.js';
 
 const TRACKER_API_BASE = 'https://trackerapi.artistgrid.cx/sh/';
 
 async function fetchTrackerData(sheetId) {
     try {
-        const response = await fetch(`${TRACKER_API_BASE}${encodeURIComponent(sheetId)}/`);
+        const response = await fetchUpstream(`${TRACKER_API_BASE}${encodeURIComponent(sheetId)}/`);
         if (!response.ok) return null;
         return await response.json();
     } catch (e) {

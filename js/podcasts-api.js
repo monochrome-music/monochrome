@@ -3,8 +3,9 @@
 
 const PODCASTINDEX_API_BASE = 'https://api.podcastindex.org/api/1.0';
 
-const PODCAST_API_KEY = 'YU5HMSDYBQQVYDF6QN4P';
-const PODCAST_API_SECRET = '8hCvpjSL7T$S7^5ftnf5MhqQwYUYVjM^fmUL3Ld$';
+// Every visitor can read this pair. It stays until a server route signs the requests, see SEC-18 in SECURITY.md
+const PODCAST_API_KEY = 'YU5HMSDYBQQVYDF6QN4P'; // public credential: SEC-18
+const PODCAST_API_SECRET = '8hCvpjSL7T$S7^5ftnf5MhqQwYUYVjM^fmUL3Ld$'; // public credential: SEC-18
 
 export class PodcastsAPI {
     constructor() {

@@ -3,11 +3,11 @@ import { lastFMStorage } from './storage.js';
 import { AudioscrobblerClient } from './scrobblers/scrobblerBase.js';
 
 /** Identifies the app to Last.fm. It is visible to every browser and is not a secret. */
-export const LASTFM_API_KEY = '85214f5abbc730e78770f27784b9bdf7';
+export const LASTFM_API_KEY = '85214f5abbc730e78770f27784b9bdf7'; // public credential: identifies the app, see SECURITY.md
 
 export class LastFMScrobbler extends AudioscrobblerClient {
     constructor() {
-        const defaultApiSecret = '2c2c37fd86739191860db810dd063292';
+        const defaultApiSecret = '2c2c37fd86739191860db810dd063292'; // public credential: identifies the app, see SECURITY.md
         super({
             name: 'Last.fm',
             apiKey: LASTFM_API_KEY,

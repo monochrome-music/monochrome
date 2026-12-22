@@ -3,19 +3,28 @@
 import urllib.request
 import urllib.parse
 import json
-import re
 import sys
 import hashlib
 import time
 import os
-import tempfile
 import base64
 
 INPUT_FILE = "public/editors-picks-input.txt"
 COUNTRY = "US"
 
-TIDAL_CLIENT_ID = "txNoH4kkV41MfH25"
-TIDAL_CLIENT_SECRET = "dQjy0MinCEvxi1O4UmxvxWnDjt4cgHBPw8ll6nYBk98="
+PODCASTINDEX_BASE = "https://api.podcastindex.org/api/1.0"
+REQUEST_TIMEOUT_SECONDS = 20
+
+
+def require_env(name):
+    value = os.environ.get(name)
+    if not value:
+        sys.exit(f"{name} is not set. Add it to the repository secrets.")
+    return value
+
+
+TIDAL_CLIENT_ID = require_env("TIDAL_CLIENT_ID")
+TIDAL_CLIENT_SECRET = require_env("TIDAL_CLIENT_SECRET")
 
 _tidal_token = None
 
@@ -41,7 +50,7 @@ def get_tidal_token():
         method="POST"
     )
     try:
-        with urllib.request.urlopen(req) as resp:
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SECONDS) as resp:
             data = json.loads(resp.read().decode())
             _tidal_token = data["access_token"]
             return _tidal_token
@@ -62,7 +71,7 @@ def tidal_get(path, params=None):
     url = f"https://api.tidal.com/v1/{path}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
     try:
-        with urllib.request.urlopen(req) as resp:
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SECONDS) as resp:
             return json.loads(resp.read().decode())
     except Exception as e:
         print(f"Error fetching {url}: {e}", file=sys.stderr)
@@ -88,19 +97,21 @@ def fetch_playlist(uuid):
 # ── PodcastIndex helper ───────────────────────────────────────────────────────
 
 def podcast_get(endpoint):
+    api_key = require_env("PODCASTINDEX_API_KEY")
+    api_secret = require_env("PODCASTINDEX_API_SECRET")
     api_time = str(int(time.time()))
-    raw = PODCAST_API_KEY + PODCAST_API_SECRET + api_time
+    raw = api_key + api_secret + api_time
     auth_hash = hashlib.sha1(raw.encode()).hexdigest()
     headers = {
         "User-Agent": "MonochromeMusic/1.0",
-        "X-Auth-Key": PODCAST_API_KEY,
+        "X-Auth-Key": api_key,
         "X-Auth-Date": api_time,
         "Authorization": auth_hash,
     }
     url = f"{PODCASTINDEX_BASE}{endpoint}"
     req = urllib.request.Request(url, headers=headers)
     try:
-        with urllib.request.urlopen(req) as resp:
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SECONDS) as resp:
             return json.loads(resp.read().decode())
     except Exception as e:
         print(f"Error fetching {url}: {e}", file=sys.stderr)
@@ -248,6 +259,9 @@ for item_type, item_id in items:
     data = fetch_fn(item_id)
     if data:
         picks.append(transform_fn(data))
+
+if not picks:
+    sys.exit("No item could be loaded, so the current picks stay in place.")
 
 with open("public/editors-picks.json", "w") as f:
     json.dump(picks, f, indent=4)

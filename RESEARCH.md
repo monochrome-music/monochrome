@@ -91,3 +91,11 @@ Last verified: 2026-12-22.
 - Hardcoded upload and catalog keys in client and edge code remain recoverable in Git history even after removal, requiring runtime environment bindings plus upstream key rotation (`SECURITY.md`).
   **Decision:** Implement lightweight zero-dependency validation in `js/security.js`, replace hardcoded keys with environment variables (`functions/`, `js/mediaUpload.js`), and enforce verification/CSRF/MIME gates in `vite-plugin-auth-gate.js` and `vite-plugin-upload.js`. Heavy DOM sanitisation libraries (such as DOMPurify) were not added because escaping plain text and constructing DOM nodes with `textContent` avoids parsing arbitrary untrusted rich HTML altogether.
   **Sources:** Repository files `js/security.js`, `js/mediaUpload.js`, `vite-plugin-auth-gate.js`, `vite-plugin-upload.js`, `functions/_shared/botMeta.js`, and `SECURITY.md`.
+
+## Content Security Policy (2026-12-22)
+
+- **Brief**: the policy must stop injected scripts without breaking the static build, which has inline scripts and is served by nginx, Cloudflare Pages, and `vite preview`.
+- **Scope**: the production build in Chromium with the old and the new policy, and nginx 1.28.3 on Windows.
+- **Findings**: the old policy blocked both inline scripts, the late stylesheets, the Deezer charts, and visitor counts. Reading the code showed the same for the playback check and FFmpeg. Butterchurn builds its presets with `new Function`.
+- **Decision**: Build. Hashes are computed from the finished pages, because a nonce needs a server that rewrites each response. `unsafe-eval` is allowed for the visualizer. Without it the policy would be stricter, but a visible feature would stop working.
+- **Not checked**: Firefox, Safari, and a live Cloudflare Pages deployment.

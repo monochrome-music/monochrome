@@ -48,7 +48,8 @@ export function sanitizeFontStylesheetUrl(rawUrl) {
     if (!safeUrl) return '';
     try {
         const parsed = new URL(safeUrl);
-        if (ALLOWED_CSS_HOSTS.has(parsed.hostname) || /\.(?:css|woff2?|ttf|otf)$/i.test(parsed.pathname)) {
+        // A stylesheet can restyle the whole app, so it must come from a known host. A font file cannot
+        if (ALLOWED_CSS_HOSTS.has(parsed.hostname) || /\.(?:woff2?|ttf|otf)$/i.test(parsed.pathname)) {
             return parsed.href;
         }
         return '';
@@ -82,31 +83,57 @@ export function sanitizeCssDeclarationValue(value) {
  */
 export function sanitizeThemeCss(css) {
     if (typeof css !== 'string') return '';
+    let clean = decodeCssLetterEscapes(css);
+    // Removing one directive can join the text around it into another, so repeat until nothing changes
+    for (let previous = null; previous !== clean;) {
+        previous = clean;
+        clean = stripUnsafeCss(clean);
+    }
+    return clean;
+}
+
+/** Rewrites escaped letters, so that `u\72l(` is seen as the `url(` that browsers read. */
+function decodeCssLetterEscapes(css) {
     return css
-        .replace(/<\/style/gi, '')
-        .replace(/@import\b[^;]*(;|$)/gi, '')
-        .replace(/@charset\b[^;]*(;|$)/gi, '')
-        .replace(/expression\s*\([^)]*\)/gi, 'none')
-        .replace(/-moz-binding\s*:[^;]*(;|$)/gi, '')
-        .replace(/behavior\s*:[^;]*(;|$)/gi, '')
-        .replace(/url\s*\(\s*(['"]?)([^)'"]*)\1\s*\)/gi, (_full, _q, inner) => {
-            const candidate = inner.trim();
-            if (candidate.startsWith('/assets/')) {
-                return `url("${candidate}")`;
-            }
-            const safeHttps = sanitizeHttpUrl(candidate, { requireHttps: true });
-            if (safeHttps) {
-                try {
-                    const parsed = new URL(safeHttps);
-                    if (ALLOWED_CSS_HOSTS.has(parsed.hostname)) {
-                        return `url("${parsed.href}")`;
-                    }
-                } catch {
-                    return 'none';
+        .replace(/\\([0-9a-f]{1,6})(?:\r\n|[ \t\r\n\f])?/gi, (escape, hex) => {
+            const char = String.fromCodePoint(Math.min(Number.parseInt(hex, 16), 0x10ffff));
+            return /[a-z-]/i.test(char) && char.length === 1 && char < '\x7f' ? char : escape;
+        })
+        .replace(/\\([g-z])/gi, '$1');
+}
+
+function stripUnsafeCss(css) {
+    return (
+        css
+            .replace(/<\/style/gi, '')
+            .replace(/@import\b[^;]*(;|$)/gi, '')
+            .replace(/@charset\b[^;]*(;|$)/gi, '')
+            .replace(/expression\s*\([^)]*\)/gi, 'none')
+            .replace(/-moz-binding\s*:[^;]*(;|$)/gi, '')
+            .replace(/behavior\s*:[^;]*(;|$)/gi, '')
+            // These take an address as a plain string, without url()
+            .replace(/(?:(?:-webkit-)?image-set|\bimage|\bsrc)\s*\(/gi, 'blocked(')
+            .replace(/url\s*\(\s*(?:"([^"]*)"|'([^']*)'|([^)"']*))\s*\)/gi, (_full, double, single, bare) => {
+                const candidate = (double ?? single ?? bare).trim().replace(/["\\\r\n]/g, '');
+                if (candidate.startsWith('/assets/')) {
+                    return `url("${candidate}")`;
                 }
-            }
-            return 'none';
-        });
+                const safeHttps = sanitizeHttpUrl(candidate, { requireHttps: true });
+                if (safeHttps) {
+                    try {
+                        const parsed = new URL(safeHttps);
+                        if (ALLOWED_CSS_HOSTS.has(parsed.hostname)) {
+                            return `url("${parsed.href}")`;
+                        }
+                    } catch {
+                        return 'none';
+                    }
+                }
+                return 'none';
+            })
+            // Whatever did not parse above, such as an address without its closing bracket
+            .replace(/url\s*\((?!"(?:\/assets\/|https:\/\/fonts\.(?:googleapis|gstatic)\.com\/)[^"]*"\))/gi, 'blocked(')
+    );
 }
 
 /**

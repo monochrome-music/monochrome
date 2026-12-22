@@ -12,6 +12,7 @@ Last verified: 2026-12-22.
 - Run Node server security tests: `npm run test:security`
 - Run keyboard tests: `node --test tests/frontend-interactions.test.mjs`
 - Run end-to-end tests, with no other dev server running: `npm run test:e2e`
+- Test the finished build under its security headers: `npm run build && npm run test:build`
 - Run all linters and architecture check: `npm run lint`
 - Check for duplicated code: `npm run lint:clones`
 - List user-facing text that may break Title Case: `node scripts/audit_copy_case.mjs`
@@ -31,6 +32,7 @@ Last verified: 2026-12-22.
 - Write all user-facing text in Title Case, and build UI from tokens and existing classes only. No gradients outside Liquid Glass (`styles/looks.css`), and one place per destination or action. Rules: [DESIGN.md](DESIGN.md#patterns).
 - Put new code where [ARCHITECTURE.md](ARCHITECTURE.md#where-new-code-goes) says. `scripts/check_architecture.mjs` fails on import cycles, missing imports, layer breaks, and modules over 1,500 lines.
 - Use `js/navigation.js`, `js/notifications.js`, and `js/playerPresenter.js` instead of importing `js/router.js`, `js/ui.js`, or `js/player.js` from leaf modules and part folders.
+- Do not add a `utils` or `helpers` module. Name shared code after its job.
 - Prefer constructor dependency injection and falsifiable unit assertions without live network calls.
 
 ## Gotchas
@@ -39,6 +41,7 @@ Last verified: 2026-12-22.
 - **ESLint `@typescript-eslint/no-floating-promises` applies across `.js` and `.mjs`**: use `void` or `await` on top-level `node:test` calls like `await describe(...)` and `await it(...)`.
 - **Static + dynamic imports collapse split chunks**: do not mix static imports in boot modules with `import()` for the same module path.
 - **Tracks do not play on localhost**: the upstream session check rejects local origins. Test the player with a local file or a stubbed stream.
+- **The content security policy blocks new script hosts and all inline handlers in production only**: add hosts in `vite-plugin-security-headers.js`, and use listeners instead of `onclick` attributes.
 - **`bun.lock` is the committed lockfile**: npm ignores it, so run `bun install --lockfile-only` after any dependency change. CI fails otherwise.
 - **Standalone `npx tsc --noEmit` is not enabled in CI**: `tsconfig.json` specifies `ignoreDeprecations: "6.0"` alongside `.ts` specifier imports resolved by Vite during `npm run build` and Vitest.
 - **No em dashes or semicolons in prose, comments, docs, or commit messages**: use full stops, colons, commas, or separate lines.

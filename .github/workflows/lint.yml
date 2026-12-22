@@ -12,41 +12,26 @@ permissions:
 jobs:
     lint:
         runs-on: blacksmith-4vcpu-ubuntu-2404
+        timeout-minutes: 15
 
         steps:
             - name: Checkout code
-              uses: useblacksmith/checkout@v1
+              uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1.8.3
               with:
                   fetch-depth: 1
+                  persist-credentials: false
 
-            - name: Setup Node
-              uses: actions/setup-node@v4
-              with:
-                  node-version: '22'
+            - name: Setup
+              uses: ./.github/actions/setup
 
-            - name: Setup Bun
-              uses: oven-sh/setup-bun@v2
-              with:
-                  bun-version: latest
-
-            - name: Cache dependencies
-              uses: actions/cache@v4
-              with:
-                  path: |
-                      ./node_modules
-                      ~/.bun/install/cache
-                  key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
-                  restore-keys: |
-                      ${{ runner.os }}-bun-
-
-            - name: Install dependencies
-              run: bun install --frozen-lockfile
+            - name: Check for Committed Secrets
+              run: node scripts/check_secrets.mjs --all
 
             - name: Run Lint and Architecture Checks
               run: bun run lint
 
             - name: Check for Duplicated Code
-              run: npm run lint:clones
+              run: bun run lint:clones
 
             - name: Audit Production Dependencies
               run: bun audit --production --audit-level=high

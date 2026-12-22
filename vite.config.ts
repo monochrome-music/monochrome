@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import authGatePlugin from './vite-plugin-auth-gate.js';
 import blobAssetPlugin from './vite-plugin-blob.js';
+import securityHeadersPlugin from './vite-plugin-security-headers.js';
 import siteMetaPlugin from './vite-plugin-site-meta.js';
 import svgUse from './vite-plugin-svg-use.js';
 import uploadPlugin from './vite-plugin-upload.js';
@@ -76,9 +77,7 @@ export default defineConfig(({ mode }) => {
                 '!simpleicons': '/node_modules/simple-icons/icons',
                 '!': '/node_modules',
 
-                events: '/node_modules/events/events.js',
                 pocketbase: '/node_modules/pocketbase/dist/pocketbase.es.js',
-                stream: path.resolve(__dirname, 'stream-stub.js'), // Stub for stream module
             },
         },
         optimizeDeps: {
@@ -135,6 +134,8 @@ export default defineConfig(({ mode }) => {
         plugins: [
             siteMetaPlugin(),
             devCorsProxyPlugin(),
+            // Before the gate, which answers requests itself
+            securityHeadersPlugin(),
             authGatePlugin(),
             uploadPlugin(),
             blobAssetPlugin(),

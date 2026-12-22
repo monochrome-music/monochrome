@@ -8,7 +8,8 @@ import {
     sanitizeHttpUrl,
     sanitizeThemeCss,
 } from '../security.js';
-import { createPlaceholder, decodeHtml } from '../utils.js';
+import { decodeHtml } from '../text.js';
+import { createPlaceholder } from '../trackMarkup.js';
 
 describe('Security hardening helpers', () => {
     it('parses relaxed Python container literals without executing code', () => {
@@ -52,6 +53,33 @@ describe('Security hardening helpers', () => {
         expect(cleaned).not.toContain('evil.example');
         expect(cleaned).not.toContain('expression(');
         expect(cleaned).toContain('--background: #111');
+    });
+
+    it.each([
+        ['an escaped function name', '.a { background: u\\72l(https://evil.example/ping) }'],
+        ['an escaped name in letters only', '.a { background: u\\rl(https://evil.example/ping) }'],
+        ['an escaped import', '@\\69mport "https://evil.example/a.css";'],
+        ['an import rebuilt by the removal of another', '@imp@import x;ort "https://evil.example/a.css";'],
+        ['a bracket inside a quoted address', '.a { background: url("https://evil.example/a)b") }'],
+        ['an address that is never closed', '.a { background: url("https://evil.example/ping'],
+        ['an image set of plain strings', '.a { background: image-set("https://evil.example/ping" 1x) }'],
+    ])('keeps themes from loading outside files through %s', (_name, css) => {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(sanitizeThemeCss(css));
+        const rules = [...sheet.cssRules].map((rule) => rule.cssText).join('');
+        expect(rules).not.toContain('evil.example');
+        expect(sanitizeThemeCss(css)).not.toMatch(/@import|url\s*\(\s*["']?https:\/\/evil/i);
+    });
+
+    it('leaves a harmless theme as it was written', () => {
+        const css =
+            ':root { --background: #111; }\n.a::before { content: "\\201C"; background: url("/assets/a.png"); }';
+        expect(sanitizeThemeCss(css)).toBe(css);
+    });
+
+    it('takes stylesheets from known hosts only, and font files from any HTTPS host', () => {
+        expect(sanitizeFontStylesheetUrl('https://evil.example/restyle.css')).toBe('');
+        expect(sanitizeFontStylesheetUrl('https://fonts.example/a.woff2')).toBe('https://fonts.example/a.woff2');
     });
 
     it('validates theme preview values and custom font inputs', () => {

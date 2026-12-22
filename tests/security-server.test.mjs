@@ -3,7 +3,11 @@ import http from 'node:http';
 import { describe, it } from 'node:test';
 import cookieSession from 'cookie-session';
 import { createAuthGateMiddleware } from '../vite-plugin-auth-gate.js';
+import { verifyAuthToken } from '../vite-plugin-auth-gate.js';
+import { buildContentSecurityPolicy } from '../vite-plugin-security-headers.js';
 import { createUploadMiddleware } from '../vite-plugin-upload.js';
+
+const PNG = Buffer.from('89504e470d0a1a0a0000', 'hex');
 
 function startServer(middleware) {
     const server = http.createServer(middleware);
@@ -124,6 +128,44 @@ await describe('vite-plugin-auth-gate security controls', async () => {
             await srv.close();
         }
     });
+
+    await it('refuses a correctly signed session once it is older than the configured lifetime', async (t) => {
+        const srv = await createAuthServer(async () => Response.json({ record: { id: 'uid' } }));
+        try {
+            const login = await fetch(`${srv.baseUrl}/api/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token: 'valid-token' }),
+            });
+            const cookie = login.headers
+                .getSetCookie()
+                .map((value) => value.split(';')[0])
+                .join('; ');
+            const open = () => fetch(`${srv.baseUrl}/library`, { headers: { cookie }, redirect: 'manual' });
+            assert.equal((await open()).status, 200);
+
+            t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 7 * 24 * 60 * 60 * 1000 });
+            const expired = await open();
+            assert.equal(expired.status, 302);
+            assert.equal(expired.headers.get('location'), '/login');
+        } finally {
+            await srv.close();
+        }
+    });
+
+    await it('asks Appwrite under the version path of its endpoint', async () => {
+        let requested;
+        const result = await verifyAuthToken(
+            { token: 'jwt' },
+            { APPWRITE_ENDPOINT: 'https://appwrite.example/v1', APPWRITE_PROJECT_ID: 'p' },
+            async (url) => {
+                requested = url;
+                return Response.json({ $id: 'uid' });
+            }
+        );
+        assert.equal(requested, 'https://appwrite.example/v1/account');
+        assert.equal(result.uid, 'uid');
+    });
 });
 
 await describe('vite-plugin-upload security controls', async () => {
@@ -173,6 +215,33 @@ await describe('vite-plugin-upload security controls', async () => {
         }
     });
 
+    await it('judges an upload by its bytes and names it by the detected type', async () => {
+        let relayed = null;
+        const middleware = createUploadMiddleware(
+            () => ({}),
+            async (_url, { body }) => {
+                relayed = body.get('fileToUpload');
+                return new Response('https://files.catbox.moe/a.png');
+            }
+        );
+        const srv = await startServer((req, res) => void middleware(req, res, () => res.end()));
+        const upload = (content) => {
+            const form = new FormData();
+            form.append('file', new Blob([content], { type: 'image/jpeg' }), 'page.html');
+            return fetch(`${srv.baseUrl}/upload`, { method: 'POST', body: form });
+        };
+        try {
+            assert.equal((await upload('<script>alert(1)</script>')).status, 415);
+            assert.equal(relayed, null);
+
+            assert.equal((await upload(PNG)).status, 200);
+            assert.equal(relayed.name, 'page.png');
+            assert.equal(relayed.type, 'image/png');
+        } finally {
+            await srv.close();
+        }
+    });
+
     await it('does not leak internal errors on upstream failure and accepts valid PNGs', async () => {
         let shouldFail = true;
         const middleware = createUploadMiddleware(
@@ -192,7 +261,7 @@ await describe('vite-plugin-upload security controls', async () => {
         });
         try {
             const form = new FormData();
-            form.append('file', new Blob(['pngbytes'], { type: 'image/png' }), 'art.png');
+            form.append('file', new Blob([PNG], { type: 'image/png' }), 'art.png');
 
             const failedRes = await fetch(`${srv.baseUrl}/upload`, {
                 method: 'POST',
@@ -205,7 +274,7 @@ await describe('vite-plugin-upload security controls', async () => {
 
             shouldFail = false;
             const okForm = new FormData();
-            okForm.append('file', new Blob(['pngbytes'], { type: 'image/png' }), 'art.png');
+            okForm.append('file', new Blob([PNG], { type: 'image/png' }), 'art.png');
             const okRes = await fetch(`${srv.baseUrl}/upload`, {
                 method: 'POST',
                 headers: { 'x-api-key': 'expected-secret-key' },
@@ -217,5 +286,19 @@ await describe('vite-plugin-upload security controls', async () => {
         } finally {
             await srv.close();
         }
+    });
+});
+
+await describe('content security policy', async () => {
+    await it('allows inline scripts by hash only, and plain HTTP only for the configured account server', () => {
+        const policy = buildContentSecurityPolicy(
+            ['<script>let a = 1;</script><script src="/x.js"></script>'],
+            ['http://localhost:8090/api']
+        );
+        const directive = (name) => policy.split('; ').find((part) => part.startsWith(`${name} `));
+        assert.match(directive('script-src'), /'sha256-[A-Za-z0-9+/]{43}='/);
+        assert.doesNotMatch(directive('script-src'), /'unsafe-inline'|https:(?:\s|$)/);
+        assert.equal(policy.match(/'sha256-/g).length, 1);
+        assert.match(directive('connect-src'), / http:\/\/localhost:8090$/);
     });
 });

@@ -90,6 +90,8 @@ Copy `.env.example` to `.env` for local overrides or configure secrets inside Cl
 | `COOKIE_SECURE`                                                              | Optional       | Set `Secure` attribute on `mono_session` cookie            | Boolean string           | `true`                             | `false`                                     | Set `true` behind TLS                                                       |
 | `POCKETBASE_URL`, `AUTH_URL`, `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID`     | Optional       | Backend identity & sync endpoints                          | HTTPS URL / project ID   | `https://api.example.com`          | Unset                                       | Injected into runtime config without secrets                                |
 | `TIDAL_CLIENT_ID`, `TIDAL_CLIENT_SECRET`                                     | Edge optional  | Tidal OAuth credentials for Pages bot previews             | Client ID and secret     | `<client-id>`                      | Unset                                       | Configure only in `.dev.vars` / Cloudflare dashboard                        |
+| `TIDAL_API_BASE_URL`                                                         | Edge optional  | Proxy for Tidal requests of the Pages bot previews         | HTTPS URL                | `https://tidal-proxy.example.com`  | `https://api.tidal.com`                     | Receives the Tidal access token, so use only a proxy you run                |
+| `NGINX_HEADERS_FILE`                                                         | Build optional | File that receives the security headers for nginx          | File path                | `/app/security-headers.conf`       | Unset                                       | Set by `docker/Dockerfile`                                                  |
 | `PODCASTINDEX_API_KEY`, `PODCASTINDEX_API_SECRET`                            | Edge optional  | PodcastIndex SHA-1 auth for bot previews                   | API key and secret       | `<api-key>`                        | Unset                                       | Configure only in Cloudflare bindings                                       |
 | `MONOCHROME_API_INSTANCES`                                                   | Edge optional  | Comma-separated upstream HiFi instance URLs                | Comma-separated URLs     | `https://eu-central.monochrome.tf` | Built-in list                               | Public upstream base URLs only                                              |
 | `AUTH_SERVER_URL`                                                            | Edge optional  | Data API base URL for profile and shared playlist previews | HTTPS URL                | `https://api.example.com`          | Unset (those previews fall back to the app) | Public base URL only                                                        |
@@ -140,32 +142,35 @@ Cloudflare Pages Functions under `functions/` intercept crawler `User-Agent` hea
 | `npm run test:headless`                            | Runs Playwright-backed Vitest suites under `js/` headlessly                                                    |
 | `npm run test:security`                            | Runs Node middleware security regression tests (`tests/security-server.test.mjs`)                              |
 | `npm run test:e2e`                                 | Runs the server and interface end-to-end tests in Chromium                                                     |
+| `npm run test:build`                               | Opens the build in `dist/` under its security headers. Run `npm run build` first                               |
 | `npm audit --omit=dev --audit-level=high`          | Verifies zero high/critical production runtime dependency advisories                                           |
 | `node scripts/capture_screenshots.mjs --url <url>` | Saves screenshots of a running app. `--gallery docs/screenshots/themes` saves the theme pictures of the README |
 | `node scripts/capture_readme_art.mjs`              | Plays generated demo songs in the app and saves the README pictures in `docs/brand`                            |
 | `node scripts/audit_copy_case.mjs`                 | Lists text that may not be in Title Case. Most hits are log text                                               |
-| `node scripts/check_secrets.mjs`                   | Scans staged changes for credentials. The pre-commit hook runs it                                              |
+| `node scripts/check_secrets.mjs`                   | Scans staged files for credentials. The pre-commit hook runs it. CI adds `--all` to scan every tracked file    |
 
 ## Testing
 
 - **Browser suite (`npm run test:headless`)**: runs every `js/**/*.test.{js,ts}` file in headless Chromium: storage, the library database, catalog requests and failover, lyrics, equalizer imports, Studio, themes, the local library, page metadata, and sanitisers.
 - **Keyboard navigation suite (`node --test tests/frontend-interactions.test.mjs`)** runs the app in Chromium with a disposable library and controlled upstream responses.
 - **End-to-end suite (`npm run test:e2e`)**: runs the server routes and the main interface flows. Stop other development servers first, because a second one can cause page-load timeouts.
-- **Server security suite (`npm run test:security`)**: runs `tests/security-server.test.mjs` via `node --test` against `vite-plugin-auth-gate.js` and `vite-plugin-upload.js`.
+- **Server security suite (`npm run test:security`)**: tests the sign-in gate, the upload route, and the content security policy.
+- **Production build suite (`npm run test:build`)**: opens the finished build in Chromium and fails when its content security policy blocks a script, style, or font that the app needs.
 
 ## Build and Deployment
 
 - **Cloudflare Pages**: deploys static assets from `dist/` paired with edge routes in `functions/` (`npx wrangler pages dev dist` for local preview).
-- **Docker**: builds `dist/` with Bun and serves it from unprivileged Nginx (`USER nginx` on port `4173`) with hardened HTTP security headers in `nginx.conf` and `/health` probes. See [DOCKER.md](../DOCKER.md).
+- **Docker**: builds `dist/` with Bun and serves it from unprivileged Nginx (`USER nginx` on port `4173`) with `/health` probes and the headers that `vite-plugin-security-headers.js` generates. See [DOCKER.md](../DOCKER.md).
 
 ## Troubleshooting
 
-| Problem                                      | Likely Cause                                                  | Diagnostic Command                      | Resolution                                                               |
-| -------------------------------------------- | ------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------ |
-| Chromium browser binary missing during tests | Playwright browsers not yet downloaded inside `.cache/`       | `npm run install:playwright`            | Re-run Playwright install then `npm run test:headless`                   |
-| Port `5173` already in use on `npm run dev`  | Previous dev server or conflicting service holding port       | Read the port that `npm run dev` prints | Use the printed address, stop the other process, or set `PORT` in `.env` |
-| Self-hosted streaming returns API error      | Public HiFi instances restrict unofficial third-party origins | Check Settings > Servers                | Set your own endpoint under Settings > Servers > Dev Mode                |
-| Pre-commit hook blocks commit                | Staged diff matches a forbidden key/token pattern             | `node scripts/check_secrets.mjs`        | Unstage and remove secret material before committing                     |
+| Problem                                      | Likely Cause                                                  | Diagnostic Command                       | Resolution                                                               |
+| -------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------ |
+| Chromium browser binary missing during tests | Playwright browsers not yet downloaded inside `.cache/`       | `npm run install:playwright`             | Re-run Playwright install then `npm run test:headless`                   |
+| Port `5173` already in use on `npm run dev`  | Previous dev server or conflicting service holding port       | Read the port that `npm run dev` prints  | Use the printed address, stop the other process, or set `PORT` in `.env` |
+| A feature works in development only          | The content security policy blocks a host                     | Browser console, or `npm run test:build` | Add the host in `vite-plugin-security-headers.js`                        |
+| Self-hosted streaming returns API error      | Public HiFi instances restrict unofficial third-party origins | Check Settings > Servers                 | Set your own endpoint under Settings > Servers > Dev Mode                |
+| Pre-commit hook blocks commit                | Staged diff matches a forbidden key/token pattern             | `node scripts/check_secrets.mjs`         | Unstage and remove secret material before committing                     |
 
 ## Known Limitations
 

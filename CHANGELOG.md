@@ -40,6 +40,7 @@ Last verified: 2026-12-22.
 
 ### Fixed
 
+- The Docker Version Applies the Saved Theme, Loads Its Fonts and Charts, Uses the Configured Account Server, and Can Run the Playback Check.
 - The Waveform in the Player Is Visible in Every Theme.
 - Community Themes in the New Store Format Show Their Colors and Apply Again.
 - Search Suggestions No Longer Open Over the Results After Enter.
@@ -55,5 +56,7 @@ Last verified: 2026-12-22.
 
 ### Security
 
+- Community Themes Can No Longer Load Files From Unknown Sites. Themes That Used a Stylesheet Outside Google Fonts Show the Default Font.
+- Uploaded Pictures Are Checked by Their Content, and Expired Sessions Are Refused by the Server.
 - Require Vite 7.3.8 or Later in the 7.x Series to Fix a Development Server Vulnerability.
 - Update Locked Dependencies and Run the Production Audit Against the Committed Bun Lockfile.

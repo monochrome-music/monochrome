@@ -6,34 +6,53 @@ on:
     workflow_dispatch:
 
 permissions:
-    contents: write
+    contents: read
 
 concurrency:
     group: deploy-dist
     cancel-in-progress: false
 
 jobs:
-    deploy:
+    # Dependencies run here, so this job cannot write to the repository
+    build:
         runs-on: blacksmith-4vcpu-ubuntu-2404
+        timeout-minutes: 15
         steps:
             - name: Checkout code
-              uses: useblacksmith/checkout@v1
+              uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1.8.3
               with:
-                  fetch-depth: 0
+                  fetch-depth: 1
+                  persist-credentials: false
 
-            - name: Setup Bun
-              uses: oven-sh/setup-bun@v2
-              with:
-                  bun-version: latest
-
-            - name: Install dependencies
-              run: bun install
+            - name: Setup
+              uses: ./.github/actions/setup
 
             - name: Build
               run: bun run build
 
+            - name: Upload dist
+              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+              with:
+                  name: dist
+                  path: dist
+                  retention-days: 1
+                  if-no-files-found: error
+
+    deploy:
+        needs: build
+        runs-on: blacksmith-4vcpu-ubuntu-2404
+        timeout-minutes: 10
+        permissions:
+            contents: write # pushes the dist branch
+        steps:
+            - name: Download dist
+              uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+              with:
+                  name: dist
+                  path: dist
+
             - name: Deploy dist to dist branch
-              uses: peaceiris/actions-gh-pages@v4
+              uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
               with:
                   github_token: ${{ secrets.GITHUB_TOKEN }}
                   publish_dir: ./dist
@@ -43,10 +62,12 @@ jobs:
                   commit_message: 'deploy: ${{ github.sha }}'
 
             - name: Trigger deploy hook
+              env:
+                  DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
               run: |
-                  if [ -z "${{ secrets.DEPLOY_HOOK_URL }}" ]; then
+                  if [ -z "$DEPLOY_HOOK_URL" ]; then
                     echo "DEPLOY_HOOK_URL not set, skipping"
                     exit 0
                   fi
                   echo "Calling deploy hook..."
-                  curl -fsS -X POST "${{ secrets.DEPLOY_HOOK_URL }}" || curl -fsS "${{ secrets.DEPLOY_HOOK_URL }}" || echo "::warning::Deploy hook failed (origin unreachable)"
+                  curl -fsS -X POST "$DEPLOY_HOOK_URL" || curl -fsS "$DEPLOY_HOOK_URL" || echo "::warning::Deploy hook failed (origin unreachable)"

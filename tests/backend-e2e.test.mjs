@@ -3,7 +3,7 @@ import http from 'node:http';
 import { after, before, describe, test } from 'node:test';
 
 import * as botMeta from '../functions/_shared/botMeta.js';
-import { getTidalCoverUrl, isBlockedCopyright } from '../functions/_shared/tidalMetaApi.js';
+import { getTidalCoverUrl, isBlockedCopyright, TidalMetaAPI } from '../functions/_shared/tidalMetaApi.js';
 import { getSheetId, normalizeArtistName, parseArtistsCSV, parseCSVRows } from '../functions/_shared/trackerCsv.js';
 import { onRequest as onAbout } from '../functions/about/index.js';
 import { onRequest as onAlbum } from '../functions/album/[id].js';
@@ -361,6 +361,17 @@ await describe('Backend E2E: All Cloudflare Pages Edge Handlers', async () => {
 });
 
 await describe('Backend E2E: Worker & Upload Middleware', async () => {
+    await test('the Tidal token goes to Tidal unless the deployment names its own proxy', async (t) => {
+        const hosts = [];
+        t.mock.method(globalThis, 'fetch', async (url, init) => {
+            if (init.headers.Authorization === 'Bearer tok') hosts.push(new URL(url).host);
+            return Response.json({ access_token: 'tok' });
+        });
+        await new TidalMetaAPI('id', 'secret').getTrackMetadata('1');
+        await new TidalMetaAPI('id', 'secret', 'https://proxy.example/api/').getTrackMetadata('1');
+        assert.deepEqual(hosts, ['api.tidal.com', 'proxy.example']);
+    });
+
     await test('hot-new-worker handles CORS, invalid routes/genres, missing KV, and cached payload', async () => {
         const opt = await hotNewWorker.fetch(new Request('https://worker.example/explore', { method: 'OPTIONS' }), {});
         assert.equal(opt.headers.get('Access-Control-Allow-Origin'), '*');
@@ -382,8 +393,10 @@ await describe('Backend E2E: Worker & Upload Middleware', async () => {
             ],
         ]);
         const env = { EXPLORE: { get: async (k) => kvStore.get(k) || null, put: async () => {} } };
-        const badGenre = await hotNewWorker.fetch(new Request('https://worker.example/explore?genre=-1'), env);
-        assert.equal(badGenre.status, 400);
+        for (const genre of ['-1', '132x', '999999']) {
+            const res = await hotNewWorker.fetch(new Request(`https://worker.example/explore?genre=${genre}`), env);
+            assert.equal(res.status, 400, `genre ${genre}`);
+        }
 
         const ok = await hotNewWorker.fetch(new Request('https://worker.example/explore?genre=0'), env);
         assert.equal(ok.status, 200);

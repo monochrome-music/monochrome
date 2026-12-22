@@ -1,4 +1,7 @@
 // functions/_shared/tidalMetaApi.js
+import { fetchUpstream } from './upstream.js';
+
+const TIDAL_API_BASE_URL = 'https://api.tidal.com';
 
 const BLOCKED_COPYRIGHT_TERMS = [
     'emVl',
@@ -38,7 +41,9 @@ export function getTidalCoverUrl(id, size = '1280') {
  * Direct Tidal OAuth client for edge link-preview hydration when configured via env secrets.
  */
 export class TidalMetaAPI {
-    constructor(clientId, clientSecret) {
+    /** The access token goes to `baseUrl`, so it is Tidal itself unless the deployment names its own proxy. */
+    constructor(clientId, clientSecret, baseUrl) {
+        this.baseUrl = (baseUrl || TIDAL_API_BASE_URL).replace(/\/+$/, '');
         this.clientId = clientId || '';
         this.clientSecret = clientSecret || '';
     }
@@ -56,7 +61,7 @@ export class TidalMetaAPI {
             client_secret: this.clientSecret,
             grant_type: 'client_credentials',
         });
-        const res = await fetch('https://auth.tidal.com/v1/oauth2/token', {
+        const res = await fetchUpstream('https://auth.tidal.com/v1/oauth2/token', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded',
@@ -69,12 +74,11 @@ export class TidalMetaAPI {
         return data.access_token;
     }
 
-    async fetchJson(url, params = {}) {
+    async fetchJson(path, params = {}) {
         const token = await this.getToken();
-        const u = new URL(url);
+        const u = new URL(`${this.baseUrl}${path}`);
         Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, String(v)));
-        const finalUrl = u.toString().replace('//api.tidal.com', '//td.if-it-runs-ship-it.lol/api');
-        const res = await fetch(finalUrl, {
+        const res = await fetchUpstream(u.href, {
             headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) throw new Error(`Tidal API error: ${res.status}`);
@@ -82,11 +86,11 @@ export class TidalMetaAPI {
     }
 
     getTrackMetadata(id) {
-        return this.fetchJson(`https://api.tidal.com/v1/tracks/${encodeURIComponent(id)}/`, { countryCode: 'US' });
+        return this.fetchJson(`/v1/tracks/${encodeURIComponent(id)}/`, { countryCode: 'US' });
     }
 
     async getStreamUrl(id) {
-        const data = await this.fetchJson(`https://api.tidal.com/v1/tracks/${encodeURIComponent(id)}/playbackinfo`, {
+        const data = await this.fetchJson(`/v1/tracks/${encodeURIComponent(id)}/playbackinfo`, {
             audioquality: 'LOW',
             playbackmode: 'STREAM',
             assetpresentation: 'FULL',
@@ -96,15 +100,15 @@ export class TidalMetaAPI {
     }
 
     getAlbumMetadata(id) {
-        return this.fetchJson(`https://api.tidal.com/v1/albums/${encodeURIComponent(id)}`, { countryCode: 'US' });
+        return this.fetchJson(`/v1/albums/${encodeURIComponent(id)}`, { countryCode: 'US' });
     }
 
     getArtistMetadata(id) {
-        return this.fetchJson(`https://api.tidal.com/v1/artists/${encodeURIComponent(id)}`, { countryCode: 'US' });
+        return this.fetchJson(`/v1/artists/${encodeURIComponent(id)}`, { countryCode: 'US' });
     }
 
     getPlaylistMetadata(id) {
-        return this.fetchJson(`https://api.tidal.com/v1/playlists/${encodeURIComponent(id)}`, { countryCode: 'US' });
+        return this.fetchJson(`/v1/playlists/${encodeURIComponent(id)}`, { countryCode: 'US' });
     }
 
     getCoverUrl(id, size = '1280') {
@@ -133,7 +137,7 @@ export class ServerMetaAPI {
         for (const baseUrl of this.instances) {
             const url = baseUrl.endsWith('/') ? `${baseUrl}${relativePath.substring(1)}` : `${baseUrl}${relativePath}`;
             try {
-                const response = await fetch(url);
+                const response = await fetchUpstream(url);
                 if (response.ok) return response;
                 lastError = new Error(`Request failed with status ${response.status}`);
             } catch (error) {
@@ -204,7 +208,7 @@ export class ServerMetaAPI {
  * @returns {Promise<{ api: TidalMetaAPI | ServerMetaAPI | null, result: T | null }>}
  */
 export async function fetchWithTidalFallback(env, loader) {
-    const directApi = new TidalMetaAPI(env?.TIDAL_CLIENT_ID, env?.TIDAL_CLIENT_SECRET);
+    const directApi = new TidalMetaAPI(env?.TIDAL_CLIENT_ID, env?.TIDAL_CLIENT_SECRET, env?.TIDAL_API_BASE_URL);
     if (directApi.isConfigured()) {
         try {
             const result = await loader(directApi);

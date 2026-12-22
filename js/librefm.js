@@ -5,8 +5,8 @@ import { AudioscrobblerClient } from './scrobblers/scrobblerBase.js';
 export class LibreFmScrobbler extends AudioscrobblerClient {
     constructor({
         name = 'Libre.fm',
-        apiKey = 'monochrome_music_app',
-        apiSecret = 'monochrome_music_secret_2024',
+        apiKey = 'monochrome_music_app', // public credential: identifies the app, see SECURITY.md
+        apiSecret = 'monochrome_music_secret_2024', // public credential: identifies the app, see SECURITY.md
         apiUrl = 'https://libre.fm/2.0/',
         authUrl = 'https://libre.fm/api/auth/',
         storagePrefix = 'librefm',

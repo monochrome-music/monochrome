@@ -4,8 +4,9 @@ dist
 *.local
 .vite
 .claude
-# Docker
+# Secrets
 .env
+.dev.vars*
 # Neutralino
 .tmp/
 .vitest-attachments/
