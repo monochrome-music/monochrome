@@ -1,7 +1,8 @@
 /**
  * Purpose: Capture viewport-only screenshots (and optional review-loop blur/grayscale/full-page captures) of the running app across routes, widths, and themes.
- * Inputs: CLI flags --url <url> --widths <comma-list> --themes <comma-list> --out <dir> --routes <comma-list> [--review-dir <dir>].
+ * Inputs: CLI flags --url <url> --widths <comma-list> --themes <comma-list> --out <dir> --routes <comma-list> [--review-dir <dir>], or --gallery <dir> for Home in every built-in theme.
  * Outputs: PNG files named <screen>-<width>px-<theme>.png inside the output directory.
+ *          With --gallery: home-<theme>.png files, 1440px wide, one per theme offered in Settings.
  * Run: node scripts/capture_screenshots.mjs --url http://127.0.0.1:4173 --widths 375,768,1440 --themes light,dark --out docs/screenshots
  */
 
@@ -36,6 +37,7 @@ function parseArgs(argv) {
         out: 'docs/screenshots',
         routes: DEFAULT_ROUTES,
         reviewDir: '',
+        gallery: '',
     };
 
     for (let i = 0; i < argv.length; i += 1) {
@@ -69,6 +71,9 @@ function parseArgs(argv) {
                     path: routePath.startsWith('/') ? routePath : `/${routePath}`,
                 };
             });
+            i += 1;
+        } else if (key === '--gallery') {
+            args.gallery = val;
             i += 1;
         } else if (key === '--review-dir') {
             args.reviewDir = val;
@@ -123,8 +128,60 @@ async function waitForPageReady(page) {
     await page.waitForTimeout(350);
 }
 
+/** Saves Home in every theme of the theme picker. System and Custom are left out, because they depend on the person. */
+async function captureGallery({ url, gallery }) {
+    await fs.mkdir(gallery, { recursive: true });
+    const browser = await chromium.launch({ headless: true });
+    const openHome = async () => {
+        const context = await browser.newContext({
+            viewport: { width: 1440, height: 900 },
+            // The Monochrome look follows the system, and its main form is black
+            colorScheme: 'dark',
+        });
+        const page = await context.newPage();
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        await waitForPageReady(page);
+        return page;
+    };
+    const capture = async (page, theme) => {
+        await page.evaluate((name) => {
+            const press = (selector) => document.querySelector(`#theme-picker .theme-option${selector}`).click();
+            // A color theme keeps the shape and artwork of the last look, so start from the default look
+            press('[data-theme="monochrome"][data-look]');
+            press(`[data-theme="${name}"]`);
+        }, theme);
+        await waitForPageReady(page);
+        await page.waitForTimeout(500);
+        await page.screenshot({ path: path.join(gallery, `home-${theme}.png`) });
+    };
+
+    try {
+        const page = await openHome();
+        const themes = await page.evaluate(() => [
+            ...new Set(
+                [...document.querySelectorAll('#theme-picker .theme-option')].map(({ dataset }) => dataset.theme)
+            ),
+        ]);
+        await page.context().close();
+        const queue = themes.filter((theme) => !['system', 'custom'].includes(theme));
+        const count = queue.length;
+        const captureNext = async () => {
+            const worker = await openHome();
+            while (queue.length) await capture(worker, queue.shift());
+        };
+        await Promise.all([captureNext(), captureNext(), captureNext()]);
+        console.log(`Captured Home in ${count} themes in ${gallery}.`);
+    } finally {
+        await browser.close();
+    }
+}
+
 async function main() {
     const opts = parseArgs(process.argv.slice(2));
+    if (opts.gallery) {
+        await captureGallery(opts);
+        return;
+    }
     await fs.mkdir(opts.out, { recursive: true });
     if (opts.reviewDir) {
         await fs.mkdir(opts.reviewDir, { recursive: true });

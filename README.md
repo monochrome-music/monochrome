@@ -21,20 +21,31 @@ An open-source, privacy-respecting, ad-free web music player built as a client-r
 
 ## Screenshots
 
-| Screen          | 375px                                                                | 768px                                                                | 1440px                                                                 |
-| --------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Home, light     | ![Home, light, 375px](docs/screenshots/home-375px-light.png)         | ![Home, light, 768px](docs/screenshots/home-768px-light.png)         | ![Home, light, 1440px](docs/screenshots/home-1440px-light.png)         |
-| Home, dark      | ![Home, dark, 375px](docs/screenshots/home-375px-dark.png)           | ![Home, dark, 768px](docs/screenshots/home-768px-dark.png)           | ![Home, dark, 1440px](docs/screenshots/home-1440px-dark.png)           |
-| Search, light   | ![Search, light, 375px](docs/screenshots/search-375px-light.png)     | ![Search, light, 768px](docs/screenshots/search-768px-light.png)     | ![Search, light, 1440px](docs/screenshots/search-1440px-light.png)     |
-| Search, dark    | ![Search, dark, 375px](docs/screenshots/search-375px-dark.png)       | ![Search, dark, 768px](docs/screenshots/search-768px-dark.png)       | ![Search, dark, 1440px](docs/screenshots/search-1440px-dark.png)       |
-| Library, light  | ![Library, light, 375px](docs/screenshots/library-375px-light.png)   | ![Library, light, 768px](docs/screenshots/library-768px-light.png)   | ![Library, light, 1440px](docs/screenshots/library-1440px-light.png)   |
-| Library, dark   | ![Library, dark, 375px](docs/screenshots/library-375px-dark.png)     | ![Library, dark, 768px](docs/screenshots/library-768px-dark.png)     | ![Library, dark, 1440px](docs/screenshots/library-1440px-dark.png)     |
-| Stats, light    | ![Stats, light, 375px](docs/screenshots/stats-375px-light.png)       | ![Stats, light, 768px](docs/screenshots/stats-768px-light.png)       | ![Stats, light, 1440px](docs/screenshots/stats-1440px-light.png)       |
-| Stats, dark     | ![Stats, dark, 375px](docs/screenshots/stats-375px-dark.png)         | ![Stats, dark, 768px](docs/screenshots/stats-768px-dark.png)         | ![Stats, dark, 1440px](docs/screenshots/stats-1440px-dark.png)         |
-| Settings, light | ![Settings, light, 375px](docs/screenshots/settings-375px-light.png) | ![Settings, light, 768px](docs/screenshots/settings-768px-light.png) | ![Settings, light, 1440px](docs/screenshots/settings-1440px-light.png) |
-| Settings, dark  | ![Settings, dark, 375px](docs/screenshots/settings-375px-dark.png)   | ![Settings, dark, 768px](docs/screenshots/settings-768px-dark.png)   | ![Settings, dark, 1440px](docs/screenshots/settings-1440px-dark.png)   |
-| Parties, light  | ![Parties, light, 375px](docs/screenshots/parties-375px-light.png)   | ![Parties, light, 768px](docs/screenshots/parties-768px-light.png)   | ![Parties, light, 1440px](docs/screenshots/parties-1440px-light.png)   |
-| Parties, dark   | ![Parties, dark, 375px](docs/screenshots/parties-375px-dark.png)     | ![Parties, dark, 768px](docs/screenshots/parties-768px-dark.png)     | ![Parties, dark, 1440px](docs/screenshots/parties-1440px-dark.png)     |
+Home in every built-in theme. Pick one in **Settings > Appearance**, or make your own from two colours.
+
+| Monochrome (Default)                                                         | Spotify                                                                | Apple Music                                                                    |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| ![Home in the Monochrome theme](docs/screenshots/themes/home-monochrome.png) | ![Home in the Spotify theme](docs/screenshots/themes/home-spotify.png) | ![Home in the Apple Music theme](docs/screenshots/themes/home-apple-music.png) |
+
+| YouTube Music                                                                      | Tidal                                                              | Amazon Music                                                                     |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| ![Home in the YouTube Music theme](docs/screenshots/themes/home-youtube-music.png) | ![Home in the Tidal theme](docs/screenshots/themes/home-tidal.png) | ![Home in the Amazon Music theme](docs/screenshots/themes/home-amazon-music.png) |
+
+| Deezer                                                               | SoundCloud                                                                   | White                                                              |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| ![Home in the Deezer theme](docs/screenshots/themes/home-deezer.png) | ![Home in the SoundCloud theme](docs/screenshots/themes/home-soundcloud.png) | ![Home in the White theme](docs/screenshots/themes/home-white.png) |
+
+| Dark                                                             | Ocean                                                              | Purple                                                               |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| ![Home in the Dark theme](docs/screenshots/themes/home-dark.png) | ![Home in the Ocean theme](docs/screenshots/themes/home-ocean.png) | ![Home in the Purple theme](docs/screenshots/themes/home-purple.png) |
+
+| Forest                                                               | Mocha                                                              | Macchiato                                                                  |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| ![Home in the Forest theme](docs/screenshots/themes/home-forest.png) | ![Home in the Mocha theme](docs/screenshots/themes/home-mocha.png) | ![Home in the Macchiato theme](docs/screenshots/themes/home-machiatto.png) |
+
+| Frappé                                                               | Latte                                                              |     |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------ | --- |
+| ![Home in the Frappé theme](docs/screenshots/themes/home-frappe.png) | ![Home in the Latte theme](docs/screenshots/themes/home-latte.png) |     |
 
 ## Quick Start
 
@@ -57,9 +68,11 @@ npm run dev
 ## Features
 
 - **Lossless and Local Audio**: lossless/Hi-Res stream resolution with API instance failover, offline IndexedDB library cache, ReplayGain normalisation, parametric AutoEQ, stereo width/HRTF processing.
-- **Local Library**: music folders from the device appear as albums, artists, and songs with their tags and covers, and in search. Files are never uploaded, but lyrics for a local song are looked up online by title and artist. Chromium browsers remember folders. Firefox and Safari ask again after a reload.
+- **Local Library**: music folders from the device appear as albums, artists, and songs with their tags and covers, and in search. Files are never uploaded, but lyrics, tempo, and key of a local song are looked up online by title, artist, or ISRC. Chromium browsers remember folders. Firefox and Safari ask again after a reload.
+- **Tempo and Key**: streamed and local songs show their tempo and key, which come from the tags or the free [ReccoBeats](https://reccobeats.com) database.
+- **Sorting and Filtering**: one button per list opens a panel with a text filter, an order that is remembered, and filters for key, tempo, genre, length, year, and quality where the songs have them.
 - **Studio**: pitch by up to 12 semitones with fine tuning, speed from 0.25x to 4x, natural or shifted voice, vocal reduction, reverb, balance, section loops, presets, and settings remembered per track. Podcasts keep their own speed.
-- **Interface and Visuals**: a black and white identity, one-click looks with the colours of seven other music apps, more colour themes, a custom theme from two colours, switches for rounded corners, colour artwork, and Liquid Glass, a Community Theme Store (`js/themeStore.js`), animated HLS album art, synced word/karaoke lyrics (`am-lyrics`), Butterchurn/spectrum visualisers, custom keyboard shortcuts, and Command Palette (`Ctrl+K`).
+- **Interface and Visuals**: a black and white identity, one-click looks with the colours of seven other music apps, more colour themes, a custom theme from two colours, switches for rounded corners, colour artwork, and Liquid Glass, a Community Theme Store (`js/themeStore.js`), animated HLS album art, synced word/karaoke lyrics (`am-lyrics`), Butterchurn/spectrum visualisers, keyboard shortcuts for every main action (`?` lists them), and a Command Palette (Jump To, `Ctrl+K`) that opens any page or tab.
 - **Downloads and Metadata**: single and bulk ZIP/folder downloads (`client-zip`, `@ffmpeg/ffmpeg`, `@dantheman827/taglib-ts`) embedding ID3/FLAC/MP4 cover art and lyrics.
 - **Listening Stats**: play counts, listening time, and top artists and songs, kept in the browser. Links can carry a start time (`/track/<id>?t=83`).
 - **Sync and Social**: optional cross-device sync via PocketBase (`database/pb_schema.json`), public user profiles, real-time listening parties, and scrobbling to Last.fm, Libre.fm, ListenBrainz, Maloja, and Sonosphere.
@@ -149,22 +162,22 @@ Cloudflare Pages Functions under `functions/` intercept crawler `User-Agent` hea
 
 ## Scripts
 
-| Command                                            | Action                                                                            |
-| -------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `npm run dev`                                      | Installs dependencies when needed and starts the dev server (`scripts/dev.mjs`)   |
-| `npm run build`                                    | Builds the production bundle into `dist/`                                         |
-| `npm run preview`                                  | Serves production `dist/` build with optional auth gate and `/health`             |
-| `npm run lint`                                     | Runs `eslint`, `stylelint`, `htmlhint`, and `scripts/check_architecture.mjs`      |
-| `npm run lint:clones`                              | Fails when more than 0.5 percent of `js/` and `functions/` is duplicated          |
-| `npm run format`                                   | Formats source files with Prettier                                                |
-| `npm run install:playwright`                       | Downloads the Chromium build that the tests and captures use                      |
-| `npm run test:headless`                            | Runs Playwright-backed Vitest suites under `js/` headlessly                       |
-| `npm run test:security`                            | Runs Node middleware security regression tests (`tests/security-server.test.mjs`) |
-| `npm run test:e2e`                                 | Runs the server and interface end-to-end tests in Chromium                        |
-| `npm audit --omit=dev --audit-level=high`          | Verifies zero high/critical production runtime dependency advisories              |
-| `node scripts/capture_screenshots.mjs --url <url>` | Saves the screenshots above from a running app                                    |
-| `node scripts/audit_copy_case.mjs`                 | Lists text that may not be in Title Case. Most hits are log text                  |
-| `node scripts/check_secrets.mjs`                   | Scans staged changes for credentials. The pre-commit hook runs it                 |
+| Command                                            | Action                                                                                                 |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `npm run dev`                                      | Installs dependencies when needed and starts the dev server (`scripts/dev.mjs`)                        |
+| `npm run build`                                    | Builds the production bundle into `dist/`                                                              |
+| `npm run preview`                                  | Serves production `dist/` build with optional auth gate and `/health`                                  |
+| `npm run lint`                                     | Runs `eslint`, `stylelint`, `htmlhint`, and `scripts/check_architecture.mjs`                           |
+| `npm run lint:clones`                              | Fails when more than 0.5 percent of `js/` and `functions/` is duplicated                               |
+| `npm run format`                                   | Formats source files with Prettier                                                                     |
+| `npm run install:playwright`                       | Downloads the Chromium build that the tests and captures use                                           |
+| `npm run test:headless`                            | Runs Playwright-backed Vitest suites under `js/` headlessly                                            |
+| `npm run test:security`                            | Runs Node middleware security regression tests (`tests/security-server.test.mjs`)                      |
+| `npm run test:e2e`                                 | Runs the server and interface end-to-end tests in Chromium                                             |
+| `npm audit --omit=dev --audit-level=high`          | Verifies zero high/critical production runtime dependency advisories                                   |
+| `node scripts/capture_screenshots.mjs --url <url>` | Saves screenshots of a running app. `--gallery docs/screenshots/themes` saves the theme pictures above |
+| `node scripts/audit_copy_case.mjs`                 | Lists text that may not be in Title Case. Most hits are log text                                       |
+| `node scripts/check_secrets.mjs`                   | Scans staged changes for credentials. The pre-commit hook runs it                                      |
 
 ## Testing
 

@@ -24,7 +24,7 @@ Server account sync uses 10 PocketBase collections defined in [database/pb_schem
 - Library and playback: `library_items`, `history_items`, `playlists`, `playlist_tracks`, `folders`, `folder_playlists`, `favorite_albums`.
 - Community customization: `themes`.
 
-The `settings` store also holds the local library: `local_folders` (folder handles), `local_index_<id>` (tags and covers per folder), and `local_folder_handle` (download folder). [js/localLibrary.js](js/localLibrary.js) owns the first two.
+The `settings` store also holds the local library: `local_folders` (folder handles), `local_index_<id>` (tags and covers per folder), and `local_folder_handle` (download folder). [js/localLibrary.js](js/localLibrary.js) owns the first two. `sound_data` covers any song: tempo and key per ISRC, or since when a song is unknown, asked again after 30 days. [js/soundData.js](js/soundData.js) owns it. Raise `RECORD_VERSION` in `js/localLibrary.js` when records gain a tag, so every file is read once more.
 
 ## Invariants
 

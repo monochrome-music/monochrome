@@ -3,6 +3,20 @@
 Purpose: dated evidence behind technology and design decisions. Read when: choosing or revisiting a library, service, model, dataset, or approach.
 Last verified: 2026-12-22.
 
+## Online Tempo and Key (2026-12-22)
+
+**Brief:** Get the tempo and key of any song online, so streamed songs have them too and the device does less work.
+**Scope:** direct requests to each service, the ReccoBeats documentation and terms, and the running app with streamed pages and 90 local songs.
+**Findings:**
+
+- ReccoBeats returns tempo, key, and mode for up to 40 ISRCs per request, needs no account, and allows requests from browsers. Its terms allow free personal and commercial use, and say that the analysis is its own. It has no uptime promise, limits traffic with status 429, and asks clients to cache.
+- It knew 35 of 40 songs on a worldwide chart, and 41 of 42 on three streamed pages. All 90 local songs were found: 44 by the ISRC in their tags, 46 by an ISRC from the catalog.
+- Deezer returns the tempo only, for one song per request, and does not allow direct requests from browsers. GetSongBPM needs an API key. AcousticBrainz answers by MusicBrainz ID, not by ISRC.
+- On-device estimates were built first and removed. They took about two seconds per song, read fast songs at half speed, and gave different keys for 5 of 22 songs that came in several versions. No small package for key detection was found, and `essentia.js` 0.1.3 is AGPL-3.0 and about 10 MB.
+- No service was found that offers waveforms by ISRC, so lists do not show them.
+  **Decision:** Adopt ReccoBeats, and save its answers. Tags win. Songs that it does not know show no tempo or key.
+  **Sources:** [ReccoBeats introduction](https://reccobeats.com/docs/documentation/introduction), [ReccoBeats terms](https://reccobeats.com/docs/documentation/terms-of-service), [ReccoBeats rate limits](https://reccobeats.com/docs/documentation/rate-limiting), [essentia.js](https://www.npmjs.com/package/essentia.js).
+
 ## Pitch and Speed Control (2026-12-22)
 
 **Brief:** Change pitch without changing speed on a live media element, and let a voice sound lower or keep its character.

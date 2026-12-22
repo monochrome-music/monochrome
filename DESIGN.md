@@ -52,7 +52,9 @@ The name is the default design: black, white, and square, like the pixels in the
 
 ## Patterns
 
-- **One home per destination.** On desktop the sidebar holds places, and the top bar holds search and account. On mobile four bottom tabs replace both, and More holds the rest. Do not add a second link to a place that the navigation already shows.
+- **One home per destination.** On desktop the sidebar holds places, and the top bar holds search, Jump To, and account. On mobile four bottom tabs replace both, and More holds the rest. Do not add a second link to a place that the navigation already shows.
+- **One sort and filter button per list.** `setupListControls` in [js/ui/listControls.js](js/ui/listControls.js) opens a panel with a text filter, the order, and filters, and offers only what the items have values for. The button never gets a row of its own: put an element named `<list id>-controls` in a row that exists, and on pages with tabs it joins the tab row by itself. It is highlighted while it hides something. Do not build another sort menu.
+- **The waveform belongs to the current song.** The player shows it. Lists do not. Tempo and key columns are hidden on phones, but the list can still be sorted by them.
 - **One control per action.** A view shows an action once, and the row menu holds the rest.
 - **Say it once.** A row leaves out what the page already states: an artist's own page names only guests, and an album page has no album column. Rows have no play icon, because the title plays the song, and no FLAC badge, because nearly every song is FLAC. Only exceptions are marked.
 - **Solid colour by default.** Gradients, glass, and glow belong to Liquid Glass in `styles/looks.css` and appear nowhere else. The equalizer graph and the visualizers draw data and are an exception.
@@ -68,6 +70,9 @@ The name is the default design: black, white, and square, like the pixels in the
 - Left and Right move between tabs. Home and End reach the first or last tab. Enter or Space opens the focused tab.
 - Track title buttons play their track. The selection button uses Space or Enter. Media menus use Up, Down, Home, and End. Escape closes a menu and returns focus to its opener.
 - Player sliders use arrow keys for small steps, Page Up and Page Down for larger steps, and Home and End for the limits. In the queue, Alt + Up or Down moves the focused track one position.
+- `Ctrl+K` opens the command palette, also from a text field. The Jump To button shows these keys, so people learn them there.
+- `F` toggles full screen, `?` lists all shortcuts, and the digits open Home, Search, the library tabs, Recently Played, Listening Stats, and Settings.
+- A new action gets an entry in `DEFAULT_SHORTCUTS`, which also adds it to the palette. A new page goes into [js/pageIndex.js](js/pageIndex.js). Tabs of the library and settings are found by themselves.
 - `E` opens the Studio, `,` and `.` change the pitch, `-` and `=` change the speed, and `B` marks or clears a loop. All shortcuts can be changed in the shortcuts dialog.
 - The Queue, Lyrics, and Studio panels place focus on their heading when opened. Left and Right resize the desktop panel when its separator has focus.
 - Tooltips appear on keyboard focus and pointer hover. Escape dismisses the tooltip, and the pointer can move onto its content. Tooltips use the shared opacity transition and respect reduced motion.
@@ -101,4 +106,4 @@ The name is the default design: black, white, and square, like the pixels in the
 - `--primary` and `--accent-text` stay separate: community themes can use a hue that works as a fill but not as text.
 - Album-art colours, the visualizer, and the CD cover are off by default: they override the theme, so the listener opts in.
 - Patterns taken from shipping music and work apps are recorded in [RESEARCH.md](RESEARCH.md#interface-references-2026-12-13).
-- Screenshots in [docs/screenshots](docs/screenshots) show 15 main, system, and empty-state screens at 375px, 768px, and 1440px in both themes. Use `scripts/capture_screenshots.mjs` with `--routes` to recapture a screen after a visual change.
+- Screenshots in [docs/screenshots](docs/screenshots) show 15 main, system, and empty-state screens at 375px, 768px, and 1440px in both themes. Use `scripts/capture_screenshots.mjs` with `--routes` to recapture a screen after a visual change, and with `--gallery docs/screenshots/themes` for Home in every theme, which the README shows.
