@@ -1,4 +1,6 @@
 import { LastfmConnect, LibrefmConnect, SonosphereConnect } from '../panels/ConnectService';
+import { isDesktop } from '@/engine/desktop';
+import { DiscordRow } from '../panels/DiscordRow';
 import { LastfmCredentials } from '../panels/LastfmCredentials';
 import { LastfmPasswordLogin } from '../panels/LastfmPasswordLogin';
 import { wholePercent } from '../format';
@@ -26,6 +28,20 @@ export const scrobblingTab: SettingsTab = {
                 },
             ],
         },
+        ...(isDesktop()
+            ? [
+                  {
+                      title: literal('Discord'),
+                      items: [
+                          {
+                              kind: 'custom' as const,
+                              label: 'engine.desktop.tray.enableDiscord' as const,
+                              Component: DiscordRow,
+                          },
+                      ],
+                  },
+              ]
+            : []),
         {
             title: literal('Sonosphere'),
             items: [

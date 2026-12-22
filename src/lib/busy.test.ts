@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { holdBusy, isBusy, whenIdle } from './busy';
+import { holdBusy, isBusy, subscribeBusy, whenIdle } from './busy';
 
 describe('busy', () => {
     beforeEach(() => void vi.useFakeTimers());
@@ -25,5 +25,18 @@ describe('busy', () => {
         const run = vi.fn();
         whenIdle(run);
         expect(run).toHaveBeenCalledTimes(1);
+    });
+
+    test('tells listeners only when busy starts and ends', () => {
+        const seen: boolean[] = [];
+        const off = subscribeBusy((busy) => seen.push(busy));
+        const first = holdBusy();
+        const second = holdBusy();
+        first();
+        second();
+        second();
+        off();
+        holdBusy()();
+        expect(seen).toEqual([true, false]);
     });
 });

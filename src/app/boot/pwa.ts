@@ -1,9 +1,9 @@
 import { registerSW } from 'virtual:pwa-register';
-import { checkDesktopUpdate, installDesktopUpdate, isDesktop, setDesktopAutoUpdate } from '@/engine/desktop';
+import { checkDesktopUpdate, installDesktopUpdate, isDesktop, setDesktopAutoUpdate, setDesktopBusy } from '@/engine/desktop';
 import { i18n } from '@/i18n';
 import { subscribeSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
-import { isBusy, whenIdle } from '@/lib/busy';
+import { isBusy, subscribeBusy, whenIdle } from '@/lib/busy';
 import { usePlayer } from '@/stores/player';
 import { getSettingValue } from '@/stores/settings';
 import { toast } from '@/ui';
@@ -19,6 +19,8 @@ const registerDesktop = (): void => {
     const auto = getSettingValue('pwaAutoUpdate');
     setDesktopAutoUpdate(auto);
     subscribeSetting(SETTINGS.pwaAutoUpdate, setDesktopAutoUpdate);
+    setDesktopBusy(isBusy());
+    subscribeBusy(setDesktopBusy);
     if (auto || import.meta.env.DEV) return;
     void checkDesktopUpdate().then((version) => {
         if (!version) return;

@@ -91,6 +91,10 @@ export const setDesktopAutoUpdate = (enabled: boolean): void => {
     void tauri()?.('update_set_auto', { enabled }).catch(() => undefined);
 };
 
+export const setDesktopBusy = (busy: boolean): void => {
+    void tauri()?.('update_set_busy', { busy }).catch(() => undefined);
+};
+
 export const checkDesktopUpdate = async (): Promise<string | null> => {
     const invoke = tauri();
     if (!invoke) return null;
