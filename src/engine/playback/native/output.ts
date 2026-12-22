@@ -12,6 +12,15 @@ import {
     type DeckPosition,
 } from './element';
 
+const dataUrl = (blob: Blob | undefined): Promise<string | null> =>
+    new Promise((resolve) => {
+        if (!blob) return resolve(null);
+        const reader = new FileReader();
+        reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : null);
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(blob);
+    });
+
 export interface DeviceStatus {
     mode: 'exclusive' | 'shared';
     sampleRate?: number;
@@ -85,6 +94,7 @@ class NativeOutput {
     private readonly listeners = new Set<() => void>();
     private readonly mediaHandlers = new Map<string, MediaHandler>();
     private media: NativeMediaInfo | null = null;
+    private mediaArtwork: Blob | undefined;
     private mediaPlaying = false;
     private mediaPosition: { duration: number; position: number; rate: number; at: number } | null = null;
     private mediaTimer: ReturnType<typeof setTimeout> | undefined;
@@ -198,8 +208,9 @@ class NativeOutput {
         else this.mediaHandlers.delete(action);
     }
 
-    setMediaInfo(info: NativeMediaInfo | null): void {
+    setMediaInfo(info: NativeMediaInfo | null, artwork?: Blob): void {
         this.media = info;
+        this.mediaArtwork = artwork;
         if (info) this.sendMetadata();
     }
 
@@ -234,11 +245,17 @@ class NativeOutput {
         this.mediaTimer = setTimeout(() => {
             const info = this.media;
             if (!info?.title || !this.enabled) return;
-            const duration = this.mediaPosition?.duration;
-            void invoke('media_metadata', {
-                ...info,
-                duration: duration !== undefined && Number.isFinite(duration) && duration > 0 ? duration : null,
-            }).catch(() => undefined);
+            void dataUrl(this.mediaArtwork)
+                .then((artworkData) => {
+                    if (info !== this.media || !this.enabled) return;
+                    const duration = this.mediaPosition?.duration;
+                    return invoke('media_metadata', {
+                        ...info,
+                        artworkData,
+                        duration: duration !== undefined && Number.isFinite(duration) && duration > 0 ? duration : null,
+                    });
+                })
+                .catch(() => undefined);
         }, 40);
     }
 

@@ -4,7 +4,6 @@ import { useLayout } from '@/app/layoutStore';
 import type { Track } from '@/engine/types';
 import {
     CollectionActions,
-    coverSrc,
     downloadTracks,
     LikeButton,
     openAddToPlaylist,
@@ -22,13 +21,15 @@ import { yearOf } from '@/lib/format';
 import { usePlayer } from '@/stores/player';
 import { ExplicitBadge, IconButton, PageHeader } from '@/ui';
 import styles from './Track.module.css';
+import { useCovers } from '@/stores/customCovers';
 
 export function TrackHero({ track }: { track: Track }) {
+    const covers = useCovers();
     const { t } = useTranslation();
     const playback = usePlayCollection({ key: `track:${track.id}`, artistId: track.artist.id }, () => [track]);
     const isCurrent = usePlayer((state) => state.track?.id === track.id);
     const year = yearOf(track.album?.releaseDate);
-    usePageAccent(coverSrc(track.album?.cover, 80));
+    usePageAccent(covers.track(track, 80));
 
     const showLyrics = async () => {
         if (!isCurrent) await playback.play();
@@ -45,8 +46,8 @@ export function TrackHero({ track }: { track: Track }) {
                     <TrackQualityBadge track={track} />
                 </span>
             }
-            cover={coverSrc(track.album?.cover, 640)}
-            backdrop={coverSrc(track.album?.cover, 320)}
+            cover={covers.track(track, 640)}
+            backdrop={covers.track(track, 320)}
             meta={[
                 <TrackArtistLinks key="artists" track={track} tone="default" />,
                 <TrackAlbumLink key="album" track={track} tone="default" />,

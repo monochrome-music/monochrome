@@ -8,6 +8,7 @@ import {
     SinglesToFolderRow,
     WriteArtistsSeparatelyRow,
 } from '../panels/DownloadPrefs';
+import { DownloadsFolderRow, MediaFolderRow } from '../panels/FolderPrefs';
 import { literal } from '../label';
 import type { SettingOption, SettingsTab } from '../types';
 
@@ -54,6 +55,23 @@ export const downloadsTab: SettingsTab = {
                     label: 'settings.downloads.coverArtSize.label',
                     description: 'settings.downloads.coverArtSize.description',
                     placeholder: literal('1280x1280'),
+                },
+            ],
+        },
+        {
+            title: 'settings.downloads.groups.folders',
+            items: [
+                {
+                    kind: 'custom',
+                    label: 'settings.downloads.folders.downloads.label',
+                    keywords: 'settings.downloads.folders.keywords',
+                    Component: DownloadsFolderRow,
+                },
+                {
+                    kind: 'custom',
+                    label: 'settings.downloads.folders.media.label',
+                    keywords: 'settings.downloads.folders.keywords',
+                    Component: MediaFolderRow,
                 },
             ],
         },

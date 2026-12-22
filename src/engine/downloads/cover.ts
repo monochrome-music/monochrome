@@ -33,8 +33,13 @@ const load = async (url: string, size: number, signal?: AbortSignal): Promise<Bl
     return fitToSize(blob, size).catch(() => blob);
 };
 
-export const getCoverBlob = (coverId: string | null | undefined, signal?: AbortSignal): Promise<Blob | null> => {
+export const getCoverBlob = (
+    coverId: string | null | undefined,
+    signal?: AbortSignal,
+    custom?: Blob
+): Promise<Blob | null> => {
     const size = requestedCoverSize();
+    if (custom) return fitToSize(custom, size).catch(() => custom);
     const url = imageUrl(coverId, SOURCE_SIZES.find((candidate) => candidate >= size) ?? 1280);
     if (url === COVER_PLACEHOLDER) return Promise.resolve(null);
     const key = `${url}-${size}`;

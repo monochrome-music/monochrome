@@ -483,7 +483,8 @@
             "bulkDownloads": "Descărcări în masă",
             "fileNaming": "Denumirea fișierelor",
             "metadataExtras": "Metadate și extra",
-            "playlistFiles": "Fișiere playlist"
+            "playlistFiles": "Fișiere playlist",
+            "folders": "Dosare"
         },
         "downloadQuality": {
             "label": "Calitatea descărcărilor",
@@ -586,6 +587,23 @@
         },
         "playlistFiles": {
             "keywords": "zip arhivă playlist m3u fișiere archive"
+        },
+        "folders": {
+            "current": "Dosar curent: {{folder}}",
+            "choose": "Alege dosarul",
+            "downloads": {
+                "label": "Dosar pentru descărcări",
+                "asks": "Cere un dosar de fiecare dată",
+                "browser": "Browserul decide unde se salvează descărcările",
+                "sameAsMedia": "Același cu dosarul media local: {{folder}}",
+                "unsupported": "Aici nu se poate alege un dosar, așa că fișierele ajung în dosarul obișnuit de descărcări"
+            },
+            "media": {
+                "label": "Dosar media local",
+                "none": "Niciun dosar ales. Alege unul pentru a reda propriile fișiere muzicale",
+                "unsupported": "Redarea unui dosar cu fișiere locale nu este acceptată aici"
+            },
+            "keywords": "dosar director locație cale salvare muzică fișiere"
         }
     },
     "system": {

@@ -1,19 +1,21 @@
 import { Heart, HeartOff, Pencil, Pin, PinOff, Search, Trash2, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
+import { albumCoverTarget, podcastCoverTarget } from '@/engine/covers';
 import { albumPlan, playlistPlan } from '@/engine/downloads';
 import type { Pinnable } from '@/engine/storage/pinned';
-import type { Album, Artist, FavoriteItems, FavoriteKind, Mix, Playlist, UserPlaylist } from '@/engine/types';
+import type { Album, Artist, FavoriteItems, FavoriteKind, Mix, Playlist, Podcast, UserPlaylist } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { useIsFavorite, useLibrary } from '@/stores/library';
 import { confirm, MenuItem, MenuSeparator, toast } from '@/ui';
 import { toggleLike } from './actions';
 import { CollectionMenuItems } from './CollectionMenuItems';
 import { BlockAlbumItem, BlockArtistItem, CopyLinkItem, OpenInNewTabItem } from './CommonMenuItems';
+import { CustomCoverItems } from './CustomCoverItems';
 import { openInHarmony } from './harmony';
 import { loadAlbumTracks, loadUserPlaylistTracks } from './loaders';
 import { openEditPlaylist } from './modals';
-import { albumPath, artistPath, userPlaylistPath } from './paths';
+import { albumPath, artistPath, podcastPath, userPlaylistPath } from './paths';
 
 function SaveItem<K extends FavoriteKind>({ kind, item }: { kind: K; item: FavoriteItems[K] }) {
     const saved = useIsFavorite(kind, item.id);
@@ -52,6 +54,7 @@ export function AlbumMenu({ album }: { album: Album }) {
             <MenuSeparator />
             <SaveItem kind="album" item={album} />
             <PinItem pin={{ type: 'album', item: album }} />
+            <CustomCoverItems target={albumCoverTarget(album)} />
             {album.artist.id && (
                 <MenuItem icon={<UserRound />} onSelect={() => navigate(artistPath(album.artist.id))}>
                     {t('common.actions.goToArtist')}
@@ -63,6 +66,18 @@ export function AlbumMenu({ album }: { album: Album }) {
             <MenuSeparator />
             <BlockAlbumItem album={album} />
             {album.artist.id && <BlockArtistItem artist={album.artist} />}
+        </>
+    );
+}
+
+export function PodcastMenu({ podcast }: { podcast: Podcast }) {
+    const path = podcastPath(podcast.id);
+    return (
+        <>
+            <CustomCoverItems target={podcastCoverTarget(podcast)} />
+            <MenuSeparator />
+            <CopyLinkItem path={path} />
+            <OpenInNewTabItem path={path} />
         </>
     );
 }

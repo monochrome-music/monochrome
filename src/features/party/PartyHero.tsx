@@ -3,19 +3,21 @@ import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import type { PartyState } from '@/engine/party/types';
-import { coverSrc, copyLink } from '@/features/shared';
+import { copyLink } from '@/features/shared';
 import { useParty } from '@/stores/party';
 import { confirm } from '@/ui';
 import { NowPlayingCard } from './NowPlayingCard';
 import styles from './PartyHero.module.css';
+import { useCovers } from '@/stores/customCovers';
 
 export function PartyHero({ state }: { state: PartyState }) {
+    const covers = useCovers();
     const { t } = useTranslation();
     const [, navigate] = useLocation();
     const { party, members, role } = state;
     const isHost = role === 'host';
     const hostName = party.hostName || members.find((member) => member.isHost)?.name || t('party.hero.unknownHost');
-    const cover = party.currentTrack ? coverSrc(party.currentTrack.album?.cover, 640) : null;
+    const cover = party.currentTrack ? covers.track(party.currentTrack, 640) : null;
     const coverStyle = cover
         ? ({ '--party-cover': `url("${cover.replace(/["\\\n]/g, '')}")` } as CSSProperties)
         : undefined;

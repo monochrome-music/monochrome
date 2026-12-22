@@ -265,5 +265,21 @@
         "available": "{{name}} đã sẵn sàng để nghe ngoại tuyến",
         "availableMany_other": "{{name}} đã sẵn sàng để nghe ngoại tuyến ({{count}} bài hát)",
         "notice": "Bạn đang ngoại tuyến. Một số tính năng có thể không hoạt động."
+    },
+    "customCover": {
+        "change": "Đổi ảnh bìa",
+        "reset": "Khôi phục ảnh bìa gốc",
+        "changed": "Đã đổi ảnh bìa",
+        "deviceOnly": "Chỉ bạn thấy ảnh bìa này, trên thiết bị này",
+        "restored": "Đã khôi phục ảnh bìa gốc",
+        "failed": "Không thể lưu ảnh bìa đó",
+        "storageFull": "Thiết bị này không đủ dung lượng để lưu ảnh bìa"
+    },
+    "source": {
+        "label": "Nguồn âm thanh",
+        "automatic": "Tự động",
+        "numbered": "Nguồn {{number}}",
+        "unavailable": "{{source}} không có sẵn cho \"{{title}}\"",
+        "usingAutomatic": "Tạm thời dùng Tự động"
     }
 }

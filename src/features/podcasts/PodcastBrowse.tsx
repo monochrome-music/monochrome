@@ -9,6 +9,7 @@ import {
 } from '@/engine/api/podcasts';
 import type { Podcast } from '@/engine/types';
 import { podcastPath, SectionError, useQuery, type QueryResult } from '@/features/shared';
+import { useCovers } from '@/stores/customCovers';
 import {
     CardGridSkeleton,
     EmptyState,
@@ -114,6 +115,7 @@ function EpisodeResults({ query }: { query: string }) {
 }
 
 function PodcastGrid({ podcasts }: { podcasts: readonly Podcast[] }) {
+    const covers = useCovers();
     const { t } = useTranslation();
     return (
         <MediaGrid>
@@ -127,7 +129,7 @@ function PodcastGrid({ podcasts }: { podcasts: readonly Podcast[] }) {
                     ]
                         .filter(Boolean)
                         .join(SEPARATOR)}
-                    cover={podcast.image}
+                    cover={covers.podcast(podcast)}
                     href={podcastPath(podcast.id)}
                 />
             ))}

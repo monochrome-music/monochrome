@@ -40,6 +40,7 @@ interface JobSpec {
     title: string;
     subtitle: string;
     cover: string | null;
+    coverKey?: string;
     total: number;
     run(context: { signal: AbortSignal; report(progress: Partial<JobProgress>): void }): Promise<JobOutcome | void>;
 }
@@ -51,6 +52,7 @@ export interface DownloadJob {
     title: string;
     subtitle: string;
     cover: string | null;
+    coverKey?: string;
     status: JobStatus;
     progress: JobProgress;
     error: string | null;
@@ -129,6 +131,7 @@ export class DownloadManager {
                 title: spec.title,
                 subtitle: spec.subtitle,
                 cover: spec.cover,
+                ...(spec.coverKey ? { coverKey: spec.coverKey } : {}),
                 status: 'queued',
                 progress: {
                     fraction: null,

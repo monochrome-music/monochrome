@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { getPlayer } from '@/engine/playback/player';
 import type { Track } from '@/engine/types';
 import { formatTime } from '@/lib/format';
-import { coverSrc, LikeButton, trackTitle } from '@/features/shared';
+import { LikeButton, trackTitle } from '@/features/shared';
 import { getTrackArtists } from '@/lib/track';
 import { routeToRemote } from '@/stores/connect';
 import { usePlayer } from '@/stores/player';
@@ -19,6 +19,7 @@ import {
 } from './miniplayerWindow';
 import styles from './Miniplayer.module.css';
 import { TransportControls } from './TransportControls';
+import { useCovers } from '@/stores/customCovers';
 
 const readPosition = () => {
     const media = getPlayer().core.active;
@@ -75,9 +76,10 @@ function Progress({ win }: { win: Window }) {
 }
 
 function MiniplayerView({ track, win }: { track: Track; win: Window }) {
+    const covers = useCovers();
     const title = trackTitle(track);
     const artists = getTrackArtists(track);
-    const cover = coverSrc(track.album?.cover, 640);
+    const cover = covers.track(track, 640);
 
     useEffect(() => {
         setMiniplayerTitle(win, `${title} · ${artists}`);

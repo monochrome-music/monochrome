@@ -10,6 +10,8 @@
         "hideLyrics": "הסתרת המילים",
         "showUi": "הצגת הממשק",
         "hideUi": "הסתרת הממשק",
+        "fullscreen": "מסך מלא",
+        "exitFullscreen": "יציאה ממסך מלא",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

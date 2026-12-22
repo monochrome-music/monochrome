@@ -481,7 +481,8 @@
             "bulkDownloads": "批次下載",
             "fileNaming": "檔案命名",
             "metadataExtras": "中繼資料與附加檔案",
-            "playlistFiles": "播放清單檔案"
+            "playlistFiles": "播放清單檔案",
+            "folders": "資料夾"
         },
         "downloadQuality": {
             "label": "下載音質",
@@ -584,6 +585,23 @@
         },
         "playlistFiles": {
             "keywords": "zip 壓縮檔 播放清單 歌單"
+        },
+        "folders": {
+            "current": "目前資料夾：{{folder}}",
+            "choose": "選擇資料夾",
+            "downloads": {
+                "label": "下載資料夾",
+                "asks": "每次都詢問資料夾",
+                "browser": "由瀏覽器決定下載內容的儲存位置",
+                "sameAsMedia": "與本機媒體資料夾相同：{{folder}}",
+                "unsupported": "此處無法選擇資料夾，因此檔案會儲存到你平時的下載資料夾"
+            },
+            "media": {
+                "label": "本機媒體資料夾",
+                "none": "未選擇資料夾。選擇一個即可播放你自己的音樂檔案",
+                "unsupported": "此處不支援播放本機檔案的資料夾"
+            },
+            "keywords": "資料夾 目錄 位置 路徑 儲存 音樂 檔案"
         }
     },
     "system": {

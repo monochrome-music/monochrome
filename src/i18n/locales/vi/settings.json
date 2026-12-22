@@ -481,7 +481,8 @@
             "bulkDownloads": "Tải xuống hàng loạt",
             "fileNaming": "Đặt tên tệp",
             "metadataExtras": "Metadata & bổ sung",
-            "playlistFiles": "Tệp danh sách phát"
+            "playlistFiles": "Tệp danh sách phát",
+            "folders": "Thư mục"
         },
         "downloadQuality": {
             "label": "Chất lượng tải xuống",
@@ -584,6 +585,23 @@
         },
         "playlistFiles": {
             "keywords": "tệp nén danh sách phát zip archive playlist"
+        },
+        "folders": {
+            "current": "Thư mục hiện tại: {{folder}}",
+            "choose": "Chọn thư mục",
+            "downloads": {
+                "label": "Thư mục tải xuống",
+                "asks": "Hỏi thư mục mỗi lần",
+                "browser": "Trình duyệt quyết định nơi lưu tệp tải xuống",
+                "sameAsMedia": "Giống thư mục nhạc trên máy: {{folder}}",
+                "unsupported": "Không thể chọn thư mục tại đây, nên tệp sẽ vào thư mục tải xuống thông thường"
+            },
+            "media": {
+                "label": "Thư mục nhạc trên máy",
+                "none": "Chưa chọn thư mục. Hãy chọn một thư mục để phát tệp nhạc của bạn",
+                "unsupported": "Phát thư mục tệp trên máy không được hỗ trợ tại đây"
+            },
+            "keywords": "thư mục vị trí đường dẫn lưu nhạc tệp"
         }
     },
     "system": {

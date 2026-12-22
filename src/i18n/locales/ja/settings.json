@@ -481,7 +481,8 @@
             "bulkDownloads": "一括ダウンロード",
             "fileNaming": "ファイル名",
             "metadataExtras": "メタデータと追加ファイル",
-            "playlistFiles": "プレイリストファイル"
+            "playlistFiles": "プレイリストファイル",
+            "folders": "フォルダ"
         },
         "downloadQuality": {
             "label": "ダウンロード音質",
@@ -584,6 +585,23 @@
         },
         "playlistFiles": {
             "keywords": "ZIP アーカイブ プレイリスト zip archive playlist"
+        },
+        "folders": {
+            "current": "現在のフォルダ: {{folder}}",
+            "choose": "フォルダを選択",
+            "downloads": {
+                "label": "ダウンロードフォルダ",
+                "asks": "毎回フォルダを確認します",
+                "browser": "ダウンロードの保存先はブラウザが決めます",
+                "sameAsMedia": "ローカルメディアフォルダと同じ: {{folder}}",
+                "unsupported": "ここではフォルダを選択できないため、ファイルは通常のダウンロードフォルダに保存されます"
+            },
+            "media": {
+                "label": "ローカルメディアフォルダ",
+                "none": "フォルダが選択されていません。選択すると自分の音楽ファイルを再生できます",
+                "unsupported": "ここではローカルファイルのフォルダ再生に対応していません"
+            },
+            "keywords": "フォルダ ディレクトリ 場所 パス 保存 音楽 ファイル"
         }
     },
     "system": {

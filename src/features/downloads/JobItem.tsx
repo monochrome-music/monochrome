@@ -2,6 +2,7 @@ import { AlertTriangle, Check, ChevronDown, RotateCw, X } from 'lucide-react';
 import { useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { DownloadJob } from '@/engine/downloads';
+import { useCovers } from '@/stores/customCovers';
 import { useDownloads } from '@/stores/downloads';
 import { Cover, IconButton } from '@/ui';
 import styles from './Downloads.module.css';
@@ -37,6 +38,7 @@ function TrackProgress({ job }: { job: DownloadJob }) {
 
 export function JobItem({ job }: { job: DownloadJob }) {
     const { cancel, retry, remove } = useDownloads.getState();
+    const covers = useCovers();
     const [expanded, setExpanded] = useState(false);
     const { t } = useTranslation();
     const active = isActive(job);
@@ -47,7 +49,7 @@ export function JobItem({ job }: { job: DownloadJob }) {
     return (
         <li className={styles.job} data-status={job.status} data-tone={jobTone(job)}>
             <div className={styles.art}>
-                <Cover src={job.cover} size="sm" />
+                <Cover src={covers.target({ key: job.coverKey ?? '', cover: job.cover }, 160)} size="sm" />
                 <StatusBadge job={job} />
             </div>
             <div className={styles.body}>

@@ -12,7 +12,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'wouter';
 import type { PinnedItem } from '@/engine/types';
-import { coverSrc } from '@/features/shared';
 import { hapticLight } from '@/lib/haptics';
 import { useLibrary } from '@/stores/library';
 import { useSetting } from '@/stores/settings';
@@ -22,6 +21,7 @@ import { useLayer } from '@/ui/overlay/useLayer';
 import styles from './MobileNav.module.css';
 import { PRIMARY_NAV, SECONDARY_NAV, type NavItem } from './navItems';
 import { arrangeByOrder, SIDEBAR_VISIBILITY, type SidebarShowSetting } from './sidebarLayout';
+import { useCovers } from '@/stores/customCovers';
 
 const BAR_SLOTS = 4;
 const SPRING = { type: 'spring', stiffness: 420, damping: 40, mass: 0.9 } as const;
@@ -114,7 +114,9 @@ function Tile({ item, active }: { item: NavItem; active: boolean }) {
 }
 
 function PinnedRow({ item, active }: { item: PinnedItem; active: boolean }) {
-    const collage = !item.cover && item.type === 'user-playlist' ? item.images.map((image) => coverSrc(image, 80)) : [];
+    const covers = useCovers();
+    const collage =
+        !item.cover && item.type === 'user-playlist' ? item.images.map((image) => covers.cover(image, 80)) : [];
     return (
         <Link
             href={item.href}
@@ -123,7 +125,7 @@ function PinnedRow({ item, active }: { item: PinnedItem; active: boolean }) {
         >
             <span className={clsx(styles.pinnedCover, item.type === 'artist' && styles.round)}>
                 <Cover
-                    src={item.cover ? coverSrc(item.cover, 80) : undefined}
+                    src={item.type === 'album' ? covers.album(item, 80) : covers.cover(item.cover, 80)}
                     collage={collage}
                     round={item.type === 'artist'}
                 />

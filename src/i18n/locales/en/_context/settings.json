@@ -104,5 +104,27 @@
     "audio.automix.keywords": "Space-separated search terms, not shown in the UI; keep the English terms and add local ones",
     "audio.automixStyle.options.auto": "short; AutoMix style option, a middle ground between long and quick transitions",
     "audio.automixStyle.options.smooth": "short; AutoMix style option favouring long, gradual transitions",
-    "audio.automixStyle.options.quick": "short; AutoMix style option favouring short transitions"
+    "audio.automixStyle.options.quick": "short; AutoMix style option favouring short transitions",
+    "downloads": {
+        "groups": {
+            "folders": "Settings group title for the downloads folder and the local media folder"
+        },
+        "folders": {
+            "current": "Shows the name of the folder in use",
+            "choose": "Button that opens a folder picker",
+            "downloads": {
+                "label": "Settings row label: the folder downloaded files are saved in",
+                "asks": "Status: the user is asked for a folder on every bulk download",
+                "browser": "Status: no folder is set, so the browser saves downloads where it normally does",
+                "sameAsMedia": "Status: downloads are saved into the local media folder",
+                "unsupported": "Status when the browser or app has no folder picker"
+            },
+            "media": {
+                "label": "Settings row label: the folder of the user's own music files that the app plays",
+                "none": "Status when no local media folder is chosen",
+                "unsupported": "Status when the browser or app cannot read local folders"
+            },
+            "keywords": "Search keywords for the folder settings, separated by spaces"
+        }
+    }
 }

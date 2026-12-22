@@ -10,6 +10,8 @@
         "hideLyrics": "歌詞を非表示",
         "showUi": "UIを表示",
         "hideUi": "UIを非表示",
+        "fullscreen": "全画面表示",
+        "exitFullscreen": "全画面表示を終了",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

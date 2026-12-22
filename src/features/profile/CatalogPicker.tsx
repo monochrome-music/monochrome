@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { search } from '@/engine/api/search';
 import type { Album, Track } from '@/engine/types';
-import { coverSrc, useQuery } from '@/features/shared';
+import { useQuery } from '@/features/shared';
 import { Cover, SearchInput, Spinner } from '@/ui';
 import styles from './EditProfile.module.css';
 import { useDebounced } from './useDebounced';
+import { useCovers } from '@/stores/customCovers';
 
 interface CatalogPickerProps {
     includeTracks: boolean;
@@ -15,6 +16,7 @@ interface CatalogPickerProps {
 }
 
 function PickerResult({ item, onPick }: { item: Track | Album; onPick: (item: Track | Album) => void }) {
+    const covers = useCovers();
     const { t } = useTranslation();
     return (
         <button
@@ -24,7 +26,7 @@ function PickerResult({ item, onPick }: { item: Track | Album; onPick: (item: Tr
             className={styles.result}
             onClick={() => onPick(item)}
         >
-            <Cover src={coverSrc(item.kind === 'track' ? item.album?.cover : item.cover, 160)} size="xs" />
+            <Cover src={item.kind === 'track' ? covers.track(item, 160) : covers.album(item, 160)} size="xs" />
             <span className={styles.resultText}>
                 <span className={styles.resultTitle}>{item.title}</span>
                 <span className={styles.resultSub}>

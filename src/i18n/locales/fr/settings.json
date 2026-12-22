@@ -483,7 +483,8 @@
             "bulkDownloads": "Téléchargements groupés",
             "fileNaming": "Nommage des fichiers",
             "metadataExtras": "Métadonnées et extras",
-            "playlistFiles": "Fichiers de playlist"
+            "playlistFiles": "Fichiers de playlist",
+            "folders": "Dossiers"
         },
         "downloadQuality": {
             "label": "Qualité de téléchargement",
@@ -586,6 +587,23 @@
         },
         "playlistFiles": {
             "keywords": "zip archive playlist fichiers"
+        },
+        "folders": {
+            "current": "Dossier actuel : {{folder}}",
+            "choose": "Choisir un dossier",
+            "downloads": {
+                "label": "Dossier de téléchargement",
+                "asks": "Demande un dossier à chaque fois",
+                "browser": "Votre navigateur décide où enregistrer les téléchargements",
+                "sameAsMedia": "Identique à votre dossier de musique locale : {{folder}}",
+                "unsupported": "Impossible de choisir un dossier ici, les fichiers vont donc dans votre dossier de téléchargement habituel"
+            },
+            "media": {
+                "label": "Dossier de musique locale",
+                "none": "Aucun dossier choisi. Choisissez-en un pour lire vos propres fichiers audio",
+                "unsupported": "La lecture d'un dossier de fichiers locaux n'est pas prise en charge ici"
+            },
+            "keywords": "dossier répertoire emplacement chemin enregistrer musique fichiers"
         }
     },
     "system": {

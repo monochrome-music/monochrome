@@ -11,6 +11,7 @@ import { loadAlbumTracks, loadUserPlaylistTracks } from './loaders';
 import { albumPath, artistPath, coverSrc, trackLinkPath, trackTitle, userPlaylistPath } from './paths';
 import { TrackMenu } from './TrackMenu';
 import { usePlayCollection } from './usePlayCollection';
+import { useCovers } from '@/stores/customCovers';
 
 type MenuCardProps = Omit<MediaCardProps, 'actions' | 'onContextMenu'> & { menu: ReactNode; menuLabel: string };
 
@@ -37,6 +38,7 @@ function MenuCard({ menu, menuLabel, ...card }: MenuCardProps) {
 }
 
 export function AlbumCard({ album, subtitle }: { album: Album; subtitle?: ReactNode }) {
+    const covers = useCovers();
     const playback = usePlayCollection({ key: `album:${album.id}` }, () => loadAlbumTracks(album));
     const year = yearOf(album.releaseDate);
     const { t } = useTranslation();
@@ -51,7 +53,7 @@ export function AlbumCard({ album, subtitle }: { album: Album; subtitle?: ReactN
                     </>
                 )
             }
-            cover={coverSrc(album.cover)}
+            cover={covers.album(album)}
             href={albumPath(album.id)}
             onPlay={playback.toggle}
             isPlaying={playback.playing}
@@ -103,14 +105,15 @@ export function MixCard({ mix }: { mix: Mix }) {
 }
 
 export function UserPlaylistCard({ playlist }: { playlist: UserPlaylist }) {
+    const covers = useCovers();
     const playback = usePlayCollection({ key: `userplaylist:${playlist.id}` }, () => loadUserPlaylistTracks(playlist));
     const { t } = useTranslation();
     return (
         <MenuCard
             title={playlist.name}
             subtitle={t('common.entities.track', { count: playlist.numberOfTracks })}
-            cover={playlist.cover ? coverSrc(playlist.cover) : undefined}
-            collage={playlist.cover ? undefined : playlist.images.map((image) => coverSrc(image, 160))}
+            cover={playlist.cover ? covers.cover(playlist.cover) : undefined}
+            collage={playlist.cover ? undefined : playlist.images.map((image) => covers.cover(image, 160))}
             href={userPlaylistPath(playlist.id)}
             onPlay={playlist.numberOfTracks ? playback.toggle : undefined}
             isPlaying={playback.playing}
@@ -121,6 +124,7 @@ export function UserPlaylistCard({ playlist }: { playlist: UserPlaylist }) {
 }
 
 export function TrackCard({ track, onPlay, playing }: { track: Track; onPlay: () => void; playing: boolean }) {
+    const covers = useCovers();
     const year = yearOf(track.album?.releaseDate);
     const title = trackTitle(track);
     const { t } = useTranslation();
@@ -129,7 +133,7 @@ export function TrackCard({ track, onPlay, playing }: { track: Track; onPlay: ()
         <MenuCard
             title={title}
             subtitle={year ? t('shared.cards.artistsYear', { artists, year }) : artists}
-            cover={coverSrc(track.album?.cover)}
+            cover={covers.track(track)}
             href={trackLinkPath(track) ?? undefined}
             onPlay={onPlay}
             isPlaying={playing}

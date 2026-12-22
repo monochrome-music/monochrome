@@ -10,6 +10,8 @@
         "hideLyrics": "Paslēpt dziesmas vārdus",
         "showUi": "Rādīt saskarni",
         "hideUi": "Paslēpt saskarni",
+        "fullscreen": "Pilnekrāns",
+        "exitFullscreen": "Iziet no pilnekrāna",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

@@ -20,6 +20,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import type { EntityKind } from '@/engine/api/entity-id';
+import { trackCoverTarget } from '@/engine/covers';
 import { isTrackBlocked } from '@/engine/storage/content-blocking';
 import type { Track } from '@/engine/types';
 import { TrackOfflineItem } from '@/features/offline/OfflineMenuItems';
@@ -40,7 +41,9 @@ import {
     RemoveFromPlaylistItem,
 } from './CommonMenuItems';
 import { addTracksTo } from './addToPlaylist';
+import { CustomCoverItems } from './CustomCoverItems';
 import { openAddToPlaylist, openCreatePlaylist } from './modals';
+import { SourceMenu } from './SourceMenu';
 import { trackAlbumPath, trackArtistPath, trackArtists, trackLinkPath } from './paths';
 
 type RemoveTracks = (tracks: readonly Track[]) => void;
@@ -203,6 +206,7 @@ function ShareItems({ track }: { track: Track }) {
                 {t('common.actions.download')}
             </MenuItem>
             <TrackOfflineItem track={track} />
+            {track.source.type === 'catalog' && <SourceMenu track={track} />}
             {path && (
                 <>
                     <CopyLinkItem path={path} />
@@ -253,6 +257,7 @@ export function TrackMenu({ track, selection, onRemove }: TrackMenuProps) {
             <NavigationItems track={track} />
             <MenuSeparator />
             <ShareItems track={track} />
+            <CustomCoverItems target={trackCoverTarget(track)} />
             {onRemove && <RemoveFromPlaylistItem onSelect={() => onRemove([track])} />}
             <MenuSeparator />
             <BlockItems track={track} />

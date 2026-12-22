@@ -481,7 +481,8 @@
             "bulkDownloads": "일괄 다운로드",
             "fileNaming": "파일 이름",
             "metadataExtras": "메타데이터 및 추가 파일",
-            "playlistFiles": "플레이리스트 파일"
+            "playlistFiles": "플레이리스트 파일",
+            "folders": "폴더"
         },
         "downloadQuality": {
             "label": "다운로드 음질",
@@ -584,6 +585,23 @@
         },
         "playlistFiles": {
             "keywords": "압축 플레이리스트 zip archive playlist"
+        },
+        "folders": {
+            "current": "현재 폴더: {{folder}}",
+            "choose": "폴더 선택",
+            "downloads": {
+                "label": "다운로드 폴더",
+                "asks": "매번 폴더를 묻습니다",
+                "browser": "다운로드 저장 위치는 브라우저가 정합니다",
+                "sameAsMedia": "로컬 미디어 폴더와 동일: {{folder}}",
+                "unsupported": "여기서는 폴더를 선택할 수 없어 파일이 일반 다운로드 폴더에 저장됩니다"
+            },
+            "media": {
+                "label": "로컬 미디어 폴더",
+                "none": "선택한 폴더가 없습니다. 폴더를 선택해 내 음악 파일을 재생하세요",
+                "unsupported": "여기서는 로컬 파일 폴더 재생을 지원하지 않습니다"
+            },
+            "keywords": "폴더 디렉터리 위치 경로 저장 음악 파일"
         }
     },
     "system": {

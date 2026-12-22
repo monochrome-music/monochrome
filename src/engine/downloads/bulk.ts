@@ -1,4 +1,5 @@
 import { getAlbum } from '@/engine/api/catalog';
+import { albumCoverTarget, customCover, customTrackCover } from '@/engine/covers';
 import type { Album, Artist, Track } from '@/engine/types';
 import { isAbortError } from '@/lib/async';
 import { formatPathTemplate, sanitizeForFilename } from '@/lib/template';
@@ -51,7 +52,7 @@ const albumSection = async (album: Album, tracks: readonly Track[], root = ''): 
             releaseDate: album.releaseDate,
             cover: album.cover,
         },
-        cover: await getCoverBlob(album.cover),
+        cover: await getCoverBlob(album.cover, undefined, customCover(albumCoverTarget(album))?.blob),
         context: albumContextFromTracks(album, tracks),
     };
 };
@@ -78,14 +79,17 @@ export const playlistPlan = (title: string, tracks: readonly Track[], id: string
         albumArtist: 'Playlist',
         year: new Date().getFullYear(),
     });
-    return single({ kind: 'playlist', name: title, folder, trackCount: tracks.length }, async () => ({
-        kind: 'playlist',
-        folder,
-        baseName: folder,
-        tracks,
-        info: { id, title },
-        cover: await getCoverBlob(tracks.find((track) => track.album?.cover)?.album?.cover),
-    }));
+    return single({ kind: 'playlist', name: title, folder, trackCount: tracks.length }, async () => {
+        const first = tracks.find((track) => track.album?.cover);
+        return {
+            kind: 'playlist',
+            folder,
+            baseName: folder,
+            tracks,
+            info: { id, title },
+            cover: await getCoverBlob(first?.album?.cover, undefined, first && customTrackCover(first)?.blob),
+        };
+    });
 };
 
 const datedPlan = (kind: 'queue' | 'liked', name: string, tracks: readonly Track[]): BulkPlan => {

@@ -483,7 +483,8 @@
             "bulkDownloads": "Download multipli",
             "fileNaming": "Nomi dei file",
             "metadataExtras": "Metadati ed extra",
-            "playlistFiles": "File delle playlist"
+            "playlistFiles": "File delle playlist",
+            "folders": "Cartelle"
         },
         "downloadQuality": {
             "label": "Qualità di download",
@@ -586,6 +587,23 @@
         },
         "playlistFiles": {
             "keywords": "zip archivio playlist m3u cue"
+        },
+        "folders": {
+            "current": "Cartella attuale: {{folder}}",
+            "choose": "Scegli cartella",
+            "downloads": {
+                "label": "Cartella dei download",
+                "asks": "Chiede una cartella ogni volta",
+                "browser": "Il browser decide dove salvare i download",
+                "sameAsMedia": "Uguale alla cartella multimediale locale: {{folder}}",
+                "unsupported": "Qui non è possibile scegliere una cartella, quindi i file vanno nella solita cartella dei download"
+            },
+            "media": {
+                "label": "Cartella multimediale locale",
+                "none": "Nessuna cartella scelta. Scegline una per riprodurre i tuoi file musicali",
+                "unsupported": "La riproduzione di una cartella di file locali non è supportata qui"
+            },
+            "keywords": "cartella directory posizione percorso salva musica file"
         }
     },
     "system": {

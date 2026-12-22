@@ -322,5 +322,21 @@
         "availableMany_many": "Dostępne offline: „{{name}}” ({{count}} utworów)",
         "availableMany_other": "Dostępne offline: „{{name}}” ({{count}} utworu)",
         "notice": "Jesteś offline. Niektóre funkcje mogą nie działać."
+    },
+    "customCover": {
+        "change": "Zmień okładkę",
+        "reset": "Przywróć oryginalną okładkę",
+        "changed": "Okładka zmieniona",
+        "deviceOnly": "Tę okładkę widzisz tylko Ty, na tym urządzeniu",
+        "restored": "Przywrócono oryginalną okładkę",
+        "failed": "Nie udało się zapisać okładki",
+        "storageFull": "Za mało miejsca na tym urządzeniu, aby zapisać okładkę"
+    },
+    "source": {
+        "label": "Źródło dźwięku",
+        "automatic": "Automatycznie",
+        "numbered": "Źródło {{number}}",
+        "unavailable": "{{source}} jest niedostępne dla „{{title}}”",
+        "usingAutomatic": "Na razie używane jest źródło automatyczne"
     }
 }

@@ -4,6 +4,7 @@ import { SETTINGS } from '../storage/settings-schema';
 import { delay, isAbortError } from '@/lib/async';
 import { NoSourceError } from './errors';
 import { API_ROOT, type RequestOptions } from './http';
+import type { SourceKey } from './source-choice';
 import { clearPlaybackSession, ensurePlaybackSession, withPlaybackSession } from './session';
 
 const MAX_ATTEMPTS = 3;
@@ -31,12 +32,18 @@ interface PlayReply {
 export interface ListenOptions extends RequestOptions {
     attempt?: number;
     failed?: string | null;
+    only?: SourceKey | null;
 }
 
-export const playUrl = (id: string, quality: Quality, failed: string | null = null): string => {
+export const playUrl = (
+    id: string,
+    quality: Quality,
+    failed: string | null = null,
+    choice: SourceKey | null = null
+): string => {
     const params = new URLSearchParams({ q: qualityParam(quality) });
     if (failed) params.set('failed', failed);
-    const only = getSetting(SETTINGS.sourceLock);
+    const only = choice ?? getSetting(SETTINGS.sourceLock);
     if (only) params.set('only', only);
     return `${PLAY_ROOT}/${encodeURIComponent(id)}?${params}`;
 };
@@ -63,10 +70,10 @@ const servedQuality = (reply: PlayReply, requested: Quality): Quality => {
 export const requestPlay = async (
     id: string,
     quality: Quality,
-    { attempt = 0, failed = null, signal }: ListenOptions = {}
+    { attempt = 0, failed = null, only = null, signal }: ListenOptions = {}
 ): Promise<ListenDescriptor> => {
     await ensurePlaybackSession();
-    const sourceUrl = playUrl(id, quality, failed);
+    const sourceUrl = playUrl(id, quality, failed, only);
     let waits = 0;
     let renewed = false;
     let network = 0;
@@ -94,6 +101,7 @@ export const requestPlay = async (
                 attempt,
                 rid: typeof reply.rid === 'string' ? reply.rid : null,
                 source: typeof reply.source === 'string' ? reply.source : null,
+                only,
                 qualityRequested: quality,
                 quality: servedQuality(reply, quality),
                 playbackType: 'direct',
@@ -145,6 +153,7 @@ export interface ListenResponse {
 interface FetchListenOptions extends RequestOptions {
     from?: number;
     failed?: string | null;
+    only?: SourceKey | null;
     timeoutMs?: number;
 }
 
@@ -172,12 +181,17 @@ export const requestListen = async (
 export const fetchListen = async (
     id: string,
     quality: Quality,
-    { signal, from = 0, failed = null, timeoutMs = 0 }: FetchListenOptions = {}
+    { signal, from = 0, failed = null, only = null, timeoutMs = 0 }: FetchListenOptions = {}
 ): Promise<ListenResponse> => {
     let last: unknown = null;
     let previous = failed;
     for (let attempt = from; attempt < from + MAX_ATTEMPTS; attempt++) {
-        const descriptor = await requestPlay(id, quality, { attempt, failed: previous, ...(signal ? { signal } : {}) });
+        const descriptor = await requestPlay(id, quality, {
+            attempt,
+            failed: previous,
+            only,
+            ...(signal ? { signal } : {}),
+        });
         const started = Date.now();
         try {
             const response = await requestListen(descriptor.url, signal, timeoutMs);
@@ -207,6 +221,7 @@ export const fetchAlternate = async (
     const alternate = await requestPlay(descriptor.listenId, descriptor.qualityRequested, {
         attempt: descriptor.attempt,
         failed: descriptor.rid ?? null,
+        only: descriptor.only,
         ...(signal ? { signal } : {}),
     });
     if (descriptor.quality === 'LOSSLESS' && alternate.quality !== 'LOSSLESS') return null;

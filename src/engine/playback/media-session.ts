@@ -1,6 +1,7 @@
 import { imageUrl } from '@/engine/api/images';
 import { audioGraph } from '@/engine/audio/graph';
 import { isIos } from '@/engine/audio/platform';
+import { customTrackCover } from '@/engine/covers';
 import type { Track } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
@@ -44,24 +45,26 @@ export const registerMediaSessionHandlers = (player: Player): void => {
 export const setMediaMetadata = (track: Track | null): void => {
     const ms = session();
     const cover = track?.album?.cover;
+    const custom = track ? customTrackCover(track) : undefined;
     const info = track && {
         title: getTrackTitle(track) || i18n.t('engine.unknown.title'),
         artist: getTrackArtists(track) || i18n.t('engine.unknown.artist'),
         album: track.album?.title || i18n.t('engine.unknown.album'),
         artwork: cover ? imageUrl(cover, 1280) : null,
     };
-    nativeOutput.setMediaInfo(info);
+    nativeOutput.setMediaInfo(info, custom?.blob);
     if (!ms || typeof MediaMetadata === 'undefined') return;
     if (!info) {
         ms.metadata = null;
         return;
     }
+    const artwork = custom?.url ?? info.artwork;
     ms.metadata = new MediaMetadata({});
     ms.metadata = new MediaMetadata({
         title: info.title,
         artist: info.artist,
         album: info.album,
-        artwork: info.artwork ? [{ src: info.artwork, sizes: '1280x1280', type: 'image/jpeg' }] : [],
+        artwork: artwork ? [{ src: artwork, sizes: '1280x1280', type: 'image/jpeg' }] : [],
     });
 };
 

@@ -1,3 +1,4 @@
+import type { SourceKey } from '@/engine/api/source-choice';
 import type { StoredTrack } from '@/engine/storage/stored';
 import { decodeTrack } from '@/engine/storage/wire';
 import type { Quality, StreamProbe, Track } from '@/engine/types';
@@ -12,6 +13,7 @@ export interface OfflineEntry {
     cover?: string;
     coverFile?: string;
     probe?: StreamProbe;
+    source?: SourceKey;
 }
 
 export interface OfflineIndex {

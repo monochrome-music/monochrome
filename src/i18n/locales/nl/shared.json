@@ -284,5 +284,21 @@
         "availableMany_one": "{{name}} is offline beschikbaar ({{count}} nummer)",
         "availableMany_other": "{{name}} is offline beschikbaar ({{count}} nummers)",
         "notice": "Je bent offline. Sommige functies werken mogelijk niet."
+    },
+    "customCover": {
+        "change": "Hoes wijzigen",
+        "reset": "Oorspronkelijke hoes herstellen",
+        "changed": "Hoes gewijzigd",
+        "deviceOnly": "Alleen jij ziet deze hoes, op dit apparaat",
+        "restored": "Oorspronkelijke hoes hersteld",
+        "failed": "Kan die hoes niet opslaan",
+        "storageFull": "Niet genoeg opslagruimte op dit apparaat om de hoes op te slaan"
+    },
+    "source": {
+        "label": "Audiobron",
+        "automatic": "Automatisch",
+        "numbered": "Bron {{number}}",
+        "unavailable": "{{source}} is niet beschikbaar voor \"{{title}}\"",
+        "usingAutomatic": "Voorlopig wordt Automatisch gebruikt"
     }
 }

@@ -1,3 +1,4 @@
+import type { SourceKey } from './api/source-choice';
 import type { Quality } from '@/lib/quality';
 
 export type { Quality };
@@ -287,6 +288,7 @@ export interface ListenDescriptor {
     attempt: number;
     rid: string | null;
     source: string | null;
+    only: SourceKey | null;
     qualityRequested: Quality;
     quality: Quality;
     playbackType: 'direct';

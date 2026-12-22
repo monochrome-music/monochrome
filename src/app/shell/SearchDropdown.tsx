@@ -2,10 +2,11 @@ import clsx from 'clsx';
 import { Clock, Search, X } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { coverSrc, trackArtists } from '@/features/shared/paths';
+import { trackArtists } from '@/features/shared/paths';
 import { formatList } from '@/i18n/format';
 import styles from './SearchDropdown.module.css';
 import { optionId, type SearchOption } from './searchOptions';
+import { useCovers } from '@/stores/customCovers';
 
 interface SearchDropdownProps {
     id: string;
@@ -21,6 +22,7 @@ const ARTIST_LIST: Intl.ListFormatOptions = { style: 'short', type: 'unit' };
 const keepFocus = (event: MouseEvent) => event.preventDefault();
 
 function OptionBody({ option }: { option: SearchOption }) {
+    const covers = useCovers();
     if (option.kind !== 'track') {
         return (
             <>
@@ -30,7 +32,7 @@ function OptionBody({ option }: { option: SearchOption }) {
         );
     }
     const { track } = option;
-    const cover = coverSrc(track.album?.cover, 80);
+    const cover = covers.track(track, 80);
     return (
         <>
             {cover ? <img src={cover} alt="" className={styles.cover} /> : <span className={styles.cover} />}

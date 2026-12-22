@@ -1,6 +1,8 @@
+import { activeSource, chosenSource, setChosenSource, type SourceKey } from '@/engine/api/source-choice';
 import { AutomixController } from '@/engine/automix/controller';
 import { audioGraph } from '@/engine/audio/graph';
 import { isIos } from '@/engine/audio/platform';
+import { subscribeCustomCovers } from '@/engine/covers';
 import { getSetting, setSetting, subscribeSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
 import type { Quality, Track } from '@/engine/types';
@@ -8,7 +10,7 @@ import { PlayerCore } from './core';
 import { createCrossfader } from './crossfade-runner';
 import { QueueExtension } from './extension';
 import { attachListeners } from './listeners';
-import { registerMediaSessionHandlers } from './media-session';
+import { registerMediaSessionHandlers, setMediaMetadata } from './media-session';
 import { nativeOutput } from './native';
 import { playNext, playPrevious, type Navigation } from './navigation';
 import { loadQueue } from './persistence';
@@ -57,6 +59,7 @@ export class Player {
             retryStream: () => void this.recovery.retryStream(),
             registerMediaSession: () => registerMediaSessionHandlers(this),
         });
+        subscribeCustomCovers(() => setMediaMetadata(this.core.track));
         if (!isIos) registerMediaSessionHandlers(this);
         core.mix = this.automix;
         this.automix.attach(core);
@@ -136,6 +139,7 @@ export class Player {
             return;
         }
         if (element.paused) {
+            if (core.staleStream) return core.playFromQueue(element.currentTime);
             void audioGraph.resume();
             await core.safePlay(element).catch(() => core.playFromQueue(0));
             return;
@@ -178,6 +182,27 @@ export class Player {
 
     toggleMute(): void {
         this.core.setMuted(!this.core.active.muted);
+    }
+
+    chooseSource(track: Track, source: SourceKey | null): void {
+        const core = this.core;
+        if (chosenSource(track.id) === source && activeSource(track.id) === source) return;
+        setChosenSource(track.id, source);
+        core.preloader.sourceChanged(track.id);
+        if (core.listenRetry?.id === track.id) core.listenRetry = null;
+        if (core.track?.id === track.id) this.reloadStream();
+        this.automix.dropSource(track.id);
+    }
+
+    private reloadStream(): void {
+        const core = this.core;
+        const element = core.active;
+        const loaded = !!(element.src || element.currentSrc) && !element.error;
+        if (!loaded && !core.loading) return core.notify();
+        const position = element.currentTime || (core.loading ? core.startPosition : 0);
+        if (core.loading || !element.paused) return void core.playFromQueue(position);
+        core.staleStream = true;
+        core.notify();
     }
 
     setQuality(quality: Quality): void {

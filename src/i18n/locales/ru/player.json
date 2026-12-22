@@ -10,6 +10,8 @@
         "hideLyrics": "Скрыть текст",
         "showUi": "Показать интерфейс",
         "hideUi": "Скрыть интерфейс",
+        "fullscreen": "Во весь экран",
+        "exitFullscreen": "Выйти из полноэкранного режима",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

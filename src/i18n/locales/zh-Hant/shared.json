@@ -265,5 +265,21 @@
         "available": "「{{name}}」已可離線收聽",
         "availableMany_other": "「{{name}}」已可離線收聽（{{count}} 首歌曲）",
         "notice": "你目前處於離線狀態，部分功能可能無法使用。"
+    },
+    "customCover": {
+        "change": "更換封面",
+        "reset": "還原原始封面",
+        "changed": "封面已更換",
+        "deviceOnly": "只有你能在此裝置上看到此封面",
+        "restored": "已還原原始封面",
+        "failed": "無法儲存該封面",
+        "storageFull": "此裝置的儲存空間不足，無法儲存封面"
+    },
+    "source": {
+        "label": "音訊來源",
+        "automatic": "自動",
+        "numbered": "來源 {{number}}",
+        "unavailable": "{{source}}沒有「{{title}}」",
+        "usingAutomatic": "暫時使用自動"
     }
 }

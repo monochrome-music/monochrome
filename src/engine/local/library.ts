@@ -1,4 +1,4 @@
-import { getFolderHandle, saveFolderHandle } from '@/engine/downloads/settings';
+import { getFolderHandle, saveFolderHandle, subscribeFolderHandles } from '@/engine/downloads/settings';
 import type { Track } from '@/engine/types';
 import { isAbortError } from '@/lib/async';
 import { fileToTrack, releaseTrack, walkAudioFiles } from './scan';
@@ -78,6 +78,12 @@ export const chooseLocalFolder = async (): Promise<void> => {
         throw error;
     }
     handle = picked;
+    initializing ??= Promise.resolve();
     await saveFolderHandle(KEY, picked);
     await scan(picked);
 };
+
+subscribeFolderHandles((key, saved) => {
+    if (key !== KEY || !initializing || saved === handle) return;
+    initializing = restore();
+});

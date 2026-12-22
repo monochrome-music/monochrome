@@ -16,6 +16,11 @@ export const openExternal = (url: string): void => {
     void tauri()?.('open_external', { url }).catch(() => undefined);
 };
 
+export const desktopFullscreen = async (on?: boolean): Promise<boolean | null> => {
+    const result = await tauri()?.('window_fullscreen', { on }).catch(() => null);
+    return typeof result === 'boolean' ? result : null;
+};
+
 export const openAuthWindow = (): Window | null => {
     if (!isDesktop()) return window.open('', '_blank');
     const location = {

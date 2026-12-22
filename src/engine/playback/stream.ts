@@ -1,14 +1,16 @@
 import { prepareListen } from '@/engine/api/listen';
 import { NoSourceError } from '@/engine/api/errors';
 import { isPodcastStream } from '@/engine/api/podcasts';
+import { activeSource, type StreamSource } from '@/engine/api/source-choice';
 import { ensurePlaybackSession, withPlaybackSession } from '@/engine/api/session';
 import { offlineStream } from '@/engine/offline/library';
-import type { Quality, StreamProbe, Track } from '@/engine/types';
+import type { ListenDescriptor, Quality, StreamProbe, Track } from '@/engine/types';
 
 export interface StreamInfo {
     url: string;
     sourceUrl: string;
     listenId: string | null;
+    source: StreamSource | null;
     rid: string | null;
     attempt: number;
     quality: Quality | null;
@@ -21,6 +23,7 @@ const directInfo = (url: string): StreamInfo => ({
     url,
     sourceUrl: url,
     listenId: null,
+    source: null,
     rid: null,
     attempt: 0,
     quality: null,
@@ -51,16 +54,25 @@ export const resolveStream = async (
     }
     if (source.type === 'podcast' || source.type === 'local') return directInfo(source.audioUrl);
     const offline = await offlineStream(track.id);
-    if (offline) return { ...directInfo(offline.url), quality: offline.quality, probe: offline.probe };
+    const chosen = activeSource(track.id);
+    const saved = offline && { ...directInfo(offline.url), quality: offline.quality, probe: offline.probe };
+    if (saved && (!chosen || offline.source === chosen || !navigator.onLine)) return saved;
     if (source.type === 'tracker') {
         if (!source.audioUrl) throw new NoSourceError();
         return directInfo(await fetchBlobUrl(source.audioUrl));
     }
-    const descriptor = await prepareListen(track, quality, { attempt, failed, ...(signal ? { signal } : {}) });
+    let descriptor: ListenDescriptor;
+    try {
+        descriptor = await prepareListen(track, quality, { attempt, failed, ...(signal ? { signal } : {}) });
+    } catch (error) {
+        if (saved && !signal?.aborted) return saved;
+        throw error;
+    }
     return {
         url: descriptor.url,
         sourceUrl: descriptor.sourceUrl,
         listenId: descriptor.listenId,
+        source: descriptor.only ?? 'auto',
         rid: descriptor.rid,
         attempt: descriptor.attempt,
         quality: descriptor.quality,

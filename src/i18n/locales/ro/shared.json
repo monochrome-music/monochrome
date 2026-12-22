@@ -303,5 +303,21 @@
         "availableMany_few": "{{name}} este disponibil offline ({{count}} piese)",
         "availableMany_other": "{{name}} este disponibil offline ({{count}} de piese)",
         "notice": "Ești offline. Unele funcții s-ar putea să nu funcționeze."
+    },
+    "customCover": {
+        "change": "Schimbă coperta",
+        "reset": "Restabilește coperta originală",
+        "changed": "Coperta a fost schimbată",
+        "deviceOnly": "Doar tu vezi această copertă, pe acest dispozitiv",
+        "restored": "Coperta originală a fost restabilită",
+        "failed": "Coperta nu a putut fi salvată",
+        "storageFull": "Spațiu insuficient pe acest dispozitiv pentru a salva coperta"
+    },
+    "source": {
+        "label": "Sursă audio",
+        "automatic": "Automată",
+        "numbered": "Sursa {{number}}",
+        "unavailable": "{{source}} nu este disponibilă pentru „{{title}}”",
+        "usingAutomatic": "Deocamdată se folosește sursa automată"
     }
 }

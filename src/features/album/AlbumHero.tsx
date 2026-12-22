@@ -8,7 +8,6 @@ import {
     AlbumMenu,
     ArtistLinks,
     CollectionActions,
-    coverSrc,
     LikeButton,
     openAddToPlaylist,
     usePageAccent,
@@ -18,6 +17,7 @@ import { useDownloads } from '@/stores/downloads';
 import { ExplicitBadge, PageHeader } from '@/ui';
 import styles from './Album.module.css';
 import { releaseTypeLabel } from './releaseType';
+import { useCovers } from '@/stores/customCovers';
 
 const fullDate = (date: string) =>
     formatDate(date, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -34,12 +34,13 @@ function ReleaseDate({ date }: { date: string | null }) {
 }
 
 export function AlbumHero({ page }: { page: AlbumPage }) {
+    const covers = useCovers();
     const { t } = useTranslation();
     const { album, tracks } = page;
     const playback = usePlayCollection({ key: `album:${album.id}`, artistId: album.artist.id }, () => tracks);
     const artists = album.artists.length ? album.artists : [album.artist];
-    usePageAccent(coverSrc(album.cover, 80));
-    const banner = coverSrc(album.cover, 1280);
+    usePageAccent(covers.album(album, 80));
+    const banner = covers.album(album, 1280);
     const bannerStyle = banner ? ({ '--banner': `url("${banner}")` } as CSSProperties) : undefined;
 
     return (
@@ -52,7 +53,7 @@ export function AlbumHero({ page }: { page: AlbumPage }) {
                         {album.explicit && <ExplicitBadge />}
                     </span>
                 }
-                cover={coverSrc(album.cover, 640)}
+                cover={covers.album(album, 640)}
                 meta={[
                     <ArtistLinks key="artists" artists={artists} tone="default" />,
                     album.releaseDate && <ReleaseDate key="date" date={album.releaseDate} />,

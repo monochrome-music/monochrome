@@ -303,5 +303,21 @@
         "availableMany_many": "{{name}} est disponible hors ligne ({{count}} de titres)",
         "availableMany_other": "{{name}} est disponible hors ligne ({{count}} titres)",
         "notice": "Vous êtes hors ligne. Certaines fonctionnalités risquent de ne pas fonctionner."
+    },
+    "customCover": {
+        "change": "Changer la pochette",
+        "reset": "Rétablir la pochette d'origine",
+        "changed": "Pochette modifiée",
+        "deviceOnly": "Vous seul voyez cette pochette, sur cet appareil",
+        "restored": "Pochette d'origine rétablie",
+        "failed": "Impossible d'enregistrer cette pochette",
+        "storageFull": "Espace insuffisant sur cet appareil pour enregistrer la pochette"
+    },
+    "source": {
+        "label": "Source audio",
+        "automatic": "Automatique",
+        "numbered": "Source {{number}}",
+        "unavailable": "{{source}} n'est pas disponible pour « {{title}} »",
+        "usingAutomatic": "Utilisation du mode automatique pour le moment"
     }
 }

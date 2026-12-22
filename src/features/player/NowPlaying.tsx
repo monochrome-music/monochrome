@@ -1,11 +1,11 @@
 import clsx from 'clsx';
-import { ChevronDown, MicVocal } from 'lucide-react';
+import { ChevronDown, Maximize, MicVocal, Minimize } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Track } from '@/engine/types';
 import { setLyricsAvailability, useLyricsAvailable } from '@/features/lyrics/lyricsAvailability';
 import { LyricsView } from '@/features/lyrics/LyricsView';
-import { coverSrc, LikeButton, TrackAlbumLink, TrackArtistLinks } from '@/features/shared';
+import { LikeButton, TrackAlbumLink, TrackArtistLinks } from '@/features/shared';
 import { ensureVisualizerConsent } from '@/features/visualizer/controls';
 import { Visualizer } from '@/features/visualizer/Visualizer';
 import { VisualizerMenu } from '@/features/visualizer/VisualizerMenu';
@@ -14,6 +14,7 @@ import { useQueue } from '@/stores/queue';
 import { useSetting } from '@/stores/settings';
 import { Cover, IconButton } from '@/ui';
 import { useLayer } from '@/ui/overlay/useLayer';
+import { fullscreenSupported, toggleFullscreen, useFullscreen, useFullscreenWindow } from './fullscreen';
 import { FullscreenArtwork } from './FullscreenArtwork';
 import styles from './NowPlaying.module.css';
 import { DragHandle, UiToggle } from './NowPlayingChrome';
@@ -25,8 +26,10 @@ import { TransportControls } from './TransportControls';
 import { useFullscreenHistory } from './useFullscreenHistory';
 import { useIdle } from './useIdle';
 import { VolumeControl } from './VolumeControl';
+import { useCovers } from '@/stores/customCovers';
 
 function UpNext({ className }: { className: string }) {
+    const covers = useCovers();
     const { t } = useTranslation();
     const next = useQueue((state) => state.items[state.index + 1]?.track);
     if (!next) return null;
@@ -37,7 +40,7 @@ function UpNext({ className }: { className: string }) {
             data-idle-hold=""
             onClick={() => void usePlayer.getState().next()}
         >
-            <Cover src={coverSrc(next.album?.cover, 160)} size="xs" />
+            <Cover src={covers.track(next, 160)} size="xs" />
             <span className={styles.upNextText}>
                 <span className={styles.upNextLabel}>{t('player.nowPlaying.upNext')}</span>
                 <span className={styles.upNextTitle}>
@@ -56,6 +59,7 @@ interface TopActionsProps {
 
 function TopActions({ lyricsAvailable, showLyrics, onClose }: TopActionsProps) {
     const { t } = useTranslation();
+    const fullscreen = useFullscreen((state) => state.on);
     return (
         <>
             <IconButton
@@ -77,6 +81,17 @@ function TopActions({ lyricsAvailable, showLyrics, onClose }: TopActionsProps) {
                 />
             )}
             <VisualizerMenu />
+            {fullscreenSupported() && (
+                <IconButton
+                    label={fullscreen ? t('player.nowPlaying.exitFullscreen') : t('player.nowPlaying.fullscreen')}
+                    icon={fullscreen ? <Minimize /> : <Maximize />}
+                    variant="glass"
+                    round
+                    active={fullscreen}
+                    aria-pressed={fullscreen}
+                    onClick={toggleFullscreen}
+                />
+            )}
         </>
     );
 }
@@ -117,6 +132,7 @@ function MediaSection({ track, cover, className, controlsClassName, idle, onExit
 }
 
 function NowPlayingView({ track }: { track: Track }) {
+    const covers = useCovers();
     const { t } = useTranslation();
     const close = useFullscreenHistory();
     const overlay = useRef<HTMLDivElement>(null);
@@ -127,11 +143,12 @@ function NowPlayingView({ track }: { track: Track }) {
     const lyricsAvailable = lyricsKnown === true;
     const showLyrics = wantsLyrics && lyricsAvailable;
     const visualizer = useSetting('visualizer');
-    const cover = coverSrc(track.album?.cover, 1280);
+    const cover = covers.track(track, 1280);
     const idle = useIdle(overlay);
     const fade = clsx(chrome.fadeable, uiHidden && chrome.hidden);
     const idleFade = clsx(chrome.fadeable, idle && chrome.idle);
     useLayer(true, close);
+    useFullscreenWindow();
 
     useLayoutEffect(() => {
         const root = document.documentElement;

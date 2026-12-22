@@ -10,6 +10,8 @@
         "hideLyrics": "Ẩn lời bài hát",
         "showUi": "Hiện giao diện",
         "hideUi": "Ẩn giao diện",
+        "fullscreen": "Toàn màn hình",
+        "exitFullscreen": "Thoát toàn màn hình",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

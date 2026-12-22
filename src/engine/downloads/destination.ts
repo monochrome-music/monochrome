@@ -1,4 +1,4 @@
-import { getDownloadSettings, getFolderHandle, saveFolderHandle } from './settings';
+import { getDownloadSettings, getFolderHandle, saveFolderHandle, updateDownloadSettings } from './settings';
 import {
     fallbackWriter,
     folderWriter,
@@ -12,7 +12,7 @@ import {
     type DownloadWriter,
 } from './writers';
 
-const canPickFolder = () => !isFileSystemWriteBroken() && 'showDirectoryPicker' in window;
+export const canPickFolder = () => !isFileSystemWriteBroken() && 'showDirectoryPicker' in window;
 
 const canStreamZip = () =>
     !isFileSystemWriteBroken() &&
@@ -31,10 +31,28 @@ const savedFolder = async (): Promise<FileSystemDirectoryHandle | null> => {
 const preferredFolder = async (): Promise<FileSystemDirectoryHandle | null> => {
     const { bulkDownloadMethod, rememberBulkDownloadFolder } = getDownloadSettings();
     if (!canPickFolder() || (bulkDownloadMethod !== 'folder' && bulkDownloadMethod !== 'local')) return null;
-    const handle = await pickFolder(await savedFolder());
-    if (bulkDownloadMethod === 'local') await saveFolderHandle('local_folder_handle', handle);
-    else await saveFolderHandle('bulk_download_folder_handle', rememberBulkDownloadFolder ? handle : null);
+    const saved = await savedFolder();
+    if (bulkDownloadMethod === 'local') {
+        const handle = await pickFolder(saved, 'music-folder');
+        if (!(await getFolderHandle('local_folder_handle'))) await saveFolderHandle('local_folder_handle', handle);
+        return handle;
+    }
+    const handle = await pickFolder(saved);
+    if (handle !== saved)
+        await saveFolderHandle('bulk_download_folder_handle', rememberBulkDownloadFolder ? handle : null);
     return handle;
+};
+
+export const chooseDownloadsFolder = async (): Promise<void> => {
+    const handle = await pickFolder(null);
+    const { bulkDownloadMethod, rememberBulkDownloadFolder } = getDownloadSettings();
+    await saveFolderHandle('bulk_download_folder_handle', handle);
+    if (bulkDownloadMethod === 'folder' && rememberBulkDownloadFolder) return;
+    await updateDownloadSettings({
+        bulkDownloadMethod: 'folder',
+        rememberBulkDownloadFolder: true,
+        downloadSinglesToFolder: true,
+    });
 };
 
 export const prepareBulkWriter = async (folderName: string): Promise<DownloadWriter> => {

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { search } from '@/engine/api/search';
 import { useDebounced } from '@/features/profile/useDebounced';
 import { albumPath, artistPath, coverSrc, playTracksFrom, useQuery } from '@/features/shared';
+import { useCovers } from '@/stores/customCovers';
 import { buildCommands, type Command } from './commands';
 import { settingsResults } from './settingsResults';
 import { i18n } from '@/i18n';
@@ -45,6 +46,7 @@ export function usePaletteResults(
             }),
         [commands]
     );
+    const covers = useCovers();
     const trimmed = query.trim();
     const debounced = useDebounced(trimmed, DEBOUNCE_MS);
     const musicKey =
@@ -64,7 +66,7 @@ export function usePaletteResults(
             label: track.title,
             detail: track.artist.name,
             group: i18n.t('common.nouns.tracks'),
-            cover: coverSrc(track.album?.cover, 160),
+            cover: covers.track(track, 160),
             run: () => void playTracksFrom([track]),
         })),
         ...albums.slice(0, MUSIC_PER_KIND).map((album) => ({
@@ -72,7 +74,7 @@ export function usePaletteResults(
             label: album.title,
             detail: album.artist?.name,
             group: i18n.t('common.nouns.albums'),
-            cover: coverSrc(album.cover, 160),
+            cover: covers.album(album, 160),
             run: () => navigate(albumPath(album.id)),
         })),
         ...artists.slice(0, MUSIC_PER_KIND).map((artist) => ({

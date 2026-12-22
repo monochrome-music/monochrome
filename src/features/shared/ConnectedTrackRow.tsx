@@ -11,9 +11,10 @@ import { TrackAlbumLink, TrackArtistLinks } from './ArtistLinks';
 import { blockReason } from './blocking';
 import styles from './ConnectedTrackList.module.css';
 import { LikeButton } from './LikeButton';
-import { coverSrc, trackTitle } from './paths';
+import { trackTitle } from './paths';
 import { TrackQualityBadge } from './QualityBadge';
 import { TrackMenu } from './TrackMenu';
+import { useCovers } from '@/stores/customCovers';
 
 interface ConnectedTrackRowProps {
     track: Track;
@@ -80,6 +81,7 @@ export function ConnectedTrackRow({
     sortItem,
     sortHandle,
 }: ConnectedTrackRowProps) {
+    const covers = useCovers();
     const blocked = shouldHideTrack(track);
     const unavailable = track.unavailable || blocked;
     const year = yearOf(track.album?.releaseDate);
@@ -94,7 +96,7 @@ export function ConnectedTrackRow({
             <TrackRow
                 title={trackTitle(track)}
                 index={numbered ? index + 1 : undefined}
-                cover={showCover ? coverSrc(track.album?.cover, 160) : undefined}
+                cover={showCover ? covers.track(track, 160) : undefined}
                 explicit={track.explicit}
                 badges={
                     <>

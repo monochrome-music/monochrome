@@ -483,7 +483,8 @@
             "bulkDownloads": "Masveida lejupielādes",
             "fileNaming": "Failu nosaukumi",
             "metadataExtras": "Metadati un papildu faili",
-            "playlistFiles": "Atskaņošanas sarakstu faili"
+            "playlistFiles": "Atskaņošanas sarakstu faili",
+            "folders": "Mapes"
         },
         "downloadQuality": {
             "label": "Lejupielādes kvalitāte",
@@ -586,6 +587,23 @@
         },
         "playlistFiles": {
             "keywords": "zip arhīvs atskaņošanas saraksts playlist m3u"
+        },
+        "folders": {
+            "current": "Pašreizējā mape: {{folder}}",
+            "choose": "Izvēlēties mapi",
+            "downloads": {
+                "label": "Lejupielāžu mape",
+                "asks": "Katru reizi jautā mapi",
+                "browser": "Lejupielāžu saglabāšanas vietu nosaka pārlūks",
+                "sameAsMedia": "Tā pati, kas vietējā multivides mape: {{folder}}",
+                "unsupported": "Šeit nevar izvēlēties mapi, tāpēc faili nonāk parastajā lejupielāžu mapē"
+            },
+            "media": {
+                "label": "Vietējā multivides mape",
+                "none": "Mape nav izvēlēta. Izvēlieties to, lai atskaņotu savus mūzikas failus",
+                "unsupported": "Vietējo failu mapes atskaņošana šeit netiek atbalstīta"
+            },
+            "keywords": "mape direktorija atrašanās vieta ceļš saglabāt mūzika faili"
         }
     },
     "system": {

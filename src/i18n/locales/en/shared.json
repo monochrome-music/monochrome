@@ -289,5 +289,21 @@
         "availableMany_one": "{{name}} is available offline ({{count}} track)",
         "availableMany_other": "{{name}} is available offline ({{count}} tracks)",
         "notice": "You are offline. Some features may not work."
+    },
+    "customCover": {
+        "change": "Change Cover",
+        "reset": "Restore Original Cover",
+        "changed": "Cover changed",
+        "deviceOnly": "Only you see this cover, on this device",
+        "restored": "Original cover restored",
+        "failed": "Couldn't save that cover",
+        "storageFull": "Not enough storage on this device to save the cover"
+    },
+    "source": {
+        "label": "Audio Source",
+        "automatic": "Automatic",
+        "numbered": "Source {{number}}",
+        "unavailable": "{{source}} isn't available for \"{{title}}\"",
+        "usingAutomatic": "Using Automatic for now"
     }
 }

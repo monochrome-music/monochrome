@@ -481,7 +481,8 @@
             "bulkDownloads": "批量下载",
             "fileNaming": "文件命名",
             "metadataExtras": "元数据与附加内容",
-            "playlistFiles": "播放列表文件"
+            "playlistFiles": "播放列表文件",
+            "folders": "文件夹"
         },
         "downloadQuality": {
             "label": "下载音质",
@@ -584,6 +585,23 @@
         },
         "playlistFiles": {
             "keywords": "压缩包 播放列表 歌单 zip archive playlist m3u"
+        },
+        "folders": {
+            "current": "当前文件夹：{{folder}}",
+            "choose": "选择文件夹",
+            "downloads": {
+                "label": "下载文件夹",
+                "asks": "每次都询问文件夹",
+                "browser": "由浏览器决定下载内容的保存位置",
+                "sameAsMedia": "与本地媒体文件夹相同：{{folder}}",
+                "unsupported": "此处无法选择文件夹，因此文件会保存到你平时的下载文件夹"
+            },
+            "media": {
+                "label": "本地媒体文件夹",
+                "none": "未选择文件夹。选择一个即可播放你自己的音乐文件",
+                "unsupported": "此处不支持播放本地文件的文件夹"
+            },
+            "keywords": "文件夹 目录 位置 路径 保存 音乐 文件"
         }
     },
     "system": {

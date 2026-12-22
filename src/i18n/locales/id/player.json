@@ -10,6 +10,8 @@
         "hideLyrics": "Sembunyikan lirik",
         "showUi": "Tampilkan UI",
         "hideUi": "Sembunyikan UI",
+        "fullscreen": "Layar penuh",
+        "exitFullscreen": "Keluar dari layar penuh",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

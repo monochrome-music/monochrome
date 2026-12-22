@@ -265,5 +265,21 @@
         "available": "{{name}}をオフラインで再生できます",
         "availableMany_other": "{{name}}をオフラインで再生できます（{{count}}曲）",
         "notice": "オフラインです。一部の機能が利用できない場合があります。"
+    },
+    "customCover": {
+        "change": "カバーを変更",
+        "reset": "元のカバーに戻す",
+        "changed": "カバーを変更しました",
+        "deviceOnly": "このカバーはこのデバイスのあなただけに表示されます",
+        "restored": "元のカバーに戻しました",
+        "failed": "カバーを保存できませんでした",
+        "storageFull": "このデバイスの空き容量が足りず、カバーを保存できません"
+    },
+    "source": {
+        "label": "音源",
+        "automatic": "自動",
+        "numbered": "音源 {{number}}",
+        "unavailable": "「{{title}}」では{{source}}を利用できません",
+        "usingAutomatic": "今は自動を使用します"
     }
 }

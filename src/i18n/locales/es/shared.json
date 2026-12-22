@@ -303,5 +303,21 @@
         "availableMany_many": "{{name}} está disponible sin conexión ({{count}} de canciones)",
         "availableMany_other": "{{name}} está disponible sin conexión ({{count}} canciones)",
         "notice": "Estás sin conexión. Es posible que algunas funciones no estén disponibles."
+    },
+    "customCover": {
+        "change": "Cambiar portada",
+        "reset": "Restaurar portada original",
+        "changed": "Portada cambiada",
+        "deviceOnly": "Solo tú ves esta portada, en este dispositivo",
+        "restored": "Portada original restaurada",
+        "failed": "No se pudo guardar esa portada",
+        "storageFull": "No hay suficiente espacio en este dispositivo para guardar la portada"
+    },
+    "source": {
+        "label": "Fuente de audio",
+        "automatic": "Automática",
+        "numbered": "Fuente {{number}}",
+        "unavailable": "{{source}} no está disponible para \"{{title}}\"",
+        "usingAutomatic": "Se usará Automática por ahora"
     }
 }

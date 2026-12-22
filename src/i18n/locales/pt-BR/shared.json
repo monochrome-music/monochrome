@@ -303,5 +303,21 @@
         "availableMany_other": "{{name}} está disponível offline ({{count}} músicas)",
         "availableMany_many": "{{name}} está disponível offline ({{count}} músicas)",
         "notice": "Você está offline. Alguns recursos podem não funcionar."
+    },
+    "customCover": {
+        "change": "Alterar capa",
+        "reset": "Restaurar capa original",
+        "changed": "Capa alterada",
+        "deviceOnly": "Só você vê esta capa, neste dispositivo",
+        "restored": "Capa original restaurada",
+        "failed": "Não foi possível salvar essa capa",
+        "storageFull": "Não há espaço suficiente neste dispositivo para salvar a capa"
+    },
+    "source": {
+        "label": "Fonte de áudio",
+        "automatic": "Automática",
+        "numbered": "Fonte {{number}}",
+        "unavailable": "{{source}} não está disponível para \"{{title}}\"",
+        "usingAutomatic": "Usando Automática por enquanto"
     }
 }

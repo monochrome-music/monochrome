@@ -1,4 +1,4 @@
-import { imageUrl } from '@/engine/api/images';
+import { trackCoverTarget } from '@/engine/covers';
 import { getSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
 import type { Track } from '@/engine/types';
@@ -55,7 +55,8 @@ export const enqueueTrackDownload = async (
         kind: 'track',
         title: getTrackTitle(track),
         subtitle: getTrackArtists(track),
-        cover: track.album?.cover ? imageUrl(track.album.cover, 160) : null,
+        cover: track.album?.cover ?? null,
+        coverKey: trackCoverTarget(track).key,
         total: 1,
         run: async ({ signal, report }) => {
             const speed = new SpeedMeter();

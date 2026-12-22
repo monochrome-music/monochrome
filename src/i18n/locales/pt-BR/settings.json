@@ -483,7 +483,8 @@
             "bulkDownloads": "Downloads em lote",
             "fileNaming": "Nomes de arquivo",
             "metadataExtras": "Metadados e extras",
-            "playlistFiles": "Arquivos de playlist"
+            "playlistFiles": "Arquivos de playlist",
+            "folders": "Pastas"
         },
         "downloadQuality": {
             "label": "Qualidade de download",
@@ -586,6 +587,23 @@
         },
         "playlistFiles": {
             "keywords": "zip arquivo compactado playlist m3u"
+        },
+        "folders": {
+            "current": "Pasta atual: {{folder}}",
+            "choose": "Escolher pasta",
+            "downloads": {
+                "label": "Pasta de downloads",
+                "asks": "Pede uma pasta a cada vez",
+                "browser": "Seu navegador decide onde os downloads são salvos",
+                "sameAsMedia": "A mesma da sua pasta de mídia local: {{folder}}",
+                "unsupported": "Não é possível escolher uma pasta aqui, então os arquivos vão para sua pasta de downloads habitual"
+            },
+            "media": {
+                "label": "Pasta de mídia local",
+                "none": "Nenhuma pasta escolhida. Escolha uma para tocar seus próprios arquivos de música",
+                "unsupported": "Tocar uma pasta de arquivos locais não é compatível aqui"
+            },
+            "keywords": "pasta diretório local caminho salvar música arquivos"
         }
     },
     "system": {

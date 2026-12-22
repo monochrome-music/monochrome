@@ -10,13 +10,14 @@ import { useLibrary } from '@/stores/library';
 import { Button, Cover, Input, Modal, Switch, Textarea, toast } from '@/ui';
 import styles from './FormModal.module.css';
 import { closePlaylistForm, useModals, type PlaylistForm } from './modals';
-import { coverSrc, userPlaylistPath } from './paths';
+import { userPlaylistPath } from './paths';
 import { CoverField } from './playlistCover/CoverField';
 import { ImportProgressView } from './playlistImport/ImportProgressView';
 import { ImportSection } from './playlistImport/ImportSection';
 import { reportImport } from './playlistImport/missingStore';
 import type { ImportOutcome } from './playlistImport/runImport';
 import { usePlaylistImport } from './playlistImport/usePlaylistImport';
+import { useCovers } from '@/stores/customCovers';
 
 interface PlaylistValues {
     name: string;
@@ -64,12 +65,13 @@ function IdentityFields({
     description,
     onDescriptionChange,
 }: IdentityFieldsProps) {
+    const covers = useCovers();
     const { t } = useTranslation();
     return (
         <div className={styles.identity}>
             <Cover
-                src={coverSrc(cover.trim() || null, 320)}
-                collage={collageImages(tracks).map((image) => coverSrc(image, 160))}
+                src={covers.cover(cover.trim() || null, 320)}
+                collage={collageImages(tracks).map((image) => covers.cover(image, 160))}
                 className={styles.preview}
             />
             <div className={styles.fields}>

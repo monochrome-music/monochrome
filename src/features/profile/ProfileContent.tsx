@@ -1,19 +1,21 @@
 import { useTranslation } from 'react-i18next';
 import type { PublicProfile, UserPlaylist } from '@/engine/types';
-import { AlbumCard, coverSrc, userPlaylistPath } from '@/features/shared';
+import { AlbumCard, userPlaylistPath } from '@/features/shared';
 import { EmptyState, MediaCard, MediaGrid, Section } from '@/ui';
 import styles from './Profile.module.css';
 import { LastfmSections } from './LastfmSections';
 import { ProfileHeader } from './ProfileHeader';
+import { useCovers } from '@/stores/customCovers';
 
 function PublicPlaylistCard({ playlist }: { playlist: UserPlaylist }) {
+    const covers = useCovers();
     const { t } = useTranslation();
     return (
         <MediaCard
             title={playlist.name}
             subtitle={t('common.entities.track', { count: playlist.numberOfTracks })}
-            cover={coverSrc(playlist.cover)}
-            collage={playlist.images.map((image) => coverSrc(image, 160))}
+            cover={covers.cover(playlist.cover)}
+            collage={playlist.images.map((image) => covers.cover(image, 160))}
             href={userPlaylistPath(playlist.id)}
         />
     );

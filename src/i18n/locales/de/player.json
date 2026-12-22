@@ -10,6 +10,8 @@
         "hideLyrics": "Songtext ausblenden",
         "showUi": "Oberfläche einblenden",
         "hideUi": "Oberfläche ausblenden",
+        "fullscreen": "Vollbild",
+        "exitFullscreen": "Vollbild beenden",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

@@ -284,5 +284,21 @@
         "availableMany_one": "{{name}} çevrimdışı kullanılabilir ({{count}} parça)",
         "availableMany_other": "{{name}} çevrimdışı kullanılabilir ({{count}} parça)",
         "notice": "Çevrimdışısın. Bazı özellikler çalışmayabilir."
+    },
+    "customCover": {
+        "change": "Kapağı Değiştir",
+        "reset": "Orijinal Kapağı Geri Yükle",
+        "changed": "Kapak değiştirildi",
+        "deviceOnly": "Bu kapağı yalnızca sen, bu cihazda görürsün",
+        "restored": "Orijinal kapak geri yüklendi",
+        "failed": "Kapak kaydedilemedi",
+        "storageFull": "Bu cihazda kapağı kaydetmek için yeterli alan yok"
+    },
+    "source": {
+        "label": "Ses Kaynağı",
+        "automatic": "Otomatik",
+        "numbered": "Kaynak {{number}}",
+        "unavailable": "{{source}}, \"{{title}}\" için kullanılamıyor",
+        "usingAutomatic": "Şimdilik Otomatik kullanılıyor"
     }
 }

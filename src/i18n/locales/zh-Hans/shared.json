@@ -265,5 +265,21 @@
         "available": "{{name}} 已可离线收听",
         "availableMany_other": "{{name}} 已可离线收听（{{count}} 首歌曲）",
         "notice": "你已离线，部分功能可能无法使用。"
+    },
+    "customCover": {
+        "change": "更换封面",
+        "reset": "恢复原始封面",
+        "changed": "封面已更换",
+        "deviceOnly": "只有你能在此设备上看到此封面",
+        "restored": "已恢复原始封面",
+        "failed": "无法保存该封面",
+        "storageFull": "此设备的存储空间不足，无法保存封面"
+    },
+    "source": {
+        "label": "音频来源",
+        "automatic": "自动",
+        "numbered": "来源 {{number}}",
+        "unavailable": "{{source}}没有“{{title}}”",
+        "usingAutomatic": "暂时使用自动"
     }
 }

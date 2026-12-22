@@ -265,5 +265,21 @@
         "available": "{{name}} tersedia offline",
         "availableMany_other": "{{name}} tersedia offline ({{count}} lagu)",
         "notice": "Kamu sedang offline. Beberapa fitur mungkin tidak berfungsi."
+    },
+    "customCover": {
+        "change": "Ganti Sampul",
+        "reset": "Pulihkan Sampul Asli",
+        "changed": "Sampul diganti",
+        "deviceOnly": "Hanya Anda yang melihat sampul ini, di perangkat ini",
+        "restored": "Sampul asli dipulihkan",
+        "failed": "Tidak dapat menyimpan sampul itu",
+        "storageFull": "Penyimpanan perangkat ini tidak cukup untuk menyimpan sampul"
+    },
+    "source": {
+        "label": "Sumber Audio",
+        "automatic": "Otomatis",
+        "numbered": "Sumber {{number}}",
+        "unavailable": "{{source}} tidak tersedia untuk \"{{title}}\"",
+        "usingAutomatic": "Menggunakan Otomatis untuk sementara"
     }
 }

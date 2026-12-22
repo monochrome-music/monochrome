@@ -10,6 +10,8 @@
         "hideLyrics": "Ascunde versurile",
         "showUi": "Afișează interfața",
         "hideUi": "Ascunde interfața",
+        "fullscreen": "Ecran complet",
+        "exitFullscreen": "Ieși din ecranul complet",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

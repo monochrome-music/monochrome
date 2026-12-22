@@ -1,4 +1,5 @@
 import { probeStream } from '@/engine/api/probe';
+import { activeSource, sourceScopedId } from '@/engine/api/source-choice';
 import { audioGraph } from '@/engine/audio/graph';
 import type { ReplayGainValues } from '@/engine/audio/replay-gain';
 import type { PlayerCore, PreparedPlayback } from '@/engine/playback/core';
@@ -78,6 +79,8 @@ export type AutomixState =
 const HOLDING = new Set<AutomixState>(['armed', 'engaging', 'active', 'handover', 'handoff']);
 const ENGAGED = new Set<AutomixState>(['engaging', 'active', 'handover', 'handoff']);
 const STALE_CHECKED = new Set<AutomixState>(['preparing', 'armed', 'engaging', 'active']);
+
+const analysisId = (track: Track): string => sourceScopedId(track.id, activeSource(track.id));
 
 class Cancelled extends Error {
     constructor() {
@@ -664,7 +667,7 @@ export class AutomixController {
         job.bStream = next.stream;
         this.primeNext(job, next);
 
-        let aAnalysis = await analysisCache.get(job.a.id, version);
+        let aAnalysis = await analysisCache.get(analysisId(job.a), version);
         this.check(job);
         if (!aAnalysis) {
             const aBuffer = await this.decode(await this.currentBlob(job), job, job.ea.duration);
@@ -676,7 +679,8 @@ export class AutomixController {
         const held: { buffer: AudioBuffer | null } = { buffer: await this.decode(next.blob, job, job.b.duration || 0) };
         this.check(job);
         const bAnalysis =
-            (await analysisCache.get(job.b.id, version)) ?? (await this.analyze(job, job.b, held.buffer!, version));
+            (await analysisCache.get(analysisId(job.b), version)) ??
+            (await this.analyze(job, job.b, held.buffer!, version));
         this.check(job);
 
         const style = STYLE_LIMITS[getSetting(SETTINGS.automixStyle)];
@@ -848,7 +852,7 @@ export class AutomixController {
             const result = await this.workerCall({ type: 'analyze-end', id });
             if (!result.bytes) throw new Error('analysis failed');
             const summary = result.summary ?? null;
-            await analysisCache.put(track.id, version, result.bytes, summary);
+            await analysisCache.put(analysisId(track), version, result.bytes, summary);
             return { bytes: result.bytes, summary };
         } catch (error) {
             if (error instanceof Cancelled) this.worker?.postMessage({ type: 'analyze-cancel', id });
@@ -1275,6 +1279,16 @@ export class AutomixController {
         const next = this.candidate()?.entry.track;
         if (next && core?.preloader.get(next.id)) ids.add(next.id);
         return ids;
+    }
+
+    dropSource(trackId: string): void {
+        if (this.job && (this.job.a.id === trackId || this.job.b.id === trackId)) this.cancelJob('source');
+        const entry = this.blobs.get(trackId);
+        if (!entry) return;
+        const url = entry.url;
+        if (url && this.core?.elements.some((element) => element.src === url)) return;
+        if (url && entry.owned) URL.revokeObjectURL(url);
+        this.blobs.delete(trackId);
     }
 
     private revokeBlobs(keep: Set<string>) {

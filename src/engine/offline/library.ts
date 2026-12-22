@@ -1,5 +1,7 @@
 import { imageUrl } from '@/engine/api/images';
 import { parseStreamHead, probeStream } from '@/engine/api/probe';
+import type { SourceKey } from '@/engine/api/source-choice';
+import { trackCoverTarget } from '@/engine/covers';
 import { SpeedMeter } from '@/engine/downloads/meter';
 import { downloadManager, trackReport } from '@/engine/downloads/service';
 import { streamQuality, type DownloadQuality } from '@/engine/downloads/formats';
@@ -135,7 +137,7 @@ export const initOffline = (): Promise<void> => {
 
 export const offlineStream = async (
     id: string
-): Promise<{ url: string; quality: Quality; probe: StreamProbe | null } | null> => {
+): Promise<{ url: string; quality: Quality; probe: StreamProbe | null; source: SourceKey | null } | null> => {
     await initOffline();
     const entry = entries.get(id);
     if (!entry) return null;
@@ -144,7 +146,12 @@ export const offlineStream = async (
         url = (await fileUrl(entry.file)) ?? URL.createObjectURL(await readFile(entry.file));
         audioUrls.set(entry.file, url);
     }
-    return { url, quality: entry.quality, probe: entry.probe ? labelled(entry.probe) : null };
+    return {
+        url,
+        quality: entry.quality,
+        probe: entry.probe ? labelled(entry.probe) : null,
+        source: entry.source ?? null,
+    };
 };
 
 const saveCover = async (cover: string | null | undefined): Promise<Pick<OfflineEntry, 'cover' | 'coverFile'>> => {
@@ -175,7 +182,7 @@ const dropFiles = async (files: readonly string[]) => {
 };
 
 const store = async (track: Track, quality: DownloadQuality, options: TrackDownloadOptions) => {
-    const { blob, extension } = await downloadTrackBlob(track, quality, options);
+    const { blob, extension, source } = await downloadTrackBlob(track, quality, options);
     const file = `${fileBase(track.id)}.${extension}`;
     const size = await writeFile(file, blob);
     const art = await saveCover(track.album?.cover);
@@ -190,6 +197,7 @@ const store = async (track: Track, quality: DownloadQuality, options: TrackDownl
         addedAt: Date.now(),
         track,
         ...art,
+        ...(source ? { source } : {}),
         ...(probe ? { probe } : {}),
     });
     if (old && old.file !== file) await dropFiles([old.file]);
@@ -215,7 +223,8 @@ const download = (track: Track, quality: DownloadQuality): Promise<void> => {
         kind: 'offline',
         title: getTrackTitle(track),
         subtitle: getTrackArtists(track),
-        cover: track.album?.cover ? imageUrl(track.album.cover, 160) : null,
+        cover: track.album?.cover ?? null,
+        coverKey: trackCoverTarget(track).key,
         total: 1,
         run: ({ signal, report }) => {
             const speed = new SpeedMeter();

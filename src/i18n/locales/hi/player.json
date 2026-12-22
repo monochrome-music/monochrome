@@ -10,6 +10,8 @@
         "hideLyrics": "बोल छिपाएँ",
         "showUi": "UI दिखाएँ",
         "hideUi": "UI छिपाएँ",
+        "fullscreen": "फ़ुलस्क्रीन",
+        "exitFullscreen": "फ़ुलस्क्रीन से बाहर निकलें",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

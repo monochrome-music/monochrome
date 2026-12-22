@@ -82,5 +82,21 @@
         "offline": {
             "downloaded": "Badge tooltip: the track is saved for offline listening (short)"
         }
+    },
+    "customCover": {
+        "change": "Menu item that lets the user replace an album, track or podcast cover with their own image",
+        "reset": "Menu item that removes the user's own cover image and shows the original again",
+        "changed": "Toast after replacing a cover",
+        "deviceOnly": "Toast detail: the replaced cover is stored locally and nobody else sees it",
+        "restored": "Toast after removing the user's own cover",
+        "failed": "Error toast when an image could not be stored as a cover",
+        "storageFull": "Error toast when the device has no storage left for the cover"
+    },
+    "source": {
+        "label": "Submenu label for choosing which provider a song is streamed from",
+        "automatic": "Default choice: the server picks the source for the song",
+        "numbered": "Anonymous name of one of several sources, numbered from 1",
+        "unavailable": "Toast when the chosen source does not have a song; {{source}} is e.g. \"Source 2\"",
+        "usingAutomatic": "Toast detail: the song uses the Automatic source instead"
     }
 }

@@ -1,4 +1,5 @@
 import { requestPlay, resolveListenId } from '@/engine/api/listen';
+import { activeSource, sourceScopedId } from '@/engine/api/source-choice';
 import type { Track } from '@/engine/types';
 
 const PEAKS_PER_SECOND = 4;
@@ -28,7 +29,9 @@ export const extractPeaks = (channel: Float32Array, duration: number): Float32Ar
 const sourceUrl = async (track: Track): Promise<string | null> => {
     if (track.source.type !== 'catalog') return null;
     const id = await resolveListenId(track);
-    return (await requestPlay(id, 'LOW')).url;
+    const only = activeSource(track.id);
+    const chosen = only ? await requestPlay(id, 'LOW', { only }).catch(() => null) : null;
+    return (chosen ?? (await requestPlay(id, 'LOW'))).url;
 };
 
 const decode = async (url: string): Promise<Float32Array> => {
@@ -44,12 +47,13 @@ const generate = async (track: Track): Promise<Float32Array | null> => {
 };
 
 export const loadWaveform = (track: Track): Promise<Float32Array | null> => {
-    const hit = cache.get(track.id);
+    const key = sourceScopedId(track.id, activeSource(track.id));
+    const hit = cache.get(key);
     if (hit) return hit;
     const pending = generate(track).catch(() => null);
-    cache.set(track.id, pending);
+    cache.set(key, pending);
     void pending.then((peaks) => {
-        if (!peaks) cache.delete(track.id);
+        if (!peaks) cache.delete(key);
     });
     for (const id of cache.keys()) {
         if (cache.size <= CACHE_LIMIT) break;

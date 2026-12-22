@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { Episode, Track } from '@/engine/types';
 import { playTracksFrom, TrackMenu } from '@/features/shared';
 import { formatTime } from '@/lib/format';
+import { useCovers } from '@/stores/customCovers';
 import { usePlayer } from '@/stores/player';
 import { TrackList, TrackRow } from '@/ui';
 import { episodeDate } from './podcastText';
@@ -14,6 +15,7 @@ interface EpisodeListProps {
 
 export function EpisodeList({ podcastId, episodes, tracks }: EpisodeListProps) {
     const { t } = useTranslation();
+    const covers = useCovers();
     const currentId = usePlayer((state) => state.track?.id ?? null);
     const playing = usePlayer((state) => state.status === 'playing' || state.status === 'loading');
 
@@ -30,7 +32,7 @@ export function EpisodeList({ podcastId, episodes, tracks }: EpisodeListProps) {
                     <TrackRow
                         key={track.id}
                         title={track.title}
-                        cover={track.album?.cover}
+                        cover={covers.track(track, 160)}
                         explicit={track.explicit}
                         artists={episodeDate(episodes[index]?.publishedAt ?? 0)}
                         duration={track.duration ? formatTime(track.duration) : ''}

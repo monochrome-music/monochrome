@@ -10,6 +10,8 @@
         "hideLyrics": "가사 숨기기",
         "showUi": "UI 보기",
         "hideUi": "UI 숨기기",
+        "fullscreen": "전체 화면",
+        "exitFullscreen": "전체 화면 종료",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

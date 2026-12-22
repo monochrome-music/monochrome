@@ -1,3 +1,4 @@
+import { isCurrentSource } from '@/engine/api/source-choice';
 import type { Track } from '@/engine/types';
 import type { PlayerCore } from './core';
 import { isPreloadable, loadElement, resetElement, resolveStream, type StreamInfo } from './stream';
@@ -19,7 +20,11 @@ export class Preloader {
     }
 
     get(trackId: string): StreamInfo | null {
-        return this.cache.get(trackId) ?? null;
+        const cached = this.cache.get(trackId);
+        if (!cached) return null;
+        if (isCurrentSource(trackId, cached.source)) return cached;
+        this.discard(trackId);
+        return null;
     }
 
     store(trackId: string, stream: StreamInfo): void {
@@ -39,9 +44,15 @@ export class Preloader {
         if (element && element !== this.core.active) resetElement(element);
     }
 
+    sourceChanged(trackId: string): void {
+        this.abort?.abort();
+        this.discard(trackId);
+        this.request();
+    }
+
     startImmediately(track: Track, startTime: number, sequence: number): boolean {
         const core = this.core;
-        const cached = this.cache.get(track.id);
+        const cached = this.get(track.id);
         if (!cached) return false;
         const element = core.active;
         core.stream = cached;
@@ -81,7 +92,7 @@ export class Preloader {
         this.abort = abort;
         const core = this.core;
         const track = core.queue.active[core.queue.index + 1]?.track;
-        if (!track || this.cache.has(track.id) || !isPreloadable(track)) return;
+        if (!track || this.get(track.id) || !isPreloadable(track)) return;
         try {
             const stream = await resolveStream(track, core.quality, { signal: abort.signal });
             if (abort.signal.aborted) return;
@@ -91,7 +102,7 @@ export class Preloader {
             loadElement(element, stream.url);
             stream.preloader = element;
         } catch {
-            this.cache.delete(track.id);
+            if (!abort.signal.aborted) this.cache.delete(track.id);
         }
     }
 }

@@ -284,5 +284,21 @@
         "availableMany_one": "{{name}} ist offline verfügbar ({{count}} Titel)",
         "availableMany_other": "{{name}} ist offline verfügbar ({{count}} Titel)",
         "notice": "Du bist offline. Einige Funktionen sind eventuell nicht verfügbar."
+    },
+    "customCover": {
+        "change": "Cover ändern",
+        "reset": "Originalcover wiederherstellen",
+        "changed": "Cover geändert",
+        "deviceOnly": "Nur du siehst dieses Cover, auf diesem Gerät",
+        "restored": "Originalcover wiederhergestellt",
+        "failed": "Cover konnte nicht gespeichert werden",
+        "storageFull": "Nicht genug Speicherplatz auf diesem Gerät für das Cover"
+    },
+    "source": {
+        "label": "Audioquelle",
+        "automatic": "Automatisch",
+        "numbered": "Quelle {{number}}",
+        "unavailable": "{{source}} ist für „{{title}}“ nicht verfügbar",
+        "usingAutomatic": "Vorerst wird Automatisch verwendet"
     }
 }

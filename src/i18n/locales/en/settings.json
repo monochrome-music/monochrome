@@ -601,7 +601,8 @@
             "bulkDownloads": "Bulk Downloads",
             "fileNaming": "File Naming",
             "metadataExtras": "Metadata & Extras",
-            "playlistFiles": "Playlist Files"
+            "playlistFiles": "Playlist Files",
+            "folders": "Folders"
         },
         "downloadQuality": {
             "label": "Download Quality",
@@ -704,6 +705,23 @@
         },
         "playlistFiles": {
             "keywords": "zip archive playlist"
+        },
+        "folders": {
+            "current": "Current folder: {{folder}}",
+            "choose": "Choose Folder",
+            "downloads": {
+                "label": "Downloads Folder",
+                "asks": "Asks for a folder each time",
+                "browser": "Your browser decides where downloads are saved",
+                "sameAsMedia": "Same as your local media folder: {{folder}}",
+                "unsupported": "This app can't choose a folder here, so files go to your usual downloads folder"
+            },
+            "media": {
+                "label": "Local Media Folder",
+                "none": "No folder chosen. Pick one to play your own music files",
+                "unsupported": "Playing a folder of local files isn't supported here"
+            },
+            "keywords": "folder directory location path save music files"
         }
     },
     "system": {

@@ -265,5 +265,21 @@
         "available": "이제 ‘{{name}}’을(를) 오프라인으로 들을 수 있어요",
         "availableMany_other": "이제 ‘{{name}}’을(를) 오프라인으로 들을 수 있어요 ({{count}}곡)",
         "notice": "오프라인 상태예요. 일부 기능이 작동하지 않을 수 있어요."
+    },
+    "customCover": {
+        "change": "커버 변경",
+        "reset": "원래 커버로 복원",
+        "changed": "커버를 변경했습니다",
+        "deviceOnly": "이 커버는 이 기기에서 나에게만 보입니다",
+        "restored": "원래 커버로 복원했습니다",
+        "failed": "커버를 저장할 수 없습니다",
+        "storageFull": "이 기기에 커버를 저장할 공간이 부족합니다"
+    },
+    "source": {
+        "label": "오디오 소스",
+        "automatic": "자동",
+        "numbered": "소스 {{number}}",
+        "unavailable": "\"{{title}}\"에 {{source}}을(를) 사용할 수 없습니다",
+        "usingAutomatic": "지금은 자동을 사용합니다"
     }
 }

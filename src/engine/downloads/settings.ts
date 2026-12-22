@@ -16,7 +16,7 @@ export interface DownloadSettings {
     writeArtistsSeparately: boolean;
 }
 
-type FolderHandleKey = 'bulk_download_folder_handle' | 'local_folder_handle';
+export type FolderHandleKey = 'bulk_download_folder_handle' | 'local_folder_handle';
 
 const DEFAULTS: DownloadSettings = {
     bulkDownloadMethod: 'zip',
@@ -86,5 +86,19 @@ export const getFolderHandle = (key: FolderHandleKey): Promise<FileSystemDirecto
         .then((handle) => handle ?? null)
         .catch(() => null);
 
-export const saveFolderHandle = (key: FolderHandleKey, handle: FileSystemDirectoryHandle | null): Promise<void> =>
-    putOne('settings', handle, key);
+type FolderListener = (key: FolderHandleKey, handle: FileSystemDirectoryHandle | null) => void;
+
+const folderListeners = new Set<FolderListener>();
+
+export const subscribeFolderHandles = (listener: FolderListener): (() => void) => {
+    folderListeners.add(listener);
+    return () => folderListeners.delete(listener);
+};
+
+export const saveFolderHandle = async (
+    key: FolderHandleKey,
+    handle: FileSystemDirectoryHandle | null
+): Promise<void> => {
+    await putOne('settings', handle, key);
+    folderListeners.forEach((listener) => listener(key, handle));
+};

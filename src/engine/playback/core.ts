@@ -1,7 +1,8 @@
 import { ContentBlockedError } from '@/engine/api/errors';
 import { reportPlay } from '@/engine/api/listen-source';
-import { probeStream } from '@/engine/api/probe';
+import { probeStream, servedLabel } from '@/engine/api/probe';
 import type { SessionProblem } from '@/engine/api/session';
+import { noteServed } from '@/engine/api/source-choice';
 import { audioGraph } from '@/engine/audio/graph';
 import { isSafari } from '@/engine/audio/platform';
 import { getReplayGainScale, type ReplayGainValues } from '@/engine/audio/replay-gain';
@@ -88,6 +89,8 @@ export class PlayerCore {
     buffering = false;
     error: string | null = null;
     resumePosition = 0;
+    startPosition = 0;
+    staleStream = false;
     autoplayBlocked = false;
     crossfading = false;
     crossfadeUnavailable = false;
@@ -230,6 +233,7 @@ export class PlayerCore {
         void probeStream(stream.url, stream.sourceUrl).then((probe) => {
             if (!probe || this.stream !== stream) return;
             stream.probe = probe;
+            if (this.track && stream.source) noteServed(this.track.id, stream.source, servedLabel(probe));
             if (probe.channels) audioGraph.setChannelCount(probe.channels);
             this.notify();
         });
@@ -273,6 +277,8 @@ export class PlayerCore {
 
     async playFromQueue(startTime = 0, { gesture = false, prepared: given }: PlayOptions = {}): Promise<void> {
         this.resumePosition = 0;
+        this.startPosition = startTime;
+        this.staleStream = false;
         const sequence = ++this.sequence;
         const track = this.queue.current?.track;
         if (!track) return;

@@ -8,7 +8,7 @@ import { Cover, EmptyState, Modal, SearchInput } from '@/ui';
 import styles from './AddToPlaylistModal.module.css';
 import { addTracksTo } from './addToPlaylist';
 import { closeAddToPlaylist, openCreatePlaylist, useModals } from './modals';
-import { coverSrc } from './paths';
+import { useCovers } from '@/stores/customCovers';
 
 const containsAll = (playlist: UserPlaylist, tracks: readonly Track[]) => {
     const ids = new Set(playlist.tracks.map((track) => track.id));
@@ -22,13 +22,14 @@ interface PlaylistOptionProps {
 }
 
 function PlaylistOption({ playlist, added, onPick }: PlaylistOptionProps) {
+    const covers = useCovers();
     const { t } = useTranslation();
     return (
         <li>
             <button type="button" className={styles.option} aria-pressed={added} onClick={() => onPick(playlist)}>
                 <Cover
-                    src={coverSrc(playlist.cover, 160)}
-                    collage={playlist.images.map((image) => coverSrc(image, 160))}
+                    src={covers.cover(playlist.cover, 160)}
+                    collage={playlist.images.map((image) => covers.cover(image, 160))}
                     size="sm"
                 />
                 <span className={styles.meta}>

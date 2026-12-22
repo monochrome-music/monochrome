@@ -4,6 +4,7 @@ import { matchCatalogTrack, withLabels } from './catalog';
 import { ContentBlockedError, NoSourceError } from './errors';
 import type { RequestOptions } from './http';
 import { requestPlay, type ListenOptions } from './listen-source';
+import { activeSource, isRateLimit, suspendSource } from './source-choice';
 
 export { fetchListen, requestPlay, reportPlay } from './listen-source';
 
@@ -45,5 +46,16 @@ export const prepareListen = async (
     { attempt = 0, failed = null, signal }: ListenOptions = {}
 ): Promise<ListenDescriptor> => {
     const id = await resolveListenId(track, signal ? { signal } : {});
-    return requestPlay(id, quality, { attempt, failed, ...(signal ? { signal } : {}) });
+    const options = { attempt, ...(signal ? { signal } : {}) };
+    const only = activeSource(track.id);
+    if (only) {
+        try {
+            return await requestPlay(id, quality, { ...options, failed, only });
+        } catch (error) {
+            if (!(error instanceof NoSourceError) || isRateLimit(error)) throw error;
+            suspendSource(track, only);
+            return requestPlay(id, quality, options);
+        }
+    }
+    return requestPlay(id, quality, { ...options, failed });
 };

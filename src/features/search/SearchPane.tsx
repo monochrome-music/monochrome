@@ -5,6 +5,7 @@ import { searchPodcasts } from '@/engine/api/podcasts';
 import type { Album, Artist, Track } from '@/engine/types';
 import { AlbumCard, ArtistCard, ConnectedTrackList, SectionError, useQuery } from '@/features/shared';
 import type { MessageKey } from '@/i18n/keys';
+import { useCovers } from '@/stores/customCovers';
 import { CardGridSkeleton, EmptyState, MediaCard, MediaGrid, TrackListSkeleton } from '@/ui';
 import { playFromSearch } from './playFromSearch';
 
@@ -37,6 +38,7 @@ function Empty({ tab }: { tab: SearchTab }) {
 }
 
 function PodcastResults({ query }: { query: string }) {
+    const covers = useCovers();
     const { t } = useTranslation();
     const { data, error, reload } = useQuery(`podcasts:search:${query}`, (signal) => searchPodcasts(query, { signal }));
     if (error) return <SectionError error={error} title={t('catalog.search.failed')} onRetry={reload} />;
@@ -49,7 +51,7 @@ function PodcastResults({ query }: { query: string }) {
                     key={podcast.id}
                     title={podcast.title}
                     subtitle={podcast.author}
-                    cover={podcast.image}
+                    cover={covers.podcast(podcast)}
                     href={`/podcasts/${podcast.id}`}
                 />
             ))}

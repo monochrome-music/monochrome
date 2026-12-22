@@ -4,7 +4,7 @@ export { renderAlbum, renderArtist } from './cardRenderers';
 export { CardShelf } from './CardShelf';
 export { AlbumCard, ArtistCard, MixCard, PlaylistCard, TrackCard, UserPlaylistCard } from './Cards';
 export { CollectionActions } from './CollectionActions';
-export { AlbumMenu, ArtistMenu } from './CollectionMenus';
+export { AlbumMenu, ArtistMenu, PodcastMenu } from './CollectionMenus';
 export { ConnectedTrackList } from './ConnectedTrackList';
 export { LikeButton } from './LikeButton';
 export { openAddToPlaylist, openCreatePlaylist, openEditPlaylist, openFolderForm } from './modals';

@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { NoSourceError } from '@/engine/api/errors';
+import { onSourceFallback } from '@/engine/api/source-choice';
 import { getPlayer } from '@/engine/playback/player';
+import { sourceName } from '@/features/shared/sourceName';
 import { i18n } from '@/i18n';
 import { buildErrorReportUrl } from '@/lib/error-report';
 import { toast } from '@/ui';
@@ -22,6 +24,16 @@ export function usePlaybackNotices() {
                         label: i18n.t('player.notices.report'),
                         onClick: () => window.open(buildErrorReportUrl(message, details), '_blank', 'noopener'),
                     },
+                });
+            }),
+        []
+    );
+
+    useEffect(
+        () =>
+            onSourceFallback((song, source) => {
+                toast(i18n.t('shared.source.unavailable', { source: sourceName(source), title: song.title }), {
+                    description: i18n.t('shared.source.usingAutomatic'),
                 });
             }),
         []

@@ -9,7 +9,9 @@ import {
     usePlayCollection,
     useQuery,
     type QueryResult,
+    PodcastMenu,
 } from '@/features/shared';
+import { useCovers } from '@/stores/customCovers';
 import { EmptyState, PageHeader, PageSkeleton, Section, TrackListSkeleton } from '@/ui';
 import { EpisodeList } from './EpisodeList';
 import { plainText } from './podcastText';
@@ -54,6 +56,7 @@ function PodcastView({ id, info }: { id: string; info: Podcast }) {
     const episodes = useQuery(`podcast:${id}:episodes`, (signal) => getEpisodes(id, { max: 10000, signal }));
     const tracks = (episodes.data?.items ?? []).map((episode) => episodeToTrack(episode, info));
     const playback = usePlayCollection({ key: `podcast:${id}` }, () => tracks);
+    const covers = useCovers();
     const description = plainText(info.description);
 
     return (
@@ -61,8 +64,8 @@ function PodcastView({ id, info }: { id: string; info: Podcast }) {
             <PageHeader
                 title={info.title}
                 type={t('common.nouns.podcast')}
-                cover={info.image}
-                backdrop={info.image}
+                cover={covers.podcast(info, 640)}
+                backdrop={covers.podcast(info, 640)}
                 meta={[t('catalog.podcasts.episodeCount', { count: info.episodeCount }), info.author]}
                 description={description ? <span className={styles.description}>{description}</span> : undefined}
                 actions={
@@ -71,6 +74,8 @@ function PodcastView({ id, info }: { id: string; info: Podcast }) {
                         playLabel={t('catalog.podcasts.playLatest')}
                         shuffle={false}
                         disabled={!tracks.length}
+                        menu={<PodcastMenu podcast={info} />}
+                        menuLabel={t('shared.cards.moreOptionsFor', { name: info.title })}
                     />
                 }
             />

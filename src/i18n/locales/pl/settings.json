@@ -484,7 +484,8 @@
             "bulkDownloads": "Pobieranie zbiorcze",
             "fileNaming": "Nazwy plików",
             "metadataExtras": "Metadane i dodatki",
-            "playlistFiles": "Pliki playlist"
+            "playlistFiles": "Pliki playlist",
+            "folders": "Foldery"
         },
         "downloadQuality": {
             "label": "Jakość pobierania",
@@ -587,6 +588,23 @@
         },
         "playlistFiles": {
             "keywords": "zip archiwum playlista"
+        },
+        "folders": {
+            "current": "Bieżący folder: {{folder}}",
+            "choose": "Wybierz folder",
+            "downloads": {
+                "label": "Folder pobierania",
+                "asks": "Za każdym razem pyta o folder",
+                "browser": "Przeglądarka decyduje, gdzie zapisać pobrane pliki",
+                "sameAsMedia": "Taki sam jak lokalny folder multimediów: {{folder}}",
+                "unsupported": "Nie można tu wybrać folderu, więc pliki trafiają do zwykłego folderu pobierania"
+            },
+            "media": {
+                "label": "Lokalny folder multimediów",
+                "none": "Nie wybrano folderu. Wybierz go, aby odtwarzać własne pliki muzyczne",
+                "unsupported": "Odtwarzanie folderu z plikami lokalnymi nie jest tu obsługiwane"
+            },
+            "keywords": "folder katalog lokalizacja ścieżka zapis muzyka pliki"
         }
     },
     "system": {

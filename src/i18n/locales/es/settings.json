@@ -483,7 +483,8 @@
             "bulkDownloads": "Descargas múltiples",
             "fileNaming": "Nombres de archivo",
             "metadataExtras": "Metadatos y extras",
-            "playlistFiles": "Archivos de playlist"
+            "playlistFiles": "Archivos de playlist",
+            "folders": "Carpetas"
         },
         "downloadQuality": {
             "label": "Calidad de descarga",
@@ -586,6 +587,23 @@
         },
         "playlistFiles": {
             "keywords": "zip archivo playlist lista m3u"
+        },
+        "folders": {
+            "current": "Carpeta actual: {{folder}}",
+            "choose": "Elegir carpeta",
+            "downloads": {
+                "label": "Carpeta de descargas",
+                "asks": "Pide una carpeta cada vez",
+                "browser": "Tu navegador decide dónde se guardan las descargas",
+                "sameAsMedia": "La misma que tu carpeta de música local: {{folder}}",
+                "unsupported": "Aquí no se puede elegir una carpeta, así que los archivos van a tu carpeta de descargas habitual"
+            },
+            "media": {
+                "label": "Carpeta de música local",
+                "none": "No hay carpeta elegida. Elige una para reproducir tus propios archivos de música",
+                "unsupported": "Aquí no se puede reproducir una carpeta de archivos locales"
+            },
+            "keywords": "carpeta directorio ubicación ruta guardar música archivos"
         }
     },
     "system": {

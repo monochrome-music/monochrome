@@ -303,5 +303,21 @@
         "availableMany_many": "{{name}} è disponibile offline ({{count}} brani)",
         "availableMany_other": "{{name}} è disponibile offline ({{count}} brani)",
         "notice": "Sei offline. Alcune funzioni potrebbero non funzionare."
+    },
+    "customCover": {
+        "change": "Cambia copertina",
+        "reset": "Ripristina copertina originale",
+        "changed": "Copertina cambiata",
+        "deviceOnly": "Solo tu vedi questa copertina, su questo dispositivo",
+        "restored": "Copertina originale ripristinata",
+        "failed": "Impossibile salvare la copertina",
+        "storageFull": "Spazio insufficiente su questo dispositivo per salvare la copertina"
+    },
+    "source": {
+        "label": "Sorgente audio",
+        "automatic": "Automatica",
+        "numbered": "Sorgente {{number}}",
+        "unavailable": "{{source}} non è disponibile per \"{{title}}\"",
+        "usingAutomatic": "Per ora viene usata Automatica"
     }
 }

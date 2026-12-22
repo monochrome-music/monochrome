@@ -481,7 +481,8 @@
             "bulkDownloads": "Unduhan Massal",
             "fileNaming": "Penamaan File",
             "metadataExtras": "Metadata & Tambahan",
-            "playlistFiles": "File Playlist"
+            "playlistFiles": "File Playlist",
+            "folders": "Folder"
         },
         "downloadQuality": {
             "label": "Kualitas Unduhan",
@@ -584,6 +585,23 @@
         },
         "playlistFiles": {
             "keywords": "zip arsip playlist file"
+        },
+        "folders": {
+            "current": "Folder saat ini: {{folder}}",
+            "choose": "Pilih Folder",
+            "downloads": {
+                "label": "Folder Unduhan",
+                "asks": "Meminta folder setiap kali",
+                "browser": "Browser Anda menentukan tempat unduhan disimpan",
+                "sameAsMedia": "Sama dengan folder media lokal Anda: {{folder}}",
+                "unsupported": "Folder tidak dapat dipilih di sini, jadi file masuk ke folder unduhan biasa"
+            },
+            "media": {
+                "label": "Folder Media Lokal",
+                "none": "Belum ada folder. Pilih satu untuk memutar file musik Anda sendiri",
+                "unsupported": "Memutar folder file lokal tidak didukung di sini"
+            },
+            "keywords": "folder direktori lokasi jalur simpan musik file"
         }
     },
     "system": {

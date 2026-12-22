@@ -303,5 +303,21 @@
         "availableMany_one": "Pieejams bezsaistē: „{{name}}” ({{count}} dziesma)",
         "availableMany_other": "Pieejams bezsaistē: „{{name}}” ({{count}} dziesmas)",
         "notice": "Tu esi bezsaistē. Dažas funkcijas var nedarboties."
+    },
+    "customCover": {
+        "change": "Mainīt vāciņu",
+        "reset": "Atjaunot sākotnējo vāciņu",
+        "changed": "Vāciņš nomainīts",
+        "deviceOnly": "Šo vāciņu redzat tikai jūs, šajā ierīcē",
+        "restored": "Sākotnējais vāciņš atjaunots",
+        "failed": "Neizdevās saglabāt vāciņu",
+        "storageFull": "Šajā ierīcē nepietiek vietas vāciņa saglabāšanai"
+    },
+    "source": {
+        "label": "Audio avots",
+        "automatic": "Automātiski",
+        "numbered": "Avots {{number}}",
+        "unavailable": "{{source}} nav pieejams dziesmai \"{{title}}\"",
+        "usingAutomatic": "Pagaidām tiek izmantots automātiskais avots"
     }
 }

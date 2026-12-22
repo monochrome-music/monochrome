@@ -10,6 +10,8 @@
         "hideLyrics": "隱藏歌詞",
         "showUi": "顯示介面",
         "hideUi": "隱藏介面",
+        "fullscreen": "全螢幕",
+        "exitFullscreen": "結束全螢幕",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

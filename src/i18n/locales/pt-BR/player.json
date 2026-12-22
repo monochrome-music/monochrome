@@ -10,6 +10,8 @@
         "hideLyrics": "Ocultar letra",
         "showUi": "Mostrar interface",
         "hideUi": "Ocultar interface",
+        "fullscreen": "Tela cheia",
+        "exitFullscreen": "Sair da tela cheia",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

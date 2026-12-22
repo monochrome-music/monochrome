@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 import { create } from 'zustand';
 import { useResolvedTheme } from '@/features/theme/theme';
 import { accentFor, vibrantColor, type Rgb } from '@/lib/vibrant';
+import { useCovers } from '@/stores/customCovers';
 import { usePlayer } from '@/stores/player';
 import { useSetting } from '@/stores/settings';
-import { coverSrc } from './paths';
 
 const SAMPLE_SIZE = 64;
 
@@ -64,7 +64,8 @@ const apply = (color: Rgb | null, light: boolean) => {
 export const useAccentSync = (): void => {
     const enabled = useSetting('dynamicColor');
     const page = usePageAccentStore((state) => state.src);
-    const cover = usePlayer((state) => coverSrc(state.track?.album?.cover, 80));
+    const track = usePlayer((state) => state.track);
+    const cover = useCovers().track(track, 80);
     const { light, theme } = useResolvedTheme();
     const src = enabled && theme !== 'custom' ? (page ?? cover) : null;
 

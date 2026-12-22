@@ -1,11 +1,12 @@
 import { SkipBack, SkipForward } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { coverSrc, trackTitle } from '@/features/shared';
+import { trackTitle } from '@/features/shared';
 import { getTrackArtists } from '@/lib/track';
 import { remotePosition, useConnect } from '@/stores/connect';
 import { Button, Cover, IconButton, PlayPauseIcon, ProgressBar } from '@/ui';
 import styles from './Connect.module.css';
+import { useCovers } from '@/stores/customCovers';
 
 const TICK_MS = 1000;
 
@@ -19,6 +20,7 @@ const useTick = (active: boolean): void => {
 };
 
 export function RemoteCard() {
+    const covers = useCovers();
     const { t } = useTranslation();
     const device = useConnect((state) => state.remoteDevice);
     const remote = useConnect((state) => state.remote);
@@ -31,7 +33,7 @@ export function RemoteCard() {
     return (
         <>
             <div className={styles.remote}>
-                <Cover src={coverSrc(track.album?.cover, 160)} size="md" />
+                <Cover src={covers.track(track, 160)} size="md" />
                 <div className={styles.remoteInfo}>
                     <div className={styles.remoteTitle}>{trackTitle(track)}</div>
                     <div className={styles.remoteArtist}>{getTrackArtists(track)}</div>

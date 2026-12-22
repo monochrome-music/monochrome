@@ -99,10 +99,10 @@ export const systemTab: SettingsTab = {
                     description: 'settings.system.sourceLock.description',
                     options: [
                         { value: '', label: 'settings.system.sourceLock.options.auto' },
-                        { value: 'newapi', label: literal('newapi') },
-                        { value: 'fallback', label: literal('fallback') },
-                        { value: 'fallback2', label: literal('fallback2') },
-                        { value: 'index', label: literal('index') },
+                        { value: 'newapi', label: literal('Source 1') },
+                        { value: 'fallback', label: literal('Source 2') },
+                        { value: 'fallback2', label: literal('Source 3') },
+                        { value: 'index', label: literal('Source 4') },
                     ],
                 },
                 {

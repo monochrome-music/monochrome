@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { recommendedTracks } from '@/engine/api/discover';
 import type { Track, UserPlaylist } from '@/engine/types';
-import { coverSrc, playTracksFrom, TrackArtistLinks, TrackMenu, useQuery, type QueryResult } from '@/features/shared';
+import { playTracksFrom, TrackArtistLinks, TrackMenu, useQuery, type QueryResult } from '@/features/shared';
 import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { formatTime } from '@/lib/format';
@@ -11,6 +11,7 @@ import { useLibrary } from '@/stores/library';
 import { usePlayer } from '@/stores/player';
 import { IconButton, Section, toast, TrackList, TrackRow, TrackRowSkeleton } from '@/ui';
 import styles from './UserPlaylist.module.css';
+import { useCovers } from '@/stores/customCovers';
 
 const addTrack = async (playlist: UserPlaylist, track: Track) => {
     try {
@@ -28,6 +29,7 @@ interface RecommendationListProps {
 }
 
 function RecommendationList({ playlist, query, tracks }: RecommendationListProps) {
+    const covers = useCovers();
     const { t } = useTranslation();
     const currentId = usePlayer((state) => state.track?.id ?? null);
     const playing = usePlayer((state) => state.status === 'playing' || state.status === 'loading');
@@ -43,7 +45,7 @@ function RecommendationList({ playlist, query, tracks }: RecommendationListProps
                 <TrackRow
                     key={track.id}
                     title={track.title}
-                    cover={coverSrc(track.album?.cover, 160)}
+                    cover={covers.track(track, 160)}
                     explicit={track.explicit}
                     artists={<TrackArtistLinks track={track} />}
                     duration={track.duration ? formatTime(track.duration) : ''}
@@ -52,7 +54,10 @@ function RecommendationList({ playlist, query, tracks }: RecommendationListProps
                     onPlay={() => void playTracksFrom(tracks, index, source)}
                     actions={
                         <IconButton
-                            label={t('library.userPlaylist.recommended.addTrack', { title: track.title, name: playlist.name })}
+                            label={t('library.userPlaylist.recommended.addTrack', {
+                                title: track.title,
+                                name: playlist.name,
+                            })}
                             icon={<Plus />}
                             variant="ghost"
                             size="sm"

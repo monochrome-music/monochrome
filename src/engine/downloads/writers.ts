@@ -102,10 +102,15 @@ export const hasWritePermission = async (handle: FileSystemDirectoryHandle | nul
     }
 };
 
-export const pickFolder = async (saved: FileSystemDirectoryHandle | null): Promise<FileSystemDirectoryHandle> => {
+type FolderPickerId = 'downloads-folder' | 'music-folder';
+
+export const pickFolder = async (
+    saved: FileSystemDirectoryHandle | null,
+    id: FolderPickerId = 'downloads-folder'
+): Promise<FileSystemDirectoryHandle> => {
     if (saved && (await hasWritePermission(saved))) return saved;
     try {
-        return await window.showDirectoryPicker({ mode: 'readwrite' });
+        return await window.showDirectoryPicker({ id, mode: 'readwrite' });
     } catch {
         throw abortError();
     }

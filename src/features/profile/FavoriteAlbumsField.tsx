@@ -1,10 +1,10 @@
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Album } from '@/engine/types';
-import { coverSrc } from '@/features/shared';
 import { Cover, Field, IconButton, Textarea } from '@/ui';
 import { CatalogPicker } from './CatalogPicker';
 import styles from './EditProfile.module.css';
+import { useCovers } from '@/stores/customCovers';
 
 const MAX_ALBUMS = 5;
 
@@ -14,6 +14,7 @@ interface FavoriteAlbumsFieldProps {
 }
 
 export function FavoriteAlbumsField({ albums, onChange }: FavoriteAlbumsFieldProps) {
+    const covers = useCovers();
     const { t } = useTranslation();
     const update = (index: number, patch: Partial<Album>) =>
         onChange(albums.map((album, i) => (i === index ? { ...album, ...patch } : album)));
@@ -30,7 +31,7 @@ export function FavoriteAlbumsField({ albums, onChange }: FavoriteAlbumsFieldPro
             <div className={styles.albums}>
                 {albums.map((album, index) => (
                     <div key={album.id} className={styles.album}>
-                        <Cover src={coverSrc(album.cover, 160)} size="sm" />
+                        <Cover src={covers.album(album, 160)} size="sm" />
                         <div className={styles.albumBody}>
                             <div className={styles.albumHead}>
                                 <span className={styles.resultText}>

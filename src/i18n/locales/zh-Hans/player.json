@@ -10,6 +10,8 @@
         "hideLyrics": "隐藏歌词",
         "showUi": "显示界面",
         "hideUi": "隐藏界面",
+        "fullscreen": "全屏",
+        "exitFullscreen": "退出全屏",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

@@ -1,5 +1,7 @@
 import { resolveListenId } from '@/engine/api/listen';
 import type { ListenResponse } from '@/engine/api/listen-source';
+import { activeSource, isRateLimit, suspendSource, type SourceKey } from '@/engine/api/source-choice';
+import { customTrackCover } from '@/engine/covers';
 import { embeddedLyricsText, fetchLyrics, type LyricsData } from '@/engine/lyrics';
 import { getSetting } from '@/engine/storage/settings';
 import { SETTINGS } from '@/engine/storage/settings-schema';
@@ -33,6 +35,7 @@ interface TrackDownload {
     context: AlbumContext;
     track: Track;
     lossy: boolean;
+    source: SourceKey | null;
 }
 
 const SOURCE_ROUNDS = 3;
@@ -71,11 +74,19 @@ const readResponse = async (
     return toBlob(won.chunks, won.response);
 };
 
+interface OpenLossless {
+    signal: AbortSignal | undefined;
+    from: number;
+    failed: string | null;
+    only: SourceKey | null;
+}
+
 const openLossless = async (
     listenId: string,
-    { signal, from, failed }: { signal: AbortSignal | undefined; from: number; failed: string | null }
+    { signal, from, failed, only }: OpenLossless
 ): Promise<ListenResponse> => {
-    const first = await openListen(listenId, 'LOSSLESS', { signal, from, failed });
+    const first = await openListen(listenId, 'LOSSLESS', { signal, from, failed, only });
+    if (only) return first;
     let rid = first.descriptor.rid;
     for (let retry = 1; retry <= LOSSLESS_RETRIES && first.descriptor.quality !== 'LOSSLESS' && rid; retry++) {
         await delay(LOSSLESS_RETRY_MS * retry, signal);
@@ -94,14 +105,14 @@ const openLossless = async (
     return first;
 };
 
-const downloadListen = async (
-    track: Track,
+const downloadFrom = async (
+    listenId: string,
+    only: SourceKey | null,
     quality: DownloadQuality,
     onBytes: BytesListener,
     signal: AbortSignal | undefined,
     hedge: HedgeMode | undefined
 ): Promise<Blob> => {
-    const listenId = await resolveListenId(track, signal ? { signal } : {});
     let from = 0;
     let failed: string | null = null;
     let lastError: unknown = null;
@@ -111,8 +122,8 @@ const downloadListen = async (
         let opened: ListenResponse;
         try {
             opened = await (wanted === 'LOSSLESS'
-                ? openLossless(listenId, { signal, from, failed })
-                : openListen(listenId, wanted, { signal, from, failed }));
+                ? openLossless(listenId, { signal, from, failed, only })
+                : openListen(listenId, wanted, { signal, from, failed, only }));
         } catch (error) {
             if (lossy && !signal?.aborted) return lossy;
             throw signal?.aborted ? error : (lastError ?? error);
@@ -136,7 +147,32 @@ const downloadListen = async (
     throw lastError ?? new Error('Download failed');
 };
 
-const download = async (track: Track, quality: DownloadQuality, options: TrackDownloadOptions): Promise<Blob> => {
+interface Downloaded {
+    blob: Blob;
+    source: SourceKey | null;
+}
+
+const downloadListen = async (
+    track: Track,
+    quality: DownloadQuality,
+    onBytes: BytesListener,
+    signal: AbortSignal | undefined,
+    hedge: HedgeMode | undefined
+): Promise<Downloaded> => {
+    const listenId = await resolveListenId(track, signal ? { signal } : {});
+    const chosen = activeSource(track.id);
+    if (chosen) {
+        try {
+            return { blob: await downloadFrom(listenId, chosen, quality, onBytes, signal, hedge), source: chosen };
+        } catch (error) {
+            if (signal?.aborted || isRateLimit(error)) throw error;
+            suspendSource(track, chosen);
+        }
+    }
+    return { blob: await downloadFrom(listenId, null, quality, onBytes, signal, hedge), source: null };
+};
+
+const download = async (track: Track, quality: DownloadQuality, options: TrackDownloadOptions): Promise<Downloaded> => {
     const { signal } = options;
     const onBytes: BytesListener = (receivedBytes, totalBytes) =>
         options.onProgress?.({ phase: 'downloading', receivedBytes, totalBytes });
@@ -144,7 +180,7 @@ const download = async (track: Track, quality: DownloadQuality, options: TrackDo
     if (!url) return downloadListen(track, quality, onBytes, signal, options.hedge);
     const response = await fetch(url, signal ? { signal } : {});
     if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
-    return readResponse(response, onBytes, signal, null);
+    return { blob: await readResponse(response, onBytes, signal, null), source: null };
 };
 
 const passthrough = (error: unknown) =>
@@ -160,11 +196,18 @@ export const downloadTrackBlob = async (
     const withLyrics = getSetting(SETTINGS.lyricsWithDownloads);
     const context = options.context ?? (await loadAlbumContext(source, signal));
     const track = withAlbumPosition(source, context);
-    const coverPromise = getCoverBlob(track.album?.cover ?? context.album?.cover, signal);
+    const coverPromise = getCoverBlob(
+        track.album?.cover ?? context.album?.cover,
+        signal,
+        customTrackCover(track)?.blob
+    );
     const lyricsPromise = withLyrics ? fetchLyrics(track, signal ? { signal } : {}).catch(() => null) : null;
     let audio: ProcessedAudio;
+    let servedFrom: SourceKey | null;
     try {
-        const raw = await download(track, quality, options);
+        const downloaded = await download(track, quality, options);
+        const raw = downloaded.blob;
+        servedFrom = downloaded.source;
         onProgress?.({ phase: 'converting', percent: null });
         audio = await applyAudioPostProcessing(raw, {
             quality,
@@ -187,5 +230,13 @@ export const downloadTrackBlob = async (
     });
     const tagged = await writeAudioTags(audio.blob, tags).catch(() => audio.blob);
     signal?.throwIfAborted();
-    return { blob: tagged, extension: await extensionFromBlob(tagged), lyrics, context, track, lossy: audio.lossy };
+    return {
+        blob: tagged,
+        extension: await extensionFromBlob(tagged),
+        lyrics,
+        context,
+        track,
+        lossy: audio.lossy,
+        source: servedFrom,
+    };
 };

@@ -10,6 +10,8 @@
         "hideLyrics": "Şarkı sözlerini gizle",
         "showUi": "Arayüzü göster",
         "hideUi": "Arayüzü gizle",
+        "fullscreen": "Tam ekran",
+        "exitFullscreen": "Tam ekrandan çık",
         "upNextTrack": "{{title}} · {{artist}}"
     },
     "coverAction": {

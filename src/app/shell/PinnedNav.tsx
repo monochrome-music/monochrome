@@ -2,15 +2,17 @@ import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'wouter';
 import type { PinnedItem } from '@/engine/types';
-import { coverSrc } from '@/features/shared';
 import { useLibrary } from '@/stores/library';
 import { Cover } from '@/ui';
 import styles from './Sidebar.module.css';
+import { useCovers } from '@/stores/customCovers';
 
 function PinnedLink({ item, collapsed }: { item: PinnedItem; collapsed: boolean }) {
+    const covers = useCovers();
     const [location] = useLocation();
     const active = location === item.href;
-    const collage = !item.cover && item.type === 'user-playlist' ? item.images.map((image) => coverSrc(image, 80)) : [];
+    const collage =
+        !item.cover && item.type === 'user-playlist' ? item.images.map((image) => covers.cover(image, 80)) : [];
     return (
         <Link
             href={item.href}
@@ -20,7 +22,7 @@ function PinnedLink({ item, collapsed }: { item: PinnedItem; collapsed: boolean 
         >
             <span className={clsx(styles.pinnedCover, item.type === 'artist' && styles.pinnedRound)}>
                 <Cover
-                    src={item.cover ? coverSrc(item.cover, 80) : undefined}
+                    src={item.type === 'album' ? covers.album(item, 80) : covers.cover(item.cover, 80)}
                     collage={collage}
                     round={item.type === 'artist'}
                 />
