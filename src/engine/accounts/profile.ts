@@ -5,7 +5,14 @@ import { decodeItem, decodeTrack } from '../storage/wire';
 import { decodeUserPlaylist } from '../storage/wire-playlists';
 import type { Profile, ProfilePrivacy, PublicProfile, UserPlaylist } from '../types';
 import { authApi } from './client';
-import { dedupeRecords, fetchCloudRecord, parseField, updateCachedProfile, type RawProfile } from './cloud';
+import {
+    cloudSessionSignal,
+    dedupeRecords,
+    fetchCloudRecord,
+    parseField,
+    updateCachedProfile,
+    type RawProfile,
+} from './cloud';
 
 interface RawPublicPlaylist {
     id?: string;
@@ -77,13 +84,21 @@ const toWire = (patch: Partial<Profile>): RawProfile => {
     return wire;
 };
 
-export const getMyProfile = async (): Promise<Profile> => toProfile((await fetchCloudRecord()).profile);
+export const getMyProfile = async (): Promise<Profile> => {
+    const signal = cloudSessionSignal();
+    const { profile } = await fetchCloudRecord();
+    signal.throwIfAborted();
+    return toProfile(profile);
+};
 
 export const updateProfile = async (patch: Partial<Profile>): Promise<Profile> => {
+    const signal = cloudSessionSignal();
     const updated = await authApi<RawProfile>('/api/me/profile', {
         method: 'PATCH',
         body: JSON.stringify(toWire(patch)),
+        signal,
     });
+    signal.throwIfAborted();
     updateCachedProfile({ ...updated, banner: updated.banner_url ?? null });
     return toProfile(updated);
 };

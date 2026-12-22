@@ -61,13 +61,15 @@ export const consumeOAuthRedirect = (): void => {
     if (secret) setAuthToken(secret);
 };
 
-const sessionFromToken = async (): Promise<AuthSession | null> => {
+const sessionFromToken = async (signal?: AbortSignal): Promise<AuthSession | null> => {
     const token = getAuthToken();
     if (!token) return null;
     const response = await fetch(`${authBaseUrl()}/api/me`, {
         credentials: 'include',
         headers: { Authorization: `Bearer ${token}` },
+        signal,
     });
+    signal?.throwIfAborted();
     if (response.status === 401) {
         setAuthToken(null);
         return null;
@@ -78,10 +80,11 @@ const sessionFromToken = async (): Promise<AuthSession | null> => {
     return user ? { user } : null;
 };
 
-export const getSession = async (): Promise<AuthSession | null> => {
-    const { data } = await authClient().getSession();
+export const getSession = async (signal?: AbortSignal): Promise<AuthSession | null> => {
+    const { data } = await authClient().getSession({ fetchOptions: { signal } });
+    signal?.throwIfAborted();
     const user = toUser(data?.user);
-    return user ? { user } : sessionFromToken();
+    return user ? { user } : sessionFromToken(signal);
 };
 
 export const signIn = async (provider: AuthProvider): Promise<void> => {
