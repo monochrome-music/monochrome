@@ -11,7 +11,6 @@ export interface QueueEntry {
 export interface QueueSnapshot {
     queue: readonly QueueEntry[];
     shuffled: readonly QueueEntry[];
-    original: readonly QueueEntry[];
     index: number;
     shuffle: boolean;
     repeat: RepeatMode;
@@ -33,7 +32,6 @@ const shuffleInPlace = <T>(items: T[], random: () => number): T[] => {
 export class QueueModel {
     private queue: QueueEntry[] = [];
     private shuffled: QueueEntry[] = [];
-    private original: QueueEntry[] = [];
     index = -1;
     shuffle = false;
     repeat: RepeatMode = REPEAT.OFF;
@@ -56,7 +54,6 @@ export class QueueModel {
         return {
             queue: [...this.queue],
             shuffled: [...this.shuffled],
-            original: [...this.original],
             index: this.index,
             shuffle: this.shuffle,
             repeat: this.repeat,
@@ -65,8 +62,7 @@ export class QueueModel {
 
     restore(state: QueueSnapshot): void {
         this.queue = [...state.queue];
-        this.shuffled = [...state.shuffled];
-        this.original = [...state.original];
+        this.shuffled = state.shuffle ? [...state.shuffled] : [];
         this.index = state.index;
         this.shuffle = state.shuffle;
         this.repeat = state.repeat;
@@ -74,6 +70,7 @@ export class QueueModel {
 
     set(tracks: readonly Track[], startIndex: number): void {
         this.queue = tracks.map(createEntry);
+        this.shuffled = [];
         this.index = startIndex;
         this.shuffle = false;
     }
@@ -86,7 +83,6 @@ export class QueueModel {
     toggleShuffle(): void {
         this.shuffle = !this.shuffle;
         if (this.shuffle) {
-            this.original = [...this.queue];
             const current = this.queue[this.index];
             const rest = [...this.queue];
             if (current && this.index >= 0) rest.splice(this.index, 1);
@@ -96,7 +92,7 @@ export class QueueModel {
             return;
         }
         const current = this.shuffled[this.index];
-        this.queue = [...this.original];
+        this.shuffled = [];
         const byUid = this.queue.findIndex((e) => e.uid === current?.uid);
         this.index = byUid !== -1 ? byUid : this.queue.findIndex((e) => e.track.id === current?.track.id);
     }
@@ -104,10 +100,7 @@ export class QueueModel {
     add(tracks: readonly Track[], hasCurrentTrack: boolean): boolean {
         const entries = tracks.map(createEntry);
         this.queue.push(...entries);
-        if (this.shuffle) {
-            this.shuffled.push(...entries);
-            this.original.push(...entries);
-        }
+        if (this.shuffle) this.shuffled.push(...entries);
         if (hasCurrentTrack && this.index !== -1) return false;
         this.index = this.active.length - entries.length;
         return true;
@@ -119,9 +112,9 @@ export class QueueModel {
         list.splice(this.index + 1, 0, ...entries);
         if (!this.shuffle) return;
         const current = this.shuffled[this.index];
-        const originalIndex = current ? this.original.findIndex((e) => e.uid === current.uid) : -1;
-        if (originalIndex !== -1) this.original.splice(originalIndex + 1, 0, ...entries);
-        else this.original.push(...entries);
+        const originalIndex = current ? this.queue.indexOf(current) : -1;
+        if (originalIndex !== -1) this.queue.splice(originalIndex + 1, 0, ...entries);
+        else this.queue.push(...entries);
     }
 
     remove(index: number): RemoveOutcome {
@@ -131,8 +124,8 @@ export class QueueModel {
         if (index < this.index) this.index--;
         const [removed] = list.splice(index, 1);
         if (this.shuffle && removed) {
-            const originalIndex = this.original.findIndex((e) => e.uid === removed.uid);
-            if (originalIndex !== -1) this.original.splice(originalIndex, 1);
+            const originalIndex = this.queue.indexOf(removed);
+            if (originalIndex !== -1) this.queue.splice(originalIndex, 1);
         }
         if (!removingCurrent) return 'kept';
         if (this.index < list.length) return 'play';
@@ -158,14 +151,12 @@ export class QueueModel {
         }
         this.queue = [current];
         this.shuffled = this.shuffle ? [current] : [];
-        this.original = this.shuffle ? [current] : [];
         this.index = 0;
     }
 
     wipe(): void {
         this.queue = [];
         this.shuffled = [];
-        this.original = [];
         this.index = -1;
     }
 

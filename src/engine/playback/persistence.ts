@@ -18,45 +18,63 @@ const decodeList = (raw: unknown): QueueEntry[] => {
     return entries;
 };
 
-const shareIdentity = (entries: QueueEntry[], pool: readonly QueueEntry[]): QueueEntry[] => {
-    const unused = [...pool];
-    return entries.map((entry) => {
-        const match = unused.findIndex((e) => e.track.id === entry.track.id);
-        return match === -1 ? entry : (unused.splice(match, 1)[0] ?? entry);
-    });
+const legacyOrder = (queue: QueueEntry[], shuffled: StoredTrack[]): number[] => {
+    // Consume duplicate IDs in their original order, without repeatedly searching and splicing.
+    const indices = new Map<string, number[]>();
+    for (let i = queue.length - 1; i >= 0; i--) {
+        const id = queue[i]!.track.id;
+        const slots = indices.get(id);
+        if (slots) slots.push(i);
+        else indices.set(id, [i]);
+    }
+    return shuffled.map((item) => indices.get(String(item?.id))?.pop() ?? -1);
 };
+
+const validOrder = (order: unknown, count: number): order is number[] =>
+    Array.isArray(order) &&
+    order.length === count &&
+    order.every((i) => Number.isInteger(i) && i >= 0 && i < count) &&
+    new Set(order).size === count;
 
 const isRepeat = (value: unknown): value is RepeatMode => value === 0 || value === 1 || value === 2;
 
 export const loadQueue = (): QueueSnapshot | null => {
     const saved = getSetting(SETTINGS.playbackQueue);
     if (!saved || typeof saved !== 'object') return null;
-    const original = decodeList(saved.originalQueueBeforeShuffle);
-    const queue = shareIdentity(decodeList(saved.queue), original);
-    const shuffled = shareIdentity(decodeList(saved.shuffledQueue), original);
-    const shuffle = saved.shuffleActive === true;
-    const active = shuffle ? shuffled : queue;
-    const index = typeof saved.currentQueueIndex === 'number' ? saved.currentQueueIndex : -1;
+    const legacy = saved.shuffleActive === true && Array.isArray(saved.shuffledQueue);
+    const queue = decodeList(
+        legacy && saved.originalQueueBeforeShuffle?.length ? saved.originalQueueBeforeShuffle : saved.queue
+    );
+    const order = legacy ? legacyOrder(queue, saved.shuffledQueue!) : saved.shuffleOrder;
+    const shuffle = saved.shuffleActive === true && validOrder(order, queue.length);
+    const index = saved.currentQueueIndex ?? -1;
     return {
         queue,
-        shuffled,
-        original,
+        shuffled: shuffle ? order.map((i) => queue[i]!) : [],
         shuffle,
-        index: index >= 0 && index < active.length ? index : -1,
+        index: Number.isInteger(index) && index >= 0 && index < queue.length ? index : -1,
         repeat: isRepeat(saved.repeatMode) ? saved.repeatMode : REPEAT.OFF,
     };
 };
 
 export const saveQueue = (state: QueueSnapshot): void => {
-    const encode = (list: readonly QueueEntry[]) => list.map((e) => encodeTrack(e.track));
-    setSetting(SETTINGS.playbackQueue, {
-        queue: encode(state.queue),
-        shuffledQueue: encode(state.shuffled),
-        originalQueueBeforeShuffle: encode(state.original),
-        currentQueueIndex: state.index,
-        shuffleActive: state.shuffle,
-        repeatMode: state.repeat,
-    });
+    let shuffleOrder: number[] | undefined;
+    if (state.shuffle) {
+        const indices = new Map(state.queue.map((entry, i) => [entry, i]));
+        shuffleOrder = state.shuffled.map((entry) => indices.get(entry)!);
+    }
+    try {
+        setSetting(SETTINGS.playbackQueue, {
+            queue: state.queue.map((entry) => encodeTrack(entry.track)),
+            shuffleOrder,
+            currentQueueIndex: state.index,
+            shuffleActive: state.shuffle,
+            repeatMode: state.repeat,
+        });
+    } catch (error) {
+        // A queue too large for localStorage must still be playable.
+        if (!(error instanceof DOMException && error.name === 'QuotaExceededError')) throw error;
+    }
 };
 
 export const savePosition = (trackId: string, time: number, duration: number): void => {

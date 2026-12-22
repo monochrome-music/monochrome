@@ -73,6 +73,8 @@ export const SIDEBAR_ITEMS = [
 
 interface StoredQueue {
     queue?: StoredTrack[];
+    shuffleOrder?: number[];
+    // Legacy snapshots stored the complete tracks for both orders.
     shuffledQueue?: StoredTrack[];
     originalQueueBeforeShuffle?: StoredTrack[];
     currentQueueIndex?: number;
