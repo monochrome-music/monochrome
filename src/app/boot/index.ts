@@ -2,6 +2,7 @@ import { installThirdPartyProxy } from '@/engine/api/thirdparty';
 import { loadCustomCovers } from '@/engine/covers';
 import { initAnalytics } from './analytics';
 import { redirectLegacyHash } from './legacyHash';
+import { startPrefetch } from './prefetch';
 import { registerPwa } from './pwa';
 
 export const boot = (): void => {
@@ -11,4 +12,5 @@ export const boot = (): void => {
     void loadCustomCovers();
     initAnalytics();
     registerPwa();
+    startPrefetch();
 };

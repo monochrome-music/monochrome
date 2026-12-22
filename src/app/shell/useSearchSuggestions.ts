@@ -4,7 +4,7 @@ import { filterTracks } from '@/engine/storage/content-blocking';
 import type { Track } from '@/engine/types';
 import { isAbortError } from '@/lib/async';
 
-const DELAY_MS = 350;
+const DELAY_MS = 200;
 const LIMIT = 8;
 
 export function useSearchSuggestions(query: string): readonly Track[] | null {
