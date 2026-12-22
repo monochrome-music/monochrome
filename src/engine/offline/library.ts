@@ -9,7 +9,7 @@ import { downloadTrackBlob, type TrackDownloadOptions } from '@/engine/downloads
 import type { Quality, StreamProbe, Track } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
-import { keepOfflineCovers, offlineCoverUrl, setOfflineCover } from './covers';
+import { keepOfflineCovers, restoreOfflineCovers, saveOfflineCover } from './covers';
 import {
     clearFiles,
     deleteFiles,
@@ -21,15 +21,7 @@ import {
     writeFile,
     writeIndex,
 } from './files';
-import {
-    canSaveOffline,
-    coverFileOf,
-    fileBase,
-    newestFirst,
-    restoreIndex,
-    totalSize,
-    type OfflineEntry,
-} from './model';
+import { canSaveOffline, fileBase, newestFirst, restoreIndex, totalSize, type OfflineEntry } from './model';
 
 export interface OfflineSnapshot {
     saved: ReadonlySet<string>;
@@ -81,10 +73,6 @@ const persist = () => {
     return writing;
 };
 
-const loadCover = async (entry: OfflineEntry) => {
-    if (entry.cover && entry.coverFile) setOfflineCover(entry.cover, await readFile(entry.coverFile));
-};
-
 const PROBE_BYTES = 42;
 
 const usableProbe = (probe: StreamProbe | null, quality: Quality): StreamProbe | undefined =>
@@ -122,7 +110,7 @@ const load = async () => {
     const restored = restoreIndex(index, sizes);
     for (const entry of restored.entries) entries.set(entry.key, entry);
     for (const [key, keys] of restored.collections) collections.set(key, keys);
-    await Promise.all(restored.entries.map(loadCover));
+    await restoreOfflineCovers(restored.entries);
     if (restored.orphans.length) await deleteFiles(restored.orphans);
     if (restored.dirty) await persist();
     emit();
@@ -154,24 +142,6 @@ export const offlineStream = async (
     };
 };
 
-const saveCover = async (cover: string | null | undefined): Promise<Pick<OfflineEntry, 'cover' | 'coverFile'>> => {
-    if (!cover) return {};
-    const coverFile = coverFileOf(cover);
-    if (offlineCoverUrl(cover)) return { cover, coverFile };
-    const url = imageUrl(cover, 640);
-    if (!/^https?:/i.test(url)) return {};
-    try {
-        const response = await fetch(url);
-        if (!response.ok) return {};
-        const blob = await response.blob();
-        await writeFile(coverFile, blob);
-        setOfflineCover(cover, blob);
-        return { cover, coverFile };
-    } catch {
-        return {};
-    }
-};
-
 const dropFiles = async (files: readonly string[]) => {
     for (const file of files) {
         const url = audioUrls.get(file);
@@ -185,7 +155,8 @@ const store = async (track: Track, quality: DownloadQuality, options: TrackDownl
     const { blob, extension, source } = await downloadTrackBlob(track, quality, options);
     const file = `${fileBase(track.id)}.${extension}`;
     const size = await writeFile(file, blob);
-    const art = await saveCover(track.album?.cover);
+    const cover = track.album?.cover;
+    const art = cover ? await saveOfflineCover(cover, imageUrl(cover, 640)) : {};
     const old = entries.get(track.id);
     const kept = streamQuality(quality);
     const probe = await blobProbe(blob, kept).catch(() => undefined);
