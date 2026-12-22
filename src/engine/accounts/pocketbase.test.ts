@@ -67,6 +67,23 @@ describe('custom PocketBase sync', () => {
         expect(calls.at(-1)!.url.pathname).toBe('/api/sync');
     });
 
+    it('reaches a server whose saved address has no scheme', async () => {
+        localStorage.setItem('monochrome-pocketbase-url', 'pb.example.test');
+        handler = (url) => (url.pathname === '/api/health' ? health() : json({ items: [{ id: 'rec' }] }));
+        const { readSync } = await load();
+        await readSync();
+        expect(calls.map(({ url }) => url.origin)).toEqual([BASE, BASE]);
+    });
+
+    it('adds a scheme only where one is missing', async () => {
+        const { withScheme } = await import('./config');
+        expect(withScheme(' music.example.test/pb ')).toBe('https://music.example.test/pb');
+        expect(withScheme('localhost:8090')).toBe('http://localhost:8090');
+        expect(withScheme('localhost.example.test')).toBe('https://localhost.example.test');
+        expect(withScheme('http://10.0.0.2:8090')).toBe('http://10.0.0.2:8090');
+        expect(withScheme('')).toBe('');
+    });
+
     it('explains an unreachable database and probes again next time', async () => {
         handler = () => {
             throw new TypeError('Failed to fetch');

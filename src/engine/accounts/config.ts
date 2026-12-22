@@ -10,11 +10,19 @@ declare global {
 const DEFAULT_BASE_URL = 'https://api.monochrome.st';
 const TOKEN_KEY = 'monochrome-auth-token';
 
-export const authBaseUrl = (): string => readString('monochrome-auth-url') || window.__AUTH_URL__ || DEFAULT_BASE_URL;
+const LOOPBACK = /^(localhost|127\.0\.0\.1|\[::1\])(?=[:/]|$)/i;
+
+export const withScheme = (address: string): string => {
+    const value = address.trim();
+    if (!value || /^[a-z][a-z\d+.-]*:\/\//i.test(value)) return value;
+    return `${LOOPBACK.test(value) ? 'http' : 'https'}://${value.replace(/^\/+/, '')}`;
+};
+
+export const authBaseUrl = (): string =>
+    withScheme(readString('monochrome-auth-url') || window.__AUTH_URL__ || '') || DEFAULT_BASE_URL;
 
 const customDataUrl = (): string =>
-    (window.__POCKETBASE_URL__ || readString('monochrome-pocketbase-url') || '')
-        .trim()
+    withScheme(window.__POCKETBASE_URL__ || readString('monochrome-pocketbase-url') || '')
         .replace(/\/_?\/*$/, '')
         .replace(/\/+$/, '');
 

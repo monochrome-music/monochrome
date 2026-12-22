@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { withScheme } from '@/engine/accounts/config';
 import { Button, Input } from '@/ui';
 import { SettingRow } from '../rows/SettingRow';
 import styles from './Panels.module.css';
@@ -11,15 +12,15 @@ const LEGACY_KEYS = ['monochrome-appwrite-endpoint', 'monochrome-appwrite-projec
 const isUrl = (value: string): boolean => {
     if (!value.trim()) return true;
     try {
-        return /^https?:$/.test(new URL(value.trim()).protocol);
+        return /^https?:$/.test(new URL(withScheme(value)).protocol);
     } catch {
         return false;
     }
 };
 
 const store = (key: string, value: string) => {
-    const trimmed = value.trim();
-    if (trimmed) localStorage.setItem(key, trimmed);
+    const url = withScheme(value);
+    if (url) localStorage.setItem(key, url);
     else localStorage.removeItem(key);
 };
 
