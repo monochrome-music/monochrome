@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { emitLibraryChange } from '../storage/events';
+import { addFavorites } from '../storage/favorites';
 import { request, transact } from '../storage/idb';
+import { decodeTrack } from '../storage/wire';
 import { dataApi } from './client';
 import { fetchCloudRecord, forgetCloudRecord, patchCloudRecord, type RawSync } from './cloud';
 import { readSync, writeSync } from './pocketbase';
@@ -71,6 +73,21 @@ it('an outstanding write cannot replace the new session’s record', async () =>
     writing.resolve({ appUserId: 'first' });
     await expect(patch).rejects.toMatchObject({ name: 'AbortError' });
     expect((await fetchCloudRecord()).appUserId).toBe('second');
+});
+
+it('sends a single library patch for a batch of likes', async () => {
+    const stop = startCloudSync(vi.fn());
+    try {
+        await vi.waitFor(() => expect(dataApi).toHaveBeenCalledOnce());
+        await addFavorites(
+            'track',
+            ['one', 'two', 'two'].map((id) => decodeTrack({ id }))
+        );
+        await vi.waitFor(() => expect(writeSync).toHaveBeenCalledOnce());
+        expect(Object.keys(vi.mocked(writeSync).mock.calls[0]![0].library!.tracks)).toEqual(['one', 'two']);
+    } finally {
+        stop();
+    }
 });
 
 it('stopping sync cancels migration polling, the active write and queued changes', async () => {

@@ -187,8 +187,10 @@ const patchFor = async (change: LibraryChange): Promise<CloudPatch | null> => {
             const key = LIBRARY_KEYS[change.kind];
             if (!key) return null;
             const section: Record<string, Stored> = { ...record.library[key] };
-            if (change.item) section[change.id] = encodeFavorite(change.kind, change.item, change.item.addedAt);
-            else delete section[change.id];
+            for (const { id, item } of change.updates) {
+                if (item) section[id] = encodeFavorite(change.kind, item, item.addedAt);
+                else delete section[id];
+            }
             return { library: { ...record.library, [key]: section } };
         }
         case 'history':

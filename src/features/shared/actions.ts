@@ -4,7 +4,7 @@ import { getAlbum } from '@/engine/api/catalog';
 import { queuePlan } from '@/engine/downloads';
 import { SCROBBLERS } from '@/engine/scrobble/services';
 import { loveOnLike } from '@/engine/scrobble/session';
-import { setFavorite } from '@/engine/storage/favorites';
+import { addFavorites } from '@/engine/storage/favorites';
 import type { FavoriteItems, FavoriteKind, Track } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { copyText, shareUrl } from '@/lib/url';
@@ -83,9 +83,10 @@ const reportScrobble = useScrobble.getState().reportError;
 
 const likeAlbumTracks = async (albumId: string): Promise<void> => {
     const { tracks } = await getAlbum(albumId);
-    const liked = useLibrary.getState().favoriteIds.track;
-    const fresh = tracks.filter((track) => !track.unavailable && !liked.has(track.id));
-    await Promise.all(fresh.map((track) => setFavorite('track', track, true)));
+    const fresh = await addFavorites(
+        'track',
+        tracks.filter((track) => !track.unavailable)
+    );
     if (fresh.length) toast.success(likedMessage(fresh));
 };
 
@@ -99,9 +100,7 @@ export const toggleLike = async <K extends FavoriteKind>(kind: K, item: Favorite
 };
 
 export const likeTracks = async (tracks: readonly Track[]): Promise<void> => {
-    const liked = useLibrary.getState().favoriteIds.track;
-    const fresh = tracks.filter((track) => !liked.has(track.id));
-    await Promise.all(fresh.map((track) => setFavorite('track', track, true)));
+    const fresh = await addFavorites('track', tracks);
     fresh.forEach((track) => loveOnLike(track, SCROBBLERS, reportScrobble));
     toast.success(fresh.length ? likedMessage(fresh) : i18n.t('shared.actions.alreadyLiked'));
 };

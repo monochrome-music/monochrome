@@ -1,6 +1,7 @@
-import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { Album, Track } from '../types';
-import { getFavorites, isFavorite, toggleFavorite } from './favorites';
+import { onLibraryChange } from './events';
+import { addFavorites, getFavorites, isFavorite, toggleFavorite } from './favorites';
 import { addToHistory, getHistory } from './history';
 import { closeDatabase, openDatabase, request, setDatabaseName } from './idb';
 import { getPinned, togglePinned } from './pinned';
@@ -76,6 +77,33 @@ describe('library database', () => {
         expect((await getFavorites('track')).map((t) => t.id)).toEqual(['t1']);
         expect(await toggleFavorite('track', track('t1'))).toBe(false);
         expect(await isFavorite('track', 't1')).toBe(false);
+    });
+
+    test('batches likes in one transaction and skips duplicates and imported numeric IDs', async () => {
+        const db = await openDatabase();
+        const store = db.transaction('favorites_tracks', 'readwrite').objectStore('favorites_tracks');
+        await request(store.put({ id: 7, title: 'Imported', addedAt: 1 }));
+        const transaction = vi.spyOn(db, 'transaction');
+        const listener = vi.fn();
+        const off = onLibraryChange(listener);
+        try {
+            const tracks = Array.from({ length: 500 }, (_, i) => track(String(i)));
+            const added = await addFavorites('track', [...tracks, track('8')]);
+            expect(added).toHaveLength(499);
+            expect(transaction).toHaveBeenCalledTimes(1);
+            expect(await addFavorites('track', tracks)).toHaveLength(0);
+            expect(listener).toHaveBeenCalledExactlyOnceWith({
+                type: 'favorite',
+                kind: 'track',
+                updates: added.map((item) => ({ id: item.id, item })),
+            });
+            const all = await getFavorites('track');
+            expect(all).toHaveLength(500);
+            expect(all.at(-1)).toMatchObject({ title: 'Imported', addedAt: 1 });
+        } finally {
+            transaction.mockRestore();
+            off();
+        }
     });
 
     test('history moves replays to the top', async () => {
