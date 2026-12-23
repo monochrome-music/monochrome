@@ -65,7 +65,7 @@ export interface SettingGroup {
     items: readonly SettingItem[];
 }
 
-export const TAB_IDS = ['appearance', 'interface', 'audio', 'scrobbling', 'downloads', 'system'] as const;
+export const TAB_IDS = ['appearance', 'interface', 'audio', 'scrobbling', 'discord', 'downloads', 'system'] as const;
 export type TabId = (typeof TAB_IDS)[number];
 
 export interface SettingsTab {

@@ -9,9 +9,9 @@ import { SettingGroupView } from './rows/SettingGroupView';
 import { filterGroups, normalizeQuery } from './search';
 import { TABS } from './sections';
 import styles from './Settings.module.css';
-import { TAB_IDS, type TabId } from './types';
+import type { TabId } from './types';
 
-const isTabId = (value: string): value is TabId => (TAB_IDS as readonly string[]).includes(value);
+const isTabId = (value: string): value is TabId => TABS.some((tab) => tab.id === value);
 
 function SearchResults({ query }: { query: string }) {
     const { t } = useTranslation();

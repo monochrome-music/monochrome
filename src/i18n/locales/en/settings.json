@@ -5,7 +5,8 @@
         "audio": "Audio",
         "scrobbling": "Scrobbling",
         "downloads": "Downloads",
-        "system": "System"
+        "system": "System",
+        "discord": "Discord"
     },
     "appearance": {
         "groups": {
@@ -593,6 +594,73 @@
                 "label": "Love on Like",
                 "description": "Love tracks on {{service}} when you like them here"
             }
+        }
+    },
+    "discord": {
+        "groups": {
+            "status": "Status",
+            "card": "Card",
+            "links": "Links",
+            "buttons": "Buttons"
+        },
+        "fields": {
+            "app": "Monochrome",
+            "title": "Song title",
+            "quality": "Audio quality",
+            "format": "Audio format",
+            "bitDepth": "Bit depth",
+            "sampleRate": "Sample rate",
+            "custom": "Custom"
+        },
+        "off": "Off",
+        "statusText": {
+            "label": "Status Text",
+            "description": "What shows after \"Listening to\" under your name"
+        },
+        "appName": {
+            "label": "App Name",
+            "description": "The name at the top of the card"
+        },
+        "customName": {
+            "label": "Custom Name"
+        },
+        "line1": {
+            "label": "Line 1",
+            "description": "Lines without anything to show are left out"
+        },
+        "line2": {
+            "label": "Line 2"
+        },
+        "line3": {
+            "label": "Line 3"
+        },
+        "progress": {
+            "label": "Progress Bar"
+        },
+        "badge": {
+            "label": "Monochrome Badge",
+            "description": "Small logo on the corner of the cover"
+        },
+        "linkLines": {
+            "label": "Clickable Lines",
+            "description": "Lines open the song, album or artist"
+        },
+        "linkCover": {
+            "label": "Clickable Cover"
+        },
+        "linkBadge": {
+            "label": "Clickable Badge"
+        },
+        "buttons": {
+            "listen": "Listen on Monochrome",
+            "album": "View album",
+            "artist": "View artist"
+        },
+        "button1": {
+            "label": "Button 1"
+        },
+        "button2": {
+            "label": "Button 2"
         }
     },
     "downloads": {

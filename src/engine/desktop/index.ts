@@ -3,9 +3,11 @@ import { imageUrl } from '@/engine/api/images';
 import { audioGraph } from '@/engine/audio/graph';
 import type { Player } from '@/engine/playback/player';
 import type { PlayerEvents } from '@/engine/playback/types';
-import type { Track, Unsubscribe } from '@/engine/types';
+import type { StreamProbe, Track, Unsubscribe } from '@/engine/types';
 import { i18n } from '@/i18n';
+import { subscribeSetting, type SettingDef } from '@/engine/storage/settings';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
+import { DISCORD_SETTINGS, presenceCard, presenceLinks, showsQuality } from './presence';
 
 type Invoke = (cmd: string, args?: Record<string, unknown>) => Promise<unknown>;
 
@@ -64,6 +66,7 @@ export const attachDiscordPresence = (player: Player): Unsubscribe => {
     if (!invoke) return () => undefined;
     const { core } = player;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let probe: StreamProbe | null = null;
     const send = async () => {
         const track = core.track;
         const media = core.active;
@@ -73,6 +76,7 @@ export const attachDiscordPresence = (player: Player): Unsubscribe => {
         }
         const artwork = await presenceArtwork(track);
         if (core.track !== track) return;
+        probe = core.stream?.probe ?? null;
         const duration = Number.isFinite(media.duration) && media.duration > 0 ? media.duration : track.duration || 0;
         void invoke('discord_update_song', {
             song: {
@@ -80,10 +84,11 @@ export const attachDiscordPresence = (player: Player): Unsubscribe => {
                 artist: getTrackArtists(track) || i18n.t('engine.unknown.artist'),
                 album: track.album?.title ?? null,
                 artwork,
-                url: `https://monochrome.st/track/${track.id}`,
+                url: presenceLinks(track).track,
                 position: media.currentTime || 0,
                 duration,
                 playing: !media.paused,
+                card: presenceCard(track, probe),
             },
         }).catch(() => undefined);
     };
@@ -91,7 +96,13 @@ export const attachDiscordPresence = (player: Player): Unsubscribe => {
         clearTimeout(timer);
         timer = setTimeout(() => void send(), 250);
     };
-    const offs = EVENTS.map((event) => core.events.on(event, queue));
+    const offs = [
+        ...EVENTS.map((event) => core.events.on(event, queue)),
+        core.events.on('change', () => {
+            if (showsQuality() && (core.stream?.probe ?? null) !== probe) queue();
+        }),
+        ...DISCORD_SETTINGS.map((setting) => subscribeSetting(setting as SettingDef<unknown>, queue)),
+    ];
     return () => {
         clearTimeout(timer);
         offs.forEach((off) => off());

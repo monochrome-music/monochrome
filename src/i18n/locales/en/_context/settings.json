@@ -126,5 +126,13 @@
             },
             "keywords": "Search keywords for the folder settings, separated by spaces"
         }
-    }
+    },
+    "tabs.discord": "short; settings tab; brand name, keep as is",
+    "discord.fields.app": "short; option that shows the app's own name; keep as is",
+    "discord.fields.title": "short; option",
+    "discord.fields.quality": "short; option showing format, bit depth and sample rate together",
+    "discord.fields.format": "short; option such as FLAC or AAC",
+    "discord.off": "short; option that hides this item",
+    "discord.statusText.description": "The quoted words are Discord's own status wording",
+    "discord.buttons.listen": "short; option; names a button on the Discord card"
 }

@@ -71,6 +71,27 @@ export const SIDEBAR_ITEMS = [
     'sidebar-nav-githubbtn',
 ] as const;
 
+export const DISCORD_FIELDS = [
+    'title',
+    'artist',
+    'album',
+    'quality',
+    'format',
+    'bitDepth',
+    'sampleRate',
+    'off',
+] as const;
+export type DiscordField = (typeof DISCORD_FIELDS)[number];
+
+const DISCORD_BUTTONS = ['listen', 'album', 'artist', 'off'] as const;
+export type DiscordButton = (typeof DISCORD_BUTTONS)[number];
+
+const discordLine = (key: string, fallback: DiscordField) =>
+    defineSetting<DiscordField>({ key, codec: oneOf(DISCORD_FIELDS), fallback });
+
+const discordButton = (key: string, fallback: DiscordButton) =>
+    defineSetting<DiscordButton>({ key, codec: oneOf(DISCORD_BUTTONS), fallback });
+
 interface StoredQueue {
     queue?: StoredTrack[];
     shuffleOrder?: number[];
@@ -353,6 +374,28 @@ export const SETTINGS = {
     malojaCustomUrl: text('maloja-custom-url', ''),
     sonosphere: flag('sonosphere-enabled', false),
     sonosphereLoveOnLike: flag('sonosphere-love-on-like', false),
+
+    discordStatusText: defineSetting<'app' | 'title' | 'artist'>({
+        key: 'discord-status-text',
+        codec: oneOf(['app', 'title', 'artist']),
+        fallback: 'app',
+    }),
+    discordAppName: defineSetting<'app' | 'title' | 'artist' | 'custom'>({
+        key: 'discord-app-name',
+        codec: oneOf(['app', 'title', 'artist', 'custom']),
+        fallback: 'app',
+    }),
+    discordCustomName: text('discord-custom-name', ''),
+    discordLine1: discordLine('discord-line-1', 'title'),
+    discordLine2: discordLine('discord-line-2', 'artist'),
+    discordLine3: discordLine('discord-line-3', 'album'),
+    discordBadge: flag('discord-badge', true),
+    discordProgress: flag('discord-progress', true),
+    discordLinkLines: flag('discord-link-lines', false),
+    discordLinkBadge: flag('discord-link-badge', false),
+    discordLinkCover: flag('discord-link-cover', false),
+    discordButton1: discordButton('discord-button-1', 'listen'),
+    discordButton2: discordButton('discord-button-2', 'off'),
 };
 
 export type SettingName = keyof typeof SETTINGS;
