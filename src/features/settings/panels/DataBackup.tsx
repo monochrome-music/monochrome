@@ -5,6 +5,7 @@ import { exportLibrary, importLibrary } from '@/engine/storage/backup';
 import { applySettings, exportSettings } from '@/engine/storage/settings-backup';
 import { clearEntityCache } from '@/engine/api/entities';
 import { clearSearchCache } from '@/engine/api/search';
+import { parseJson } from '@/lib/json';
 import { Button, toast } from '@/ui';
 import { downloadFile, pickTextFile, today } from '../files';
 import { SettingRow } from '../rows/SettingRow';
@@ -31,7 +32,7 @@ const importLibraryData = async (data: Record<string, unknown>) => {
 
 const readJson = async (): Promise<unknown> => {
     const text = await pickTextFile('application/json,.json');
-    return text === null ? null : JSON.parse(text);
+    return text === null ? null : parseJson(text);
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

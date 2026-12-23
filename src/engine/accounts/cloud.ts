@@ -1,3 +1,4 @@
+import { parseJson } from '@/lib/json';
 import type { StoredHistoryEntry } from '../storage/history';
 import type { Stored, StoredUserPlaylist } from '../storage/stored';
 import type { UserFolder } from '../types';
@@ -54,7 +55,7 @@ export const parseField = <T>(value: unknown, fallback: T): T => {
     if (value === null || value === undefined || value === '') return fallback;
     if (typeof value !== 'string') return value as T;
     try {
-        return JSON.parse(value) as T;
+        return parseJson(value) as T;
     } catch {
         return fallback;
     }

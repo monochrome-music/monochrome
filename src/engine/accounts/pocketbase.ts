@@ -1,4 +1,5 @@
 import { i18n } from '@/i18n';
+import { parseJson } from '@/lib/json';
 import { ApiError } from '../api/errors';
 import { getSession } from './auth';
 import { dataApi } from './client';
@@ -57,7 +58,7 @@ const request = async <T>(base: string, path: string, uid: string, init: Request
         const reason = typeof data?.message === 'string' && data.message ? data.message : `HTTP ${response.status}`;
         throw new ApiError(i18n.t('engine.account.errors.database', { reason }), response.status, url);
     }
-    return (await response.json()) as T;
+    return parseJson(await response.text()) as T;
 };
 
 const currentUserId = async (signal?: AbortSignal): Promise<string> => {
@@ -69,9 +70,17 @@ const currentUserId = async (signal?: AbortSignal): Promise<string> => {
 
 const findUser = async (base: string, uid: string, signal?: AbortSignal): Promise<PocketBaseUser | null> => {
     const query = { page: '1', perPage: '1', filter: `firebase_id=${JSON.stringify(uid)}` };
-    const list = await request<{ items?: PocketBaseUser[] }>(base, '', uid, { signal }, query);
+    const list = await request<{ items?: PocketBaseUser[] }>(base, '', uid, { signal }, query).catch(
+        (error: unknown) => {
+            throw error instanceof ApiError && error.status === 404
+                ? new MissingCollection(error.message, { cause: error })
+                : error;
+        }
+    );
     return list.items?.[0] ?? null;
 };
+
+class MissingCollection extends Error {}
 
 const createUser = async (base: string, uid: string, signal?: AbortSignal): Promise<PocketBaseUser> => {
     const body = JSON.stringify({ firebase_id: uid, library: {}, history: [], user_playlists: {}, user_folders: {} });
@@ -119,18 +128,43 @@ const saveUser = async (base: string, patch: CloudPatch, signal?: AbortSignal): 
     );
 };
 
-export const readSync = async (signal?: AbortSignal): Promise<RawSync | null> => {
-    const base = dataBaseUrl();
+const withSyncFallback = async <T>(
+    base: string,
+    signal: AbortSignal | undefined,
+    viaPocketBase: () => Promise<T>,
+    viaSync: () => Promise<T>
+): Promise<T> => {
     const pocketBase = await isPocketBase(base, signal);
     signal?.throwIfAborted();
-    if (pocketBase) return toSync(await loadUser(base, await currentUserId(signal), signal));
-    return dataApi<RawSync>('/api/sync', { signal });
+    if (!pocketBase) return viaSync();
+    try {
+        return await viaPocketBase();
+    } catch (error) {
+        if (!(error instanceof MissingCollection)) throw error;
+        const result = await viaSync().catch((reason: unknown) => {
+            throw reason instanceof ApiError && reason.status === 404 ? error : reason;
+        });
+        probes.set(base, { signal, pending: Promise.resolve(false) });
+        return result;
+    }
 };
 
-export const writeSync = async (patch: CloudPatch, signal?: AbortSignal): Promise<RawSync | null> => {
+export const readSync = (signal?: AbortSignal): Promise<RawSync | null> => {
     const base = dataBaseUrl();
-    const pocketBase = await isPocketBase(base, signal);
-    signal?.throwIfAborted();
-    if (pocketBase) return saveUser(base, patch, signal);
-    return dataApi<RawSync | null>('/api/sync', { method: 'PATCH', body: JSON.stringify(patch), signal });
+    return withSyncFallback<RawSync | null>(
+        base,
+        signal,
+        async () => toSync(await loadUser(base, await currentUserId(signal), signal)),
+        () => dataApi<RawSync>('/api/sync', { signal })
+    );
+};
+
+export const writeSync = (patch: CloudPatch, signal?: AbortSignal): Promise<RawSync | null> => {
+    const base = dataBaseUrl();
+    return withSyncFallback<RawSync | null>(
+        base,
+        signal,
+        () => saveUser(base, patch, signal),
+        () => dataApi<RawSync | null>('/api/sync', { method: 'PATCH', body: JSON.stringify(patch), signal })
+    );
 };

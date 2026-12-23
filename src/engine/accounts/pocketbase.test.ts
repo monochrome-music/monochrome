@@ -93,4 +93,32 @@ describe('custom PocketBase sync', () => {
         handler = (url) => (url.pathname === '/api/health' ? health() : json({ items: [{ id: 'rec' }] }));
         await expect(readSync()).resolves.toBeTruthy();
     });
+
+    it('uses the sync endpoint when a healthy server has no user collection', async () => {
+        handler = (url) => {
+            if (url.pathname === '/api/health') return health();
+            return url.pathname === '/api/sync' ? json({ appUserId: 'user-1' }) : json({}, 404);
+        };
+        const { readSync, writeSync } = await load();
+        expect(await readSync()).toMatchObject({ appUserId: 'user-1' });
+        calls.length = 0;
+        await writeSync({ history: [] });
+        expect(calls.map(({ url, init }) => `${init.method} ${url.pathname}`)).toEqual(['PATCH /api/sync']);
+    });
+
+    it('reports the missing collection when there is no sync endpoint either', async () => {
+        handler = (url) =>
+            url.pathname === '/api/health' ? health() : json({ message: `Missing ${url.pathname}` }, 404);
+        const { readSync } = await load();
+        await expect(readSync()).rejects.toThrow(/DB_users/);
+    });
+
+    it('does not switch endpoints on other errors and keeps long ids', async () => {
+        handler = (url) => (url.pathname === '/api/health' ? health() : json({}, 403));
+        const { readSync } = await load();
+        await expect(readSync()).rejects.toThrow();
+        expect(calls.some(({ url }) => url.pathname === '/api/sync')).toBe(false);
+        handler = () => new Response('{"items":[{"id":"rec","library":{"albums":{"a":{"id":152440329587396608}}}}]}');
+        expect(await readSync()).toMatchObject({ library: { albums: { a: { id: '152440329587396608' } } } });
+    });
 });

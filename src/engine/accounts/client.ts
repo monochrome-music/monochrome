@@ -1,5 +1,6 @@
 import { createAuthClient } from 'better-auth/client';
 import { i18n } from '@/i18n';
+import { parseJson } from '@/lib/json';
 import { ApiError } from '../api/errors';
 import { authBaseUrl, dataBaseUrl, getAuthToken } from './config';
 
@@ -46,7 +47,7 @@ const call = async <T>(base: string, path: string, init: RequestInit = {}): Prom
         }
         throw new ApiError(errorMessage(data, text, response.status), response.status, url);
     }
-    return (response.status === 204 ? null : await response.json()) as T;
+    return (response.status === 204 ? null : parseJson(await response.text())) as T;
 };
 
 export const authApi = <T>(path: string, init?: RequestInit): Promise<T> => call<T>(authBaseUrl(), path, init);

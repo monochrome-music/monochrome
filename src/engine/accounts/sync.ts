@@ -16,6 +16,7 @@ import {
     type CloudPatch,
     type CloudRecord,
 } from './cloud';
+import { longIdRepair } from './long-ids';
 import { forgetKnown, isRemoved, rememberKnown, type Removed } from './known';
 
 const HISTORY_LIMIT = 100;
@@ -45,6 +46,9 @@ const mergeMissing = <T>(
     }
     return added;
 };
+
+const indexed = <T extends { id: string | number }>(items: readonly T[]): Record<string, T> =>
+    Object.fromEntries(items.map((item) => [String(item.id), item]));
 
 const mergeHistory = <T extends { timestamp: number }>(...lists: T[][]): T[] => {
     const seen = new Set<number>();
@@ -90,10 +94,27 @@ const runMerge = async (signal: AbortSignal): Promise<void> => {
     signal.throwIfAborted();
     const local = await exportLibrary();
     signal.throwIfAborted();
+    const repair = longIdRepair([
+        cloud,
+        {
+            library: {
+                tracks: indexed(local.favorites_tracks),
+                albums: indexed(local.favorites_albums),
+                artists: indexed(local.favorites_artists),
+            },
+            history: local.history_tracks,
+            userPlaylists: indexed(local.user_playlists),
+        },
+    ]);
+    const repaired = {
+        tracks: repair.records('track', cloud.library.tracks),
+        albums: repair.records('album', cloud.library.albums),
+        artists: repair.records('artist', cloud.library.artists),
+    };
     const library: CloudLibrary = {
-        tracks: { ...cloud.library.tracks },
-        albums: { ...cloud.library.albums },
-        artists: { ...cloud.library.artists },
+        tracks: { ...repaired.tracks },
+        albums: { ...repaired.albums },
+        artists: { ...repaired.artists },
         playlists: { ...cloud.library.playlists },
         mixes: { ...cloud.library.mixes },
     };
@@ -102,19 +123,31 @@ const runMerge = async (signal: AbortSignal): Promise<void> => {
     const replacedTracks = legacyIdsOf(cloud.library.tracks);
     const replacedAlbums = legacyIdsOf(cloud.library.albums);
     const libraryChanged = [
+        repaired.tracks !== cloud.library.tracks,
+        repaired.albums !== cloud.library.albums,
+        repaired.artists !== cloud.library.artists,
         mergeMissing(
             library.tracks,
-            local.favorites_tracks.filter((track) => !replacedTracks.has(String(track.id))),
+            local.favorites_tracks
+                .map((track) => repair.item('track', track))
+                .filter((track) => !replacedTracks.has(String(track.id))),
             byId,
             removed('tracks')
         ),
         mergeMissing(
             library.albums,
-            local.favorites_albums.filter((album) => !replacedAlbums.has(String(album.id))),
+            local.favorites_albums
+                .map((album) => repair.item('album', album))
+                .filter((album) => !replacedAlbums.has(String(album.id))),
             byId,
             removed('albums')
         ),
-        mergeMissing(library.artists, local.favorites_artists, byId, removed('artists')),
+        mergeMissing(
+            library.artists,
+            local.favorites_artists.map((artist) => repair.item('artist', artist)),
+            byId,
+            removed('artists')
+        ),
         mergeMissing(
             library.playlists,
             local.favorites_playlists,
@@ -123,11 +156,16 @@ const runMerge = async (signal: AbortSignal): Promise<void> => {
         ),
         mergeMissing(library.mixes, local.favorites_mixes, byId, removed('mixes')),
     ].some(Boolean);
-    const userPlaylists = { ...cloud.userPlaylists };
+    const userPlaylists = Object.fromEntries(
+        Object.entries(cloud.userPlaylists).map(([id, playlist]) => [id, repair.playlist(playlist)])
+    );
     const userFolders = { ...cloud.userFolders };
-    const playlistsChanged = mergeMissing(userPlaylists, local.user_playlists, byId, removed('userPlaylists'));
+    const playlistsChanged = [
+        Object.entries(userPlaylists).some(([id, playlist]) => playlist !== cloud.userPlaylists[id]),
+        mergeMissing(userPlaylists, local.user_playlists.map(repair.playlist), byId, removed('userPlaylists')),
+    ].some(Boolean);
     const foldersChanged = mergeMissing(userFolders, local.user_folders, byId, removed('userFolders'));
-    const history = mergeHistory(cloud.history, local.history_tracks);
+    const history = mergeHistory(cloud.history, local.history_tracks).map((entry) => repair.item('track', entry));
     const historyChanged = JSON.stringify(history) !== JSON.stringify(cloud.history);
 
     const changed = libraryChanged || playlistsChanged || foldersChanged || historyChanged;

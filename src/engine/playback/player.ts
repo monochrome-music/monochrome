@@ -275,7 +275,15 @@ export class Player {
     }
 
     enableRadio(seeds: readonly Track[] = []): Promise<void> {
-        return startRadio(this.core, this.extension, seeds, (tracks) => this.playTracks(tracks, 0));
+        return startRadio(
+            this.core,
+            this.extension,
+            seeds,
+            (tracks) => this.playTracks(tracks, 0),
+            async () => {
+                if (!this.core.loading) await this.resume();
+            }
+        );
     }
 
     disableRadio(): void {

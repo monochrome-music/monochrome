@@ -45,7 +45,7 @@ export const addToQueue = async (tracks: readonly Track[]): Promise<void> => {
 };
 
 export const startRadio = async (track: Track): Promise<void> => {
-    await playTracksFrom([track]);
+    if (usePlayer.getState().track?.id !== track.id) await playTracksFrom([track]);
     await usePlayer.getState().enableRadio([track]);
     toast(i18n.t('shared.actions.radioStarted'), {
         description: i18n.t('shared.actions.radioBasedOn', { title: track.title }),

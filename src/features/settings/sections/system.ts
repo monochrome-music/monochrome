@@ -1,3 +1,4 @@
+import { isDesktop } from '@/engine/desktop';
 import { DEV_MODE_DEFAULT_URL } from '@/engine/storage/settings-schema';
 import { AboutRow } from '../panels/AboutRow';
 import { AccountRow } from '../panels/AccountRow';
@@ -8,6 +9,7 @@ import { ShortcutsRow } from '../panels/ShortcutsRow';
 import { literal } from '../label';
 import type { SettingsTab } from '../types';
 import { CustomDatabaseRow } from '../panels/CustomDatabaseRow';
+import { UpdateRow } from '../panels/UpdateRow';
 
 export const systemTab: SettingsTab = {
     id: 'system',
@@ -28,6 +30,16 @@ export const systemTab: SettingsTab = {
         {
             title: 'settings.system.groups.general',
             items: [
+                ...(isDesktop()
+                    ? [
+                          {
+                              kind: 'custom' as const,
+                              label: 'settings.system.about.check' as const,
+                              keywords: 'settings.system.about.keywords' as const,
+                              Component: UpdateRow,
+                          },
+                      ]
+                    : []),
                 {
                     kind: 'custom',
                     label: 'settings.system.shortcuts.label',

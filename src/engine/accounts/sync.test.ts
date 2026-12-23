@@ -152,4 +152,37 @@ describe('mergeCloudLibrary', () => {
         await mergeCloudLibrary();
         expect(await ids()).toEqual(['x:new']);
     });
+
+    it('repairs rounded long ids and drops the rounded copies', async () => {
+        const { mergeCloudLibrary } = await import('./sync');
+        const exact = '152440329587396608';
+        const rounded = String(Number(exact));
+        const album = '152440329587396611';
+        await seed(song(rounded), song('b', { album: { id: album } }));
+        cloud.library = {
+            tracks: { [exact]: song(exact), [rounded]: song(rounded) },
+            albums: { [rounded]: { id: rounded, title: 'Album' } },
+        };
+        await mergeCloudLibrary();
+        expect(await ids()).toEqual([exact, 'b']);
+        const saved = writes[0]?.library as { tracks: object; albums: Record<string, { id: string }> };
+        expect(Object.keys(saved.tracks).sort()).toEqual([exact, 'b']);
+        expect(saved.albums[album]?.id).toBe(album);
+        writes.length = 0;
+        await mergeCloudLibrary();
+        expect(writes).toHaveLength(0);
+    });
+
+    it('takes the record key over a rounded id and leaves ambiguous ids alone', async () => {
+        const { mergeCloudLibrary } = await import('./sync');
+        const exact = '152440329587396608';
+        const rounded = String(Number(exact));
+        cloud.library = { tracks: { [exact]: { ...song(exact), id: Number(exact) } } };
+        await mergeCloudLibrary();
+        expect(await ids()).toEqual([exact]);
+        cloud = { appUserId: 'u3', library: library(song(exact), song('152440329587396609'), song(rounded)) };
+        await seed();
+        await mergeCloudLibrary();
+        expect(await ids()).toHaveLength(3);
+    });
 });

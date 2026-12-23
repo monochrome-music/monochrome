@@ -29,6 +29,11 @@ describe('lyrics providers', () => {
         );
         expect(hasCustomProviders()).toBe(true);
         expect(applyProviderPrefs(sources).map((s) => s.source)).toEqual(['LRCLIB', 'Apple Music']);
+        const timed = [
+            { source: 'LRCLIB', timing: 1 },
+            { source: 'Apple Music', timing: 0 },
+        ];
+        expect(applyProviderPrefs(timed).map((s) => s.source)).toEqual(['Apple Music', 'LRCLIB']);
     });
 });
 

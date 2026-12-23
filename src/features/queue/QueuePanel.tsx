@@ -32,7 +32,7 @@ function RadioToggle() {
             onClick={() => {
                 const player = usePlayer.getState();
                 if (radio) player.disableRadio();
-                else void player.enableRadio();
+                else void player.enableRadio(player.track ? [player.track] : []);
             }}
         />
     );

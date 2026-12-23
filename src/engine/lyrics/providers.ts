@@ -63,11 +63,13 @@ export const providerPrefsKey = (): string => keyOf(getSetting(LYRICS_PROVIDER_O
 
 export const hasCustomProviders = (): boolean => providerPrefsKey() !== keyOf(DEFAULTS);
 
-export const applyProviderPrefs = <T extends { source: string }>(sources: readonly T[]): T[] => {
+export const applyProviderPrefs = <T extends { source: string; timing?: number }>(sources: readonly T[]): T[] => {
     if (!hasCustomProviders()) return [...sources];
     const order = getSetting(LYRICS_PROVIDER_ORDER)
         .filter((pref) => pref.enabled)
         .map((pref) => pref.id);
     const rank = (source: T) => order.indexOf(providerOf(source.source));
-    return sources.filter((source) => rank(source) >= 0).sort((a, b) => rank(a) - rank(b));
+    return sources
+        .filter((source) => rank(source) >= 0)
+        .sort((a, b) => (a.timing ?? 0) - (b.timing ?? 0) || rank(a) - rank(b));
 };

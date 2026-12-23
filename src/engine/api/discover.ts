@@ -5,7 +5,7 @@ import { API_ROOT, getJson } from './http';
 import { normalizeAlbum, normalizeArtist, normalizeTrack } from './normalize';
 import type { RawArtist, RawRelease, RawTrack } from './raw';
 
-const TIMEOUT_MS = 90_000;
+const TIMEOUT_MS = 20_000;
 const DISCOVER_URL = `${API_ROOT}/v2/discover`;
 
 export interface Genre {
