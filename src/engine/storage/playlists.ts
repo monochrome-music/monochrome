@@ -1,6 +1,6 @@
 import { i18n } from '@/i18n';
 import { uuid } from '@/lib/id';
-import type { Id, Track, UserPlaylist } from '../types';
+import type { Id, SmartRules, Track, UserPlaylist } from '../types';
 import { emitLibraryChange } from './events';
 import { deleteOne, getAll, getOne, putOne, transact } from './idb';
 import type { StoredTrack, StoredUserPlaylist } from './stored';
@@ -8,11 +8,12 @@ import { decodeUserPlaylist, encodeUserPlaylist, storedPlaylistTracks } from './
 
 const STORE = 'user_playlists';
 
-type PlaylistPatch = Partial<Pick<UserPlaylist, 'name' | 'description' | 'cover' | 'tracks' | 'isPublic'>>;
+type PlaylistPatch = Partial<Pick<UserPlaylist, 'name' | 'description' | 'cover' | 'tracks' | 'isPublic' | 'smart'>>;
 
 interface CreatePlaylistOptions {
     cover?: string | null;
     description?: string;
+    smart?: SmartRules;
 }
 
 export const collageImages = (tracks: readonly Pick<StoredTrack, 'album'>[]): string[] => {
@@ -56,7 +57,7 @@ const uniqueTracks = (tracks: readonly Track[]): Track[] => {
 const draftPlaylist = (
     name: string,
     tracks: readonly Track[],
-    { cover = null, description = '' }: CreatePlaylistOptions = {},
+    { cover = null, description = '', smart }: CreatePlaylistOptions = {},
     now = Date.now()
 ): UserPlaylist => ({
     id: uuid(),
@@ -69,6 +70,7 @@ const draftPlaylist = (
     numberOfTracks: 0,
     images: [],
     isPublic: false,
+    ...(smart && { smart }),
 });
 
 export const createPlaylist = (
@@ -112,8 +114,17 @@ const savePlaylist = (playlist: UserPlaylist): Promise<UserPlaylist> =>
 export const updatePlaylist = async (id: Id, patch: PlaylistPatch): Promise<UserPlaylist> =>
     savePlaylist({ ...(await requirePlaylist(id)), ...patch });
 
+export const saveSmartTracks = async (playlist: UserPlaylist, tracks: Track[]): Promise<UserPlaylist> => {
+    if (playlist.isPublic) return updatePlaylist(playlist.id, { tracks });
+    const next = withMetadata({ ...playlist, tracks });
+    await putOne(STORE, encodeUserPlaylist(next));
+    emitLibraryChange({ type: 'playlist', action: 'update', playlist: next, local: true });
+    return next;
+};
+
 export const addTracksToPlaylist = async (id: Id, tracks: readonly Track[]): Promise<UserPlaylist> => {
     const playlist = await requirePlaylist(id);
+    if (playlist.smart) return playlist;
     const merged = uniqueTracks([...playlist.tracks, ...tracks]);
     return merged.length === playlist.tracks.length ? playlist : savePlaylist({ ...playlist, tracks: merged });
 };

@@ -10,6 +10,7 @@ import { useCovers } from '@/stores/customCovers';
 
 const playlistType = (playlist: UserPlaylist, owned: boolean): MessageKey => {
     if (!owned) return 'common.nouns.playlist';
+    if (playlist.smart) return 'library.userPlaylist.type.smart';
     return playlist.isPublic ? 'library.userPlaylist.type.public' : 'library.userPlaylist.type.private';
 };
 

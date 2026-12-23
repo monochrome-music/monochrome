@@ -58,7 +58,7 @@ const QUICK_PLAYLISTS = 8;
 
 function PlaylistSubmenu({ tracks }: { tracks: readonly Track[] }) {
     const { t } = useTranslation();
-    const playlists = useLibrary((state) => state.playlists);
+    const playlists = useLibrary((state) => state.playlists).filter((playlist) => !playlist.smart);
     if (!playlists.length) {
         return (
             <MenuItem icon={<ListPlus />} onSelect={() => openAddToPlaylist(tracks)}>

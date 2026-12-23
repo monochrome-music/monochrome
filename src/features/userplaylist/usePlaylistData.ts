@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getPublicPlaylist } from '@/engine/accounts/profile';
+import { refreshSmartPlaylist } from '@/engine/smartplaylists/refresh';
 import { getPlaylist } from '@/engine/storage/playlists';
 import type { Id, UserPlaylist } from '@/engine/types';
 import { toError } from '@/lib/error';
@@ -15,7 +16,7 @@ type Loaded = { id: Id; version: number | null; data: PlaylistData };
 
 const load = async (id: Id): Promise<PlaylistData> => {
     const local = await getPlaylist(id);
-    if (local) return { status: 'ready', playlist: local, owned: true };
+    if (local) return { status: 'ready', playlist: await refreshSmartPlaylist(local), owned: true };
     const remote = await getPublicPlaylist(id);
     return remote ? { status: 'ready', playlist: remote, owned: false } : { status: 'missing' };
 };

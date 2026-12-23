@@ -18,7 +18,7 @@ export const buildTrackFilename = (
 
 export const releaseYear = (date: string | null | undefined): number | null => {
     const parsed = date ? new Date(date) : null;
-    return parsed && !Number.isNaN(parsed.getTime()) ? parsed.getFullYear() : null;
+    return parsed && !Number.isNaN(parsed.getTime()) ? parsed.getUTCFullYear() : null;
 };
 
 export const discFolder = (discNumber: number): string => `Disc ${discNumber}`;

@@ -78,7 +78,7 @@ const nfoTrack = (track: Track, index: number, album: boolean) =>
 export const generateNFO = (info: CollectionInfo, tracks: readonly Track[], kind: CollectionKind): string => {
     const album = kind === 'album';
     const tag = album ? 'album' : 'musicplaylist';
-    const year = info.releaseDate ? new Date(info.releaseDate).getFullYear() : null;
+    const year = info.releaseDate ? new Date(info.releaseDate).getUTCFullYear() : null;
     const head = album
         ? [
               `  <title>${xml(info.title || 'Unknown Album')}</title>`,

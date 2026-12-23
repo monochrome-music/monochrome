@@ -13,7 +13,7 @@ const isEditable = (element: Element | null) =>
 const paste = async (playlistId: string) => {
     const { copied } = useSelection.getState();
     const playlist = useLibrary.getState().playlists.find((item) => item.id === playlistId);
-    if (!playlist) return;
+    if (!playlist || playlist.smart) return;
     const updated = await useLibrary.getState().addTracksToPlaylist(playlistId, copied);
     const added = updated.tracks.length - playlist.numberOfTracks;
     if (added) toast.success(i18n.t('shared.clipboard.pasted', { count: added, playlist: playlist.name }));

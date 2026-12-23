@@ -85,7 +85,7 @@ function CreatePlaylistOption({ autoFocus, onCreate }: { autoFocus: boolean; onC
 export function AddToPlaylistModal() {
     const { t } = useTranslation();
     const tracks = useModals((state) => state.addTracks);
-    const playlists = useLibrary((state) => state.playlists);
+    const playlists = useLibrary((state) => state.playlists).filter((playlist) => !playlist.smart);
     const [filter, setFilter] = useState('');
     const added = useAddedPlaylistIds(tracks);
 

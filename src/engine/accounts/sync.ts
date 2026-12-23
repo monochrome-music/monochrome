@@ -219,6 +219,7 @@ const patchFor = async (change: LibraryChange): Promise<CloudPatch | null> => {
         if (change.push) await mergeCloudLibrary();
         return null;
     }
+    if (change.type === 'playlist' && change.local) return null;
     const record = await fetchCloudRecord();
     switch (change.type) {
         case 'favorite': {

@@ -7,7 +7,7 @@ export { CollectionActions } from './CollectionActions';
 export { AlbumMenu, ArtistMenu, PodcastMenu } from './CollectionMenus';
 export { ConnectedTrackList } from './ConnectedTrackList';
 export { LikeButton } from './LikeButton';
-export { openAddToPlaylist, openCreatePlaylist, openEditPlaylist, openFolderForm } from './modals';
+export { openAddToPlaylist, openCreatePlaylist, openEditPlaylist, openFolderForm, openSmartPlaylist } from './modals';
 export { LoadError, NoMatches, NotFound, SectionError, Unavailable } from './PageStates';
 export {
     albumPath,

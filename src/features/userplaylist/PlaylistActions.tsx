@@ -1,4 +1,4 @@
-import { ArrowUpDown, FileJson, FileSpreadsheet, Globe, Pencil, Share2, Trash2 } from 'lucide-react';
+import { ArrowUpDown, FileJson, FileSpreadsheet, Globe, ListFilter, Pencil, Share2, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { playlistPlan } from '@/engine/downloads';
@@ -9,6 +9,7 @@ import { CollectionOfflineItem } from '@/features/offline/OfflineMenuItems';
 import {
     CollectionActions,
     openEditPlaylist,
+    openSmartPlaylist,
     shareLink,
     SIGN_IN_TO_SHARE,
     usePlayCollection,
@@ -162,6 +163,15 @@ export function PlaylistActions({ playlist, tracks, owned, sort, onSortChange }:
                     onClick={() =>
                         owned && !signedIn() ? toast(SIGN_IN_TO_SHARE) : void shareLink(playlist.name, path)
                     }
+                />
+            )}
+            {owned && playlist.smart && (
+                <IconButton
+                    label={t('shared.smartPlaylist.editRules')}
+                    icon={<ListFilter />}
+                    variant="ghost"
+                    round
+                    onClick={() => openSmartPlaylist(playlist)}
                 />
             )}
             {owned && (

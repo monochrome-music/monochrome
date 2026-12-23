@@ -140,6 +140,45 @@ export interface Video {
     artists: ArtistRef[];
 }
 
+export type SmartField =
+    | 'liked'
+    | 'artist'
+    | 'album'
+    | 'title'
+    | 'year'
+    | 'playCount'
+    | 'skipCount'
+    | 'likedAt'
+    | 'lastPlayed'
+    | 'lastSkipped';
+
+export type SmartOp = 'is' | 'isNot' | 'contains' | 'notContains' | 'atLeast' | 'atMost' | 'inLast' | 'notInLast';
+
+export type SmartSort =
+    | 'recentlyLiked'
+    | 'mostPlayed'
+    | 'leastPlayed'
+    | 'recentlyPlayed'
+    | 'leastRecentlyPlayed'
+    | 'newest'
+    | 'oldest'
+    | 'title'
+    | 'artist'
+    | 'random';
+
+export interface SmartRule {
+    field: SmartField;
+    op: SmartOp;
+    value: string;
+}
+
+export interface SmartRules {
+    match: 'all' | 'any';
+    rules: SmartRule[];
+    sort: SmartSort;
+    limit: number | null;
+}
+
 export interface UserPlaylist {
     id: Id;
     name: string;
@@ -151,6 +190,7 @@ export interface UserPlaylist {
     numberOfTracks: number;
     images: string[];
     isPublic: boolean;
+    smart?: SmartRules;
 }
 
 export type FolderKind = 'playlist' | 'album';

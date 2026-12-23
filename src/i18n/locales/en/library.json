@@ -12,7 +12,8 @@
         "title": "My Playlists",
         "newFolder": "New folder",
         "newPlaylist": "New playlist",
-        "create": "Create playlist"
+        "create": "Create playlist",
+        "newSmartPlaylist": "New smart playlist"
     },
     "folder": {
         "type": "Folder",
@@ -91,7 +92,8 @@
     "userPlaylist": {
         "type": {
             "public": "Public playlist",
-            "private": "Private playlist"
+            "private": "Private playlist",
+            "smart": "Smart playlist"
         },
         "empty": {
             "title": "This playlist is empty",
@@ -131,6 +133,10 @@
             "addFailed": "Could not add track",
             "loadFailed": "Could not load recommendations.",
             "none": "No recommendations right now."
+        },
+        "smart": {
+            "emptyTitle": "No songs match yet",
+            "emptyDescription": "Songs from your library show up here once they fit the rules."
         }
     },
     "recent": {

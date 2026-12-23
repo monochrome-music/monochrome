@@ -114,6 +114,7 @@ export interface StoredUserPlaylist {
     numberOfTracks?: number;
     images?: string[];
     isPublic?: boolean;
+    smart?: unknown;
 }
 
 export interface StoredItems {

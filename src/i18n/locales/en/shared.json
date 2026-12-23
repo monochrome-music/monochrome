@@ -305,5 +305,62 @@
         "numbered": "Source {{number}}",
         "unavailable": "{{source}} isn't available for \"{{title}}\"",
         "usingAutomatic": "Using Automatic for now"
+    },
+    "smartPlaylist": {
+        "createTitle": "New smart playlist",
+        "editTitle": "Edit smart playlist",
+        "editRules": "Edit rules",
+        "description": "Fills itself with songs from your likes, playlists and history.",
+        "field": "Field",
+        "condition": "Condition",
+        "value": "Value",
+        "days": "Days",
+        "yes": "Yes",
+        "no": "No",
+        "match": "Match",
+        "matchAll": "Match all rules",
+        "matchAny": "Match any rule",
+        "addRule": "Add rule",
+        "removeRule": "Remove rule",
+        "sort": "Sort by",
+        "limit": "Song limit",
+        "noLimit": "No limit",
+        "matching_one": "{{count}} song matches.",
+        "matching_other": "{{count}} songs match.",
+        "deviceNote": "Plays and skips are counted separately on each device.",
+        "fields": {
+            "liked": "Liked",
+            "artist": "Artist",
+            "album": "Album",
+            "title": "Title",
+            "year": "Year",
+            "playCount": "Play count",
+            "skipCount": "Skip count",
+            "likedAt": "Date liked",
+            "lastPlayed": "Last played",
+            "lastSkipped": "Last skipped"
+        },
+        "ops": {
+            "is": "is",
+            "isNot": "is not",
+            "contains": "contains",
+            "notContains": "does not contain",
+            "atLeast": "is at least",
+            "atMost": "is at most",
+            "inLast": "in the last (days)",
+            "notInLast": "not in the last (days)"
+        },
+        "sorts": {
+            "recentlyLiked": "Recently liked",
+            "mostPlayed": "Most played",
+            "leastPlayed": "Least played",
+            "recentlyPlayed": "Recently played",
+            "leastRecentlyPlayed": "Least recently played",
+            "newest": "Newest release",
+            "oldest": "Oldest release",
+            "title": "Title",
+            "artist": "Artist",
+            "random": "Random, changes daily"
+        }
     }
 }

@@ -34,13 +34,21 @@ const move = (tracks: readonly Track[], from: number, to: number): Track[] => {
     return next;
 };
 
-function EmptyPlaylist({ owned }: { owned: boolean }) {
+function EmptyPlaylist({ owned, smart }: { owned: boolean; smart: boolean }) {
     const { t } = useTranslation();
     return (
         <EmptyState
             icon={<ListMusic />}
-            title={t('library.userPlaylist.empty.title')}
-            description={owned ? t('library.userPlaylist.empty.description') : undefined}
+            title={t(smart ? 'library.userPlaylist.smart.emptyTitle' : 'library.userPlaylist.empty.title')}
+            description={
+                owned
+                    ? t(
+                          smart
+                              ? 'library.userPlaylist.smart.emptyDescription'
+                              : 'library.userPlaylist.empty.description'
+                      )
+                    : undefined
+            }
             compact
         />
     );
@@ -65,7 +73,8 @@ export default function UserPlaylistPage() {
     }, [readyId]);
 
     if (data.status === 'loading') return <PageSkeleton />;
-    if (data.status === 'error') return <LoadError error={data.error} what={t('common.nouns.playlist')} onRetry={retry} />;
+    if (data.status === 'error')
+        return <LoadError error={data.error} what={t('common.nouns.playlist')} onRetry={retry} />;
     if (data.status === 'missing')
         return (
             <NotFound what={t('common.nouns.playlist')} description={t('library.userPlaylist.notFoundDescription')} />
@@ -74,7 +83,8 @@ export default function UserPlaylistPage() {
     const { playlist, owned } = data;
     const tracks = sortTracks(playlist.tracks, sort);
     const visible = filterTracksByQuery(tracks, query);
-    const editable = owned && sort === 'custom' && visible === tracks;
+    const manual = owned && !playlist.smart;
+    const editable = manual && sort === 'custom' && visible === tracks;
     const save = (next: Track[]) => {
         replace({ ...playlist, tracks: next });
         useLibrary
@@ -93,7 +103,9 @@ export default function UserPlaylistPage() {
     return (
         <>
             <PlaylistHero playlist={playlist} tracks={tracks} owned={owned} sort={sort} onSortChange={setSort} />
-            {tracks.length > 0 && <PageFilter value={query} onValueChange={setQuery} label={t('library.userPlaylist.searchTracks')} />}
+            {tracks.length > 0 && (
+                <PageFilter value={query} onValueChange={setQuery} label={t('library.userPlaylist.searchTracks')} />
+            )}
             {tracks.length > 0 && !visible.length && <NoMatches />}
             {tracks.length ? (
                 <ConnectedTrackList
@@ -103,13 +115,13 @@ export default function UserPlaylistPage() {
                     showCover
                     showAlbum
                     label={playlist.name}
-                    onRemove={owned ? remove : undefined}
+                    onRemove={manual ? remove : undefined}
                     onReorder={editable ? (from, to) => save(move(playlist.tracks, from, to)) : undefined}
                 />
             ) : (
-                <EmptyPlaylist owned={owned} />
+                <EmptyPlaylist owned={owned} smart={!!playlist.smart} />
             )}
-            {owned && <RecommendedTracks playlist={playlist} />}
+            {manual && <RecommendedTracks playlist={playlist} />}
         </>
     );
 }

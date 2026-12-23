@@ -1,4 +1,4 @@
-import { Heart, HeartOff, Pencil, Pin, PinOff, Search, Trash2, UserRound } from 'lucide-react';
+import { Heart, HeartOff, ListFilter, Pencil, Pin, PinOff, Search, Trash2, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { albumCoverTarget, podcastCoverTarget } from '@/engine/covers';
@@ -14,7 +14,7 @@ import { BlockAlbumItem, BlockArtistItem, CopyLinkItem, OpenInNewTabItem } from 
 import { CustomCoverItems } from './CustomCoverItems';
 import { openInHarmony } from './harmony';
 import { loadAlbumTracks, loadUserPlaylistTracks } from './loaders';
-import { openEditPlaylist } from './modals';
+import { openEditPlaylist, openSmartPlaylist } from './modals';
 import { albumPath, artistPath, podcastPath, userPlaylistPath } from './paths';
 
 function SaveItem<K extends FavoriteKind>({ kind, item }: { kind: K; item: FavoriteItems[K] }) {
@@ -116,6 +116,11 @@ export function UserPlaylistMenu({ playlist }: { playlist: UserPlaylist }) {
             />
             <MenuSeparator />
             <PinItem pin={{ type: 'user-playlist', item: playlist }} />
+            {playlist.smart && (
+                <MenuItem icon={<ListFilter />} onSelect={() => openSmartPlaylist(playlist)}>
+                    {t('shared.smartPlaylist.editRules')}
+                </MenuItem>
+            )}
             <MenuItem icon={<Pencil />} onSelect={() => openEditPlaylist(playlist)}>
                 {t('shared.menu.editDetails')}
             </MenuItem>

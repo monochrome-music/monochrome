@@ -25,7 +25,7 @@ export const totalDuration = (items: readonly { duration?: number | null }[]): n
 export const yearOf = (date: string | null | undefined): number | null => {
     if (!date) return null;
     const parsed = new Date(date);
-    return Number.isNaN(parsed.getTime()) ? null : parsed.getFullYear();
+    return Number.isNaN(parsed.getTime()) ? null : parsed.getUTCFullYear();
 };
 
 const fixed = (value: number, digits: number) =>

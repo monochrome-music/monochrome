@@ -6,6 +6,7 @@ export interface TrackSignal {
     totalPlayTime: number;
     completionCount: number;
     lastPlayed: number;
+    lastSkipped?: number;
     avgCompletionRatio: number;
 }
 
@@ -75,8 +76,10 @@ export const recordTrackSignal = (data: ListeningData, play: Play, skipped: bool
     signal.lastPlayed = now;
     const ratio = completionRatio(playTime, duration);
     signal.avgCompletionRatio = signal.avgCompletionRatio === 0 ? ratio : signal.avgCompletionRatio * 0.8 + ratio * 0.2;
-    if (skipped || playTime < SKIP_THRESHOLD_S) signal.skipCount++;
-    else if (playTime >= duration * 0.9 || ratio >= 0.9) signal.completionCount++;
+    if (skipped || playTime < SKIP_THRESHOLD_S) {
+        signal.skipCount++;
+        signal.lastSkipped = now;
+    } else if (playTime >= duration * 0.9 || ratio >= 0.9) signal.completionCount++;
 };
 
 const affinityWeight = (ratio: number, skipped: boolean): number => {

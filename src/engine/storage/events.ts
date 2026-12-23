@@ -3,7 +3,7 @@ import type { Favorite, FavoriteKind, HistoryEntry, UserFolder, UserPlaylist } f
 export type LibraryChange =
     | { type: 'favorite'; kind: FavoriteKind; updates: readonly { id: string; item: Favorite | null }[] }
     | { type: 'history'; entry: HistoryEntry | null }
-    | { type: 'playlist'; action: 'create' | 'update' | 'delete'; playlist: UserPlaylist }
+    | { type: 'playlist'; action: 'create' | 'update' | 'delete'; playlist: UserPlaylist; local?: boolean }
     | { type: 'folder'; action: 'create' | 'update' | 'delete'; folder: UserFolder }
     | { type: 'pinned' }
     | { type: 'import'; push?: boolean };

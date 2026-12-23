@@ -1,6 +1,6 @@
-import { FolderPlus, Plus } from 'lucide-react';
+import { FolderPlus, ListFilter, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { openCreatePlaylist, openFolderForm, UserPlaylistCard } from '@/features/shared';
+import { openCreatePlaylist, openFolderForm, openSmartPlaylist, UserPlaylistCard } from '@/features/shared';
 import { useLibrary } from '@/stores/library';
 import { Button, MediaCardSkeleton, MediaGrid, Section } from '@/ui';
 import { CreateCard } from './CreateCard';
@@ -22,6 +22,9 @@ export function MyPlaylists({ loaded }: { loaded: boolean }) {
                 <>
                     <Button size="sm" variant="ghost" icon={<FolderPlus />} onClick={() => openFolderForm()}>
                         {t('library.myPlaylists.newFolder')}
+                    </Button>
+                    <Button size="sm" variant="ghost" icon={<ListFilter />} onClick={() => openSmartPlaylist()}>
+                        {t('library.myPlaylists.newSmartPlaylist')}
                     </Button>
                     <Button size="sm" variant="secondary" icon={<Plus />} onClick={() => openCreatePlaylist()}>
                         {t('library.myPlaylists.newPlaylist')}
