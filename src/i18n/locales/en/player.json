@@ -95,6 +95,7 @@
         "earlier": "Earlier by {{step}}",
         "later": "Later by {{step}}",
         "resetOffset": "Reset offset",
+        "switchSource": "Switch lyrics source (now {{source}})",
         "romajiMode": "Replace Japanese with romaji",
         "downloadLrc": "Download LRC",
         "downloadTtml": "Download TTML",

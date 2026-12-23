@@ -93,6 +93,7 @@
         "earlier": "Mai devreme cu {{step}}",
         "later": "Mai târziu cu {{step}}",
         "resetOffset": "Resetează decalajul",
+        "switchSource": "Schimbă sursa versurilor (acum {{source}})",
         "romajiMode": "Înlocuiește japoneza cu romaji",
         "downloadLrc": "Descarcă LRC",
         "downloadTtml": "Descarcă TTML",

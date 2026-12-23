@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef } from 'react';
 import { getPlayer } from '@/engine/playback/player';
 import type { Track } from '@/engine/types';
 import { useSetting } from '@/stores/settings';
-import { createAmLyrics, loadAmLyrics } from './amLyrics';
+import { type AmLyricsElement, createAmLyrics, loadAmLyrics } from './amLyrics';
 import { attachLyricsClock } from './clock';
 import { watchLyricsAvailability } from './lyricsAvailability';
 import { useProviderPrefs, useRomajiMode } from './useLyrics';
@@ -18,11 +18,13 @@ interface LyricsViewProps {
     track: Track;
     large?: boolean;
     onAvailability?: (available: boolean) => void;
+    onElement?: (element: AmLyricsElement | null) => void;
 }
 
-export function LyricsView({ track, large = false, onAvailability }: LyricsViewProps) {
+export function LyricsView({ track, large = false, onAvailability, onElement }: LyricsViewProps) {
     const host = useRef<HTMLDivElement>(null);
     const reportAvailability = useEffectEvent((available: boolean) => onAvailability?.(available));
+    const reportElement = useEffectEvent((element: AmLyricsElement | null) => onElement?.(element));
     const noBlur = useSetting('disableBlur');
     const romaji = useRomajiMode();
     const providers = useProviderPrefs();
@@ -41,9 +43,11 @@ export function LyricsView({ track, large = false, onAvailability }: LyricsViewP
             const lyrics = createAmLyrics(track, { large, noBlur, romaji });
             container.replaceChildren(lyrics.element);
             lyrics.element.addEventListener('line-click', seekTo);
+            reportElement(lyrics.element);
             const detachClock = attachLyricsClock(lyrics.element);
             const stopWatching = watchLyricsAvailability(lyrics.element, reportAvailability);
             dispose = () => {
+                reportElement(null);
                 stopWatching();
                 detachClock();
                 lyrics.dispose();

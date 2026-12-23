@@ -93,6 +93,7 @@
         "earlier": "Adelantar {{step}}",
         "later": "Retrasar {{step}}",
         "resetOffset": "Restablecer desfase",
+        "switchSource": "Cambiar la fuente de la letra (ahora {{source}})",
         "romajiMode": "Reemplazar japonés por romaji",
         "downloadLrc": "Descargar LRC",
         "downloadTtml": "Descargar TTML",

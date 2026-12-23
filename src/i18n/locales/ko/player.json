@@ -89,6 +89,7 @@
         "earlier": "{{step}} 앞당기기",
         "later": "{{step}} 늦추기",
         "resetOffset": "오프셋 초기화",
+        "switchSource": "가사 출처 바꾸기(현재: {{source}})",
         "romajiMode": "일본어를 로마자로 표시",
         "downloadLrc": "LRC 다운로드",
         "downloadTtml": "TTML 다운로드",

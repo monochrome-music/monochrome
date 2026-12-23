@@ -95,6 +95,7 @@
         "earlier": "Раньше на {{step}}",
         "later": "Позже на {{step}}",
         "resetOffset": "Сбросить сдвиг",
+        "switchSource": "Сменить источник текста (сейчас {{source}})",
         "romajiMode": "Заменять японский текст ромадзи",
         "downloadLrc": "Скачать LRC",
         "downloadTtml": "Скачать TTML",

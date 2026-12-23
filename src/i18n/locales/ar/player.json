@@ -99,6 +99,7 @@
         "earlier": "تقديم {{step}}",
         "later": "تأخير {{step}}",
         "resetOffset": "إعادة تعيين الإزاحة",
+        "switchSource": "تغيير مصدر الكلمات (الحالي: {{source}})",
         "romajiMode": "استبدال اليابانية بالروماجي",
         "downloadLrc": "تنزيل LRC",
         "downloadTtml": "تنزيل TTML",

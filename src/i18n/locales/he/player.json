@@ -93,6 +93,7 @@
         "earlier": "הקדמה ב־{{step}}",
         "later": "איחור ב־{{step}}",
         "resetOffset": "איפוס ההיסט",
+        "switchSource": "החלפת מקור המילים (כעת {{source}})",
         "romajiMode": "החלפת יפנית ברומאג׳י",
         "downloadLrc": "הורדת LRC",
         "downloadTtml": "הורדת TTML",

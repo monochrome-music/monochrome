@@ -91,6 +91,7 @@
         "earlier": "{{step}} erkene al",
         "later": "{{step}} geciktir",
         "resetOffset": "Kaymayı sıfırla",
+        "switchSource": "Şarkı sözü kaynağını değiştir (şu an {{source}})",
         "romajiMode": "Japoncayı romaji ile değiştir",
         "downloadLrc": "LRC indir",
         "downloadTtml": "TTML indir",

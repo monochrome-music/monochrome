@@ -93,6 +93,7 @@
         "earlier": "Anticipa di {{step}}",
         "later": "Posticipa di {{step}}",
         "resetOffset": "Azzera sfasamento",
+        "switchSource": "Cambia fonte del testo (ora {{source}})",
         "romajiMode": "Sostituisci il giapponese con il romaji",
         "downloadLrc": "Scarica LRC",
         "downloadTtml": "Scarica TTML",

@@ -91,6 +91,7 @@
         "earlier": "{{step}} पहले",
         "later": "{{step}} बाद में",
         "resetOffset": "ऑफ़सेट रीसेट करें",
+        "switchSource": "लिरिक्स का स्रोत बदलें (अभी {{source}})",
         "romajiMode": "जापानी को रोमाजी में बदलें",
         "downloadLrc": "LRC डाउनलोड करें",
         "downloadTtml": "TTML डाउनलोड करें",

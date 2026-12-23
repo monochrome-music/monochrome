@@ -91,6 +91,7 @@
         "earlier": "{{step}} früher",
         "later": "{{step}} später",
         "resetOffset": "Versatz zurücksetzen",
+        "switchSource": "Songtextquelle wechseln (jetzt {{source}})",
         "romajiMode": "Japanisch durch Romaji ersetzen",
         "downloadLrc": "LRC herunterladen",
         "downloadTtml": "TTML herunterladen",

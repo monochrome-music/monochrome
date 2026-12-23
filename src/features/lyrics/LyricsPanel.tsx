@@ -1,4 +1,16 @@
-import { AArrowDown, AArrowUp, Check, Download, Languages, Minus, Plus, RotateCcw, Speech } from 'lucide-react';
+import {
+    AArrowDown,
+    AArrowUp,
+    ArrowDownUp,
+    Check,
+    Download,
+    Languages,
+    Minus,
+    Plus,
+    RotateCcw,
+    Speech,
+} from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLayout } from '@/app/layoutStore';
 import { saveBlob } from '@/engine/downloads';
@@ -19,10 +31,12 @@ import { useDef } from '@/features/settings/useDef';
 import { formatNumber } from '@/i18n/format';
 import { usePlayer } from '@/stores/player';
 import { EmptyState, IconButton, MenuItem, MenuLabel, MenuSeparator, MoreMenu, PanelHeader } from '@/ui';
+import type { AmLyricsElement } from './amLyrics';
 import { adjustLyricsOffset, useLyricsOffset } from './clock';
 import styles from './LyricsPanel.module.css';
 import { LyricsView } from './LyricsView';
 import { useLyricsData, useRomajiMode } from './useLyrics';
+import { useLyricsSource } from './useLyricsSource';
 
 const MIME = { lrc: 'text/plain;charset=utf-8', txt: 'text/plain;charset=utf-8', ttml: 'application/xml' };
 
@@ -102,6 +116,8 @@ function LyricsMenu({ track, lyrics }: { track: Track; lyrics: LyricsData | null
 function LyricsPanelBody({ track }: { track: Track }) {
     const { t } = useTranslation();
     const lyrics = useLyricsData(track);
+    const [element, setElement] = useState<AmLyricsElement | null>(null);
+    const source = useLyricsSource(element);
     const [romanize, setRomanize] = useDef(LYRICS_SETTINGS.romanize);
     const [translate, setTranslate] = useDef(LYRICS_SETTINGS.translate);
     return (
@@ -111,6 +127,15 @@ function LyricsPanelBody({ track }: { track: Track }) {
                 onClose={() => useLayout.getState().closeSidePanel()}
                 actions={
                     <>
+                        {source && (
+                            <IconButton
+                                label={t('player.lyrics.switchSource', { source: source.name })}
+                                icon={<ArrowDownUp />}
+                                size="sm"
+                                disabled={source.busy}
+                                onClick={() => void element?.switchSource()}
+                            />
+                        )}
                         <IconButton
                             label={t('player.lyrics.romanization')}
                             icon={<Speech />}
@@ -132,7 +157,7 @@ function LyricsPanelBody({ track }: { track: Track }) {
                 }
             />
             <div className={styles.body}>
-                <LyricsView track={track} />
+                <LyricsView track={track} onElement={setElement} />
             </div>
         </>
     );

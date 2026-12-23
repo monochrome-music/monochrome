@@ -89,6 +89,7 @@
         "earlier": "Sớm hơn {{step}}",
         "later": "Muộn hơn {{step}}",
         "resetOffset": "Đặt lại độ lệch",
+        "switchSource": "Đổi nguồn lời bài hát (hiện tại: {{source}})",
         "romajiMode": "Thay tiếng Nhật bằng romaji",
         "downloadLrc": "Tải xuống LRC",
         "downloadTtml": "Tải xuống TTML",

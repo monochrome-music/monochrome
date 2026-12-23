@@ -95,6 +95,7 @@
         "earlier": "Wcześniej o {{step}}",
         "later": "Później o {{step}}",
         "resetOffset": "Resetuj przesunięcie",
+        "switchSource": "Zmień źródło tekstu (teraz {{source}})",
         "romajiMode": "Zastąp japoński zapisem romaji",
         "downloadLrc": "Pobierz LRC",
         "downloadTtml": "Pobierz TTML",

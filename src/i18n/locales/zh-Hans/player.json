@@ -89,6 +89,7 @@
         "earlier": "提前 {{step}}",
         "later": "延后 {{step}}",
         "resetOffset": "重置偏移",
+        "switchSource": "切换歌词来源（当前：{{source}}）",
         "romajiMode": "将日语替换为罗马音",
         "downloadLrc": "下载 LRC",
         "downloadTtml": "下载 TTML",

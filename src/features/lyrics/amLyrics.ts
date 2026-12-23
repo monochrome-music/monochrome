@@ -13,6 +13,12 @@ export interface AmLyricsElement extends HTMLElement {
     toggleTranslation(): unknown;
     lyrics?: readonly unknown[];
     isLoading: boolean;
+    lyricsSource: string | null;
+    availableSources?: readonly unknown[];
+    hasFetchedAllProviders: boolean;
+    isFetchingAlternatives: boolean;
+    sourceSwitchPending: boolean;
+    switchSource(): Promise<void>;
 }
 
 let loader: Promise<unknown> | null = null;

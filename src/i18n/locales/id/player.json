@@ -89,6 +89,7 @@
         "earlier": "Lebih awal {{step}}",
         "later": "Lebih lambat {{step}}",
         "resetOffset": "Reset offset",
+        "switchSource": "Ganti sumber lirik (sekarang {{source}})",
         "romajiMode": "Ganti teks Jepang dengan romaji",
         "downloadLrc": "Unduh LRC",
         "downloadTtml": "Unduh TTML",

@@ -93,6 +93,7 @@
         "earlier": "Agrāk par {{step}}",
         "later": "Vēlāk par {{step}}",
         "resetOffset": "Atiestatīt nobīdi",
+        "switchSource": "Mainīt dziesmas vārdu avotu (tagad {{source}})",
         "romajiMode": "Aizstāt japāņu tekstu ar romadzi",
         "downloadLrc": "Lejupielādēt LRC",
         "downloadTtml": "Lejupielādēt TTML",

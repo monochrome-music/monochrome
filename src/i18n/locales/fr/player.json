@@ -93,6 +93,7 @@
         "earlier": "Avancer de {{step}}",
         "later": "Retarder de {{step}}",
         "resetOffset": "Réinitialiser le décalage",
+        "switchSource": "Changer la source des paroles (actuelle : {{source}})",
         "romajiMode": "Remplacer le japonais par des romaji",
         "downloadLrc": "Télécharger en LRC",
         "downloadTtml": "Télécharger en TTML",

@@ -91,6 +91,7 @@
         "earlier": "{{step}} eerder",
         "later": "{{step}} later",
         "resetOffset": "Offset resetten",
+        "switchSource": "Andere songtekstbron kiezen (nu {{source}})",
         "romajiMode": "Japans vervangen door romaji",
         "downloadLrc": "LRC downloaden",
         "downloadTtml": "TTML downloaden",
