@@ -54,8 +54,9 @@ export const CUSTOM_FORMATS = {
     FFMPEG_OGG_128: ogg(128),
     FFMPEG_OPUS_320: opus(320),
     FFMPEG_OPUS_256: opus(256),
-    FFMPEG_OPUS_128: opus(128),
+    FFMPEG_OPUS_192: opus(192),
     FFMPEG_OPUS_160: opus(160),
+    FFMPEG_OPUS_128: opus(128),
     FFMPEG_OPUS_96: opus(96),
     FFMPEG_AAC_256: {
         displayName: 'AAC 256kbps',

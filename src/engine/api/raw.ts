@@ -76,6 +76,7 @@ export interface RawArtistPage extends RawArtist {
     compilations?: RawRelease[];
     latestRelease?: RawRelease;
     topTracks?: RawTrack[];
+    partial?: boolean;
 }
 
 export interface RawSearch {

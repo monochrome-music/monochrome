@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useEffectEvent, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'wouter';
 import { getArtist } from '@/engine/api/catalog';
@@ -11,6 +11,23 @@ import { ArtistDiscography } from './ArtistDiscography';
 import { ArtistHero } from './ArtistHero';
 import { LibraryTracks } from './LibraryTracks';
 import { PopularTracks } from './PopularTracks';
+
+const REFILL_MS = 4000;
+const REFILL_TRIES = 3;
+
+function useRefill(id: string, page: ArtistData | undefined, reload: () => void) {
+    const tries = useRef({ id, count: 0 });
+    const refill = useEffectEvent(reload);
+    useEffect(() => {
+        if (tries.current.id !== id) tries.current = { id, count: 0 };
+        if (!page?.partial || tries.current.count >= REFILL_TRIES) return;
+        const timer = window.setTimeout(() => {
+            tries.current.count++;
+            refill();
+        }, REFILL_MS);
+        return () => window.clearTimeout(timer);
+    }, [id, page]);
+}
 
 function ArtistView({ page }: { page: ArtistData }) {
     const { artist } = page;
@@ -34,6 +51,7 @@ export default function ArtistPage() {
     const { t } = useTranslation();
     const { id = '' } = useParams<{ id: string }>();
     const { data, error, reload } = useQuery(`artist:${id}`, (signal) => getArtist(id, { signal }));
+    useRefill(id, data, reload);
     if (data) return <ArtistView key={id} page={data} />;
     if (error) return <LoadError error={error} what={t('common.nouns.artist')} onRetry={reload} />;
     return <PageSkeleton round />;

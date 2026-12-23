@@ -107,6 +107,7 @@ export interface ArtistPage {
     eps: Album[];
     compilations: Album[];
     latestRelease: Album | null;
+    partial?: boolean;
 }
 
 export interface Playlist {

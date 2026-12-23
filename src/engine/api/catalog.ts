@@ -114,7 +114,8 @@ export const getArtist = async (id: string, options: RequestOptions = {}): Promi
                 compilations: (raw.compilations ?? []).map(normalizeAlbum),
                 latestRelease: raw.latestRelease ? normalizeAlbum(raw.latestRelease) : null,
             };
-            pageCache.artists.set(id, page);
+            if (raw.partial) page.partial = true;
+            else pageCache.artists.set(id, page);
             return page;
         },
         options.signal
