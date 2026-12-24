@@ -39,6 +39,10 @@ const isKey = (value: unknown): boolean =>
 const prepare = (raw: Row, keyPath: string): Row => {
     const item: Row = { ...raw };
     if (isNumeric(item.id)) item.id = Number(item.id);
+    if (item.shared) {
+        delete item.shared;
+        item.id = `copy-${String(item.id)}`;
+    }
     const album = item.album as Row | null | undefined;
     if (album && isNumeric(album.id)) item.album = { ...album, id: Number(album.id) };
     if (Array.isArray(item.artists)) {
@@ -77,7 +81,7 @@ export const exportLibrary = async (): Promise<LibraryBackup> => {
         favorites_playlists: playlists,
         favorites_mixes: mixes,
         history_tracks: history,
-        user_playlists: userPlaylists,
+        user_playlists: userPlaylists.map((playlist) => (playlist.shared ? { ...playlist, shared: true } : playlist)),
         user_folders: folders,
     };
 };
@@ -86,7 +90,7 @@ const WRITE_BATCH = 256;
 
 export const importLibrary = async (
     data: Partial<{ [K in BackupStore]: unknown }>,
-    { clear = false, signal }: { clear?: boolean; signal?: AbortSignal } = {}
+    { clear = false, keepShared = false, signal }: { clear?: boolean; keepShared?: boolean; signal?: AbortSignal } = {}
 ): Promise<boolean> => {
     const batches = BACKUP_STORES.flatMap((store) => {
         const items = toArray(data[store]);
@@ -101,12 +105,19 @@ export const importLibrary = async (
             for (const { store, items } of batches) {
                 const target = tx.objectStore(store);
                 const keyPath = typeof target.keyPath === 'string' ? target.keyPath : 'id';
+                const kept =
+                    clear && keepShared && store === 'user_playlists'
+                        ? (await request(target.getAll() as IDBRequest<StoredUserPlaylist[]>)).filter(
+                              (playlist) => playlist.shared
+                          )
+                        : [];
                 if (clear) target.clear();
                 for (const item of items) {
                     const write = target.put(prepare(item, keyPath));
                     // Requests run in order. Bound the backlog without a round trip per row.
                     if (++queued % WRITE_BATCH === 0) await request(write);
                 }
+                for (const playlist of kept) target.put(playlist);
             }
         },
         signal

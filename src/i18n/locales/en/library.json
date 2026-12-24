@@ -93,7 +93,8 @@
         "type": {
             "public": "Public playlist",
             "private": "Private playlist",
-            "smart": "Smart playlist"
+            "smart": "Smart playlist",
+            "shared": "Shared playlist"
         },
         "empty": {
             "title": "This playlist is empty",
@@ -137,7 +138,12 @@
         "smart": {
             "emptyTitle": "No songs match yet",
             "emptyDescription": "Songs from your library show up here once they fit the rules."
-        }
+        },
+        "by": "By {{name}}",
+        "people_one": "{{count}} person",
+        "people_other": "{{count}} people",
+        "addedBy": "Added by {{name}}",
+        "addedByYou": "Added by you"
     },
     "recent": {
         "title": "Recently played",

@@ -40,7 +40,8 @@
         "noMatches": "No matching playlists",
         "added_one": "Added {{count}} track to {{playlist}}",
         "added_other": "Added {{count}} tracks to {{playlist}}",
-        "alreadyIn": "Already in {{playlist}}"
+        "alreadyIn": "Already in {{playlist}}",
+        "failed": "Could not add to {{playlist}}"
     },
     "cards": {
         "moreOptionsFor": "More options for {{name}}",
@@ -361,6 +362,59 @@
             "title": "Title",
             "artist": "Artist",
             "random": "Random, changes daily"
+        }
+    },
+    "collaborate": {
+        "action": "Collaborate",
+        "people": "People and invite link",
+        "peopleOnly": "People",
+        "title": "Collaborate on {{name}}",
+        "intro": "Turn this into a shared playlist and invite people with a link.",
+        "points": {
+            "edit": "Everyone who joins can add, remove and reorder songs. You keep control of the name, cover and who's in it.",
+            "seen": "People in the playlist see each other's display name and who added each song. Emails stay private.",
+            "online": "Changes show up for everyone right away. You need to be online to make them."
+        },
+        "start": "Create invite link",
+        "startFailed": "Could not share the playlist",
+        "signIn": "You need a Monochrome account to share playlists.",
+        "link": "Invite link",
+        "linkHint": "Anyone with this link can join until you reset it or turn it off.",
+        "linkOff": "The invite link is off. Nobody new can join.",
+        "resetLink": "Reset link",
+        "turnOff": "Turn off",
+        "turnOn": "Turn on invite link",
+        "linkReset": "The old link no longer works",
+        "updateFailed": "Could not update the shared playlist",
+        "members_one": "{{count}} person",
+        "members_other": "{{count}} people",
+        "owner": "Owner",
+        "you": "You",
+        "unnamed": "Someone",
+        "yourName": "Your name",
+        "yourNameHint": "Others in the playlist see this. It also becomes the display name on your profile.",
+        "remove": "Remove {{name}}",
+        "removeConfirm": {
+            "title": "Remove {{name}}?",
+            "description": "They lose the playlist, and the invite link changes so they can't use the old one. Songs they added stay."
+        },
+        "leave": "Leave playlist",
+        "leaveConfirm": {
+            "title": "Leave {{name}}?",
+            "description": "It disappears from your library. Songs you added stay for the others."
+        },
+        "left": "Left {{name}}",
+        "deleteDescription": "This playlist will be deleted for everyone in it.",
+        "deleteFailed": "Could not remove the playlist",
+        "join": {
+            "invitedBy": "{{name}} invited you to a shared playlist",
+            "invited": "You're invited to a shared playlist",
+            "hint": "Once you join, you can add, remove and reorder songs. Others in it see your display name.",
+            "action": "Join playlist",
+            "signIn": "Sign in to join",
+            "failed": "Could not join the playlist",
+            "invalidTitle": "This invite link doesn't work",
+            "invalidDescription": "It may have been reset or turned off. Ask for a new one."
         }
     }
 }

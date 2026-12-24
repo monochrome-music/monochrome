@@ -32,3 +32,5 @@ export const trackArtistPath = (track: Track, artist: ArtistRef): string | null 
     if (source.type === 'podcast') return podcastPath(source.feedId);
     return artist.id ? artistPath(artist.id) : null;
 };
+
+export const invitePath = (code: string): string => `/join/${encodeURIComponent(code)}`;

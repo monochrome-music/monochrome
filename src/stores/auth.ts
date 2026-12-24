@@ -8,6 +8,8 @@ import {
 } from '@/engine/accounts/auth';
 import { signInWithEmail, signUpWithEmail, verifyEmailCode } from '@/engine/accounts/email';
 import { startCloudSync } from '@/engine/accounts/sync';
+import { startShared } from '@/engine/shared/live';
+import { forgetSharedExcept } from '@/engine/storage/playlists';
 import type { AuthUser } from '@/engine/types';
 import { errorMessage } from '@/lib/error';
 
@@ -28,6 +30,11 @@ interface AuthState {
 }
 
 let stopSync: (() => void) | null = null;
+
+const startSession = (account: string, onSyncError: (error: unknown) => void) => {
+    const stops = [startCloudSync(onSyncError), startShared(account)];
+    return () => stops.forEach((stop) => stop());
+};
 let refreshId = 0;
 
 export const useAuth = create<AuthState>()((set, get) => {
@@ -37,7 +44,7 @@ export const useAuth = create<AuthState>()((set, get) => {
         const changed = get().user?.id !== session?.user.id;
         if (changed) {
             stopSync?.();
-            stopSync = session ? startCloudSync(onSyncError) : null;
+            stopSync = session ? startSession(session.user.id, onSyncError) : null;
         }
         set({
             session,
@@ -99,6 +106,7 @@ export const useAuth = create<AuthState>()((set, get) => {
                 set({ error: errorMessage(error) });
             } finally {
                 applySession(null);
+                await forgetSharedExcept(null);
             }
         },
     };

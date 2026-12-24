@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { i18n } from '@/i18n';
+import { errorMessage } from '@/lib/error';
 import { useLibrary } from '@/stores/library';
 import { toast } from '@/ui';
 import { selectedTracksOf, useSelection } from './selection';
@@ -14,9 +15,17 @@ const paste = async (playlistId: string) => {
     const { copied } = useSelection.getState();
     const playlist = useLibrary.getState().playlists.find((item) => item.id === playlistId);
     if (!playlist || playlist.smart) return;
-    const updated = await useLibrary.getState().addTracksToPlaylist(playlistId, copied);
-    const added = updated.tracks.length - playlist.numberOfTracks;
-    if (added) toast.success(i18n.t('shared.clipboard.pasted', { count: added, playlist: playlist.name }));
+    let added: number;
+    try {
+        const updated = await useLibrary.getState().addTracksToPlaylist(playlistId, copied);
+        added = updated.tracks.length - playlist.numberOfTracks;
+    } catch (error) {
+        toast.error(i18n.t('shared.addToPlaylist.failed', { playlist: playlist.name }), {
+            description: errorMessage(error),
+        });
+        return;
+    }
+    if (added > 0) toast.success(i18n.t('shared.clipboard.pasted', { count: added, playlist: playlist.name }));
     else toast(i18n.t('shared.addToPlaylist.alreadyIn', { playlist: playlist.name }));
 };
 

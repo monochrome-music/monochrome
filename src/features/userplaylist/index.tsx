@@ -3,12 +3,13 @@ import { useEffect, useEffectEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'wouter';
 import { readJson, writeJson } from '@/engine/storage/local';
-import type { Id, Track } from '@/engine/types';
+import { arrangeTracks } from '@/engine/storage/playlists';
+import type { Id, SharedInfo, Track } from '@/engine/types';
 import { ConnectedTrackList, LoadError, NoMatches, NotFound } from '@/features/shared';
 import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { useLibrary } from '@/stores/library';
-import { EmptyState, PageFilter, PageSkeleton, toast } from '@/ui';
+import { Avatar, EmptyState, PageFilter, PageSkeleton, toast, Tooltip } from '@/ui';
 import { PlaylistHero } from './PlaylistHero';
 import { RecommendedTracks } from './RecommendedTracks';
 import { sortTracks, type PlaylistSort } from './sort';
@@ -33,6 +34,20 @@ const move = (tracks: readonly Track[], from: number, to: number): Track[] => {
     if (moved) next.splice(to, 0, moved);
     return next;
 };
+
+function AddedBy({ shared, trackId }: { shared: SharedInfo; trackId: Id }) {
+    const { t } = useTranslation();
+    const member = shared.members.find((item) => item.id === shared.addedBy[trackId]);
+    if (!member) return null;
+    const name = member.name ?? t('shared.collaborate.unnamed');
+    return (
+        <Tooltip
+            content={member.you ? t('library.userPlaylist.addedByYou') : t('library.userPlaylist.addedBy', { name })}
+        >
+            <Avatar src={member.avatar} name={name} size="sm" />
+        </Tooltip>
+    );
+}
 
 function EmptyPlaylist({ owned, smart }: { owned: boolean; smart: boolean }) {
     const { t } = useTranslation();
@@ -85,15 +100,13 @@ export default function UserPlaylistPage() {
     const visible = filterTracksByQuery(tracks, query);
     const manual = owned && !playlist.smart;
     const editable = manual && sort === 'custom' && visible === tracks;
+    const shared = owned && playlist.shared && playlist.shared.members.length > 1 ? playlist.shared : null;
     const save = (next: Track[]) => {
         replace({ ...playlist, tracks: next });
-        useLibrary
-            .getState()
-            .updatePlaylist(playlist.id, { tracks: next })
-            .catch((error: unknown) => {
-                toast.error(i18n.t('library.userPlaylist.updateFailed'), { description: errorMessage(error) });
-                retry();
-            });
+        arrangeTracks(playlist.id, playlist.tracks, next).catch((error: unknown) => {
+            toast.error(i18n.t('library.userPlaylist.updateFailed'), { description: errorMessage(error) });
+            retry();
+        });
     };
     const remove = (removed: readonly Track[]) => {
         const ids = new Set(removed.map((track) => track.id));
@@ -114,6 +127,9 @@ export default function UserPlaylistPage() {
                     context={{ key: `userplaylist:${playlist.id}` }}
                     showCover
                     showAlbum
+                    aside={
+                        shared ? (index) => <AddedBy shared={shared} trackId={visible[index]?.id ?? ''} /> : undefined
+                    }
                     label={playlist.name}
                     onRemove={manual ? remove : undefined}
                     onReorder={editable ? (from, to) => save(move(playlist.tracks, from, to)) : undefined}

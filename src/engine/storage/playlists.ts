@@ -1,9 +1,12 @@
 import { i18n } from '@/i18n';
 import { uuid } from '@/lib/id';
+import { createShared, deleteShared, isGone, leaveShared, sendOps, sharedFromDoc, type SharedDoc } from '../shared/api';
+import { diffTracks, type SharedOp } from '../shared/ops';
 import type { Id, SmartRules, Track, UserPlaylist } from '../types';
 import { emitLibraryChange } from './events';
-import { deleteOne, getAll, getOne, putOne, transact } from './idb';
+import { deleteOne, getAll, getOne, putOne, request, transact } from './idb';
 import type { StoredTrack, StoredUserPlaylist } from './stored';
+import { encodeTrack } from './wire';
 import { decodeUserPlaylist, encodeUserPlaylist, storedPlaylistTracks } from './wire-playlists';
 
 const STORE = 'user_playlists';
@@ -108,11 +111,71 @@ export const getPlaylists = async ({ includeTracks = false } = {}): Promise<User
     return raw.map((p) => listing(p, includeTracks)).sort((a, b) => b.createdAt - a.createdAt);
 };
 
+export const saveShared = async (doc: SharedDoc, account: Id): Promise<UserPlaylist> => {
+    const incoming = sharedFromDoc(doc, account);
+    const next = await transact(STORE, 'readwrite', async (tx) => {
+        const store = tx.objectStore(STORE);
+        const raw = await request(store.get(doc.id) as IDBRequest<StoredUserPlaylist | undefined>);
+        const known = raw && decodeUserPlaylist(raw);
+        if (known?.shared?.account === account && known.shared.rev > doc.rev) return known;
+        const fresh = withMetadata({
+            ...incoming,
+            ...(known && incoming.shared?.owner && { createdAt: known.createdAt }),
+        });
+        store.put(encodeUserPlaylist(fresh));
+        return fresh;
+    });
+    emitLibraryChange({ type: 'playlist', action: 'update', playlist: next, local: true });
+    return next;
+};
+
+export const sharedRevisions = async (): Promise<{ id: Id; rev: number; account: Id }[]> =>
+    (await getAll<StoredUserPlaylist>(STORE)).flatMap((raw) => {
+        const { shared } = decodeUserPlaylist({ ...raw, tracks: undefined });
+        return shared ? [{ id: String(raw.id), rev: shared.rev, account: shared.account }] : [];
+    });
+
+export const forgetShared = async (id: Id): Promise<void> => {
+    const playlist = await getPlaylist(id);
+    if (!playlist?.shared) return;
+    await deleteOne(STORE, id);
+    emitLibraryChange({ type: 'playlist', action: 'delete', playlist, local: true });
+};
+
+export const forgetSharedExcept = async (account: Id | null): Promise<void> => {
+    for (const row of await sharedRevisions()) if (row.account !== account) await forgetShared(row.id);
+};
+
+const editShared = async (playlist: UserPlaylist, ops: readonly SharedOp[]): Promise<UserPlaylist> =>
+    playlist.shared && ops.length ? saveShared(await sendOps(playlist.id, ops), playlist.shared.account) : playlist;
+
+export const sharePlaylist = async (id: Id, account: Id, displayName?: string): Promise<UserPlaylist> =>
+    saveShared(await createShared(await requirePlaylist(id), displayName), account);
+
 const savePlaylist = (playlist: UserPlaylist): Promise<UserPlaylist> =>
     save({ ...playlist, updatedAt: Date.now() }, 'update');
 
-export const updatePlaylist = async (id: Id, patch: PlaylistPatch): Promise<UserPlaylist> =>
-    savePlaylist({ ...(await requirePlaylist(id)), ...patch });
+const detailOps = ({ name, description, cover, isPublic }: PlaylistPatch): SharedOp[] => {
+    const edit = {
+        ...(name !== undefined && { name }),
+        ...(description !== undefined && { description }),
+        ...(cover !== undefined && { cover: cover ?? '' }),
+        ...(isPublic !== undefined && { isPublic }),
+    };
+    return Object.keys(edit).length ? [{ op: 'edit', ...edit }] : [];
+};
+
+export const updatePlaylist = async (id: Id, patch: PlaylistPatch): Promise<UserPlaylist> => {
+    const playlist = await requirePlaylist(id);
+    if (!playlist.shared) return savePlaylist({ ...playlist, ...patch });
+    const tracks = patch.tracks ? diffTracks(playlist.tracks, patch.tracks) : [];
+    return editShared(playlist, [...detailOps(patch), ...tracks]);
+};
+
+export const arrangeTracks = async (id: Id, from: readonly Track[], to: Track[]): Promise<UserPlaylist> => {
+    const playlist = await requirePlaylist(id);
+    return playlist.shared ? editShared(playlist, diffTracks(from, to)) : updatePlaylist(id, { tracks: to });
+};
 
 export const saveSmartTracks = async (playlist: UserPlaylist, tracks: Track[]): Promise<UserPlaylist> => {
     if (playlist.isPublic) return updatePlaylist(playlist.id, { tracks });
@@ -125,17 +188,25 @@ export const saveSmartTracks = async (playlist: UserPlaylist, tracks: Track[]): 
 export const addTracksToPlaylist = async (id: Id, tracks: readonly Track[]): Promise<UserPlaylist> => {
     const playlist = await requirePlaylist(id);
     if (playlist.smart) return playlist;
+    if (playlist.shared)
+        return tracks.length ? editShared(playlist, [{ op: 'add', tracks: tracks.map(encodeTrack) }]) : playlist;
     const merged = uniqueTracks([...playlist.tracks, ...tracks]);
     return merged.length === playlist.tracks.length ? playlist : savePlaylist({ ...playlist, tracks: merged });
 };
 
 export const removeTrackFromPlaylist = async (id: Id, trackId: Id): Promise<UserPlaylist> => {
     const playlist = await requirePlaylist(id);
+    if (playlist.shared) return editShared(playlist, [{ op: 'remove', ids: [trackId] }]);
     return savePlaylist({ ...playlist, tracks: playlist.tracks.filter((t) => t.id !== trackId) });
 };
 
 export const deletePlaylist = async (id: Id): Promise<void> => {
     const playlist = await getPlaylist(id);
+    if (playlist?.shared) {
+        await (playlist.shared.owner ? deleteShared(id) : leaveShared(id)).catch((error: unknown) => {
+            if (!isGone(error)) throw error;
+        });
+    }
     await deleteOne(STORE, id);
     if (playlist) emitLibraryChange({ type: 'playlist', action: 'delete', playlist });
 };

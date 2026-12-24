@@ -81,7 +81,7 @@ const loadRecord = async (record: CloudRecord, signal: AbortSignal): Promise<voi
             user_playlists: Object.values(record.userPlaylists),
             user_folders: Object.values(record.userFolders),
         },
-        { clear: true, signal }
+        { clear: true, keepShared: true, signal }
     );
     signal.throwIfAborted();
     rememberKnown(record);
@@ -92,7 +92,8 @@ const syncing = new WeakMap<AbortSignal, Promise<void>>();
 const runMerge = async (signal: AbortSignal): Promise<void> => {
     const cloud = await fetchCloudRecord({ fresh: true });
     signal.throwIfAborted();
-    const local = await exportLibrary();
+    const { user_playlists, ...local } = await exportLibrary();
+    const ownPlaylists = user_playlists.filter((playlist) => !playlist.shared);
     signal.throwIfAborted();
     const repair = longIdRepair([
         cloud,
@@ -103,7 +104,7 @@ const runMerge = async (signal: AbortSignal): Promise<void> => {
                 artists: indexed(local.favorites_artists),
             },
             history: local.history_tracks,
-            userPlaylists: indexed(local.user_playlists),
+            userPlaylists: indexed(ownPlaylists),
         },
     ]);
     const repaired = {
@@ -162,7 +163,7 @@ const runMerge = async (signal: AbortSignal): Promise<void> => {
     const userFolders = { ...cloud.userFolders };
     const playlistsChanged = [
         Object.entries(userPlaylists).some(([id, playlist]) => playlist !== cloud.userPlaylists[id]),
-        mergeMissing(userPlaylists, local.user_playlists.map(repair.playlist), byId, removed('userPlaylists')),
+        mergeMissing(userPlaylists, ownPlaylists.map(repair.playlist), byId, removed('userPlaylists')),
     ].some(Boolean);
     const foldersChanged = mergeMissing(userFolders, local.user_folders, byId, removed('userFolders'));
     const history = mergeHistory(cloud.history, local.history_tracks).map((entry) => repair.item('track', entry));
@@ -219,7 +220,8 @@ const patchFor = async (change: LibraryChange): Promise<CloudPatch | null> => {
         if (change.push) await mergeCloudLibrary();
         return null;
     }
-    if (change.type === 'playlist' && change.local) return null;
+    const shared = change.type === 'playlist' && change.playlist.shared !== undefined;
+    if (change.type === 'playlist' && change.local && !shared) return null;
     const record = await fetchCloudRecord();
     switch (change.type) {
         case 'favorite': {
@@ -242,8 +244,9 @@ const patchFor = async (change: LibraryChange): Promise<CloudPatch | null> => {
                     : [],
             };
         case 'playlist': {
+            if (shared && !record.userPlaylists[change.playlist.id]) return null;
             const userPlaylists = { ...record.userPlaylists };
-            if (change.action === 'delete') delete userPlaylists[change.playlist.id];
+            if (shared || change.action === 'delete') delete userPlaylists[change.playlist.id];
             else userPlaylists[change.playlist.id] = encodeUserPlaylist(change.playlist);
             return { userPlaylists };
         }

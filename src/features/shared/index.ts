@@ -4,15 +4,25 @@ export { renderAlbum, renderArtist } from './cardRenderers';
 export { CardShelf } from './CardShelf';
 export { AlbumCard, ArtistCard, MixCard, PlaylistCard, TrackCard, UserPlaylistCard } from './Cards';
 export { CollectionActions } from './CollectionActions';
-export { AlbumMenu, ArtistMenu, PodcastMenu } from './CollectionMenus';
+export { AlbumMenu, ArtistMenu, CollaborateItem, PodcastMenu } from './CollectionMenus';
 export { ConnectedTrackList } from './ConnectedTrackList';
+export { DisplayNameField } from './DisplayNameField';
+export { deleteUserPlaylist } from './deletePlaylist';
 export { LikeButton } from './LikeButton';
-export { openAddToPlaylist, openCreatePlaylist, openEditPlaylist, openFolderForm, openSmartPlaylist } from './modals';
+export {
+    openAddToPlaylist,
+    openCollaborate,
+    openCreatePlaylist,
+    openEditPlaylist,
+    openFolderForm,
+    openSmartPlaylist,
+} from './modals';
 export { LoadError, NoMatches, NotFound, SectionError, Unavailable } from './PageStates';
 export {
     albumPath,
     artistPath,
     coverSrc,
+    invitePath,
     podcastPath,
     trackLinkPath,
     trackPath,

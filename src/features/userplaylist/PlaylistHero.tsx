@@ -11,6 +11,7 @@ import { useCovers } from '@/stores/customCovers';
 const playlistType = (playlist: UserPlaylist, owned: boolean): MessageKey => {
     if (!owned) return 'common.nouns.playlist';
     if (playlist.smart) return 'library.userPlaylist.type.smart';
+    if (playlist.shared) return 'library.userPlaylist.type.shared';
     return playlist.isPublic ? 'library.userPlaylist.type.public' : 'library.userPlaylist.type.private';
 };
 
@@ -19,6 +20,8 @@ export function PlaylistHero(props: PlaylistActionsProps) {
     const { t } = useTranslation();
     const { playlist } = props;
     const count = playlist.tracks.length;
+    const people = props.owned ? playlist.shared?.members : undefined;
+    const owner = people?.find((member) => member.owner && !member.you)?.name;
     usePageAccent(covers.cover(playlist.cover ?? playlist.tracks[0]?.album?.cover, 80));
     return (
         <PageHeader
@@ -27,7 +30,12 @@ export function PlaylistHero(props: PlaylistActionsProps) {
             coverSlot={<PlaylistCover playlist={playlist} />}
             backdrop={covers.cover(playlist.cover ?? playlist.tracks[0]?.album?.cover, 640)}
             description={playlist.description || undefined}
-            meta={[t('common.entities.track', { count }), count > 0 && formatDuration(totalDuration(playlist.tracks))]}
+            meta={[
+                owner && t('library.userPlaylist.by', { name: owner }),
+                people && t('library.userPlaylist.people', { count: people.length }),
+                t('common.entities.track', { count }),
+                count > 0 && formatDuration(totalDuration(playlist.tracks)),
+            ]}
             actions={<PlaylistActions {...props} />}
         />
     );

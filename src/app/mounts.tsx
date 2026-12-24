@@ -15,6 +15,7 @@ import { usePalette } from '@/features/command-palette/paletteStore';
 import { ConnectMount } from '@/features/connect';
 import { SupportBanner } from '@/features/donate/SupportBanner';
 import { DownloadsIndicator } from '@/features/downloads/DownloadsIndicator';
+import { usePendingInvite } from '@/features/join/pending';
 import { LyricsPanel } from '@/features/lyrics/LyricsPanel';
 import { useLyricsPrefetch } from '@/features/lyrics/prefetch';
 import { attachOfflinePlaylistSync } from '@/features/offline/sync';
@@ -167,6 +168,7 @@ export function GlobalMounts() {
     useOfflineNotice();
     useAppearanceSync();
     useNavigationLayers();
+    usePendingInvite();
     return (
         <>
             <PlayerBarSlot>

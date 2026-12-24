@@ -8,9 +8,10 @@ interface ButtonLinkProps extends ButtonLook {
     children: ReactNode;
     icon?: ReactNode;
     external?: boolean;
+    onClick?: () => void;
 }
 
-export function ButtonLink({ href, children, icon, external = false, ...look }: ButtonLinkProps) {
+export function ButtonLink({ href, children, icon, external = false, onClick, ...look }: ButtonLinkProps) {
     const className = buttonClass(look);
     const content = (
         <>
@@ -20,13 +21,13 @@ export function ButtonLink({ href, children, icon, external = false, ...look }: 
     );
     if (external) {
         return (
-            <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+            <a href={href} className={className} onClick={onClick} target="_blank" rel="noopener noreferrer">
                 {content}
             </a>
         );
     }
     return (
-        <Link href={href} className={className}>
+        <Link href={href} className={className} onClick={onClick}>
             {content}
         </Link>
     );

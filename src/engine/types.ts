@@ -179,6 +179,24 @@ export interface SmartRules {
     limit: number | null;
 }
 
+export interface PlaylistMember {
+    id: Id;
+    owner: boolean;
+    you: boolean;
+    name: string | null;
+    username: string | null;
+    avatar: string | null;
+}
+
+export interface SharedInfo {
+    account: Id;
+    owner: boolean;
+    rev: number;
+    invite: string | null;
+    members: PlaylistMember[];
+    addedBy: Record<Id, Id>;
+}
+
 export interface UserPlaylist {
     id: Id;
     name: string;
@@ -191,6 +209,7 @@ export interface UserPlaylist {
     images: string[];
     isPublic: boolean;
     smart?: SmartRules;
+    shared?: SharedInfo;
 }
 
 export type FolderKind = 'playlist' | 'album';

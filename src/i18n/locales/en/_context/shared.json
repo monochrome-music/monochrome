@@ -98,5 +98,14 @@
         "numbered": "Anonymous name of one of several sources, numbered from 1",
         "unavailable": "Toast when the chosen source does not have a song; {{source}} is e.g. \"Source 2\"",
         "usingAutomatic": "Toast detail: the song uses the Automatic source instead"
+    },
+    "collaborate": {
+        "action": "Menu item that turns a playlist into one several people can edit",
+        "people": "Menu item for the owner: opens the member list and invite link",
+        "peopleOnly": "Menu item for members: opens the member list",
+        "unnamed": "Stands in for a member who has no display name",
+        "title": "Dialog title; {{name}} is the playlist name",
+        "turnOn": "Button: creates an invite link again after it was turned off",
+        "members": "Heading above the list of people in the playlist"
     }
 }

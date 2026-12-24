@@ -172,7 +172,12 @@
     },
     "library": {
         "folderNotFound": "Folder not found",
-        "playlistNotFound": "Playlist not found"
+        "playlistNotFound": "Playlist not found",
+        "shared": {
+            "offline": "You need to be online to change a shared playlist.",
+            "signIn": "Sign in to use shared playlists.",
+            "ownerOnly": "Only the owner can do that."
+        }
     },
     "offline": {
         "failed": "Offline download failed",

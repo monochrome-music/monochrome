@@ -115,6 +115,7 @@ export interface StoredUserPlaylist {
     images?: string[];
     isPublic?: boolean;
     smart?: unknown;
+    shared?: unknown;
 }
 
 export interface StoredItems {

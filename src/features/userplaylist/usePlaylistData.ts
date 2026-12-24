@@ -12,7 +12,7 @@ type PlaylistData =
     | { status: 'error'; error: Error }
     | { status: 'ready'; playlist: UserPlaylist; owned: boolean };
 
-type Loaded = { id: Id; version: number | null; data: PlaylistData };
+type Loaded = { id: Id; version: string | null; data: PlaylistData };
 
 const load = async (id: Id): Promise<PlaylistData> => {
     const local = await getPlaylist(id);
@@ -22,7 +22,10 @@ const load = async (id: Id): Promise<PlaylistData> => {
 };
 
 export function usePlaylistData(id: Id): [PlaylistData, (playlist: UserPlaylist) => void, () => void] {
-    const version = useLibrary((state) => state.playlists.find((playlist) => playlist.id === id)?.updatedAt ?? null);
+    const version = useLibrary((state) => {
+        const playlist = state.playlists.find((item) => item.id === id);
+        return playlist ? `${playlist.updatedAt}:${playlist.shared?.rev ?? ''}` : null;
+    });
     const [loaded, setLoaded] = useState<Loaded | null>(null);
     const [attempt, setAttempt] = useState(0);
 

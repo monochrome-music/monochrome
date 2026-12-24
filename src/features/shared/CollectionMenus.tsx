@@ -1,20 +1,32 @@
-import { Heart, HeartOff, ListFilter, Pencil, Pin, PinOff, Search, Trash2, UserRound } from 'lucide-react';
+import {
+    Heart,
+    HeartOff,
+    ListFilter,
+    LogOut,
+    Pencil,
+    Pin,
+    PinOff,
+    Search,
+    Trash2,
+    UserRound,
+    Users,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { albumCoverTarget, podcastCoverTarget } from '@/engine/covers';
 import { albumPlan, playlistPlan } from '@/engine/downloads';
 import type { Pinnable } from '@/engine/storage/pinned';
 import type { Album, Artist, FavoriteItems, FavoriteKind, Mix, Playlist, Podcast, UserPlaylist } from '@/engine/types';
-import { i18n } from '@/i18n';
 import { useIsFavorite, useLibrary } from '@/stores/library';
-import { confirm, MenuItem, MenuSeparator, toast } from '@/ui';
+import { MenuItem, MenuSeparator } from '@/ui';
 import { toggleLike } from './actions';
 import { CollectionMenuItems } from './CollectionMenuItems';
 import { BlockAlbumItem, BlockArtistItem, CopyLinkItem, OpenInNewTabItem } from './CommonMenuItems';
 import { CustomCoverItems } from './CustomCoverItems';
+import { deleteUserPlaylist } from './deletePlaylist';
 import { openInHarmony } from './harmony';
 import { loadAlbumTracks, loadUserPlaylistTracks } from './loaders';
-import { openEditPlaylist, openSmartPlaylist } from './modals';
+import { openCollaborate, openEditPlaylist, openSmartPlaylist } from './modals';
 import { albumPath, artistPath, podcastPath, userPlaylistPath } from './paths';
 
 function SaveItem<K extends FavoriteKind>({ kind, item }: { kind: K; item: FavoriteItems[K] }) {
@@ -90,20 +102,20 @@ export function MixMenu({ mix }: { mix: Mix }) {
     return <SaveItem kind="mix" item={mix} />;
 }
 
-const deleteUserPlaylist = async (playlist: UserPlaylist) => {
-    const confirmed = await confirm({
-        title: i18n.t('shared.menu.deleteConfirm.title', { name: playlist.name }),
-        description: i18n.t('shared.menu.deleteConfirm.description'),
-        confirmLabel: i18n.t('common.actions.delete'),
-        danger: true,
-    });
-    if (!confirmed) return;
-    await useLibrary.getState().deletePlaylist(playlist.id);
-    toast(i18n.t('shared.menu.deleted', { name: playlist.name }));
-};
+export function CollaborateItem({ playlist }: { playlist: UserPlaylist }) {
+    const { t } = useTranslation();
+    if (playlist.smart) return null;
+    const label = playlist.shared?.owner ? 'shared.collaborate.people' : 'shared.collaborate.peopleOnly';
+    return (
+        <MenuItem icon={<Users />} onSelect={() => openCollaborate(playlist.id)}>
+            {t(playlist.shared ? label : 'shared.collaborate.action')}
+        </MenuItem>
+    );
+}
 
 export function UserPlaylistMenu({ playlist }: { playlist: UserPlaylist }) {
     const { t } = useTranslation();
+    const member = playlist.shared && !playlist.shared.owner;
     return (
         <>
             <CollectionMenuItems
@@ -121,11 +133,14 @@ export function UserPlaylistMenu({ playlist }: { playlist: UserPlaylist }) {
                     {t('shared.smartPlaylist.editRules')}
                 </MenuItem>
             )}
-            <MenuItem icon={<Pencil />} onSelect={() => openEditPlaylist(playlist)}>
-                {t('shared.menu.editDetails')}
-            </MenuItem>
-            <MenuItem icon={<Trash2 />} danger onSelect={() => void deleteUserPlaylist(playlist)}>
-                {t('shared.menu.deletePlaylist')}
+            <CollaborateItem playlist={playlist} />
+            {!member && (
+                <MenuItem icon={<Pencil />} onSelect={() => openEditPlaylist(playlist)}>
+                    {t('shared.menu.editDetails')}
+                </MenuItem>
+            )}
+            <MenuItem icon={member ? <LogOut /> : <Trash2 />} danger onSelect={() => void deleteUserPlaylist(playlist)}>
+                {t(member ? 'shared.collaborate.leave' : 'shared.menu.deletePlaylist')}
             </MenuItem>
         </>
     );

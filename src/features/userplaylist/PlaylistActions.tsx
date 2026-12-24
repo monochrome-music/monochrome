@@ -1,4 +1,15 @@
-import { ArrowUpDown, FileJson, FileSpreadsheet, Globe, ListFilter, Pencil, Share2, Trash2 } from 'lucide-react';
+import {
+    ArrowUpDown,
+    FileJson,
+    FileSpreadsheet,
+    Globe,
+    ListFilter,
+    LogOut,
+    Pencil,
+    Share2,
+    Trash2,
+    Users,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { playlistPlan } from '@/engine/downloads';
@@ -7,7 +18,10 @@ import type { Track, UserPlaylist } from '@/engine/types';
 import { toggleOffline } from '@/features/offline/actions';
 import { CollectionOfflineItem } from '@/features/offline/OfflineMenuItems';
 import {
+    CollaborateItem,
     CollectionActions,
+    deleteUserPlaylist,
+    openCollaborate,
     openEditPlaylist,
     openSmartPlaylist,
     shareLink,
@@ -20,7 +34,7 @@ import { errorMessage } from '@/lib/error';
 import { useAuth } from '@/stores/auth';
 import { useDownloads } from '@/stores/downloads';
 import { useLibrary } from '@/stores/library';
-import { confirm, IconButton, Menu, MenuItem, MenuLabel, MenuSeparator, toast } from '@/ui';
+import { IconButton, Menu, MenuItem, MenuLabel, MenuSeparator, toast } from '@/ui';
 import { exportPlaylist } from './exportPlaylist';
 import { SORT_OPTIONS, type PlaylistSort } from './sort';
 
@@ -55,15 +69,19 @@ interface OwnerMenuItemsProps {
 
 function OwnerMenuItems({ playlist, empty, onDelete }: OwnerMenuItemsProps) {
     const { t } = useTranslation();
+    const member = playlist.shared && !playlist.shared.owner;
     return (
         <>
-            <MenuItem
-                icon={<Globe />}
-                checked={playlist.isPublic}
-                onSelect={() => void setPublic(playlist, !playlist.isPublic)}
-            >
-                {t('library.userPlaylist.menu.public')}
-            </MenuItem>
+            <CollaborateItem playlist={playlist} />
+            {!member && (
+                <MenuItem
+                    icon={<Globe />}
+                    checked={playlist.isPublic}
+                    onSelect={() => void setPublic(playlist, !playlist.isPublic)}
+                >
+                    {t('library.userPlaylist.menu.public')}
+                </MenuItem>
+            )}
             <MenuSeparator />
             <MenuItem icon={<FileSpreadsheet />} disabled={empty} onSelect={() => exportPlaylist(playlist, 'csv')}>
                 {t('library.userPlaylist.menu.exportCsv')}
@@ -72,8 +90,8 @@ function OwnerMenuItems({ playlist, empty, onDelete }: OwnerMenuItemsProps) {
                 {t('library.userPlaylist.menu.exportJson')}
             </MenuItem>
             <MenuSeparator />
-            <MenuItem icon={<Trash2 />} danger onSelect={onDelete}>
-                {t('library.userPlaylist.menu.delete')}
+            <MenuItem icon={member ? <LogOut /> : <Trash2 />} danger onSelect={onDelete}>
+                {t(member ? 'shared.collaborate.leave' : 'library.userPlaylist.menu.delete')}
             </MenuItem>
         </>
     );
@@ -117,16 +135,7 @@ export function PlaylistActions({ playlist, tracks, owned, sort, onSortChange }:
     const empty = !tracks.length;
 
     const remove = async () => {
-        const confirmed = await confirm({
-            title: t('library.userPlaylist.deleteConfirm.title', { name: playlist.name }),
-            description: t('library.userPlaylist.deleteConfirm.description'),
-            confirmLabel: t('common.actions.delete'),
-            danger: true,
-        });
-        if (!confirmed) return;
-        await useLibrary.getState().deletePlaylist(playlist.id);
-        toast(t('library.userPlaylist.deleted', { name: playlist.name }));
-        navigate('/library');
+        if (await deleteUserPlaylist(playlist)) navigate('/library');
     };
 
     return (
@@ -165,6 +174,15 @@ export function PlaylistActions({ playlist, tracks, owned, sort, onSortChange }:
                     }
                 />
             )}
+            {owned && playlist.shared && (
+                <IconButton
+                    label={t(playlist.shared.owner ? 'shared.collaborate.people' : 'shared.collaborate.peopleOnly')}
+                    icon={<Users />}
+                    variant="ghost"
+                    round
+                    onClick={() => openCollaborate(playlist.id)}
+                />
+            )}
             {owned && playlist.smart && (
                 <IconButton
                     label={t('shared.smartPlaylist.editRules')}
@@ -174,7 +192,7 @@ export function PlaylistActions({ playlist, tracks, owned, sort, onSortChange }:
                     onClick={() => openSmartPlaylist(playlist)}
                 />
             )}
-            {owned && (
+            {owned && playlist.shared?.owner !== false && (
                 <IconButton
                     label={t('library.userPlaylist.editDetails')}
                     icon={<Pencil />}

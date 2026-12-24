@@ -29,7 +29,10 @@
         "sort": {
             "by": "Menu heading for sort options (short)",
             "custom": "Sort option: the order the user arranged the playlist in"
-        }
+        },
+        "by": "Playlist page subtitle; {{name}} is the owner's display name",
+        "people": "Number of people who can edit a shared playlist",
+        "addedBy": "Tooltip on a song in a shared playlist; {{name}} is the person who added it"
     },
     "recent": {
         "clearConfirm": {

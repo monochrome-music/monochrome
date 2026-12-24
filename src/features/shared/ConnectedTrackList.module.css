@@ -22,6 +22,10 @@
     --track-cols: var(--size-md) minmax(0, 4fr) minmax(0, 3fr) 4rem calc(var(--size-sm) * 3 + var(--space-2));
 }
 
+.reorderable.list[role='list'].withAside {
+    --track-cols: var(--size-md) minmax(0, 1fr) auto 4rem calc(var(--size-sm) * 3 + var(--space-2));
+}
+
 .overlay .grip {
     opacity: 1;
     color: var(--color-fg);
@@ -92,6 +96,7 @@
     }
 
     .reorderable.list[role='list'],
+    .reorderable.list[role='list'].withAside,
     .reorderable.list[role='list'].withAlbum {
         --track-cols: var(--size-md) minmax(0, 1fr) calc(var(--size-sm) * 2 + var(--space-1));
     }

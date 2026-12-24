@@ -23,6 +23,7 @@ const Unreleased = lazy(() => import('@/features/unreleased'));
 const Podcasts = lazy(() => import('@/features/podcasts'));
 const Parties = lazy(() => import('@/features/parties'));
 const Party = lazy(() => import('@/features/party'));
+const Join = lazy(() => import('@/features/join'));
 const Donate = lazy(() => import('@/features/donate'));
 const Settings = lazy(() => import('@/features/settings'));
 const About = lazy(() => import('@/features/about'));
@@ -86,6 +87,7 @@ export function AppRoutes() {
                         <Route path="/podcasts/:id" component={Podcasts} />
                         <Route path="/parties" component={Parties} />
                         <Route path="/party/:id" component={Party} />
+                        <Route path="/join/:code" component={Join} />
                         <Route path="/donate" component={Donate} />
                         <Route path="/donate/manage/:sub" component={Donate} />
                         <Route path="/donate/:id" component={Donate} />
