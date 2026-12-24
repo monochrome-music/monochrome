@@ -85,8 +85,8 @@
         "removeAll": "Remove all downloads",
         "listLabel": "Downloaded tracks",
         "empty": {
-            "title": "No downloads yet",
-            "description": "Right-click a track, album or playlist and choose Download for offline."
+            "title": "Nothing saved for offline yet",
+            "description": "Right-click a track, album or playlist and choose Download for offline. Files you download to a folder show in Local Files instead."
         }
     },
     "userPlaylist": {
