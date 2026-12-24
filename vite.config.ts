@@ -5,6 +5,9 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import type { Plugin } from 'vite';
 
+const commit = process.env.CF_PAGES_COMMIT_SHA;
+if (commit) process.env.VITE_COMMIT_HASH ??= commit.slice(0, 7);
+
 const API_PREFIX = '/__api';
 const DAY = 24 * 60 * 60;
 

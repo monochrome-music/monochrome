@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { ButtonLink } from '@/ui';
+import { VERSION } from '@/lib/version';
 import { SettingRow } from '../rows/SettingRow';
-
-const VERSION = import.meta.env.VITE_COMMIT_HASH ?? 'dev';
 
 export function AboutRow() {
     const { t } = useTranslation();
