@@ -44,10 +44,23 @@ const nativePath = async (name: string): Promise<string> => {
 export const fileUrl = async (name: string): Promise<string | null> =>
     native ? native.convertFileSrc(await nativePath(name), 'asset') : null;
 
+const streamsFileUrls = !(
+    typeof navigator !== 'undefined' &&
+    /linux/i.test(navigator.userAgent) &&
+    !/android/i.test(navigator.userAgent)
+);
+
+export const playableFileUrl = async (name: string): Promise<string | null> => (streamsFileUrls ? fileUrl(name) : null);
+
 export const writeFile = async (name: string, data: Blob | string): Promise<number> => {
     if (native) {
         const bytes = new Uint8Array(await new Blob([data]).arrayBuffer());
-        return Number(await native.invoke('offline_save', bytes, { headers: { 'x-name': name } }));
+        const written = Number(await native.invoke('offline_save', bytes, { headers: { 'x-name': name } }));
+        if (written !== bytes.length) {
+            await native.invoke('offline_delete', { names: [name] });
+            throw new Error(`offline file ${name}: saved ${written} of ${bytes.length} bytes`);
+        }
+        return written;
     }
     const handle = await (await directory()).getFileHandle(name, { create: true });
     const writable = await handle.createWritable();

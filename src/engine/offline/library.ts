@@ -14,6 +14,7 @@ import {
     clearFiles,
     deleteFiles,
     fileUrl,
+    playableFileUrl,
     listFiles,
     offlineSupported,
     readFile,
@@ -21,6 +22,7 @@ import {
     writeFile,
     writeIndex,
 } from './files';
+import { UrlPool } from './url-pool';
 import { canSaveOffline, fileBase, newestFirst, restoreIndex, totalSize, type OfflineEntry } from './model';
 
 export interface OfflineSnapshot {
@@ -37,10 +39,12 @@ interface SaveResult {
     failed: number;
 }
 
+const MAX_AUDIO_URLS = 6;
+
 const entries = new Map<string, OfflineEntry>();
 const collections = new Map<string, string[]>();
 const pending = new Map<string, Promise<void>>();
-const audioUrls = new Map<string, string>();
+const audioUrls = new UrlPool(MAX_AUDIO_URLS);
 const listeners = new Set<() => void>();
 let ready: Promise<void> | null = null;
 let writing: Promise<unknown> = Promise.resolve();
@@ -129,11 +133,10 @@ export const offlineStream = async (
     await initOffline();
     const entry = entries.get(id);
     if (!entry) return null;
-    let url = audioUrls.get(entry.file);
-    if (!url) {
-        url = (await fileUrl(entry.file)) ?? URL.createObjectURL(await readFile(entry.file));
-        audioUrls.set(entry.file, url);
-    }
+    const url = await audioUrls.open(
+        entry.file,
+        async () => (await playableFileUrl(entry.file)) ?? URL.createObjectURL(await readFile(entry.file))
+    );
     return {
         url,
         quality: entry.quality,
@@ -142,12 +145,10 @@ export const offlineStream = async (
     };
 };
 
+export const isOfflineUrlRetired = (url: string): boolean => audioUrls.isRetired(url);
+
 const dropFiles = async (files: readonly string[]) => {
-    for (const file of files) {
-        const url = audioUrls.get(file);
-        if (url) URL.revokeObjectURL(url);
-        audioUrls.delete(file);
-    }
+    for (const file of files) audioUrls.drop(file);
     await deleteFiles(files);
 };
 

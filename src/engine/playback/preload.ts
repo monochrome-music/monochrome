@@ -1,4 +1,5 @@
 import { isCurrentSource } from '@/engine/api/source-choice';
+import { isOfflineUrlRetired } from '@/engine/offline/library';
 import type { Track } from '@/engine/types';
 import type { PlayerCore } from './core';
 import { isPreloadable, loadElement, resetElement, resolveStream, type StreamInfo } from './stream';
@@ -22,7 +23,7 @@ export class Preloader {
     get(trackId: string): StreamInfo | null {
         const cached = this.cache.get(trackId);
         if (!cached) return null;
-        if (isCurrentSource(trackId, cached.source)) return cached;
+        if (isCurrentSource(trackId, cached.source) && !isOfflineUrlRetired(cached.url)) return cached;
         this.discard(trackId);
         return null;
     }
