@@ -8,6 +8,7 @@ import { Cover, EmptyState, Modal, SearchInput } from '@/ui';
 import styles from './AddToPlaylistModal.module.css';
 import { addTracksTo } from './addToPlaylist';
 import { closeAddToPlaylist, openCreatePlaylist, useModals } from './modals';
+import { SharedMark } from './SharedMark';
 import { useCovers } from '@/stores/customCovers';
 
 const containsAll = (playlist: UserPlaylist, tracks: readonly Track[]) => {
@@ -33,7 +34,10 @@ function PlaylistOption({ playlist, added, onPick }: PlaylistOptionProps) {
                     size="sm"
                 />
                 <span className={styles.meta}>
-                    <span className={styles.name}>{playlist.name}</span>
+                    <span className={styles.name}>
+                        <SharedMark playlistId={playlist.id} />
+                        {playlist.name}
+                    </span>
                     <span className={styles.count}>
                         {t('common.entities.track', { count: playlist.numberOfTracks })}
                     </span>

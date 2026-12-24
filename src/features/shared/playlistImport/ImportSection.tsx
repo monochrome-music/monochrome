@@ -55,6 +55,7 @@ interface ImportSectionProps {
     choice: ImportChoice;
     onChange: (choice: ImportChoice) => void;
     disabled: boolean;
+    canLike: boolean;
 }
 
 interface FilePickerProps {
@@ -127,7 +128,7 @@ function CsvOptions({ choice, update, picker }: CsvOptionsProps) {
     );
 }
 
-export function ImportSection({ choice, onChange, disabled }: ImportSectionProps) {
+export function ImportSection({ choice, onChange, disabled, canLike }: ImportSectionProps) {
     const { t } = useTranslation();
     const update = (patch: Partial<ImportChoice>) => onChange({ ...choice, ...patch });
     const picker = (
@@ -156,6 +157,19 @@ export function ImportSection({ choice, onChange, disabled }: ImportSectionProps
                         {picker}
                         <p className={styles.hint}>{t(HINTS[choice.kind])}</p>
                     </>
+                )}
+                {canLike && (
+                    <label className={styles.toggle}>
+                        <span className={styles.toggleText}>
+                            <span>{t('shared.import.toLiked')}</span>
+                            <span className={styles.hint}>{t('shared.import.toLikedHint')}</span>
+                        </span>
+                        <Switch
+                            checked={choice.toLiked}
+                            disabled={disabled}
+                            onCheckedChange={(toLiked) => update({ toLiked })}
+                        />
+                    </label>
                 )}
                 <p className={styles.warn}>{t('shared.import.warning')}</p>
             </div>

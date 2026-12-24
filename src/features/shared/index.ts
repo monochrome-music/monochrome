@@ -32,6 +32,7 @@ export {
 } from './paths';
 export { playTracksFrom, type PlaySource } from './playSource';
 export { QualityBadge, TrackQualityBadge } from './QualityBadge';
+export { SharedMark } from './SharedMark';
 export { SharedModals } from './SharedModals';
 export { TrackMenu } from './TrackMenu';
 export { playCollection, usePlayCollection } from './usePlayCollection';

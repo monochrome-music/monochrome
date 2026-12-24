@@ -1,6 +1,7 @@
 import { insertFavorites } from '../storage/favorites';
 import { emitLibraryChange } from '../storage/events';
 import { createPlaylists } from '../storage/playlists';
+import type { Track } from '../types';
 import type { CsvImportResult } from './csv-import';
 
 export interface LibraryImportResult {
@@ -30,4 +31,11 @@ export const importToLibrary = async (result: CsvImportResult): Promise<LibraryI
         emitLibraryChange({ type: 'import', push: true });
     }
     return added;
+};
+
+export const importToLiked = async (tracks: readonly Track[]): Promise<{ added: number; failed: number }> => {
+    let failed = 0;
+    const added = await insertFavorites('track', [...tracks].reverse(), { onInvalid: () => failed++ });
+    if (added) emitLibraryChange({ type: 'import', push: true });
+    return { added, failed };
 };

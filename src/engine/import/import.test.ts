@@ -6,7 +6,7 @@ import { closeDatabase, setDatabaseName } from '../storage/idb';
 import { readCsvDocument } from './csv';
 import { importCsv, isLibraryImport } from './csv-import';
 import { parseJspf, parseM3u, parseXmlPlaylist, parseXspf } from './formats';
-import { importToLibrary } from './library';
+import { importToLibrary, importToLiked } from './library';
 import { findBestMatch, stringSimilarity } from './match';
 import { missingTracksCsv, missingTracksFilename, missingTracksText } from './missing';
 import { importPlaylistFile } from './playlist';
@@ -147,6 +147,18 @@ describe('CSV', () => {
             const tally = await importToLibrary(result);
             expect(tally).toMatchObject({ tracks: 1, failed: 1 });
             expect((await getFavorites('track')).map((item) => item.id)).toEqual(['1']);
+        } finally {
+            await closeDatabase();
+        }
+    });
+
+    test('likes imported songs in file order and skips ones already liked', async () => {
+        await setDatabaseName(`liked-${crypto.randomUUID()}`);
+        try {
+            const songs = ['1', '2', '3'].map((id) => track(id, `Song ${id}`, 'Artist'));
+            expect(await importToLiked(songs)).toEqual({ added: 3, failed: 0 });
+            expect((await getFavorites('track')).map((item) => item.id)).toEqual(['1', '2', '3']);
+            expect(await importToLiked(songs)).toEqual({ added: 0, failed: 0 });
         } finally {
             await closeDatabase();
         }

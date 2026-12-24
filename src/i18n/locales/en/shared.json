@@ -168,7 +168,12 @@
         "csvEnglish": "CSV headers must be in English.",
         "strictAlbum": "Strict album matching",
         "strictAlbumHint": "Only match tracks from the same album.",
-        "warning": "Matching isn't perfect, so check the playlist after importing.",
+        "toLiked": "Add to Liked Tracks",
+        "toLikedHint": "Like every song in the file instead of making a playlist.",
+        "likedTitle": "Import to Liked Tracks",
+        "likedFailed": "Could not import to Liked Tracks",
+        "action": "Import",
+        "warning": "Matching isn't perfect, so check the songs after importing.",
         "progress": "Import progress",
         "progressCount": "{{current}} / {{total}}",
         "reading": "Reading {{format}} file...",
@@ -365,6 +370,7 @@
         }
     },
     "collaborate": {
+        "mark": "Shared playlist",
         "action": "Collaborate",
         "people": "People and invite link",
         "peopleOnly": "People",

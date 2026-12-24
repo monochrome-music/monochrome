@@ -18,6 +18,7 @@ interface ImportRequest {
     kind: ImportKind;
     file: File;
     strictAlbumMatch: boolean;
+    toLiked: boolean;
 }
 
 export interface ImportOutcome {
@@ -43,7 +44,7 @@ export const librarySummary = (added: Omit<LibraryImportResult, 'failed'>, missi
 };
 
 export const runImport = async (
-    { kind, file, strictAlbumMatch }: ImportRequest,
+    { kind, file, strictAlbumMatch, toLiked }: ImportRequest,
     onProgress: ProgressHandler,
     signal: AbortSignal
 ): Promise<ImportOutcome> => {
@@ -59,7 +60,7 @@ export const runImport = async (
         album: item.album,
     }));
     const { failed } = result;
-    if (!isLibraryImport(result)) return { tracks: result.tracks, missing, failed, librarySummary: null };
+    if (toLiked || !isLibraryImport(result)) return { tracks: result.tracks, missing, failed, librarySummary: null };
     onProgress({
         current: result.total,
         total: result.total,

@@ -11,6 +11,7 @@ export interface ImportChoice {
     file: File | null;
     csvSource: CsvSource;
     strictAlbumMatch: boolean;
+    toLiked: boolean;
 }
 
 interface PlaylistImport {
@@ -20,7 +21,13 @@ interface PlaylistImport {
     run: () => Promise<ImportOutcome | null>;
 }
 
-const INITIAL: ImportChoice = { kind: 'csv', file: null, csvSource: 'spotify', strictAlbumMatch: false };
+const INITIAL: ImportChoice = {
+    kind: 'csv',
+    file: null,
+    csvSource: 'spotify',
+    strictAlbumMatch: false,
+    toLiked: false,
+};
 
 const PROGRESS_MS = 120;
 

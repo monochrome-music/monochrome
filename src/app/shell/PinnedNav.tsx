@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'wouter';
 import type { PinnedItem } from '@/engine/types';
+import { SharedMark } from '@/features/shared';
 import { useLibrary } from '@/stores/library';
 import { Cover } from '@/ui';
 import styles from './Sidebar.module.css';
@@ -27,7 +28,10 @@ function PinnedLink({ item, collapsed }: { item: PinnedItem; collapsed: boolean 
                     round={item.type === 'artist'}
                 />
             </span>
-            <span className={styles.label}>{item.name}</span>
+            <span className={styles.label}>
+                {item.type === 'user-playlist' && <SharedMark playlistId={item.id} />}
+                {item.name}
+            </span>
         </Link>
     );
 }

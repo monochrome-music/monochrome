@@ -10,6 +10,7 @@ import styles from './MediaCard.module.css';
 
 export interface MediaCardProps {
     title: string;
+    titleIcon?: ReactNode;
     subtitle?: ReactNode;
     cover?: string | null;
     collage?: (string | null | undefined)[];
@@ -47,6 +48,7 @@ function CardTitle({ title, href, onClick }: Pick<MediaCardProps, 'title' | 'hre
 
 export function MediaCard({
     title,
+    titleIcon,
     subtitle,
     cover,
     collage,
@@ -97,6 +99,7 @@ export function MediaCard({
             </div>
             <div className={styles.info}>
                 <h3 className={styles.title} title={title}>
+                    {titleIcon}
                     <CardTitle title={title} href={href} onClick={onClick} />
                 </h3>
                 {subtitle && <div className={styles.subtitle}>{subtitle}</div>}

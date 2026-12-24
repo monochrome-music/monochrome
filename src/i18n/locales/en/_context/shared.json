@@ -38,6 +38,7 @@
         },
         "import": {
             "chooseFile": "Button (short)",
+            "action": "Button (short): starts the import",
             "guideSpotify": "<link> wraps the name of the Exportify website; keep the tags",
             "guideApple": "<link> wraps the name of the TuneMyMusic website; keep the tags",
             "progressCount": "Import progress counter, e.g. '12 / 40'",

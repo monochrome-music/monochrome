@@ -9,6 +9,7 @@ import { ArtistLinks } from './ArtistLinks';
 import { AlbumMenu, ArtistMenu, MixMenu, PlaylistMenu, UserPlaylistMenu } from './CollectionMenus';
 import { loadAlbumTracks, loadUserPlaylistTracks } from './loaders';
 import { albumPath, artistPath, coverSrc, trackLinkPath, trackTitle, userPlaylistPath } from './paths';
+import { SharedMark } from './SharedMark';
 import { TrackMenu } from './TrackMenu';
 import { usePlayCollection } from './usePlayCollection';
 import { useCovers } from '@/stores/customCovers';
@@ -111,6 +112,7 @@ export function UserPlaylistCard({ playlist }: { playlist: UserPlaylist }) {
     return (
         <MenuCard
             title={playlist.name}
+            titleIcon={<SharedMark playlistId={playlist.id} />}
             subtitle={t('common.entities.track', { count: playlist.numberOfTracks })}
             cover={playlist.cover ? covers.cover(playlist.cover) : undefined}
             collage={playlist.cover ? undefined : playlist.images.map((image) => covers.cover(image, 160))}

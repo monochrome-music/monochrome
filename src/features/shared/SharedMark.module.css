@@ -1,0 +1,9 @@
+.mark {
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+    margin-inline-end: var(--space-1);
+    color: var(--color-muted);
+    vertical-align: -0.15em;
+}

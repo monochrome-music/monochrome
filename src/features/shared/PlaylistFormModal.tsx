@@ -2,6 +2,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'wouter';
 import { collageImages } from '@/engine/storage/playlists';
+import { importToLiked } from '@/engine/import';
 import type { Track } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { isAbortError } from '@/lib/async';
@@ -44,6 +45,14 @@ const createPlaylist = async (
     toast.success(i18n.t('shared.playlistForm.created', { name: created.name }));
     if (imported) reportImport(created.name, imported);
     return created;
+};
+
+const importLiked = async (runImport: () => Promise<ImportOutcome | null>) => {
+    const imported = await runImport();
+    if (!imported?.tracks.length) throw new Error(i18n.t('shared.playlistForm.noValidTracks'));
+    const { added, failed } = await importToLiked(imported.tracks);
+    toast.success(added ? i18n.t('shared.actions.likedMany', { count: added }) : i18n.t('shared.actions.alreadyLiked'));
+    reportImport(i18n.t('library.tabs.likedTracks'), { ...imported, failed: imported.failed + failed });
 };
 
 interface IdentityFieldsProps {
@@ -134,6 +143,10 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
     const tracks = form.mode === 'edit' ? form.playlist.tracks : form.tracks;
     const ids = { name: useId(), description: useId(), cover: useId(), formId: useId() };
     const { t } = useTranslation();
+    const { file, toLiked } = playlistImport.choice;
+    const ready = toLiked ? file !== null : name.trim() !== '';
+    const createTitle = toLiked ? t('shared.import.likedTitle') : t('shared.playlistForm.createTitle');
+    const createLabel = toLiked ? t('shared.import.action') : t('common.actions.create');
 
     const submit = async (event: FormEvent) => {
         event.preventDefault();
@@ -143,7 +156,7 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
             cover: cover.trim(),
             isPublic: isPublic && signedIn,
         };
-        if (!values.name) return;
+        if (!values.name && !toLiked) return;
         setSaving(true);
         try {
             if (form.mode === 'edit') {
@@ -151,6 +164,9 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
                     .getState()
                     .updatePlaylist(form.playlist.id, { ...values, cover: values.cover || null });
                 toast.success(t('shared.playlistForm.updated'));
+            } else if (toLiked) {
+                await importLiked(playlistImport.run);
+                navigate('/library');
             } else {
                 const created = await createPlaylist(form.tracks, values, playlistImport.run);
                 navigate(created ? userPlaylistPath(created.id) : '/library');
@@ -159,7 +175,7 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
         } catch (error) {
             setSaving(false);
             if (isAbortError(error)) return;
-            toast.error(t('shared.playlistForm.saveFailed'), {
+            toast.error(t(toLiked ? 'shared.import.likedFailed' : 'shared.playlistForm.saveFailed'), {
                 description: error instanceof Error ? error.message : undefined,
             });
         }
@@ -169,7 +185,7 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
         <Modal
             open
             onClose={playlistImport.progress ? () => undefined : closePlaylistForm}
-            title={form.mode === 'edit' ? t('shared.playlistForm.editTitle') : t('shared.playlistForm.createTitle')}
+            title={form.mode === 'edit' ? t('shared.playlistForm.editTitle') : createTitle}
             description={trackCountLabel(form)}
             footer={
                 <>
@@ -181,24 +197,28 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
                         type="submit"
                         form={ids.formId}
                         loading={saving}
-                        disabled={!name.trim() || uploading}
+                        disabled={!ready || uploading}
                     >
-                        {form.mode === 'edit' ? t('common.actions.save') : t('common.actions.create')}
+                        {form.mode === 'edit' ? t('common.actions.save') : createLabel}
                     </Button>
                 </>
             }
         >
             <form id={ids.formId} className={styles.form} onSubmit={submit}>
-                <IdentityFields
-                    ids={ids}
-                    cover={cover}
-                    tracks={tracks}
-                    name={name}
-                    onNameChange={setName}
-                    description={description}
-                    onDescriptionChange={setDescription}
-                />
-                <CoverField id={ids.cover} value={cover} onChange={setCover} onUploadingChange={setUploading} />
+                {!toLiked && (
+                    <>
+                        <IdentityFields
+                            ids={ids}
+                            cover={cover}
+                            tracks={tracks}
+                            name={name}
+                            onNameChange={setName}
+                            description={description}
+                            onDescriptionChange={setDescription}
+                        />
+                        <CoverField id={ids.cover} value={cover} onChange={setCover} onUploadingChange={setUploading} />
+                    </>
+                )}
                 {form.mode === 'create' && (
                     <ImportSection
                         choice={playlistImport.choice}
@@ -207,6 +227,7 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
                             if (choice.file && !name.trim()) setName(choice.file.name.replace(/\.[^.]+$/, ''));
                         }}
                         disabled={saving}
+                        canLike={!form.tracks.length}
                     />
                 )}
                 {playlistImport.progress && <ImportProgressView progress={playlistImport.progress} />}
