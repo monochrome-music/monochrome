@@ -248,6 +248,10 @@
     color: var(--color-primary);
 }
 
+.virtualList {
+    overflow-anchor: none;
+}
+
 .virtualRow {
     display: flex;
     flex-direction: column;

@@ -135,7 +135,7 @@ function VirtualRows({ rows, label, className }: RowsProps) {
             ref={list}
             role="list"
             aria-label={label}
-            className={className}
+            className={clsx(className, styles.virtualList)}
             style={{ paddingTop: before, paddingBottom: after }}
             onFocus={(event) => {
                 const index = rowIndexOf(event);
