@@ -2,6 +2,7 @@ export type { LyricsData } from './types';
 export { fetchLyrics, embeddedLyricsText } from './fetch';
 export { buildLrc } from './lrc';
 export { buildTtml } from './ttml';
+export { activeLine, lyricLines } from './lines';
 export {
     LYRICS_SETTINGS,
     LYRICS_SCALE,

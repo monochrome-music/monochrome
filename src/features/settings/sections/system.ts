@@ -30,6 +30,13 @@ export const systemTab: SettingsTab = {
         {
             title: 'settings.system.groups.general',
             items: [
+                {
+                    kind: 'custom',
+                    label: 'settings.system.shortcuts.label',
+                    description: 'settings.system.shortcuts.description',
+                    keywords: 'settings.system.shortcuts.keywords',
+                    Component: ShortcutsRow,
+                },
                 ...(isDesktop()
                     ? [
                           {
@@ -40,13 +47,6 @@ export const systemTab: SettingsTab = {
                           },
                       ]
                     : []),
-                {
-                    kind: 'custom',
-                    label: 'settings.system.shortcuts.label',
-                    description: 'settings.system.shortcuts.description',
-                    keywords: 'settings.system.shortcuts.keywords',
-                    Component: ShortcutsRow,
-                },
                 {
                     kind: 'toggle',
                     setting: 'pwaAutoUpdate',

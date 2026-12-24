@@ -128,6 +128,11 @@
         }
     },
     "tabs.discord": "short; settings tab; brand name, keep as is",
+    "discord.preview.reset": "short; button that sets every Discord status option back to default",
+    "discord.preview.listening": "Discord's own status wording; {{name}} is the app, song or artist name",
+    "discord.preview.song": "short; placeholder song name in the preview",
+    "discord.preview.artist": "short; placeholder artist name in the preview",
+    "discord.preview.album": "short; placeholder album name in the preview",
     "discord.fields.app": "short; option that shows the app's own name; keep as is",
     "discord.fields.title": "short; option",
     "discord.fields.quality": "short; option showing format, bit depth and sample rate together",

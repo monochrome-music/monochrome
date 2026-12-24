@@ -142,6 +142,8 @@
     },
     "miniplayer": {
         "open": "Open miniplayer",
-        "close": "Close miniplayer"
+        "close": "Close miniplayer",
+        "showLyrics": "Show lyrics",
+        "hideLyrics": "Hide lyrics"
     }
 }

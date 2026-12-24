@@ -597,7 +597,18 @@
         }
     },
     "discord": {
+        "preview": {
+            "label": "Preview",
+            "description": "How your profile looks to others with the current song",
+            "descriptionSample": "How your profile looks to others while a song plays",
+            "reset": "Reset to default",
+            "listening": "Listening to {{name}}",
+            "song": "Song title",
+            "artist": "Artist",
+            "album": "Album"
+        },
         "groups": {
+            "preview": "Preview",
             "status": "Status",
             "card": "Card",
             "links": "Links",

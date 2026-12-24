@@ -375,6 +375,8 @@ export const SETTINGS = {
     sonosphere: flag('sonosphere-enabled', false),
     sonosphereLoveOnLike: flag('sonosphere-love-on-like', false),
 
+    miniplayerLyrics: flag('miniplayer-lyrics', false),
+
     discordStatusText: defineSetting<'app' | 'title' | 'artist'>({
         key: 'discord-status-text',
         codec: oneOf(['app', 'title', 'artist']),

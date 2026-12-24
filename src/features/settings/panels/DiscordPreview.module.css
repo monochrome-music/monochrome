@@ -1,0 +1,123 @@
+.preview {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4);
+    gap: var(--space-2);
+}
+
+.status {
+    overflow: hidden;
+    max-width: 22rem;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.card {
+    display: flex;
+    max-width: 22rem;
+    flex-direction: column;
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    gap: var(--space-2);
+}
+
+.heading {
+    overflow: hidden;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.body {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.art {
+    position: relative;
+    width: 5rem;
+    height: 5rem;
+    flex-shrink: 0;
+}
+
+.cover {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    right: -0.25rem;
+    bottom: -0.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    box-sizing: content-box;
+    border: 3px solid var(--color-surface-2);
+    border-radius: var(--radius-full);
+    background: var(--color-surface-2);
+}
+
+.lines {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.title,
+.line {
+    overflow: hidden;
+    font-size: var(--text-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.title {
+    font-weight: var(--weight-semibold);
+}
+
+.title[data-link],
+.line[data-link] {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.progress {
+    display: flex;
+    align-items: center;
+    margin-top: var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    gap: var(--space-2);
+}
+
+.bar {
+    overflow: hidden;
+    height: 3px;
+    flex: 1;
+    border-radius: var(--radius-full);
+    background: var(--color-border-strong);
+}
+
+.fill {
+    height: 100%;
+    background: var(--color-fg);
+}
+
+.button {
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-3);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    text-align: center;
+}

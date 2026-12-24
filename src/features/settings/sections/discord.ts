@@ -1,3 +1,4 @@
+import { DiscordPreview } from '../panels/DiscordPreview';
 import { DiscordRow } from '../panels/DiscordRow';
 import { literal } from '../label';
 import type { SettingOption, SettingsTab } from '../types';
@@ -30,6 +31,17 @@ export const discordTab: SettingsTab = {
     id: 'discord',
     label: 'settings.tabs.discord',
     groups: [
+        {
+            title: 'settings.discord.groups.preview',
+            items: [
+                {
+                    kind: 'custom',
+                    label: 'settings.discord.preview.label',
+                    keywords: 'settings.discord.preview.reset',
+                    Component: DiscordPreview,
+                },
+            ],
+        },
         {
             title: 'settings.discord.groups.status',
             items: [

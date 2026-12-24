@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { Maximize2, PictureInPicture2 } from 'lucide-react';
+import { Maximize2, MicVocal, PictureInPicture2 } from 'lucide-react';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,7 @@ import { LikeButton, trackTitle } from '@/features/shared';
 import { getTrackArtists } from '@/lib/track';
 import { routeToRemote } from '@/stores/connect';
 import { usePlayer } from '@/stores/player';
+import { useSettingState } from '@/stores/settings';
 import { IconButton } from '@/ui';
 import {
     closeMiniplayer,
@@ -19,6 +20,7 @@ import {
     useMiniplayer,
 } from './miniplayerWindow';
 import styles from './Miniplayer.module.css';
+import { MiniplayerLyrics } from './MiniplayerLyrics';
 import { TransportControls } from './TransportControls';
 import { useCovers } from '@/stores/customCovers';
 
@@ -82,6 +84,9 @@ function MiniplayerView({ track, win, native }: { track: Track; win: Window; nat
     const title = trackTitle(track);
     const artists = getTrackArtists(track);
     const cover = covers.track(track, 640);
+    const [lyrics, setLyrics] = useSettingState('miniplayerLyrics');
+    const hasLyrics = track.source?.type !== 'podcast';
+    const showLyrics = lyrics && hasLyrics;
 
     useEffect(() => {
         if (!native) setMiniplayerTitle(win, `${title} · ${artists}`);
@@ -115,7 +120,8 @@ function MiniplayerView({ track, win, native }: { track: Track; win: Window; nat
     return (
         <div className={clsx(styles.root, native && styles.native)}>
             {cover && <img className={styles.backdrop} src={cover} alt="" aria-hidden="true" />}
-            {cover && <img className={styles.art} src={cover} alt="" />}
+            {cover && !showLyrics && <img className={styles.art} src={cover} alt="" />}
+            {showLyrics && <MiniplayerLyrics key={track.id} track={track} win={win} />}
             <div className={styles.shade} />
             <div className={styles.panel}>
                 <div className={styles.meta}>
@@ -127,6 +133,17 @@ function MiniplayerView({ track, win, native }: { track: Track; win: Window; nat
                             {artists}
                         </span>
                     </div>
+                    {hasLyrics && (
+                        <IconButton
+                            label={lyrics ? t('player.miniplayer.hideLyrics') : t('player.miniplayer.showLyrics')}
+                            icon={<MicVocal />}
+                            size="sm"
+                            round
+                            active={lyrics}
+                            aria-pressed={lyrics}
+                            onClick={() => setLyrics(!lyrics)}
+                        />
+                    )}
                     <LikeButton kind="track" item={track} />
                     {native && (
                         <IconButton
