@@ -1,3 +1,4 @@
+import { savedMediaUrl } from '@/engine/audio/media-url';
 import type { OfflineIndex } from './model';
 
 const DIR = 'offline';
@@ -50,7 +51,8 @@ const streamsFileUrls = !(
     !/android/i.test(navigator.userAgent)
 );
 
-export const playableFileUrl = async (name: string): Promise<string | null> => (streamsFileUrls ? fileUrl(name) : null);
+export const playableFileUrl = async (name: string): Promise<string | null> =>
+    streamsFileUrls ? fileUrl(name) : savedMediaUrl(name);
 
 export const writeFile = async (name: string, data: Blob | string): Promise<number> => {
     if (native) {

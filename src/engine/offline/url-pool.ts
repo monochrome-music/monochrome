@@ -3,7 +3,10 @@ export class UrlPool {
     private readonly opening = new Map<string, Promise<string>>();
     private readonly retired = new Set<string>();
 
-    constructor(private readonly limit: number) {}
+    constructor(
+        private readonly limit: number,
+        private readonly release: (url: string) => void = (url) => URL.revokeObjectURL(url)
+    ) {}
 
     async open(name: string, create: () => Promise<string>): Promise<string> {
         const known = this.urls.get(name);
@@ -29,7 +32,7 @@ export class UrlPool {
         this.urls.delete(name);
         if (!url) return;
         this.retired.add(url);
-        URL.revokeObjectURL(url);
+        this.release(url);
     }
 
     isRetired(url: string): boolean {

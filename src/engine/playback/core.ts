@@ -4,6 +4,7 @@ import { probeStream, servedLabel } from '@/engine/api/probe';
 import type { SessionProblem } from '@/engine/api/session';
 import { noteServed } from '@/engine/api/source-choice';
 import { audioGraph } from '@/engine/audio/graph';
+import { isDeviceMediaUrl } from '@/engine/audio/media-url';
 import { isSafari, isWebKitGtk } from '@/engine/audio/platform';
 import { getReplayGainScale, type ReplayGainValues } from '@/engine/audio/replay-gain';
 import { shouldHideTrack } from '@/engine/storage/content-blocking';
@@ -325,7 +326,7 @@ export class PlayerCore {
     }
 
     refreshServedQuality(stream: StreamInfo): void {
-        if (stream.probe || (!stream.listenId && !stream.url.startsWith('blob:'))) return;
+        if (stream.probe || (!stream.listenId && !isDeviceMediaUrl(stream.url))) return;
         void probeStream(stream.url, stream.sourceUrl).then((probe) => {
             if (!probe || this.stream !== stream) return;
             stream.probe = probe;

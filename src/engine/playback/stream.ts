@@ -3,7 +3,9 @@ import { NoSourceError } from '@/engine/api/errors';
 import { isPodcastStream } from '@/engine/api/podcasts';
 import { activeSource, type StreamSource } from '@/engine/api/source-choice';
 import { ensurePlaybackSession, withPlaybackSession } from '@/engine/api/session';
+import { createMediaUrl, hasMediaServer, releaseMediaUrl } from '@/engine/audio/media-url';
 import { offlineStream } from '@/engine/offline/library';
+import { UrlPool } from '@/engine/offline/url-pool';
 import type { ListenDescriptor, Quality, StreamProbe, Track } from '@/engine/types';
 
 export interface StreamInfo {
@@ -32,11 +34,26 @@ const directInfo = (url: string): StreamInfo => ({
     preloader: null,
 });
 
+const handedOver = new UrlPool(4, releaseMediaUrl);
+
+const localUrl = async (url: string): Promise<string> => {
+    if (!url.startsWith('blob:') || !(await hasMediaServer())) return url;
+    try {
+        return await handedOver.open(url, async () => createMediaUrl(await (await fetch(url)).blob()));
+    } catch {
+        return url;
+    }
+};
+
 const fetchBlobUrl = async (url: string): Promise<string> => {
     if (!/^https?:/.test(url)) return url;
-    try {
+    const open = async () => {
         const response = await fetch(url);
-        return response.ok ? URL.createObjectURL(await response.blob()) : url;
+        if (!response.ok) throw new Error(`audio fetch failed (${response.status})`);
+        return createMediaUrl(await response.blob());
+    };
+    try {
+        return (await hasMediaServer()) ? await handedOver.open(url, open) : await open();
     } catch {
         return url;
     }
@@ -52,7 +69,8 @@ export const resolveStream = async (
         await ensurePlaybackSession();
         return directInfo(withPlaybackSession(source.audioUrl));
     }
-    if (source.type === 'podcast' || source.type === 'local') return directInfo(source.audioUrl);
+    if (source.type === 'podcast') return directInfo(source.audioUrl);
+    if (source.type === 'local') return directInfo(await localUrl(source.audioUrl));
     const offline = await offlineStream(track.id);
     const chosen = activeSource(track.id);
     const saved = offline && { ...directInfo(offline.url), quality: offline.quality, probe: offline.probe };

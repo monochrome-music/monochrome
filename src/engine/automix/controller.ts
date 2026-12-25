@@ -1,6 +1,7 @@
 import { probeStream } from '@/engine/api/probe';
 import { activeSource, sourceScopedId } from '@/engine/api/source-choice';
 import { audioGraph } from '@/engine/audio/graph';
+import { createMediaUrl, isDeviceMediaUrl, releaseMediaUrl } from '@/engine/audio/media-url';
 import type { ReplayGainValues } from '@/engine/audio/replay-gain';
 import type { PlayerCore, PreparedPlayback } from '@/engine/playback/core';
 import { nativeOutput } from '@/engine/playback/native';
@@ -748,8 +749,8 @@ export class AutomixController {
         const source = refreshSession(info).url;
         const blob = await fetchBlob(source, job.fetches.signal);
         this.check(job);
-        const owned = !!info.listenId || /^https?:/.test(source);
-        const url = owned ? URL.createObjectURL(blob) : source;
+        const owned = !!info.listenId || (/^https?:/.test(source) && !isDeviceMediaUrl(source));
+        const url = owned ? await createMediaUrl(blob) : source;
         const probe = info.probe ?? (info.listenId ? await probeStream(source, info.sourceUrl) : null);
         const stream: StreamInfo = { ...info, url, listenId: null, attempt: 0, probe, preloader: null };
         const entry = { blob, url, owned, stream, transient: false };
@@ -1293,7 +1294,7 @@ export class AutomixController {
         if (!entry) return;
         const url = entry.url;
         if (url && this.core?.elements.some((element) => element.src === url)) return;
-        if (url && entry.owned) URL.revokeObjectURL(url);
+        if (url && entry.owned) releaseMediaUrl(url);
         this.blobs.delete(trackId);
     }
 
@@ -1305,7 +1306,7 @@ export class AutomixController {
             if (url && core?.elements.some((element) => element.src === url)) continue;
             if (url && entry.owned) {
                 if (core?.preloader.get(id)?.url === url) core.preloader.discard(id);
-                URL.revokeObjectURL(url);
+                releaseMediaUrl(url);
             }
             this.blobs.delete(id);
         }
