@@ -9,12 +9,13 @@ const isLegacyCover = (id: string | null | undefined): id is string => typeof id
 
 const isDirect = (id: string) => /^(?:https?:|blob:|data:|assets\/|\/)/.test(id);
 
-export const imageUrl = (id: string | null | undefined, size: number | string = 320): string => {
+export const onlineImageUrl = (id: string | null | undefined, size: number | string = 320): string => {
     if (!id) return COVER_PLACEHOLDER;
-    const offline = offlineCoverUrl(id);
-    if (offline) return offline;
     if (isDirect(id)) return id;
     if (!isLegacyCover(id)) return COVER_PLACEHOLDER;
     const px = Math.max(80, Math.min(1280, parseInt(String(size), 10) || 320));
     return `${API_ROOT}/default/proxy/l/${id.toLowerCase()}/${px}`;
 };
+
+export const imageUrl = (id: string | null | undefined, size: number | string = 320): string =>
+    (id && offlineCoverUrl(id)) || onlineImageUrl(id, size);

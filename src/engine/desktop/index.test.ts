@@ -2,6 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const getTrack = vi.fn();
 vi.mock('@/engine/api/catalog', () => ({ getTrack }));
+vi.mock('@/engine/offline/covers', () => ({
+    offlineCoverUrl: (cover: string) => (cover.includes('/saved') ? 'blob:http://tauri.localhost/1' : undefined),
+}));
 
 const long = `https://covers.test/${'a'.repeat(280)}.jpg`;
 const short = 'https://covers.test/a.jpg';
@@ -30,6 +33,13 @@ describe('Discord cover', () => {
 
     it('sends a short cover as it is', async () => {
         expect(await play({ id: 'x:1', title: 'A', album: { cover: short } })).toBe(short);
+        expect(getTrack).not.toHaveBeenCalled();
+    });
+
+    it('sends the online cover of a song saved for offline', async () => {
+        const saved = 'https://covers.test/saved.jpg';
+        getTrack.mockResolvedValue({ album: { cover: saved } });
+        expect(await play({ id: 'x:4', title: 'A', album: { cover: saved } })).toBe(saved);
         expect(getTrack).not.toHaveBeenCalled();
     });
 

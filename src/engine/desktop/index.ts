@@ -1,5 +1,5 @@
 import { getTrack } from '@/engine/api/catalog';
-import { imageUrl } from '@/engine/api/images';
+import { onlineImageUrl } from '@/engine/api/images';
 import { audioGraph } from '@/engine/audio/graph';
 import type { Player } from '@/engine/playback/player';
 import type { PlayerEvents } from '@/engine/playback/types';
@@ -45,7 +45,7 @@ const artworkById = new Map<string, string>();
 
 const presenceArtwork = async (track: Track): Promise<string> => {
     const usable = (url: string) => url.startsWith('https://') && url.length <= MAX_ARTWORK;
-    const saved = track.album?.cover ? imageUrl(track.album.cover, 640) : '';
+    const saved = track.album?.cover ? onlineImageUrl(track.album.cover, 640) : '';
     if (usable(saved)) return saved;
     const id = String(track.id);
     const known = artworkById.get(id);
@@ -53,7 +53,7 @@ const presenceArtwork = async (track: Track): Promise<string> => {
     if (!id.startsWith('x:')) return '';
     try {
         const { album } = await getTrack(id, { signal: AbortSignal.timeout(4000) });
-        const url = album?.cover ? imageUrl(album.cover, 640) : '';
+        const url = album?.cover ? onlineImageUrl(album.cover, 640) : '';
         artworkById.set(id, usable(url) ? url : '');
         return artworkById.get(id) ?? '';
     } catch {
