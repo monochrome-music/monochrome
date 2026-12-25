@@ -46,9 +46,9 @@ afterEach(() => {
 describe('playUrl', () => {
     test('builds the conductor play URL', () => {
         expect(playUrl('x:abc_DEF-123', 'LOSSLESS')).toBe(
-            'https://conductor.monochrome.st/v2/play/x%3Aabc_DEF-123?q=lossless'
+            'https://api.jukebox.work/v2/play/x%3Aabc_DEF-123?q=lossless'
         );
-        expect(playUrl(ID, 'HIGH', 'r1')).toBe(`https://conductor.monochrome.st/v2/play/${ID}?q=high&failed=r1`);
+        expect(playUrl(ID, 'HIGH', 'r1')).toBe(`https://api.jukebox.work/v2/play/${ID}?q=high&failed=r1`);
     });
 });
 

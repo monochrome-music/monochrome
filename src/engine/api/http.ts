@@ -3,7 +3,7 @@ import { getSetting } from '../storage/settings';
 import { DEV_MODE_DEFAULT_URL, SETTINGS } from '../storage/settings-schema';
 import { ApiError, NotFoundError } from './errors';
 
-export const API_ROOT = 'https://conductor.monochrome.st';
+export const API_ROOT = 'https://api.jukebox.work';
 const CATALOG_URL = `${API_ROOT}/catalog`;
 
 const RETRYABLE = new Set([502, 503, 504]);

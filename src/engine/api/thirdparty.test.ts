@@ -4,7 +4,7 @@ const session = vi.hoisted(() => ({ token: 'tok' as string | null }));
 
 vi.mock('./session', () => ({
     withPlaybackSession: (url: string) => {
-        if (!session.token || !url.startsWith('https://conductor.monochrome.st/')) return url;
+        if (!session.token || !url.startsWith('https://api.jukebox.work/')) return url;
         const parsed = new URL(url);
         parsed.searchParams.set('s', session.token);
         return parsed.toString();
@@ -36,7 +36,7 @@ describe('third-party proxy', () => {
         expect(calls).toHaveLength(1);
         const url = new URL(calls[0]!.url);
         expect(url.origin + url.pathname).toBe(
-            'https://conductor.monochrome.st/v2/x/translate.googleapis.com/translate_a/single'
+            'https://api.jukebox.work/v2/x/translate.googleapis.com/translate_a/single'
         );
         expect(url.searchParams.get('q')).toBe('a');
         expect(url.searchParams.get('s')).toBe('tok');
@@ -53,7 +53,7 @@ describe('third-party proxy', () => {
         session.token = null;
         await fetch('https://api.github.com/repos/monochrome-music/desktop-app/releases/latest');
         expect(calls[0]!.url).toBe(
-            'https://conductor.monochrome.st/v2/x/api.github.com/repos/monochrome-music/desktop-app/releases/latest'
+            'https://api.jukebox.work/v2/x/api.github.com/repos/monochrome-music/desktop-app/releases/latest'
         );
     });
 
@@ -75,7 +75,7 @@ describe('third-party proxy', () => {
             url.includes('conductor') ? new Response('{"error":"UPSTREAM"}', { status: 502 }) : new Response('direct');
         const res = await fetch('https://api.dicebear.com/9.x/identicon/svg?seed=x');
         expect(await res.text()).toBe('direct');
-        expect(calls.map((c) => new URL(c.url).hostname)).toEqual(['conductor.monochrome.st', 'api.dicebear.com']);
+        expect(calls.map((c) => new URL(c.url).hostname)).toEqual(['api.jukebox.work', 'api.dicebear.com']);
     });
 
     test('passes upstream answers through, including misses', async () => {
