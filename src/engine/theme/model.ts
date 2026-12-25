@@ -37,7 +37,7 @@ export interface ThemeSpec {
         covers: (typeof COVER_SHAPES)[number];
         headings: (typeof TEXT_CASES)[number];
     };
-    effects: { blur: boolean; shadows: boolean; glow: number; borders: boolean };
+    effects: { blur: boolean; glass: boolean; shadows: boolean; glow: number; borders: boolean };
 }
 
 export const RANGES = {
@@ -68,7 +68,7 @@ export const DEFAULT_THEME: ThemeSpec = {
     fonts: { body: 'Inter', display: '' },
     scale: { text: 1, radius: 1, density: 1, weight: 1 },
     layout: { sidebar: 'left', player: 'floating', cards: 'medium', covers: 'rounded', headings: 'normal' },
-    effects: { blur: true, shadows: true, glow: 0, borders: true },
+    effects: { blur: true, glass: true, shadows: true, glow: 0, borders: true },
 };
 
 const HEX = /^#[0-9a-f]{6}$/;
@@ -193,6 +193,7 @@ export const validateTheme = (input: unknown): ThemeSpec => {
         },
         effects: {
             blur: flag(effectsIn.blur, true),
+            glass: flag(effectsIn.glass, flag(effectsIn.blur, true)),
             shadows: flag(effectsIn.shadows, true),
             glow: number(effectsIn.glow, RANGES.glow, 0),
             borders: flag(effectsIn.borders, true),

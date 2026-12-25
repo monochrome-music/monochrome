@@ -33,8 +33,16 @@ describe('theme model', () => {
         expect(theme.scale).toEqual({ text: 1.4, radius: 0, density: 1, weight: 1 });
         expect(theme.layout.sidebar).toBe('left');
         expect(theme.layout.player).toBe('docked');
-        expect(theme.effects).toEqual({ blur: true, shadows: true, glow: 1, borders: true });
+        expect(theme.effects).toEqual({ blur: true, glass: true, shadows: true, glow: 1, borders: true });
         expect(Object.keys(theme)).not.toContain('css');
+    });
+
+    it('lets a theme set Liquid Glass and follows blur when it does not', () => {
+        const glass = (effects: object) => validateTheme({ effects }).effects.glass;
+        expect(glass({})).toBe(true);
+        expect(glass({ blur: false })).toBe(false);
+        expect(glass({ blur: false, glass: true })).toBe(true);
+        expect(glass({ blur: true, glass: false })).toBe(false);
     });
 
     it('keeps text readable against the background', () => {

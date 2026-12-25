@@ -66,6 +66,7 @@
                 "radius": "Roundness",
                 "density": "Spacing",
                 "blur": "Blur",
+                "glass": "Liquid Glass (phone apps)",
                 "shadows": "Shadows",
                 "borders": "Borders",
                 "glow": "Glow",

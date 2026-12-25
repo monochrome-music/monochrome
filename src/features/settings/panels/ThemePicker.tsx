@@ -36,7 +36,7 @@ const P = 'settings.appearance.theme.studio';
 const key = (suffix: string) => `${P}.${suffix}` as MessageKey;
 
 const percent = (n: number) => `${Math.round(n * 100)}%`;
-const SWITCHES = ['blur', 'shadows', 'borders'] as const;
+const SWITCHES = ['blur', 'glass', 'shadows', 'borders'] as const;
 
 const sameTheme = (a: ThemeSpec, b: ThemeSpec) => encodeTheme(a) === encodeTheme(b);
 
