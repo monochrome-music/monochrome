@@ -41,11 +41,20 @@ export interface BulkStats {
     lossyTitles: string[];
 }
 
+export interface UnfinishedSection {
+    section: CollectionSection;
+    discs: number[] | null;
+    paths: readonly (string | null)[];
+    missing: readonly number[];
+}
+
 interface SectionOptions {
     quality: DownloadQuality;
     stats: BulkStats;
     signal: AbortSignal;
     meter: BulkMeter;
+    unfinished: UnfinishedSection[];
+    resume?: UnfinishedSection;
 }
 
 const resolveDiscs = async (tracks: readonly Track[], signal: AbortSignal): Promise<number[] | null> => {
@@ -113,14 +122,16 @@ export async function* sectionEntries(
     section: CollectionSection,
     options: SectionOptions
 ): AsyncGenerator<WriterEntry> {
-    const { quality, stats, signal, meter } = options;
+    const { quality, stats, signal, meter, unfinished, resume } = options;
     const { folder, tracks } = section;
     if (section.cover && getSetting(SETTINGS.playlistIncludeCover))
         yield writerEntry(`${folder}/cover.jpg`, section.cover);
-    const discs = await resolveDiscs(tracks, signal);
+    const discs = resume ? resume.discs : await resolveDiscs(tracks, signal);
     const context = section.context ?? (section.kind === 'album' ? albumContextFromTracks(null, tracks) : undefined);
     const template = getDownloadSettings().filenameTemplate;
-    const paths: (string | null)[] = tracks.map(() => null);
+    const paths: (string | null)[] = resume ? [...resume.paths] : tracks.map(() => null);
+    const wanted = resume?.missing ?? tracks.map((_, index) => index);
+    const missing: number[] = [];
     meter.resetSection();
     const download = async (track: Track) => {
         const id = meter.start(getTrackTitle(track));
@@ -135,14 +146,17 @@ export async function* sectionEntries(
             meter.finish(id);
         }
     };
-    for await (const result of settleWithRetry(tracks, download, { signal })) {
+    const items = wanted.map((index) => tracks[index] as Track);
+    for await (const result of settleWithRetry(items, download, { signal })) {
+        const index = wanted[result.index] as number;
         if (!result.ok) {
+            missing.push(index);
             stats.failed += 1;
             stats.firstError ??= result.error instanceof Error ? result.error.message : String(result.error);
             stats.failedTitles.push(displayTitle(result.item));
             continue;
         }
-        const { index, value } = result;
+        const { value } = result;
         if (value.lossy) stats.lossyTitles.push(displayTitle(result.item));
         const sequence = SEQUENCED.has(section.kind) ? index + 1 : null;
         const filename = buildTrackFilename(template, value.track, value.extension, sequence);
@@ -151,5 +165,6 @@ export async function* sectionEntries(
         yield writerEntry(`${folder}/${relative}`, value.blob);
         yield* lyricsEntries(`${folder}/${relative}`, value.lyrics, result.item);
     }
+    if (missing.length) unfinished.push({ section, discs, paths, missing: missing.sort((a, b) => a - b) });
     yield* sidecars(section, paths);
 }

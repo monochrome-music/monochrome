@@ -5,7 +5,7 @@ import type { Track } from '@/engine/types';
 import { i18n } from '@/i18n';
 import type { MessageKey } from '@/i18n/keys';
 import { getTrackArtists, getTrackTitle } from '@/lib/track';
-import { runBulk, type BulkPlan, type BulkProgress } from './bulk';
+import { bulkRunner, type BulkPlan, type BulkProgress } from './bulk';
 import { prepareBulkWriter, prepareSingleWriter } from './destination';
 import { toDownloadQuality, type DownloadQuality } from './formats';
 import { keepDownloadHistory } from './history';
@@ -77,7 +77,7 @@ export const enqueueTrackDownload = async (
 const bulkReport = (plan: BulkPlan, progress: BulkProgress): Partial<JobProgress> => {
     const sectionShare = progress.sectionTotal ? progress.done / progress.sectionTotal : 1;
     const multi = plan.sectionCount > 1;
-    const total = multi ? plan.sectionCount : progress.sectionTotal || plan.trackCount;
+    const total = multi ? progress.sectionCount : progress.sectionTotal || plan.trackCount;
     const position = multi ? progress.sectionIndex + sectionShare : progress.done;
     const current = Math.min(total, Math.floor(position));
     return {
@@ -102,6 +102,7 @@ export const enqueueBulkDownload = async (
     await loadDownloadSettings();
     const writer = await prepareBulkWriter(plan.folder);
     const quality = options.quality ?? currentDownloadQuality();
+    const run = bulkRunner(plan, quality, writer);
     return downloadManager.enqueue({
         key,
         kind: plan.kind,
@@ -109,7 +110,6 @@ export const enqueueBulkDownload = async (
         subtitle: plan.sectionCount > 1 ? `${plan.sectionCount} releases` : `${plan.trackCount} tracks`,
         cover: options.cover ?? null,
         total: plan.sectionCount > 1 ? plan.sectionCount : plan.trackCount,
-        run: ({ signal, report }) =>
-            runBulk(plan, quality, writer, { signal, onProgress: (progress) => report(bulkReport(plan, progress)) }),
+        run: ({ signal, report }) => run({ signal, onProgress: (progress) => report(bulkReport(plan, progress)) }),
     });
 };

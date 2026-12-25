@@ -17,6 +17,7 @@ export const writerEntry = (name: string, input: Blob | string): WriterEntry => 
 
 export interface DownloadWriter {
     write(files: AsyncIterable<WriterEntry>): Promise<void>;
+    remainder?: DownloadWriter;
 }
 
 const SKIPPED_INDIVIDUALLY = new Set(['m3u', 'm3u8', 'cue', 'jpg', 'png', 'nfo', 'json']);

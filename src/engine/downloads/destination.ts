@@ -56,15 +56,17 @@ export const chooseDownloadsFolder = async (): Promise<void> => {
 };
 
 export const prepareBulkWriter = async (folderName: string): Promise<DownloadWriter> => {
-    const zipName = `${folderName.split('/').pop() || 'download'}.zip`;
+    const baseName = folderName.split('/').pop() || 'download';
+    const zipName = `${baseName}.zip`;
+    const remainder = zipBlobWriter(`${baseName} (missing songs).zip`);
     const fallback = () => zipBlobWriter(zipName);
     const folder = await preferredFolder();
     if (folder) return fallbackWriter(folderWriter(folder), fallback, true);
     const { bulkDownloadMethod, forceZipBlob } = getDownloadSettings();
     if (bulkDownloadMethod === 'individual') return individualWriter;
     if (!forceZipBlob && canStreamZip())
-        return fallbackWriter(zipStreamWriter(await pickZipFile(zipName)), fallback, false);
-    return fallback();
+        return { ...fallbackWriter(zipStreamWriter(await pickZipFile(zipName)), fallback, false), remainder };
+    return { ...fallback(), remainder };
 };
 
 export const prepareSingleWriter = async (): Promise<DownloadWriter> => {

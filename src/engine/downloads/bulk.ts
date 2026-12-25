@@ -3,7 +3,7 @@ import { albumCoverTarget, customCover, customTrackCover } from '@/engine/covers
 import type { Album, Artist, Track } from '@/engine/types';
 import { isAbortError } from '@/lib/async';
 import { formatPathTemplate, sanitizeForFilename } from '@/lib/template';
-import { sectionEntries, type BulkStats, type CollectionSection } from './collection';
+import { sectionEntries, type BulkStats, type CollectionSection, type UnfinishedSection } from './collection';
 import { getCoverBlob } from './cover';
 import { releaseYear } from './filename';
 import type { DownloadQuality } from './formats';
@@ -13,6 +13,7 @@ import { getDownloadSettings } from './settings';
 import type { DownloadWriter, WriterEntry } from './writers';
 
 export interface BulkProgress extends MeterSnapshot {
+    sectionCount: number;
     sectionIndex: number;
     sectionTotal: number;
     failed: number;
@@ -140,36 +141,74 @@ interface RunBulkOptions {
     onProgress?: (progress: BulkProgress) => void;
 }
 
-export const runBulk = async (
+interface BulkRemainder {
+    stats: BulkStats;
+    unfinished: readonly UnfinishedSection[];
+}
+
+const runBulk = async (
     plan: BulkPlan,
     quality: DownloadQuality,
     writer: DownloadWriter,
-    { signal, onProgress }: RunBulkOptions
-): Promise<BulkStats> => {
-    const stats: BulkStats = { total: 0, failed: 0, firstError: null, failedTitles: [], lossyTitles: [] };
+    { signal, onProgress }: RunBulkOptions,
+    previous: BulkRemainder | null
+): Promise<BulkRemainder> => {
+    const stats: BulkStats = {
+        total: previous?.stats.total ?? 0,
+        failed: 0,
+        firstError: null,
+        failedTitles: [],
+        lossyTitles: [...(previous?.stats.lossyTitles ?? [])],
+    };
+    const unfinished: UnfinishedSection[] = [];
+    const sectionCount = previous?.unfinished.length ?? plan.sectionCount;
     const written = new Set<string>();
     let sectionIndex = 0;
     let sectionTotal = 0;
-    const report = (): void => onProgress?.({ ...meter.snapshot(), sectionIndex, sectionTotal, failed: stats.failed });
+    const report = (): void =>
+        onProgress?.({ ...meter.snapshot(), sectionCount, sectionIndex, sectionTotal, failed: stats.failed });
     const meter = new BulkMeter(report);
+    async function* section(entry: CollectionSection, resume?: UnfinishedSection): AsyncGenerator<WriterEntry> {
+        for (const path of resume?.paths ?? []) if (path) written.add(`${entry.folder}/${path}`);
+        sectionTotal = resume?.missing.length ?? entry.tracks.length;
+        const options = { quality, stats, signal, meter, unfinished, ...(resume ? { resume } : {}) };
+        for await (const file of sectionEntries(entry, options)) {
+            if (written.has(file.name)) continue;
+            written.add(file.name);
+            yield file;
+        }
+        sectionIndex += 1;
+    }
     async function* files(): AsyncGenerator<WriterEntry> {
-        for await (const section of plan.sections(signal)) {
-            stats.total += section.tracks.length;
-            sectionTotal = section.tracks.length;
-            for await (const file of sectionEntries(section, { quality, stats, signal, meter })) {
-                if (written.has(file.name)) continue;
-                written.add(file.name);
-                yield file;
-            }
-            sectionIndex += 1;
+        if (previous) {
+            for (const resume of previous.unfinished) yield* section(resume.section, resume);
+            return;
+        }
+        for await (const entry of plan.sections(signal)) {
+            stats.total += entry.tracks.length;
+            yield* section(entry);
         }
     }
     const ticker = setInterval(report, SPEED_TICK_MS);
     try {
-        await writer.write(files());
+        await (previous ? (writer.remainder ?? writer) : writer).write(files());
     } finally {
         clearInterval(ticker);
     }
     signal.throwIfAborted();
-    return stats;
+    return { stats, unfinished };
+};
+
+export const bulkRunner = (
+    plan: BulkPlan,
+    quality: DownloadQuality,
+    writer: DownloadWriter
+): ((options: RunBulkOptions) => Promise<BulkStats>) => {
+    let remainder: BulkRemainder | null = null;
+    return async (options) => {
+        const result = await runBulk(plan, quality, writer, options, remainder);
+        const { failed, total } = result.stats;
+        remainder = failed && failed < total ? result : null;
+        return result.stats;
+    };
 };
