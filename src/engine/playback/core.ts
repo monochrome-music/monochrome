@@ -2,7 +2,7 @@ import { ContentBlockedError } from '@/engine/api/errors';
 import { reportPlay } from '@/engine/api/listen-source';
 import { probeStream, servedLabel } from '@/engine/api/probe';
 import type { SessionProblem } from '@/engine/api/session';
-import { noteServed } from '@/engine/api/source-choice';
+import { isRateLimit, noteServed } from '@/engine/api/source-choice';
 import { audioGraph } from '@/engine/audio/graph';
 import { isDeviceMediaUrl } from '@/engine/audio/media-url';
 import { isSafari, isWebKitGtk } from '@/engine/audio/platform';
@@ -352,7 +352,7 @@ export class PlayerCore {
         this.error =
             session === 'rejected'
                 ? i18n.t('engine.playback.sessionFailed')
-                : session === 'limited'
+                : session === 'limited' || isRateLimit(cause)
                   ? i18n.t('engine.playback.rateLimited')
                   : track.title
                     ? i18n.t('engine.playback.unavailable', { title: track.title })

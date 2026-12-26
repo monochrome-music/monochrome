@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { NoSourceError } from '@/engine/api/errors';
-import { onSourceFallback } from '@/engine/api/source-choice';
+import { isRateLimit, onSourceFallback } from '@/engine/api/source-choice';
 import { getPlayer } from '@/engine/playback/player';
 import { sourceName } from '@/features/shared/sourceName';
 import { i18n } from '@/i18n';
@@ -13,7 +13,7 @@ export function usePlaybackNotices() {
     useEffect(
         () =>
             getPlayer().core.events.on('unavailable', (track, message, cause) => {
-                if (cause instanceof NoSourceError && cause.missing) {
+                if ((cause instanceof NoSourceError && cause.missing) || isRateLimit(cause)) {
                     toast.error(message, { duration: ERROR_DURATION_MS });
                     return;
                 }

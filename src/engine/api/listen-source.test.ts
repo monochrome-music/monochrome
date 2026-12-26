@@ -81,6 +81,18 @@ describe('requestPlay', () => {
         expect((await pending).rid).toBe('r1');
     });
 
+    test('waits longer after each rate limit', async () => {
+        vi.useFakeTimers();
+        const limited = () => new Response(null, { status: 429, headers: { 'Retry-After': '1' } });
+        const { asked } = serve([limited(), limited(), limited(), limited(), limited(), limited(), play(1)]);
+        const pending = requestPlay(ID, 'HIGH');
+        await vi.advanceTimersByTimeAsync(10_000);
+        expect(asked.length).toBeLessThan(6);
+        await vi.advanceTimersByTimeAsync(25_000);
+        expect((await pending).rid).toBe('r1');
+        expect(asked).toHaveLength(7);
+    });
+
     test('renews the session once after a 401', async () => {
         const { asked } = serve([new Response(null, { status: 401 }), play(1)]);
         expect((await requestPlay(ID, 'HIGH')).rid).toBe('r1');

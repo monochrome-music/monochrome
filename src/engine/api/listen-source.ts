@@ -55,6 +55,9 @@ const retryAfterMs = (response: Response): number => {
 
 const backoffMs = (step: number): number => Math.min(4000, 750 * step);
 
+const rateLimitMs = (response: Response, step: number): number =>
+    Math.max(retryAfterMs(response), Math.min(8000, 500 * 2 ** step) * (0.75 + Math.random() * 0.5));
+
 const renewSession = async (url: string): Promise<void> => {
     if (withPlaybackSession(url) === url) clearPlaybackSession();
     await ensurePlaybackSession(true);
@@ -109,8 +112,8 @@ export const requestPlay = async (
         }
         if (response.status === 404) throw new NoSourceError();
         if (response.status === 429 && waits < RATE_LIMIT_WAITS) {
+            await delay(rateLimitMs(response, waits), signal);
             waits += 1;
-            await delay(retryAfterMs(response), signal);
             continue;
         }
         if (response.status === 401 && !renewed) {
