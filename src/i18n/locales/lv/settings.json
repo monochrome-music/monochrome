@@ -721,6 +721,10 @@
                 "auto": "Automātiski"
             }
         },
+        "mdbMetadata": {
+            "label": "Eksperimentāli: izmantot MDB metadatiem",
+            "description": "Meklēšana, albumu un izpildītāju lapas un ieteikumi nāk no MDB, nevis no parastā kataloga. Dažas ziņas var trūkt."
+        },
         "devMode": {
             "label": "Izstrādātāja režīms",
             "description": "Novirzīt visus API pieprasījumus caur lokālu kataloga API serveri"

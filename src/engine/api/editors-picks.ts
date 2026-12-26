@@ -26,6 +26,8 @@ interface EditorsPicksSource {
 
 const resolved = new LruCache<string, Album | null>(100);
 
+export const clearEditorsPicksCache = (): void => resolved.clear();
+
 const toAlbum = (pick: RawPick): Album | null => {
     if (pick.type !== 'album' || pick.id == null || !pick.title || !pick.artist?.name) return null;
     const artist = { id: String(pick.artist.id ?? ''), name: pick.artist.name };

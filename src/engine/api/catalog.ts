@@ -22,6 +22,11 @@ const releaseInfo = new PersistentCache<ReleaseInfo>('release-info-cache-v2', RE
 const deduper = new RequestDeduper();
 const resolved = new Map<string, Track | null>();
 
+export const clearCatalogCache = (): void => {
+    releaseInfo.clear();
+    resolved.clear();
+};
+
 const enc = encodeURIComponent;
 
 const infoFromRelease = (raw: RawRelease): ReleaseInfo => {

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { setSetting } from '../storage/settings';
 import { SETTINGS } from '../storage/settings-schema';
-import { API_ROOT, catalogJson } from './http';
+import { API_ROOT, catalogJson, withMetadataSource } from './http';
 
 const requestedUrl = async (): Promise<string> => {
     const fetchMock = vi.fn<typeof fetch>(async () => new Response('{}', { status: 200 }));
@@ -9,6 +9,23 @@ const requestedUrl = async (): Promise<string> => {
     await catalogJson('/tracks/1');
     return String(fetchMock.mock.calls[0]?.[0]);
 };
+
+describe('experimental metadata', () => {
+    afterEach(() => localStorage.clear());
+
+    test('marks requests only while it is on', () => {
+        expect(withMetadataSource('/a')).toBe('/a');
+        setSetting(SETTINGS.mdbMetadata, true);
+        expect(withMetadataSource('/a')).toBe('/a?meta=mdb');
+        expect(withMetadataSource('/a?q=1')).toBe('/a?q=1&meta=mdb');
+    });
+
+    test('reaches the catalogue', async () => {
+        setSetting(SETTINGS.mdbMetadata, true);
+        expect(await requestedUrl()).toBe(`${API_ROOT}/catalog/tracks/1?meta=mdb`);
+        vi.unstubAllGlobals();
+    });
+});
 
 describe('catalogJson dev mode', () => {
     afterEach(() => {

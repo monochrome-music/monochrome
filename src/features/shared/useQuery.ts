@@ -72,6 +72,10 @@ export const invalidateQuery = (key: string): void => {
     if (!users.get(key)) emit(key, null);
 };
 
+export const clearQueries = (): void => {
+    for (const key of [...entries.keys()]) invalidateQuery(key);
+};
+
 export function useQuery<T>(key: string | null, fetcher: QueryFetcher<T>): QueryResult<T> {
     const state = useSyncExternalStore(
         useCallback((listener: () => void) => subscribe(key, listener), [key]),

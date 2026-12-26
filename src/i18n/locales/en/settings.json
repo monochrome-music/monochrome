@@ -925,6 +925,10 @@
                 "auto": "Auto"
             }
         },
+        "mdbMetadata": {
+            "label": "Experimental: use MDB for metadata",
+            "description": "Search, album and artist pages, and recommendations all come from MDB instead of the usual catalogue. Some details may be missing."
+        },
         "devMode": {
             "label": "Dev Mode",
             "description": "Route all API requests through a local catalog API server"

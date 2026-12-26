@@ -711,6 +711,10 @@
                 "auto": "Tự động"
             }
         },
+        "mdbMetadata": {
+            "label": "Thử nghiệm: dùng MDB cho siêu dữ liệu",
+            "description": "Tìm kiếm, trang album và nghệ sĩ cùng các đề xuất đến từ MDB thay vì danh mục thông thường. Một số thông tin có thể bị thiếu."
+        },
         "devMode": {
             "label": "Chế độ nhà phát triển",
             "description": "Chuyển mọi yêu cầu API qua một máy chủ API danh mục cục bộ"

@@ -721,6 +721,10 @@
                 "auto": "Automatica"
             }
         },
+        "mdbMetadata": {
+            "label": "Sperimentale: usa MDB per i metadati",
+            "description": "Ricerca, pagine di album e artisti e consigli arrivano da MDB invece che dal catalogo abituale. Alcuni dettagli potrebbero mancare."
+        },
         "devMode": {
             "label": "Modalità sviluppatore",
             "description": "Instrada tutte le richieste API tramite un server API del catalogo locale"

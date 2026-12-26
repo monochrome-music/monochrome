@@ -711,6 +711,10 @@
                 "auto": "自动"
             }
         },
+        "mdbMetadata": {
+            "label": "实验性：使用 MDB 获取元数据",
+            "description": "搜索、专辑和艺人页面以及推荐均来自 MDB，而不是平常的曲库。部分信息可能缺失。"
+        },
         "devMode": {
             "label": "开发者模式",
             "description": "将所有 API 请求通过本地曲库 API 服务器转发"

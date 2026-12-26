@@ -711,6 +711,10 @@
                 "auto": "자동"
             }
         },
+        "mdbMetadata": {
+            "label": "실험적 기능: 메타데이터에 MDB 사용",
+            "description": "검색, 앨범 및 아티스트 페이지, 추천을 기존 카탈로그 대신 MDB에서 가져와요. 일부 정보가 없을 수 있어요."
+        },
         "devMode": {
             "label": "개발자 모드",
             "description": "모든 API 요청을 로컬 카탈로그 API 서버로 보내요"

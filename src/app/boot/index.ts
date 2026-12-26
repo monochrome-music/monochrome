@@ -6,6 +6,7 @@ import { useAuth } from '@/stores/auth';
 import { initSentry } from '../sentry';
 import { initAnalytics } from './analytics';
 import { redirectLegacyHash } from './legacyHash';
+import { watchMetadataSource } from './metadataSource';
 import { startPrefetch } from './prefetch';
 import { registerPwa } from './pwa';
 
@@ -21,6 +22,7 @@ export const boot = (): void => {
     }
     installThirdPartyProxy();
     window.addEventListener('hashchange', redirectLegacyHash);
+    watchMetadataSource();
     void loadCustomCovers();
     // The password form still needs its token from the URL.
     if (allowTelemetry && !/^\/reset-password\/?$/i.test(location.pathname)) {

@@ -41,8 +41,11 @@ export const getJson = async <T>(url: string, init: RequestInit = {}): Promise<T
     return (await response.json()) as T;
 };
 
+export const withMetadataSource = (url: string): string =>
+    getSetting(SETTINGS.mdbMetadata) ? `${url}${url.includes('?') ? '&' : '?'}meta=mdb` : url;
+
 const catalogUrl = (path: string): string => {
-    if (!getSetting(SETTINGS.devMode)) return `${CATALOG_URL}${path}`;
+    if (!getSetting(SETTINGS.devMode)) return withMetadataSource(`${CATALOG_URL}${path}`);
     const base = getSetting(SETTINGS.devModeUrl).trim() || DEV_MODE_DEFAULT_URL;
     return `${base.replace(/\/+$/, '')}${path}`;
 };

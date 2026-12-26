@@ -716,6 +716,10 @@
                 "auto": "Automatisch"
             }
         },
+        "mdbMetadata": {
+            "label": "Experimenteel: MDB gebruiken voor metadata",
+            "description": "Zoeken, album- en artiestenpagina's en aanbevelingen komen van MDB in plaats van de gewone catalogus. Sommige gegevens kunnen ontbreken."
+        },
         "devMode": {
             "label": "Ontwikkelaarsmodus",
             "description": "Stuur alle API-verzoeken via een lokale catalogus-API-server"

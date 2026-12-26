@@ -721,6 +721,10 @@
                 "auto": "Automat"
             }
         },
+        "mdbMetadata": {
+            "label": "Experimental: folosește MDB pentru metadate",
+            "description": "Căutarea, paginile de albume și artiști și recomandările vin din MDB în locul catalogului obișnuit. Unele detalii pot lipsi."
+        },
         "devMode": {
             "label": "Mod dezvoltator",
             "description": "Direcționează toate cererile API printr-un server local de API pentru catalog"

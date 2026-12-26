@@ -1,7 +1,7 @@
 import { cleanString } from '@/lib/text';
 import type { Album, Artist, Track } from '../types';
 import { rememberAlbum, rememberArtist, rememberTrack } from './entities';
-import { API_ROOT, getJson } from './http';
+import { API_ROOT, getJson, withMetadataSource } from './http';
 import { normalizeAlbum, normalizeArtist, normalizeTrack } from './normalize';
 import type { RawArtist, RawRelease, RawTrack } from './raw';
 
@@ -31,7 +31,9 @@ const discover = <T>(path: string, params: Record<string, string | number | unde
     for (const [key, value] of Object.entries(params))
         if (value !== undefined && value !== '') query.set(key, String(value));
     const qs = query.toString();
-    return getJson<T>(`${DISCOVER_URL}${path}${qs ? `?${qs}` : ''}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    return getJson<T>(withMetadataSource(`${DISCOVER_URL}${path}${qs ? `?${qs}` : ''}`), {
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
 };
 
 const tracksOf = (raw: RawTrack[] = []): Track[] => {

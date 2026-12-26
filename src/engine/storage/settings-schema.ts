@@ -346,6 +346,7 @@ export const SETTINGS = {
         codec: json<StoredPosition | null>(),
         fallback: null,
     }),
+    mdbMetadata: flag('experimental-mdb-metadata', false),
     devMode: flag('dev-mode-enabled', false),
     devModeUrl: text('dev-mode-url', ''),
     analytics: flag('analytics-enabled', true),

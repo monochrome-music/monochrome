@@ -119,6 +119,12 @@ export const systemTab: SettingsTab = {
                 },
                 {
                     kind: 'toggle',
+                    setting: 'mdbMetadata',
+                    label: 'settings.system.mdbMetadata.label',
+                    description: 'settings.system.mdbMetadata.description',
+                },
+                {
+                    kind: 'toggle',
                     setting: 'devMode',
                     label: 'settings.system.devMode.label',
                     description: 'settings.system.devMode.description',

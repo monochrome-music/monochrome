@@ -711,6 +711,10 @@
                 "auto": "自動"
             }
         },
+        "mdbMetadata": {
+            "label": "實驗性：使用 MDB 取得中繼資料",
+            "description": "搜尋、專輯和藝人頁面以及推薦均來自 MDB，而不是平常的曲庫。部分資訊可能缺少。"
+        },
         "devMode": {
             "label": "開發者模式",
             "description": "將所有 API 請求轉送至本機曲庫 API 伺服器"

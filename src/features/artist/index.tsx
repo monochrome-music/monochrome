@@ -13,7 +13,7 @@ import { LibraryTracks } from './LibraryTracks';
 import { PopularTracks } from './PopularTracks';
 
 const REFILL_MS = 4000;
-const REFILL_TRIES = 3;
+const REFILL_TRIES = 6;
 
 function useRefill(id: string, page: ArtistData | undefined, reload: () => void) {
     const tries = useRef({ id, count: 0 });

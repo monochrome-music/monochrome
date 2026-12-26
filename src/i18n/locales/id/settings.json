@@ -711,6 +711,10 @@
                 "auto": "Otomatis"
             }
         },
+        "mdbMetadata": {
+            "label": "Eksperimental: gunakan MDB untuk metadata",
+            "description": "Pencarian, halaman album dan artis, serta rekomendasi berasal dari MDB, bukan katalog biasa. Beberapa detail mungkin tidak tersedia."
+        },
         "devMode": {
             "label": "Mode Developer",
             "description": "Arahkan semua permintaan API melalui server API katalog lokal"

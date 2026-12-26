@@ -36,5 +36,5 @@ export { SharedMark } from './SharedMark';
 export { SharedModals } from './SharedModals';
 export { TrackMenu } from './TrackMenu';
 export { playCollection, usePlayCollection } from './usePlayCollection';
-export { invalidateQuery, useQuery, type QueryResult } from './useQuery';
+export { clearQueries, invalidateQuery, useQuery, type QueryResult } from './useQuery';
 export { useAccentSync, usePageAccent } from './accent';

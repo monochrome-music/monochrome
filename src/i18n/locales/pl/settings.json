@@ -726,6 +726,10 @@
                 "auto": "Auto"
             }
         },
+        "mdbMetadata": {
+            "label": "Eksperymentalne: używaj MDB do metadanych",
+            "description": "Wyszukiwanie, strony albumów i wykonawców oraz rekomendacje pochodzą z MDB zamiast ze zwykłego katalogu. Może brakować niektórych informacji."
+        },
         "devMode": {
             "label": "Tryb deweloperski",
             "description": "Kieruj wszystkie żądania API przez lokalny serwer API katalogu"

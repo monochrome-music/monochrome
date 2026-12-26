@@ -716,6 +716,10 @@
                 "auto": "Otomatik"
             }
         },
+        "mdbMetadata": {
+            "label": "Deneysel: meta veriler için MDB kullan",
+            "description": "Arama, albüm ve sanatçı sayfaları ile öneriler alışılmış katalog yerine MDB'den gelir. Bazı ayrıntılar eksik olabilir."
+        },
         "devMode": {
             "label": "Geliştirici modu",
             "description": "Tüm API isteklerini yerel bir katalog API sunucusu üzerinden yönlendir"
