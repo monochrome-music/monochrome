@@ -4,6 +4,25 @@ import { LyricsManager } from '../lyrics.js';
 const manager = new LyricsManager(null);
 const track = { id: 't1', title: 'Duet Song', artist: { name: 'Singer' }, album: { title: 'Album' } };
 
+test('track downloads preserve word timing from the loaded lyrics panel', async () => {
+    const ttml = `<tt xmlns="http://www.w3.org/ns/ttml"><body><div>
+        <p begin="00:01.000" end="00:03.000"><span begin="00:01.000" end="00:02.000">Hello</span>
+        <span begin="00:02.000" end="00:03.000"> world</span></p>
+        </div></body></tt>`;
+    await manager.ensureComponentLoaded();
+    const element = document.createElement('am-lyrics');
+    element.dataset.trackId = track.id;
+    element.setAttribute('ttml', ttml);
+    document.body.appendChild(element);
+    try {
+        const lyrics = await manager.fetchLyrics(track.id, track);
+        expect(manager.generateTTMLContent(lyrics, track)).toBe(ttml);
+        expect(manager.generateLRCContent(lyrics, track)).toMatch(/\[00:01\.00\]Hello\s+world/);
+    } finally {
+        element.remove();
+    }
+});
+
 describe('generateTTMLContent', () => {
     test('returns null without synced subtitles', () => {
         expect(manager.generateTTMLContent(null, track)).toBeNull();

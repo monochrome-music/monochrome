@@ -1,7 +1,7 @@
 import { InvisibleDictionary, baseCodecFrom } from './BaseCodec';
 import { v7 } from 'uuid';
 
-export const InvisibleCodec = baseCodecFrom(InvisibleDictionary);
+const InvisibleCodec = baseCodecFrom(InvisibleDictionary);
 
 export function doTimed<T>(message: string, callback: () => T): T {
     if (import.meta.env.DEV) {
@@ -40,7 +40,7 @@ export function doTimedAsync<T, R = T extends Promise<T> ? Promise<T> : T>(
                             reject(new Error(String(err)));
                         }
                     } else {
-                        resolve(undefined as R);
+                        resolve(undefined);
                     }
                 } finally {
                     console.timeEnd(message + hiddenId);

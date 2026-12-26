@@ -1,6 +1,8 @@
 import { AUTH_BASE_URL } from './accounts/config.js';
-import { showNotification } from './downloads.js';
-import { escapeHtml } from './utils.js';
+import { showNotification } from './notifications.js';
+import { sanitizeHttpUrl } from './security.js';
+import { copyText } from './sharing.js';
+import { escapeHtml } from './text.js';
 
 const API = `${AUTH_BASE_URL}/api/donations`;
 const PENDING_KEY = 'monochrome-pending-donation';
@@ -24,10 +26,23 @@ const fmt = (n) =>
 
 const usd = (n) => Number(n).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 
+function sanitizeWalletUri(raw) {
+    if (typeof raw !== 'string') return '';
+    const trimmed = raw.trim();
+    if (!trimmed) return '';
+    try {
+        const parsed = new URL(trimmed);
+        if (['javascript:', 'data:', 'vbscript:', 'file:'].includes(parsed.protocol)) return '';
+        return parsed.href;
+    } catch {
+        return '';
+    }
+}
+
 async function api(path = '', init) {
     const res = await fetch(`${API}${path}`, init);
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw Object.assign(new Error(data.message || 'Something went wrong. Try again.'), { data });
+    if (!res.ok) throw Object.assign(new Error(data.message || 'Something Went Wrong. Try Again.'), { data });
     return data;
 }
 
@@ -48,10 +63,8 @@ export async function loadDonateGoal() {
     set('donate-goal-raised', (el) => (el.textContent = usd(g.raised)));
     set('donate-goal-target', (el) => {
         const n = Number(g.count) || 0;
-        el.textContent = `raised of ${usd(g.goal)} goal${n ? ` · ${n} donation${n === 1 ? '' : 's'}` : ''}`;
+        el.textContent = `Raised of ${usd(g.goal)} Goal${n ? ` · ${n} Donation${n === 1 ? '' : 's'}` : ''}`;
     });
-    set('sidebar-donate-goal-text', (el) => (el.textContent = `${pct.toFixed(0)}%`));
-    set('sidebar-donate-goal-progress', (el) => (el.style.width = `${pct}%`));
     set('donate-supporters', (el) => {
         const seen = new Set();
         const people = (g.supporters || []).filter((s) => {
@@ -63,14 +76,14 @@ export async function loadDonateGoal() {
         el.hidden = !people.length;
         el.innerHTML = people.length
             ? `<span class="dn-supporters-label">Thanks to</span>${people
-                  .map(
-                      (p) =>
-                          `<span class="dn-supporter">${
-                              p.avatar
-                                  ? `<img src="${escapeHtml(p.avatar)}" alt="" loading="lazy" />`
-                                  : `<span class="dn-supporter-initial">${escapeHtml((p.name || '?')[0].toUpperCase())}</span>`
-                          }${escapeHtml(p.name)}</span>`
-                  )
+                  .map((p) => {
+                      const safeAvatar = p.avatar ? sanitizeHttpUrl(p.avatar, { requireHttps: true }) : '';
+                      return `<span class="dn-supporter">${
+                          safeAvatar
+                              ? `<img src="${escapeHtml(safeAvatar)}" alt="" loading="lazy" />`
+                              : `<span class="dn-supporter-initial">${escapeHtml((p.name || '?')[0].toUpperCase())}</span>`
+                      }${escapeHtml(p.name)}</span>`;
+                  })
                   .join('')}`
             : '';
     });
@@ -93,7 +106,7 @@ function renderMin() {
     const c = selected();
     const hint = $('donate-min');
     if (!c || !hint) return;
-    hint.innerHTML = `Send at least <b>${fmt(c.min)} ${escapeHtml(c.code.toUpperCase())}</b>${
+    hint.innerHTML = `Send at Least <b>${fmt(c.min)} ${escapeHtml(c.code.toUpperCase())}</b>${
         c.minUsd ? ` (≈ ${usd(c.minUsd)})` : ''
     }`;
 }
@@ -101,10 +114,15 @@ function renderMin() {
 const ICONS = { usdttrc20: 'usdt', usdterc20: 'usdt', usdtsol: 'usdt', usdcsol: 'usdc', bnbbsc: 'bnb' };
 const NETWORKS = { usdttrc20: 'trx', usdterc20: 'eth', usdtsol: 'sol', usdcsol: 'sol', usdc: 'eth' };
 
+function safeCoinSlug(slug) {
+    return String(slug || '').replace(/[^a-z0-9_-]/gi, '');
+}
+
 function coinIcon(code) {
     const net = NETWORKS[code];
-    return `<span class="dn-coin-icon"><img src="/images/crypto/${ICONS[code] || code}.svg" alt="" />${
-        net ? `<img class="dn-coin-net" src="/images/crypto/${net}.svg" alt="" />` : ''
+    const base = safeCoinSlug(ICONS[code] || code);
+    return `<span class="dn-coin-icon"><img src="/images/crypto/${base}.svg" alt="" />${
+        net ? `<img class="dn-coin-net" src="/images/crypto/${safeCoinSlug(net)}.svg" alt="" />` : ''
     }</span>`;
 }
 
@@ -151,7 +169,9 @@ async function loadCoins() {
     btn.disabled = true;
     try {
         coins = (await api('/coins')).coins;
-        sel.innerHTML = coins.map((c) => `<option value="${c.code}">${escapeHtml(c.name)}</option>`).join('');
+        sel.innerHTML = coins
+            .map((c) => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.name)}</option>`)
+            .join('');
         picker.querySelector('.dn-coin-list').innerHTML = coins
             .map(
                 (c) =>
@@ -186,20 +206,22 @@ function stage(d) {
 function headline(d) {
     const code = d.coin.toUpperCase();
     const got = d.actuallyPaid > 0 ? `${fmt(d.actuallyPaid)} ${code}` : '';
-    if (DONE.includes(d.status))
-        return ['done', got ? `Received ${got}` : 'Donation received', 'Thank you for supporting Monochrome.'];
-    if (d.status === 'expired') return ['dead', 'Payment expired', 'Nothing arrived before the deadline.'];
-    if (DEAD.includes(d.status)) return ['dead', `Payment ${d.status}`, 'Start a new donation to try again.'];
-    if (stage(d) === 2)
+    if (DONE.includes(d.status)) {
+        return ['done', got ? `Received ${got}` : 'Donation Received', 'Thank You for Supporting Monochrome.'];
+    }
+    if (d.status === 'expired') return ['dead', 'Payment Expired', 'Nothing Arrived Before the Deadline.'];
+    if (DEAD.includes(d.status)) return ['dead', `Payment ${d.status}`, 'Start a New Donation to Try Again.'];
+    if (stage(d) === 2) {
         return [
             'progress',
-            got ? `${got} detected` : 'Payment detected',
-            'Waiting for network confirmations. You can close this page and check back any time.',
+            got ? `${got} Detected` : 'Payment Detected',
+            'Waiting for Network Confirmations. You Can Close This Page and Check Back Any Time.',
         ];
+    }
     return [
         'waiting',
-        'Waiting for your payment',
-        'This page updates by itself once the payment is seen on the network.',
+        'Waiting for Your Payment',
+        'This Page Updates Automatically Once the Payment Is Seen on the Network.',
     ];
 }
 
@@ -227,7 +249,7 @@ function pill(d) {
           : stage(d) === 2
             ? 'Confirming'
             : 'Waiting';
-    return `<span class="dn-pill ${kind}">${label}</span>`;
+    return `<span class="dn-pill ${kind}">${escapeHtml(label)}</span>`;
 }
 
 function renderHistory() {
@@ -239,7 +261,7 @@ function renderHistory() {
     box.hidden = !rows.length;
     const open = localStorage.getItem(PENDING_KEY);
     box.innerHTML = rows.length
-        ? `<h3 class="dn-section-title">Your donations</h3>${rows
+        ? `<h3 class="dn-section-title">Your Donations</h3>${rows
               .map((d) => {
                   const code = d.coin.toUpperCase();
                   const amt = d.actuallyPaid > 0 ? fmt(d.actuallyPaid) : fmt(d.payAmount);
@@ -267,13 +289,17 @@ async function loadHistory() {
             try {
                 cache.set(x.id, await api(`/${encodeURIComponent(x.id)}`));
             } catch (e) {
-                if (e.data?.code === 'NOT_FOUND')
+                if (e.data?.code === 'NOT_FOUND') {
                     localStorage.setItem(HISTORY_KEY, JSON.stringify(readHistory().filter((y) => y.id !== x.id)));
+                }
             }
         })
     );
     renderHistory();
 }
+
+const REMIND_KEY = 'monochrome-donate-reminder';
+const REMIND_PROMPTED_KEY = 'monochrome-donate-reminder-prompted';
 
 function renderPayment(d) {
     const box = $('donate-pay');
@@ -289,6 +315,7 @@ function renderPayment(d) {
     const min = fmt(d.payAmount);
     const live = kind === 'waiting' || kind === 'progress';
     const ends = kind === 'waiting' && d.expires ? new Date(d.expires).getTime() : 0;
+    const safeWallet = sanitizeWalletUri(d.walletUri);
     box.innerHTML = `
         <div class="dn-status ${kind}">
             <span class="dn-status-icon"></span>
@@ -296,31 +323,31 @@ function renderPayment(d) {
                 <div class="dn-status-title">${escapeHtml(title)}</div>
                 <div class="dn-status-sub">${escapeHtml(sub)}</div>
             </div>
-            ${ends ? '<span class="dn-countdown" title="Time left to send"></span>' : ''}
+            ${ends ? '<span class="dn-countdown" data-tooltip="Time Left to Send" aria-label="Time Left to Send"></span>' : ''}
         </div>
         ${
             kind === 'waiting'
-                ? `<p class="dn-note">Send at least <b>${min} ${escapeHtml(code)}</b> to this ${escapeHtml(
+                ? `<p class="dn-note">Send at Least <b>${min} ${escapeHtml(code)}</b> to This ${escapeHtml(
                       d.coinName || code
-                  )} address${d.extraId ? ' and include the memo' : ''}. Smaller amounts can't be processed.</p>
+                  )} Address${d.extraId ? ' and Include the Memo' : ''}. Smaller Amounts Cannot Be Processed.</p>
                    ${copyRow('Address', d.payAddress, 'dn-row-strong')}
-                   ${d.extraId ? copyRow('Memo / tag (required)', d.extraId) : ''}
+                   ${d.extraId ? copyRow('Memo / Tag (Required)', d.extraId) : ''}
                    ${copyRow(`Minimum (${code})`, min)}
                    <div class="dn-pay-actions">
-                       ${d.walletUri ? `<a class="btn-secondary" href="${escapeHtml(d.walletUri)}">Open in wallet</a>` : ''}
+                       ${safeWallet ? `<a class="btn-secondary" href="${escapeHtml(safeWallet)}">Open in Wallet</a>` : ''}
                        <button type="button" class="btn-secondary" data-act="back">Cancel</button>
                    </div>
 `
                 : `${
                       kind === 'done'
                           ? `<div class="dn-after" data-remind-prompt${localStorage.getItem(REMIND_KEY) ? ' hidden' : ''}>
-                       <p>Want a reminder to donate again next month?</p>
-                       <button type="button" class="btn-secondary" data-remind-open="crypto">Remind me</button>
+                       <p>Want a Reminder to Donate Again Next Month?</p>
+                       <button type="button" class="btn-secondary" data-remind-open="crypto">Remind Me</button>
                    </div>`
                           : ''
                   }<div class="dn-pay-actions">
                        <button type="button" class="${live ? 'btn-secondary' : 'btn-primary'}" data-act="back">${
-                           live ? 'New donation' : 'Donate again'
+                           live ? 'New Donation' : 'Donate Again'
                        }</button>
                    </div>`
         }`;
@@ -388,7 +415,7 @@ async function submit(e) {
     err.textContent = '';
     if (!c) return;
     btn.disabled = true;
-    btn.textContent = 'Creating payment…';
+    btn.textContent = 'Creating Payment…';
     try {
         const d = await api('', {
             method: 'POST',
@@ -414,9 +441,6 @@ async function submit(e) {
         btn.textContent = 'Continue';
     }
 }
-
-const REMIND_KEY = 'monochrome-donate-reminder';
-const REMIND_PROMPTED_KEY = 'monochrome-donate-reminder-prompted';
 
 function remindMethod(method, root = $('donate-remind-form')) {
     root?.querySelectorAll('[data-remind]').forEach((b) => {
@@ -480,11 +504,11 @@ async function submitRemind(e) {
     err.textContent = '';
     ok.hidden = true;
     if (!contact) {
-        err.textContent = 'Enter your Discord username, user ID, or email.';
+        err.textContent = 'Enter Your Discord Username, User ID, or Email.';
         return;
     }
     btn.disabled = true;
-    btn.textContent = 'Setting reminder…';
+    btn.textContent = 'Setting Reminder…';
     try {
         const d = await api('/remind', {
             method: 'POST',
@@ -497,8 +521,8 @@ async function submitRemind(e) {
         localStorage.setItem(REMIND_KEY, contact);
         ok.textContent =
             d.channel === 'discord'
-                ? `Reminder set. We sent ${d.name} a DM, use its Unsubscribe button to stop anytime.`
-                : `Reminder set for ${d.name}. Every email has an unsubscribe link.`;
+                ? `Reminder Set. We Sent ${d.name} a DM. Use Its Unsubscribe Button to Stop Anytime.`
+                : `Reminder Set for ${d.name}. Every Email Has an Unsubscribe Link.`;
         ok.hidden = false;
         syncRemindPrompts();
         if (form.closest('#donate-remind-modal')) setTimeout(closeRemindModal, 2500);
@@ -506,7 +530,7 @@ async function submitRemind(e) {
         err.textContent = e2.message;
     } finally {
         btn.disabled = false;
-        btn.textContent = 'Set reminder';
+        btn.textContent = 'Set Reminder';
     }
 }
 
@@ -587,13 +611,12 @@ function bind() {
         if (e.target.closest('[data-act="back"]')) return reset();
         const row = e.target.closest('[data-copy]');
         if (!row) return;
-        try {
-            await navigator.clipboard.writeText(row.dataset.copy);
+        if (await copyText(row.dataset.copy)) {
             row.classList.add('copied');
             setTimeout(() => row.classList.remove('copied'), 1200);
-            showNotification(`${row.dataset.label} copied`);
-        } catch {
-            showNotification('Failed to copy');
+            showNotification(`${row.dataset.label} Copied`);
+        } else {
+            showNotification('Could Not Copy Text', 'error');
         }
     });
 }

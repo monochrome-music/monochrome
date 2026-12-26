@@ -1,4 +1,4 @@
-export class BaseContainer<T extends object = object> {
+class BaseContainer<T extends object = object> {
     constructor(data: T) {
         Object.assign(this, data);
     }
@@ -75,7 +75,7 @@ export class PlaybackInfo extends ReplayGain {
     }
 }
 
-export class MediaMetadata extends BaseContainer {
+class MediaMetadata extends BaseContainer {
     tags: string[];
 
     constructor(data: object) {
@@ -164,7 +164,7 @@ export class EnrichedAlbum extends Album {
     }
 }
 
-export class PreparedItem extends BaseContainer {
+class PreparedItem extends BaseContainer {
     constructor(data: object) {
         super(data);
         Object.assign(this, data);
@@ -173,12 +173,6 @@ export class PreparedItem extends BaseContainer {
 export class PreparedTrack extends PreparedItem {
     type: 'track';
 
-    constructor(data: object) {
-        super(data);
-        Object.assign(this, data);
-    }
-}
-export class PreparedAlbum extends PreparedItem {
     constructor(data: object) {
         super(data);
         Object.assign(this, data);

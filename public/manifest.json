@@ -1,53 +1,52 @@
 {
-    "name": "Monochrome Music",
+    "name": "Monochrome",
     "short_name": "Monochrome",
-    "description": "A minimalist music streaming application",
+    "description": "A free, open-source player for lossless music, with pitch and speed control, synced lyrics, and no ads.",
     "start_url": "./",
     "display": "standalone",
     "display_override": ["window-controls-overlay"],
     "background_color": "#000000",
     "theme_color": "#000000",
-    "orientation": "portrait-primary",
     "icons": [
         {
             "src": "assets/icons/icon-48.webp",
-            "type": "image/png",
+            "type": "image/webp",
             "sizes": "48x48",
             "purpose": "any maskable"
         },
         {
             "src": "assets/icons/icon-72.webp",
-            "type": "image/png",
+            "type": "image/webp",
             "sizes": "72x72",
             "purpose": "any maskable"
         },
         {
             "src": "assets/icons/icon-96.webp",
-            "type": "image/png",
+            "type": "image/webp",
             "sizes": "96x96",
             "purpose": "any maskable"
         },
         {
             "src": "assets/icons/icon-128.webp",
-            "type": "image/png",
+            "type": "image/webp",
             "sizes": "128x128",
             "purpose": "any maskable"
         },
         {
             "src": "assets/icons/icon-192.webp",
-            "type": "image/png",
+            "type": "image/webp",
             "sizes": "192x192",
             "purpose": "any maskable"
         },
         {
             "src": "assets/icons/icon-256.webp",
-            "type": "image/png",
+            "type": "image/webp",
             "sizes": "256x256",
             "purpose": "any maskable"
         },
         {
             "src": "assets/icons/icon-512.webp",
-            "type": "image/png",
+            "type": "image/webp",
             "sizes": "512x512",
             "purpose": "any maskable"
         }
@@ -56,9 +55,29 @@
     "shortcuts": [
         {
             "name": "Search",
-            "short_name": "Search",
-            "description": "Search for music",
-            "url": "./#search",
+            "url": "./search",
+            "icons": [
+                {
+                    "src": "assets/96.png",
+                    "sizes": "96x96",
+                    "type": "image/png"
+                }
+            ]
+        },
+        {
+            "name": "Library",
+            "url": "./library",
+            "icons": [
+                {
+                    "src": "assets/96.png",
+                    "sizes": "96x96",
+                    "type": "image/png"
+                }
+            ]
+        },
+        {
+            "name": "Recently Played",
+            "url": "./recent",
             "icons": [
                 {
                     "src": "assets/96.png",
@@ -67,5 +86,8 @@
                 }
             ]
         }
-    ]
+    ],
+    "id": "/",
+    "lang": "en",
+    "orientation": "portrait-primary"
 }

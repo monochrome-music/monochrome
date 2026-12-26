@@ -1,282 +1,140 @@
- <p align="center">
-  <a href="https://monochrome.st">
-    <img src="https://github.com/monochrome-music/monochrome/blob/main/public/assets/512.png?raw=true" alt="Monochrome Logo" width="150px">
-  </a>
+<p align="center">
+  <img src="docs/brand/hero.png" alt="Monochrome playing an album on a computer and on a phone, in black and white" width="100%">
 </p>
 
-<h1 align="center">Monochrome</h1>
+<h3 align="center">A free music player that lives in your browser.</h3>
 
 <p align="center">
-  <strong>An open-source, privacy-respecting, ad-free music app.</strong>
-</p>
-
-<p align="center">
-  <a href="https://monochrome.st">Website</a> -
-  <a href="https://ko-fi.com/monochrometf">Donate</a> -
-  <a href="#features">Features</a> -
-  <a href="#usage">Usage</a> -
-  <a href="#self-hosting">Self-Hosting</a> -
-  <a href="CONTRIBUTING.md">Contributing</a>
+  Stream in high quality, play the music you already own, and sing along with the lyrics.<br>
+  No ads. No account needed.
 </p>
 
 <p align="center">
-  <a href="https://github.com/monochrome-music/monochrome/stargazers">
-    <img src="https://img.shields.io/github/stars/monochrome-music/monochrome?style=for-the-badge&color=ffffff&labelColor=000000" alt="GitHub stars">
-  </a>
-  <a href="https://github.com/monochrome-music/monochrome/forks">
-    <img src="https://img.shields.io/github/forks/monochrome-music/monochrome?style=for-the-badge&color=ffffff&labelColor=000000" alt="GitHub forks">
-  </a>
-  <a href="https://github.com/monochrome-music/monochrome/issues">
-    <img src="https://img.shields.io/github/issues/monochrome-music/monochrome?style=for-the-badge&color=ffffff&labelColor=000000" alt="GitHub issues">
-  </a>
+  <a href="#get-started"><b>Get Started</b></a> &nbsp;&bull;&nbsp;
+  <a href="#make-it-yours"><b>Themes</b></a> &nbsp;&bull;&nbsp;
+  <a href="#questions"><b>Questions</b></a> &nbsp;&bull;&nbsp;
+  <a href="#for-developers"><b>For Developers</b></a>
 </p>
 
----
+## Play With the Sound
 
-## What is Monochrome?
+Slow a song down. Sing it in your own key. Turn the vocals down for karaoke, or loop the hard part until you can play it. **Studio** has ten ready-made presets, and it can remember your settings for each song.
 
-**Monochrome** is an open-source, privacy-respecting, ad-free web music player. It provides a beautiful, minimalist interface for streaming high-quality music without the clutter of traditional streaming platforms.
+<img src="docs/brand/studio.png" alt="The Studio panel beside a playing song, with presets such as Lower Voice, Nightcore, and Karaoke above the speed and pitch sliders" width="100%">
 
-## Features
+## Follow Every Word
 
-### Audio Quality
+Lyrics move with the music, line by line or word by word. You can also translate them, or show them in the Latin alphabet.
 
-- High-quality High-Res/lossless audio streaming
-- Support for local music files
-- API caching for improved performance
+<img src="docs/brand/lyrics.png" alt="The lyrics panel with the current line in bright text" width="100%">
 
-### Interface
+## Bring Your Own Music
 
-- Dark, minimalist interface optimized for focus
-- Animated Album Covers For Supported Albums
-- Customizable themes & Community Theme Store
-- Accurate and unique audio visualizer
-- Offline-capable Progressive Web App (PWA)
-- Media Session API integration for system controls
+Choose a music folder and Monochrome sorts it into albums, artists, and songs, covers included. Your files stay on your device and are never uploaded.
 
-### Library & Organization
+<img src="docs/brand/library.png" alt="A library of six colourful albums from a folder on the device" width="100%">
 
-- Recently Played tracking for easy history access
-- Comprehensive Personal Library for favorites
-- Queue management with shuffle and repeat modes
-- Native Podcast support & organization
-- Playlist import from other platforms
-- Public playlists for social sharing
-- Smart recommendations for new songs, albums & artists
-- Infinite Recommendation Radio
-- Explore Page (Hot & New) for discovering newly added music and whats trending overall or within each genre
+## Make It Yours
 
-### Lyrics & Metadata
+Black and white is only the start. Pick a look with the colours of another music app, choose from 17 themes, or make your own from two colours.
 
-- Lyrics support with karaoke mode
-- Genius integration for lyrics
-- Track downloads with automatic metadata embedding
+<img src="docs/brand/looks.png" alt="The same library in six looks: black, green, red glass, black with cyan, purple, and white" width="100%">
 
-### Integrations
+<details>
+<summary><b>See All 17 Themes</b></summary>
+<br>
 
-- Account system for cross-device syncing
-- Customizable & Public Profiles
-- Real-time Listening Parties for synced playback with friends
-- Last.fm and ListenBrainz integration for scrobbling
-- OAuth support (Google, Discord, GitHub, Spotify)
-- Unreleased music from [ArtistGrid](https://artistgrid.cx)
-- Dynamic Discord Embeds
-- Artist Biography + Social Links for learning more about your favorite artists
-- Multiple API instance support with failover
+| Monochrome (Default)                                                         | Spotify                                                                | Apple Music                                                                    |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| ![Home in the Monochrome theme](docs/screenshots/themes/home-monochrome.png) | ![Home in the Spotify theme](docs/screenshots/themes/home-spotify.png) | ![Home in the Apple Music theme](docs/screenshots/themes/home-apple-music.png) |
 
-### Power User Features
+| YouTube Music                                                                      | Tidal                                                              | Amazon Music                                                                     |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| ![Home in the YouTube Music theme](docs/screenshots/themes/home-youtube-music.png) | ![Home in the Tidal theme](docs/screenshots/themes/home-tidal.png) | ![Home in the Amazon Music theme](docs/screenshots/themes/home-amazon-music.png) |
 
-- Keyboard shortcuts & Command Palette (CTRL+K) for power users
+| Deezer                                                               | SoundCloud                                                                   | White                                                              |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| ![Home in the Deezer theme](docs/screenshots/themes/home-deezer.png) | ![Home in the SoundCloud theme](docs/screenshots/themes/home-soundcloud.png) | ![Home in the White theme](docs/screenshots/themes/home-white.png) |
 
----
+| Dark                                                             | Ocean                                                              | Purple                                                               |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| ![Home in the Dark theme](docs/screenshots/themes/home-dark.png) | ![Home in the Ocean theme](docs/screenshots/themes/home-ocean.png) | ![Home in the Purple theme](docs/screenshots/themes/home-purple.png) |
 
-## Quick Start
+| Forest                                                               | Mocha                                                              | Macchiato                                                                  |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| ![Home in the Forest theme](docs/screenshots/themes/home-forest.png) | ![Home in the Mocha theme](docs/screenshots/themes/home-mocha.png) | ![Home in the Macchiato theme](docs/screenshots/themes/home-machiatto.png) |
 
-### Live Instance
+| Frappé                                                               | Latte                                                              |     |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------ | --- |
+| ![Home in the Frappé theme](docs/screenshots/themes/home-frappe.png) | ![Home in the Latte theme](docs/screenshots/themes/home-latte.png) |     |
 
-Our Recommended way to use monochrome is through our official instance:
+</details>
 
-**[monochrome.st](https://monochrome.st)**
+## And There Is More
 
-For alternative instances, check [INSTANCES.md](INSTANCES.md).
+|                                                                                               |                                                                                                 |
+| :-------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
+| **Listen Together**<br>Start a party, and everyone hears the same song at the same time.      | **Podcasts**<br>Browse shows and play full episodes at the speed you like.                      |
+| **Take It With You**<br>Download songs, albums, and playlists with covers and lyrics.         | **Tune Your Headphones**<br>Use the equalizer, with ready-made corrections for many headphones. |
+| **See Your Habits**<br>Your top songs, top artists, and listening time, kept in your browser. | **Find Things Quickly**<br>Press `Ctrl+K` to jump to any page, or sort songs by tempo and key.  |
 
----
+## Get Started
 
-## Self-Hosting
+**Want to listen right now?** Open [monochrome.st](https://monochrome.st). There is nothing to install. It is run by the [original Monochrome project](https://github.com/monochrome-music/monochrome), so it looks different and does not have everything shown on this page.
 
-NOTE: Accounts will not work on self-hosted instances. Our Appwrite authentication system only allows authorized domains.
+**Want the version on this page?** Run it on your own computer:
 
-We had to heavily customize the authentication system and write several custom scripts to support features like SMTP and Google OAuth (which are currently bugged in Appwrite). Because of this, we can no longer provide a self-hostable accounts system.
+1. Install [Node.js](https://nodejs.org/) 22 or newer.
+2. [Download this project](https://github.com/parthmital/monochrome/archive/refs/heads/main.zip) and unzip it.
+3. Open a terminal in the unzipped folder, type `npm run dev`, and press Enter.
 
-> [!WARNING]
-> You will not be able to stream music after self-hosting and placing the website on a domain. Our API is configured to only accept official instances of Monochrome so you can only stream music on localhost after self-hosting. However, if you have a working and paid HiFi API endpoint then Settings > Instances > Turn on Dev Mode > Place your endpoint there.
+The first start takes a few minutes. Monochrome then opens in your browser.
 
-### Option 1: Docker (Recommended)
+> [!NOTE]
+> On your own computer you can browse the catalogue and play your own music files. Online songs do not play there, because the streaming service only accepts approved websites.
 
-```bash
-git clone https://github.com/monochrome-music/monochrome.git
-cd monochrome/docker
-docker compose up -d
-```
+## Questions
 
-Visit `http://localhost:3000`
+**Is it really free?**
+Yes. Every feature is free, and there are no ads.
 
-### Tailscale Access
+**Do I need an account?**
+No. You can search, play, and save music without one. An account only keeps your library the same on all your devices.
 
-Visit `http://<tailscale_server_hostname_or_ip>:3000`
+**Which devices does it work on?**
+Any phone, tablet, or computer with a current browser.
 
-By default, the app uses Vite preview, which restricts access to localhost.  
-To allow access over Tailscale:
+**How good is the sound?**
+Up to 24-bit Hi-Res FLAC where the source offers it, which is more detail than a CD holds. On a slow connection you can pick a lower quality.
 
-1. Open `vite.config.js`
+**What happens to my music files?**
+They stay on your device. To find lyrics, tempo, and key, Monochrome looks up the song by its title, artist, or recording code.
 
-2. Uncomment and configure the `preview` section:
+## For Developers
 
-```js
-preview: {
-    host: true,
-    allowedHosts: ['<your_tailscale_hostname>'], // e.g. pi5.tailf5f622.ts.net
-},
-```
+Monochrome is open source, and contributions are welcome. Start with the [development guide](docs/DEVELOPMENT.md) and [how to contribute](CONTRIBUTING.md).
 
-3. Restart with a fresh container (if already running):
-
-```bash
-docker compose down
-docker compose up -d
-```
-
-For development mode and advanced setups, see [DOCKER.md](DOCKER.md).
-
-### Option 2: Manual Installation
-
-#### Prerequisites
-
-- [Bun](https://bun.sh/) (Preferred) or [Node.js](https://nodejs.org/) (Version 20+ or 22+ recommended)
-- [Git](https://git-scm.com/)
-
-#### Apple Music Search
-
-Monochrome requests an Apple Music developer token from `https://am-mint.binimum.org/token` in the browser and caches
-it locally until the JWT expires. Apple Music supplies catalog ordering and autocomplete suggestions; when token minting,
-Apple's API, or CORS is unavailable, Monochrome automatically uses its existing search ordering.
-
-When Apple exposes editorial motion artwork for a matched album, Monochrome also uses its square HLS video cover on
-album and now-playing surfaces, with the static cover retained as the fallback.
-
-#### PocketBase Schema
-
-The current PocketBase collection schema is stored in [`database/pb_schema.json`](database/pb_schema.json). Import this schema into a fresh PocketBase instance when setting up account data storage.
-
-#### Local Development
-
-1. **Clone the repository:**
-
-    ```bash
-    git clone https://github.com/monochrome-music/monochrome.git
-    cd monochrome
-    ```
-
-2. **Install dependencies:**
-
-    ```bash
-    bun install
-    # or
-    npm install # NPM is included with Node.js
-    ```
-
-3. **Start the development server:**
-
-    ```bash
-    bun run dev
-    # or
-    npm run dev
-    ```
-
-4. **Open your browser:**
-   Navigate to `http://localhost:5173/`
-
-#### Building for Production
-
-```bash
-bun run build
-# or
-npm run build
-```
-
----
-
-## Usage
-
-### Basic Usage
-
-1. Visit the [Website](https://monochrome.st) or your local development server
-2. Search for your favorite artists, albums, or tracks
-3. Click play to start streaming
-4. Use the media controls to manage playback, queue, and volume
-
-### Keyboard Shortcuts
-
-| Shortcut      | Action                       |
-| ------------- | ---------------------------- |
-| `Space`       | Play / Pause                 |
-| `→`           | Seek forward 10s             |
-| `←`           | Seek backward 10s            |
-| `Shift` + `→` | Next track                   |
-| `Shift` + `←` | Previous track               |
-| `↑`           | Volume up                    |
-| `↓`           | Volume down                  |
-| `M`           | Mute / Unmute                |
-| `S`           | Toggle shuffle               |
-| `R`           | Toggle repeat                |
-| `Q`           | Open queue                   |
-| `L`           | Toggle lyrics                |
-| `/`           | Focus search                 |
-| `Esc`         | Close modals                 |
-| `[`           | Previous visualizer preset   |
-| `]`           | Next visualizer preset       |
-| `\`           | Toggle visualizer auto-cycle |
-| `Ctrl` + `K`  | Command Palette              |
-
-### Account Features
-
-To sync your library, history, and playlists across devices:
-
-1. Click the "Accounts" Section
-2. Sign in with Google or Email
-3. Your data will automatically sync across all devices
-
----
-
-## Contributing
-
-We welcome contributions from the community! Please see our [Contributing Guide](CONTRIBUTING.md) for:
-
-- Setting up your development environment
-- Code style and linting
-- Project structure
-- Before You Contribute
-- Commit message conventions
-- Deployment information
-
----
-
-<p align="center">
-  <a href="https://fmhy.net/audio#streaming-sites">
-    <img src="https://raw.githubusercontent.com/monochrome-music/monochrome/refs/heads/main/public/assets/asseenonfmhy880x310.png" alt="As seen on FMHY" height="50">
-  </a>
-</p>
-
-<p align="center">
-  Made with ❤️ by the Monochrome team
-</p>
-
-## Star History
-
-<a href="https://star-history.dera.page/#monochrome-music/monochrome&type=date&logscale&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=monochrome-music/monochrome&type=date&theme=dark&logscale&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=monochrome-music/monochrome&type=date&logscale&legend=top-left" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=monochrome-music/monochrome&type=date&logscale&legend=top-left" />
- </picture>
-</a>
+<details>
+<summary><b>All Documentation</b></summary>
+<br>
+
+| Document                                   | Question It Answers                                                                      |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Setup, configuration, server routes, scripts, tests, deployment, and troubleshooting     |
+| [AGENTS.md](AGENTS.md)                     | Everyday build/test commands, naming table, architecture boundaries, and project gotchas |
+| [ARCHITECTURE.md](ARCHITECTURE.md)         | Module responsibilities, allowed dependencies, and cycle/chunk rules                     |
+| [DATABASE.md](DATABASE.md)                 | IndexedDB `MonochromeDB` stores, PocketBase schema, sync invariants, and migrations      |
+| [DESIGN.md](DESIGN.md)                     | Tokens, components, layout patterns, and text rules                                      |
+| [CHANGELOG.md](CHANGELOG.md)               | What changed for users                                                                   |
+| [SECURITY.md](SECURITY.md)                 | Threat model, security controls, verified findings, and credential rotation notes        |
+| [RESEARCH.md](RESEARCH.md)                 | Evidence and rationale behind stack, UI primitive, and sanitiser choices                 |
+| [CONTRIBUTING.md](CONTRIBUTING.md)         | Contributor setup, branch workflow, and commit formatting rules                          |
+| [DOCKER.md](DOCKER.md)                     | Docker Compose profiles (`monochrome`, `pocketbase`, `dev`) and reverse-proxy overrides  |
+| [INSTANCES.md](INSTANCES.md)               | Official vs unofficial hosted Monochrome instances                                       |
+| [THEME_GUIDE.md](THEME_GUIDE.md)           | Reference CSS custom properties for community theme authors                              |
+
+</details>
+
+## Licence
+
+[Apache License 2.0](license). The songs, artists, and covers in the large pictures are made up for demonstration. Names of other music apps belong to their owners, and Monochrome is not connected to them.

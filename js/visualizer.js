@@ -168,7 +168,6 @@ export class Visualizer {
         }
 
         this.isActive = true;
-        audioContextManager.setTapActive?.(true);
 
         if (this.audioContext?.state === 'suspended') {
             await this.audioContext.resume();
@@ -190,7 +189,6 @@ export class Visualizer {
 
         if (this.activePreset.managesOwnContext && this.activePreset.isInitialized === false) {
             this.isActive = false;
-            audioContextManager.setTapActive?.(false);
             this.canvas.style.display = 'none';
             window.removeEventListener('resize', this._resizeBound);
             return false;
@@ -202,7 +200,6 @@ export class Visualizer {
 
     stop() {
         this.isActive = false;
-        audioContextManager.setTapActive?.(false);
 
         if (this.animationId) {
             cancelAnimationFrame(this.animationId);

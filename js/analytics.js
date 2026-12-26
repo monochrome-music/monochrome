@@ -15,7 +15,7 @@ function isAnalyticsEnabled() {
  * @param {string} eventName - The name of the event
  * @param {object} [props] - Optional event properties
  */
-export function trackEvent(eventName, props = {}) {
+function trackEvent(eventName, props = {}) {
     if (!isAnalyticsEnabled()) return;
     if (window.plausible) {
         try {
@@ -30,7 +30,7 @@ export function trackEvent(eventName, props = {}) {
  * Track page views with custom properties
  * @param {string} path - The page path
  */
-export function trackPageView(path) {
+function trackPageView(path) {
     trackEvent('pageview', { path });
 }
 

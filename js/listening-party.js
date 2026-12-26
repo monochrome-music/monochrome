@@ -1,16 +1,16 @@
 import { syncManager } from './accounts/pocketbase.js';
-import { removeModal } from './modal.js';
 import { authManager } from './accounts/auth.js';
 import { Player } from './player.js';
-import { navigate } from './router.js';
-import { getTrackArtists, escapeHtml } from './utils.js';
+import { navigate } from './navigation.js';
+import { escapeHtml, formatCount } from './text.js';
+import { getTrackArtists } from './trackMetadata.js';
+import { sanitizeHttpUrl } from './security.js';
 import { audioContextManager } from './audio-context.js';
-import { showNotification } from './downloads.js';
-import { SVG_PAUSE } from './icons.js';
+import { showNotification } from './notifications.js';
+import { showAlertDialog, showConfirmDialog, showPromptDialog } from './ui/components/index.js';
 import { PartySocketClient } from './party-socket.js';
 
-export const LISTENING_PARTIES_DISABLED_MESSAGE =
-    'Listening parties are temporarily unavailable. Please try again later.';
+const LISTENING_PARTIES_DISABLED_MESSAGE = 'Parties Are Temporarily Unavailable. Try Again Later.';
 
 export function areListeningPartiesDisabled() {
     const flags = window.__FEATURE_FLAGS__ || {};
@@ -21,70 +21,20 @@ export function areListeningPartiesDisabled() {
 
 const LISTENING_PARTIES_DISABLED = areListeningPartiesDisabled();
 
-class Modal {
-    static async show({ title, content, actions = [] }) {
-        return new Promise((resolve) => {
-            const modal = document.createElement('div');
-            modal.className = 'modal active';
-            modal.style.zIndex = '10000';
-            modal.innerHTML = `
-                <div class="modal-overlay"></div>
-                <div class="modal-content" style="max-width: 450px; text-align: center; padding: 2.5rem;">
-                    <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">${title}</h3>
-                    <div class="modal-body" style="margin-bottom: 2rem; color: var(--muted-foreground); line-height: 1.5;">${content}</div>
-                    <div class="modal-actions" style="display: flex; flex-direction: column; gap: 0.75rem;">
-                        ${actions
-                            .map(
-                                (a, i) => `
-                            <button class="btn-${a.type || 'secondary'} modal-action-btn" data-index="${i}" style="width: 100%; padding: 0.8rem; font-weight: 600;">${a.label}</button>
-                        `
-                            )
-                            .join('')}
-                    </div>
-                </div>
-            `;
-            document.body.appendChild(modal);
-
-            const cleanup = (val) => {
-                removeModal(modal);
-                resolve(val);
-            };
-
-            modal.querySelectorAll('.modal-action-btn').forEach((btn) => {
-                btn.onclick = () => {
-                    const action = actions[btn.dataset.index];
-                    if (action.callback) {
-                        const result = action.callback(modal);
-                        if (result !== false) cleanup(result ?? true);
-                    } else {
-                        cleanup(true);
-                    }
-                };
-            });
-
-            modal.querySelector('.modal-overlay').onclick = () => cleanup(false);
-        });
-    }
-
-    static async alert(title, message) {
-        return this.show({
-            title,
-            content: message,
-            actions: [{ label: 'OK', type: 'primary' }],
-        });
-    }
-
-    static async confirm(title, message, confirmLabel = 'Confirm', type = 'primary') {
-        return this.show({
-            title,
-            content: message,
-            actions: [
-                { label: confirmLabel, type: type },
-                { label: 'Cancel', type: 'secondary', callback: () => false },
-            ],
-        });
-    }
-}
+const SHARED_CONTROL_SELECTORS = [
+    '.play-pause-btn',
+    '#next-btn',
+    '#prev-btn',
+    '#shuffle-btn',
+    '#repeat-btn',
+    '#progress-bar',
+    '#fs-play-pause-btn',
+    '#fs-next-btn',
+    '#fs-prev-btn',
+    '#fs-shuffle-btn',
+    '#fs-repeat-btn',
+    '#fs-progress-bar',
+].join(',');
 
 export class ListeningPartyManager {
     constructor() {
@@ -126,20 +76,8 @@ export class ListeningPartyManager {
         if (LISTENING_PARTIES_DISABLED) {
             this.maintenanceMode = true;
             this.maintenanceMessage = LISTENING_PARTIES_DISABLED_MESSAGE;
-            const createBtn = document.getElementById('create-party-btn');
-            const nameInput = document.getElementById('party-name-input');
             const hostControls = document.getElementById('parties-host-controls');
             const disabledNotice = document.getElementById('parties-disabled-notice');
-            if (createBtn) {
-                createBtn.textContent = 'Temporarily Disabled';
-                createBtn.disabled = true;
-                createBtn.style.opacity = '0.5';
-                createBtn.style.cursor = 'not-allowed';
-            }
-            if (nameInput) {
-                nameInput.disabled = true;
-                nameInput.placeholder = 'Hosting temporarily unavailable';
-            }
             if (hostControls) hostControls.style.display = 'none';
             if (disabledNotice) disabledNotice.style.display = 'block';
         }
@@ -147,7 +85,7 @@ export class ListeningPartyManager {
 
     async createParty() {
         if (this.maintenanceMode) {
-            await Modal.alert('Under Maintenance', this.maintenanceMessage);
+            await showAlertDialog({ title: 'Parties Are Unavailable', message: this.maintenanceMessage });
             return;
         }
         if (this.isCreating) return;
@@ -214,13 +152,16 @@ export class ListeningPartyManager {
         } catch (e) {
             console.error('Create error:', e);
             this._closeSocket();
-            await Modal.alert('Error', 'Failed to create the party. Please try again.');
+            await showAlertDialog({
+                title: 'Party Not Created',
+                message: 'The Party Server Did Not Respond. Check Your Connection and Try Again.',
+            });
         }
     }
 
     async joinParty(partyId) {
         if (this.maintenanceMode) {
-            await Modal.alert('Listening Parties Disabled', this.maintenanceMessage);
+            await showAlertDialog({ title: 'Parties Are Unavailable', message: this.maintenanceMessage });
             navigate('/parties');
             return;
         }
@@ -269,7 +210,7 @@ export class ListeningPartyManager {
             await this.loadInitialData(partyId);
 
             if (!this.isHost) {
-                this.lockControls();
+                this.setControlsLocked(true);
                 this.setupGuestSyncInterception();
                 if (this.currentParty.current_track) {
                     await audioContextManager.resume();
@@ -279,7 +220,10 @@ export class ListeningPartyManager {
         } catch (error) {
             console.error('Join error:', error);
             this._closeSocket();
-            await Modal.alert('Error', 'Failed to join the party. It may have ended.');
+            await showAlertDialog({
+                title: 'Could Not Join the Party',
+                message: 'The Party May Have Ended. Ask the Host for a New Invite.',
+            });
             navigate('/parties');
         } finally {
             this.isJoining = false;
@@ -304,42 +248,30 @@ export class ListeningPartyManager {
     }
 
     async _promptNickname({ title, body, cached }) {
-        const defaultName = escapeHtml(cached || '');
-        return new Promise((resolve, reject) => {
-            Modal.show({
-                title,
-                content: `
-                    <p style="margin-bottom: 1rem;">${body}</p>
-                    <input type="text" id="guest-name-input" class="template-input" value="${defaultName}" placeholder="Your nickname" style="width: 100%; text-align: center;">
-                `,
-                actions: [
-                    {
-                        label: 'Join Party',
-                        type: 'primary',
-                        callback: (modal) => {
-                            const name = modal.querySelector('#guest-name-input').value.trim() || 'Guest';
-                            const profile = {
-                                name,
-                                avatar_url: `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(name)}`,
-                            };
-                            return { profile };
-                        },
-                    },
-                    { label: 'Cancel', type: 'secondary', callback: () => false },
-                ],
-            })
-                .then(resolve)
-                .catch(reject);
+        const name = await showPromptDialog({
+            title,
+            message: body,
+            label: 'Nickname',
+            defaultValue: cached || '',
+            confirmLabel: 'Join Party',
         });
+        if (name === null) return false;
+        const nickname = name || 'Guest';
+        return {
+            profile: {
+                name: nickname,
+                avatar_url: `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(nickname)}`,
+            },
+        };
     }
 
     async showJoinModal(user, pbUser = null) {
         if (user && this._hasProfileName(pbUser)) {
-            const confirmed = await Modal.confirm(
-                'Join Party',
-                `You are about to join a listening party. Everyone in the party will see your profile. Are you ready to listen together?`,
-                'Join Party'
-            );
+            const confirmed = await showConfirmDialog({
+                title: 'Join Party',
+                message: 'Everyone in the Party Will See Your Profile.',
+                confirmLabel: 'Join Party',
+            });
             return confirmed ? { profile: null } : false;
         }
 
@@ -347,7 +279,7 @@ export class ListeningPartyManager {
             const stored = this._getStoredUserProfile(user.$id);
             const result = await this._promptNickname({
                 title: 'Pick a Nickname',
-                body: "You don't have a profile yet. Pick a nickname so other people in the party can see who you are.",
+                body: 'You Don’t Have a Profile Yet. Pick a Nickname So Other People in the Party Can See Who You Are.',
                 cached: stored?.name || '',
             });
             if (result && result.profile) {
@@ -362,7 +294,7 @@ export class ListeningPartyManager {
         const cachedName = cached ? JSON.parse(cached).name : '';
         const result = await this._promptNickname({
             title: 'Join as Guest',
-            body: 'Enter a nickname to join the party!',
+            body: 'Enter a Nickname to Join the Party!',
             cached: cachedName,
         });
         if (result && result.profile) {
@@ -491,7 +423,7 @@ export class ListeningPartyManager {
         }
 
         if (message.type === 'ended') {
-            await Modal.alert('Party Ended', 'The host has ended the listening party.');
+            await showAlertDialog({ title: 'Party Ended', message: 'The Host Ended the Party.' });
             await this.leaveParty(false);
         }
     }
@@ -548,7 +480,7 @@ export class ListeningPartyManager {
             : { name: 'Guest', avatar_url: 'https://api.dicebear.com/9.x/identicon/svg?seed=Guest' };
     }
 
-    setupSubscriptions(partyId) {
+    setupSubscriptions(_partyId) {
         this.unsubscribeFunctions.forEach((unsub) => unsub());
         this.unsubscribeFunctions = [];
         this._connectSocket();
@@ -603,9 +535,9 @@ export class ListeningPartyManager {
         }
 
         let text;
-        if (typing.length === 1) text = `${typing[0].name} is typing…`;
-        else if (typing.length === 2) text = `${typing[0].name} and ${typing[1].name} are typing…`;
-        else text = `${typing[0].name} and ${typing.length - 1} others are typing…`;
+        if (typing.length === 1) text = `${typing[0].name} Is Typing…`;
+        else if (typing.length === 2) text = `${typing[0].name} and ${typing[1].name} Are Typing…`;
+        else text = `${typing[0].name} and ${typing.length - 1} Others Are Typing…`;
         textEl.textContent = text;
         el.hidden = false;
 
@@ -633,10 +565,10 @@ export class ListeningPartyManager {
         this.renderRequests();
         this.showPartyIndicator();
         if (this.isHost) {
-            this.unlockControls();
+            this.setControlsLocked(false);
             this.setupHostPlayerSync();
         } else {
-            this.lockControls();
+            this.setControlsLocked(true);
             this.setupGuestPlayerInterferenceCheck();
         }
     }
@@ -658,32 +590,24 @@ export class ListeningPartyManager {
         if (titleEl) titleEl.textContent = this.currentParty.name;
         if (countEl) countEl.textContent = count;
         if (metaEl) {
-            metaEl.textContent = `Hosted by ${this._hostName()} · ${count} listening`;
+            metaEl.textContent = `Hosted by ${this._hostName()} · ${formatCount(count, 'Listener')}`;
         }
 
         const track = this.currentParty.current_track;
         const display = document.getElementById('party-current-track-display');
-        const hero = document.getElementById('party-hero');
         if (!display) return;
         if (!track) {
-            hero?.style.removeProperty('--party-cover');
-            hero?.classList.remove('has-cover');
-            display.innerHTML = `<div class="party-np party-np-empty"><div class="party-np-cover"></div><div class="party-np-info"><div class="party-np-title">Nothing playing</div><div class="party-np-artist">${this.isHost ? 'Play something to start the party' : 'Waiting for the host to play something'}</div></div></div>`;
+            display.innerHTML = `<p class="placeholder-text">${this.isHost ? 'Play a Track to Start the Party.' : 'Waiting for the Host to Play a Track.'}</p>`;
             return;
         }
         const coverUrl = Player.instance.api.getCoverUrl(track.artwork || track.cover || track.album?.cover);
-        if (hero) {
-            hero.style.setProperty('--party-cover', `url("${String(coverUrl).replace(/["\\\n]/g, '')}")`);
-            hero.classList.add('has-cover');
-        }
-        const playing = Boolean(this.currentParty.is_playing);
         display.innerHTML = `
-            <div class="party-np${playing ? ' is-playing' : ''}">
-                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${escapeHtml(coverUrl)}" class="party-np-cover" alt="">
-                <div class="party-np-info">
-                    <div class="party-np-label">${playing ? '<span class="party-eq" aria-hidden="true"><i></i><i></i><i></i></span>Now playing' : `${SVG_PAUSE(12)} Paused`}</div>
-                    <div class="party-np-title">${escapeHtml(track.title || '')}</div>
-                    <div class="party-np-artist">${escapeHtml(getTrackArtists(track) || '')}</div>
+            <div class="party-track">
+                <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${escapeHtml(coverUrl)}" class="party-track-cover" alt="">
+                <div class="media-row-text">
+                    <div class="media-row-subtitle">${this.currentParty.is_playing ? 'Now Playing' : 'Paused'}</div>
+                    <div class="party-track-title">${escapeHtml(track.title || '')}</div>
+                    <div class="media-row-subtitle">${escapeHtml(getTrackArtists(track) || '')}</div>
                 </div>
             </div>
         `;
@@ -697,11 +621,11 @@ export class ListeningPartyManager {
             .map((m) => {
                 const name = escapeHtml(m.name || 'Guest');
                 const tag = m.is_host
-                    ? '<span class="party-tag">Host</span>'
+                    ? '<span class="badge">Host</span>'
                     : m.id === this.memberId
-                      ? '<span class="party-tag muted">You</span>'
+                      ? '<span class="badge">You</span>'
                       : '';
-                return `<div class="party-member"><img crossorigin="anonymous" referrerpolicy="no-referrer" src="${escapeHtml(m.avatar_url || '')}" alt="" class="party-avatar"><span class="party-member-name">${name}</span>${tag}</div>`;
+                return `<div class="media-row"><img crossorigin="anonymous" referrerpolicy="no-referrer" src="${escapeHtml(m.avatar_url || '/images/cover_placeholder.svg')}" alt="" class="media-row-image party-avatar"><span class="media-row-text media-row-title">${name}</span>${tag}</div>`;
             })
             .join('');
     }
@@ -710,7 +634,7 @@ export class ListeningPartyManager {
         const list = document.getElementById('party-requests-list');
         if (!list) return;
         if (this.requests.length === 0) {
-            list.innerHTML = `<div class="party-empty">No requests yet. Right-click a song and choose Request.</div>`;
+            list.innerHTML = '<p class="placeholder-text">No Requests Yet. Open a Track Menu and Choose Request.</p>';
             return;
         }
 
@@ -722,13 +646,13 @@ export class ListeningPartyManager {
                     const coverUrl = escapeHtml(
                         api.getCoverUrl(r.track.artwork || r.track.cover || r.track.album?.cover)
                     );
-                    return `<div class="party-request">
-                    <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}" alt="" class="party-request-cover">
-                    <div class="party-request-info">
-                        <div class="party-request-title">${escapeHtml(r.track.title || 'Unknown title')}</div>
-                        <div class="party-request-sub">${artists} · ${escapeHtml(r.requested_by || 'Member')}</div>
+                    return `<div class="media-row">
+                    <img crossorigin="anonymous" referrerpolicy="no-referrer" src="${coverUrl}" alt="" class="media-row-image">
+                    <div class="media-row-text">
+                        <div class="media-row-title">${escapeHtml(r.track.title || 'Unknown Title')}</div>
+                        <div class="media-row-subtitle">${artists} · ${escapeHtml(r.requested_by || 'Member')}</div>
                     </div>
-                    ${this.isHost ? `<button class="party-action add-request-btn" data-req-id="${escapeHtml(String(r.id))}">Queue</button>` : ''}
+                    ${this.isHost ? `<button type="button" class="btn-secondary add-request-btn" data-req-id="${escapeHtml(String(r.id))}">Add to Queue</button>` : ''}
                 </div>`;
                 } catch (_e) {
                     return '';
@@ -743,7 +667,7 @@ export class ListeningPartyManager {
                     const req = this.requests.find((r) => String(r.id) === reqId);
                     if (req) {
                         Player.instance.addToQueue(req.track);
-                        showNotification(`Added "${req.track.title}" to queue`);
+                        showNotification(`Added “${req.track.title}” to the Queue`);
                         await this.socket?.send('request:remove', { requestId: req.id });
                     }
                 })
@@ -757,27 +681,74 @@ export class ListeningPartyManager {
         const div = document.createElement('div');
         div.className = 'chat-msg';
 
-        const urlRegex = /(https?:\/\/[^\s]+)/g;
-        let content = escapeHtml(msg.content);
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-msg-bubble';
 
-        content = content.replace(urlRegex, (url) => {
-            if (url.match(/\.(jpeg|jpg|gif|png|webp|svg)(\?.*)?$/i)) {
-                return `<a href="${url}" target="_blank" class="chat-link">${url}</a><img crossorigin="anonymous" referrerpolicy="no-referrer" src="${url}" style="max-width: 100%; border-radius: 8px; margin-top: 8px; display: block; cursor: pointer" onclick="window.open('${url}')">`;
+        const rawContent = String(msg?.content ?? '');
+        const urlRegex = /(https?:\/\/[^\s]+)/g;
+        let lastIndex = 0;
+        let match;
+
+        while ((match = urlRegex.exec(rawContent)) !== null) {
+            if (match.index > lastIndex) {
+                bubble.appendChild(document.createTextNode(rawContent.slice(lastIndex, match.index)));
             }
-            const ytMatch = url.match(
+            const candidateUrl = match[0];
+            const safeUrl = sanitizeHttpUrl(candidateUrl);
+            if (!safeUrl) {
+                bubble.appendChild(document.createTextNode(candidateUrl));
+                lastIndex = urlRegex.lastIndex;
+                continue;
+            }
+
+            const link = document.createElement('a');
+            link.href = safeUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'text-link';
+            link.textContent = candidateUrl;
+
+            const ytMatch = safeUrl.match(
                 /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/i
             );
-            if (ytMatch) {
-                return `<a href="${url}" target="_blank" class="chat-link">${url}</a><iframe style="width: 100%; aspect-ratio: 16/9; border-radius: 8px; margin-top: 8px; border: none" src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe>`;
+
+            if (/\.(jpeg|jpg|gif|png|webp|avif)(\?.*)?$/i.test(safeUrl)) {
+                bubble.appendChild(link);
+                const img = document.createElement('img');
+                img.crossOrigin = 'anonymous';
+                img.referrerPolicy = 'no-referrer';
+                img.src = safeUrl;
+                img.alt = 'Shared Image';
+                img.className = 'chat-media';
+                img.addEventListener('click', () => window.open(safeUrl, '_blank', 'noopener,noreferrer'));
+                bubble.appendChild(img);
+            } else if (ytMatch) {
+                bubble.appendChild(link);
+                const iframe = document.createElement('iframe');
+                iframe.className = 'chat-media chat-media--embed';
+                iframe.src = `https://www.youtube.com/embed/${ytMatch[1]}`;
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+                bubble.appendChild(iframe);
+            } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(safeUrl)) {
+                bubble.appendChild(link);
+                const video = document.createElement('video');
+                video.controls = true;
+                video.className = 'chat-media';
+                const sourceEl = document.createElement('source');
+                sourceEl.src = safeUrl;
+                video.appendChild(sourceEl);
+                bubble.appendChild(video);
+            } else {
+                bubble.appendChild(link);
             }
-            if (url.match(/\.(mp4|webm|ogg)(\?.*)?$/i)) {
-                return `<a href="${url}" target="_blank" class="chat-link">${url}</a><video controls style="max-width: 100%; border-radius: 8px; margin-top: 8px; display: block"><source src="${url}"></video>`;
-            }
-            if (url.includes('tenor.com/view/')) {
-                return `<a href="${url}" target="_blank" class="chat-link">${url}</a><div class="tenor-embed" data-postid="${url.split('-').pop()}" data-share-method="host" data-aspect-ratio="1" data-width="100%"><script type="text/javascript" async src="https://tenor.com/embed.js"></script></div>`;
-            }
-            return `<a href="${url}" target="_blank" class="chat-link" style="color: var(--primary); text-decoration: underline;">${url}</a>`;
-        });
+
+            lastIndex = urlRegex.lastIndex;
+        }
+
+        if (lastIndex < rawContent.length) {
+            bubble.appendChild(document.createTextNode(rawContent.slice(lastIndex)));
+        }
 
         const senderKey = msg.member_id ?? msg.sender_id ?? msg.sender_name;
         const me = (this.members || []).find((m) => m.id === this.memberId);
@@ -790,7 +761,15 @@ export class ListeningPartyManager {
         div.dataset.sender = String(senderKey);
         div.classList.toggle('mine', mine);
         div.classList.toggle('grouped', grouped);
-        div.innerHTML = `${grouped || mine ? '' : `<div class="chat-msg-name">${escapeHtml(msg.sender_name || 'Guest')}</div>`}<div class="chat-msg-bubble">${content}</div>`;
+
+        if (!grouped && !mine) {
+            const nameEl = document.createElement('div');
+            nameEl.className = 'chat-msg-name';
+            nameEl.textContent = msg.sender_name || 'Guest';
+            div.appendChild(nameEl);
+        }
+        div.appendChild(bubble);
+
         const nearBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 80;
         container.appendChild(div);
         if (nearBottom || mine) container.scrollTop = container.scrollHeight;
@@ -798,7 +777,7 @@ export class ListeningPartyManager {
 
     async sendChatMessage() {
         if (this.maintenanceMode) {
-            await Modal.alert('Listening Parties Disabled', this.maintenanceMessage);
+            await showAlertDialog({ title: 'Parties Are Unavailable', message: this.maintenanceMessage });
             return;
         }
         const input = document.getElementById('party-chat-input');
@@ -813,14 +792,14 @@ export class ListeningPartyManager {
 
     async requestSong(track) {
         if (this.maintenanceMode) {
-            showNotification('Listening parties are temporarily unavailable');
+            showNotification('Listening Parties Are Temporarily Unavailable');
             return;
         }
         if (!this.currentParty) return;
         try {
             const minifiedTrack = syncManager._minifyItem('track', track);
             await this.socket?.send('request', { track: minifiedTrack });
-            showNotification(`Requested "${track.title}"`);
+            showNotification(`Requested “${track.title}”`);
         } catch (e) {
             console.error('Request error:', e);
         }
@@ -871,50 +850,9 @@ export class ListeningPartyManager {
         }
     }
 
-    lockControls() {
-        const selectors = [
-            '.play-pause-btn',
-            '#next-btn',
-            '#prev-btn',
-            '#shuffle-btn',
-            '#repeat-btn',
-            '#progress-bar',
-            '#fs-play-pause-btn',
-            '#fs-next-btn',
-            '#fs-prev-btn',
-            '#fs-shuffle-btn',
-            '#fs-repeat-btn',
-            '#fs-progress-bar',
-        ];
-        selectors.forEach((s) =>
-            document.querySelectorAll(s).forEach((el) => {
-                el.style.opacity = '0.5';
-                el.style.pointerEvents = 'none';
-            })
-        );
-    }
-
-    unlockControls() {
-        const selectors = [
-            '.play-pause-btn',
-            '#next-btn',
-            '#prev-btn',
-            '#shuffle-btn',
-            '#repeat-btn',
-            '#progress-bar',
-            '#fs-play-pause-btn',
-            '#fs-next-btn',
-            '#fs-prev-btn',
-            '#fs-shuffle-btn',
-            '#fs-repeat-btn',
-            '#fs-progress-bar',
-        ];
-        selectors.forEach((s) =>
-            document.querySelectorAll(s).forEach((el) => {
-                el.style.opacity = '1';
-                el.style.pointerEvents = 'auto';
-            })
-        );
+    /** The host drives playback, so guests see the shared controls as unavailable. */
+    setControlsLocked(isLocked) {
+        document.querySelectorAll(SHARED_CONTROL_SELECTORS).forEach((el) => el.classList.toggle('is-locked', isLocked));
     }
 
     setupHostPlayerSync() {
@@ -953,12 +891,12 @@ export class ListeningPartyManager {
         const originalPlayTrackFromQueue = this.originalPlayTrackFromQueue;
         player.playTrackFromQueue = async (...args) => {
             if (this.currentParty && !this.isHost && !this.isInternalSync) {
-                const leave = await Modal.confirm(
-                    'Leave Party?',
-                    'Playing a song will cause you to leave the listening party. Are you sure?',
-                    'Leave and Play',
-                    'danger'
-                );
+                const leave = await showConfirmDialog({
+                    title: 'Leave Party',
+                    message: 'Playing Your Own Track Takes You Out of the Party.',
+                    confirmLabel: 'Leave and Play',
+                    isDanger: true,
+                });
                 if (!leave) return;
                 await this.leaveParty();
             }
@@ -983,12 +921,12 @@ export class ListeningPartyManager {
 
         try {
             if (this.isHost && shouldCleanup) {
-                const end = await Modal.confirm(
-                    'End Party?',
-                    'Leaving will end the party for everyone. Are you sure?',
-                    'End Party',
-                    'danger'
-                );
+                const end = await showConfirmDialog({
+                    title: 'End Party',
+                    message: 'You Are the Host, So Leaving Ends the Party for Everyone.',
+                    confirmLabel: 'End Party',
+                    isDanger: true,
+                });
                 if (!end) {
                     this.isLeaving = false;
                     return;
@@ -999,7 +937,7 @@ export class ListeningPartyManager {
             }
         } finally {
             this.restorePlayerMethods();
-            this.unlockControls();
+            this.setControlsLocked(false);
             this.unsubscribeFunctions.forEach((unsub) => unsub());
             this.unsubscribeFunctions = [];
             clearInterval(this.syncInterval);
@@ -1038,7 +976,7 @@ export class ListeningPartyManager {
     copyInviteLink() {
         if (!this.currentParty) return;
         navigator.clipboard.writeText(`${window.location.origin}/party/${this.currentParty.id}`).catch(console.error);
-        showNotification('Invite link copied!');
+        showNotification('Invite Link Copied');
     }
 
     showPartyIndicator() {
@@ -1047,9 +985,9 @@ export class ListeningPartyManager {
         btn.style.display = '';
         const name = this.currentParty.name || 'Listening Party';
         const count = this.members.length;
-        const tooltip = `${name} (${count} listener${count === 1 ? '' : 's'})`;
-        btn.title = tooltip;
-        btn.setAttribute('aria-label', `Open listening party: ${tooltip}`);
+        const tooltip = `${name} (${formatCount(count, 'Listener')})`;
+        btn.dataset.tooltip = tooltip;
+        btn.setAttribute('aria-label', `Open Party: ${tooltip}`);
         if (!btn.dataset.partyHandlerBound) {
             btn.addEventListener('click', () => {
                 if (this.currentParty) navigate(`/party/${this.currentParty.id}`);
@@ -1062,8 +1000,8 @@ export class ListeningPartyManager {
         const btn = document.getElementById('now-playing-party-btn');
         if (!btn) return;
         btn.style.display = 'none';
-        btn.removeAttribute('title');
-        btn.setAttribute('aria-label', 'Open listening party');
+        btn.removeAttribute('data-tooltip');
+        btn.setAttribute('aria-label', 'Open Party');
     }
 }
 

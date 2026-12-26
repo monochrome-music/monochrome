@@ -40,7 +40,7 @@ export class PartySocketClient {
                 this.socket = null;
                 reject(new Error(message));
             };
-            const connectTimeout = setTimeout(() => fail('Could not connect to the listening party server.'), 8000);
+            const connectTimeout = setTimeout(() => fail('Could Not Connect to the Listening Party Server'), 8000);
 
             socket.onopen = () => {
                 if (settled) return;
@@ -51,12 +51,12 @@ export class PartySocketClient {
             };
 
             socket.onerror = () => {
-                fail('Could not connect to the listening party server.');
+                fail('Could Not Connect to the Listening Party Server');
             };
 
             socket.onclose = () => {
                 if (!settled) {
-                    fail('Could not connect to the listening party server.');
+                    fail('Could Not Connect to the Listening Party Server');
                     return;
                 }
                 this.connected = null;

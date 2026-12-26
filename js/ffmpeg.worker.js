@@ -84,7 +84,7 @@ async function loadFFmpeg(loadOptions = {}) {
             }
         });
 
-        self.postMessage({ type: 'progress', stage: 'loading', message: 'Loading FFmpeg...' });
+        self.postMessage({ type: 'progress', stage: 'loading', message: 'Preparing Conversion…' });
 
         await ffmpeg.load(loadOptions);
         // Reset progress state for each run
@@ -105,8 +105,8 @@ self.onmessage = async (e) => {
             name: 'output',
             mime: 'application/octet-stream',
         },
-        encodeStartMessage = 'Encoding...',
-        encodeEndMessage = 'Finalizing...',
+        encodeStartMessage = 'Converting…',
+        encodeEndMessage = 'Finishing…',
         loadOptions = {},
     } = e.data;
 

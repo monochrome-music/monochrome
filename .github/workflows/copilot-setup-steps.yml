@@ -15,6 +15,7 @@ jobs:
     # The job MUST be called `copilot-setup-steps` or it will not be picked up by Copilot.
     copilot-setup-steps:
         runs-on: blacksmith-32vcpu-ubuntu-2404
+        timeout-minutes: 20
 
         # Set the permissions to the lowest permissions possible needed for your steps.
         # Copilot will be given its own token for its operations.
@@ -23,15 +24,12 @@ jobs:
 
         steps:
             - name: Checkout code
-              uses: useblacksmith/checkout@v1
-
-            - name: Setup Bun
-              uses: oven-sh/setup-bun@v2
+              uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1.8.3
               with:
-                  bun-version: latest
+                  persist-credentials: false
 
-            - name: Install dependencies
-              run: bun install
+            - name: Setup
+              uses: ./.github/actions/setup
 
             - name: Install playwright dependencies
               run: bun run install:playwright

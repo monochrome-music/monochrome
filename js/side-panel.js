@@ -1,4 +1,4 @@
-export class SidePanelManager {
+class SidePanelManager {
     constructor() {
         this.panel = document.getElementById('side-panel');
         this.titleElement = document.getElementById('side-panel-title');
@@ -17,7 +17,7 @@ export class SidePanelManager {
         window.dispatchEvent(
             new CustomEvent('side-panel-changed', {
                 detail: {
-                    active: this.panel.classList.contains('active'),
+                    active: this.isOpen(),
                     view: this.currentView,
                 },
             })
@@ -26,6 +26,22 @@ export class SidePanelManager {
 
     initResizer() {
         this.resizerElement.addEventListener('mousedown', this.startResize.bind(this));
+        this.resizerElement.addEventListener('keydown', (event) => {
+            const current = this.panel.offsetWidth;
+            const next = {
+                ArrowLeft: current + 24,
+                ArrowRight: current - 24,
+                Home: 300,
+                End: Math.floor(window.innerWidth * 0.9),
+            }[event.key];
+            if (next === undefined) return;
+            event.preventDefault();
+            this.setWidth(next);
+            this.saveWidth();
+        });
+        window.addEventListener('resize', () => {
+            if (this.isOpen()) this.updateWidthState();
+        });
 
         // Restore saved width if available
         try {
@@ -53,15 +69,18 @@ export class SidePanelManager {
 
     resize(e) {
         if (!this.isResizing) return;
-        // The panel is on the right side. Screen width - mouse X = desired width.
-        const minWidth = 300;
-        const maxWidth = window.innerWidth * 0.9;
-        let newWidth = window.innerWidth - e.clientX;
+        this.setWidth(window.innerWidth - e.clientX);
+    }
 
-        if (newWidth < minWidth) newWidth = minWidth;
-        if (newWidth > maxWidth) newWidth = maxWidth;
+    updateWidthState() {
+        this.resizerElement.setAttribute('aria-valuemax', Math.floor(window.innerWidth * 0.9));
+        this.resizerElement.setAttribute('aria-valuenow', this.panel.offsetWidth);
+    }
 
-        this.panel.style.setProperty('--side-panel-width', `${newWidth}px`);
+    setWidth(width) {
+        const next = Math.min(window.innerWidth * 0.9, Math.max(300, width));
+        this.panel.style.setProperty('--side-panel-width', `${Math.floor(next)}px`);
+        this.updateWidthState();
     }
 
     stopResize() {
@@ -72,7 +91,10 @@ export class SidePanelManager {
         document.removeEventListener('mousemove', this.resizeBind);
         document.removeEventListener('mouseup', this.stopResizeBind);
 
-        // Save the width
+        this.saveWidth();
+    }
+
+    saveWidth() {
         try {
             const currentWidth = this.panel.style.getPropertyValue('--side-panel-width').replace('px', '');
             if (currentWidth && Number.isFinite(parseInt(currentWidth, 10))) {
@@ -85,11 +107,12 @@ export class SidePanelManager {
 
     open(view, title, renderControlsCallback, renderContentCallback, forceOpen = false) {
         // If clicking the same view that is already open, close it
-        if (!forceOpen && this.currentView === view && this.panel.classList.contains('active')) {
+        if (!forceOpen && this.isActive(view)) {
             this.close();
             return;
         }
 
+        if (!this.isOpen()) this.opener = document.activeElement;
         this.currentView = view;
         this.panel.dataset.view = view;
         this.titleElement.textContent = title;
@@ -103,32 +126,36 @@ export class SidePanelManager {
         if (renderContentCallback) renderContentCallback(this.contentElement);
 
         this.panel.classList.add('active');
+        this.panel.inert = false;
+        this.updateWidthState();
+        this.titleElement.focus({ preventScroll: true });
         this.emitChange();
     }
 
     close() {
-        // Track side panel close
-        if (this.currentView) {
-            if (this.currentView === 'lyrics') {
-                // Get current track from audio player context
-                const audioPlayer = document.getElementById('audio-player');
-            }
-        }
-
+        if (!this.isOpen()) return;
+        const shouldRestore = this.panel.contains(document.activeElement);
         this.panel.classList.remove('active');
+        this.panel.inert = true;
+        if (shouldRestore && this.opener?.isConnected) this.opener.focus({ preventScroll: true });
+        this.opener = null;
         this.currentView = null;
         this.emitChange();
         // Optionally clear content after transition
         setTimeout(() => {
-            if (!this.panel.classList.contains('active')) {
+            if (!this.isOpen()) {
                 this.controlsElement.innerHTML = '';
                 this.contentElement.innerHTML = '';
             }
         }, 300);
     }
 
+    isOpen() {
+        return this.panel.classList.contains('active');
+    }
+
     isActive(view) {
-        return this.currentView === view && this.panel.classList.contains('active');
+        return this.currentView === view && this.isOpen();
     }
 
     async refresh(view, renderControlsCallback, renderContentCallback, options = {}) {

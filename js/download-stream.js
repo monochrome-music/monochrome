@@ -1,6 +1,8 @@
 import { DownloadProgress } from './progressEvents.js';
+
 const DOWNLOAD_STALL_MS = 45000;
 
+/** Reads a stream response body with an inactivity stall watchdog and truncation verification. */
 export async function readBodyWithWatchdog(body, { signal, totalBytes, onProgress, stallMs = DOWNLOAD_STALL_MS }) {
     const reader = body.getReader();
     const chunks = [];

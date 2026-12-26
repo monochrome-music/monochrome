@@ -7,10 +7,10 @@ import {
     gaplessPlaybackSettings,
     disableBlurEffectsSettings,
     exponentialVolumeSettings,
-    audioEffectsSettings,
     silenceRemovalSettings,
     crossfadeSettings,
     donationPromptSettings,
+    sidebarSectionSettings,
 } from '../storage.js';
 
 describe('storage.js', () => {
@@ -52,11 +52,11 @@ describe('storage.js', () => {
         });
 
         test('handles custom theme', () => {
-            const colors = { primary: '#ff0000', background: '#000000' };
+            const colors = { background: '#000000', accent: '#ff0000' };
             themeManager.setCustomTheme(colors);
             expect(themeManager.getTheme()).toBe('custom');
             expect(themeManager.getCustomTheme()).toEqual(colors);
-            expect(document.documentElement.style.getPropertyValue('--primary')).toBe('#ff0000');
+            expect(getComputedStyle(document.documentElement).getPropertyValue('--primary').trim()).toBe('#ff0000');
         });
     });
 
@@ -183,22 +183,28 @@ describe('storage.js', () => {
         });
     });
 
-    describe('audioEffectsSettings', () => {
-        test('gets and sets speed within bounds', () => {
-            audioEffectsSettings.setSpeed(2.0);
-            expect(audioEffectsSettings.getSpeed()).toBe(2.0);
+    describe('sidebarSectionSettings', () => {
+        const ids = () => sidebarSectionSettings.getSections().map(({ id }) => id);
 
-            audioEffectsSettings.setSpeed(200);
-            expect(audioEffectsSettings.getSpeed()).toBe(100);
-
-            audioEffectsSettings.setSpeed(0);
-            expect(audioEffectsSettings.getSpeed()).toBe(0.01);
+        test('moves a section within its group and remembers it', () => {
+            expect(sidebarSectionSettings.move('sidebar-nav-podcasts', -1)).toBe(true);
+            expect(ids().slice(0, 2)).toEqual(['sidebar-nav-podcasts', 'sidebar-nav-home']);
         });
 
-        test('resets speed', () => {
-            audioEffectsSettings.setSpeed(2.0);
-            audioEffectsSettings.resetSpeed();
-            expect(audioEffectsSettings.getSpeed()).toBe(1.0);
+        test('never moves a section into another group', () => {
+            const before = ids();
+            expect(sidebarSectionSettings.move('sidebar-nav-library', -1)).toBe(false);
+            expect(sidebarSectionSettings.move('sidebar-nav-home', -1)).toBe(false);
+            expect(ids()).toEqual(before);
+        });
+
+        test('keeps every section when the saved order is unreadable or incomplete', () => {
+            const all = [...ids()].sort();
+            localStorage.setItem(sidebarSectionSettings.ORDER_KEY, '{broken');
+            expect([...ids()].sort()).toEqual(all);
+            localStorage.setItem(sidebarSectionSettings.ORDER_KEY, '["sidebar-nav-party","removed-section"]');
+            expect(ids()[0]).toBe('sidebar-nav-party');
+            expect([...ids()].sort()).toEqual(all);
         });
     });
 });

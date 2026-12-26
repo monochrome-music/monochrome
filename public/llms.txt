@@ -1,0 +1,18 @@
+# Monochrome
+
+> Monochrome is a free, open-source music player for the web. It streams lossless and Hi-Res FLAC, changes pitch and speed separately, shows synced lyrics, and has no ads.
+
+It runs in any current browser and installs on Android, iOS, Windows, macOS, and Linux. An account is optional and only syncs a library across devices. The source code uses the Apache 2.0 license.
+
+## Pages
+
+- [About, Features, and FAQ](https://monochrome.st/about): what it is, every main feature, and common questions
+- [Search](https://monochrome.st/search): songs, albums, artists, playlists, videos, podcasts, and genres
+- [Podcasts](https://monochrome.st/podcasts): trending shows and full episodes
+- [Unreleased](https://monochrome.st/unreleased): unreleased songs by artist
+- [Listening Parties](https://monochrome.st/parties): listen to the same music in real time
+- [Get the App](https://monochrome.st/download): mobile and desktop builds
+
+## Source
+
+- [GitHub Repository](https://github.com/monochrome-music/monochrome): source code, setup, and issues

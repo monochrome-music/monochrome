@@ -1,6 +1,7 @@
 import { cleanString, scoreTrackCandidate, normalizeTracksTrack, normalizeTracksRelease } from './tracks-api.js';
 
 const DEEZER_API = 'https://api.deezer.com';
+const WORLDWIDE_CHART_PLAYLIST = 3155776842;
 const CACHE_TTL = 6 * 60 * 60 * 1000;
 const MATCH_THRESHOLD = 140;
 const COMPILATION_RE = /\b(best of|greatest hits|gold|essential|collection|anthology|hits|live|unplugged|b-sides)\b/i;
@@ -75,14 +76,27 @@ function interleave(lists) {
     return out;
 }
 
+/** The albums a list of Deezer tracks comes from, in order and without repeats. */
+export function albumsOfTracks(tracks) {
+    const albums = new Map();
+    for (const { album, artist } of tracks) {
+        if (album?.id && !albums.has(album.id)) albums.set(album.id, { ...album, artist });
+    }
+    return [...albums.values()];
+}
+
 function seedArtistName(track) {
     return track?.artist?.name || track?.artists?.[0]?.name || (typeof track?.artist === 'string' ? track.artist : '');
 }
 
+// Deezer item id -> matched catalog item (or null), persisted so the home page doesn't
+// re-run dozens of catalog searches on every visit.
 const MATCH_STORE_KEY = 'dz-match-cache-v1';
 const MATCH_TTL = 7 * 24 * 60 * 60 * 1000;
 const MATCH_MAX = 800;
 
+// Finished recommendation lists, keyed by seed artists. Deezer radio is randomized, so
+// without this every home visit produced new candidates and a fresh round of searches.
 const RECS_STORE_KEY = 'dz-recs-cache-v1';
 const RECS_TTL = 6 * 60 * 60 * 1000;
 const RECS_MAX = 20;
@@ -128,6 +142,7 @@ class PersistentCache {
         const hit = this.get(key);
         if (hit) return hit.item;
         const item = await fn();
+        // Empty lists usually mean upstream trouble; don't pin them.
         if (!(Array.isArray(item) && item.length === 0)) this.set(key, item);
         return item;
     }
@@ -370,14 +385,24 @@ export class DeezerRecommendations {
         }
     }
 
+    // Deezer sends empty track and album charts to some countries. Its worldwide chart playlist is
+    // available everywhere, but has no genre versions.
+    async worldwideTracks(genreId) {
+        if (Number(genreId) !== 0) return { data: [] };
+        const playlist = await this.get(`/playlist/${WORLDWIDE_CHART_PLAYLIST}/tracks?limit=40`).catch(() => null);
+        return { data: playlist?.data || [] };
+    }
+
     async exploreLocal(genreId = 0) {
         const safe = (p) => this.get(p).catch(() => null);
-        const [releases, selection, chartAlbums, chartTracks] = await Promise.all([
+        const [releases, selection, regionAlbums, regionTracks] = await Promise.all([
             safe(`/editorial/${genreId}/releases?limit=30`),
             safe(`/editorial/${genreId}/selection`),
             safe(`/chart/${genreId}/albums?limit=40`),
             safe(`/chart/${genreId}/tracks?limit=40`),
         ]);
+        const chartTracks = regionTracks?.data?.length ? regionTracks : await this.worldwideTracks(genreId);
+        const chartAlbums = regionAlbums?.data?.length ? regionAlbums : { data: albumsOfTracks(chartTracks.data) };
         const chartArtists = [];
         const seenArtists = new Set();
         for (const t of [...(chartTracks?.data || []), ...(chartAlbums?.data || [])]) {

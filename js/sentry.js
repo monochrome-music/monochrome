@@ -2,7 +2,7 @@
 import * as Sentry from '@sentry/browser';
 import { analyticsSettings } from './storage.js';
 
-export const SENTRY_DSN = import.meta.env.VITE_SENTRY_DSN || '';
+const SENTRY_DSN = import.meta.env.VITE_SENTRY_DSN || '';
 
 // Bump this on every release so Rustrak groups errors per deploy.
 const RELEASE = '5.0.7';
@@ -158,7 +158,7 @@ const IGNORE_ERRORS = [
 /**
  * Initialize Sentry SDK
  */
-export function initSentry() {
+function initSentry() {
     if (!SENTRY_DSN || !analyticsSettings.isEnabled()) {
         return;
     }

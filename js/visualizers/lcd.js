@@ -1,3 +1,5 @@
+import { compileShader } from './shaders.js';
+
 export class LCDPreset {
     constructor() {
         this.name = 'LCD Pixels';
@@ -109,8 +111,8 @@ export class LCDPreset {
         `;
 
         // Compile shaders
-        const vs = this.compileShader(gl, gl.VERTEX_SHADER, vsSource);
-        const fs = this.compileShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        const vs = compileShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSource);
         if (!vs || !fs) return;
 
         // Link program
@@ -148,18 +150,6 @@ export class LCDPreset {
         this.glInitialized = true;
     }
 
-    compileShader(gl, type, source) {
-        const shader = gl.createShader(type);
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-            console.error('Shader compile error:', gl.getShaderInfoLog(shader));
-            gl.deleteShader(shader);
-            return null;
-        }
-        return shader;
-    }
-
     // Render WebGL grid overlay
     renderHoneycomb(width, height) {
         if (!this.gl || !this.glProgram) return;
@@ -190,7 +180,7 @@ export class LCDPreset {
         const { kick, primaryColor, mode } = params;
 
         this.primaryColor = primaryColor;
-        const isDark = document.documentElement.getAttribute('data-theme') !== 'white';
+        const isDark = document.documentElement.getAttribute('data-mode') !== 'light';
 
         // --- Background ---
         ctx.clearRect(0, 0, width, height);

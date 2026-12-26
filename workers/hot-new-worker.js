@@ -1,8 +1,14 @@
 const BUDGET = 45;
 const SRC_TTL = 6 * 60 * 60 * 1000;
 const MIN_RUN_GAP = 20 * 1000;
+const FETCH_TIMEOUT = 8 * 1000;
+// The genres of https://api.deezer.com/genre. A new genre costs up to 45 requests and a stored record, so callers
+// cannot make up their own. The app builds the page itself for a genre that is missing here.
+const GENRES = new Set([
+    0, 2, 16, 75, 81, 85, 95, 98, 106, 113, 116, 129, 132, 144, 152, 153, 165, 169, 173, 197, 464, 466,
+]);
 const DEEZER = 'https://api.deezer.com';
-const TRACKS = 'https://apiv2.monochrome.st';
+const TRACKS = 'https://apiv2.monochrome.st/default';
 const UA = 'Mozilla/5.0 (compatible; hot-new-worker)';
 const LIMITS = { fresh: 24, albums: 24, tracks: 30 };
 const MATCH_THRESHOLD = 140;
@@ -61,7 +67,10 @@ class Budget {
 }
 
 async function getJson(url) {
-    const res = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': UA } });
+    const res = await fetch(url, {
+        headers: { Accept: 'application/json', 'User-Agent': UA },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT),
+    });
     if (!res.ok) throw new Error(`${res.status} ${url}`);
     const data = await res.json();
     if (data?.error) throw new Error(data.error.message || 'upstream error');
@@ -285,8 +294,8 @@ export default {
         if (url.pathname !== '/explore') return json({ error: 'not found' }, 404);
         if (!env.EXPLORE) return json({ error: 'KV binding EXPLORE missing' }, 500, 0);
 
-        const genre = parseInt(url.searchParams.get('genre') || '0', 10);
-        if (!Number.isFinite(genre) || genre < 0) return json({ error: 'bad genre' }, 400);
+        const genre = Number(url.searchParams.get('genre') || '0');
+        if (!GENRES.has(genre)) return json({ error: 'bad genre' }, 400);
 
         try {
             let rec = await env.EXPLORE.get(`g:${genre}`, 'json');
@@ -297,11 +306,12 @@ export default {
             }
             return json(rec.out, 200, rec.out.complete ? 600 : 30);
         } catch (err) {
-            return json({ error: String(err?.stack || err) }, 500, 0);
+            console.error('hot-new-worker error:', err);
+            return json({ error: 'Internal server error' }, 500, 0);
         }
     },
 
-    async scheduled(event, env, ctx) {
+    async scheduled(_event, env, ctx) {
         if (!env.EXPLORE) return;
         const rec = await env.EXPLORE.get('g:0', 'json');
         if (needsWork(rec)) ctx.waitUntil(runOnce(env, 0, rec));

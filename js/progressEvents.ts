@@ -35,9 +35,3 @@ export class SegmentedDownloadProgress extends DownloadProgress {
 export class ProgressMessage implements MonochromeProgressMessage {
     constructor(public readonly message: string) {}
 }
-
-export class DownloadProgressMessage extends ProgressMessage {
-    constructor(message: string) {
-        super(message);
-    }
-}

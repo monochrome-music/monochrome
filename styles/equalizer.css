@@ -1,0 +1,680 @@
+/* Equaliser studio. Controls reuse the shared buttons, tabs, fields and sliders, this file only lays them out. */
+
+.equalizer-container,
+.binaural-dsp-container {
+    flex-direction: column;
+    gap: var(--space-6);
+    margin-block: var(--space-3);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--card);
+}
+
+.binaural-dsp-container {
+    padding-block: var(--space-3);
+}
+
+.binaural-status,
+.binaural-width-value {
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.binaural-status {
+    padding-block: var(--space-2);
+}
+
+/* Mode tabs and tutorial */
+.autoeq-mode-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    border-bottom: 1px solid var(--border);
+}
+
+.autoeq-mode-toggle {
+    display: flex;
+    gap: var(--space-6);
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.autoeq-mode-row .btn-secondary {
+    flex-shrink: 0;
+    margin-bottom: var(--space-2);
+}
+
+.eq-howto-panel {
+    position: relative;
+    padding: var(--space-4) var(--space-12) var(--space-4) var(--space-4);
+    border-radius: var(--radius);
+    background-color: var(--surface-hover);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.eq-howto-close {
+    position: absolute;
+    top: var(--space-1);
+    right: var(--space-1);
+}
+
+.eq-howto-tab h4 {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-base);
+    font-weight: 600;
+}
+
+.eq-howto-tab ol {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 68ch;
+    padding-left: var(--space-6);
+    list-style: decimal;
+}
+
+.eq-howto-tip {
+    max-width: 68ch;
+    margin-top: var(--space-3);
+    color: var(--muted-foreground);
+}
+
+/* Groups share one heading row */
+.graphic-eq-section,
+.autoeq-graph-section,
+.autoeq-controls-section,
+.speaker-eq-section,
+.speaker-eq-controls,
+.speaker-eq-header,
+.autoeq-filters-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.autoeq-saved-section,
+.autoeq-database-section,
+.autoeq-filters-section,
+.speaker-saved-section {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+}
+
+.autoeq-graph-header,
+.autoeq-saved-header,
+.autoeq-database-header,
+.autoeq-filters-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    min-height: var(--control-height);
+}
+
+.autoeq-database-header,
+.autoeq-filters-header {
+    cursor: pointer;
+}
+
+.autoeq-graph-title,
+.autoeq-saved-title,
+.autoeq-database-title,
+.autoeq-filters-header > span {
+    font-size: var(--text-base);
+    font-weight: 600;
+}
+
+.autoeq-saved-header-left,
+.autoeq-saved-header-right,
+.autoeq-database-header-right,
+.autoeq-select-wrapper,
+.autoeq-filters-actions,
+.autoeq-actions-row,
+.speaker-eq-config-row,
+.speaker-eq-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.autoeq-select-wrapper {
+    flex-wrap: nowrap;
+}
+
+.autoeq-saved-count,
+.autoeq-database-count,
+.autoeq-database-subtitle,
+.autoeq-status,
+.speaker-measurement-status {
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+}
+
+.autoeq-status:empty {
+    display: none;
+}
+
+.autoeq-status.error {
+    color: var(--text-danger);
+}
+
+.autoeq-status.success,
+.speaker-measurement-status.loaded {
+    color: var(--foreground);
+}
+
+.autoeq-collapse-btn svg {
+    transition: transform var(--transition-fast);
+}
+
+.autoeq-collapse-btn.collapsed svg {
+    transform: rotate(180deg);
+}
+
+.autoeq-profile-name-input,
+.autoeq-database-search input {
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--input);
+    font-size: var(--text-sm);
+}
+
+/* Fields */
+.autoeq-control-group,
+.autoeq-control-mini,
+.graphic-eq-field {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.autoeq-control-label,
+.autoeq-auto-preamp-label,
+.autoeq-preamp-label,
+.graphic-eq-field > label,
+.graphic-eq-preamp-label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.autoeq-controls-row,
+.graphic-eq-config-row,
+.speaker-eq-params-row,
+.speaker-eq-measurement-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--space-4);
+}
+
+.speaker-eq-measurement-row {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.graphic-eq-preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-2);
+}
+
+.graphic-eq-preset-row .graphic-eq-field {
+    flex: 1 1 200px;
+}
+
+.autoeq-preamp-row,
+.graphic-eq-preamp,
+.speaker-eq-slider-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--control-height);
+}
+
+.autoeq-preamp-row,
+.graphic-eq-preamp {
+    flex: 1 1 240px;
+}
+
+.autoeq-preamp-value,
+.graphic-eq-preamp-value,
+.speaker-eq-slider-value {
+    min-width: 56px;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.autoeq-auto-preamp,
+.graphic-eq-bottom-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+}
+
+.graphic-eq-bottom-row {
+    gap: var(--space-2);
+}
+
+.autoeq-graph-section > .btn-primary {
+    align-self: flex-start;
+}
+
+/* Graphic equaliser */
+.graphic-eq-bands {
+    display: flex;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-2);
+    overflow-x: auto;
+    border-radius: var(--radius);
+    background-color: var(--surface-hover);
+}
+
+.graphic-eq-band {
+    display: flex;
+    flex: 1 0 36px;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.graphic-eq-band-value,
+.graphic-eq-band-label {
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.graphic-eq-band-slider-wrap {
+    display: flex;
+    justify-content: center;
+    height: 180px;
+}
+
+.graphic-eq-band-slider-wrap input[type='range'] {
+    width: 20px;
+    height: 100%;
+    writing-mode: vertical-lr;
+    direction: rtl;
+}
+
+.graphic-eq-band-slider-wrap input[type='range']::-webkit-slider-runnable-track {
+    width: 4px;
+    height: 100%;
+}
+
+.graphic-eq-band-slider-wrap input[type='range']::-webkit-slider-thumb {
+    margin: 0 0 0 -6px;
+}
+
+.graphic-eq-band-slider-wrap input[type='range']::-moz-range-track {
+    width: 4px;
+    height: 100%;
+}
+
+/* Response graph, a dark instrument surface in every theme */
+.autoeq-graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+}
+
+.legend-dot {
+    width: 12px;
+    height: 4px;
+    border-radius: var(--radius-control);
+}
+
+.legend-original .legend-dot {
+    background-color: var(--graph-original);
+}
+
+.legend-target .legend-dot {
+    background-color: var(--graph-target);
+}
+
+.legend-corrected .legend-dot {
+    background-color: var(--graph-corrected);
+}
+
+.autoeq-graph-wrapper {
+    height: 320px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: var(--graph-background);
+}
+
+.autoeq-response-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+/* Saved profiles */
+.autoeq-saved-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+
+.autoeq-saved-grid:empty {
+    display: none;
+}
+
+.autoeq-profile-card {
+    position: relative;
+    flex: 0 1 220px;
+    min-width: 160px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.autoeq-profile-card:hover {
+    background-color: var(--surface-hover);
+}
+
+.autoeq-profile-card.active {
+    border-color: var(--accent-text);
+}
+
+.autoeq-profile-preview {
+    display: block;
+    width: 100%;
+    height: 80px;
+    background-color: var(--graph-background);
+}
+
+.autoeq-profile-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px var(--space-2);
+    padding: var(--space-3) var(--control-height) var(--space-3) var(--space-3);
+}
+
+.autoeq-profile-active-icon {
+    display: none;
+    grid-area: 1 / 2 / 3;
+    align-items: center;
+    color: var(--accent-text);
+}
+
+.autoeq-profile-card.active .autoeq-profile-active-icon {
+    display: inline-flex;
+}
+
+.autoeq-profile-name {
+    overflow: hidden;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.autoeq-profile-meta {
+    grid-column: 1 / -1;
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+}
+
+.autoeq-profile-delete {
+    position: absolute;
+    right: var(--space-1);
+    bottom: var(--space-3);
+}
+
+.autoeq-profile-delete:hover {
+    color: var(--text-danger);
+}
+
+/* Headphone database */
+.autoeq-database-search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block: var(--space-3);
+}
+
+.autoeq-database-search svg,
+.autoeq-db-item svg {
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+}
+
+.autoeq-database-search input {
+    flex: 1;
+    min-width: 0;
+}
+
+.autoeq-database-content {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.autoeq-database-list {
+    flex: 1;
+    min-width: 0;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.autoeq-database-alpha-index {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    max-height: 400px;
+}
+
+.autoeq-database-alpha-index button {
+    flex: 1;
+    min-height: 0;
+    border-radius: var(--radius-sm);
+    color: var(--muted-foreground);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.autoeq-database-alpha-index button:hover {
+    background-color: var(--surface-hover);
+    color: var(--foreground);
+}
+
+.autoeq-db-item,
+.autoeq-db-sub-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 48px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    font-size: var(--text-sm);
+    cursor: pointer;
+}
+
+.autoeq-db-item:hover,
+.autoeq-db-sub-item:hover {
+    background-color: var(--surface-hover);
+}
+
+.autoeq-db-item-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.autoeq-db-item-name {
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.autoeq-db-item-meta,
+.sub-source {
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+}
+
+.autoeq-db-item-chevron {
+    transition: transform var(--transition-fast);
+}
+
+.autoeq-db-item.expanded .autoeq-db-item-chevron {
+    transform: rotate(90deg);
+}
+
+.autoeq-db-sub-list {
+    display: none;
+    padding-left: var(--space-6);
+}
+
+.autoeq-db-sub-list.visible {
+    display: block;
+}
+
+.autoeq-db-sub-item {
+    justify-content: space-between;
+    min-height: var(--control-height);
+}
+
+/* Parametric bands */
+.autoeq-filters-content {
+    margin-top: var(--space-3);
+}
+
+.autoeq-bands-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.autoeq-band-control {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+}
+
+.autoeq-band-control + .autoeq-band-control {
+    border-top: 1px solid var(--border);
+}
+
+.autoeq-band-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+}
+
+.autoeq-band-number {
+    min-width: 20px;
+    color: var(--muted-foreground);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.autoeq-band-param {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.autoeq-band-param-label {
+    color: var(--muted-foreground);
+}
+
+.autoeq-band-sliders {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+}
+
+/* Speakers */
+.speaker-channel-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.filter-chip.has-data::after {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: var(--space-2);
+    border-radius: var(--radius-control);
+    background-color: currentcolor;
+    content: '';
+    vertical-align: middle;
+}
+
+.speaker-measurement-status {
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .autoeq-mode-row {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .autoeq-mode-row .btn-secondary {
+        align-self: flex-start;
+        margin-bottom: 0;
+    }
+
+    .autoeq-band-sliders {
+        grid-template-columns: 1fr;
+    }
+
+    .equalizer-container,
+    .binaural-dsp-container {
+        padding-inline: var(--space-4);
+    }
+
+    .autoeq-graph-wrapper {
+        height: 240px;
+    }
+
+    .autoeq-saved-header-right {
+        flex: 1 1 100%;
+        flex-wrap: nowrap;
+        min-width: 0;
+    }
+
+    .autoeq-profile-name-input {
+        flex: 1;
+        width: 0;
+        min-width: 0;
+    }
+
+    .autoeq-profile-card {
+        flex-basis: 100%;
+    }
+}

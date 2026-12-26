@@ -1,13 +1,10 @@
-import { listenBrainzSettings, lastFMStorage } from './storage.js';
+import { listenBrainzSettings } from './storage.js';
+import { BaseScrobbler } from './scrobblers/scrobblerBase.js';
 
-export class ListenBrainzScrobbler {
+export class ListenBrainzScrobbler extends BaseScrobbler {
     constructor() {
+        super({ stripFeaturedArtists: true });
         this.DEFAULT_API_URL = 'https://api.listenbrainz.org';
-        this.currentTrack = null;
-        this.scrobbleTimer = null;
-        this.scrobbleThreshold = 0;
-        this.hasScrobbled = false;
-        this.isScrobbling = false;
         this.lovingTracks = new Set();
     }
 
@@ -28,22 +25,7 @@ export class ListenBrainzScrobbler {
     _getMetadata(track) {
         if (!track) return null;
 
-        let artistName = 'Unknown Artist';
-
-        if (track.artist?.name) {
-            artistName = track.artist.name;
-        } else if (typeof track.artist === 'string') {
-            artistName = track.artist;
-        } else if (track.artists && track.artists.length > 0) {
-            const first = track.artists[0];
-            artistName = typeof first === 'string' ? first : first.name || 'Unknown Artist';
-        }
-
-        if (typeof artistName === 'string') {
-            artistName = artistName
-                .split(/\s*[&]\s*|\s+feat\.?\s*|\s+ft\.?\s*|\s+featuring\s+|\s+with\s+|\s+x\s+/i)[0]
-                .trim();
-        }
+        const artistName = this._resolvePrimaryArtist(track);
 
         const payload = {
             artist_name: artistName,
@@ -195,57 +177,14 @@ export class ListenBrainzScrobbler {
     async updateNowPlaying(track) {
         if (!this.isEnabled()) return;
 
-        this.currentTrack = track;
-        if (!this.isScrobbling) {
-            this.hasScrobbled = false;
-        }
-        this.clearScrobbleTimer();
+        this._prepareTrackChangeState(track);
         await this.submitListen('playing_now', track);
-
-        const scrobblePercentage = lastFMStorage.getScrobblePercentage() / 100;
-        this.scrobbleThreshold = Math.min(track.duration * scrobblePercentage, 240);
-        this.scheduleScrobble(this.scrobbleThreshold * 1000);
-    }
-
-    scheduleScrobble(delay) {
-        this.clearScrobbleTimer();
-        this.scrobbleTimer = setTimeout(async () => {
-            await this.scrobbleCurrentTrack();
-        }, delay);
-    }
-
-    clearScrobbleTimer() {
-        if (this.scrobbleTimer) {
-            clearTimeout(this.scrobbleTimer);
-            this.scrobbleTimer = null;
-        }
+        this._scheduleThresholdScrobble(track);
     }
 
     async scrobbleCurrentTrack() {
-        if (!this.isEnabled() || !this.currentTrack || this.hasScrobbled) return;
-
-        this.isScrobbling = true;
-
-        try {
-            const timestamp = Math.floor(Date.now() / 1000);
-            await this.submitListen('single', this.currentTrack, timestamp);
-            this.hasScrobbled = true;
-        } finally {
-            this.isScrobbling = false;
-        }
-    }
-
-    async onTrackChange(track) {
-        await this.updateNowPlaying(track);
-    }
-
-    onPlaybackStop() {
-        this.clearScrobbleTimer();
-    }
-
-    disconnect() {
-        this.clearScrobbleTimer();
-        this.currentTrack = null;
+        if (!this.isEnabled()) return;
+        await this._scrobbleOnce((track, timestamp) => this.submitListen('single', track, timestamp));
     }
 
     async loveTrack(track) {

@@ -41,6 +41,7 @@ function eta(l, now) {
     return ((l.total - l.received) * elapsed) / l.received;
 }
 
+/** Races an alternate source when the primary download is slow and returns whichever completes first. */
 export async function readHedged(response, { signal, totalBytes, onProgress, openAlternate }) {
     const primary = lane(response, totalBytes, signal, onProgress);
     if (!totalBytes || !openAlternate) return { chunks: await primary.done, response };

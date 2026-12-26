@@ -1,0 +1,335 @@
+:where(:root) {
+    /* Shape: edges are square, like the pixels in the logo, until Rounded Corners is on (looks.css) */
+    --radius-sm: 0;
+    --radius: 0;
+    --radius-lg: 0;
+    --radius-control: 0;
+}
+
+:root {
+    color-scheme: light dark;
+
+    --font-family:
+        'Inter', 'Noto Sans', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans HK', 'Noto Sans JP', 'Noto Sans KR',
+        'Noto Sans Hebrew', 'Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Thai',
+        'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Gujarati', 'Noto Sans Kannada', 'Noto Sans Malayalam',
+        'Noto Sans Sinhala', 'Noto Sans Khmer', 'Noto Sans Lao', 'Noto Sans Myanmar', 'Noto Sans Georgian',
+        'Noto Sans Armenian', 'Noto Sans Ethiopic', system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto,
+        sans-serif;
+    --font-family-ja:
+        'Inter', 'Noto Sans', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', meiryo, 'Noto Sans JP',
+        'Noto Sans KR', 'Noto Sans SC', 'Noto Sans TC', 'Noto Sans HK', 'Noto Sans Hebrew', 'Noto Sans Arabic',
+        'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Thai', 'Noto Sans Tamil', 'Noto Sans Telugu',
+        'Noto Sans Gujarati', 'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Sinhala', 'Noto Sans Khmer',
+        'Noto Sans Lao', 'Noto Sans Myanmar', 'Noto Sans Georgian', 'Noto Sans Armenian', 'Noto Sans Ethiopic',
+        system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
+    --font-display: 'Archivo', var(--font-family);
+    --font-mono: ui-monospace, sfmono-regular, menlo, consolas, monospace;
+    --font-size-scale: 100%;
+
+    /* Type: three sizes for text, two for headings, one for display */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.75rem;
+    --text-2xl: 2.5rem;
+
+    /* Spacing: multiples of 4px */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --radius-round: 9999px;
+
+    /* Layout */
+    --control-height: 40px;
+    --page-gutter: var(--space-8);
+    --topbar-height: 64px;
+    --player-height: 84px;
+    --mobile-nav-height: 60px;
+    --sidebar-width: 240px;
+    --sidebar-collapsed-width: 72px;
+
+    /* Motion */
+    --duration-fast: 150ms;
+    --duration-normal: 220ms;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --transition-fast: var(--duration-fast) var(--ease-out);
+    --transition: var(--duration-normal) var(--ease-out);
+
+    /* Layers */
+    --z-sticky: 10;
+    --z-fullscreen: 100;
+    --z-panel: 110;
+    --z-modal: 200;
+    --z-popover: 300;
+    --z-toast: 400;
+    --z-tooltip: 500;
+
+    /* Surfaces that follow whichever theme is active */
+    --surface-hover: color-mix(in srgb, var(--foreground) 8%, transparent);
+    --surface-active: color-mix(in srgb, var(--foreground) 12%, transparent);
+    --scrim: rgb(0 0 0 / 0.6);
+    --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.24);
+
+    /* Artwork is printed in black and white until it is hovered, focused, or playing */
+    --art-filter: none;
+
+    /* Status */
+    --color-danger: #dc2626;
+    --color-danger-foreground: #fff;
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --text-danger: #f87171;
+
+    /* Equaliser graph, dark in every theme */
+    --graph-background: #141414;
+    --graph-original: #3b82f6;
+    --graph-target: #9ca3af;
+    --graph-corrected: #f472b6;
+}
+
+:lang(ja) {
+    --font-family: var(--font-family-ja);
+}
+
+:root.mono-artwork {
+    --art-filter: grayscale(1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    height: 100%;
+    font-size: var(--font-size-scale, 100%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+}
+
+body {
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-family, 'Inter', sans-serif);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+picture {
+    display: contents;
+}
+
+/* Images without a source stay a plain block instead of showing the broken icon */
+img:not([src]),
+img[src=''] {
+    content: url('data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7');
+    background-color: var(--muted);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+input[type='search']::-webkit-search-cancel-button {
+    display: none;
+}
+
+input[type='number'] {
+    appearance: textfield;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+    appearance: none;
+}
+
+::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+}
+
+::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+}
+
+:focus-visible {
+    outline: 2px solid var(--ring, var(--highlight));
+    outline-offset: 2px;
+}
+
+/* Focus moves to these after navigation. They are not controls, so they need no ring. */
+#main-content:focus,
+.page-title:focus,
+#side-panel-title:focus {
+    outline: none;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-active) transparent;
+}
+
+.skip-link {
+    position: fixed;
+    top: -120px;
+    left: var(--space-4);
+    z-index: var(--z-tooltip);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-control);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: var(--space-4);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes surface-enter {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes panel-enter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1024px) {
+    :root {
+        --page-gutter: var(--space-6);
+        --sidebar-width: 208px;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --control-height: 44px;
+        --page-gutter: var(--space-4);
+        --topbar-height: 60px;
+        --player-height: 64px;
+        --text-2xl: 1.75rem;
+    }
+
+    body {
+        font-size: var(--text-base);
+    }
+}
+
+@media (pointer: coarse) {
+    :root {
+        --control-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

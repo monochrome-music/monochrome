@@ -4,42 +4,42 @@ on:
     workflow_dispatch:
 
 permissions:
-    contents: write
+    contents: write # pushes the updated lockfile
 
 jobs:
     update-lock:
         runs-on: blacksmith-4vcpu-ubuntu-2404
+        timeout-minutes: 10
 
         steps:
             - name: Checkout code
-              uses: useblacksmith/checkout@v1
+              uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1.8.3
               with:
                   fetch-depth: 1
 
             - name: Configure Git
-              uses: DanTheMan827/config-git-user-action@v1
+              uses: DanTheMan827/config-git-user-action@1c8d06fbb837837cb4a60153399f3e824223292e # v1.0.3
 
             - name: Setup Bun
-              uses: oven-sh/setup-bun@v2
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
               with:
-                  bun-version: latest
+                  bun-version: '1.3.11'
 
             - name: Cache dependencies
-              uses: actions/cache@v4
+              uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
               with:
-                  path: |
-                      ./node_modules
-                      ~/.bun/install/cache
+                  path: ~/.bun/install/cache
                   key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
                   restore-keys: |
                       ${{ runner.os }}-bun-
 
             - name: Install dependencies
-              run: bun install
+              # Install scripts must not run in a job that can push
+              run: bun install --ignore-scripts
 
             - name: Commit changes
               run: |
-                  git add -A .
+                  git add bun.lock
                   if git diff --cached --quiet; then
                     echo "No changes to commit"
                     exit 0

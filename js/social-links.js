@@ -53,7 +53,7 @@ import SI_WIKIPEDIA from '!simpleicons/wikipedia.svg?svg&fill=currentColor&icon'
 import SI_WIKIDATA from '!simpleicons/wikidata.svg?svg&fill=currentColor&icon';
 import SI_IMDB from '!simpleicons/imdb.svg?svg&fill=currentColor&icon';
 import { SVG_GLOBE } from './icons.ts';
-import { escapeHtml } from './utils.js';
+import { escapeHtml } from './text.js';
 
 function letterIcon(ch) {
     return (size = 20) =>
@@ -145,7 +145,7 @@ const describe = (u) => {
     return path && path !== '/' ? `${host}${path}` : host;
 };
 
-export function groupSocialLinks(links) {
+function groupSocialLinks(links) {
     const groups = new Map();
     const seen = new Set();
     for (const link of links || []) {
@@ -184,13 +184,13 @@ function renderPrimary(g) {
     const icon = g.icon(20);
     const label = escapeHtml(g.label);
     if (g.links.length === 1) {
-        return `<a ${linkAttrs(g.links[0].url)} class="social-link" title="${label}" aria-label="${label}">${icon}</a>`;
+        return `<a ${linkAttrs(g.links[0].url)} class="social-link" data-tooltip="${label}" aria-label="${label}">${icon}</a>`;
     }
     const id = `social-menu-${++menuSeq}`;
     const items = g.links
         .map((l) => `<a ${linkAttrs(l.url)} class="social-menu-item" role="menuitem">${escapeHtml(l.text)}</a>`)
         .join('');
-    return `<button type="button" class="social-link" data-social-menu="${id}" title="${label}" aria-label="${label} (${g.links.length} links)" aria-haspopup="menu" aria-expanded="false">${icon}<span class="social-count">${g.links.length}</span></button>
+    return `<button type="button" class="social-link" data-social-menu="${id}" data-tooltip="${label}" aria-label="${label} (${g.links.length} Links)" aria-haspopup="menu" aria-expanded="false">${icon}<span class="social-count">${g.links.length}</span></button>
         <div class="social-menu" id="${id}" role="menu" popover="manual"><div class="social-menu-title">${label}</div>${items}</div>`;
 }
 
@@ -198,15 +198,16 @@ function renderMoreItem(g) {
     const icon = `<span class="social-menu-icon">${g.icon(16)}</span>`;
     const label = escapeHtml(g.key === 'web' ? 'Websites' : g.label);
     if (g.links.length === 1) {
-        return `<a ${linkAttrs(g.links[0].url)} class="social-menu-item has-icon" role="menuitem" title="${escapeHtml(g.links[0].text)}">${icon}<span class="social-menu-text">${label}</span></a>`;
+        return `<a ${linkAttrs(g.links[0].url)} class="social-menu-item has-icon" role="menuitem" data-tooltip="${escapeHtml(g.links[0].text)}">${icon}<span class="social-menu-text">${label}</span></a>`;
     }
+    const subId = `social-submenu-${++menuSeq}`;
     const subs = g.links
         .map(
             (l) =>
                 `<a ${linkAttrs(l.url)} class="social-menu-item social-sub-item" role="menuitem">${escapeHtml(l.text)}</a>`
         )
         .join('');
-    return `<details class="social-submenu"><summary class="social-menu-item has-icon">${icon}<span class="social-menu-text">${label}</span><span class="social-sub-count">${g.links.length}</span></summary><div class="social-sub-list">${subs}</div></details>`;
+    return `<div class="social-submenu"><button type="button" class="social-menu-item has-icon social-submenu-toggle" data-disclosure-target="${subId}" aria-expanded="false" aria-controls="${subId}">${icon}<span class="social-menu-text">${label}</span><span class="social-sub-count">${g.links.length}</span></button><div id="${subId}" class="social-sub-list" hidden>${subs}</div></div>`;
 }
 
 export function renderSocialLinksHTML(links) {
@@ -217,7 +218,7 @@ export function renderSocialLinksHTML(links) {
     let html = primary.map(renderPrimary).join('');
     if (rest.length) {
         const id = `social-menu-${++menuSeq}`;
-        html += `<button type="button" class="social-link social-more" data-social-menu="${id}" title="More links" aria-label="More links (${rest.length})" aria-haspopup="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+        html += `<button type="button" class="social-link social-more" data-social-menu="${id}" data-tooltip="More Links" aria-label="More Links (${rest.length})" aria-haspopup="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
             <div class="social-menu social-menu-more" id="${id}" role="menu" popover="manual">${rest.map(renderMoreItem).join('')}</div>`;
     }
     return html;
@@ -269,7 +270,7 @@ const hideSoon = () => {
 if (typeof document !== 'undefined') {
     const finePointer = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
     document.addEventListener('click', (e) => {
-        const trigger = e.target.closest?.('[data-social-menu]');
+        const trigger = e.target instanceof Element ? e.target.closest('[data-social-menu]') : null;
         if (trigger) {
             e.preventDefault();
             if (openMenu?.trigger === trigger && !finePointer()) hide();
@@ -280,7 +281,7 @@ if (typeof document !== 'undefined') {
     });
     document.addEventListener('pointerover', (e) => {
         if (!finePointer()) return;
-        const trigger = e.target.closest?.('[data-social-menu]');
+        const trigger = e.target instanceof Element ? e.target.closest('[data-social-menu]') : null;
         if (trigger) return show(trigger);
         if (!openMenu) return;
         if (openMenu.menu.contains(e.target) || openMenu.trigger.contains(e.target)) clearTimeout(closeTimer);

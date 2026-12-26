@@ -1,32 +1,41 @@
-# Dependencies
+# Dependencies and build output
 node_modules
-
-# Build output
 dist
+dev-dist
 
 # Git
 .git
 .github
+.githooks
 
-# IDE
+# Editors, agents, and local tools
 .idea
 .vscode
+.claude
+.agent-local
+.cache
+.venv
+.wrangler
+.vitest-attachments
+.lighthouseci
 
-# OS
-.DS_Store
-
-# Environment
+# Secrets and local settings
 .env
 .env.*
+!.env.example
+.dev.vars*
+.envrc
+*.local
 
-# Documentation
+# Documentation and tests
 *.md
+docs
+tests
 license
 
 # Docker
-Dockerfile*
-docker-compose*.yml
-.dockerignore
+docker
 
 # Other
+.DS_Store
 *.log

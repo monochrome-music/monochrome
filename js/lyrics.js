@@ -1,8 +1,12 @@
 //js/lyrics.js
-import { getTrackTitle, getTrackArtists, buildTrackFilename, escapeHtml } from './utils.js';
+import { triggerDownload } from './fileDownload.ts';
+import { showNotification } from './notifications.js';
+import { buildTrackFilename } from './fileNames.js';
+import { escapeHtml } from './text.js';
+import { getTrackTitle, getTrackArtists } from './trackMetadata.js';
 import { SVG_CLOSE, SVG_MINUS, SVG_PLUS, SVG_RESET, SVG_LANGUAGES, SVG_ELLIPSIS, SVG_SPEECH } from './icons.js';
 import { sidePanelManager } from './side-panel.js';
-import { disableBlurEffectsSettings, lyricsSettings } from './storage.js';
+import { disableBlurEffectsSettings } from './storage.js';
 
 function applyBlurEffectsPreferenceToLyrics() {
     // am-lyrics renders its blur styles inside a shadow root.
@@ -13,6 +17,24 @@ function applyBlurEffectsPreferenceToLyrics() {
 }
 
 window.addEventListener('disable-blur-effects-changed', applyBlurEffectsPreferenceToLyrics);
+
+function getDisplayedWordSyncedLyrics(trackId) {
+    for (const element of document.querySelectorAll('am-lyrics[data-track-id]')) {
+        if (element.dataset.trackId !== String(trackId) || !element.lyrics?.length) continue;
+        if (!element.constructor.hasWordSyncedLyrics?.(element.lyrics)) continue;
+
+        const source = element.availableSources?.[element.currentSourceIndex];
+        const ttml = (source?.source === element.lyricsSource && source?.originalTTML) || element.generateTTML?.();
+        if (!ttml) continue;
+
+        const subtitles = (element.generateLRC?.() || '')
+            .split('\n')
+            .filter((line) => /^\[\d+:\d+\.\d+\]/.test(line))
+            .join('\n');
+        return { ttml, subtitles, lyricsProvider: element.lyricsSource };
+    }
+    return null;
+}
 
 let amLyricsRequested = false;
 const loadAmLyrics = () => {
@@ -194,7 +216,7 @@ export class LyricsManager {
 
             // Also patch fetch just in case
             if (!window._originalFetch) {
-                window._originalFetch = window.fetch;
+                window._originalFetch = window.fetch.bind(window);
                 window.fetch = async (url, options) => {
                     const urlStr = url instanceof URL ? url.toString() : url.url;
                     if (urlStr.includes('/dict/') && urlStr.includes('.dat.gz')) {
@@ -209,13 +231,17 @@ export class LyricsManager {
 
             // Load Kuroshiro from CDN
             if (!window.Kuroshiro) {
-                await this.loadScript('https://cdn.jsdelivr.net/npm/kuroshiro@1.2.0/dist/kuroshiro.min.js');
+                await this.loadScript(
+                    'https://cdn.jsdelivr.net/npm/kuroshiro@1.2.0/dist/kuroshiro.min.js',
+                    'sha384-i0fCgQX2L7yc7QngiOa1uCpsr11LT0znqyCpGi9XWIr9w+M5RQ8Re6hZomt4U4DN'
+                );
             }
 
             // Load Kuromoji analyzer from CDN
             if (!window.KuromojiAnalyzer) {
                 await this.loadScript(
-                    'https://cdn.jsdelivr.net/npm/kuroshiro-analyzer-kuromoji@1.1.0/dist/kuroshiro-analyzer-kuromoji.min.js'
+                    'https://cdn.jsdelivr.net/npm/kuroshiro-analyzer-kuromoji@1.1.0/dist/kuroshiro-analyzer-kuromoji.min.js',
+                    'sha384-NOit6gdHi5KYKpNeXLjskpn7d2o9z+7yU2g2Ea5KBWsU9gb7CVKF4C5C7llA9X9m'
                 );
             }
 
@@ -244,8 +270,8 @@ export class LyricsManager {
         }
     }
 
-    // Helper to load external scripts
-    loadScript(src) {
+    /** Loads a script from a CDN. The browser refuses it when the file no longer matches `integrity`. */
+    loadScript(src, integrity) {
         return new Promise((resolve, reject) => {
             // Check if script already exists
             if (document.querySelector(`script[src="${src}"]`)) {
@@ -254,6 +280,8 @@ export class LyricsManager {
             }
             const script = document.createElement('script');
             script.src = src;
+            script.integrity = integrity;
+            script.crossOrigin = 'anonymous';
             script.onload = resolve;
             script.onerror = () => reject(new Error(`Failed to load script: ${src}`));
             document.head.appendChild(script);
@@ -340,64 +368,13 @@ export class LyricsManager {
         }
     }
 
-    harvest(el) {
-        const lines = el?.lyrics;
-        if (!lines?.length) return null;
-        const word = lines.some((l) => l.isWordSynced !== false);
-        if (!word && lines.every((l) => !l.timestamp)) return null;
-        const src = el.availableSources?.[el.currentSourceIndex];
-        const ttml = word ? (src?.source === el.lyricsSource && src.originalTTML) || el.generateTTML?.() || null : null;
-        const subtitles = (el.generateLRC?.() || '')
-            .split('\n')
-            .filter((l) => /^\[\d+:\d+\.\d+\]/.test(l))
-            .join('\n');
-        if (!ttml && !subtitles) return null;
-        return { subtitles, ttml, lyricsProvider: el.lyricsSource || 'Unknown' };
-    }
-
-    async fetchWordSynced(track) {
-        await this.ensureComponentLoaded();
-        const run = async () => {
-            const el = document.createElement('am-lyrics');
-            applyLyricsQuery(el, track);
-            el.setAttribute('no-auto-alternates', '');
-            el.setAttribute('aria-hidden', 'true');
-            el.style.cssText =
-                'position:fixed;left:-10000px;top:0;width:480px;height:320px;visibility:hidden;pointer-events:none';
-            document.body.appendChild(el);
-            try {
-                const until = Date.now() + 20000;
-                await new Promise((res) => setTimeout(res, 50));
-                while (
-                    Date.now() < until &&
-                    (el.isLoading || el.isFetchingAlternatives || (!el.lyrics && !el.hasFetchedAllProviders))
-                ) {
-                    await new Promise((res) => setTimeout(res, 150));
-                }
-                await applyProviderPriority(el);
-                return this.harvest(el);
-            } finally {
-                el.remove();
-            }
-        };
-        const next = (this.headless || Promise.resolve()).then(run, run);
-        this.headless = next.catch(() => null);
-        return next;
-    }
-
     async fetchLyrics(trackId, track = null) {
         if (track) {
+            const displayed = getDisplayedWordSyncedLyrics(trackId);
+            if (displayed) return displayed;
+
             if (this.lyricsCache.has(trackId)) {
                 return this.lyricsCache.get(trackId);
-            }
-
-            const rich = await this.fetchWordSynced(track).catch((e) => {
-                console.warn('Lyrics component fetch failed:', e);
-                return null;
-            });
-            if (rich) {
-                this.lyricsCache.set(trackId, rich);
-                return rich;
             }
 
             try {
@@ -477,10 +454,9 @@ export class LyricsManager {
     }
 
     getLRC(lyricsData, track) {
-        if (!lyricsData?.subtitles) return undefined;
         const lrcContent = this.generateLRCContent(lyricsData, track);
         if (!lrcContent) {
-            alert('No synced lyrics available for this track');
+            showNotification('No Synced Lyrics Available for This Track', 'info');
             return;
         }
 
@@ -490,15 +466,15 @@ export class LyricsManager {
     }
 
     downloadLRC(lyricsData, track) {
-        const blob = this.getLRC(lyricsData, track);
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = blob.name;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        this.saveLyricsFile(this.getLRC(lyricsData, track));
+    }
+
+    saveLyricsFile(blob) {
+        if (!blob) {
+            showNotification('No Synced Lyrics Available for This Track', 'info');
+            return;
+        }
+        triggerDownload(blob, blob.name);
     }
 
     formatTTMLTime(seconds) {
@@ -569,19 +545,7 @@ export class LyricsManager {
     }
 
     downloadTTML(lyricsData, track) {
-        const blob = this.getTTML(lyricsData, track);
-        if (!blob) {
-            alert('No synced lyrics available for this track');
-            return;
-        }
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = blob.name;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        this.saveLyricsFile(this.getTTML(lyricsData, track));
     }
 
     getCurrentLine(currentTime) {
@@ -783,28 +747,28 @@ export function openLyricsPanel(track, audioPlayer, lyricsManager, forceOpen = f
         const asian = trackHasAsianText(track);
 
         container.innerHTML = `
-            <button type="button" class="btn-icon lyrics-ctl" data-ctl="romanize" title="Romanization" aria-pressed="false">
+            <button type="button" class="btn-icon lyrics-ctl" data-ctl="romanize" aria-label="Romanization" data-tooltip="Romanization" aria-pressed="false">
                 ${SVG_SPEECH(18)}
             </button>
-            <button type="button" class="btn-icon lyrics-ctl" data-ctl="translate" title="Translate to English" aria-pressed="false">
+            <button type="button" class="btn-icon lyrics-ctl" data-ctl="translate" aria-label="Translate to English" data-tooltip="Translate to English" aria-pressed="false">
                 ${SVG_LANGUAGES(18)}
             </button>
             <div class="lyrics-more">
-                <button type="button" class="btn-icon lyrics-ctl" data-ctl="more" title="More" aria-haspopup="menu" aria-expanded="false">
+                <button type="button" class="btn-icon lyrics-ctl" data-ctl="more" aria-label="More Lyrics Options" data-tooltip="More" aria-haspopup="menu" aria-expanded="false">
                     ${SVG_ELLIPSIS(18)}
                 </button>
                 <div class="lyrics-menu" role="menu" hidden>
-                    <div class="lyrics-menu-label">Sync offset</div>
+                    <div class="lyrics-menu-label">Sync Offset</div>
                     <div class="lyrics-menu-offset">
-                        <button type="button" class="btn-icon" data-ctl="offset-minus" title="Lyrics earlier (−0.5s)">${SVG_MINUS(16)}</button>
+                        <button type="button" class="btn-icon" data-ctl="offset-minus" aria-label="Lyrics Earlier (-0.5s)" data-tooltip="Lyrics Earlier (−0.5s)">${SVG_MINUS(16)}</button>
                         <span class="lyrics-timing-display" id="lyrics-timing-display"></span>
-                        <button type="button" class="btn-icon" data-ctl="offset-plus" title="Lyrics later (+0.5s)">${SVG_PLUS(16)}</button>
-                        <button type="button" class="btn-icon" data-ctl="offset-reset" title="Reset offset">${SVG_RESET(14)}</button>
+                        <button type="button" class="btn-icon" data-ctl="offset-plus" aria-label="Lyrics Later (+0.5s)" data-tooltip="Lyrics Later (+0.5s)">${SVG_PLUS(16)}</button>
+                        <button type="button" class="btn-icon" data-ctl="offset-reset" aria-label="Reset Offset" data-tooltip="Reset Offset">${SVG_RESET(14)}</button>
                     </div>
                     ${
                         asian
                             ? `<div class="lyrics-menu-sep"></div>
-                    <button type="button" class="lyrics-menu-item" role="menuitemcheckbox" data-ctl="romaji">Replace Japanese with romaji<span class="lyrics-menu-check"></span></button>`
+                    <button type="button" class="lyrics-menu-item" role="menuitemcheckbox" data-ctl="romaji">Replace Japanese With Romaji<span class="lyrics-menu-check"></span></button>`
                             : ''
                     }
                     <div class="lyrics-menu-sep"></div>
@@ -816,7 +780,7 @@ export function openLyricsPanel(track, audioPlayer, lyricsManager, forceOpen = f
                     </div>
                 </div>
             </div>
-            <button id="close-side-panel-btn" class="btn-icon" title="Close">
+            <button id="close-side-panel-btn" class="btn-icon" aria-label="Close Lyrics" data-tooltip="Close">
                 ${SVG_CLOSE(20)}
             </button>
         `;
@@ -1053,57 +1017,8 @@ function applySavedLyricsToggles(amLyrics) {
     }, 250);
 }
 
-export async function applyProviderPriority(el) {
-    if (!lyricsSettings.isProviderOrderCustom() || !el?.lyrics?.length) return false;
-    const run = el.fetchAbortController;
-    if (!el.hasFetchedAllProviders) await el.discoverAlternativeSources?.().catch(() => {});
-    if (!el.isConnected || el.fetchAbortController !== run) return false;
-    const order = lyricsSettings.getProviderOrder();
-    const sync = lyricsSettings.preferBestSync();
-    const prio = (s) => {
-        const i = order.indexOf(lyricsSettings.providerKey(s.source));
-        return i < 0 ? order.length : i;
-    };
-    const timing = (s) => el.constructor.getTimingRank?.(s.lines) ?? 1;
-    const score = (s) => (sync ? [timing(s), s.byModel ? 1 : 0, prio(s)] : [prio(s), timing(s), s.byModel ? 1 : 0]);
-    const less = (a, b) => {
-        for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i];
-        return false;
-    };
-    let best = -1;
-    let bestScore = null;
-    (el.availableSources || []).forEach((s, i) => {
-        if (!s?.lines?.length) return;
-        const sc = score(s);
-        if (best < 0 || less(sc, bestScore)) {
-            best = i;
-            bestScore = sc;
-        }
-    });
-    if (best < 0 || best === el.currentSourceIndex) return false;
-    await el.applySourceAtIndex(best);
-    return true;
-}
-
-function applyLyricsQuery(el, track) {
-    const title = getTrackTitle(track);
-    const artist = getTrackArtists(track);
-    const album = track.album?.title;
-    const durationMs = track.duration ? Math.round(track.duration * 1000) : undefined;
-    const isrc = (track.isrc || track.mediaMetadata?.isrc || track.audioQuality?.isrc || '').trim();
-    const isTracker = track.isTracker || (track.id && String(track.id).startsWith('tracker-'));
-    const queryTitle = isTracker ? cleanTrackerSearch(title) : title;
-    const queryArtist = isTracker ? cleanTrackerSearch(artist) : artist;
-    el.setAttribute('song-title', queryTitle);
-    el.setAttribute('song-artist', queryArtist);
-    if (album) el.setAttribute('song-album', album);
-    if (durationMs) el.setAttribute('song-duration', durationMs);
-    el.setAttribute('query', `${queryTitle} ${queryArtist}`.trim());
-    if (isrc) el.setAttribute('isrc', isrc);
-}
-
 async function renderLyricsComponent(container, track, audioPlayer, lyricsManager) {
-    container.innerHTML = '<div class="lyrics-loading">Loading lyrics...</div>';
+    container.innerHTML = '<div class="lyrics-loading">Loading Lyrics…</div>';
 
     try {
         await lyricsManager.ensureComponentLoaded();
@@ -1112,9 +1027,30 @@ async function renderLyricsComponent(container, track, audioPlayer, lyricsManage
         lyricsManager.isRomajiMode = lyricsManager.getRomajiMode();
         lyricsManager.currentTrackId = track.id;
 
+        const title = getTrackTitle(track);
+        const artist = getTrackArtists(track);
+        const album = track.album?.title;
+        const durationMs = track.duration ? Math.round(track.duration * 1000) : undefined;
+        const isrc = (track.isrc || track.mediaMetadata?.isrc || track.audioQuality?.isrc || '').trim();
+
+        const isTracker = track.isTracker || (track.id && String(track.id).startsWith('tracker-'));
+        let queryTitle = title;
+        let queryArtist = artist;
+
+        if (isTracker) {
+            queryTitle = cleanTrackerSearch(title);
+            queryArtist = cleanTrackerSearch(artist);
+        }
+
         container.innerHTML = '';
         const amLyrics = document.createElement('am-lyrics');
-        applyLyricsQuery(amLyrics, track);
+        amLyrics.dataset.trackId = String(track.id);
+        amLyrics.setAttribute('song-title', queryTitle);
+        amLyrics.setAttribute('song-artist', queryArtist);
+        if (album) amLyrics.setAttribute('song-album', album);
+        if (durationMs) amLyrics.setAttribute('song-duration', durationMs);
+        amLyrics.setAttribute('query', `${queryTitle} ${queryArtist}`.trim());
+        if (isrc) amLyrics.setAttribute('isrc', isrc);
 
         amLyrics.setAttribute('highlight-color', getLyricsHighlightColor(container));
         amLyrics.setAttribute('hover-background-color', 'color-mix(in srgb, var(--primary) 16%, transparent)');
@@ -1137,6 +1073,7 @@ async function renderLyricsComponent(container, track, audioPlayer, lyricsManage
             await lyricsManager.loadKuroshiro();
         }
 
+        lyricsManager.fetchLyrics(track.id, track).catch((e) => console.warn('Background lyrics fetch failed', e));
 
         // Wait for lyrics to appear, then do an immediate conversion
         const waitForLyrics = () => {
@@ -1169,16 +1106,6 @@ async function renderLyricsComponent(container, track, audioPlayer, lyricsManage
         };
 
         await waitForLyrics();
-        const harvested = lyricsManager.harvest(amLyrics);
-        if (harvested) lyricsManager.lyricsCache.set(track.id, harvested);
-        applyProviderPriority(amLyrics)
-            .then((changed) => {
-                if (!changed) return;
-                const h = lyricsManager.harvest(amLyrics);
-                if (h) lyricsManager.lyricsCache.set(track.id, h);
-                if (lyricsManager.isRomajiMode) lyricsManager.convertLyricsContent(amLyrics);
-            })
-            .catch(() => {});
 
         // Convert immediately after lyrics detected
         if (lyricsManager.isRomajiMode) {
@@ -1196,7 +1123,7 @@ async function renderLyricsComponent(container, track, audioPlayer, lyricsManage
         return amLyrics;
     } catch (error) {
         console.error('Failed to load lyrics:', error);
-        container.innerHTML = '<div class="lyrics-error">Failed to load lyrics</div>';
+        container.innerHTML = '<div class="lyrics-error">Failed to Load Lyrics</div>';
         return null;
     }
 }

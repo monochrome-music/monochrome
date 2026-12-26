@@ -11,22 +11,15 @@ permissions:
 jobs:
     lighthouse:
         runs-on: blacksmith-4vcpu-ubuntu-2404
+        timeout-minutes: 20
         steps:
             - name: Checkout
-              uses: useblacksmith/checkout@v1
-
-            - name: Setup Bun
-              uses: oven-sh/setup-bun@v2
+              uses: useblacksmith/checkout@75c49b6ed30ce59336e9252425796cfcfac155f8 # v1.8.3
               with:
-                  bun-version: latest
+                  persist-credentials: false
 
-            - name: Setup Node
-              uses: actions/setup-node@v4
-              with:
-                  node-version: '22'
-
-            - name: Install dependencies
-              run: bun install --frozen-lockfile
+            - name: Setup
+              uses: ./.github/actions/setup
 
             - name: Build
               run: bun run build
@@ -36,7 +29,7 @@ jobs:
 
             - name: Upload results
               if: always()
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
               with:
                   name: lighthouse-results
                   path: .lighthouseci/

@@ -1,4 +1,5 @@
 //js/cache.js
+import { adoptConnection } from './databaseConnection.js';
 export class APICache {
     constructor(options = {}) {
         this.memoryCache = new Map();
@@ -18,19 +19,7 @@ export class APICache {
 
             request.onerror = () => reject(request.error);
             request.onsuccess = () => {
-                this.db = request.result;
-                // If another tab upgrades or deletes the DB, the connection
-                // closes; drop our reference so the next operation re-opens
-                // instead of throwing InvalidStateError on a stale handle.
-                this.db.onversionchange = () => {
-                    try {
-                        this.db?.close();
-                    } catch {}
-                    this.db = null;
-                };
-                this.db.onclose = () => {
-                    this.db = null;
-                };
+                adoptConnection(this, request.result);
                 resolve(this.db);
             };
 

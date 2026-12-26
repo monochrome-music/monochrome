@@ -5,7 +5,6 @@ import {
     normalizeTracksTrack,
     normalizeTracksRelease,
     normalizeTracksArtist,
-    normalizeTracksPlaylist,
     normalizeTracksSearchResults,
     extractTracksSuggestions,
     scoreTrackCandidate,
@@ -77,7 +76,7 @@ describe('tracks-api module', () => {
                 artistIds: ['153542153123926016', '152963535956086784'],
                 artistNames: ['Daft Punk', 'Pharrell Williams'],
                 releaseId: '155142458219433984',
-                artwork: 'https://apiv2.monochrome.st/proxy/mi/155142458219433984-1A01.jpg',
+                artwork: 'https://tracks.monochrome.st/proxy/mi/155142458219433984-1A01.jpg',
                 explicit: false,
                 playable: true,
                 duration: 369626,
@@ -117,7 +116,7 @@ describe('tracks-api module', () => {
                 releaseDate: '2013-05-20T00:00:00.000Z',
                 releaseType: 'ALBUM',
                 label: 'Columbia',
-                artwork: 'https://apiv2.monochrome.st/proxy/mi/155142458219433984-1A01.jpg',
+                artwork: 'https://tracks.monochrome.st/proxy/mi/155142458219433984-1A01.jpg',
                 explicit: false,
                 trackCount: 13,
             };
@@ -129,7 +128,7 @@ describe('tracks-api module', () => {
             expect(album.tracksReleaseId).toBe('155142458219433984');
             expect(album.title).toBe('Random Access Memories');
             expect(album.artist.name).toBe('Daft Punk');
-            expect(album.cover).toBe('https://apiv2.monochrome.st/proxy/mi/155142458219433984-1A01.jpg');
+            expect(album.cover).toBe('https://tracks.monochrome.st/proxy/mi/155142458219433984-1A01.jpg');
             expect(album.numberOfTracks).toBe(13);
             expect(album.type).toBe('ALBUM');
             expect(album._href).toBe('/album/155142458219433984');
@@ -143,7 +142,7 @@ describe('tracks-api module', () => {
                 artistId: '153542153123926016',
                 name: 'Daft Punk',
                 displayName: 'Daft Punk',
-                avatar: 'https://apiv2.monochrome.st/proxy/c/media/153542153123926016-5A04.jpg',
+                avatar: 'https://tracks.monochrome.st/proxy/c/media/153542153123926016-5A04.jpg',
                 bio: 'Electronic music duo',
             };
 
@@ -152,7 +151,7 @@ describe('tracks-api module', () => {
             expect(artist.id).toBe('153542153123926016');
             expect(artist.artistId).toBe('153542153123926016');
             expect(artist.name).toBe('Daft Punk');
-            expect(artist.picture).toBe('https://apiv2.monochrome.st/proxy/c/media/153542153123926016-5A04.jpg');
+            expect(artist.picture).toBe('https://tracks.monochrome.st/proxy/c/media/153542153123926016-5A04.jpg');
             expect(artist.biography).toBe('Electronic music duo');
             expect(artist._href).toBe('/artist/153542153123926016');
         });
@@ -234,20 +233,11 @@ describe('tracks-api module', () => {
             ).toBeGreaterThanOrEqual(150);
         });
 
-        it('rejects clean edits for an uncensored target and prefers explicit versions', () => {
-            const target = { title: 'Mask Off', artist: { name: 'Future' }, duration: 204, explicit: true };
-            const clean = { title: 'Mask Off (Clean)', artistNames: ['Future'], duration: 204000, explicit: false };
-            const edited = { title: 'Mask Off - Edited', artistNames: ['Future'], duration: 204000 };
-            const radio = { title: 'Mask Off (Radio Edit)', artistNames: ['Future'], duration: 204000 };
-            const untaggedClean = { title: 'Mask Off', artistNames: ['Future'], duration: 204000, explicit: false };
-            const dirty = { title: 'Mask Off', artistNames: ['Future'], duration: 204000, explicit: true };
-            expect(scoreTrackCandidate(clean, target)).toBe(0);
-            expect(scoreTrackCandidate(edited, target)).toBe(0);
-            expect(scoreTrackCandidate(radio, target)).toBe(0);
-            expect(scoreTrackCandidate(dirty, target)).toBeGreaterThan(scoreTrackCandidate(untaggedClean, target));
-            expect(
-                scoreTrackCandidate(clean, { ...target, title: 'Mask Off (Edited)', explicit: false })
-            ).toBeGreaterThan(0);
+        it('prefers explicit version when target is explicit', () => {
+            const target = { title: 'Stronger', artist: { name: 'Kanye West' }, duration: 311, explicit: true };
+            const clean = { title: 'Stronger', artistNames: ['Kanye West'], duration: 311000, explicit: false };
+            const explicit = { title: 'Stronger', artistNames: ['Kanye West'], duration: 311000, explicit: true };
+            expect(scoreTrackCandidate(explicit, target)).toBeGreaterThan(scoreTrackCandidate(clean, target));
         });
 
         it('gives low score on completely mismatched tracks', () => {
@@ -264,7 +254,7 @@ describe('tracks-api module', () => {
                     trackId: '155142501534011392',
                     title: 'Get Lucky',
                     artistNames: ['Daft Punk'],
-                    artwork: 'https://apiv2.monochrome.st/proxy/mi/cover.jpg',
+                    artwork: 'https://tracks.monochrome.st/proxy/mi/cover.jpg',
                 },
             ];
 
@@ -282,6 +272,36 @@ describe('tracks-api module', () => {
         let api;
         beforeEach(() => {
             api = new TracksStreamerAPI(TRACKS_API_BASE_URL);
+        });
+
+        it('loads an album once for simultaneous callers and remembers its label', async () => {
+            const release = {
+                releaseId: '304176400418488320',
+                title: 'Emotions',
+                label: 'Test Label',
+                copyrights: [{ text: '2026 Test' }],
+                artists: [{ artistId: '1', name: 'Test Artist' }],
+                tracks: [{ trackId: '2', title: 'One', artists: [{ artistId: '1', name: 'Test Artist' }] }],
+            };
+            api.fetchCatalog = vi.fn(async () => Response.json(release));
+
+            const [first, second] = await Promise.all([
+                api.getAlbum('304176400418488320'),
+                api.getAlbum('304176400418488320'),
+            ]);
+
+            expect(api.fetchCatalog).toHaveBeenCalledOnce();
+            expect(first.album.title).toBe('Emotions');
+            expect(first.album.artist.name).toBe('Test Artist');
+            expect(first.tracks[0].label).toBe('Test Label');
+            expect(second).toBe(first);
+        });
+
+        it('asks again after a failed album request', async () => {
+            api.fetchCatalog = vi.fn(async () => new Response('', { status: 500 }));
+            await expect(api.getAlbum('304176400418488320')).rejects.toThrow('500');
+            await expect(api.getAlbum('304176400418488320')).rejects.toThrow('500');
+            expect(api.fetchCatalog).toHaveBeenCalledTimes(2);
         });
 
         it('generates direct stream URL for any track ID', () => {

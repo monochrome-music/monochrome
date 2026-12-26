@@ -48,7 +48,7 @@ function calculateHeadShadow(frequency, azimuthRad) {
  * @param {number} [elevationDeg=0] - Elevation in degrees (currently simplified)
  * @returns {AudioBuffer} Stereo AudioBuffer with HRTF IR
  */
-export function generateHRTF(audioContext, azimuthDeg, elevationDeg = 0) {
+function generateHRTF(audioContext, azimuthDeg, elevationDeg = 0) {
     const sampleRate = audioContext.sampleRate;
     const buffer = audioContext.createBuffer(2, IR_LENGTH, sampleRate);
 
@@ -184,7 +184,7 @@ export async function generateHRTFSet(audioContext, preset = 'studio') {
 
         // Scale angle by preset
         const scaledAzimuth = ch.azimuth * angleScale;
-        const stereoBuffer = await generateHRTF(audioContext, scaledAzimuth);
+        const stereoBuffer = generateHRTF(audioContext, scaledAzimuth);
 
         results.set(ch.index, {
             stereo: stereoBuffer,

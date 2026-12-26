@@ -79,7 +79,40 @@ async function convertInputToTaglib<R = TagLibReadTypes>(
     return audioData as R;
 }
 
-const workerModule = import('./taglib.worker.js');
+const workerModule = import('./taglib.worker.ts');
+
+/** Sends one message to a new TagLib worker and resolves with its answer. Array buffers are transferred, not copied. */
+async function askTagLibWorker<T extends Uint8Array | TagLibReadMetadata>(
+    label: string,
+    message: object,
+    buffers: unknown[],
+    timeout: number
+): Promise<T> {
+    const worker = new TagLibWorker();
+    try {
+        return await doTimedAsync(label, () =>
+            withTimeout(
+                () =>
+                    new Promise<T>((resolve, reject) => {
+                        worker.onmessage = (e: MessageEvent<TagLibFileResponse | TagLibMetadataResponse>) => {
+                            const { data, error } = e.data;
+                            if (error) reject(new Error(error));
+                            else resolve(data as T);
+                        };
+                        worker.onerror = reject;
+                        worker.onmessageerror = reject;
+                        worker.postMessage(
+                            message,
+                            buffers.filter((buffer): buffer is ArrayBuffer => buffer instanceof ArrayBuffer)
+                        );
+                    }),
+                timeout
+            )
+        );
+    } finally {
+        worker.terminate();
+    }
+}
 
 export async function addMetadataWithTagLib(
     audioData: TagLibWriteTypes,
@@ -103,44 +136,12 @@ export async function addMetadataWithTagLib(
             })
         );
     } else {
-        const worker = new TagLibWorker();
-
-        try {
-            return await doTimedAsync(
-                'Adding metadata with taglib-ts (worker)',
-                async () =>
-                    await withTimeout(
-                        () =>
-                            new Promise<Uint8Array>((resolve, reject) => {
-                                worker.onmessage = (e: MessageEvent<TagLibFileResponse>) => {
-                                    const { data, error } = e.data;
-
-                                    if (error) {
-                                        reject(new Error(error));
-                                    } else {
-                                        resolve(data);
-                                    }
-                                };
-                                worker.onerror = reject;
-                                worker.onmessageerror = reject;
-
-                                const transferables: Transferable[] = [];
-                                if ((audioData as Uint8Array)?.buffer instanceof ArrayBuffer) {
-                                    transferables.push((audioData as Uint8Array).buffer);
-                                }
-
-                                if (data.cover?.data?.buffer instanceof ArrayBuffer) {
-                                    transferables.push(data.cover.data.buffer);
-                                }
-
-                                worker.postMessage({ ...data, type: 'Add', audioData, filename }, transferables);
-                            }),
-                        timeout
-                    )
-            );
-        } finally {
-            worker.terminate();
-        }
+        return await askTagLibWorker<Uint8Array>(
+            'Adding metadata with taglib-ts (worker)',
+            { ...data, type: 'Add', audioData, filename },
+            [audioData?.buffer, data.cover?.data?.buffer],
+            timeout
+        );
     }
 }
 
@@ -159,36 +160,11 @@ export async function getMetadataWithTagLib(
             getMetadataFromAudio({ filename, audioData })
         );
     } else {
-        const worker = new TagLibWorker();
-
-        try {
-            return await doTimedAsync('Getting metadata with taglib-ts (worker)', () =>
-                withTimeout(
-                    () =>
-                        new Promise<TagLibReadMetadata>((resolve, reject) => {
-                            worker.onmessage = (e: MessageEvent<TagLibMetadataResponse>) => {
-                                const { data, error } = e.data;
-
-                                if (error) {
-                                    reject(new Error(error));
-                                } else {
-                                    resolve(data);
-                                }
-                            };
-                            worker.onerror = reject;
-                            worker.onmessageerror = reject;
-
-                            const transferables: Transferable[] = [];
-                            if ((audioData as Uint8Array)?.buffer instanceof ArrayBuffer) {
-                                transferables.push((audioData as Uint8Array).buffer);
-                            }
-                            worker.postMessage({ type: 'Get', audioData, filename }, transferables);
-                        }),
-                    timeout
-                )
-            );
-        } finally {
-            worker.terminate();
-        }
+        return await askTagLibWorker<TagLibReadMetadata>(
+            'Getting metadata with taglib-ts (worker)',
+            { type: 'Get', audioData, filename },
+            [(audioData as Uint8Array)?.buffer],
+            timeout
+        );
     }
 }

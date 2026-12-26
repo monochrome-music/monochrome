@@ -1,4 +1,7 @@
 // functions/userplaylist/[id].js
+import { isBotRequest, renderBotMetaResponse, sanitizeHttpUrl, serveSpaFallback } from '../_shared/botMeta.js';
+import { getTidalCoverUrl } from '../_shared/tidalMetaApi.js';
+import { fetchUpstream } from '../_shared/upstream.js';
 
 function safeParseTracks(tracksData) {
     if (!tracksData) return [];
@@ -16,12 +19,8 @@ function safeParseTracks(tracksData) {
 function parseDuration(durationStr) {
     if (!durationStr || durationStr === 'N/A' || typeof durationStr !== 'string') return 0;
     const parts = durationStr.split(':');
-    if (parts.length === 2) {
-        return parseInt(parts[0]) * 60 + parseInt(parts[1]);
-    }
-    if (parts.length === 3) {
-        return parseInt(parts[0]) * 3600 + parseInt(parts[1]) * 60 + parseInt(parts[2]);
-    }
+    if (parts.length === 2) return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    if (parts.length === 3) return parseInt(parts[0], 10) * 3600 + parseInt(parts[1], 10) * 60 + parseInt(parts[2], 10);
     return 0;
 }
 
@@ -29,11 +28,8 @@ function calculatePlaylistDuration(tracks) {
     let totalSeconds = 0;
     for (const track of tracks) {
         const duration = track.duration || track.durationSeconds || 0;
-        if (typeof duration === 'number') {
-            totalSeconds += duration;
-        } else if (typeof duration === 'string') {
-            totalSeconds += parseDuration(duration);
-        }
+        if (typeof duration === 'number') totalSeconds += duration;
+        else if (typeof duration === 'string') totalSeconds += parseDuration(duration);
     }
     return totalSeconds;
 }
@@ -42,101 +38,57 @@ function formatDuration(seconds) {
     if (!seconds || seconds <= 0) return '0 min';
     const hours = Math.floor(seconds / 3600);
     const minutes = Math.floor((seconds % 3600) / 60);
-    if (hours > 0) {
-        return `${hours} hr ${minutes} min`;
-    }
-    return `${minutes} min`;
+    return hours > 0 ? `${hours} hr ${minutes} min` : `${minutes} min`;
 }
 
 export async function onRequest(context) {
     const { request, params, env } = context;
-    const userAgent = request.headers.get('User-Agent') || '';
-    const isBot =
-        /discordbot|twitterbot|facebookexternalhit|bingbot|googlebot|slurp|whatsapp|pinterest|slackbot|telegrambot|linkedinbot|mastodon|signal|snapchat|redditbot|skypeuripreview|viberbot|linebot|embedly|quora|outbrain|tumblr|duckduckbot|yandexbot|rogerbot|showyoubot|kakaotalk|naverbot|seznambot|mediapartners|adsbot|petalbot|applebot|ia_archiver/i.test(
-            userAgent
-        );
     const playlistId = params.id;
 
-    if (isBot && playlistId) {
+    if (isBotRequest(request) && playlistId) {
         try {
-            const AUTH_SERVER_URL = env.AUTH_SERVER_URL;
-            if (!AUTH_SERVER_URL) {
+            const authServerUrl = env?.AUTH_SERVER_URL;
+            if (!authServerUrl) {
                 throw new Error('Missing AUTH_SERVER_URL configuration');
             }
-            const apiUrl = `${AUTH_SERVER_URL}/api/public/playlists/${encodeURIComponent(playlistId)}`;
 
-            const response = await fetch(apiUrl);
+            const apiUrl = `${authServerUrl}/api/public/playlists/${encodeURIComponent(playlistId)}`;
+            const response = await fetchUpstream(apiUrl);
             if (!response.ok) throw new Error(`Auth server error: ${response.status}`);
 
             const record = await response.json();
-
             if (record) {
                 const title = record.name || 'Untitled Playlist';
-
-                let tracks = safeParseTracks(record.tracks).map((track) => ({
+                const tracks = safeParseTracks(record.tracks).map((track) => ({
+                    duration: track.duration,
+                    durationSeconds: track.durationSeconds,
                     ...(track.metadata || {}),
                     id: track.item_id,
                     type: track.item_type,
                 }));
                 const trackCount = tracks.length;
-                const totalDuration = calculatePlaylistDuration(tracks);
-                const durationStr = formatDuration(totalDuration);
+                const durationStr = formatDuration(calculatePlaylistDuration(tracks));
 
-                let imageUrl = record.cover_url || '';
-
+                let imageUrl = sanitizeHttpUrl(record.cover_url);
                 if (!imageUrl && tracks.length > 0) {
                     const firstCover = tracks.find((t) => t.album?.cover)?.album?.cover;
-                    if (firstCover) {
-                        const formattedId = String(firstCover).replace(/-/g, '/');
-                        imageUrl = `https://resources.tidal.com/images/${formattedId}/1080x1080.jpg`;
-                    }
+                    if (firstCover) imageUrl = getTidalCoverUrl(firstCover, '1080');
                 }
+                if (!imageUrl) imageUrl = 'https://monochrome.st/assets/appicon.png';
 
-                if (!imageUrl) {
-                    imageUrl = 'https://monochrome.tf/assets/appicon.png';
-                }
-
-                const description = `Playlist • ${trackCount} Tracks • ${durationStr}\nListen on Monochrome`;
-                const pageUrl = new URL(request.url).href;
-
-                const metaHtml = `
-                    <!DOCTYPE html>
-                    <html lang="en">
-                    <head>
-                        <meta charset="UTF-8">
-                        <title>${title}</title>
-                        <meta name="description" content="${description}">
-                        <meta name="theme-color" content="#000000">
-
-                        <meta property="og:site_name" content="Monochrome">
-                        <meta property="og:title" content="${title}">
-                        <meta property="og:description" content="${description}">
-                        <meta property="og:image" content="${imageUrl}">
-                        <meta property="og:type" content="music.playlist">
-                        <meta property="og:url" content="${pageUrl}">
-                        <meta property="music:song_count" content="${trackCount}">
-
-                        <meta name="twitter:card" content="summary_large_image">
-                        <meta name="twitter:title" content="${title}">
-                        <meta name="twitter:description" content="${description}">
-                        <meta name="twitter:image" content="${imageUrl}">
-                    </head>
-                    <body>
-                        <h1>${title}</h1>
-                        <p>${description}</p>
-                        <img src="${imageUrl}" alt="Playlist Cover">
-                    </body>
-                    </html>
-                `;
-
-                return new Response(metaHtml, { headers: { 'content-type': 'text/html;charset=UTF-8' } });
+                return renderBotMetaResponse({
+                    title,
+                    description: `Playlist • ${trackCount} Tracks • ${durationStr}\nListen on Monochrome`,
+                    imageUrl,
+                    ogType: 'music.playlist',
+                    pageUrl: new URL(request.url).href,
+                    extraMetaTags: [{ property: 'music:song_count', content: trackCount }],
+                });
             }
         } catch (error) {
             console.error(`Error for user playlist ${playlistId}:`, error);
         }
     }
 
-    const url = new URL(request.url);
-    url.pathname = '/';
-    return env.ASSETS.fetch(new Request(url, request));
+    return serveSpaFallback(request, env);
 }

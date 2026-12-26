@@ -29,7 +29,7 @@ async function handleResponse(response) {
         const message =
             (data && typeof data === 'object' && (data.message || data.error)) ||
             text ||
-            `Auth server error: ${response.status}`;
+            `The Sign-In Server Returned Error ${response.status}`;
         const error = new Error(message);
         error.status = response.status;
         error.data = data;
@@ -48,5 +48,3 @@ export async function dataApi(path, options = {}) {
     const response = await buildApi(DATA_BASE_URL, path, options);
     return handleResponse(response);
 }
-
-export { DATA_BASE_URL };

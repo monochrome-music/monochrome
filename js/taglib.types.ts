@@ -25,6 +25,8 @@ export interface TagLibMetadata {
     discNumber?: number;
     totalDiscs?: number;
     bpm?: number;
+    key?: string;
+    genre?: string;
     replayGain?: {
         albumReplayGain?: string;
         albumPeakAmplitude?: number;
@@ -58,6 +60,8 @@ export enum Mp4Stik {
 
 export interface TagLibReadMetadata extends TagLibMetadata {
     duration: number;
+    bitrate?: number;
+    sampleRate?: number;
 }
 
 export type TagLibFileResponse = TagLibWorkerResponse<Uint8Array>;

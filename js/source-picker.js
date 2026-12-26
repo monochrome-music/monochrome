@@ -10,6 +10,7 @@ const qualityParam = (quality) => {
     return 'lossless';
 };
 
+/** The id the backend knows this track by, or null for tracks outside the catalog. */
 export function catalogId(id, track) {
     const raw = String(id ?? track?.id ?? '');
     const linked = track?.tracksTrackId || track?.recordingId;
@@ -21,6 +22,7 @@ export function catalogId(id, track) {
     return null;
 }
 
+/** catalogId(), falling back to a metadata search for tracks outside the catalog. */
 export async function resolveCatalogId(id, track, tracksStreamerAPI, quality) {
     const direct = catalogId(id, track);
     if (direct || !track) return direct;
@@ -31,6 +33,7 @@ export async function resolveCatalogId(id, track, tracksStreamerAPI, quality) {
     return match ? match[1] : null;
 }
 
+/** Builds a backend /listen URL and stream metadata for one playback or download attempt. */
 export function listenStream(id, quality, { track = null, attempt = 0, failed = null } = {}) {
     const q = qualityParam(quality);
     const params = new URLSearchParams({ q });
@@ -53,28 +56,33 @@ export function listenStream(id, quality, { track = null, attempt = 0, failed = 
     };
 }
 
-const RATE_LIMIT_WAITS = 6;
+const MAX_RETRY_WAIT_MS = 30000;
+const RATE_LIMIT_WAITS = 3;
 
 function retryAfterMs(res) {
-    const seconds = Number(res.headers.get('Retry-After'));
-    return Math.min(Number.isFinite(seconds) && seconds > 0 ? seconds : 5, 60) * 1000;
+    const raw = res.headers.get('Retry-After');
+    const sec = Number(raw);
+    const ms = Number.isFinite(sec) ? sec * 1000 : Date.parse(raw) - Date.now();
+    return Math.min(MAX_RETRY_WAIT_MS, Math.max(1000, Number.isFinite(ms) ? ms : 3000));
 }
 
 function sleep(ms, signal) {
+    if (!ms || ms <= 0) return Promise.resolve();
     return new Promise((resolve, reject) => {
-        if (signal?.aborted) return reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
-        const timer = setTimeout(resolve, ms);
-        signal?.addEventListener(
-            'abort',
-            () => {
-                clearTimeout(timer);
-                reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
-            },
-            { once: true }
-        );
+        const done = () => {
+            signal?.removeEventListener('abort', onAbort);
+            resolve();
+        };
+        const onAbort = () => {
+            clearTimeout(id);
+            reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
+        };
+        const id = setTimeout(done, ms);
+        signal?.addEventListener('abort', onAbort, { once: true });
     });
 }
 
+/** Fetches a /listen stream across attempts, handling rate-limit waits, 401 session renewal, and backoff. */
 export async function fetchListen(id, quality, { track = null, signal, from = 0, timeoutMs = 0, failed = null } = {}) {
     await ensurePlaybackSession();
     let last = null;
@@ -119,6 +127,7 @@ export async function fetchListen(id, quality, { track = null, signal, from = 0,
     throw last || Object.assign(new Error('This track is unavailable'), { code: 'NO_SOURCE' });
 }
 
+/** Opens an alternate stream lane when the primary download is slow. */
 export async function fetchAlternate(info, { signal, timeoutMs = 15000 } = {}) {
     const url = new URL(withPlaybackSession(info.sourceUrl));
     url.searchParams.set('alt', '1');
