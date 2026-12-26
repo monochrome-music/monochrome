@@ -133,6 +133,15 @@
             "addFailed": "Impossibile aggiungere il brano",
             "loadFailed": "Impossibile caricare i consigli.",
             "none": "Nessun consiglio al momento."
+        },
+        "link": {
+            "check": "Cerca nuovi brani",
+            "from": "Da {{service}}",
+            "added": "Nuovi brani aggiunti: {{added}}",
+            "upToDate": "Nessun nuovo brano",
+            "failed": "Impossibile cercare nuovi brani",
+            "stop": "Non aggiungere più nuovi brani",
+            "stopped": "I nuovi brani non verranno più aggiunti"
         }
     },
     "recent": {

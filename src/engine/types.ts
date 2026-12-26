@@ -197,6 +197,15 @@ export interface SharedInfo {
     addedBy: Record<Id, Id>;
 }
 
+export type LinkService = 'spotify' | 'apple' | 'youtube' | 'deezer' | 'tidal';
+
+export interface PlaylistLink {
+    url: string;
+    service: LinkService;
+    seen: string;
+    missed: string;
+}
+
 export interface UserPlaylist {
     id: Id;
     name: string;
@@ -210,6 +219,7 @@ export interface UserPlaylist {
     isPublic: boolean;
     smart?: SmartRules;
     shared?: SharedInfo;
+    link?: PlaylistLink;
 }
 
 export type FolderKind = 'playlist' | 'album';

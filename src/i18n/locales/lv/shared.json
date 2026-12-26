@@ -159,7 +159,7 @@
         "noValidTracks": "Failā netika atrasta neviena derīga dziesma"
     },
     "import": {
-        "title": "Importēt dziesmas no faila",
+        "title": "Importēt no saites vai faila",
         "format": "Importēšanas formāts",
         "chooseFile": "Izvēlēties failu",
         "noFile": "Nav izvēlēts neviens fails",
@@ -196,7 +196,15 @@
             "listLabel_one": "{{count}} trūkstoša dziesma",
             "listLabel_other": "{{count}} trūkstošas dziesmas"
         },
-        "lookupFailed": "Meklējumi, kas neizdevās, jo katalogs neatbildēja: {{failed}}"
+        "lookupFailed": "Meklējumi, kas neizdevās, jo katalogs neatbildēja: {{failed}}",
+        "link": {
+            "tab": "Saite",
+            "label": "Ielīmē atskaņošanas saraksta saiti",
+            "hint": "Darbojas ar publiskiem sarakstiem no Spotify, Apple Music, YouTube Music, Deezer un Tidal. Tidal mums rāda tikai pirmās 50 dziesmas.",
+            "follow": "Jaunas dziesmas tiek pievienotas katru reizi, kad atver sarakstu. Nekas netiek noņemts.",
+            "reading": "Nolasa sarakstu…",
+            "partial": "No {{service}} izdevās nolasīt tikai pirmās {{amount}} dziesmas."
+        }
     },
     "quality": {
         "tiers": {

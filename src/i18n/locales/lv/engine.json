@@ -172,7 +172,14 @@
         "importingAlbum": "Importē albumu…",
         "importingArtist": "Importē izpildītāju…",
         "unknownColumns": "Nav atrastas dziesmas vai izpildītāja kolonnas. Atrastas: {{columns}}",
-        "emptyFile": "Šajā failā nav importējamu rindu"
+        "emptyFile": "Šajā failā nav importējamu rindu",
+        "link": {
+            "invalid": "Šī nav saraksta saite, ko varam nolasīt.",
+            "notFound": "Saraksts nav atrasts. Pārliecinies, ka tas ir publisks.",
+            "busy": "Pārāk daudz saišu īsā laikā. Mēģini vēlreiz pēc dažām minūtēm.",
+            "failed": "Šobrīd sarakstu nevar nolasīt. Mēģini vēlāk.",
+            "empty": "Šajā sarakstā nav dziesmu."
+        }
     },
     "library": {
         "folderNotFound": "Mape nav atrasta",

@@ -1,4 +1,4 @@
-import type { SharedInfo, SmartRules, UserPlaylist } from '../types';
+import type { LinkService, PlaylistLink, SharedInfo, SmartRules, UserPlaylist } from '../types';
 import type { StoredTrack, StoredUserPlaylist } from './stored';
 import { decodeTrack, encodeTrack } from './wire';
 
@@ -27,10 +27,25 @@ const decodeShared = (raw: unknown): SharedInfo | undefined => {
     };
 };
 
+const LINK_SERVICES: readonly LinkService[] = ['spotify', 'apple', 'youtube', 'deezer', 'tidal'];
+
+const decodeLink = (raw: unknown): PlaylistLink | undefined => {
+    if (!raw || typeof raw !== 'object') return undefined;
+    const { url, service, seen, missed } = raw as Partial<PlaylistLink>;
+    if (typeof url !== 'string' || !service || !LINK_SERVICES.includes(service)) return undefined;
+    return {
+        url,
+        service,
+        seen: typeof seen === 'string' ? seen : '',
+        missed: typeof missed === 'string' ? missed : '',
+    };
+};
+
 export const decodeUserPlaylist = (raw: StoredUserPlaylist): UserPlaylist => {
     const tracks = storedPlaylistTracks(raw).map(decodeTrack);
     const smart = decodeSmart(raw.smart);
     const shared = decodeShared(raw.shared);
+    const link = decodeLink(raw.link);
     return {
         id: String(raw.id),
         name: raw.name || 'Untitled Playlist',
@@ -44,6 +59,7 @@ export const decodeUserPlaylist = (raw: StoredUserPlaylist): UserPlaylist => {
         isPublic: Boolean(raw.isPublic),
         ...(smart && { smart }),
         ...(shared && { shared }),
+        ...(link && { link }),
     };
 };
 

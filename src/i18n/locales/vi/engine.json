@@ -160,7 +160,14 @@
         "importingAlbum": "Đang nhập album…",
         "importingArtist": "Đang nhập nghệ sĩ…",
         "unknownColumns": "Không tìm thấy cột bài hát hoặc nghệ sĩ. Đã tìm thấy: {{columns}}",
-        "emptyFile": "Tệp này không có hàng nào để nhập"
+        "emptyFile": "Tệp này không có hàng nào để nhập",
+        "link": {
+            "invalid": "Đây không phải liên kết danh sách phát mà chúng tôi đọc được.",
+            "notFound": "Không tìm thấy danh sách phát. Hãy chắc chắn nó ở chế độ công khai.",
+            "busy": "Quá nhiều liên kết trong thời gian ngắn. Hãy thử lại sau vài phút.",
+            "failed": "Hiện không đọc được danh sách phát này. Hãy thử lại sau.",
+            "empty": "Danh sách phát này không có bài hát nào."
+        }
     },
     "library": {
         "folderNotFound": "Không tìm thấy thư mục",

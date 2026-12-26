@@ -166,7 +166,14 @@
         "importingAlbum": "Album wird importiert…",
         "importingArtist": "Künstler wird importiert…",
         "unknownColumns": "Keine Titel- oder Künstlerspalten gefunden. Vorhanden: {{columns}}",
-        "emptyFile": "Diese Datei enthält keine Zeilen zum Importieren"
+        "emptyFile": "Diese Datei enthält keine Zeilen zum Importieren",
+        "link": {
+            "invalid": "Das ist kein Playlist-Link, den wir lesen können.",
+            "notFound": "Playlist nicht gefunden. Prüfe, ob sie öffentlich ist.",
+            "busy": "Zu viele Links in kurzer Zeit. Versuch es in ein paar Minuten noch mal.",
+            "failed": "Die Playlist kann gerade nicht gelesen werden. Versuch es später noch mal.",
+            "empty": "Diese Playlist enthält keine Titel."
+        }
     },
     "library": {
         "folderNotFound": "Ordner nicht gefunden",

@@ -133,6 +133,15 @@
             "addFailed": "No se pudo añadir la canción",
             "loadFailed": "No se pudieron cargar las recomendaciones.",
             "none": "No hay recomendaciones en este momento."
+        },
+        "link": {
+            "check": "Buscar canciones nuevas",
+            "from": "De {{service}}",
+            "added": "Canciones nuevas añadidas: {{added}}",
+            "upToDate": "No hay canciones nuevas",
+            "failed": "No se pudieron buscar canciones nuevas",
+            "stop": "Dejar de añadir canciones nuevas",
+            "stopped": "Ya no se añadirán canciones nuevas"
         }
     },
     "recent": {

@@ -151,7 +151,7 @@
         "noValidTracks": "Dosyada geçerli parça bulunamadı"
     },
     "import": {
-        "title": "Parçaları bir dosyadan içe aktar",
+        "title": "Bağlantıdan veya dosyadan içe aktar",
         "format": "İçe aktarma biçimi",
         "chooseFile": "Dosya seç",
         "noFile": "Dosya seçilmedi",
@@ -186,7 +186,15 @@
             "listLabel_one": "{{count}} eksik parça",
             "listLabel_other": "{{count}} eksik parça"
         },
-        "lookupFailed": "Katalog yanıt vermediği için başarısız olan aramalar: {{failed}}"
+        "lookupFailed": "Katalog yanıt vermediği için başarısız olan aramalar: {{failed}}",
+        "link": {
+            "tab": "Bağlantı",
+            "label": "Çalma listesi bağlantısı yapıştır",
+            "hint": "Spotify, Apple Music, YouTube Music, Deezer ve Tidal'daki herkese açık listelerle çalışır. Tidal bize yalnızca ilk 50 parçayı gösterir.",
+            "follow": "Listeyi her açtığında yeni parçalar eklenir. Hiçbir şey kaldırılmaz.",
+            "reading": "Çalma listesi okunuyor…",
+            "partial": "{{service}} listesinden yalnızca ilk {{amount}} parça okunabildi."
+        }
     },
     "quality": {
         "tiers": {

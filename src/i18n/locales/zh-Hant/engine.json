@@ -160,7 +160,14 @@
         "importingAlbum": "正在匯入專輯…",
         "importingArtist": "正在匯入藝人…",
         "unknownColumns": "找不到歌曲或藝人欄位。已找到：{{columns}}",
-        "emptyFile": "此檔案沒有可匯入的資料列"
+        "emptyFile": "此檔案沒有可匯入的資料列",
+        "link": {
+            "invalid": "這不是我們能讀取的播放清單連結。",
+            "notFound": "找不到該播放清單，請確認它是公開的。",
+            "busy": "短時間內連結過多，請幾分鐘後再試。",
+            "failed": "暫時無法讀取該播放清單，請稍後再試。",
+            "empty": "該播放清單中沒有歌曲。"
+        }
     },
     "library": {
         "folderNotFound": "找不到資料夾",

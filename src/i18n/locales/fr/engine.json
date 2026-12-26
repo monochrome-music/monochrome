@@ -172,7 +172,14 @@
         "importingAlbum": "Importation de l'album…",
         "importingArtist": "Importation de l'artiste…",
         "unknownColumns": "Colonnes de titre ou d'artiste introuvables. Trouvées : {{columns}}",
-        "emptyFile": "Ce fichier ne contient aucune ligne à importer"
+        "emptyFile": "Ce fichier ne contient aucune ligne à importer",
+        "link": {
+            "invalid": "Ce n’est pas un lien de playlist que nous pouvons lire.",
+            "notFound": "Playlist introuvable. Vérifie qu’elle est publique.",
+            "busy": "Trop de liens en peu de temps. Réessaie dans quelques minutes.",
+            "failed": "Impossible de lire cette playlist pour le moment. Réessaie plus tard.",
+            "empty": "Cette playlist ne contient aucun titre."
+        }
     },
     "library": {
         "folderNotFound": "Dossier introuvable",

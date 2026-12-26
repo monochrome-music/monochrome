@@ -166,7 +166,14 @@
         "importingAlbum": "Albüm içe aktarılıyor…",
         "importingArtist": "Sanatçı içe aktarılıyor…",
         "unknownColumns": "Parça veya sanatçı sütunu bulunamadı. Bulunanlar: {{columns}}",
-        "emptyFile": "Bu dosyada içe aktarılacak satır yok"
+        "emptyFile": "Bu dosyada içe aktarılacak satır yok",
+        "link": {
+            "invalid": "Bu, okuyabildiğimiz bir çalma listesi bağlantısı değil.",
+            "notFound": "Çalma listesi bulunamadı. Herkese açık olduğundan emin ol.",
+            "busy": "Kısa sürede çok fazla bağlantı. Birkaç dakika sonra tekrar dene.",
+            "failed": "Çalma listesi şu anda okunamıyor. Daha sonra tekrar dene.",
+            "empty": "Bu çalma listesinde parça yok."
+        }
     },
     "library": {
         "folderNotFound": "Klasör bulunamadı",

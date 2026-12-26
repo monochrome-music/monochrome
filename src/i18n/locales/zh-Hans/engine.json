@@ -160,7 +160,14 @@
         "importingAlbum": "正在导入专辑…",
         "importingArtist": "正在导入艺人…",
         "unknownColumns": "找不到歌曲或艺人列。已找到：{{columns}}",
-        "emptyFile": "此文件没有可导入的行"
+        "emptyFile": "此文件没有可导入的行",
+        "link": {
+            "invalid": "这不是我们能读取的歌单链接。",
+            "notFound": "找不到该歌单，请确认它是公开的。",
+            "busy": "短时间内链接过多，请几分钟后再试。",
+            "failed": "暂时无法读取该歌单，请稍后再试。",
+            "empty": "该歌单中没有歌曲。"
+        }
     },
     "library": {
         "folderNotFound": "未找到文件夹",

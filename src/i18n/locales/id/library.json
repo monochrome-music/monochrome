@@ -129,6 +129,15 @@
             "addFailed": "Tidak dapat menambahkan lagu",
             "loadFailed": "Tidak dapat memuat rekomendasi.",
             "none": "Belum ada rekomendasi saat ini."
+        },
+        "link": {
+            "check": "Cek lagu baru",
+            "from": "Dari {{service}}",
+            "added": "Lagu baru ditambahkan: {{added}}",
+            "upToDate": "Tidak ada lagu baru",
+            "failed": "Tidak bisa mengecek lagu baru",
+            "stop": "Berhenti menambahkan lagu baru",
+            "stopped": "Lagu baru tidak akan ditambahkan lagi"
         }
     },
     "recent": {

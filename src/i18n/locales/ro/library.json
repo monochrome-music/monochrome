@@ -133,6 +133,15 @@
             "addFailed": "Piesa nu a putut fi adăugată",
             "loadFailed": "Recomandările nu au putut fi încărcate.",
             "none": "Nicio recomandare momentan."
+        },
+        "link": {
+            "check": "Caută piese noi",
+            "from": "De pe {{service}}",
+            "added": "Piese noi adăugate: {{added}}",
+            "upToDate": "Nicio piesă nouă",
+            "failed": "Nu s-au putut căuta piese noi",
+            "stop": "Nu mai adăuga piese noi",
+            "stopped": "Piesele noi nu vor mai fi adăugate"
         }
     },
     "recent": {

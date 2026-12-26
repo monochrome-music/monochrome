@@ -159,7 +159,7 @@
         "noValidTracks": "Nu s-au găsit piese valide în fișier"
     },
     "import": {
-        "title": "Importă piese dintr-un fișier",
+        "title": "Importă dintr-un link sau fișier",
         "format": "Format de import",
         "chooseFile": "Alege fișierul",
         "noFile": "Niciun fișier selectat",
@@ -196,7 +196,15 @@
             "listLabel_few": "{{count}} piese lipsă",
             "listLabel_other": "{{count}} de piese lipsă"
         },
-        "lookupFailed": "Căutări eșuate deoarece catalogul nu a răspuns: {{failed}}"
+        "lookupFailed": "Căutări eșuate deoarece catalogul nu a răspuns: {{failed}}",
+        "link": {
+            "tab": "Link",
+            "label": "Lipește linkul unui playlist",
+            "hint": "Funcționează cu playlisturi publice de pe Spotify, Apple Music, YouTube Music, Deezer și Tidal. Tidal ne arată doar primele 50 de piese.",
+            "follow": "Piesele noi se adaugă de fiecare dată când deschizi playlistul. Nimic nu este eliminat.",
+            "reading": "Se citește playlistul…",
+            "partial": "S-au putut citi doar primele {{amount}} piese de pe {{service}}."
+        }
     },
     "quality": {
         "tiers": {

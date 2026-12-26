@@ -153,7 +153,7 @@
         "noValidTracks": "No valid tracks found in the file"
     },
     "import": {
-        "title": "Import tracks from a file",
+        "title": "Import from a link or file",
         "format": "Import format",
         "chooseFile": "Choose file",
         "noFile": "No file selected",
@@ -169,7 +169,7 @@
         "strictAlbum": "Strict album matching",
         "strictAlbumHint": "Only match tracks from the same album.",
         "toLiked": "Add to Liked Tracks",
-        "toLikedHint": "Like every song in the file instead of making a playlist.",
+        "toLikedHint": "Like every song instead of making a playlist.",
         "likedTitle": "Import to Liked Tracks",
         "likedFailed": "Could not import to Liked Tracks",
         "action": "Import",
@@ -193,7 +193,15 @@
             "listLabel_one": "{{count}} missing track",
             "listLabel_other": "{{count}} missing tracks"
         },
-        "lookupFailed": "Lookups that failed because the catalog didn't respond: {{failed}}"
+        "lookupFailed": "Lookups that failed because the catalog didn't respond: {{failed}}",
+        "link": {
+            "tab": "Link",
+            "label": "Paste a playlist link",
+            "hint": "Works with public playlists on Spotify, Apple Music, YouTube Music, Deezer and Tidal. Tidal only shows us the first 50 songs.",
+            "follow": "New songs are added whenever you open the playlist. Nothing is ever removed.",
+            "reading": "Reading the playlist...",
+            "partial": "Only the first {{amount}} songs could be read from {{service}}."
+        }
     },
     "quality": {
         "tiers": {

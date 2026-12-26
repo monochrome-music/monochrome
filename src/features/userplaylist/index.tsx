@@ -10,6 +10,7 @@ import { i18n } from '@/i18n';
 import { errorMessage } from '@/lib/error';
 import { useLibrary } from '@/stores/library';
 import { Avatar, EmptyState, PageFilter, PageSkeleton, toast, Tooltip } from '@/ui';
+import { checkOnOpen } from './linkCheck';
 import { PlaylistHero } from './PlaylistHero';
 import { RecommendedTracks } from './RecommendedTracks';
 import { sortTracks, type PlaylistSort } from './sort';
@@ -86,6 +87,10 @@ export default function UserPlaylistPage() {
     useEffect(() => {
         if (readyId) remember();
     }, [readyId]);
+    const linkedId = ready?.owned && ready.playlist.link ? ready.playlist.id : null;
+    useEffect(() => {
+        if (linkedId) void checkOnOpen(linkedId);
+    }, [linkedId]);
 
     if (data.status === 'loading') return <PageSkeleton />;
     if (data.status === 'error')

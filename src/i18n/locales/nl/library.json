@@ -131,6 +131,15 @@
             "addFailed": "Kan nummer niet toevoegen",
             "loadFailed": "Kan aanbevelingen niet laden.",
             "none": "Op dit moment geen aanbevelingen."
+        },
+        "link": {
+            "check": "Zoeken naar nieuwe nummers",
+            "from": "Van {{service}}",
+            "added": "Nieuwe nummers toegevoegd: {{added}}",
+            "upToDate": "Geen nieuwe nummers",
+            "failed": "Kon niet zoeken naar nieuwe nummers",
+            "stop": "Geen nieuwe nummers meer toevoegen",
+            "stopped": "Nieuwe nummers worden niet meer toegevoegd"
         }
     },
     "recent": {

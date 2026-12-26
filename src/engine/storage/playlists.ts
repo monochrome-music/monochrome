@@ -2,7 +2,7 @@ import { i18n } from '@/i18n';
 import { uuid } from '@/lib/id';
 import { createShared, deleteShared, isGone, leaveShared, sendOps, sharedFromDoc, type SharedDoc } from '../shared/api';
 import { diffTracks, type SharedOp } from '../shared/ops';
-import type { Id, SmartRules, Track, UserPlaylist } from '../types';
+import type { Id, PlaylistLink, SmartRules, Track, UserPlaylist } from '../types';
 import { emitLibraryChange } from './events';
 import { deleteOne, getAll, getOne, putOne, request, transact } from './idb';
 import type { StoredTrack, StoredUserPlaylist } from './stored';
@@ -17,6 +17,7 @@ interface CreatePlaylistOptions {
     cover?: string | null;
     description?: string;
     smart?: SmartRules;
+    link?: PlaylistLink;
 }
 
 export const collageImages = (tracks: readonly Pick<StoredTrack, 'album'>[]): string[] => {
@@ -60,7 +61,7 @@ const uniqueTracks = (tracks: readonly Track[]): Track[] => {
 const draftPlaylist = (
     name: string,
     tracks: readonly Track[],
-    { cover = null, description = '', smart }: CreatePlaylistOptions = {},
+    { cover = null, description = '', smart, link }: CreatePlaylistOptions = {},
     now = Date.now()
 ): UserPlaylist => ({
     id: uuid(),
@@ -74,6 +75,7 @@ const draftPlaylist = (
     images: [],
     isPublic: false,
     ...(smart && { smart }),
+    ...(link && { link }),
 });
 
 export const createPlaylist = (
@@ -121,6 +123,7 @@ export const saveShared = async (doc: SharedDoc, account: Id): Promise<UserPlayl
         const fresh = withMetadata({
             ...incoming,
             ...(known && incoming.shared?.owner && { createdAt: known.createdAt }),
+            ...(known?.link && incoming.shared?.owner && { link: known.link }),
         });
         store.put(encodeUserPlaylist(fresh));
         return fresh;
@@ -193,6 +196,26 @@ export const addTracksToPlaylist = async (id: Id, tracks: readonly Track[]): Pro
     const merged = uniqueTracks([...playlist.tracks, ...tracks]);
     return merged.length === playlist.tracks.length ? playlist : savePlaylist({ ...playlist, tracks: merged });
 };
+
+const saveLink = async (playlist: UserPlaylist, link: PlaylistLink | undefined): Promise<UserPlaylist> => {
+    if (!playlist.shared) return savePlaylist({ ...playlist, link });
+    const next = { ...playlist, link };
+    await putOne(STORE, encodeUserPlaylist(next));
+    emitLibraryChange({ type: 'playlist', action: 'update', playlist: next, local: true });
+    return next;
+};
+
+export const addLinkedTracks = async (id: Id, tracks: readonly Track[], link: PlaylistLink): Promise<number> => {
+    const playlist = await getPlaylist(id);
+    if (playlist?.link?.url !== link.url) return 0;
+    const have = new Set(playlist.tracks.map((track) => track.id));
+    const fresh = uniqueTracks(tracks).filter((track) => !have.has(track.id));
+    if (playlist.shared) await saveLink(fresh.length ? await addTracksToPlaylist(id, fresh) : playlist, link);
+    else await saveLink({ ...playlist, tracks: [...playlist.tracks, ...fresh] }, link);
+    return fresh.length;
+};
+
+export const unlinkPlaylist = async (id: Id): Promise<UserPlaylist> => saveLink(await requirePlaylist(id), undefined);
 
 export const removeTrackFromPlaylist = async (id: Id, trackId: Id): Promise<UserPlaylist> => {
     const playlist = await requirePlaylist(id);

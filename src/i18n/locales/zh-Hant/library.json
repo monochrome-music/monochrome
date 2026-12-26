@@ -129,6 +129,15 @@
             "addFailed": "無法新增歌曲",
             "loadFailed": "無法載入推薦。",
             "none": "目前沒有推薦。"
+        },
+        "link": {
+            "check": "檢查新歌曲",
+            "from": "來自 {{service}}",
+            "added": "已加入新歌曲：{{added}}",
+            "upToDate": "沒有新歌曲",
+            "failed": "無法檢查新歌曲",
+            "stop": "停止加入新歌曲",
+            "stopped": "不再加入新歌曲"
         }
     },
     "recent": {

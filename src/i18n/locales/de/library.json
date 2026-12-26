@@ -131,6 +131,15 @@
             "addFailed": "Titel konnte nicht hinzugefügt werden",
             "loadFailed": "Empfehlungen konnten nicht geladen werden.",
             "none": "Gerade keine Empfehlungen."
+        },
+        "link": {
+            "check": "Nach neuen Titeln suchen",
+            "from": "Von {{service}}",
+            "added": "Neue Titel hinzugefügt: {{added}}",
+            "upToDate": "Keine neuen Titel",
+            "failed": "Suche nach neuen Titeln fehlgeschlagen",
+            "stop": "Keine neuen Titel mehr hinzufügen",
+            "stopped": "Neue Titel werden nicht mehr hinzugefügt"
         }
     },
     "recent": {

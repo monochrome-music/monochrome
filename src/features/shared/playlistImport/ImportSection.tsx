@@ -1,14 +1,14 @@
-import { ChevronDown, FileUp } from 'lucide-react';
+import { ChevronDown, FileUp, Import } from 'lucide-react';
 import { useRef, type ReactNode } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { IMPORT_ACCEPT } from '@/engine/import';
 import type { MessageKey } from '@/i18n/keys';
-import { Button, Switch, Tabs, TextLink } from '@/ui';
+import { Button, Input, Switch, Tabs, TextLink } from '@/ui';
 import styles from './PlaylistImport.module.css';
-import type { ImportKind } from './runImport';
+import type { FileKind, ImportKind } from './runImport';
 import type { CsvSource, ImportChoice } from './usePlaylistImport';
 
-const KINDS: { value: ImportKind; label: string }[] = [
+const FILE_KINDS: { value: FileKind; label: string }[] = [
     { value: 'csv', label: 'CSV' },
     { value: 'jspf', label: 'JSPF' },
     { value: 'xspf', label: 'XSPF' },
@@ -16,7 +16,7 @@ const KINDS: { value: ImportKind; label: string }[] = [
     { value: 'm3u', label: 'M3U' },
 ];
 
-const HINTS: Record<Exclude<ImportKind, 'csv'>, MessageKey> = {
+const HINTS: Record<Exclude<FileKind, 'csv'>, MessageKey> = {
     jspf: 'shared.import.hints.jspf',
     xspf: 'shared.import.hints.xspf',
     xml: 'shared.import.hints.xml',
@@ -59,7 +59,7 @@ interface ImportSectionProps {
 }
 
 interface FilePickerProps {
-    kind: ImportKind;
+    kind: FileKind;
     file: File | null;
     onPick: (file: File | null) => void;
     disabled: boolean;
@@ -128,34 +128,77 @@ function CsvOptions({ choice, update, picker }: CsvOptionsProps) {
     );
 }
 
+function LinkField({
+    url,
+    onChange,
+    disabled,
+    follows,
+}: {
+    url: string;
+    onChange: (url: string) => void;
+    disabled: boolean;
+    follows: boolean;
+}) {
+    const { t } = useTranslation();
+    return (
+        <>
+            <Input
+                type="url"
+                inputMode="url"
+                aria-label={t('shared.import.link.label')}
+                placeholder={t('shared.import.link.label')}
+                value={url}
+                disabled={disabled}
+                autoComplete="off"
+                spellCheck={false}
+                onChange={(event) => onChange(event.target.value)}
+            />
+            <p className={styles.hint}>{t('shared.import.link.hint')}</p>
+            {follows && <p className={styles.hint}>{t('shared.import.link.follow')}</p>}
+        </>
+    );
+}
+
 export function ImportSection({ choice, onChange, disabled, canLike }: ImportSectionProps) {
     const { t } = useTranslation();
     const update = (patch: Partial<ImportChoice>) => onChange({ ...choice, ...patch });
-    const picker = (
-        <FilePicker kind={choice.kind} file={choice.file} disabled={disabled} onPick={(file) => update({ file })} />
+    const { kind } = choice;
+    const kinds: { value: ImportKind; label: string }[] = [
+        { value: 'link', label: t('shared.import.link.tab') },
+        ...FILE_KINDS,
+    ];
+    const picker = kind !== 'link' && (
+        <FilePicker kind={kind} file={choice.file} disabled={disabled} onPick={(file) => update({ file })} />
     );
 
     return (
         <details className={styles.section}>
             <summary className={styles.summary}>
-                <FileUp />
+                <Import />
                 <span>{t('shared.import.title')}</span>
                 <ChevronDown className={styles.chevron} />
             </summary>
             <div className={styles.body}>
                 <Tabs
-                    items={KINDS}
-                    value={choice.kind}
-                    onChange={(kind) => update({ kind, file: null })}
+                    items={kinds}
+                    value={kind}
+                    onChange={(next) => update({ kind: next, file: null })}
                     label={t('shared.import.format')}
                     variant="pill"
                 />
-                {choice.kind === 'csv' ? (
-                    <CsvOptions choice={choice} update={update} picker={picker} />
-                ) : (
+                {kind === 'link' && (
+                    <LinkField
+                        follows={!choice.toLiked}
+                        url={choice.url}
+                        disabled={disabled}
+                        onChange={(url) => update({ url })}
+                    />
+                )}
+                {kind === 'csv' && <CsvOptions choice={choice} update={update} picker={picker} />}
+                {kind !== 'link' && kind !== 'csv' && (
                     <>
                         {picker}
-                        <p className={styles.hint}>{t(HINTS[choice.kind])}</p>
+                        <p className={styles.hint}>{t(HINTS[kind])}</p>
                     </>
                 )}
                 {canLike && (

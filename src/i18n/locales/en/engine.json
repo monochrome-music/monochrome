@@ -168,7 +168,14 @@
         "importingAlbum": "Importing album...",
         "importingArtist": "Importing artist...",
         "unknownColumns": "Couldn't find track or artist columns. Found: {{columns}}",
-        "emptyFile": "This file has no rows to import"
+        "emptyFile": "This file has no rows to import",
+        "link": {
+            "invalid": "That isn't a playlist link we can read.",
+            "notFound": "That playlist wasn't found. Make sure it's public.",
+            "busy": "Too many links in a short time. Try again in a few minutes.",
+            "failed": "Couldn't read that playlist right now. Try again later.",
+            "empty": "That playlist has no songs in it."
+        }
     },
     "library": {
         "folderNotFound": "Folder not found",

@@ -129,6 +129,15 @@
             "addFailed": "Không thể thêm bài hát",
             "loadFailed": "Không thể tải đề xuất.",
             "none": "Hiện chưa có đề xuất nào."
+        },
+        "link": {
+            "check": "Kiểm tra bài hát mới",
+            "from": "Từ {{service}}",
+            "added": "Bài hát mới đã thêm: {{added}}",
+            "upToDate": "Không có bài hát mới",
+            "failed": "Không thể kiểm tra bài hát mới",
+            "stop": "Ngừng thêm bài hát mới",
+            "stopped": "Bài hát mới sẽ không được thêm nữa"
         }
     },
     "recent": {

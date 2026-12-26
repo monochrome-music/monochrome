@@ -143,7 +143,7 @@
         "noValidTracks": "파일에서 유효한 곡을 찾지 못했어요"
     },
     "import": {
-        "title": "파일에서 곡 가져오기",
+        "title": "링크 또는 파일에서 가져오기",
         "format": "가져오기 형식",
         "chooseFile": "파일 선택",
         "noFile": "선택한 파일 없음",
@@ -176,7 +176,15 @@
             "ok": "확인",
             "listLabel_other": "누락된 곡 {{count}}개"
         },
-        "lookupFailed": "카탈로그가 응답하지 않아 실패한 검색: {{failed}}"
+        "lookupFailed": "카탈로그가 응답하지 않아 실패한 검색: {{failed}}",
+        "link": {
+            "tab": "링크",
+            "label": "플레이리스트 링크 붙여넣기",
+            "hint": "Spotify, Apple Music, YouTube Music, Deezer, Tidal의 공개 플레이리스트를 지원합니다. Tidal은 처음 50곡만 읽을 수 있습니다.",
+            "follow": "플레이리스트를 열 때마다 새 곡이 추가됩니다. 삭제되는 곡은 없습니다.",
+            "reading": "플레이리스트 읽는 중…",
+            "partial": "{{service}}에서 처음 {{amount}}곡만 읽을 수 있었습니다."
+        }
     },
     "quality": {
         "tiers": {

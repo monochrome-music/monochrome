@@ -17,7 +17,7 @@ import { ImportProgressView } from './playlistImport/ImportProgressView';
 import { ImportSection } from './playlistImport/ImportSection';
 import { reportImport } from './playlistImport/missingStore';
 import type { ImportOutcome } from './playlistImport/runImport';
-import { usePlaylistImport } from './playlistImport/usePlaylistImport';
+import { hasImport, usePlaylistImport } from './playlistImport/usePlaylistImport';
 import { useCovers } from '@/stores/customCovers';
 
 interface PlaylistValues {
@@ -38,10 +38,17 @@ const createPlaylist = async (
         return null;
     }
     if (imported && !imported.tracks.length) throw new Error(i18n.t('shared.playlistForm.noValidTracks'));
-    const created = await useLibrary.getState().createPlaylist(values.name, [...tracks, ...(imported?.tracks ?? [])], {
-        description: values.description,
-        cover: values.cover || null,
-    });
+    const created = await useLibrary
+        .getState()
+        .createPlaylist(
+            values.name || imported?.title || i18n.t('common.nouns.playlist'),
+            [...tracks, ...(imported?.tracks ?? [])],
+            {
+                description: values.description,
+                cover: values.cover || null,
+                link: imported?.link,
+            }
+        );
     toast.success(i18n.t('shared.playlistForm.created', { name: created.name }));
     if (imported) reportImport(created.name, imported);
     return created;
@@ -61,6 +68,7 @@ interface IdentityFieldsProps {
     tracks: readonly Track[];
     name: string;
     onNameChange: (name: string) => void;
+    nameOptional: boolean;
     description: string;
     onDescriptionChange: (description: string) => void;
 }
@@ -71,6 +79,7 @@ function IdentityFields({
     tracks,
     name,
     onNameChange,
+    nameOptional,
     description,
     onDescriptionChange,
 }: IdentityFieldsProps) {
@@ -92,7 +101,7 @@ function IdentityFields({
                     onChange={(event) => onNameChange(event.target.value)}
                     placeholder={t('shared.playlistForm.namePlaceholder')}
                     data-autofocus
-                    required
+                    required={!nameOptional}
                 />
                 <Textarea
                     id={ids.description}
@@ -143,8 +152,10 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
     const tracks = form.mode === 'edit' ? form.playlist.tracks : form.tracks;
     const ids = { name: useId(), description: useId(), cover: useId(), formId: useId() };
     const { t } = useTranslation();
-    const { file, toLiked } = playlistImport.choice;
-    const ready = toLiked ? file !== null : name.trim() !== '';
+    const { kind, toLiked } = playlistImport.choice;
+    const importing = form.mode === 'create' && hasImport(playlistImport.choice);
+    const linked = importing && kind === 'link';
+    const ready = toLiked ? importing : linked || name.trim() !== '';
     const createTitle = toLiked ? t('shared.import.likedTitle') : t('shared.playlistForm.createTitle');
     const createLabel = toLiked ? t('shared.import.action') : t('common.actions.create');
 
@@ -156,7 +167,7 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
             cover: cover.trim(),
             isPublic: isPublic && signedIn,
         };
-        if (!values.name && !toLiked) return;
+        if (!ready) return;
         setSaving(true);
         try {
             if (form.mode === 'edit') {
@@ -213,6 +224,7 @@ function PlaylistFormBody({ form }: { form: PlaylistForm }) {
                             tracks={tracks}
                             name={name}
                             onNameChange={setName}
+                            nameOptional={linked}
                             description={description}
                             onDescriptionChange={setDescription}
                         />

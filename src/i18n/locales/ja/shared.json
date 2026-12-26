@@ -143,7 +143,7 @@
         "noValidTracks": "ファイル内に有効な曲が見つかりませんでした"
     },
     "import": {
-        "title": "ファイルから曲をインポート",
+        "title": "リンクまたはファイルからインポート",
         "format": "インポート形式",
         "chooseFile": "ファイルを選択",
         "noFile": "ファイルが選択されていません",
@@ -176,7 +176,15 @@
             "ok": "OK",
             "listLabel_other": "見つからなかった曲（{{count}}曲）"
         },
-        "lookupFailed": "カタログが応答せず失敗した検索: {{failed}}"
+        "lookupFailed": "カタログが応答せず失敗した検索: {{failed}}",
+        "link": {
+            "tab": "リンク",
+            "label": "プレイリストのリンクを貼り付け",
+            "hint": "Spotify, Apple Music, YouTube Music, Deezer、Tidalの公開プレイリストに対応しています。Tidalは最初の50曲までしか読み込めません。",
+            "follow": "プレイリストを開くたびに新しい曲が追加されます。曲が削除されることはありません。",
+            "reading": "プレイリストを読み込み中…",
+            "partial": "{{service}}から読み込めたのは最初の{{amount}}曲だけです。"
+        }
     },
     "quality": {
         "tiers": {

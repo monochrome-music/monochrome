@@ -172,7 +172,14 @@
         "importingAlbum": "Se importă albumul…",
         "importingArtist": "Se importă artistul…",
         "unknownColumns": "Nu s-au găsit coloane pentru piesă sau artist. Găsite: {{columns}}",
-        "emptyFile": "Acest fișier nu are rânduri de importat"
+        "emptyFile": "Acest fișier nu are rânduri de importat",
+        "link": {
+            "invalid": "Acesta nu este un link de playlist pe care îl putem citi.",
+            "notFound": "Playlistul nu a fost găsit. Verifică dacă este public.",
+            "busy": "Prea multe linkuri în scurt timp. Încearcă din nou peste câteva minute.",
+            "failed": "Playlistul nu poate fi citit acum. Încearcă mai târziu.",
+            "empty": "Acest playlist nu conține piese."
+        }
     },
     "library": {
         "folderNotFound": "Folderul nu a fost găsit",

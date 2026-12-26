@@ -167,7 +167,7 @@
         "noValidTracks": "Nie znaleziono w pliku prawidłowych utworów"
     },
     "import": {
-        "title": "Importuj utwory z pliku",
+        "title": "Importuj z linku lub pliku",
         "format": "Format importu",
         "chooseFile": "Wybierz plik",
         "noFile": "Nie wybrano pliku",
@@ -206,7 +206,15 @@
             "listLabel_many": "{{count}} brakujących utworów",
             "listLabel_other": "{{count}} brakującego utworu"
         },
-        "lookupFailed": "Wyszukiwania nieudane z powodu braku odpowiedzi katalogu: {{failed}}"
+        "lookupFailed": "Wyszukiwania nieudane z powodu braku odpowiedzi katalogu: {{failed}}",
+        "link": {
+            "tab": "Link",
+            "label": "Wklej link do playlisty",
+            "hint": "Działa z publicznymi playlistami z Spotify, Apple Music, YouTube Music, Deezer i Tidal. Tidal pokazuje nam tylko pierwsze 50 utworów.",
+            "follow": "Nowe utwory są dodawane przy każdym otwarciu playlisty. Nic nigdy nie jest usuwane.",
+            "reading": "Odczytywanie playlisty…",
+            "partial": "Liczba utworów odczytanych z {{service}} jest ograniczona do pierwszych {{amount}}."
+        }
     },
     "quality": {
         "tiers": {

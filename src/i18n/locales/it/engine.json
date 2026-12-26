@@ -172,7 +172,14 @@
         "importingAlbum": "Importazione dell'album…",
         "importingArtist": "Importazione dell'artista…",
         "unknownColumns": "Colonne di brano o artista non trovate. Trovate: {{columns}}",
-        "emptyFile": "Questo file non contiene righe da importare"
+        "emptyFile": "Questo file non contiene righe da importare",
+        "link": {
+            "invalid": "Non è un link di playlist che possiamo leggere.",
+            "notFound": "Playlist non trovata. Controlla che sia pubblica.",
+            "busy": "Troppi link in poco tempo. Riprova tra qualche minuto.",
+            "failed": "Al momento non è possibile leggere la playlist. Riprova più tardi.",
+            "empty": "Questa playlist non contiene brani."
+        }
     },
     "library": {
         "folderNotFound": "Cartella non trovata",

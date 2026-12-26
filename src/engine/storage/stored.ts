@@ -116,6 +116,7 @@ export interface StoredUserPlaylist {
     isPublic?: boolean;
     smart?: unknown;
     shared?: unknown;
+    link?: unknown;
 }
 
 export interface StoredItems {

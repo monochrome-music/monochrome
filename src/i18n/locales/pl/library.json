@@ -135,6 +135,15 @@
             "addFailed": "Nie udało się dodać utworu",
             "loadFailed": "Nie udało się wczytać rekomendacji.",
             "none": "Brak rekomendacji w tej chwili."
+        },
+        "link": {
+            "check": "Sprawdź nowe utwory",
+            "from": "Z {{service}}",
+            "added": "Dodane nowe utwory: {{added}}",
+            "upToDate": "Brak nowych utworów",
+            "failed": "Nie udało się sprawdzić nowych utworów",
+            "stop": "Przestań dodawać nowe utwory",
+            "stopped": "Nowe utwory nie będą już dodawane"
         }
     },
     "recent": {

@@ -159,7 +159,7 @@
         "noValidTracks": "No se encontraron canciones válidas en el archivo"
     },
     "import": {
-        "title": "Importar canciones desde un archivo",
+        "title": "Importar desde un enlace o archivo",
         "format": "Formato de importación",
         "chooseFile": "Elegir archivo",
         "noFile": "No se seleccionó ningún archivo",
@@ -196,7 +196,15 @@
             "listLabel_many": "{{count}} de canciones no encontradas",
             "listLabel_other": "{{count}} canciones no encontradas"
         },
-        "lookupFailed": "Búsquedas fallidas porque el catálogo no respondió: {{failed}}"
+        "lookupFailed": "Búsquedas fallidas porque el catálogo no respondió: {{failed}}",
+        "link": {
+            "tab": "Enlace",
+            "label": "Pega el enlace de una playlist",
+            "hint": "Funciona con playlists públicas de Spotify, Apple Music, YouTube Music, Deezer y Tidal. Tidal solo nos muestra las primeras 50 canciones.",
+            "follow": "Las canciones nuevas se añaden cada vez que abres la playlist. Nunca se quita nada.",
+            "reading": "Leyendo la playlist…",
+            "partial": "Solo se pudieron leer las primeras {{amount}} canciones de {{service}}."
+        }
     },
     "quality": {
         "tiers": {

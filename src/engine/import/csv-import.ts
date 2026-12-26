@@ -3,7 +3,7 @@ import { i18n } from '@/i18n';
 import type { MessageKey } from '@/i18n/keys';
 import { readCsvDocument, type CsvFormat, type CsvItem } from './csv';
 import { baseTitle, findBestMatch, isIsrcMatch } from './match';
-import { patientSearch, resolveAll } from './resolve';
+import { patientSearch, resolveAll, type Resolved } from './resolve';
 import { catalogImportSearch, type ImportSearch } from './search';
 import type { ImportOptions, MissingItem, ProgressHandler } from './types';
 
@@ -30,7 +30,9 @@ const IMPORT_DETAILS: Record<CsvItem['type'], MessageKey> = {
 
 type Match = { type: 'track'; item: Track } | { type: 'album'; item: Album } | { type: 'artist'; item: Artist };
 
-const findTrack = async (item: CsvItem, search: ImportSearch, options: CsvOptions): Promise<Track | null> => {
+export type TrackQuery = Pick<CsvItem, 'title' | 'artist' | 'album' | 'isrc' | 'explicit'>;
+
+const findTrack = async (item: TrackQuery, search: ImportSearch, options: CsvOptions): Promise<Track | null> => {
     if (!item.title || !item.artist) {
         if (!item.isrc) return null;
         const hits = await search.tracks(item.isrc, options.signal);
@@ -133,6 +135,22 @@ export const importCsv = async (text: string, options: CsvOptions = {}): Promise
         result.missingItems.push(missing(item));
     });
     return result;
+};
+
+export const importTracks = (items: readonly TrackQuery[], options: CsvOptions = {}): Promise<Resolved<Track>[]> => {
+    const search = patientSearch(options.search ?? catalogImportSearch, options.retryDelayMs);
+    return resolveAll(items, (item) => findTrack(item, search, options), {
+        keyOf: ({ title, artist, album, isrc, explicit }) =>
+            JSON.stringify([title, artist, album, isrc, explicit]).toLowerCase(),
+        signal: options.signal,
+        onStart: (item, done) =>
+            options.onProgress?.({
+                current: done,
+                total: items.length,
+                label: item.title,
+                detail: i18n.t('engine.import.importingTrack'),
+            }),
+    });
 };
 
 export const isLibraryImport = (result: CsvImportResult): boolean =>

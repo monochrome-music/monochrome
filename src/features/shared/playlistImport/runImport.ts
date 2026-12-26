@@ -1,5 +1,6 @@
 import {
     importCsv,
+    importLink,
     importPlaylistFile,
     importToLibrary,
     isLibraryImport,
@@ -8,15 +9,17 @@ import {
     type PlaylistFormat,
     type ProgressHandler,
 } from '@/engine/import';
-import type { Track } from '@/engine/types';
+import type { PlaylistLink, Track } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { formatList } from '@/i18n/format';
 
-export type ImportKind = 'csv' | PlaylistFormat;
+export type FileKind = 'csv' | PlaylistFormat;
+export type ImportKind = 'link' | FileKind;
 
 interface ImportRequest {
     kind: ImportKind;
-    file: File;
+    file: File | null;
+    url: string;
     strictAlbumMatch: boolean;
     toLiked: boolean;
 }
@@ -26,6 +29,9 @@ export interface ImportOutcome {
     missing: MissingTrack[];
     failed: number;
     librarySummary: string | null;
+    link?: PlaylistLink;
+    title?: string;
+    partial?: { count: number; service: string } | null;
 }
 
 export const librarySummary = (added: Omit<LibraryImportResult, 'failed'>, missingCount: number): string => {
@@ -44,10 +50,12 @@ export const librarySummary = (added: Omit<LibraryImportResult, 'failed'>, missi
 };
 
 export const runImport = async (
-    { kind, file, strictAlbumMatch, toLiked }: ImportRequest,
+    { kind, file, url, strictAlbumMatch, toLiked }: ImportRequest,
     onProgress: ProgressHandler,
     signal: AbortSignal
-): Promise<ImportOutcome> => {
+): Promise<ImportOutcome | null> => {
+    if (kind === 'link') return { ...(await importLink(url, { onProgress, signal })), librarySummary: null };
+    if (!file) return null;
     const text = await file.text();
     if (kind !== 'csv') {
         const result = await importPlaylistFile(kind, text, { onProgress, signal });

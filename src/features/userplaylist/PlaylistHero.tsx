@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { LINK_SERVICES } from '@/engine/import';
 import { collageImages } from '@/engine/storage/playlists';
 import type { UserPlaylist } from '@/engine/types';
 import { usePageAccent } from '@/features/shared';
@@ -33,6 +34,9 @@ export function PlaylistHero(props: PlaylistActionsProps) {
             meta={[
                 owner && t('library.userPlaylist.by', { name: owner }),
                 people && t('library.userPlaylist.people', { count: people.length }),
+                props.owned &&
+                    playlist.link &&
+                    t('library.userPlaylist.link.from', { service: LINK_SERVICES[playlist.link.service] }),
                 t('common.entities.track', { count }),
                 count > 0 && formatDuration(totalDuration(playlist.tracks)),
             ]}

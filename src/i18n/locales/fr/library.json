@@ -133,6 +133,15 @@
             "addFailed": "Impossible d'ajouter le titre",
             "loadFailed": "Impossible de charger les recommandations.",
             "none": "Aucune recommandation pour le moment."
+        },
+        "link": {
+            "check": "Chercher de nouveaux titres",
+            "from": "Depuis {{service}}",
+            "added": "Nouveaux titres ajoutés : {{added}}",
+            "upToDate": "Aucun nouveau titre",
+            "failed": "Impossible de chercher de nouveaux titres",
+            "stop": "Ne plus ajouter les nouveaux titres",
+            "stopped": "Les nouveaux titres ne seront plus ajoutés"
         }
     },
     "recent": {

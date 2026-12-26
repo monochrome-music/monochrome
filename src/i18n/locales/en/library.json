@@ -143,7 +143,16 @@
         "people_one": "{{count}} person",
         "people_other": "{{count}} people",
         "addedBy": "Added by {{name}}",
-        "addedByYou": "Added by you"
+        "addedByYou": "Added by you",
+        "link": {
+            "check": "Check for new songs",
+            "from": "From {{service}}",
+            "added": "New songs added: {{added}}",
+            "upToDate": "No new songs",
+            "failed": "Could not check for new songs",
+            "stop": "Stop adding new songs",
+            "stopped": "New songs won't be added anymore"
+        }
     },
     "recent": {
         "title": "Recently played",

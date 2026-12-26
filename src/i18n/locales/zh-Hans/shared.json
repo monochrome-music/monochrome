@@ -143,7 +143,7 @@
         "noValidTracks": "文件中未找到有效歌曲"
     },
     "import": {
-        "title": "从文件导入歌曲",
+        "title": "从链接或文件导入",
         "format": "导入格式",
         "chooseFile": "选择文件",
         "noFile": "未选择文件",
@@ -176,7 +176,15 @@
             "ok": "确定",
             "listLabel_other": "{{count}} 首缺失歌曲"
         },
-        "lookupFailed": "因曲库无响应而失败的查找：{{failed}}"
+        "lookupFailed": "因曲库无响应而失败的查找：{{failed}}",
+        "link": {
+            "tab": "链接",
+            "label": "粘贴歌单链接",
+            "hint": "支持 Spotify、Apple Music、YouTube Music、Deezer 和 Tidal 的公开歌单。Tidal 只能读取前 50 首歌曲。",
+            "follow": "每次打开歌单时都会添加新歌曲，不会移除任何内容。",
+            "reading": "正在读取歌单…",
+            "partial": "只能从 {{service}} 读取前 {{amount}} 首歌曲。"
+        }
     },
     "quality": {
         "tiers": {

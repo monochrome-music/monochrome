@@ -129,6 +129,15 @@
             "addFailed": "곡을 추가하지 못했어요",
             "loadFailed": "추천을 불러오지 못했어요.",
             "none": "지금은 추천할 곡이 없어요."
+        },
+        "link": {
+            "check": "새 곡 확인",
+            "from": "{{service}}에서 가져옴",
+            "added": "추가된 새 곡: {{added}}",
+            "upToDate": "새 곡 없음",
+            "failed": "새 곡을 확인할 수 없습니다",
+            "stop": "새 곡 추가 중지",
+            "stopped": "이제 새 곡이 추가되지 않습니다"
         }
     },
     "recent": {

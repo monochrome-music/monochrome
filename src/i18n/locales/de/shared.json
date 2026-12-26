@@ -151,7 +151,7 @@
         "noValidTracks": "Keine gültigen Titel in der Datei gefunden"
     },
     "import": {
-        "title": "Titel aus einer Datei importieren",
+        "title": "Aus Link oder Datei importieren",
         "format": "Importformat",
         "chooseFile": "Datei wählen",
         "noFile": "Keine Datei ausgewählt",
@@ -186,7 +186,15 @@
             "listLabel_one": "{{count}} fehlender Titel",
             "listLabel_other": "{{count}} fehlende Titel"
         },
-        "lookupFailed": "Suchen, die fehlgeschlagen sind, weil der Katalog nicht geantwortet hat: {{failed}}"
+        "lookupFailed": "Suchen, die fehlgeschlagen sind, weil der Katalog nicht geantwortet hat: {{failed}}",
+        "link": {
+            "tab": "Link",
+            "label": "Playlist-Link einfügen",
+            "hint": "Funktioniert mit öffentlichen Playlists von Spotify, Apple Music, YouTube Music, Deezer und Tidal. Tidal zeigt uns nur die ersten 50 Titel.",
+            "follow": "Neue Titel kommen dazu, sobald du die Playlist öffnest. Entfernt wird nie etwas.",
+            "reading": "Playlist wird gelesen…",
+            "partial": "Von {{service}} konnten nur die ersten {{amount}} Titel gelesen werden."
+        }
     },
     "quality": {
         "tiers": {

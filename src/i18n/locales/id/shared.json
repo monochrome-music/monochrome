@@ -143,7 +143,7 @@
         "noValidTracks": "Tidak ada lagu valid di dalam file"
     },
     "import": {
-        "title": "Impor lagu dari file",
+        "title": "Impor dari tautan atau file",
         "format": "Format impor",
         "chooseFile": "Pilih file",
         "noFile": "Belum ada file yang dipilih",
@@ -176,7 +176,15 @@
             "ok": "OK",
             "listLabel_other": "{{count}} lagu tidak ditemukan"
         },
-        "lookupFailed": "Pencarian yang gagal karena katalog tidak merespons: {{failed}}"
+        "lookupFailed": "Pencarian yang gagal karena katalog tidak merespons: {{failed}}",
+        "link": {
+            "tab": "Tautan",
+            "label": "Tempel tautan playlist",
+            "hint": "Bisa untuk playlist publik di Spotify, Apple Music, YouTube Music, Deezer, dan Tidal. Tidal hanya menampilkan 50 lagu pertama.",
+            "follow": "Lagu baru ditambahkan setiap kali kamu membuka playlist. Tidak ada yang pernah dihapus.",
+            "reading": "Membaca playlist…",
+            "partial": "Hanya {{amount}} lagu pertama yang bisa dibaca dari {{service}}."
+        }
     },
     "quality": {
         "tiers": {

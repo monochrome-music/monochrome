@@ -151,7 +151,7 @@
         "noValidTracks": "Geen geldige nummers gevonden in het bestand"
     },
     "import": {
-        "title": "Nummers importeren uit een bestand",
+        "title": "Importeren via link of bestand",
         "format": "Importformaat",
         "chooseFile": "Bestand kiezen",
         "noFile": "Geen bestand geselecteerd",
@@ -186,7 +186,15 @@
             "listLabel_one": "{{count}} ontbrekend nummer",
             "listLabel_other": "{{count}} ontbrekende nummers"
         },
-        "lookupFailed": "Zoekopdrachten die mislukten omdat de catalogus niet reageerde: {{failed}}"
+        "lookupFailed": "Zoekopdrachten die mislukten omdat de catalogus niet reageerde: {{failed}}",
+        "link": {
+            "tab": "Link",
+            "label": "Plak een afspeellijstlink",
+            "hint": "Werkt met openbare afspeellijsten van Spotify, Apple Music, YouTube Music, Deezer en Tidal. Tidal toont ons alleen de eerste 50 nummers.",
+            "follow": "Nieuwe nummers worden toegevoegd zodra je de afspeellijst opent. Er wordt nooit iets verwijderd.",
+            "reading": "Afspeellijst lezen…",
+            "partial": "Alleen de eerste {{amount}} nummers van {{service}} konden worden gelezen."
+        }
     },
     "quality": {
         "tiers": {

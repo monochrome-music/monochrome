@@ -178,7 +178,14 @@
         "importingAlbum": "Importowanie albumu…",
         "importingArtist": "Importowanie wykonawcy…",
         "unknownColumns": "Nie znaleziono kolumn utworu ani wykonawcy. Znalezione: {{columns}}",
-        "emptyFile": "Ten plik nie zawiera wierszy do zaimportowania"
+        "emptyFile": "Ten plik nie zawiera wierszy do zaimportowania",
+        "link": {
+            "invalid": "To nie jest link do playlisty, który możemy odczytać.",
+            "notFound": "Nie znaleziono playlisty. Sprawdź, czy jest publiczna.",
+            "busy": "Zbyt wiele linków w krótkim czasie. Spróbuj ponownie za kilka minut.",
+            "failed": "Nie można teraz odczytać tej playlisty. Spróbuj później.",
+            "empty": "Ta playlista nie zawiera utworów."
+        }
     },
     "library": {
         "folderNotFound": "Nie znaleziono folderu",

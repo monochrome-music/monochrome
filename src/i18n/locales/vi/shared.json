@@ -143,7 +143,7 @@
         "noValidTracks": "Không tìm thấy bài hát hợp lệ nào trong tệp"
     },
     "import": {
-        "title": "Nhập bài hát từ tệp",
+        "title": "Nhập từ liên kết hoặc tệp",
         "format": "Định dạng nhập",
         "chooseFile": "Chọn tệp",
         "noFile": "Chưa chọn tệp",
@@ -176,7 +176,15 @@
             "ok": "OK",
             "listLabel_other": "{{count}} bài hát bị thiếu"
         },
-        "lookupFailed": "Lượt tra cứu thất bại vì danh mục không phản hồi: {{failed}}"
+        "lookupFailed": "Lượt tra cứu thất bại vì danh mục không phản hồi: {{failed}}",
+        "link": {
+            "tab": "Liên kết",
+            "label": "Dán liên kết danh sách phát",
+            "hint": "Dùng được với danh sách phát công khai trên Spotify, Apple Music, YouTube Music, Deezer và Tidal. Tidal chỉ cho xem 50 bài đầu tiên.",
+            "follow": "Bài hát mới được thêm mỗi khi bạn mở danh sách phát. Không có gì bị xóa.",
+            "reading": "Đang đọc danh sách phát…",
+            "partial": "Chỉ đọc được {{amount}} bài đầu tiên từ {{service}}."
+        }
     },
     "quality": {
         "tiers": {

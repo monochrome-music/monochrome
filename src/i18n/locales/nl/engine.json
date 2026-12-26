@@ -166,7 +166,14 @@
         "importingAlbum": "Album importeren…",
         "importingArtist": "Artiest importeren…",
         "unknownColumns": "Geen kolommen voor nummer of artiest gevonden. Gevonden: {{columns}}",
-        "emptyFile": "Dit bestand bevat geen rijen om te importeren"
+        "emptyFile": "Dit bestand bevat geen rijen om te importeren",
+        "link": {
+            "invalid": "Dat is geen afspeellijstlink die we kunnen lezen.",
+            "notFound": "Afspeellijst niet gevonden. Controleer of die openbaar is.",
+            "busy": "Te veel links in korte tijd. Probeer het over een paar minuten opnieuw.",
+            "failed": "De afspeellijst kan nu niet worden gelezen. Probeer het later opnieuw.",
+            "empty": "Deze afspeellijst bevat geen nummers."
+        }
     },
     "library": {
         "folderNotFound": "Map niet gevonden",

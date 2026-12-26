@@ -6,8 +6,10 @@ import {
     ListFilter,
     LogOut,
     Pencil,
+    RefreshCw,
     Share2,
     Trash2,
+    Unlink,
     Users,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -35,6 +37,7 @@ import { useAuth } from '@/stores/auth';
 import { useDownloads } from '@/stores/downloads';
 import { useLibrary } from '@/stores/library';
 import { IconButton, Menu, MenuItem, MenuLabel, MenuSeparator, toast } from '@/ui';
+import { checkNow, stopChecking, useLinkCheck } from './linkCheck';
 import { exportPlaylist } from './exportPlaylist';
 import { SORT_OPTIONS, type PlaylistSort } from './sort';
 
@@ -80,6 +83,11 @@ function OwnerMenuItems({ playlist, empty, onDelete }: OwnerMenuItemsProps) {
                     onSelect={() => void setPublic(playlist, !playlist.isPublic)}
                 >
                     {t('library.userPlaylist.menu.public')}
+                </MenuItem>
+            )}
+            {playlist.link && (
+                <MenuItem icon={<Unlink />} onSelect={() => void stopChecking(playlist)}>
+                    {t('library.userPlaylist.link.stop')}
                 </MenuItem>
             )}
             <MenuSeparator />
@@ -133,6 +141,7 @@ export function PlaylistActions({ playlist, tracks, owned, sort, onSortChange }:
     const playback = usePlayCollection(source, () => tracks);
     const path = userPlaylistPath(playlist.id);
     const empty = !tracks.length;
+    const checking = useLinkCheck((state) => state.checking === playlist.id);
 
     const remove = async () => {
         if (await deleteUserPlaylist(playlist)) navigate('/library');
@@ -163,6 +172,16 @@ export function PlaylistActions({ playlist, tracks, owned, sort, onSortChange }:
             menuLabel={t('library.userPlaylist.moreOptions', { name: playlist.name })}
         >
             <SortMenu sort={sort} onSortChange={onSortChange} />
+            {owned && playlist.link && (
+                <IconButton
+                    label={t('library.userPlaylist.link.check')}
+                    icon={<RefreshCw />}
+                    variant="ghost"
+                    round
+                    disabled={checking}
+                    onClick={() => void checkNow(playlist)}
+                />
+            )}
             {(!owned || playlist.isPublic) && (
                 <IconButton
                     label={t('common.actions.share')}

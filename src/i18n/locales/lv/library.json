@@ -133,6 +133,15 @@
             "addFailed": "Neizdevās pievienot dziesmu",
             "loadFailed": "Neizdevās ielādēt ieteikumus.",
             "none": "Pašlaik nav ieteikumu."
+        },
+        "link": {
+            "check": "Meklēt jaunas dziesmas",
+            "from": "No {{service}}",
+            "added": "Pievienotas jaunas dziesmas: {{added}}",
+            "upToDate": "Jaunu dziesmu nav",
+            "failed": "Neizdevās meklēt jaunas dziesmas",
+            "stop": "Vairs nepievienot jaunas dziesmas",
+            "stopped": "Jaunas dziesmas vairs netiks pievienotas"
         }
     },
     "recent": {

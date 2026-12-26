@@ -143,7 +143,7 @@
         "noValidTracks": "檔案中找不到有效的歌曲"
     },
     "import": {
-        "title": "從檔案匯入歌曲",
+        "title": "從連結或檔案匯入",
         "format": "匯入格式",
         "chooseFile": "選擇檔案",
         "noFile": "尚未選擇檔案",
@@ -176,7 +176,15 @@
             "ok": "確定",
             "listLabel_other": "{{count}} 首找不到的歌曲"
         },
-        "lookupFailed": "因曲庫沒有回應而失敗的查找：{{failed}}"
+        "lookupFailed": "因曲庫沒有回應而失敗的查找：{{failed}}",
+        "link": {
+            "tab": "連結",
+            "label": "貼上播放清單連結",
+            "hint": "支援 Spotify、Apple Music、YouTube Music、Deezer 和 Tidal 的公開播放清單。Tidal 只能讀取前 50 首歌曲。",
+            "follow": "每次開啟播放清單時都會加入新歌曲，不會移除任何內容。",
+            "reading": "正在讀取播放清單…",
+            "partial": "只能從 {{service}} 讀取前 {{amount}} 首歌曲。"
+        }
     },
     "quality": {
         "tiers": {

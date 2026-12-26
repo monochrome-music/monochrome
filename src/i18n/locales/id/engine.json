@@ -160,7 +160,14 @@
         "importingAlbum": "Mengimpor album…",
         "importingArtist": "Mengimpor artis…",
         "unknownColumns": "Kolom lagu atau artis tidak ditemukan. Yang ada: {{columns}}",
-        "emptyFile": "File ini tidak memiliki baris untuk diimpor"
+        "emptyFile": "File ini tidak memiliki baris untuk diimpor",
+        "link": {
+            "invalid": "Itu bukan tautan playlist yang bisa kami baca.",
+            "notFound": "Playlist tidak ditemukan. Pastikan playlist itu publik.",
+            "busy": "Terlalu banyak tautan dalam waktu singkat. Coba lagi beberapa menit lagi.",
+            "failed": "Playlist itu belum bisa dibaca. Coba lagi nanti.",
+            "empty": "Playlist itu tidak berisi lagu."
+        }
     },
     "library": {
         "folderNotFound": "Folder tidak ditemukan",

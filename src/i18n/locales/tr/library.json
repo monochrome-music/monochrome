@@ -131,6 +131,15 @@
             "addFailed": "Parça eklenemedi",
             "loadFailed": "Öneriler yüklenemedi.",
             "none": "Şu anda öneri yok."
+        },
+        "link": {
+            "check": "Yeni parçaları denetle",
+            "from": "Kaynak: {{service}}",
+            "added": "Eklenen yeni parçalar: {{added}}",
+            "upToDate": "Yeni parça yok",
+            "failed": "Yeni parçalar denetlenemedi",
+            "stop": "Yeni parça eklemeyi durdur",
+            "stopped": "Artık yeni parça eklenmeyecek"
         }
     },
     "recent": {
