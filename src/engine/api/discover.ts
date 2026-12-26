@@ -52,12 +52,12 @@ const artistsOf = (raw: RawArtist[] = []): Artist[] => {
     return artists;
 };
 
-const seedIds = (seeds: readonly Seed[], max: number): string => {
+export const seedIds = (seeds: readonly Seed[], max: number): string => {
     const byArtist = new Map<string, string>();
     const isCurrent = (seed: Seed) => seed.id.startsWith('x:');
     for (const seed of [...seeds.filter(isCurrent), ...seeds.filter((s) => !isCurrent(s))]) {
         const name = cleanString(seed.artist.name || seed.artists[0]?.name || '');
-        if (seed.id && name && !byArtist.has(name)) byArtist.set(name, seed.id);
+        if (seed.id && name && !byArtist.has(name)) byArtist.set(name, seed.id.replace(/^tracks:track:(?=\d+$)/, ''));
         if (byArtist.size >= max) break;
     }
     return [...byArtist.values()].join(',');
