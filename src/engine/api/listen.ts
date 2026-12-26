@@ -4,6 +4,7 @@ import { matchCatalogTrack, withLabels } from './catalog';
 import { ContentBlockedError, NoSourceError } from './errors';
 import type { RequestOptions } from './http';
 import { requestPlay, type ListenOptions } from './listen-source';
+import { findOtherCopies } from './rematch';
 import { activeSource, isRateLimit, suspendSource } from './source-choice';
 
 export { fetchListen, requestPlay, reportPlay } from './listen-source';
@@ -40,6 +41,32 @@ export const resolveListenId = async (track: Track, options: RequestOptions = {}
     return catalogId(match.id, match) ?? match.id;
 };
 
+const otherCopies = new Map<string, string>();
+
+const isMissing = (error: unknown): boolean => error instanceof NoSourceError && error.missing;
+
+const requestOtherCopy = async (
+    track: Track,
+    id: string,
+    quality: Quality,
+    options: ListenOptions
+): Promise<ListenDescriptor | null> => {
+    const copies = await findOtherCopies(track, options.signal ? { signal: options.signal } : {}).catch(() => []);
+    options.signal?.throwIfAborted();
+    for (const copy of copies) {
+        const otherId = catalogId(copy.id, copy) ?? copy.id;
+        if (otherId === id) continue;
+        try {
+            const descriptor = await requestPlay(otherId, quality, options);
+            otherCopies.set(id, otherId);
+            return descriptor;
+        } catch (error) {
+            if (!isMissing(error)) throw error;
+        }
+    }
+    return null;
+};
+
 export const prepareListen = async (
     track: Track,
     quality: Quality,
@@ -47,15 +74,28 @@ export const prepareListen = async (
 ): Promise<ListenDescriptor> => {
     const id = await resolveListenId(track, signal ? { signal } : {});
     const options = { attempt, ...(signal ? { signal } : {}) };
+    const other = otherCopies.get(id);
+    if (other) {
+        try {
+            return await requestPlay(other, quality, { ...options, failed });
+        } catch (error) {
+            if (isMissing(error)) otherCopies.delete(id);
+            throw error;
+        }
+    }
     const only = activeSource(track.id);
-    if (only) {
+    try {
+        if (!only) return await requestPlay(id, quality, { ...options, failed });
         try {
             return await requestPlay(id, quality, { ...options, failed, only });
         } catch (error) {
             if (!(error instanceof NoSourceError) || isRateLimit(error)) throw error;
             suspendSource(track, only);
-            return requestPlay(id, quality, options);
+            return await requestPlay(id, quality, options);
         }
+    } catch (error) {
+        const descriptor = isMissing(error) ? await requestOtherCopy(track, id, quality, options) : null;
+        if (descriptor) return descriptor;
+        throw error;
     }
-    return requestPlay(id, quality, { ...options, failed });
 };
