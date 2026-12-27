@@ -39,7 +39,7 @@ export const playNext = async (nav: Navigation, depth = 0, gesture = false): Pro
     const options = { gesture };
     const exhausted = depth > queue.active.length;
     if (!exhausted && queue.repeat === REPEAT.ONE && core.isPlayable(queue.current?.track)) {
-        return core.playFromQueue(0, options);
+        return core.replayable ? core.replay() : core.playFromQueue(0, options);
     }
     if (!exhausted && !queue.isLast) {
         queue.index++;

@@ -168,6 +168,7 @@ export const attachListeners = (core: PlayerCore, actions: ListenerActions): voi
             clearBuffering();
             if (!isActive() || core.crossfading || core.mix.suppressesEnded(element)) return;
             startedTrackId = null;
+            historyLoggedId = null;
             core.events.emit('ended');
             if (core.sleep.consumeTrackEnd()) return;
             actions.playNext();

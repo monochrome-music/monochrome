@@ -445,6 +445,35 @@ export class PlayerCore {
         }
     }
 
+    async replay(): Promise<void> {
+        const element = this.active;
+        this.crossfading = false;
+        this.crossfadeUnavailable = false;
+        this.silence.load(this.track);
+        element.currentTime = 0;
+        try {
+            await this.safePlay();
+        } catch {
+            if (this.active === element && element.error) await this.playFromQueue();
+        }
+    }
+
+    get replayable(): boolean {
+        const element = this.active;
+        return (
+            !this.native &&
+            !this.loading &&
+            !this.staleStream &&
+            !!this.stream &&
+            !this.stream.listenId &&
+            this.track?.id === this.queue.current?.track.id &&
+            !!element.src &&
+            !element.error &&
+            element.readyState >= 1 &&
+            Number.isFinite(element.duration)
+        );
+    }
+
     updatePosition(): void {
         setMediaPosition(this.active);
     }
