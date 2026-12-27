@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "Video di YouTube",
         "gif": "GIF",
+        "showImage": "Mostra immagine",
+        "showVideo": "Mostra video",
         "title": "Chat",
         "empty": "Ancora nessun messaggio. Saluta!",
         "placeholder": "Messaggio",

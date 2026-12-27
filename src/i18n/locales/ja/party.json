@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "YouTube動画",
         "gif": "GIF",
+        "showImage": "画像を表示",
+        "showVideo": "動画を表示",
         "title": "チャット",
         "empty": "まだメッセージはありません。あいさつしてみましょう！",
         "placeholder": "メッセージ",

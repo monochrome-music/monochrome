@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "Video YouTube",
         "gif": "GIF",
+        "showImage": "Tampilkan gambar",
+        "showVideo": "Tampilkan video",
         "title": "Chat",
         "empty": "Belum ada pesan. Sapa yang lain!",
         "placeholder": "Pesan",

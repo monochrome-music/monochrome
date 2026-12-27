@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "YouTube 동영상",
         "gif": "GIF",
+        "showImage": "이미지 표시",
+        "showVideo": "동영상 표시",
         "title": "채팅",
         "empty": "아직 메시지가 없어요. 인사해 보세요!",
         "placeholder": "메시지",

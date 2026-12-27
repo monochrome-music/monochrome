@@ -1,3 +1,4 @@
+import { useState, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { parseChatContent, type ChatSegment } from '@/engine/party/chat';
@@ -18,7 +19,17 @@ function ChatLink({ url }: { url: string }) {
     );
 }
 
-function Segment({ segment }: { segment: ChatSegment }) {
+function Reveal({ label, open, children }: { label: string; open: boolean; children: ReactNode }) {
+    const [shown, setShown] = useState(open);
+    if (shown) return children;
+    return (
+        <button type="button" className={styles.reveal} onClick={() => setShown(true)}>
+            {label}
+        </button>
+    );
+}
+
+function Segment({ segment, mine }: { segment: ChatSegment; mine: boolean }) {
     const { t } = useTranslation();
     switch (segment.kind) {
         case 'text':
@@ -29,16 +40,18 @@ function Segment({ segment }: { segment: ChatSegment }) {
             return (
                 <>
                     <ChatLink url={segment.url} />
-                    <a href={segment.url} target="_blank" rel="noopener noreferrer">
-                        <img
-                            src={segment.url}
-                            alt=""
-                            className={styles.media}
-                            crossOrigin="anonymous"
-                            referrerPolicy="no-referrer"
-                            loading="lazy"
-                        />
-                    </a>
+                    <Reveal label={t('party.chat.showImage')} open={mine}>
+                        <a href={segment.url} target="_blank" rel="noopener noreferrer">
+                            <img
+                                src={segment.url}
+                                alt=""
+                                className={styles.media}
+                                crossOrigin="anonymous"
+                                referrerPolicy="no-referrer"
+                                loading="lazy"
+                            />
+                        </a>
+                    </Reveal>
                 </>
             );
         case 'youtube':
@@ -57,7 +70,9 @@ function Segment({ segment }: { segment: ChatSegment }) {
             return (
                 <>
                     <ChatLink url={segment.url} />
-                    <video className={styles.media} src={segment.url} controls preload="metadata" />
+                    <Reveal label={t('party.chat.showVideo')} open={mine}>
+                        <video className={styles.media} src={segment.url} controls preload="metadata" />
+                    </Reveal>
                 </>
             );
         case 'tenor':
@@ -81,7 +96,7 @@ export function ChatMessage({ message, mine, grouped }: ChatMessageProps) {
             {!grouped && !mine && <div className={styles.sender}>{message.senderName || t('party.guest')}</div>}
             <div className={styles.bubble}>
                 {parseChatContent(message.content).map((segment, index) => (
-                    <Segment key={index} segment={segment} />
+                    <Segment key={index} segment={segment} mine={mine} />
                 ))}
             </div>
         </div>

@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "فيديو YouTube",
         "gif": "GIF",
+        "showImage": "عرض الصورة",
+        "showVideo": "عرض الفيديو",
         "title": "الدردشة",
         "empty": "لا توجد رسائل بعد. ألقِ التحية!",
         "placeholder": "رسالة",

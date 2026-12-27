@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "Відео YouTube",
         "gif": "GIF",
+        "showImage": "Показати зображення",
+        "showVideo": "Показати відео",
         "title": "Чат",
         "empty": "Повідомлень ще немає. Привітайтеся!",
         "placeholder": "Повідомлення",

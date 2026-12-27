@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "Videoclip YouTube",
         "gif": "GIF",
+        "showImage": "Afișează imaginea",
+        "showVideo": "Afișează videoclipul",
         "title": "Chat",
         "empty": "Încă nu există mesaje. Salută-i pe ceilalți!",
         "placeholder": "Mesaj",

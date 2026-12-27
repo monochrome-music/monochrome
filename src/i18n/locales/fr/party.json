@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "Vidéo YouTube",
         "gif": "GIF",
+        "showImage": "Afficher l’image",
+        "showVideo": "Afficher la vidéo",
         "title": "Chat",
         "empty": "Aucun message pour l'instant. Dites bonjour !",
         "placeholder": "Message",

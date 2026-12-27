@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "YouTube 视频",
         "gif": "GIF",
+        "showImage": "显示图片",
+        "showVideo": "显示视频",
         "title": "聊天",
         "empty": "还没有消息，打个招呼吧！",
         "placeholder": "发送消息",

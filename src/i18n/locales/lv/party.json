@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "YouTube video",
         "gif": "GIF",
+        "showImage": "Rādīt attēlu",
+        "showVideo": "Rādīt video",
         "title": "Tērzēšana",
         "empty": "Vēl nav ziņu. Pasveicini!",
         "placeholder": "Ziņa",

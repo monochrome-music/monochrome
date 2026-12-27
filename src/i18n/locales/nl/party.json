@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "YouTube-video",
         "gif": "GIF",
+        "showImage": "Afbeelding tonen",
+        "showVideo": "Video tonen",
         "title": "Chat",
         "empty": "Nog geen berichten. Zeg hallo!",
         "placeholder": "Bericht",

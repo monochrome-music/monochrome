@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "YouTube videosu",
         "gif": "GIF",
+        "showImage": "Resmi göster",
+        "showVideo": "Videoyu göster",
         "title": "Sohbet",
         "empty": "Henüz mesaj yok. Bir merhaba de!",
         "placeholder": "Mesaj",

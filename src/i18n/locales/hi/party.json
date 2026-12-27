@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "YouTube वीडियो",
         "gif": "GIF",
+        "showImage": "छवि दिखाएँ",
+        "showVideo": "वीडियो दिखाएँ",
         "title": "चैट",
         "empty": "अभी कोई मैसेज नहीं। हाय बोलिए!",
         "placeholder": "मैसेज",

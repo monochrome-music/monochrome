@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "סרטון YouTube",
         "gif": "GIF",
+        "showImage": "הצגת התמונה",
+        "showVideo": "הצגת הסרטון",
         "title": "צ׳אט",
         "empty": "אין עדיין הודעות. זה הזמן להגיד שלום!",
         "placeholder": "הודעה",

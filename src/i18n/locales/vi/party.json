@@ -3,6 +3,8 @@
     "chat": {
         "youtube": "Video YouTube",
         "gif": "GIF",
+        "showImage": "Hiện hình ảnh",
+        "showVideo": "Hiện video",
         "title": "Trò chuyện",
         "empty": "Chưa có tin nhắn nào. Hãy chào mọi người!",
         "placeholder": "Tin nhắn",
