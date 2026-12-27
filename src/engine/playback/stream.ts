@@ -1,8 +1,8 @@
 import { prepareListen } from '@/engine/api/listen';
 import { NoSourceError } from '@/engine/api/errors';
-import { isPodcastStream } from '@/engine/api/podcasts';
+import { openAudioUrl } from '@/engine/api/direct-audio';
 import { activeSource, type StreamSource } from '@/engine/api/source-choice';
-import { ensurePlaybackSession, withPlaybackSession } from '@/engine/api/session';
+import { withPlaybackSession } from '@/engine/api/session';
 import { createMediaUrl, hasMediaServer, releaseMediaUrl } from '@/engine/audio/media-url';
 import { offlineStream } from '@/engine/offline/library';
 import { UrlPool } from '@/engine/offline/url-pool';
@@ -46,16 +46,16 @@ const localUrl = async (url: string): Promise<string> => {
 };
 
 const fetchBlobUrl = async (url: string): Promise<string> => {
-    if (!/^https?:/.test(url)) return url;
+    if (/^(blob|data):/i.test(url)) return url;
     const open = async () => {
-        const response = await fetch(url);
+        const response = await fetch(await openAudioUrl(url));
         if (!response.ok) throw new Error(`audio fetch failed (${response.status})`);
         return createMediaUrl(await response.blob());
     };
     try {
         return (await hasMediaServer()) ? await handedOver.open(url, open) : await open();
     } catch {
-        return url;
+        return openAudioUrl(url);
     }
 };
 
@@ -65,11 +65,7 @@ export const resolveStream = async (
     { attempt = 0, failed = null, signal }: { attempt?: number; failed?: string | null; signal?: AbortSignal } = {}
 ): Promise<StreamInfo> => {
     const source = track.source;
-    if (source.type === 'podcast' && isPodcastStream(source.audioUrl)) {
-        await ensurePlaybackSession();
-        return directInfo(withPlaybackSession(source.audioUrl));
-    }
-    if (source.type === 'podcast') return directInfo(source.audioUrl);
+    if (source.type === 'podcast') return directInfo(await openAudioUrl(source.audioUrl));
     if (source.type === 'local') return directInfo(await localUrl(source.audioUrl));
     const offline = await offlineStream(track.id);
     const chosen = activeSource(track.id);

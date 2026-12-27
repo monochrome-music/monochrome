@@ -1,3 +1,4 @@
+import { openAudioUrl } from '@/engine/api/direct-audio';
 import { resolveListenId } from '@/engine/api/listen';
 import type { ListenResponse } from '@/engine/api/listen-source';
 import { activeSource, isRateLimit, suspendSource, type SourceKey } from '@/engine/api/source-choice';
@@ -178,7 +179,7 @@ const download = async (track: Track, quality: DownloadQuality, options: TrackDo
         options.onProgress?.({ phase: 'downloading', receivedBytes, totalBytes });
     const url = directUrl(track);
     if (!url) return downloadListen(track, quality, onBytes, signal, options.hedge);
-    const response = await fetch(url, signal ? { signal } : {});
+    const response = await fetch(await openAudioUrl(url), signal ? { signal } : {});
     if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
     return { blob: await readResponse(response, onBytes, signal, null), source: null };
 };

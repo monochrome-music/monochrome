@@ -200,8 +200,6 @@ export const getPodcastGenres = async ({ signal }: RequestOptions = {}): Promise
     return data.genres ?? [];
 };
 
-export const isPodcastStream = (url: string): boolean => url.startsWith(`${BASE_URL}/listen/`);
-
 export const episodeToTrack = (episode: Episode, podcast?: Pick<Podcast, 'title' | 'image'> | null): Track => {
     const author = { id: episode.feedId, name: podcast?.title || episode.feedTitle || 'Podcast' };
     return {
