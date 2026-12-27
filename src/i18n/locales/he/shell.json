@@ -11,6 +11,7 @@
         "parties": "מסיבות"
     },
     "sidebar": {
+        "poweredBy": "ההשמעה מופעלת על ידי <a>Jukebox</a>",
         "label": "ראשי",
         "home": "דף הבית של Monochrome",
         "expand": "הרחבת סרגל הצד",

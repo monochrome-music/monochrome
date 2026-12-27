@@ -11,6 +11,7 @@
         "parties": "Wspólne słuchanie"
     },
     "sidebar": {
+        "poweredBy": "Odtwarzanie zapewnia <a>Jukebox</a>",
         "label": "Główna nawigacja",
         "home": "Strona główna Monochrome",
         "expand": "Rozwiń pasek boczny",

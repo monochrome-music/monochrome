@@ -11,6 +11,7 @@
         "parties": "Sesiuni"
     },
     "sidebar": {
+        "poweredBy": "Redare oferită de <a>Jukebox</a>",
         "label": "Principal",
         "home": "Pagina principală Monochrome",
         "expand": "Extinde bara laterală",

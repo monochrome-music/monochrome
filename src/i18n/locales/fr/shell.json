@@ -11,6 +11,7 @@
         "parties": "Sessions"
     },
     "sidebar": {
+        "poweredBy": "Lecture propulsée par <a>Jukebox</a>",
         "label": "Principale",
         "home": "Accueil Monochrome",
         "expand": "Déplier la barre latérale",

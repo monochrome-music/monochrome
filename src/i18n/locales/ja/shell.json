@@ -11,6 +11,7 @@
         "parties": "パーティー"
     },
     "sidebar": {
+        "poweredBy": "再生は<a>Jukebox</a>が提供",
         "label": "メイン",
         "home": "Monochromeホーム",
         "expand": "サイドバーを展開",

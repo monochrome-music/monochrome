@@ -11,6 +11,7 @@
         "parties": "पार्टियाँ"
     },
     "sidebar": {
+        "poweredBy": "प्लेबैक <a>Jukebox</a> द्वारा संचालित",
         "label": "मुख्य",
         "home": "Monochrome होम",
         "expand": "साइडबार फैलाएँ",

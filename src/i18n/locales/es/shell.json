@@ -11,6 +11,7 @@
         "parties": "Sesiones"
     },
     "sidebar": {
+        "poweredBy": "Reproducción con tecnología de <a>Jukebox</a>",
         "label": "Principal",
         "home": "Inicio de Monochrome",
         "expand": "Expandir barra lateral",

@@ -110,6 +110,24 @@
     }
 }
 
+.powered {
+    margin-bottom: calc(var(--space-1) * -1);
+    padding-inline: var(--space-3) 0;
+    color: var(--color-muted);
+    font-size: calc(var(--text-xs) * 0.92);
+}
+
+.powered a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    transition: color var(--duration-fast) var(--ease-out);
+}
+
+.powered a:hover {
+    color: var(--color-fg);
+}
+
 .secondary {
     padding-top: var(--space-3);
     border-top: 1px solid var(--color-border);
@@ -167,7 +185,8 @@
 
 .collapsed .brandName,
 .collapsed .label,
-.collapsed .pinnedHeader {
+.collapsed .pinnedHeader,
+.collapsed .powered {
     display: none;
 }
 
@@ -231,6 +250,10 @@
     .collapsed .label,
     .collapsed .pinnedHeader {
         display: initial;
+    }
+
+    .collapsed .powered {
+        display: block;
     }
 
     .collapsed .link {

@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { ChevronLeft, X } from 'lucide-react';
 import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'wouter';
 import { useSettingState } from '@/stores/settings';
 import { IconButton } from '@/ui/controls/IconButton';
@@ -53,6 +53,12 @@ export function Sidebar() {
                     <SidebarNavList items={PRIMARY_NAV} collapsed={collapsed} />
                 </nav>
                 <PinnedNav collapsed={collapsed} />
+                <p className={styles.powered}>
+                    <Trans
+                        i18nKey="shell.sidebar.poweredBy"
+                        components={{ a: <a href="https://jukebox.work" target="_blank" rel="noopener" /> }}
+                    />
+                </p>
                 <nav className={styles.secondary} aria-label={t('shell.sidebar.more')}>
                     <SidebarNavList items={SECONDARY_NAV} collapsed={collapsed} />
                 </nav>

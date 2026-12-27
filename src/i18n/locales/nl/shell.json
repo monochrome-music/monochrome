@@ -11,6 +11,7 @@
         "parties": "Luisterparty's"
     },
     "sidebar": {
+        "poweredBy": "Afspelen mogelijk gemaakt door <a>Jukebox</a>",
         "label": "Hoofdmenu",
         "home": "Monochrome-startpagina",
         "expand": "Zijbalk uitklappen",

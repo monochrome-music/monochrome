@@ -11,6 +11,7 @@
         "parties": "الحفلات"
     },
     "sidebar": {
+        "poweredBy": "التشغيل مدعوم من <a>Jukebox</a>",
         "label": "التنقل الرئيسي",
         "home": "الصفحة الرئيسية لـ Monochrome",
         "expand": "توسيع الشريط الجانبي",

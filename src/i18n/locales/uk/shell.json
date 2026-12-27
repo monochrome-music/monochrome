@@ -11,6 +11,7 @@
         "parties": "Вечірки"
     },
     "sidebar": {
+        "poweredBy": "Відтворення на базі <a>Jukebox</a>",
         "label": "Головне меню",
         "home": "Головна Monochrome",
         "expand": "Розгорнути бічну панель",

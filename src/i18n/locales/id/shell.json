@@ -11,6 +11,7 @@
         "parties": "Party"
     },
     "sidebar": {
+        "poweredBy": "Pemutaran didukung oleh <a>Jukebox</a>",
         "label": "Utama",
         "home": "Beranda Monochrome",
         "expand": "Lebarkan sidebar",

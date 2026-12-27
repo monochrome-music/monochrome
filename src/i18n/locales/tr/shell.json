@@ -11,6 +11,7 @@
         "parties": "Partiler"
     },
     "sidebar": {
+        "poweredBy": "Oynatma <a>Jukebox</a> tarafından sağlanır",
         "label": "Ana menü",
         "home": "Monochrome ana sayfası",
         "expand": "Kenar çubuğunu genişlet",

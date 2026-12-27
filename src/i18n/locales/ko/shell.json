@@ -11,6 +11,7 @@
         "parties": "파티"
     },
     "sidebar": {
+        "poweredBy": "재생 제공: <a>Jukebox</a>",
         "label": "메인",
         "home": "Monochrome 홈",
         "expand": "사이드바 펼치기",

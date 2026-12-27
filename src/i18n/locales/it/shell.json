@@ -11,6 +11,7 @@
         "parties": "Party"
     },
     "sidebar": {
+        "poweredBy": "Riproduzione offerta da <a>Jukebox</a>",
         "label": "Principale",
         "home": "Home di Monochrome",
         "expand": "Espandi barra laterale",

@@ -11,6 +11,7 @@
         "parties": "派對"
     },
     "sidebar": {
+        "poweredBy": "播放由 <a>Jukebox</a> 提供技術支援",
         "label": "主要",
         "home": "Monochrome 首頁",
         "expand": "展開側邊欄",

@@ -11,6 +11,7 @@
         "parties": "Nghe chung"
     },
     "sidebar": {
+        "poweredBy": "Phát nhạc được hỗ trợ bởi <a>Jukebox</a>",
         "label": "Điều hướng chính",
         "home": "Trang chủ Monochrome",
         "expand": "Mở rộng thanh bên",

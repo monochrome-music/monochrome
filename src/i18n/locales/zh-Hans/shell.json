@@ -11,6 +11,7 @@
         "parties": "一起听"
     },
     "sidebar": {
+        "poweredBy": "播放由 <a>Jukebox</a> 提供支持",
         "label": "主导航",
         "home": "Monochrome 首页",
         "expand": "展开侧边栏",

@@ -11,6 +11,7 @@
         "parties": "Ballītes"
     },
     "sidebar": {
+        "poweredBy": "Atskaņošanu nodrošina <a>Jukebox</a>",
         "label": "Galvenā navigācija",
         "home": "Monochrome sākums",
         "expand": "Izvērst sānjoslu",
