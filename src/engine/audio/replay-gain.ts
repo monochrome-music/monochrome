@@ -27,12 +27,12 @@ export const getReplayGainScale = (
     values: ReplayGainValues | null = null,
     { mode = 'off', preampDb = 0 }: ReplayGainOptions = {}
 ): number => {
-    if (mode === 'off' || !values) return 1;
-    const trackGain = finite(values.trackReplayGain);
-    const albumGain = finite(values.albumReplayGain);
-    const loudness = finite(values.programLoudnessLufs);
-    const trackPeak = finite(values.trackPeakAmplitude);
-    const albumPeak = finite(values.albumPeakAmplitude);
+    if (mode === 'off') return 1;
+    const trackGain = finite(values?.trackReplayGain);
+    const albumGain = finite(values?.albumReplayGain);
+    const loudness = finite(values?.programLoudnessLufs);
+    const trackPeak = finite(values?.trackPeakAmplitude);
+    const albumPeak = finite(values?.albumPeakAmplitude);
     let gainDb: number;
     let peak: number;
     if (mode === 'album' && albumGain !== null && albumGain !== 0) {

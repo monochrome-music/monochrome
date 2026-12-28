@@ -80,6 +80,10 @@ export class Player {
             core.applyEffects();
             this.syncPitch();
         };
+        const applyVolume = () => core.applyVolume();
+        subscribeSetting(SETTINGS.replayGainMode, applyVolume);
+        subscribeSetting(SETTINGS.replayGainPreamp, applyVolume);
+        subscribeSetting(SETTINGS.exponentialVolume, applyVolume);
         subscribeSetting(SETTINGS.playbackSpeed, applySpeed);
         subscribeSetting(SETTINGS.preservePitch, applySpeed);
         if (isWebKitGtk) this.watchGraphDemand();

@@ -23,5 +23,11 @@ describe('getReplayGainScale', () => {
 
     test('does not apply ReplayGain or preamp in off mode', () => {
         expect(getReplayGainScale({ trackReplayGain: '-20' }, { mode: 'off', preampDb: 6 })).toBe(1);
+        expect(getReplayGainScale(null, { mode: 'off', preampDb: -6 })).toBe(1);
+    });
+
+    test('applies the preamp to tracks without ReplayGain data, never above full scale', () => {
+        expect(getReplayGainScale(null, { mode: 'track', preampDb: -20 })).toBeCloseTo(0.1, 6);
+        expect(getReplayGainScale(null, { mode: 'album', preampDb: 3 })).toBe(1);
     });
 });
