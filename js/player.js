@@ -26,6 +26,7 @@ import { db } from './db.js';
 import { getProxyUrl } from './proxy-utils.js';
 import { getReplayGainScale } from './replay-gain.js';
 import { waveformGenerator } from './waveform.js';
+import { PauseOnMute } from './pause-on-mute.js';
 
 import { SVG_CLOCK, SVG_PLAY, SVG_PAUSE, SVG_PLAY_LARGE, SVG_PAUSE_LARGE } from './icons.js';
 import { UIRenderer } from './ui.js';
@@ -217,6 +218,7 @@ export class Player {
 
         this._setupVideoSync();
         this._setupAnimatedCoverSync();
+        this.pauseOnMute = new PauseOnMute(this);
     }
 
     _setupAnimatedCoverSync() {
@@ -271,6 +273,7 @@ export class Player {
         this.userVolume = Math.max(0, Math.min(1, value));
         localStorage.setItem('volume', this.userVolume);
         this.applyReplayGain();
+        this.pauseOnMute?.sync();
     }
 
     shouldUseNativeVolumeControl() {
@@ -2806,6 +2809,7 @@ export class Player {
         const left = this.sleepTimerEndTime - Date.now();
         if (left <= 0) {
             this.activeElement.pause();
+            this.pauseOnMute?.forget();
             this.clearSleepTimer();
             return;
         }
