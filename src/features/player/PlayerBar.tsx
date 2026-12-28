@@ -7,7 +7,7 @@ import { usePlayer } from '@/stores/player';
 import { IconButton } from '@/ui';
 import { MiniplayerButton, MiniplayerHost } from './Miniplayer';
 import { PartyButton } from './PartyButton';
-import { PanelToggle, TrackActions } from './PlayerActions';
+import { FullscreenToggle, PanelToggle, TrackActions } from './PlayerActions';
 import styles from './PlayerBar.module.css';
 import { RadioIndicator } from './RadioIndicator';
 import { SeekBar } from './SeekBar';
@@ -45,6 +45,7 @@ export function PlayerBar() {
                     <ConnectButton />
                     <MiniplayerButton />
                     <PanelToggle view="queue" />
+                    <FullscreenToggle />
                 </div>
                 <div className={styles.output}>
                     <VolumeControl />

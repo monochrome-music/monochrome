@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
-import { Download, ListMusic, MicVocal } from 'lucide-react';
+import { Download, ListMusic, Maximize, MicVocal, Minimize } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLayout } from '@/app/layoutStore';
 import { offlineSupported } from '@/engine/offline/files';
 import { canSaveOffline } from '@/engine/offline/model';
 import type { Track } from '@/engine/types';
 import { useLyricsAvailability } from '@/features/lyrics/lyricsAvailability';
+import { fullscreenSupported, toggleAppFullscreen, useFullscreen } from './fullscreen';
 import { TrackOfflineItem } from '@/features/offline/OfflineMenuItems';
 import { downloadTracks, LikeButton } from '@/features/shared';
 import { useDownloads } from '@/stores/downloads';
@@ -34,6 +35,23 @@ export function PanelToggle({ view }: { view: 'queue' | 'lyrics' }) {
             active={open}
             aria-pressed={open}
             onClick={() => useLayout.getState().toggleSidePanel(view)}
+        />
+    );
+}
+
+export function FullscreenToggle() {
+    const { t } = useTranslation();
+    const on = useFullscreen((state) => state.on);
+    if (!fullscreenSupported()) return null;
+    return (
+        <IconButton
+            label={on ? t('player.nowPlaying.exitFullscreen') : t('player.nowPlaying.fullscreen')}
+            icon={on ? <Minimize /> : <Maximize />}
+            size="sm"
+            round
+            active={on}
+            aria-pressed={on}
+            onClick={toggleAppFullscreen}
         />
     );
 }
