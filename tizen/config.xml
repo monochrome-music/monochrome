@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Samsung Tizen TV web application configuration for Monochrome Music.
+
+    This file only describes how the existing Monochrome production build is
+    packaged. It does not change or re-implement the website.
+
+    - The application starts from the packaged local index.html.
+    - The web engine loads the bundled HTML/CSS/JS, never the remote website.
+    - required_version is the minimum Tizen version the app needs. The
+      installed TV SDK is 10.0; 6.5 is used as a conservative minimum because
+      the app is a standard HTML5 web app and the target 2026 TV is far newer.
+-->
+<widget xmlns="http://www.w3.org/ns/widgets"
+        xmlns:tizen="http://tizen.org/ns/widgets"
+        id="http://monochrome.st/tizen/MonochromeMusic"
+        version="2.5.1"
+        viewmodes="maximized">
+
+    <tizen:application id="MonoMusic1.Monochrome" package="MonoMusic1" required_version="6.5"/>
+
+    <content src="index.html"/>
+
+    <name>Monochrome Music</name>
+    <description>An open-source, privacy-respecting, ad-free music player.</description>
+    <icon src="icon.png"/>
+
+    <!-- TV profile (the Samsung TV platform installed with Tizen Studio). -->
+    <tizen:profile name="tv"/>
+
+    <!-- Network access. The app talks to its existing HTTPS APIs and the
+         stream endpoints redirect to dynamic CDN hosts, so the widget access
+         policy must allow the same hosts a normal browser would reach. -->
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <access origin="*" subdomains="true"/>
+
+    <!-- TV runtime settings:
+         - landscape: the existing website is a desktop/landscape layout
+         - hwkey-event: deliver remote-control key events to the web app
+         - pointing-device-support: keep mouse / Magic Remote usable
+         - context-menu disabled: do not overlay the TV context menu on the app -->
+    <tizen:setting screen-orientation="landscape"
+                   context-menu="disable"
+                   background-support="disable"
+                   encryption="disable"
+                   install-location="auto"
+                   hwkey-event="enable"
+                   pointing-device-support="enable"/>
+
+    <!-- Screen size is not restricted: the web app is responsive. -->
+    <feature name="http://tizen.org/feature/screen.size.all"/>
+</widget>
