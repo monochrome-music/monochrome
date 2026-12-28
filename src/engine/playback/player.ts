@@ -13,6 +13,7 @@ import { attachListeners } from './listeners';
 import { registerMediaSessionHandlers, setMediaMetadata } from './media-session';
 import { nativeOutput } from './native';
 import { playNext, playPrevious, type Navigation } from './navigation';
+import { PauseOnMute } from './pause-on-mute';
 import { loadQueue } from './persistence';
 import * as edits from './queue-actions';
 import type { RepeatMode } from './queue-model';
@@ -33,6 +34,15 @@ export class Player {
     private readonly crossfade = createCrossfader(this.core);
     private readonly seeker = new Seeker(this.core);
     readonly automix = new AutomixController();
+    private readonly pauseOnMute = new PauseOnMute(
+        {
+            isSilent: () => getSetting(SETTINGS.muted) || this.core.userVolume === 0,
+            isPaused: () => this.core.active.paused,
+            pause: () => this.pause(),
+            resume: () => void this.resume(),
+        },
+        () => getSetting(SETTINGS.pauseOnMute)
+    );
     private readonly navigation: Navigation = {
         core: this.core,
         extension: this.extension,
@@ -45,6 +55,7 @@ export class Player {
             playNext: () => this.next(),
             recover: () => this.recovery.recoverMidPlay(),
             extendQueue: () => void this.extension.extendArtistIfNeeded(),
+            sleepExpired: () => this.pauseOnMute.forget(),
         };
         const muted = getSetting(SETTINGS.muted);
         for (const element of core.elements) element.muted = muted;
@@ -61,6 +72,7 @@ export class Player {
         });
         subscribeCustomCovers(() => setMediaMetadata(this.core.track));
         if (!isIos) registerMediaSessionHandlers(this);
+        core.events.on('play', () => this.pauseOnMute.onPlay());
         core.mix = this.automix;
         this.automix.attach(core);
         core.applyVolume();
@@ -209,10 +221,12 @@ export class Player {
         setSetting(SETTINGS.volume, value);
         this.core.applyVolume();
         this.core.notify();
+        this.pauseOnMute.sync();
     }
 
     toggleMute(): void {
         this.core.setMuted(!this.core.active.muted);
+        this.pauseOnMute.sync();
     }
 
     chooseSource(track: Track, source: SourceKey | null): void {

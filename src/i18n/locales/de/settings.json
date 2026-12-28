@@ -356,6 +356,10 @@
             "label": "Exponentielle Lautstärke",
             "description": "Feinere Steuerung bei niedriger Lautstärke"
         },
+        "pauseOnMute": {
+            "label": "Bei Stummschaltung pausieren",
+            "description": "Pausiert, wenn du stummschaltest oder die Lautstärke auf null stellst, und spielt weiter, wenn du wieder lauter machst"
+        },
         "monoAudio": {
             "label": "Mono-Audio",
             "description": "Linken und rechten Kanal zusammenführen"

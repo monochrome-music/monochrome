@@ -356,6 +356,10 @@
             "label": "Âm lượng hàm mũ",
             "description": "Điều chỉnh tinh hơn ở mức âm lượng thấp"
         },
+        "pauseOnMute": {
+            "label": "Tạm dừng khi tắt tiếng",
+            "description": "Tạm dừng khi bạn tắt tiếng hoặc giảm âm lượng về 0 và phát tiếp khi bạn tăng lại"
+        },
         "monoAudio": {
             "label": "Âm thanh mono",
             "description": "Gộp kênh trái và phải"

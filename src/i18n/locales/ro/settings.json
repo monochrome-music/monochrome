@@ -356,6 +356,10 @@
             "label": "Volum exponențial",
             "description": "Control mai fin la volum scăzut"
         },
+        "pauseOnMute": {
+            "label": "Pauză la dezactivarea sunetului",
+            "description": "Pune pauză când dezactivezi sunetul sau dai volumul la zero și reia când îl mărești din nou"
+        },
         "monoAudio": {
             "label": "Audio mono",
             "description": "Combină canalele stâng și drept"

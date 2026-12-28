@@ -356,6 +356,10 @@
             "label": "Üstel ses düzeyi",
             "description": "Düşük ses düzeyinde daha hassas kontrol"
         },
+        "pauseOnMute": {
+            "label": "Ses kapatılınca duraklat",
+            "description": "Sesi kapattığında veya sıfıra indirdiğinde duraklatır, yeniden açtığında devam eder"
+        },
         "monoAudio": {
             "label": "Mono ses",
             "description": "Sol ve sağ kanalları birleştir"

@@ -51,6 +51,7 @@ interface PlayerHooks {
     playNext(): Promise<void>;
     recover(): boolean;
     extendQueue(): void;
+    sleepExpired(): void;
 }
 
 interface PlayOptions {
@@ -83,7 +84,10 @@ export class PlayerCore {
     readonly silence = new SilenceTracker();
     readonly sleep = new SleepTimer({
         onFade: () => this.applyVolume(),
-        onExpire: () => this.active.pause(),
+        onExpire: () => {
+            this.active.pause();
+            this.hooks.sleepExpired();
+        },
         onChange: () => this.notify(),
     });
     active: HTMLAudioElement = this.elements[0];
@@ -106,7 +110,12 @@ export class PlayerCore {
     lastUnavailable: { id: string; at: number } | null = null;
     userVolume = getSetting(SETTINGS.volume);
     quality: Quality = getSetting(SETTINGS.playbackQuality);
-    hooks: PlayerHooks = { playNext: async () => undefined, recover: () => false, extendQueue: () => undefined };
+    hooks: PlayerHooks = {
+        playNext: async () => undefined,
+        recover: () => false,
+        extendQueue: () => undefined,
+        sleepExpired: () => undefined,
+    };
     playGate: () => boolean = () => true;
     mix: MixHooks = {
         holding: () => false,

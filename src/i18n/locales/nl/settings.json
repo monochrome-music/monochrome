@@ -356,6 +356,10 @@
             "label": "Exponentieel volume",
             "description": "Fijnere regeling bij laag volume"
         },
+        "pauseOnMute": {
+            "label": "Pauzeren bij dempen",
+            "description": "Pauzeert als je dempt of het volume op nul zet, en gaat verder als je het weer harder zet"
+        },
         "monoAudio": {
             "label": "Mono-audio",
             "description": "Combineer linker- en rechterkanaal"

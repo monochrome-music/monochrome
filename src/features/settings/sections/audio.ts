@@ -161,6 +161,12 @@ export const audioTab: SettingsTab = {
                 },
                 {
                     kind: 'toggle',
+                    setting: 'pauseOnMute',
+                    label: 'settings.audio.pauseOnMute.label',
+                    description: 'settings.audio.pauseOnMute.description',
+                },
+                {
+                    kind: 'toggle',
                     setting: 'monoAudio',
                     exclusiveLock: true,
                     label: 'settings.audio.monoAudio.label',

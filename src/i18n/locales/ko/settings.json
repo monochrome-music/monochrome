@@ -356,6 +356,10 @@
             "label": "지수형 볼륨",
             "description": "낮은 볼륨에서 더 세밀하게 조절해요"
         },
+        "pauseOnMute": {
+            "label": "음소거 시 일시정지",
+            "description": "음소거하거나 볼륨을 0으로 낮추면 일시정지하고, 다시 높이면 이어서 재생합니다"
+        },
         "monoAudio": {
             "label": "모노 오디오",
             "description": "왼쪽과 오른쪽 채널을 합쳐요"

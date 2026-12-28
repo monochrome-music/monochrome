@@ -477,6 +477,10 @@
             "label": "Exponential Volume",
             "description": "Finer control at low volume"
         },
+        "pauseOnMute": {
+            "label": "Pause on Mute",
+            "description": "Pause when you mute or turn the volume to zero, and resume when you turn it back up"
+        },
         "monoAudio": {
             "label": "Mono Audio",
             "description": "Combine left and right channels"

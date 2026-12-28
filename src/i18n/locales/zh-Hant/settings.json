@@ -356,6 +356,10 @@
             "label": "指數音量",
             "description": "在低音量時提供更精細的控制"
         },
+        "pauseOnMute": {
+            "label": "靜音時暫停",
+            "description": "靜音或將音量調到零時暫停，重新調高音量後繼續播放"
+        },
         "monoAudio": {
             "label": "單聲道音訊",
             "description": "合併左右聲道"

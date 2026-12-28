@@ -356,6 +356,10 @@
             "label": "Volume Eksponensial",
             "description": "Kontrol lebih halus di volume rendah"
         },
+        "pauseOnMute": {
+            "label": "Jeda saat dibisukan",
+            "description": "Menjeda saat Anda membisukan atau menurunkan volume ke nol, dan melanjutkan saat volume dinaikkan lagi"
+        },
         "monoAudio": {
             "label": "Audio Mono",
             "description": "Gabungkan kanal kiri dan kanan"

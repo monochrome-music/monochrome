@@ -266,6 +266,7 @@ export const PORTABLE_SETTINGS = {
     monoAudio: flag('mono-audio-enabled', false),
     exclusiveMode: flag('exclusive-mode-enabled', false),
     exponentialVolume: flag('exponential-volume-enabled', false),
+    pauseOnMute: flag('pause-on-mute-enabled', false),
     playbackSpeed: defineSetting({
         key: 'audio-effects-speed',
         codec: num,

@@ -356,6 +356,10 @@
             "label": "Volumen exponencial",
             "description": "Control más preciso a volumen bajo"
         },
+        "pauseOnMute": {
+            "label": "Pausar al silenciar",
+            "description": "Pausa al silenciar o bajar el volumen a cero y reanuda al volver a subirlo"
+        },
         "monoAudio": {
             "label": "Audio mono",
             "description": "Combina los canales izquierdo y derecho"

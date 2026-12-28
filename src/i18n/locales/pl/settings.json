@@ -356,6 +356,10 @@
             "label": "Głośność wykładnicza",
             "description": "Precyzyjniejsza regulacja przy niskiej głośności"
         },
+        "pauseOnMute": {
+            "label": "Pauza po wyciszeniu",
+            "description": "Wstrzymuje odtwarzanie po wyciszeniu lub ustawieniu głośności na zero i wznawia je po ponownym zwiększeniu"
+        },
         "monoAudio": {
             "label": "Dźwięk mono",
             "description": "Połącz lewy i prawy kanał"

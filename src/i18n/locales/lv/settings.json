@@ -356,6 +356,10 @@
             "label": "Eksponenciāls skaļums",
             "description": "Precīzāka regulēšana zemā skaļumā"
         },
+        "pauseOnMute": {
+            "label": "Pauzēt, izslēdzot skaņu",
+            "description": "Pauzē, kad izslēdz skaņu vai samazini skaļumu līdz nullei, un atsāk, kad to atkal palielini"
+        },
         "monoAudio": {
             "label": "Mono audio",
             "description": "Apvienot kreiso un labo kanālu"

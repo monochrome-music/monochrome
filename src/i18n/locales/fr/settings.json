@@ -356,6 +356,10 @@
             "label": "Volume exponentiel",
             "description": "Contrôle plus fin à faible volume"
         },
+        "pauseOnMute": {
+            "label": "Pause en mode muet",
+            "description": "Met en pause quand vous coupez le son ou baissez le volume à zéro, et reprend quand vous le remontez"
+        },
         "monoAudio": {
             "label": "Audio mono",
             "description": "Combiner les canaux gauche et droit"
