@@ -77,6 +77,39 @@ describe('matching', () => {
         expect(findBestMatch([single], { ...query, album: '' }, { strictAlbumMatch: true })).toBe(single);
     });
 
+    test('the album in the file beats a compilation with the same ISRC', () => {
+        const on = (
+            id: string,
+            title: string,
+            isrc: string,
+            albumTitle: string,
+            extra: Partial<Track> = {}
+        ): Track => ({
+            ...track(id, title, 'Skillet', isrc),
+            album: { id: `al-${id}`, title: albumTitle } as Track['album'],
+            ...extra,
+        });
+        const query = { title: 'Monster', artist: 'Skillet', album: 'Awake', isrc: 'USAT20901851' };
+        const compilation = on('1', 'Monster', 'USAT20901851', 'Rock On!: 00s');
+        const deluxe = on('2', 'Monster', 'USAT20901900', 'Awake (Deluxe Edition)');
+        const original = on('3', 'Monster', 'USAT20901900', 'Awake');
+        const remixed = on('4', 'Monster', 'USAT20901900', 'Awake and Remixed');
+        const live = on('5', 'Monster', 'USAT20901900', 'Awake', { version: 'Live' });
+        expect(findBestMatch([compilation, remixed, live, deluxe, original], query)).toBe(original);
+        expect(findBestMatch([compilation, remixed, live, deluxe], query)).toBe(deluxe);
+        expect(findBestMatch([remixed, live, compilation], query)).toBe(compilation);
+        expect(findBestMatch([compilation, original], { ...query, album: '' })).toBe(compilation);
+        const other = on('6', 'Hero', 'USAT20901852', 'Awake');
+        expect(findBestMatch([other, compilation], query)).toBe(compilation);
+        const single = on('9', 'Monster (Single Version)', 'USAT20901851', 'Awake');
+        expect(findBestMatch([compilation, single], query)).toBe(single);
+        const symbol = on('7', 'Monster', 'X', '÷ (Deluxe)');
+        const wrong = on('8', 'Monster', 'X', 'Comatose (Deluxe)');
+        expect(findBestMatch([wrong, symbol], { ...query, album: '÷ (Deluxe)' })).toBe(symbol);
+        const dirty = { ...compilation, explicit: true };
+        expect(findBestMatch([original, dirty], query)).toBe(dirty);
+    });
+
     test('keeps explicit versions for explicit rows and skips clean edits', () => {
         const clean = track('1', 'All Falls Down', 'Kanye West');
         const dirty = { ...track('2', 'All Falls Down', 'Kanye West'), explicit: true };

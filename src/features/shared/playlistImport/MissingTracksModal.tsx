@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { saveBlob } from '@/engine/downloads/media';
 import { missingTrackLabel, missingTracksCsv, missingTracksFilename, missingTracksText } from '@/engine/import';
+import { CSV_BOM } from '@/lib/csv';
 import { copyText } from '@/lib/url';
 import { Button, Modal, toast } from '@/ui';
 import { closeMissingTracks, useMissingImport } from './missingStore';
@@ -25,7 +26,7 @@ export function MissingTracksModal() {
 
     const exportCsv = () =>
         saveBlob(
-            new Blob([missingTracksCsv(tracks)], { type: 'text/csv;charset=utf-8;' }),
+            new Blob([CSV_BOM, missingTracksCsv(tracks)], { type: 'text/csv;charset=utf-8;' }),
             missingTracksFilename(playlistName)
         );
 

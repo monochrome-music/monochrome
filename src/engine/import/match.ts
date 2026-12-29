@@ -42,6 +42,18 @@ export const baseTitle = (title: string): string =>
         .replace(/\s+-\s+.*(?:remaster|version|mix|mono|stereo).*$/i, '')
         .trim() || title;
 
+const EDITION =
+    /\s*(?:[([][^)\]]*\b(?:deluxe|edition|remaster(?:ed)?|expanded|anniversary|bonus|version|reissue)\b[^)\]]*[)\]]|-\s+(?:single|ep))\s*$/i;
+
+const albumKey = (title: string): string => normalizeForMatch(title) || title.trim().toLowerCase();
+
+const albumFit = (a: string | null | undefined, b: string | null | undefined): 0 | 1 | 2 => {
+    if (!a?.trim() || !b?.trim()) return 0;
+    const [coreA, coreB] = [a, b].map((title) => albumKey(title.replace(EDITION, '') || title));
+    if (coreA !== coreB) return 0;
+    return albumKey(a) === albumKey(b) ? 2 : 1;
+};
+
 const splitArtists = (value: string): string[] =>
     value
         .split(/[,&]| and | feat\.? | featuring /i)
@@ -78,6 +90,34 @@ const scoreTrack = (track: Track, query: MatchQuery) => {
     return { score: titleScore * 0.5 + artistScore * 0.4 + albumScore * 0.1, titleScore, artistScore, albumScore };
 };
 
+const isSameSong = (track: Track, query: MatchQuery): boolean => {
+    const title = `${track.title} ${track.version ?? ''}`;
+    return (
+        normalizeForMatch(baseTitle(track.title)) === normalizeForMatch(baseTitle(query.title)) &&
+        !hasUnwantedVersion(title, query.title) &&
+        !hasUnwantedVersion(query.title, title) &&
+        scoreTrack(track, query).artistScore >= MIN_ARTIST
+    );
+};
+
+const findOnAlbum = (candidates: readonly Track[], query: MatchQuery, isrcHit: Track | undefined): Track | null => {
+    if (!query.album || !query.title || !query.artist) return null;
+    const wanted = query.explicit ?? (isrcHit?.explicit || null);
+    let best: Track | null = null;
+    let bestScore = -Infinity;
+    for (const track of candidates) {
+        const fit = albumFit(track.album?.title, query.album);
+        const sameIsrc = isIsrcMatch(track.isrc, query.isrc);
+        if (!fit || (wanted && !track.explicit) || !(sameIsrc || isSameSong(track, query))) continue;
+        const score = fit * 2 + (sameIsrc ? 1 : 0) + explicitFit(track, wanted) * 0.05;
+        if (score > bestScore) {
+            bestScore = score;
+            best = track;
+        }
+    }
+    return best;
+};
+
 const MIN_TITLE = 0.5;
 const MIN_ARTIST = 0.5;
 const MIN_ALBUM = 0.5;
@@ -89,10 +129,10 @@ export const findBestMatch = (
     options: MatchOptions = {}
 ): Track | null => {
     if (!candidates.length) return null;
-    if (query.isrc) {
-        const hit = candidates.find((track) => isIsrcMatch(track.isrc, query.isrc));
-        if (hit) return hit;
-    }
+    // Compilations carry the same ISRC as the original, so the album named in the file comes first.
+    const isrcHit = candidates.find((track) => isIsrcMatch(track.isrc, query.isrc));
+    const hit = findOnAlbum(candidates, query, isrcHit) ?? isrcHit;
+    if (hit) return hit;
     if (!query.title) return null;
     const eligible: { track: Track; explicit: boolean; score: number }[] = [];
     for (const track of candidates) {

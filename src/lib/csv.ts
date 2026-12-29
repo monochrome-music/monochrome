@@ -1,3 +1,6 @@
+/** Without it Excel reads a CSV in the system's own encoding and garbles other alphabets. */
+export const CSV_BOM = '\u{FEFF}';
+
 export const parseCsv = (text: string, delimiter = ','): string[][] => {
     const rows: string[][] = [];
     let row: string[] = [];
