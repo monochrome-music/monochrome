@@ -25,6 +25,7 @@ import { removeModal } from './modal.js';
 import { downloadQualitySettings } from './storage.js';
 import { isExclusiveActive } from './native-audio.js';
 import { clearPlaybackSession, isPlaybackSessionRejected, withPlaybackSession } from './playback-session.js';
+import { isSamePlaybackGeneration } from './playback-errors.js';
 import { updateTabTitle, navigate } from './router.js';
 import { db } from './db.js';
 import { syncManager } from './accounts/pocketbase.js';
@@ -527,11 +528,14 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
     const retryStream = (element, reason) => {
         if (!player.currentTrack) return;
         const failedSrc = element.currentSrc || element.src;
+        const failedStreamInfo = player.currentStreamInfo;
+        const failedPlaybackSequence = player.playbackSequence;
         if (failedSrc && !retryStream.checkingSession && Date.now() - (retryStream.lastRenew || 0) > 60000) {
             retryStream.checkingSession = true;
             void isPlaybackSessionRejected(failedSrc)
                 .then((rejected) => {
-                    if (!rejected) return failStream(element, reason);
+                    if (!isSamePlaybackGeneration(player, failedPlaybackSequence)) return;
+                    if (!rejected) return failStream(element, reason, failedStreamInfo);
                     clearPlaybackSession();
                     retryStream.lastRenew = Date.now();
                     console.warn(`${reason}: playback session rejected, renewing`);
@@ -542,14 +546,13 @@ export async function initializePlayerEvents(player, audioPlayer, scrobbler, ui)
                 });
             return;
         }
-        failStream(element, reason);
+        failStream(element, reason, failedStreamInfo);
     };
 
-    const failStream = (element, reason) => {
+    const failStream = (element, reason, failedStreamInfo = player.currentStreamInfo) => {
         if (player.recoverMidPlay(element, reason)) return;
-        if (player.failover(element, reason)) return;
-        const failed = player.currentStreamInfo;
-        const key = failed?.listenId || element.currentSrc || element.src || player.currentTrack?.id;
+        if (player.failover(element, reason, failedStreamInfo)) return;
+        const key = failedStreamInfo?.listenId || element.currentSrc || element.src || player.currentTrack?.id;
         if (failStream.lastKey === key) return;
         failStream.lastKey = key;
         console.warn(`${reason}, giving up`);
