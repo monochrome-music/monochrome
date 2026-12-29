@@ -166,6 +166,29 @@ describe('CSV', () => {
         expect(isLibraryImport(result)).toBe(true);
     });
 
+    test('searches one artist at a time and without edit suffixes', async () => {
+        const songs: Record<string, Track> = {
+            '"Sixteen Candles" The Crests': track('1', 'Sixteen Candles', 'The Crests'),
+            'Love Hurts Nazareth': track('2', 'Love Hurts', 'Nazareth'),
+        };
+        const queries: string[] = [];
+        const result = await importCsv(
+            'Track Name,Artist Name(s)\nSixteen Candles,Johnny Maestro;The Crests\nLove Hurts - Single Edit,Nazareth',
+            {
+                search: {
+                    tracks: async (query) => {
+                        queries.push(query);
+                        return songs[query] ? [songs[query]] : [];
+                    },
+                    albums: async () => [],
+                    artists: async () => [],
+                },
+            }
+        );
+        expect(result.tracks.map(({ id }) => id)).toEqual(['1', '2']);
+        expect(queries.some((query) => query.includes(';'))).toBe(false);
+    });
+
     test('batches only flagged favorites and keeps valid tracks when a row fails', async () => {
         await setDatabaseName(`csv-${crypto.randomUUID()}`);
         try {

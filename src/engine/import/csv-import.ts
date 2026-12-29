@@ -2,7 +2,7 @@ import type { Album, Artist, Track } from '../types';
 import { i18n } from '@/i18n';
 import type { MessageKey } from '@/i18n/keys';
 import { readCsvDocument, type CsvFormat, type CsvItem } from './csv';
-import { baseTitle, findBestMatch, isIsrcMatch } from './match';
+import { findBestMatch, isIsrcMatch, searchArtists, searchTitle } from './match';
 import { patientSearch, resolveAll, type Resolved } from './resolve';
 import { catalogImportSearch, type ImportSearch } from './search';
 import type { ImportOptions, MissingItem, ProgressHandler } from './types';
@@ -44,10 +44,15 @@ const findTrack = async (item: TrackQuery, search: ImportSearch, options: CsvOpt
             { title: item.title, artist: item.artist, album: item.album, isrc: item.isrc, explicit: item.explicit },
             { strictArtistMatch: options.strictArtistMatch, strictAlbumMatch: options.strictAlbumMatch }
         );
-    const exact = match(await search.tracks(`"${item.title}" ${item.artist}`, options.signal));
-    const shorter = baseTitle(item.title);
-    if (exact || shorter === item.title) return exact;
-    return match(await search.tracks(`${shorter} ${item.artist}`, options.signal));
+    const shorter = searchTitle(item.title);
+    for (const artist of searchArtists(item.artist)) {
+        const exact = match(await search.tracks(`"${item.title}" ${artist}`, options.signal));
+        if (exact) return exact;
+        if (shorter === item.title) continue;
+        const loose = match(await search.tracks(`${shorter} ${artist}`, options.signal));
+        if (loose) return loose;
+    }
+    return null;
 };
 
 const findAlbum = async (item: CsvItem, search: ImportSearch, signal?: AbortSignal): Promise<Album | null> =>

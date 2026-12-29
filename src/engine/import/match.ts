@@ -42,6 +42,16 @@ export const baseTitle = (title: string): string =>
         .replace(/\s+-\s+.*(?:remaster|version|mix|mono|stereo).*$/i, '')
         .trim() || title;
 
+export const searchTitle = (title: string): string => baseTitle(title).replace(/\s+-\s+[^-]*\bedit\s*$/i, '');
+
+export const searchArtists = (artist: string): string[] => {
+    const names = artist
+        .split(';')
+        .map((name) => name.trim())
+        .filter(Boolean);
+    return names.length ? names.slice(0, 2) : [artist];
+};
+
 const EDITION =
     /\s*(?:[([][^)\]]*\b(?:deluxe|edition|remaster(?:ed)?|expanded|anniversary|bonus|version|reissue)\b[^)\]]*[)\]]|-\s+(?:single|ep))\s*$/i;
 
@@ -56,7 +66,7 @@ const albumFit = (a: string | null | undefined, b: string | null | undefined): 0
 
 const splitArtists = (value: string): string[] =>
     value
-        .split(/[,&]| and | feat\.? | featuring /i)
+        .split(/[,;&]| and | feat\.? | featuring /i)
         .map((s) => s.trim())
         .filter(Boolean);
 
