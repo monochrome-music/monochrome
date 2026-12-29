@@ -1,5 +1,17 @@
-import { FFmpeg } from '@ffmpeg/ffmpeg';
 import type { FfmpegJob, FfmpegMessage } from './protocol';
+
+interface FfmpegCore {
+    FS: {
+        writeFile(path: string, data: Uint8Array): void;
+        readFile(path: string): Uint8Array<ArrayBuffer>;
+    };
+    ret: number;
+    setLogger(logger: (log: { message: string }) => void): void;
+    setProgress(handler: (event: { progress: number }) => void): void;
+    exec(...args: string[]): void;
+}
+
+type CreateCore = (options: { mainScriptUrlOrBlob: string }) => Promise<FfmpegCore>;
 
 const post = (message: FfmpegMessage) => self.postMessage(message);
 
@@ -32,18 +44,19 @@ const onProgress = ({ progress }: { progress: number }) => {
 };
 
 const run = async ({ input, args, output, coreURL, wasmURL }: FfmpegJob): Promise<Blob> => {
-    const ffmpeg = new FFmpeg();
-    ffmpeg.on('log', onLog);
-    ffmpeg.on('progress', onProgress);
     post({ type: 'progress', stage: 'loading', percent: null });
-    await ffmpeg.load({ coreURL, wasmURL });
+    const { default: createCore } = (await import(/* @vite-ignore */ coreURL)) as { default: CreateCore };
+    const core = await createCore({
+        mainScriptUrlOrBlob: `${coreURL}#${btoa(JSON.stringify({ wasmURL, workerURL: '' }))}`,
+    });
+    core.setLogger(onLog);
+    core.setProgress(onProgress);
     post({ type: 'progress', stage: 'encoding', percent: 0 });
-    await ffmpeg.writeFile('input', new Uint8Array(input));
-    const exitCode = await ffmpeg.exec(['-i', 'input', ...args, output.name]);
-    if (exitCode !== 0) throw new Error(`FFmpeg failed with exit code ${exitCode}`);
+    core.FS.writeFile('input', new Uint8Array(input));
+    core.exec('-i', 'input', ...args, output.name);
+    if (core.ret !== 0) throw new Error(`FFmpeg failed with exit code ${core.ret}`);
     post({ type: 'progress', stage: 'finalizing', percent: 100 });
-    const data = await ffmpeg.readFile(output.name);
-    return new Blob([typeof data === 'string' ? data : new Uint8Array(data)], { type: output.mime });
+    return new Blob([core.FS.readFile(output.name)], { type: output.mime });
 };
 
 self.onmessage = async (event: MessageEvent<FfmpegJob>) => {

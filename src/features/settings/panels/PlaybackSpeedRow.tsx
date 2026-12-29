@@ -1,8 +1,9 @@
 import { RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { resetSettingValue, useSettingState } from '@/stores/settings';
-import { IconButton, Input, Slider } from '@/ui';
+import { IconButton, Slider } from '@/ui';
 import { multiplier } from '../format';
+import { NumberInput } from '../rows/NumberInput';
 import { SettingRow } from '../rows/SettingRow';
 import styles from '../rows/Rows.module.css';
 
@@ -25,18 +26,14 @@ export function PlaybackSpeedRow() {
                 formatValue={multiplier}
                 onCommit={setSpeed}
             />
-            <Input
-                type="number"
+            <NumberInput
                 wrapperClassName={styles.number}
                 aria-label={t('settings.audio.playbackSpeed.valueLabel')}
                 min={0.01}
                 max={100}
                 step={0.01}
                 value={speed}
-                onChange={(event) => {
-                    const next = event.target.valueAsNumber;
-                    if (Number.isFinite(next) && next > 0) setSpeed(next);
-                }}
+                onValue={(next) => next > 0 && setSpeed(next)}
             />
             <IconButton
                 label={t('settings.audio.playbackSpeed.reset')}

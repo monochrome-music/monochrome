@@ -86,12 +86,7 @@ const postProcess = async (blob: Blob, options: PostProcessOptions): Promise<Pro
     const kind = await losslessKind(blob);
     if (!kind) return { blob, lossy: wantsLossless(options.quality) };
     if (isCustomFormat(options.quality)) {
-        try {
-            return { blob: await encode(blob, CUSTOM_FORMATS[options.quality], options), lossy: false };
-        } catch (error) {
-            if (cancelled(error, options.signal)) throw error;
-            return { blob, lossy: false };
-        }
+        return { blob: await encode(blob, CUSTOM_FORMATS[options.quality], options), lossy: false };
     }
     if (!wantsLossless(options.quality)) return { blob: await toLossy(blob, options), lossy: false };
     return { blob: await toLosslessContainer(blob, kind, options), lossy: false };
@@ -101,7 +96,9 @@ export const applyAudioPostProcessing = async (blob: Blob, options: PostProcessO
     try {
         return await postProcess(blob, options);
     } catch (error) {
-        if (options.signal?.aborted) throw error;
+        if (options.signal?.aborted || error instanceof FfmpegError) throw error;
+        if (isCustomFormat(options.quality))
+            throw new FfmpegError(error instanceof Error ? error.message : String(error));
         return { blob, lossy: false };
     }
 };

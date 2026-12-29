@@ -150,6 +150,8 @@ export const audioTab: SettingsTab = {
                     exclusiveLock: true,
                     label: 'settings.audio.replayGainPreamp.label',
                     description: 'settings.audio.replayGainPreamp.description',
+                    min: -60,
+                    max: 20,
                     step: 0.5,
                     unit: 'settings.units.decibels',
                 },

@@ -103,7 +103,6 @@ export default defineConfig({
     ],
     resolve: { alias: { '@': path.resolve(import.meta.dirname, 'src') } },
     worker: { format: 'es' },
-    optimizeDeps: { exclude: ['@ffmpeg/ffmpeg'] },
     server: {
         proxy: {
             [API_PREFIX]: {

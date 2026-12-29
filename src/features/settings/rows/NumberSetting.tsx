@@ -1,6 +1,6 @@
 import { useSettingState } from '@/stores/settings';
-import { Input } from '@/ui';
 import type { NumberSetting as NumberSettingName, RowFieldProps } from '../types';
+import { NumberInput } from './NumberInput';
 import { SettingRow } from './SettingRow';
 import styles from './Rows.module.css';
 
@@ -16,8 +16,7 @@ export function NumberSetting({ name, label, description, min, max, step, unit, 
     const [value, setValue] = useSettingState(name);
     return (
         <SettingRow label={label} description={description} disabled={disabled}>
-            <Input
-                type="number"
+            <NumberInput
                 className={styles.number}
                 wrapperClassName={styles.number}
                 aria-label={label}
@@ -26,10 +25,7 @@ export function NumberSetting({ name, label, description, min, max, step, unit, 
                 max={max}
                 step={step}
                 disabled={disabled}
-                onChange={(event) => {
-                    const next = event.target.valueAsNumber;
-                    if (Number.isFinite(next)) setValue(next);
-                }}
+                onValue={setValue}
             />
             {unit && <span className={styles.value}>{unit}</span>}
         </SettingRow>

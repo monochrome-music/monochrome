@@ -51,32 +51,33 @@ const releaseWorker = () => {
 
 const absolute = (url: string) => new URL(url, self.location.href).href;
 
-let wasmBlobURL: Promise<string> | null = null;
-
-const gunzipToURL = async (url: string): Promise<string> => {
+const toBlobURL = async (url: string, type: string): Promise<string> => {
     const response = await fetch(url, { signal: AbortSignal.timeout(CORE_TIMEOUT_MS) });
     if (!response.ok) throw new FfmpegError(`FFmpeg core failed to load (${response.status})`);
     const bytes = await response.blob();
     const magic = new Uint8Array(await bytes.slice(0, 2).arrayBuffer());
     const gzipped = magic[0] === 0x1f && magic[1] === 0x8b;
-    const wasm = gzipped
+    const data = gzipped
         ? await new Response(bytes.stream().pipeThrough(new DecompressionStream('gzip'))).blob()
         : bytes;
-    return URL.createObjectURL(new Blob([wasm], { type: 'application/wasm' }));
+    return URL.createObjectURL(new Blob([data], { type }));
 };
 
-const resolveWasmURL = (): Promise<string> => {
-    if (!wasmURL.endsWith('.gz')) return Promise.resolve(absolute(wasmURL));
-    wasmBlobURL ??= gunzipToURL(absolute(wasmURL)).catch((error: unknown) => {
-        wasmBlobURL = null;
-        throw error;
-    });
-    return wasmBlobURL;
+const once = (load: () => Promise<string>) => {
+    let pending: Promise<string> | null = null;
+    return () =>
+        (pending ??= load().catch((error: unknown) => {
+            pending = null;
+            throw error;
+        }));
 };
+
+const resolveCoreURL = once(() => toBlobURL(absolute(coreURL), 'text/javascript'));
+const resolveWasmURL = once(() => toBlobURL(absolute(wasmURL), 'application/wasm'));
 
 const runWorker = async (input: Blob, { args, output, signal, onProgress, onLog }: FfmpegOptions): Promise<Blob> => {
     if (signal?.aborted) throw new FfmpegError('FFMPEG aborted');
-    const [buffer, wasm] = await Promise.all([input.arrayBuffer(), resolveWasmURL()]);
+    const [buffer, core, wasm] = await Promise.all([input.arrayBuffer(), resolveCoreURL(), resolveWasmURL()]);
     const worker = new Worker(new URL('./ffmpeg.worker.ts', import.meta.url), { type: 'module' });
     return new Promise<Blob>((resolve, reject) => {
         let stall: ReturnType<typeof setTimeout> | undefined;
@@ -113,7 +114,7 @@ const runWorker = async (input: Blob, { args, output, signal, onProgress, onLog 
             finish();
             reject(new FfmpegError(event.message || 'FFmpeg worker crashed'));
         };
-        const job: FfmpegJob = { input: buffer, args, output, coreURL: absolute(coreURL), wasmURL: wasm };
+        const job: FfmpegJob = { input: buffer, args, output, coreURL: core, wasmURL: wasm };
         watch();
         worker.postMessage(job, [buffer]);
     });

@@ -247,7 +247,7 @@ export const PORTABLE_SETTINGS = {
         codec: oneOf(['off', 'track', 'album']),
         fallback: 'track',
     }),
-    replayGainPreamp: number('replay-gain-preamp', 3),
+    replayGainPreamp: number('replay-gain-preamp', 3, -60, 20),
     silenceRemoval: flag('silence-removal-enabled', true, LEGACY_SILENCE_CROSSFADE),
     crossfade: flag('crossfade-enabled', false, LEGACY_SILENCE_CROSSFADE),
     crossfadeDuration: defineSetting({
