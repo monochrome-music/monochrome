@@ -52,6 +52,7 @@ export class Recovery {
     async retryStream(): Promise<void> {
         const core = this.core;
         const src = core.active.currentSrc || core.active.src;
+        const { sequence } = core;
         let problem: SessionProblem | null = null;
         if (src && !this.checkingSession) {
             this.checkingSession = true;
@@ -68,6 +69,7 @@ export class Recovery {
                 this.checkingSession = false;
             }
         }
+        if (core.sequence !== sequence) return;
         this.failStream(problem);
     }
 
@@ -75,7 +77,10 @@ export class Recovery {
         const core = this.core;
         if (!problem && (this.recoverMidPlay() || this.failover())) return;
         const key = failureKey(core.stream?.listenId ?? null, core.active.src, core.track?.id ?? null);
-        if (key && key === this.lastFailureKey) return;
+        if (key && key === this.lastFailureKey) {
+            if (!problem) core.skipUnavailable(core.track);
+            return;
+        }
         this.lastFailureKey = key;
         reportPlay(core.stream?.rid, { ok: false });
         core.active.pause();
@@ -86,5 +91,6 @@ export class Recovery {
             media ? { code: media.code, message: media.message, session: problem } : undefined,
             problem
         );
+        if (!problem) core.skipUnavailable(core.track);
     }
 }

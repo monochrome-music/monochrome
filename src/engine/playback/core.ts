@@ -1,4 +1,4 @@
-import { ContentBlockedError } from '@/engine/api/errors';
+import { ContentBlockedError, NoSourceError } from '@/engine/api/errors';
 import { reportPlay } from '@/engine/api/listen-source';
 import { probeStream, servedLabel } from '@/engine/api/probe';
 import type { SessionProblem } from '@/engine/api/session';
@@ -14,12 +14,12 @@ import type { Quality, Track } from '@/engine/types';
 import { i18n } from '@/i18n';
 import { volumeCurve } from '@/lib/volume';
 import { createEmitter } from './emitter';
-import { isDuplicateUnavailable, type MidPlayRecovery } from './failover';
+import { isDuplicateUnavailable, MAX_SKIPS_IN_A_ROW, type MidPlayRecovery } from './failover';
 import { setMediaMetadata, setMediaPlaybackState, setMediaPosition } from './media-session';
 import { nativeOutput } from './native';
 import { loadPosition, saveQueue } from './persistence';
 import { Preloader } from './preload';
-import { QueueModel } from './queue-model';
+import { QueueModel, REPEAT } from './queue-model';
 import { RecentlyPlayed } from './recommendations';
 import { SilenceTracker } from './silence';
 import { SleepTimer } from './sleep-timer';
@@ -75,6 +75,9 @@ const createAudio = (): HTMLAudioElement => {
 const isAutoplayRejection = (error: unknown): boolean =>
     error instanceof Error && (error.name === 'NotAllowedError' || error.name === 'AbortError');
 
+const isRefusal = (error: unknown): boolean =>
+    isRateLimit(error) || (error instanceof NoSourceError && error.message === 'Play failed: 401');
+
 export class PlayerCore {
     readonly events = createEmitter<PlayerEvents>();
     readonly elements: [HTMLAudioElement, HTMLAudioElement] = [createAudio(), createAudio()];
@@ -126,6 +129,7 @@ export class PlayerCore {
     };
     loadedPitch = true;
     private notifyQueued = false;
+    private skips = 0;
     private readonly elementSetups: ((element: HTMLAudioElement) => void)[] = [];
     private position: { id: string; at: number } | null = null;
     private recovered: { id: string; at: number } | null = null;
@@ -352,11 +356,11 @@ export class PlayerCore {
         reportPlay(stream.rid, { ok: true, ms: Date.now() - started, lossless: stream.quality === 'LOSSLESS' });
     }
 
-    reportUnavailable(track: Track | null, cause?: unknown, session: SessionProblem | null = null): void {
-        if (!track) return;
-        if (this.midPlayRecovery?.id === track.id && this.hooks.recover()) return;
+    reportUnavailable(track: Track | null, cause?: unknown, session: SessionProblem | null = null): boolean {
+        if (!track) return false;
+        if (this.midPlayRecovery?.id === track.id && this.hooks.recover()) return true;
         const now = Date.now();
-        if (isDuplicateUnavailable(this.lastUnavailable, track.id, now)) return;
+        if (isDuplicateUnavailable(this.lastUnavailable, track.id, now)) return false;
         this.lastUnavailable = { id: track.id, at: now };
         this.error =
             session === 'rejected'
@@ -368,6 +372,20 @@ export class PlayerCore {
                     : i18n.t('engine.playback.unavailableUntitled');
         this.notify();
         this.events.emit('unavailable', track, this.error, cause);
+        return false;
+    }
+
+    skipUnavailable(track: Track | null): void {
+        const { queue } = this;
+        if (!track || this.track !== track || queue.current?.track !== track) return;
+        if (!navigator.onLine || !this.playGate() || queue.repeat === REPEAT.ONE) return;
+        if (queue.isLast && (queue.repeat !== REPEAT.ALL || queue.active.length < 2)) return;
+        if (this.skips >= MAX_SKIPS_IN_A_ROW) {
+            this.skips = 0;
+            return;
+        }
+        this.skips++;
+        void this.hooks.playNext();
     }
 
     private nativeHandoff(trackId: string, startTime: number): PreparedPlayback | undefined {
@@ -439,6 +457,7 @@ export class PlayerCore {
                 if (startTime > 0) this.active.currentTime = startTime;
                 if (!(await this.safePlay())) return;
             }
+            this.skips = 0;
             this.reportStarted(stream, started);
             this.preloader.request();
         } catch (error) {
@@ -448,7 +467,8 @@ export class PlayerCore {
                 return;
             }
             if (error instanceof ContentBlockedError) return this.hooks.playNext();
-            this.reportUnavailable(track, error);
+            const retrying = this.reportUnavailable(track, error);
+            if (!retrying && !this.active.error && !isRefusal(error)) this.skipUnavailable(track);
         } finally {
             if (current()) this.setLoading(false);
         }

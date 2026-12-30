@@ -4,6 +4,7 @@ export const MID_PLAY_WINDOW_MS = 60_000;
 export const SESSION_RENEW_INTERVAL_MS = 60_000;
 export const UNAVAILABLE_DEDUPE_MS = 30_000;
 export const STALL_TIMEOUT_MS = 12_000;
+export const MAX_SKIPS_IN_A_ROW = 5;
 
 export interface MidPlayRecovery {
     id: string;
