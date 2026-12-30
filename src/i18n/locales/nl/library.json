@@ -119,6 +119,7 @@
             "label": "Nummers sorteren",
             "by": "Sorteren op",
             "custom": "Volgorde van playlist",
+            "recent": "Onlangs toegevoegd",
             "title": "Titel (A-Z)",
             "artist": "Artiest (A-Z)",
             "album": "Album (A-Z)"

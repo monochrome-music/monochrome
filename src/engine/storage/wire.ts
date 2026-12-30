@@ -102,6 +102,7 @@ const decodeAlbumRef = (raw: StoredAlbumRef | null | undefined, copyright: strin
         : null;
 
 export const decodeTrack = (raw: StoredTrack): Track => {
+    const addedAt = Number(raw.addedAt) || 0;
     const artists = refs(raw.artists, raw.artist);
     const copyright = text(raw.copyright);
     return {
@@ -129,6 +130,7 @@ export const decodeTrack = (raw: StoredTrack): Track => {
               ? [{ text: copyright }]
               : [],
         source: decodeSource(raw),
+        ...(addedAt && { addedAt }),
     };
 };
 
@@ -158,6 +160,7 @@ export const encodeTrack = (track: Track): StoredTrack => ({
     audioQuality: track.audioQuality,
     recordingId: track.recordingId,
     unavailable: track.unavailable,
+    ...(track.addedAt && { addedAt: track.addedAt }),
     ...encodeSource(track.source),
 });
 

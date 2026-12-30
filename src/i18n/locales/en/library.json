@@ -122,6 +122,7 @@
             "label": "Sort tracks",
             "by": "Sort by",
             "custom": "Playlist order",
+            "recent": "Recently added",
             "title": "Title (A-Z)",
             "artist": "Artist (A-Z)",
             "album": "Album (A-Z)"

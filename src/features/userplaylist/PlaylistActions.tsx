@@ -105,7 +105,7 @@ function OwnerMenuItems({ playlist, empty, onDelete }: OwnerMenuItemsProps) {
     );
 }
 
-function SortMenu({ sort, onSortChange }: Pick<PlaylistActionsProps, 'sort' | 'onSortChange'>) {
+function SortMenu({ playlist, sort, onSortChange }: Pick<PlaylistActionsProps, 'playlist' | 'sort' | 'onSortChange'>) {
     const { t } = useTranslation();
     return (
         <Menu
@@ -121,7 +121,7 @@ function SortMenu({ sort, onSortChange }: Pick<PlaylistActionsProps, 'sort' | 'o
             )}
         >
             <MenuLabel>{t('library.userPlaylist.sort.by')}</MenuLabel>
-            {SORT_OPTIONS.map((option) => (
+            {SORT_OPTIONS.filter(({ value }) => value !== 'recent' || !playlist.smart).map((option) => (
                 <MenuItem
                     key={option.value}
                     checked={sort === option.value}
@@ -171,7 +171,7 @@ export function PlaylistActions({ playlist, tracks, owned, sort, onSortChange }:
             }
             menuLabel={t('library.userPlaylist.moreOptions', { name: playlist.name })}
         >
-            <SortMenu sort={sort} onSortChange={onSortChange} />
+            <SortMenu playlist={playlist} sort={sort} onSortChange={onSortChange} />
             {owned && playlist.link && (
                 <IconButton
                     label={t('library.userPlaylist.link.check')}

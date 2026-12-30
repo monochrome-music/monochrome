@@ -63,6 +63,7 @@ export interface Track {
     recordingId: string | null;
     copyrights: Copyright[];
     source: TrackSource;
+    addedAt?: number;
 }
 
 type AlbumType = 'ALBUM' | 'SINGLE' | 'EP' | 'COMPILATION' | (string & {});

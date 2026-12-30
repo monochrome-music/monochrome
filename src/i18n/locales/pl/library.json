@@ -123,6 +123,7 @@
             "label": "Sortuj utwory",
             "by": "Sortuj według",
             "custom": "Kolejność playlisty",
+            "recent": "Ostatnio dodane",
             "title": "Tytuł (A–Z)",
             "artist": "Wykonawca (A–Z)",
             "album": "Album (A–Z)"

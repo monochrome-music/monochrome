@@ -117,6 +117,7 @@
             "label": "歌曲排序",
             "by": "排序方式",
             "custom": "歌单顺序",
+            "recent": "最近添加",
             "title": "标题（A-Z）",
             "artist": "艺人（A-Z）",
             "album": "专辑（A-Z）"

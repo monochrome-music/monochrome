@@ -121,6 +121,7 @@
             "label": "Ordina brani",
             "by": "Ordina per",
             "custom": "Ordine della playlist",
+            "recent": "Aggiunti di recente",
             "title": "Titolo (A-Z)",
             "artist": "Artista (A-Z)",
             "album": "Album (A-Z)"

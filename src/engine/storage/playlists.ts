@@ -58,6 +58,9 @@ const uniqueTracks = (tracks: readonly Track[]): Track[] => {
     });
 };
 
+const added = (tracks: readonly Track[], addedAt = Date.now()): Track[] =>
+    tracks.map((track) => ({ ...track, addedAt }));
+
 const draftPlaylist = (
     name: string,
     tracks: readonly Track[],
@@ -68,7 +71,7 @@ const draftPlaylist = (
     name,
     description,
     cover,
-    tracks: uniqueTracks(tracks),
+    tracks: added(uniqueTracks(tracks), now),
     createdAt: now,
     updatedAt: now,
     numberOfTracks: 0,
@@ -193,7 +196,7 @@ export const addTracksToPlaylist = async (id: Id, tracks: readonly Track[]): Pro
     if (playlist.smart) return playlist;
     if (playlist.shared)
         return tracks.length ? editShared(playlist, [{ op: 'add', tracks: tracks.map(encodeTrack) }]) : playlist;
-    const merged = uniqueTracks([...playlist.tracks, ...tracks]);
+    const merged = uniqueTracks([...playlist.tracks, ...added(tracks)]);
     return merged.length === playlist.tracks.length ? playlist : savePlaylist({ ...playlist, tracks: merged });
 };
 
@@ -211,7 +214,7 @@ export const addLinkedTracks = async (id: Id, tracks: readonly Track[], link: Pl
     const have = new Set(playlist.tracks.map((track) => track.id));
     const fresh = uniqueTracks(tracks).filter((track) => !have.has(track.id));
     if (playlist.shared) await saveLink(fresh.length ? await addTracksToPlaylist(id, fresh) : playlist, link);
-    else await saveLink({ ...playlist, tracks: [...playlist.tracks, ...fresh] }, link);
+    else await saveLink({ ...playlist, tracks: [...playlist.tracks, ...added(fresh)] }, link);
     return fresh.length;
 };
 

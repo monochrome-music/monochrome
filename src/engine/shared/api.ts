@@ -44,7 +44,7 @@ export const sharedFromDoc = (doc: SharedDoc, account: Id): UserPlaylist => {
         name: doc.name,
         description: doc.description,
         cover: doc.cover,
-        tracks: rows.map(({ track }) => decodeTrack(track)),
+        tracks: rows.map(({ track, addedAt }) => ({ ...decodeTrack(track), addedAt: time(addedAt) })),
         createdAt: time(doc.owner ? doc.created : doc.members.find((member) => member.you)?.joined),
         updatedAt: time(doc.updated),
         numberOfTracks: rows.length,

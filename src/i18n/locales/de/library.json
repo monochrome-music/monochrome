@@ -119,6 +119,7 @@
             "label": "Titel sortieren",
             "by": "Sortieren nach",
             "custom": "Playlist-Reihenfolge",
+            "recent": "Zuletzt hinzugefügt",
             "title": "Titel (A–Z)",
             "artist": "Künstler (A–Z)",
             "album": "Album (A–Z)"

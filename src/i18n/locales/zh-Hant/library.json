@@ -117,6 +117,7 @@
             "label": "排序歌曲",
             "by": "排序方式",
             "custom": "播放清單順序",
+            "recent": "最近新增",
             "title": "標題（A-Z）",
             "artist": "藝人（A-Z）",
             "album": "專輯（A-Z）"

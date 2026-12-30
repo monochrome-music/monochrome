@@ -121,6 +121,7 @@
             "label": "Sortează piesele",
             "by": "Sortează după",
             "custom": "Ordinea din playlist",
+            "recent": "Adăugate recent",
             "title": "Titlu (A-Z)",
             "artist": "Artist (A-Z)",
             "album": "Album (A-Z)"

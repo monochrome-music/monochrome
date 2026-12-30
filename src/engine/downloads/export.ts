@@ -1,10 +1,6 @@
 import type { Track, UserPlaylist } from '@/engine/types';
 import { getTrackArtists } from '@/lib/track';
 
-interface ExportTrack extends Track {
-    addedAt?: number | string | null;
-}
-
 type ExportPlaylist = Pick<UserPlaylist, 'id' | 'name'> &
     Partial<Pick<UserPlaylist, 'description' | 'cover' | 'isPublic' | 'createdAt' | 'updatedAt'>>;
 
@@ -41,7 +37,7 @@ const isoDate = (value: number | string | null | undefined): string | null => {
 
 const copyright = (track: Track) => track.copyrights[0]?.text || track.album?.copyright || '';
 
-export const generateFullCSV = (tracks: readonly ExportTrack[]): string => {
+export const generateFullCSV = (tracks: readonly Track[]): string => {
     const rows = tracks.map((track, index) => [
         String(index + 1),
         track.title || '',
@@ -63,7 +59,7 @@ export const generateFullCSV = (tracks: readonly ExportTrack[]): string => {
     return `${[CSV_HEADERS, ...rows].map((row) => row.map(csvEscape).join(',')).join('\n')}\n`;
 };
 
-export const generateFullJSON = (playlist: ExportPlaylist, tracks: readonly ExportTrack[]): string =>
+export const generateFullJSON = (playlist: ExportPlaylist, tracks: readonly Track[]): string =>
     JSON.stringify(
         {
             format: 'monochrome-playlist-full',
