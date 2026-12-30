@@ -41,6 +41,7 @@ export const patientSearch = (search: ImportSearch, retryMs = DEFAULT_RETRY_MS):
         tracks: patiently((query, signal) => search.tracks(query, signal)),
         albums: patiently((query, signal) => search.albums(query, signal)),
         artists: patiently((query, signal) => search.artists(query, signal)),
+        albumTracks: patiently((id, signal) => search.albumTracks(id, signal)),
     };
 };
 

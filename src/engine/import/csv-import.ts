@@ -1,8 +1,9 @@
 import type { Album, Artist, Track } from '../types';
 import { i18n } from '@/i18n';
 import type { MessageKey } from '@/i18n/keys';
+import { isAbortError } from '@/lib/async';
 import { readCsvDocument, type CsvFormat, type CsvItem } from './csv';
-import { findBestMatch, isIsrcMatch, searchArtists, searchTitle } from './match';
+import { findBestMatch, findNamedAlbum, isIsrcMatch, isOnAlbum, searchArtists, searchTitle } from './match';
 import { patientSearch, resolveAll, type Resolved } from './resolve';
 import { catalogImportSearch, type ImportSearch } from './search';
 import type { ImportOptions, MissingItem, ProgressHandler } from './types';
@@ -45,14 +46,42 @@ const findTrack = async (item: TrackQuery, search: ImportSearch, options: CsvOpt
             { strictArtistMatch: options.strictArtistMatch, strictAlbumMatch: options.strictAlbumMatch }
         );
     const shorter = searchTitle(item.title);
-    for (const artist of searchArtists(item.artist)) {
-        const exact = match(await search.tracks(`"${item.title}" ${artist}`, options.signal));
-        if (exact) return exact;
-        if (shorter === item.title) continue;
-        const loose = match(await search.tracks(`${shorter} ${artist}`, options.signal));
-        if (loose) return loose;
+    const artists = searchArtists(item.artist);
+    const searchTitles = async (): Promise<{ hits: Track[]; best: Track | null }> => {
+        for (const artist of artists) {
+            const exact = await search.tracks(`"${item.title}" ${artist}`, options.signal);
+            const best = match(exact);
+            if (best) return { hits: exact, best };
+            if (shorter === item.title) continue;
+            const loose = await search.tracks(`${shorter} ${artist}`, options.signal);
+            const looseBest = match(loose);
+            if (looseBest) return { hits: loose, best: looseBest };
+        }
+        return { hits: [], best: null };
+    };
+    const { hits, best } = await searchTitles();
+    const settled = (track: Track | null) =>
+        track && (item.album ? isOnAlbum(track, item.album) : !item.isrc || isIsrcMatch(track.isrc, item.isrc));
+    if (settled(best)) return best;
+    // Search ranks common titles poorly, so look inside the album named in the file, then for the exact recording.
+    try {
+        let pool = hits;
+        if (item.album) {
+            const albums = await search.albums(`${item.album} ${artists[0]}`, options.signal);
+            const album = findNamedAlbum(albums, item.album, item.artist);
+            if (album) pool = [...pool, ...(await search.albumTracks(album.id, options.signal))];
+            const onAlbum = match(pool);
+            if (settled(onAlbum)) return onAlbum;
+        }
+        if (item.isrc && !pool.some((track) => isIsrcMatch(track.isrc, item.isrc))) {
+            const recordings = await search.tracks(item.isrc, options.signal);
+            pool = [...pool, ...recordings.filter((track) => isIsrcMatch(track.isrc, item.isrc))];
+        }
+        return match(pool);
+    } catch (error) {
+        if (!best || isAbortError(error)) throw error;
+        return best;
     }
-    return null;
 };
 
 const findAlbum = async (item: CsvItem, search: ImportSearch, signal?: AbortSignal): Promise<Album | null> =>

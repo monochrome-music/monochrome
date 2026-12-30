@@ -45,6 +45,7 @@ const fakeSearch = (tracks: Track[]): ImportSearch & { queries: string[] } => {
         },
         albums: async () => [album],
         artists: async () => [artist],
+        albumTracks: async () => [],
     };
 };
 
@@ -182,6 +183,7 @@ describe('CSV', () => {
                     },
                     albums: async () => [],
                     artists: async () => [],
+                    albumTracks: async () => [],
                 },
             }
         );
@@ -246,6 +248,7 @@ describe('large CSV imports', () => {
             },
             albums: async () => [],
             artists: async () => [],
+            albumTracks: async () => [],
         };
         return { search, stats };
     };
@@ -367,5 +370,53 @@ describe('missing tracks', () => {
 
     test('filename is lowercased and safe', () => {
         expect(missingTracksFilename('My Mix #1')).toBe('my_mix__1_missing_tracks.csv');
+    });
+});
+
+describe('songs that title search misses', () => {
+    const on = (t: Track, id: string, title: string): Track => ({ ...t, album: { ...album, id, title } });
+    const film = 'Goblet of Fire (Original Motion Picture Soundtrack)';
+    const cover = on(track('cover', 'Potter Waltz', 'Global Stage Orchestra', 'NLEM80819283'), 'c', 'Movie Music');
+    const real = on(track('real', 'Potter Waltz', 'Patrick Doyle', 'USWB10504709'), 'f', film);
+    const russian = track('ru', 'Погасли свечи', 'Timur Mucuraev', 'GBLPF0098506');
+    const csv = (row: string) => `Track Name,Album Name,Artist Name(s),ISRC\n${row}`;
+    const search = (over: Partial<ImportSearch>): ImportSearch => ({
+        ...fakeSearch([]),
+        albums: async () => [],
+        ...over,
+    });
+
+    test('looks inside the named album before settling for a cover', async () => {
+        const result = await importCsv(csv(`Potter Waltz,${film},Patrick Doyle,USWB10504709`), {
+            search: search({
+                tracks: async (q) => (q.includes('Potter') ? [cover] : []),
+                albums: async () => [
+                    { ...album, id: 'other', title: film, artist: { id: 'x', name: 'Someone' } },
+                    { ...album, id: 'f', title: film, artist: { id: 'p', name: 'Patrick Doyle' } },
+                ],
+                albumTracks: async (id) => (id === 'f' ? [real] : []),
+            }),
+        });
+        expect(result.tracks).toEqual([real]);
+    });
+
+    test('finds a recording whose title is in another language', async () => {
+        const result = await importCsv(csv('Extinguished Candle,Doomsday,Timur Mutsurayev,GBLPF0098506'), {
+            search: search({ tracks: async (q) => (q === 'GBLPF0098506' ? [cover, russian] : []) }),
+        });
+        expect(result.tracks).toEqual([russian]);
+    });
+
+    test('keeps the first match when the album cannot be opened', async () => {
+        const elsewhere = on(track('e', 'Potter Waltz', 'Patrick Doyle'), 'h', 'Hits');
+        const result = await importCsv(csv(`Potter Waltz,${film},Patrick Doyle,`), {
+            search: search({
+                tracks: async () => [elsewhere],
+                albums: async () => {
+                    throw new Error('gone');
+                },
+            }),
+        });
+        expect(result.tracks).toEqual([elsewhere]);
     });
 });

@@ -40,6 +40,7 @@ const search: ImportSearch = {
     },
     albums: async () => [],
     artists: async () => [],
+    albumTracks: async () => [],
 };
 
 const listOf = (...titles: string[]): LinkedList => ({

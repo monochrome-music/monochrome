@@ -1,5 +1,5 @@
 import { explicitFit, hasUnwantedVersion, preferExplicit } from '@/lib/track-version';
-import type { Track } from '../types';
+import type { Album, Track } from '../types';
 
 const normalizeIsrc = (isrc: string | null | undefined): string =>
     (isrc || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
@@ -62,6 +62,22 @@ const albumFit = (a: string | null | undefined, b: string | null | undefined): 0
     const [coreA, coreB] = [a, b].map((title) => albumKey(title.replace(EDITION, '') || title));
     if (coreA !== coreB) return 0;
     return albumKey(a) === albumKey(b) ? 2 : 1;
+};
+
+export const isOnAlbum = (track: Track, album: string | null | undefined): boolean =>
+    albumFit(track.album?.title, album) > 0;
+
+export const findNamedAlbum = (albums: readonly Album[], title: string, artist: string): Album | null => {
+    const byArtist = albums.filter(
+        (album) =>
+            /^various artists$/i.test(album.artist?.name ?? '') ||
+            splitArtists(artist).some((name) => stringSimilarity(album.artist?.name, name) >= MIN_ARTIST)
+    );
+    return (
+        byArtist.find((album) => albumFit(album.title, title) === 2) ??
+        byArtist.find((album) => albumFit(album.title, title) === 1) ??
+        null
+    );
 };
 
 const splitArtists = (value: string): string[] =>
