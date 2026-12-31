@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Track } from '../types';
-import { signParams } from './audioscrobbler';
+import { ScrobbleApiError, signParams } from './audioscrobbler';
 import { md5 } from './md5';
 import { scrobbleArtist } from './metadata';
 import { attachScrobbler, loveOnLike, scrobbleThreshold } from './session';
@@ -99,7 +99,10 @@ describe('scrobbleThreshold', () => {
 
 describe('attachScrobbler', () => {
     beforeEach(() => vi.useFakeTimers());
-    afterEach(() => vi.useRealTimers());
+    afterEach(() => {
+        vi.useRealTimers();
+        localStorage.clear();
+    });
 
     it('sends now playing on start and scrobbles once at the threshold', () => {
         const fake = fakeSource();
@@ -169,6 +172,67 @@ describe('attachScrobbler', () => {
         expect(onError).toHaveBeenCalledWith('maloja', expect.any(Error));
         detach();
         expect(fake.count()).toBe(0);
+    });
+});
+
+describe('scrobbles that failed to send', () => {
+    beforeEach(() => vi.useFakeTimers());
+    afterEach(() => {
+        vi.useRealTimers();
+        localStorage.clear();
+    });
+
+    const playOne = async (scrobble: Scrobbler['scrobble']) => {
+        const fake = fakeSource();
+        const service = fakeScrobbler({ scrobble });
+        const detach = attachScrobbler(fake.source, { scrobblers: [service], percentage: () => 50, now: Date.now });
+        fake.start(track());
+        await vi.advanceTimersByTimeAsync(100_000);
+        return { fake, detach };
+    };
+
+    it('are sent again with their original time when the next track starts', async () => {
+        const scrobble = vi
+            .fn<Scrobbler['scrobble']>(async () => undefined)
+            .mockRejectedValueOnce(new TypeError('network'));
+        const { fake } = await playOne(scrobble);
+        const heard = scrobble.mock.calls[0]?.[1];
+        fake.start(track({ id: '2' }));
+        await vi.advanceTimersByTimeAsync(1000);
+        expect(scrobble).toHaveBeenCalledTimes(2);
+        expect(scrobble.mock.calls[1]?.[0].id).toBe('1');
+        expect(scrobble.mock.calls[1]?.[1]).toBe(heard);
+        fake.start(track({ id: '3' }));
+        await vi.advanceTimersByTimeAsync(1000);
+        expect(scrobble).toHaveBeenCalledTimes(2);
+    });
+
+    it('survive a restart of the app', async () => {
+        const { detach } = await playOne(async () => Promise.reject(new ScrobbleApiError('busy', 16)));
+        detach();
+        const scrobble = vi.fn<Scrobbler['scrobble']>(async () => undefined);
+        attachScrobbler(fakeSource().source, { scrobblers: [fakeScrobbler({ scrobble })], now: Date.now });
+        await vi.advanceTimersByTimeAsync(0);
+        expect(scrobble).toHaveBeenCalledTimes(1);
+    });
+
+    it('are dropped when the service refused them, went inactive or two weeks passed', async () => {
+        const refused = vi.fn<Scrobbler['scrobble']>(async () =>
+            Promise.reject(new ScrobbleApiError('bad session', 9))
+        );
+        const { fake } = await playOne(refused);
+        fake.start(track({ id: '2' }));
+        await vi.advanceTimersByTimeAsync(1000);
+        expect(refused).toHaveBeenCalledTimes(1);
+
+        const { detach } = await playOne(async () => Promise.reject(new TypeError('network')));
+        detach();
+        vi.setSystemTime(Date.now() + 14 * 24 * 3600 * 1000);
+        const scrobble = vi.fn<Scrobbler['scrobble']>(async () => undefined);
+        attachScrobbler(fakeSource().source, { scrobblers: [fakeScrobbler({ scrobble })], now: Date.now });
+        await vi.advanceTimersByTimeAsync(0);
+        expect(scrobble).not.toHaveBeenCalled();
+        expect(localStorage.getItem('unsent-scrobbles')).toBeNull();
     });
 });
 

@@ -2,6 +2,7 @@ import type { Track, Unsubscribe } from '../types';
 import { getSetting } from '../storage/settings';
 import { SETTINGS } from '../storage/settings-schema';
 import type { PlaybackEventSource, Scrobbler, ScrobbleServiceId } from './types';
+import { keepUnsent, sendUnsent, worthRetrying } from './unsent';
 
 const MAX_THRESHOLD_SEC = 240;
 
@@ -44,7 +45,19 @@ export const attachScrobbler = (source: PlaybackEventSource, options: ScrobbleOp
         if (scrobbled || current !== track) return;
         scrobbled = true;
         const timestamp = Math.floor(now() / 1000);
-        each((service) => service.scrobble(current, timestamp));
+        each(async (service) => {
+            try {
+                await service.scrobble(current, timestamp);
+            } catch (error) {
+                if (worthRetrying(error)) keepUnsent({ service: service.id, track: current, timestamp });
+                throw error;
+            }
+            await sendUnsent(service, now);
+        });
+    };
+
+    const catchUp = () => {
+        for (const service of scrobblers) void sendUnsent(service, now);
     };
 
     const startClock = (current: Track) => {
@@ -61,6 +74,7 @@ export const attachScrobbler = (source: PlaybackEventSource, options: ScrobbleOp
             track = next;
             playedMs = 0;
             scrobbled = false;
+            catchUp();
             startClock(next);
         }),
         source.onPause(stopClock),
@@ -73,7 +87,11 @@ export const attachScrobbler = (source: PlaybackEventSource, options: ScrobbleOp
         }),
     ];
 
+    catchUp();
+    window.addEventListener('online', catchUp);
+
     return () => {
+        window.removeEventListener('online', catchUp);
         stopClock();
         track = null;
         for (const unsubscribe of unsubscribers) unsubscribe();
