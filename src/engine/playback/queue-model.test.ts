@@ -44,6 +44,21 @@ const model = (count = 5, start = 0) => {
 };
 
 describe('shuffle', () => {
+    test('starts a new queue shuffled when asked', () => {
+        const m = new QueueModel(seeded());
+        const tracks = Array.from({ length: 20 }, (_, i) => track(String(i)));
+        m.set(tracks, 4, true);
+        expect(m.shuffle).toBe(true);
+        expect(m.current?.track.id).toBe('4');
+        expect(m.isLast).toBe(false);
+        const rest = ids(m).slice(1);
+        expect(rest).toHaveLength(19);
+        expect(rest).not.toEqual([...rest].sort((a, b) => Number(a) - Number(b)));
+        m.set(tracks, 4);
+        expect(m.shuffle).toBe(false);
+        expect(ids(m)).toEqual(tracks.map((item) => item.id));
+    });
+
     test('keeps the current track first and restores original order', () => {
         const m = model(6, 2);
         m.toggleShuffle();

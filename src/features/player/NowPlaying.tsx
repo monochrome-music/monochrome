@@ -12,7 +12,7 @@ import { VisualizerMenu } from '@/features/visualizer/VisualizerMenu';
 import { usePlayer } from '@/stores/player';
 import { useQueue } from '@/stores/queue';
 import { useSetting } from '@/stores/settings';
-import { Cover, IconButton } from '@/ui';
+import { Cover, IconButton, Marquee } from '@/ui';
 import { useLayer } from '@/ui/overlay/useLayer';
 import { fullscreenSupported, toggleFullscreen, useFullscreen, useFullscreenWindow } from './fullscreen';
 import { FullscreenArtwork } from './FullscreenArtwork';
@@ -111,7 +111,9 @@ function MediaSection({ track, cover, className, controlsClassName, idle, onExit
             <FullscreenArtwork cover={cover} className={styles.artwork} onExit={onExit} />
             <div className={styles.details}>
                 <div className={styles.titleLine}>
-                    <h2 className={styles.title}>{track.title}</h2>
+                    <h2 className={styles.title}>
+                        <Marquee>{track.title}</Marquee>
+                    </h2>
                     <PlayingQualityBadge track={track} />
                 </div>
                 <TrackAlbumLink track={track} className={styles.album} />

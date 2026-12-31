@@ -18,6 +18,7 @@ export { EmptyState } from './display/EmptyState';
 export { Kbd } from './display/Kbd';
 export { PlayingIndicator } from './display/PlayingIndicator';
 export { PlayPauseIcon } from './display/PlayPauseIcon';
+export { Marquee } from './display/Marquee';
 export { Meter, type MeterProps } from './display/Meter';
 export { ProgressBar, type ProgressBarProps } from './display/ProgressBar';
 export { Skeleton } from './display/Skeleton';

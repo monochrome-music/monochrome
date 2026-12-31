@@ -1,0 +1,26 @@
+.outer {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .inner[data-moving] {
+        display: inline-block;
+        vertical-align: top;
+        animation: marquee var(--time) linear infinite alternate;
+    }
+}
+
+@keyframes marquee {
+    0%,
+    10% {
+        transform: translateX(0);
+    }
+
+    90%,
+    100% {
+        transform: translateX(var(--shift));
+    }
+}

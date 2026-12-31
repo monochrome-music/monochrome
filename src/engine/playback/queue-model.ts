@@ -68,11 +68,12 @@ export class QueueModel {
         this.repeat = state.repeat;
     }
 
-    set(tracks: readonly Track[], startIndex: number): void {
+    set(tracks: readonly Track[], startIndex: number, shuffle = false): void {
         this.queue = tracks.map(createEntry);
         this.shuffled = [];
         this.index = startIndex;
         this.shuffle = false;
+        if (shuffle) this.toggleShuffle();
     }
 
     cycleRepeat(): RepeatMode {

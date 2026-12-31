@@ -33,9 +33,7 @@ export const playTracksFrom = async (
         ? Math.floor(Math.random() * playable.length)
         : Math.max(0, start ? playable.indexOf(start) : 0);
     useSource.setState({ key: source?.key ?? null, trackIds: new Set(playable.map((track) => track.id)) });
-    const player = usePlayer.getState();
-    if (shuffle && !player.shuffle) player.toggleShuffle();
-    await player.playTracks(playable, startIndex, { artistId: source?.artistId ?? null });
+    await usePlayer.getState().playTracks(playable, startIndex, { artistId: source?.artistId ?? null, shuffle });
 };
 
 export const useSourceActive = (key: string | null | undefined): boolean => {

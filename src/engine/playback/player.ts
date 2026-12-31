@@ -23,6 +23,7 @@ import { Seeker } from './seeker';
 
 export interface PlayContext {
     artistId?: string | null;
+    shuffle?: boolean;
 }
 
 const SEEK_STEP_S = 10;
@@ -163,7 +164,7 @@ export class Player {
 
     async playTracks(tracks: readonly Track[], startIndex = 0, context: PlayContext = {}): Promise<void> {
         if (!tracks.length) return;
-        this.core.queue.set(tracks, Math.max(0, Math.min(startIndex, tracks.length - 1)));
+        this.core.queue.set(tracks, Math.max(0, Math.min(startIndex, tracks.length - 1)), context.shuffle);
         this.extension.setArtistContext(context.artistId ?? null);
         await this.core.playFromQueue(0);
     }

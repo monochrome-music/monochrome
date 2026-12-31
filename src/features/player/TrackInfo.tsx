@@ -5,7 +5,7 @@ import { TrackAlbumLink, TrackArtistLinks, trackLinkPath, trackTitle } from '@/f
 import { useCatalogNavigate } from '@/features/shared/catalogLinks';
 import type { MessageKey } from '@/i18n/keys';
 import { useSetting } from '@/stores/settings';
-import { Cover, TextLink } from '@/ui';
+import { Cover, Marquee, TextLink } from '@/ui';
 import { useNowPlaying } from './nowPlayingStore';
 import { PlayingQualityBadge } from './TrackBadges';
 import styles from './TrackInfo.module.css';
@@ -39,10 +39,12 @@ export function TrackInfo({ track }: { track: Track }) {
                 <div className={styles.titleLine}>
                     {href ? (
                         <TextLink href={href} className={styles.title}>
-                            {title}
+                            <Marquee>{title}</Marquee>
                         </TextLink>
                     ) : (
-                        <span className={styles.title}>{title}</span>
+                        <span className={styles.title}>
+                            <Marquee>{title}</Marquee>
+                        </span>
                     )}
                     <PlayingQualityBadge track={track} />
                 </div>
