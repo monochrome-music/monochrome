@@ -2,9 +2,11 @@ import { Download, Radio, Shuffle } from 'lucide-react';
 import { useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { discographyPlan } from '@/engine/downloads';
+import { filterTracks } from '@/engine/storage/content-blocking';
 import type { ArtistPage } from '@/engine/types';
 import { ArtistMenu, coverSrc, LikeButton, playCollection, type PlaySource, usePageAccent } from '@/features/shared';
 import { i18n } from '@/i18n';
+import { shuffled } from '@/lib/random';
 import { useDownloads } from '@/stores/downloads';
 import { usePlayer } from '@/stores/player';
 import { Button, IconButton, MoreMenu, PageHeader, toast } from '@/ui';
@@ -12,6 +14,8 @@ import styles from './Artist.module.css';
 import { ArtistBio } from './ArtistBio';
 import { loadDiscographyTracks } from './discography';
 import { ArtistSocials } from './socials/ArtistSocials';
+
+const RADIO_SEEDS = 5;
 
 type Busy = 'radio' | 'shuffle' | null;
 
@@ -27,9 +31,14 @@ export function ArtistHero({ page }: { page: ArtistPage }) {
     const run = async (kind: Exclude<Busy, null>) => {
         setBusy(kind);
         try {
-            const tracks = await loadDiscographyTracks(page);
-            await playCollection(() => (tracks.length ? tracks : page.topTracks), source, true);
-            if (kind === 'radio' && tracks.length) await usePlayer.getState().enableRadio(tracks.slice(0, 5));
+            const discography = await loadDiscographyTracks(page);
+            const tracks = discography.length ? discography : page.topTracks;
+            const playable = filterTracks(tracks.filter((track) => !track.unavailable));
+            if (kind === 'radio' && playable.length) {
+                await usePlayer.getState().enableRadio(shuffled(playable).slice(0, RADIO_SEEDS));
+            } else {
+                await playCollection(() => tracks, source, true);
+            }
         } finally {
             setBusy(null);
         }
