@@ -36,6 +36,21 @@ const gzipOversizedWasm = (): Plugin => ({
     },
 });
 
+// A missing file is answered with the home page. Failing instead keeps it out of every browser cache.
+const savedAssets = (cacheName: string, maxEntries: number) => ({
+    cacheName,
+    expiration: { maxEntries, maxAgeSeconds: 60 * DAY },
+    fetchOptions: { cache: 'no-cache' as const },
+    plugins: [
+        {
+            fetchDidSucceed: async ({ response }: { response: Response }) => {
+                if ((response.headers.get('content-type') ?? '').includes('text/html')) throw new Error('Missing file');
+                return response;
+            },
+        },
+    ],
+});
+
 const pwa = VitePWA({
     registerType: 'prompt',
     manifest: false,
@@ -44,7 +59,7 @@ const pwa = VitePWA({
         clientsClaim: true,
         globPatterns: ['index.html', 'manifest.json'],
         navigateFallbackDenylist: [/^\/challenge(\.html)?$/, /^\/discord(\.html)?$/],
-        importScripts: ['media-readahead.js'],
+        importScripts: ['media-readahead.js', 'old-caches.js'],
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
@@ -54,7 +69,7 @@ const pwa = VitePWA({
                     request.destination === 'worker' ||
                     request.destination === 'audioworklet',
                 handler: 'CacheFirst',
-                options: { cacheName: 'scripts', expiration: { maxEntries: 200, maxAgeSeconds: 60 * DAY } },
+                options: savedAssets('scripts-v2', 200),
             },
             {
                 urlPattern: ({ url }) => /\/segue-[\w-]+\.wasm$/.test(url.pathname),
@@ -64,7 +79,7 @@ const pwa = VitePWA({
             {
                 urlPattern: ({ request }) => request.destination === 'style' || request.destination === 'font',
                 handler: 'CacheFirst',
-                options: { cacheName: 'static-resources', expiration: { maxEntries: 60, maxAgeSeconds: 60 * DAY } },
+                options: savedAssets('styles-v2', 60),
             },
             {
                 urlPattern: ({ request }) => request.destination === 'image',
