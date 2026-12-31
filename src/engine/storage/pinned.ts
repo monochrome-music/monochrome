@@ -51,3 +51,12 @@ export const togglePinned = async (pin: Pinnable): Promise<boolean> => {
     emitLibraryChange({ type: 'pinned' });
     return pinned;
 };
+
+export const reorderPinned = async (items: PinnedItem[]): Promise<void> => {
+    const top = Date.now();
+    await transact(STORE, 'readwrite', async (tx) => {
+        const store = tx.objectStore(STORE);
+        for (const [index, item] of items.entries()) await request(store.put({ ...item, pinnedAt: top - index }));
+    });
+    emitLibraryChange({ type: 'pinned' });
+};

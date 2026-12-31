@@ -1,10 +1,11 @@
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'wouter';
+import { reorderPinned } from '@/engine/storage/pinned';
 import type { PinnedItem } from '@/engine/types';
 import { SharedMark } from '@/features/shared';
 import { useLibrary } from '@/stores/library';
-import { Cover } from '@/ui';
+import { Cover, SortableList, useSortableItem } from '@/ui';
 import styles from './Sidebar.module.css';
 import { useCovers } from '@/stores/customCovers';
 
@@ -17,6 +18,7 @@ function PinnedLink({ item, collapsed }: { item: PinnedItem; collapsed: boolean 
     return (
         <Link
             href={item.href}
+            draggable={false}
             className={clsx(styles.link, active && styles.active)}
             aria-current={active ? 'page' : undefined}
             title={collapsed ? item.name : undefined}
@@ -36,19 +38,36 @@ function PinnedLink({ item, collapsed }: { item: PinnedItem; collapsed: boolean 
     );
 }
 
+function PinnedRow({ item, collapsed }: { item: PinnedItem; collapsed: boolean }) {
+    const { itemProps, handleProps } = useSortableItem(`${item.type}:${item.id}`);
+    return (
+        <li {...itemProps}>
+            <div {...handleProps}>
+                <PinnedLink item={item} collapsed={collapsed} />
+            </div>
+        </li>
+    );
+}
+
 export function PinnedNav({ collapsed }: { collapsed: boolean }) {
     const { t } = useTranslation();
     const pinned = useLibrary((state) => state.pinned);
     if (!pinned.length) return null;
+    const reorder = (from: number, to: number) => {
+        const next = [...pinned];
+        next.splice(to, 0, ...next.splice(from, 1));
+        useLibrary.setState({ pinned: next });
+        void reorderPinned(next);
+    };
     return (
         <nav className={styles.pinned} aria-label={t('shell.sidebar.pinned')}>
             <h4 className={styles.pinnedHeader}>{t('shell.sidebar.pinned')}</h4>
             <ul className={styles.list}>
-                {pinned.map((item) => (
-                    <li key={`${item.type}:${item.id}`}>
-                        <PinnedLink item={item} collapsed={collapsed} />
-                    </li>
-                ))}
+                <SortableList items={pinned.map((item) => `${item.type}:${item.id}`)} onReorder={reorder}>
+                    {pinned.map((item) => (
+                        <PinnedRow key={`${item.type}:${item.id}`} item={item} collapsed={collapsed} />
+                    ))}
+                </SortableList>
             </ul>
         </nav>
     );

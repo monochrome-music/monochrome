@@ -2,6 +2,7 @@ import {
     AArrowDown,
     AArrowUp,
     ArrowDownUp,
+    Maximize,
     Check,
     Download,
     Languages,
@@ -13,6 +14,8 @@ import {
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLayout } from '@/app/layoutStore';
+import { fullscreenSupported, toggleFullscreen, useFullscreen } from '@/features/player/fullscreen';
+import { useNowPlaying } from '@/features/player/nowPlayingStore';
 import { saveBlob } from '@/engine/downloads';
 import {
     adjustLyricsScale,
@@ -152,6 +155,18 @@ function LyricsPanelBody({ track }: { track: Track }) {
                             aria-pressed={translate}
                             onClick={() => setTranslate(!translate)}
                         />
+                        {fullscreenSupported() && (
+                            <IconButton
+                                label={t('player.nowPlaying.fullscreen')}
+                                icon={<Maximize />}
+                                size="sm"
+                                onClick={() => {
+                                    useNowPlaying.setState({ showLyrics: true });
+                                    useNowPlaying.getState().setOpen(true);
+                                    if (!useFullscreen.getState().on) toggleFullscreen();
+                                }}
+                            />
+                        )}
                         <LyricsMenu track={track} lyrics={lyrics} />
                     </>
                 }

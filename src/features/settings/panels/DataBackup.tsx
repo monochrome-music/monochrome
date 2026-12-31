@@ -40,7 +40,9 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 const exportLibraryFile = async () => {
     const data = await exportLibrary();
-    downloadFile(`monochrome-library-${today()}.json`, JSON.stringify(data, null, 2), 'application/json');
+    const name = `monochrome-library-${today()}.json`;
+    downloadFile(name, JSON.stringify(data, null, 2), 'application/json');
+    toast.success(i18n.t('settings.system.exported', { name }));
 };
 
 const importLibraryFile = async () => {
@@ -59,7 +61,9 @@ const importLibraryFile = async () => {
 };
 
 const exportSettingsFile = () => {
-    downloadFile(`monochrome-settings-${today()}.json`, JSON.stringify(exportSettings(), null, 2), 'application/json');
+    const name = `monochrome-settings-${today()}.json`;
+    downloadFile(name, JSON.stringify(exportSettings(), null, 2), 'application/json');
+    toast.success(i18n.t('settings.system.exported', { name }));
 };
 
 const importSettingsFile = async () => {

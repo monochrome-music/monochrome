@@ -977,6 +977,7 @@
             "latest": "You're on the latest version",
             "checkFailed": "Couldn't check for updates"
         },
+        "exported": "Exported {{name}}. Check your Downloads folder.",
         "importFailed": "Import failed"
     },
     "units": {
