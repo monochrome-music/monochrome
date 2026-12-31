@@ -25,6 +25,12 @@ export const selectedTracksOf = (tracks: readonly Track[], selected: ReadonlySet
 export const clearSelection = (): void =>
     useSelection.setState({ owner: null, tracks: [], selected: EMPTY_SELECTION, anchor: null });
 
+export const allSelected = (state: Pick<SelectionState, 'tracks' | 'selected'>): boolean =>
+    state.selected.size >= state.tracks.length;
+
+export const selectAll = (): void =>
+    useSelection.setState((state) => ({ selected: new Set(state.tracks.keys()), anchor: null }));
+
 export const releaseSelection = (owner: string): void => {
     if (useSelection.getState().owner === owner) clearSelection();
 };

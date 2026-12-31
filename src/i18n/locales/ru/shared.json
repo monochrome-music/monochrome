@@ -100,6 +100,7 @@
     },
     "selection": {
         "label": "Выбранные треки",
+        "all": "Выбрать все",
         "count_one": "Выбрано: {{count}}",
         "count_few": "Выбрано: {{count}}",
         "count_many": "Выбрано: {{count}}",

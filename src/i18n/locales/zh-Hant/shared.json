@@ -88,6 +88,7 @@
     },
     "selection": {
         "label": "已選取的歌曲",
+        "all": "全選",
         "count_other": "已選取 {{count}} 首",
         "clear": "清除"
     },

@@ -92,6 +92,7 @@
     },
     "selection": {
         "label": "Geselecteerde nummers",
+        "all": "Alles selecteren",
         "count_one": "{{count}} geselecteerd",
         "count_other": "{{count}} geselecteerd",
         "clear": "Wissen"

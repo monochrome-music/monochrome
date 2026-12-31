@@ -96,6 +96,7 @@
     },
     "selection": {
         "label": "Canciones seleccionadas",
+        "all": "Seleccionar todo",
         "count_one": "{{count}} seleccionada",
         "count_many": "{{count}} seleccionadas",
         "count_other": "{{count}} seleccionadas",

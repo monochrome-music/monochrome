@@ -88,6 +88,7 @@
     },
     "selection": {
         "label": "선택한 곡",
+        "all": "모두 선택",
         "count_other": "{{count}}개 선택됨",
         "clear": "선택 해제"
     },

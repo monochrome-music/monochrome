@@ -94,6 +94,7 @@
     },
     "selection": {
         "label": "Selected tracks",
+        "all": "Select all",
         "count_one": "{{count}} selected",
         "count_other": "{{count}} selected",
         "clear": "Clear"

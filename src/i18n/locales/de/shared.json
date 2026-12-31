@@ -92,6 +92,7 @@
     },
     "selection": {
         "label": "Ausgewählte Titel",
+        "all": "Alle auswählen",
         "count_one": "{{count}} ausgewählt",
         "count_other": "{{count}} ausgewählt",
         "clear": "Aufheben"

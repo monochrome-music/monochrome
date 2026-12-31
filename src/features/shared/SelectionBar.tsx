@@ -1,11 +1,11 @@
-import { Download, Heart, ListEnd, ListPlus, Play, X } from 'lucide-react';
+import { CheckCheck, Download, Heart, ListEnd, ListPlus, Play, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/react/shallow';
 import { Button } from '@/ui';
 import { addToQueue, downloadTracks, likeTracks } from './actions';
 import { openAddToPlaylist } from './modals';
 import { playTracksFrom } from './playSource';
-import { clearSelection, selectedTracksOf, useSelection } from './selection';
+import { allSelected, clearSelection, selectAll, selectedTracksOf, useSelection } from './selection';
 import styles from './SelectionBar.module.css';
 import { useTrackClipboard } from './useTrackClipboard';
 
@@ -13,6 +13,7 @@ export function SelectionBar() {
     useTrackClipboard();
     const { t } = useTranslation();
     const tracks = useSelection(useShallow((state) => selectedTracksOf(state.tracks, state.selected)));
+    const complete = useSelection(allSelected);
     if (!tracks.length) return null;
 
     return (
@@ -37,6 +38,11 @@ export function SelectionBar() {
                     {t('common.actions.like')}
                 </Button>
             </div>
+            {!complete && (
+                <Button size="sm" pill variant="ghost" icon={<CheckCheck />} onClick={selectAll}>
+                    {t('shared.selection.all')}
+                </Button>
+            )}
             <Button size="sm" pill variant="ghost" icon={<X />} onClick={clearSelection}>
                 {t('shared.selection.clear')}
             </Button>

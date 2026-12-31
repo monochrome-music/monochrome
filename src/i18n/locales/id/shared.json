@@ -88,6 +88,7 @@
     },
     "selection": {
         "label": "Lagu terpilih",
+        "all": "Pilih semua",
         "count_other": "{{count}} dipilih",
         "clear": "Hapus pilihan"
     },

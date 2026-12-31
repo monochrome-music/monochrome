@@ -96,6 +96,7 @@
     },
     "selection": {
         "label": "שירים שנבחרו",
+        "all": "בחירת הכול",
         "count_one": "{{count}} נבחר",
         "count_two": "{{count}} נבחרו",
         "count_other": "{{count}} נבחרו",

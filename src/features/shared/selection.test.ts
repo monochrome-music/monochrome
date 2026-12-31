@@ -1,6 +1,15 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Track } from '@/engine/types';
-import { addRange, clearSelection, releaseSelection, selectedTracksOf, toggleIndex, useSelection } from './selection';
+import {
+    addRange,
+    allSelected,
+    clearSelection,
+    releaseSelection,
+    selectAll,
+    selectedTracksOf,
+    toggleIndex,
+    useSelection,
+} from './selection';
 
 const tracks = ['a', 'b', 'c', 'd'].map((id) => ({ id }) as Track);
 
@@ -19,6 +28,15 @@ describe('selection helpers', () => {
 
     it('maps selected indexes to tracks in list order', () => {
         expect(selectedTracksOf(tracks, new Set([3, 1])).map((track) => track.id)).toEqual(['b', 'd']);
+    });
+
+    it('selects every track in the list', () => {
+        useSelection.setState({ owner: 'x', tracks, selected: new Set([1]), anchor: 1 });
+        expect(allSelected(useSelection.getState())).toBe(false);
+        selectAll();
+        const state = useSelection.getState();
+        expect(allSelected(state)).toBe(true);
+        expect(selectedTracksOf(state.tracks, state.selected)).toEqual(tracks);
     });
 
     it('only releases the selection held by the same owner', () => {

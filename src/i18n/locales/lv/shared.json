@@ -96,6 +96,7 @@
     },
     "selection": {
         "label": "Atlasītās dziesmas",
+        "all": "Atlasīt visu",
         "count_zero": "Atlasītas {{count}}",
         "count_one": "Atlasīta {{count}}",
         "count_other": "Atlasītas {{count}}",

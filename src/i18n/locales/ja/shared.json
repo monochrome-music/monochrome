@@ -88,6 +88,7 @@
     },
     "selection": {
         "label": "選択した曲",
+        "all": "すべて選択",
         "count_other": "{{count}}曲を選択中",
         "clear": "選択解除"
     },

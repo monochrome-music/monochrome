@@ -96,6 +96,7 @@
     },
     "selection": {
         "label": "Titres sélectionnés",
+        "all": "Tout sélectionner",
         "count_one": "{{count}} sélectionné",
         "count_many": "{{count}} sélectionnés",
         "count_other": "{{count}} sélectionnés",

@@ -96,6 +96,7 @@
     },
     "selection": {
         "label": "Brani selezionati",
+        "all": "Seleziona tutto",
         "count_one": "{{count}} selezionato",
         "count_many": "{{count}} selezionati",
         "count_other": "{{count}} selezionati",

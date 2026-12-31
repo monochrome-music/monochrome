@@ -96,6 +96,7 @@
     },
     "selection": {
         "label": "Piese selectate",
+        "all": "Selectează tot",
         "count_one": "{{count}} selectată",
         "count_few": "{{count}} selectate",
         "count_other": "{{count}} selectate",

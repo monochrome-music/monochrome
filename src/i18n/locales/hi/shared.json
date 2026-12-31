@@ -92,6 +92,7 @@
     },
     "selection": {
         "label": "चुने गए ट्रैक",
+        "all": "सभी चुनें",
         "count_one": "{{count}} चुना गया",
         "count_other": "{{count}} चुने गए",
         "clear": "साफ़ करें"

@@ -92,6 +92,7 @@
     },
     "selection": {
         "label": "Seçili parçalar",
+        "all": "Tümünü seç",
         "count_one": "{{count}} seçili",
         "count_other": "{{count}} seçili",
         "clear": "Temizle"
