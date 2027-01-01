@@ -34,9 +34,9 @@ export const PLATFORMS = [
         id: 'linux',
         repo: 'desktop',
         files: [
-            { label: 'AppImage', match: /\.AppImage$/i },
-            { label: '.deb', match: /\.deb$/i },
-            { label: '.rpm', match: /\.rpm$/i },
+            { label: 'AppImage', match: /(?:amd64|x86_64)\.AppImage$/i },
+            { label: '.deb', match: /(?:amd64|x86_64)\.deb$/i },
+            { label: '.rpm', match: /(?:amd64|x86_64)\.rpm$/i },
         ],
     },
 ];
