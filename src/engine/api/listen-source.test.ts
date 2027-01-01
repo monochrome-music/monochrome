@@ -24,11 +24,11 @@ const serve = (plays: Reply[], streams: Reply[] = []) => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
         const url = new URL(String(input));
         if (url.pathname === '/session') return Response.json({ session: 's', expires: 4_000_000_000 });
-        if (url.pathname.startsWith('/v2/report/')) {
+        if (url.pathname.startsWith('/api/v2/report/')) {
             reports.push(url.pathname.split('/').pop() ?? '');
             return new Response(null, { status: 204 });
         }
-        const queue = url.pathname.startsWith('/v2/play/') ? plays : streams;
+        const queue = url.pathname.startsWith('/api/v2/play/') ? plays : streams;
         (queue === plays ? asked : fetched).push(url);
         const reply = queue.shift() ?? new Response(null, { status: 500 });
         if (reply instanceof Error) throw reply;
@@ -46,9 +46,9 @@ afterEach(() => {
 describe('playUrl', () => {
     test('builds the conductor play URL', () => {
         expect(playUrl('x:abc_DEF-123', 'LOSSLESS')).toBe(
-            'https://api.jukebox.work/v2/play/x%3Aabc_DEF-123?q=lossless'
+            'https://api.spectrima.org/api/v2/play/x%3Aabc_DEF-123?q=lossless'
         );
-        expect(playUrl(ID, 'HIGH', 'r1')).toBe(`https://api.jukebox.work/v2/play/${ID}?q=high&failed=r1`);
+        expect(playUrl(ID, 'HIGH', 'r1')).toBe(`https://api.spectrima.org/api/v2/play/${ID}?q=high&failed=r1`);
     });
 });
 
@@ -93,10 +93,9 @@ describe('requestPlay', () => {
         expect(asked).toHaveLength(7);
     });
 
-    test('renews the session once after a 401', async () => {
-        const { asked } = serve([new Response(null, { status: 401 }), play(1)]);
-        expect((await requestPlay(ID, 'HIGH')).rid).toBe('r1');
-        expect(asked).toHaveLength(2);
+    test('resolves a link that is relative to the service', async () => {
+        serve([play(1, { url: '/api/media/audio/t1' })]);
+        expect((await requestPlay(ID, 'HIGH')).url).toBe('https://api.spectrima.org/api/media/audio/t1');
     });
 });
 

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { setSetting } from '../storage/settings';
 import { SETTINGS } from '../storage/settings-schema';
-import { API_ROOT, catalogJson, withMetadataSource } from './http';
+import { MUSIC_ROOT, catalogJson, withMetadataSource } from './http';
 
 const requestedUrl = async (): Promise<string> => {
     const fetchMock = vi.fn<typeof fetch>(async () => new Response('{}', { status: 200 }));
@@ -22,7 +22,7 @@ describe('experimental metadata', () => {
 
     test('reaches the catalogue', async () => {
         setSetting(SETTINGS.mdbMetadata, true);
-        expect(await requestedUrl()).toBe(`${API_ROOT}/catalog/tracks/1?meta=mdb`);
+        expect(await requestedUrl()).toBe(`${MUSIC_ROOT}/catalog/tracks/1?meta=mdb`);
         vi.unstubAllGlobals();
     });
 });
@@ -35,7 +35,7 @@ describe('catalogJson dev mode', () => {
     });
 
     test('uses the catalog API by default', async () => {
-        expect(await requestedUrl()).toBe(`${API_ROOT}/catalog/tracks/1`);
+        expect(await requestedUrl()).toBe(`${MUSIC_ROOT}/catalog/tracks/1`);
     });
 
     test('routes through the dev server when enabled', async () => {

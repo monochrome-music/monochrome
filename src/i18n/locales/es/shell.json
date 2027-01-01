@@ -227,5 +227,10 @@
         "commit": "Commit",
         "disclaimer": "Este es un cliente independiente y no está afiliado ni respaldado por ningún servicio de streaming de música.",
         "legal": "Esta aplicación no aloja, almacena ni distribuye ningún archivo multimedia.<br/>Todo el contenido que se muestra o al que se accede a través de esta app lo proporcionan servicios y API de terceros disponibles públicamente en internet.<br/>No controlamos, operamos ni mantenemos ninguna fuente de contenido externa y no somos responsables de la exactitud, disponibilidad o legalidad de ningún contenido proporcionado por terceros.<br/>Los usuarios son los únicos responsables del uso que hacen de esta aplicación y de garantizar que dicho uso cumpla con las leyes y normativas aplicables en su jurisdicción."
+    },
+    "outage": {
+        "title": "Los servidores de Monochrome están caídos",
+        "text": "La reproducción funciona temporalmente con <a>Spectrima</a>. Será lenta hasta que se restablezca el servicio.",
+        "ok": "Aceptar"
     }
 }

@@ -223,5 +223,10 @@
         "commit": "Commit",
         "disclaimer": "Ini adalah klien independen dan tidak berafiliasi dengan atau didukung oleh layanan streaming musik mana pun.",
         "legal": "Aplikasi ini tidak meng-hosting, menyimpan, atau mendistribusikan file media apa pun.<br/>Semua konten yang ditampilkan atau diakses melalui aplikasi ini disediakan oleh layanan dan API pihak ketiga yang tersedia secara publik di internet.<br/>Kami tidak mengontrol, mengoperasikan, atau memelihara sumber konten eksternal mana pun dan tidak bertanggung jawab atas keakuratan, ketersediaan, atau legalitas konten apa pun yang disediakan oleh pihak ketiga.<br/>Pengguna sepenuhnya bertanggung jawab atas cara mereka menggunakan aplikasi ini dan untuk memastikan bahwa penggunaannya mematuhi hukum dan peraturan yang berlaku di yurisdiksi mereka."
+    },
+    "outage": {
+        "title": "Server Monochrome sedang mati",
+        "text": "Pemutaran untuk sementara didukung oleh <a>Spectrima</a>. Pemutaran akan lambat sampai layanan pulih.",
+        "ok": "OK"
     }
 }
