@@ -222,6 +222,7 @@
         "channels": "{{count}} can.",
         "via": "prin {{source}}",
         "pcmVia": "{{kbps}} kbps · prin {{source}}",
+        "spectrima": "Serverele Monochrome sunt indisponibile, așa că redarea funcționează prin <a>Spectrima</a>",
         "auto": "automat"
     },
     "downloads": {

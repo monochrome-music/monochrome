@@ -1,6 +1,6 @@
 import { Popover } from '@base-ui/react/popover';
 import { use } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { formatKhz, pcmKbps, qualityTier, servedLabel, type QualityTier } from '@/engine/api/probe';
 import type { Quality, StreamProbe, Track } from '@/engine/types';
 import { i18n } from '@/i18n';
@@ -10,8 +10,10 @@ import { useOfflineProbe } from '@/stores/offline';
 import { useSetting } from '@/stores/settings';
 import { PortalContext } from '@/ui/overlay/portalContext';
 import styles from './QualityBadge.module.css';
+import { SpectrimaMark } from './SpectrimaMark';
 
-type QualityBadgeProps = { quality: Quality; served?: never } | { served: StreamProbe; quality?: never };
+type QualityBadgeProps =
+    { quality: Quality; served?: never } | { served: StreamProbe; quality?: never; spectrima?: boolean };
 
 const TIERS: Record<QualityTier, { title: MessageKey; level: number }> = {
     hires: { title: 'shared.quality.tiers.hires', level: 3 },
@@ -42,7 +44,7 @@ const specsOf = (served: StreamProbe): string[] =>
         channelText(served.channels),
     ].filter((spec): spec is string => Boolean(spec));
 
-function QualityCard({ served }: { served: StreamProbe }) {
+function QualityCard({ served, spectrima }: { served: StreamProbe; spectrima: boolean }) {
     const tier = qualityTier(served);
     const { title, level } = TIERS[tier];
     const pcm = pcmKbps(served);
@@ -63,16 +65,23 @@ function QualityCard({ served }: { served: StreamProbe }) {
                 </span>
             </div>
             <span className={styles.specs}>{specsOf(served).join(SPEC_SEPARATOR)}</span>
-            <span className={styles.foot}>
-                {pcm
-                    ? t('shared.quality.pcmVia', { kbps: formatNumber(pcm), source })
-                    : t('shared.quality.via', { source })}
+            <span className={styles.foot} data-wrap={spectrima || undefined}>
+                {spectrima ? (
+                    <Trans
+                        i18nKey="shared.quality.spectrima"
+                        components={{ a: <a href="https://spectrima.org" target="_blank" rel="noopener" /> }}
+                    />
+                ) : pcm ? (
+                    t('shared.quality.pcmVia', { kbps: formatNumber(pcm), source })
+                ) : (
+                    t('shared.quality.via', { source })
+                )}
             </span>
         </div>
     );
 }
 
-function ServedBadge({ served }: { served: StreamProbe }) {
+function ServedBadge({ served, spectrima }: { served: StreamProbe; spectrima: boolean }) {
     const root = use(PortalContext);
     return (
         <Popover.Root>
@@ -84,12 +93,13 @@ function ServedBadge({ served }: { served: StreamProbe }) {
                 data-tier={qualityTier(served)}
                 onClick={(event) => event.stopPropagation()}
             >
+                {spectrima && <SpectrimaMark className={styles.mark} />}
                 {servedLabel(served)}
             </Popover.Trigger>
             <Popover.Portal container={root ?? undefined}>
                 <Popover.Positioner side="top" sideOffset={8} className={styles.positioner}>
                     <Popover.Popup className={styles.popup}>
-                        <QualityCard served={served} />
+                        <QualityCard served={served} spectrima={spectrima} />
                     </Popover.Popup>
                 </Popover.Positioner>
             </Popover.Portal>
@@ -97,11 +107,11 @@ function ServedBadge({ served }: { served: StreamProbe }) {
     );
 }
 
-export function QualityBadge({ quality, served }: QualityBadgeProps) {
+export function QualityBadge(props: QualityBadgeProps) {
     const visible = useSetting('showQualityBadges');
     if (!visible) return null;
-    if (served) return <ServedBadge served={served} />;
-    return <span className={styles.badge}>{quality === 'LOSSLESS' ? 'FLAC' : 'AAC'}</span>;
+    if (props.served) return <ServedBadge served={props.served} spectrima={props.spectrima ?? false} />;
+    return <span className={styles.badge}>{props.quality === 'LOSSLESS' ? 'FLAC' : 'AAC'}</span>;
 }
 
 export function TrackQualityBadge({ track }: { track: Track }) {

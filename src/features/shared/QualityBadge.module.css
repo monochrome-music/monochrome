@@ -15,6 +15,12 @@
     white-space: nowrap;
 }
 
+.mark {
+    width: auto;
+    height: 1em;
+    margin-inline-end: 4px;
+}
+
 button.badge {
     border: 0;
     cursor: pointer;
@@ -123,6 +129,17 @@ button.badge[data-tier='hires'] {
     font-size: var(--text-2xs);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+}
+
+/* As wide as the rest of the card needs, within reason; the sentence wraps instead of stretching it. */
+.foot[data-wrap] {
+    max-width: 220px;
+    white-space: normal;
+}
+
+.foot a {
+    color: var(--color-fg);
+    text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: reduce) {

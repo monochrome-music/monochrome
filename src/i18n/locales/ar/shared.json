@@ -252,6 +252,7 @@
         "channels": "{{count}} قناة",
         "via": "عبر {{source}}",
         "pcmVia": "{{kbps}} kbps · عبر {{source}}",
+        "spectrima": "خوادم Monochrome متوقفة، لذا يعمل التشغيل عبر <a>Spectrima</a>",
         "auto": "تلقائي"
     },
     "downloads": {
