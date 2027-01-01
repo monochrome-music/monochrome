@@ -225,10 +225,5 @@
         "commit": "Commit",
         "disclaimer": "This is an independent client and is not affiliated with or endorsed by any music streaming service.",
         "legal": "This application does not host, store, or distribute any media files.<br/>All content displayed or accessed through this app is provided by third‑party services and APIs that are publicly available on the internet.<br/>We do not control, operate, or maintain any external content sources and are not responsible for the accuracy, availability, or legality of any content provided by third parties.<br/>Users are solely responsible for how they use this application and for ensuring that their use complies with applicable laws and regulations in their jurisdiction."
-    },
-    "outage": {
-        "title": "Monochrome's servers are down",
-        "text": "Playback is temporarily powered by <a>Spectrima</a>. It will be slow until service is restored.",
-        "ok": "OK"
     }
 }

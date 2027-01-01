@@ -202,7 +202,6 @@
         "channels": "{{count}}ch",
         "via": "{{source}}経由",
         "pcmVia": "{{kbps}} kbps · {{source}}経由",
-        "spectrima": "Monochrome のサーバーが停止しているため、再生は <a>Spectrima</a> を利用しています",
         "auto": "自動"
     },
     "downloads": {

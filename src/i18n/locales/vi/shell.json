@@ -223,10 +223,5 @@
         "commit": "Commit",
         "disclaimer": "Đây là ứng dụng độc lập, không liên kết với hay được bảo trợ bởi bất kỳ dịch vụ phát nhạc trực tuyến nào.",
         "legal": "Ứng dụng này không lưu trữ, chứa hay phân phối bất kỳ tệp đa phương tiện nào.<br/>Mọi nội dung hiển thị hoặc truy cập qua ứng dụng đều do các dịch vụ và API bên thứ ba công khai trên internet cung cấp.<br/>Chúng tôi không kiểm soát, vận hành hay duy trì bất kỳ nguồn nội dung bên ngoài nào và không chịu trách nhiệm về tính chính xác, khả dụng hay hợp pháp của nội dung do bên thứ ba cung cấp.<br/>Người dùng hoàn toàn chịu trách nhiệm về cách sử dụng ứng dụng này và đảm bảo việc sử dụng tuân thủ luật pháp và quy định hiện hành tại nơi mình sinh sống."
-    },
-    "outage": {
-        "title": "Máy chủ của Monochrome đang ngừng hoạt động",
-        "text": "Việc phát nhạc tạm thời chạy qua <a>Spectrima</a>. Tốc độ sẽ chậm cho đến khi dịch vụ được khôi phục.",
-        "ok": "OK"
     }
 }

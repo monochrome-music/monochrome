@@ -222,7 +222,6 @@
         "channels": "{{count}} kan.",
         "via": "avots: {{source}}",
         "pcmVia": "{{kbps}} kbps · avots: {{source}}",
-        "spectrima": "Monochrome serveri nedarbojas, tāpēc atskaņošanu nodrošina <a>Spectrima</a>",
         "auto": "automātisks"
     },
     "downloads": {

@@ -4,9 +4,7 @@ import { DEV_MODE_DEFAULT_URL, SETTINGS } from '../storage/settings-schema';
 import { ApiError, NotFoundError } from './errors';
 
 export const API_ROOT = 'https://api.jukebox.work';
-/** Stands in for API_ROOT's catalog, discovery and playback while our own servers are down. Point it back at API_ROOT afterwards. */
-export const MUSIC_ROOT = 'https://api.spectrima.org/api';
-const CATALOG_URL = `${MUSIC_ROOT}/catalog`;
+const CATALOG_URL = `${API_ROOT}/catalog`;
 
 const RETRYABLE = new Set([502, 503, 504]);
 

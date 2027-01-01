@@ -219,7 +219,6 @@
         "channels": "{{count}} ch",
         "via": "via {{source}}",
         "pcmVia": "{{kbps}} kbps · via {{source}}",
-        "spectrima": "Monochrome servers are down so playback is powered by <a>Spectrima</a>",
         "auto": "auto"
     },
     "downloads": {

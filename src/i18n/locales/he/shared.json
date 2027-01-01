@@ -222,7 +222,6 @@
         "channels": "{{count}} ערוצים",
         "via": "דרך {{source}}",
         "pcmVia": "{{kbps}} kbps · דרך {{source}}",
-        "spectrima": "השרתים של Monochrome מושבתים, ולכן ההשמעה פועלת באמצעות <a>Spectrima</a>",
         "auto": "אוטומטי"
     },
     "downloads": {

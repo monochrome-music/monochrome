@@ -3,15 +3,16 @@ import { getSetting } from '../storage/settings';
 import { SETTINGS } from '../storage/settings-schema';
 import { delay, isAbortError } from '@/lib/async';
 import { NoSourceError } from './errors';
-import { MUSIC_ROOT, type RequestOptions } from './http';
+import { API_ROOT, type RequestOptions } from './http';
 import type { SourceKey } from './source-choice';
+import { clearPlaybackSession, ensurePlaybackSession, withPlaybackSession } from './session';
 
 const MAX_ATTEMPTS = 3;
 const RATE_LIMIT_WAITS = 6;
 const NETWORK_RETRIES = 2;
 
-export const PLAY_ROOT = `${MUSIC_ROOT}/v2/play`;
-const REPORT_ROOT = `${MUSIC_ROOT}/v2/report`;
+export const PLAY_ROOT = `${API_ROOT}/v2/play`;
+const REPORT_ROOT = `${API_ROOT}/v2/report`;
 
 const qualityParam = (quality: Quality): 'low' | 'high' | 'lossless' => {
     const q = String(quality || '').toUpperCase();
@@ -57,6 +58,11 @@ const backoffMs = (step: number): number => Math.min(4000, 750 * step);
 const rateLimitMs = (response: Response, step: number): number =>
     Math.max(retryAfterMs(response), Math.min(8000, 500 * 2 ** step) * (0.75 + Math.random() * 0.5));
 
+const renewSession = async (url: string): Promise<void> => {
+    if (withPlaybackSession(url) === url) clearPlaybackSession();
+    await ensurePlaybackSession(true);
+};
+
 const servedQuality = (reply: PlayReply, requested: Quality): Quality => {
     if (reply.lossless === true || reply.quality === 'lossless') return 'LOSSLESS';
     if (reply.quality === 'low') return 'LOW';
@@ -69,13 +75,15 @@ export const requestPlay = async (
     quality: Quality,
     { attempt = 0, failed = null, only = null, signal }: ListenOptions = {}
 ): Promise<ListenDescriptor> => {
+    await ensurePlaybackSession();
     const sourceUrl = playUrl(id, quality, failed, only);
     let waits = 0;
+    let renewed = false;
     let network = 0;
     for (;;) {
         let response: Response;
         try {
-            response = await fetch(sourceUrl, {
+            response = await fetch(withPlaybackSession(sourceUrl), {
                 cache: 'no-store',
                 ...(signal ? { signal } : {}),
             });
@@ -87,7 +95,7 @@ export const requestPlay = async (
         }
         if (response.ok) {
             const reply = (await response.json()) as PlayReply;
-            const url = typeof reply.url === 'string' && reply.url ? new URL(reply.url, MUSIC_ROOT).href : '';
+            const url = typeof reply.url === 'string' ? reply.url : '';
             if (!url) throw new NoSourceError();
             return {
                 url,
@@ -106,6 +114,11 @@ export const requestPlay = async (
         if (response.status === 429 && waits < RATE_LIMIT_WAITS) {
             await delay(rateLimitMs(response, waits), signal);
             waits += 1;
+            continue;
+        }
+        if (response.status === 401 && !renewed) {
+            renewed = true;
+            await renewSession(sourceUrl);
             continue;
         }
         if (response.status >= 500 && network < NETWORK_RETRIES) {

@@ -222,7 +222,6 @@
         "channels": "{{count}} can.",
         "via": "via {{source}}",
         "pcmVia": "{{kbps}} kbps · via {{source}}",
-        "spectrima": "Os servidores do Monochrome estão fora do ar, então a reprodução está funcionando pelo <a>Spectrima</a>",
         "auto": "automática"
     },
     "downloads": {

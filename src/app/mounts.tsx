@@ -15,7 +15,6 @@ import { usePalette } from '@/features/command-palette/paletteStore';
 import { ConnectMount } from '@/features/connect';
 import { SupportBanner } from '@/features/donate/SupportBanner';
 import { DownloadsIndicator } from '@/features/downloads/DownloadsIndicator';
-import { OutageNotice } from '@/features/outage/OutageNotice';
 import { usePendingInvite } from '@/features/join/pending';
 import { LyricsPanel } from '@/features/lyrics/LyricsPanel';
 import { useLyricsPrefetch } from '@/features/lyrics/prefetch';
@@ -192,7 +191,6 @@ export function GlobalMounts() {
             <EmailAuthMount />
             <ConnectMount />
             <SupportBanner />
-            <OutageNotice />
         </>
     );
 }

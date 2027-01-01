@@ -212,7 +212,6 @@
         "channels": "{{count}} kan.",
         "via": "via {{source}}",
         "pcmVia": "{{kbps}} kbps · via {{source}}",
-        "spectrima": "De servers van Monochrome zijn offline, dus afspelen loopt via <a>Spectrima</a>",
         "auto": "automatisch"
     },
     "downloads": {

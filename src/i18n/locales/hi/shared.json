@@ -212,7 +212,6 @@
         "channels": "{{count}} चैनल",
         "via": "{{source}} से",
         "pcmVia": "{{kbps}} kbps · {{source}} से",
-        "spectrima": "Monochrome के सर्वर बंद हैं, इसलिए प्लेबैक <a>Spectrima</a> के ज़रिए चल रहा है",
         "auto": "ऑटो"
     },
     "downloads": {

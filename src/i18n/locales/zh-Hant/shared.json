@@ -202,7 +202,6 @@
         "channels": "{{count}} 聲道",
         "via": "來源：{{source}}",
         "pcmVia": "{{kbps}} kbps · 來源：{{source}}",
-        "spectrima": "Monochrome 伺服器已停機，因此播放由 <a>Spectrima</a> 提供支援",
         "auto": "自動"
     },
     "downloads": {

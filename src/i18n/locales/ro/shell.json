@@ -227,10 +227,5 @@
         "commit": "Commit",
         "disclaimer": "Acesta este un client independent și nu este afiliat cu niciun serviciu de streaming muzical și nici susținut de vreunul.",
         "legal": "Această aplicație nu găzduiește, nu stochează și nu distribuie fișiere media.<br/>Tot conținutul afișat sau accesat prin această aplicație este furnizat de servicii și API-uri terțe, disponibile public pe internet.<br/>Nu controlăm, nu operăm și nu întreținem surse de conținut externe și nu suntem responsabili pentru acuratețea, disponibilitatea sau legalitatea conținutului furnizat de terți.<br/>Utilizatorii sunt singurii responsabili pentru modul în care folosesc această aplicație și pentru a se asigura că utilizarea respectă legile și reglementările aplicabile în jurisdicția lor."
-    },
-    "outage": {
-        "title": "Serverele Monochrome sunt indisponibile",
-        "text": "Redarea funcționează temporar prin <a>Spectrima</a>. Va fi lentă până la restabilirea serviciului.",
-        "ok": "OK"
     }
 }

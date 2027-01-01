@@ -229,10 +229,5 @@
         "commit": "Commit",
         "disclaimer": "To niezależny klient, który nie jest powiązany z żadnym serwisem streamingowym ani przez żaden z nich wspierany.",
         "legal": "Ta aplikacja nie hostuje, nie przechowuje ani nie rozpowszechnia żadnych plików multimedialnych.<br/>Wszystkie treści wyświetlane lub dostępne w tej aplikacji pochodzą z usług i API stron trzecich, publicznie dostępnych w internecie.<br/>Nie kontrolujemy, nie obsługujemy ani nie utrzymujemy żadnych zewnętrznych źródeł treści i nie ponosimy odpowiedzialności za dokładność, dostępność ani legalność treści dostarczanych przez strony trzecie.<br/>Użytkownicy ponoszą wyłączną odpowiedzialność za sposób korzystania z tej aplikacji oraz za zapewnienie, że korzystanie z niej jest zgodne z prawem i przepisami obowiązującymi w ich jurysdykcji."
-    },
-    "outage": {
-        "title": "Serwery Monochrome nie działają",
-        "text": "Odtwarzanie tymczasowo obsługuje <a>Spectrima</a>. Będzie wolne do czasu przywrócenia usługi.",
-        "ok": "OK"
     }
 }

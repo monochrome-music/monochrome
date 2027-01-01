@@ -25,7 +25,7 @@ const serve = (reply: (only: string | null, url: URL) => Response) => {
         const url = new URL(String(input), 'https://app.test');
         if (url.pathname === '/session') return Response.json({ session: 's', expires: 4_000_000_000 });
         if (url.pathname.startsWith('/a/')) return new Response(new Uint8Array(64));
-        if (!url.pathname.startsWith('/api/v2/play/')) return new Response(null, { status: 404 });
+        if (!url.pathname.startsWith('/v2/play/')) return new Response(null, { status: 404 });
         asked.push(url);
         return reply(url.searchParams.get('only'), url);
     });

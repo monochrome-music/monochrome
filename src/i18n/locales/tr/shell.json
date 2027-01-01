@@ -225,10 +225,5 @@
         "commit": "Commit",
         "disclaimer": "Bu bağımsız bir istemcidir; herhangi bir müzik akışı hizmetiyle bağlantılı değildir ve bu hizmetler tarafından onaylanmamıştır.",
         "legal": "Bu uygulama hiçbir medya dosyasını barındırmaz, depolamaz veya dağıtmaz.<br/>Bu uygulamada görüntülenen veya erişilen tüm içerik, internette herkese açık olan üçüncü taraf hizmetler ve API'ler tarafından sağlanır.<br/>Harici içerik kaynaklarını kontrol etmiyor, işletmiyor veya sürdürmüyoruz; üçüncü taraflarca sağlanan içeriğin doğruluğundan, erişilebilirliğinden veya yasallığından sorumlu değiliz.<br/>Bu uygulamayı nasıl kullandıklarından ve kullanımlarının kendi yargı bölgelerindeki geçerli yasa ve düzenlemelere uygun olmasından yalnızca kullanıcılar sorumludur."
-    },
-    "outage": {
-        "title": "Monochrome sunucuları çalışmıyor",
-        "text": "Oynatma geçici olarak <a>Spectrima</a> üzerinden sağlanıyor. Hizmet düzelene kadar yavaş olacak.",
-        "ok": "Tamam"
     }
 }
