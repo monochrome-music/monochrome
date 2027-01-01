@@ -70,7 +70,8 @@
         "unmute": "Activează sunetul"
     },
     "notices": {
-        "report": "Raportează problema"
+        "report": "Raportează problema",
+        "spectrima": "Ar putea fi disponibilă pe <a>Spectrima</a>."
     },
     "queue": {
         "clearConfirm": "Golești coada?",

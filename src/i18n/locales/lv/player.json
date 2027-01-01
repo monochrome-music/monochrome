@@ -70,7 +70,8 @@
         "unmute": "Ieslēgt skaņu"
     },
     "notices": {
-        "report": "Ziņot par šo problēmu"
+        "report": "Ziņot par šo problēmu",
+        "spectrima": "Tā varētu būt pieejama <a>Spectrima</a>."
     },
     "queue": {
         "clearConfirm": "Notīrīt rindu?",

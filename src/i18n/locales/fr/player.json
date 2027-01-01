@@ -70,7 +70,8 @@
         "unmute": "Réactiver le son"
     },
     "notices": {
-        "report": "Signaler ce problème"
+        "report": "Signaler ce problème",
+        "spectrima": "Il est peut-être disponible sur <a>Spectrima</a>."
     },
     "queue": {
         "clearConfirm": "Vider la file d'attente ?",

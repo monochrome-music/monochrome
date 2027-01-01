@@ -66,7 +66,8 @@
         "unmute": "Bật tiếng"
     },
     "notices": {
-        "report": "Báo cáo sự cố này"
+        "report": "Báo cáo sự cố này",
+        "spectrima": "Bài hát này có thể có trên <a>Spectrima</a>."
     },
     "queue": {
         "clearConfirm": "Xóa danh sách chờ?",

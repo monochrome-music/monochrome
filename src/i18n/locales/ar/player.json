@@ -76,7 +76,8 @@
         "unmute": "إلغاء الكتم"
     },
     "notices": {
-        "report": "الإبلاغ عن هذه المشكلة"
+        "report": "الإبلاغ عن هذه المشكلة",
+        "spectrima": "قد تكون متاحة على <a>Spectrima</a>."
     },
     "queue": {
         "clearConfirm": "مسح قائمة الانتظار؟",

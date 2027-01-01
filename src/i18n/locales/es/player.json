@@ -70,7 +70,8 @@
         "unmute": "Activar sonido"
     },
     "notices": {
-        "report": "Reportar este problema"
+        "report": "Reportar este problema",
+        "spectrima": "Puede que esté disponible en <a>Spectrima</a>."
     },
     "queue": {
         "clearConfirm": "¿Vaciar la cola?",

@@ -68,7 +68,8 @@
         "unmute": "अनम्यूट करें"
     },
     "notices": {
-        "report": "यह समस्या रिपोर्ट करें"
+        "report": "यह समस्या रिपोर्ट करें",
+        "spectrima": "यह <a>Spectrima</a> पर उपलब्ध हो सकता है।"
     },
     "queue": {
         "clearConfirm": "कतार साफ़ करें?",

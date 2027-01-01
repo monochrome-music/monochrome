@@ -68,7 +68,8 @@
         "unmute": "Dempen opheffen"
     },
     "notices": {
-        "report": "Dit probleem melden"
+        "report": "Dit probleem melden",
+        "spectrima": "Misschien is het wel beschikbaar op <a>Spectrima</a>."
     },
     "queue": {
         "clearConfirm": "Wachtrij wissen?",

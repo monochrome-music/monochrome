@@ -72,7 +72,8 @@
         "unmute": "Включить звук"
     },
     "notices": {
-        "report": "Сообщить о проблеме"
+        "report": "Сообщить о проблеме",
+        "spectrima": "Возможно, он есть в <a>Spectrima</a>."
     },
     "queue": {
         "clearConfirm": "Очистить очередь?",

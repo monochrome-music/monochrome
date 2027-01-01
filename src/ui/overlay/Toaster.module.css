@@ -59,6 +59,11 @@
     overflow-wrap: anywhere;
 }
 
+.title a {
+    text-decoration: underline;
+    text-underline-offset: var(--focus-offset);
+}
+
 .description {
     margin-top: var(--space-1);
     color: var(--color-muted);

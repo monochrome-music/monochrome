@@ -68,7 +68,8 @@
         "unmute": "Ton an"
     },
     "notices": {
-        "report": "Problem melden"
+        "report": "Problem melden",
+        "spectrima": "Vielleicht ist er auf <a>Spectrima</a> verfügbar."
     },
     "queue": {
         "clearConfirm": "Warteschlange leeren?",

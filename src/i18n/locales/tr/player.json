@@ -68,7 +68,8 @@
         "unmute": "Sesi aç"
     },
     "notices": {
-        "report": "Bu sorunu bildir"
+        "report": "Bu sorunu bildir",
+        "spectrima": "<a>Spectrima</a>'da mevcut olabilir."
     },
     "queue": {
         "clearConfirm": "Sıra temizlensin mi?",

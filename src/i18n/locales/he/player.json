@@ -70,7 +70,8 @@
         "unmute": "ביטול השתקה"
     },
     "notices": {
-        "report": "דיווח על הבעיה"
+        "report": "דיווח על הבעיה",
+        "spectrima": "ייתכן שהוא זמין ב-<a>Spectrima</a>."
     },
     "queue": {
         "clearConfirm": "לנקות את התור?",

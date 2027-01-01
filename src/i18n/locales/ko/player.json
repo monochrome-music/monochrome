@@ -66,7 +66,8 @@
         "unmute": "음소거 해제"
     },
     "notices": {
-        "report": "이 문제 신고하기"
+        "report": "이 문제 신고하기",
+        "spectrima": "<a>Spectrima</a>에서는 들을 수 있을지도 몰라요."
     },
     "queue": {
         "clearConfirm": "대기열을 비울까요?",

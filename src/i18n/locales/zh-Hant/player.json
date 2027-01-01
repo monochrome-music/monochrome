@@ -66,7 +66,8 @@
         "unmute": "取消靜音"
     },
     "notices": {
-        "report": "回報此問題"
+        "report": "回報此問題",
+        "spectrima": "<a>Spectrima</a> 上可能有這首歌。"
     },
     "queue": {
         "clearConfirm": "要清除播放佇列嗎？",

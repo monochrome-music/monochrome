@@ -68,7 +68,8 @@
         "unmute": "Unmute"
     },
     "notices": {
-        "report": "Report this issue"
+        "report": "Report this issue",
+        "spectrima": "It may be available on <a>Spectrima</a>."
     },
     "queue": {
         "clearConfirm": "Clear queue?",

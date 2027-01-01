@@ -371,7 +371,7 @@ export class PlayerCore {
                     ? i18n.t('engine.playback.unavailable', { title: track.title })
                     : i18n.t('engine.playback.unavailableUntitled');
         this.notify();
-        this.events.emit('unavailable', track, this.error, cause);
+        this.events.emit('unavailable', track, this.error, cause, session);
         return false;
     }
 

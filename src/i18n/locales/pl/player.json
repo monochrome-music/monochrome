@@ -72,7 +72,8 @@
         "unmute": "Włącz dźwięk"
     },
     "notices": {
-        "report": "Zgłoś ten problem"
+        "report": "Zgłoś ten problem",
+        "spectrima": "Może być dostępny w <a>Spectrima</a>."
     },
     "queue": {
         "clearConfirm": "Wyczyścić kolejkę?",
