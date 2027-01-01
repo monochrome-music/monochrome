@@ -41,6 +41,25 @@ describe('app downloads', () => {
         ]);
     });
 
+    it('picks x86_64 linux builds over aarch64 ones', () => {
+        const mixed = {
+            tag_name: 'v2.0.33',
+            assets: [
+                asset('Monochrome.Desktop_2.0.33_aarch64.AppImage'),
+                asset('Monochrome.Desktop_2.0.33_aarch64.deb'),
+                asset('Monochrome.Desktop-2.0.33-1.aarch64.rpm'),
+                asset('Monochrome.Desktop_2.0.33_amd64.AppImage'),
+                asset('Monochrome.Desktop_2.0.33_amd64.deb'),
+                asset('Monochrome.Desktop-2.0.33-1.x86_64.rpm'),
+            ],
+        };
+        expect(pickFiles(byId('linux'), mixed).files.map((f) => f.url.split('/').pop())).toEqual([
+            'Monochrome.Desktop_2.0.33_amd64.AppImage',
+            'Monochrome.Desktop_2.0.33_amd64.deb',
+            'Monochrome.Desktop-2.0.33-1.x86_64.rpm',
+        ]);
+    });
+
     it('picks mobile builds and the sideload source', () => {
         expect(pickFiles(byId('android'), mobile).files[0].url).toBe('https://dl/Monochrome-0.2.8.apk');
         const ios = pickFiles(byId('ios'), mobile);
