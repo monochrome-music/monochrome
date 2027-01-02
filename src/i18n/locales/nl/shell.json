@@ -225,5 +225,10 @@
         "commit": "Commit",
         "disclaimer": "Dit is een onafhankelijke client, niet gelieerd aan of goedgekeurd door welke muziekstreamingdienst dan ook.",
         "legal": "Deze applicatie host, bewaart en verspreidt geen mediabestanden.<br/>Alle content die via deze app wordt weergegeven of geopend, wordt geleverd door diensten en API's van derden die openbaar beschikbaar zijn op internet.<br/>Wij beheren, exploiteren en onderhouden geen externe contentbronnen en zijn niet verantwoordelijk voor de juistheid, beschikbaarheid of rechtmatigheid van content die door derden wordt geleverd.<br/>Gebruikers zijn zelf verantwoordelijk voor hoe ze deze applicatie gebruiken en voor de naleving van de wetten en regels die in hun rechtsgebied gelden."
+    },
+    "outage": {
+        "title": "De servers van Monochrome zijn offline",
+        "text": "Afspelen loopt tijdelijk via <a>Spectrima</a>. Het is traag totdat de dienst is hersteld.",
+        "ok": "OK"
     }
 }

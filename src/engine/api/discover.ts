@@ -1,12 +1,12 @@
 import { cleanString } from '@/lib/text';
 import type { Album, Artist, Track } from '../types';
 import { rememberAlbum, rememberArtist, rememberTrack } from './entities';
-import { API_ROOT, getJson, withMetadataSource } from './http';
+import { MUSIC_ROOT, getJson, withMetadataSource } from './http';
 import { normalizeAlbum, normalizeArtist, normalizeTrack } from './normalize';
 import type { RawArtist, RawRelease, RawTrack } from './raw';
 
 const TIMEOUT_MS = 20_000;
-const DISCOVER_URL = `${API_ROOT}/v2/discover`;
+const DISCOVER_URL = `${MUSIC_ROOT}/v2/discover`;
 
 export interface Genre {
     id: number;

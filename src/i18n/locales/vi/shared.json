@@ -202,6 +202,7 @@
         "channels": "{{count}} kênh",
         "via": "qua {{source}}",
         "pcmVia": "{{kbps}} kbps · qua {{source}}",
+        "spectrima": "Máy chủ của Monochrome đang ngừng hoạt động nên việc phát nhạc chạy qua <a>Spectrima</a>",
         "auto": "tự động"
     },
     "downloads": {

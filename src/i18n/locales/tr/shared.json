@@ -212,6 +212,7 @@
         "channels": "{{count}} kanal",
         "via": "kaynak: {{source}}",
         "pcmVia": "{{kbps}} kbps · kaynak: {{source}}",
+        "spectrima": "Monochrome sunucuları çalışmıyor, bu yüzden oynatma <a>Spectrima</a> üzerinden sağlanıyor",
         "auto": "otomatik"
     },
     "downloads": {

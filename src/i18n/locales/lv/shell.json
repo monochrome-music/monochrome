@@ -227,5 +227,10 @@
         "commit": "Commit",
         "disclaimer": "Šis ir neatkarīgs klients, un tas nav saistīts ne ar vienu mūzikas straumēšanas pakalpojumu un nav to apstiprināts.",
         "legal": "Šī lietotne neizvieto, neglabā un neizplata nekādus multivides failus.<br/>Viss saturs, kas tiek attēlots vai kuram piekļūst ar šo lietotni, tiek nodrošināts ar trešo pušu pakalpojumiem un API, kas ir publiski pieejami internetā.<br/>Mēs nekontrolējam, nepārvaldām un neuzturam nekādus ārējos satura avotus un neesam atbildīgi par trešo pušu nodrošinātā satura precizitāti, pieejamību vai likumību.<br/>Lietotāji ir pilnībā atbildīgi par to, kā viņi izmanto šo lietotni, un par to, lai šī izmantošana atbilstu viņu jurisdikcijā piemērojamajiem likumiem un noteikumiem."
+    },
+    "outage": {
+        "title": "Monochrome serveri nedarbojas",
+        "text": "Atskaņošanu uz laiku nodrošina <a>Spectrima</a>. Tā būs lēna, līdz pakalpojums tiks atjaunots.",
+        "ok": "Labi"
     }
 }

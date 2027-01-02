@@ -202,6 +202,7 @@
         "channels": "{{count}} ch",
         "via": "via {{source}}",
         "pcmVia": "{{kbps}} kbps · via {{source}}",
+        "spectrima": "Server Monochrome sedang mati, jadi pemutaran didukung oleh <a>Spectrima</a>",
         "auto": "otomatis"
     },
     "downloads": {

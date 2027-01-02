@@ -62,6 +62,7 @@
             "channels": "Number of audio channels, e.g. '6 ch' (short)",
             "via": "{{source}} is the name of the server/source that delivered the audio",
             "pcmVia": "{{kbps}} is the uncompressed bitrate; {{source}} the server/source name",
+            "spectrima": "Shown in the quality card while our servers are down; Spectrima is the name of another music player, keep the <a> tags around it",
             "auto": "Shown as the source when it was picked automatically; lowercase (short)"
         },
         "downloads": {
