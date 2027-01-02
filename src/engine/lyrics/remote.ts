@@ -1,4 +1,4 @@
-import { API_ROOT } from '../api/http';
+import { API_ROOT, MUSIC_ROOT } from '../api/http';
 import { ensurePlaybackSession, withPlaybackSession } from '../api/session';
 import type { Track } from '../types';
 
@@ -58,7 +58,8 @@ const request = async <T>(
     extra: Record<string, string>,
     signal?: AbortSignal
 ): Promise<T | null> => {
-    await ensurePlaybackSession().catch(() => null);
+    // While another server stands in, ours can't take the check, so nobody should be asked to do one.
+    if (MUSIC_ROOT.startsWith(API_ROOT)) await ensurePlaybackSession().catch(() => null);
     const unsigned = `${API_ROOT}/v2/lyrics?${params(lookup, extra)}`;
     const url = withPlaybackSession(unsigned);
     if (url === unsigned) return null;
